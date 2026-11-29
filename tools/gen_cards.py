@@ -21,11 +21,13 @@ import json
 import random
 import pathlib
 import re
+import types
 import sys
 
 ROOT = pathlib.Path(__file__).parent.parent
 SRC = ROOT / "tools" / "squads.local.txt"
 SRC_LEG = ROOT / "tools" / "legends.local.txt"   # オールタイムレジェンド(→docs/43)
+SRC_RC = ROOT / "tools" / "rookies.local.txt"    # ルーキーカード(→docs/43 B)
 OUT_JS = ROOT / "src" / "js" / "realcards.js"
 OUT_PACK = ROOT / "packs" / "real.local.json"
 
@@ -131,6 +133,21 @@ def read_clubs(src, with_season):
     return clubs
 
 
+def read_rookies(src, clubs):
+    """ルーキーの一覧を読む。行の頭がクラブの id。返り値は [(クラブの番号, 選手)]"""
+    ids = [c["id"] for c in clubs]
+    out = []
+    for ln, line in enumerate(src.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        f = line.split("|")
+        assert f[0] in ids, (src.name, ln, f[0])
+        one = "@X|x|x|X|#000|4-3-3|1\n" + "|".join(f[1:]) + "\n"   # 選手の行の読み方は read_clubs と同じにする
+        p = read_clubs(types.SimpleNamespace(name=src.name, read_text=lambda encoding: one), False)[0]["pl"][0]
+        out.append((ids.index(f[0]), p))
+    return out
+
+
 def make_rows(clubs, names, teams, births, seen):
     """カードの行(偽名)を作り、実名・生年月日を names / births に足す。返り値は (行, 疑似の誕生日の数)"""
     rows, n_pb = [], 0
@@ -163,6 +180,23 @@ def main():
     names, teams, births, seen = {}, {}, {}, set()
     rows, n_pb = make_rows(clubs, names, teams, births, seen)
     lrows, _ = make_rows(legs, names, teams, births, seen)
+    rcs = read_rookies(SRC_RC, clubs) if SRC_RC.exists() else []   # ルーキーカード(→docs/43 B)
+    rrows = []
+    for ci, p in rcs:
+        pid = "rc%s%02d" % (clubs[ci]["id"].lower(), p["no"])
+        pn = pseudo(p["rname"])
+        if pn in seen:
+            pn = pn + "ス"
+        seen.add(pn)
+        names[pid] = p["rname"]
+        b = p["birth"]
+        if b:
+            births[pid] = b.isoformat()
+        else:
+            b = pseudo_birth(pid, p["age"])
+        rrows.append('  ["%s",%d,%d,"%s","%s",%d,%s,"%s","%s","%s",%d,"%s","%s","%s"]' % (
+            pid, ci, p["no"], pn, "/".join(p["roles"]), p["age"], p["r"], p["traits"], p["skill"],
+            p["nat"], ani_of(b), p["ptype"], p["kp"], p["pers"]))
     js = ["/* 生成物。手で編集しない。 python tools/gen_cards.py が tools/squads.local.txt と tools/legends.local.txt から書き出す。",
           "   実在クラブの選手(→docs/06)。**名前は偽名**。実名は packs/real.local.json(Git管理外)。",
           "   REAL_CLUBS: [id, 偽名クラブ, 略称, 色, 陣形, KPの並び位置(1〜16)]",
@@ -184,13 +218,16 @@ def main():
     js.append("const LEGEND_ROWS=[")
     js.append(",\n".join(lrows))
     js.append("];")
+    js.append("const ROOKIE_ROWS=[")   # ルーキーカード(RC)。REAL_ROWS と同じ形。クラブの番号は REAL_CLUBS(→docs/43 B)
+    js.append(",\n".join(rrows))
+    js.append("];")
     OUT_JS.write_text("\n".join(js) + "\n", encoding="utf-8", newline="\n")
     OUT_PACK.parent.mkdir(exist_ok=True)
     OUT_PACK.write_text(json.dumps({"names": names, "teams": teams, "births": births}, ensure_ascii=False, indent=1) + "\n",
                         encoding="utf-8", newline="\n")
     sample = [(p["rname"], pseudo(p["rname"])) for p in clubs[0]["pl"][:6]]
     sys.stdout.buffer.write(("%d クラブ / %d 人(生年月日が空欄で疑似の値 %d 人)+ レジェンド %d チーム / %d 人 → %s と %s\n例: %s\n" % (
-        len(clubs), len(rows), n_pb, len(legs), len(lrows), OUT_JS.name, OUT_PACK.name,
+        len(clubs), len(rows) + len(rrows), n_pb, len(legs), len(lrows), OUT_JS.name, OUT_PACK.name,
         " / ".join("%s→%s" % s for s in sample))).encode("utf-8"))
 
 

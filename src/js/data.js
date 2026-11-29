@@ -903,7 +903,9 @@ for(const c of Object.values(CARDS))if(c.roles.some(r=>LR_ROLE[r]))c.roles=sided
  */
 const PACK={ names:{}, teams:{}, images:{}, art:{} };
 /** レアリティのクラス名。オールタイムレジェンド(A)はレジェンド(L)の見た目に黒と金を重ねる(→docs/43) */
-const rarCls=r=>r==="A"?"L r-A":(r||"B");   // art … 実在選手に似せた絵(カードid → { stand, play, goal }。→docs/41)
+const rarCls=r=>r==="A"?"L r-A":(r||"B");
+// ルーキーカード(→docs/43 B)。grow … 経験の入りの倍率 / starIs … ライジングスターのタグが付く個人能力の★
+TUNING.rc={ grow:1.3, starIs:4 };   // art … 実在選手に似せた絵(カードid → { stand, play, goal }。→docs/41)
 const nameOf=card=>PACK.names[card.id]||card.name;
 const teamNameOf=t=>(PACK.teams[t.id]&&PACK.teams[t.id].name)||t.name;
 
@@ -1042,6 +1044,7 @@ Object.assign(TAGS,{
   awaken:  { name:"覚醒の予感",   scope:"player", kind:"gen", pol:1,  dur:5, fx:{ exp:"+l" }, desc:"成長期に点を取り始めた。経験 ×1.5" },
   turmoil: { name:"騒動",         scope:"player", kind:"gen", pol:-1, dur:3, fx:{ motUp:"+m", motDown:"+l", comm:"-m" }, desc:"反抗期にゴシップが重なった。調子が乱れやすく、コミュニケーションが失敗しやすい" },
   doubt:   { name:"迷い",         scope:"player", kind:"gen", pol:-1, dur:5, fx:{ motDown:"+m" }, desc:"移籍の話で迷っている。調子が落ちやすい" },
+  rising:  { name:"ライジングスター", scope:"player", kind:"gen", pol:1, dur:null, stat:[{ st:ALL6, k:"s" }], desc:"ルーキーカードの選手が育った(個人能力 ★4)。能力すべて +1(任期の終わりまで)" },
   laureate:{ name:"受賞者",       scope:"player", kind:"gen", pol:1,  dur:null, fx:{ motDown:"-m" }, desc:"前の任期の賞を受けた。調子が落ちにくく、SQUAD にいると入場料 ×1.3(任期の終わりまで)" },
   callup:  { name:"代表帰り",     scope:"player", kind:"gen", pol:1,  dur:3, fx:{ exp:"+m", motUp:"+s" }, desc:"代表で刺激を受けてきた。経験 ×1.3、調子が上がりやすい" },
   bigstage:{ name:"大舞台に強い", scope:"player", kind:"gen", pol:1,  dur:null, stat:[{ when:"final", st:ALL6, k:"m" }], desc:"決勝で能力すべて +2" }
@@ -1217,7 +1220,7 @@ const NOTE_HOW={
   unity:"ムードメーカーがいて、チームに勢いがある / 決起集会を許可する", pride:"チャリティーマッチを受ける・地元の子どもたちと交流させる", resolve:"監督批判の記事に、黙って結果で返す",
   sniff:"2試合連続で得点する", machine:"3試合連続で得点する", dud:"FW が先発で3試合続けて無得点", dud2:"FW が先発で5試合続けて無得点",
   tire1:"試合のあとの重い疲れが3試合続く", tire2:"試合のあとの重い疲れが5試合続く", zone:"絶好調が3試合続く",
-  showman:"スター選手が「大舞台に強い」を持つ", awaken:"成長期の選手が点を取る", turmoil:"反抗期の選手にゴシップが重なる", callup:"代表の招集に送り出す", doubt:"移籍で迷っている選手を放っておく(スクープ)", laureate:"任期の終わりの賞(年間最優秀選手・ゴールデンシュー・最優秀GK・最優秀若手)を受ける",
+  showman:"スター選手が「大舞台に強い」を持つ", awaken:"成長期の選手が点を取る", turmoil:"反抗期の選手にゴシップが重なる", callup:"代表の招集に送り出す", doubt:"移籍で迷っている選手を放っておく(スクープ)", rising:"ルーキーカード(RC)の選手の個人能力が ★4 に届く", laureate:"任期の終わりの賞(年間最優秀選手・ゴールデンシュー・最優秀GK・最優秀若手)を受ける",
   promo:"リーグの最終節で昇格を決める", releg:"リーグの最終節で降格する",
   facTrain:"スポンサーのミッションを達成する(報酬が個人練習の系統)", facTact:"スポンサーのミッションを達成する(報酬が控えの不満・好調の維持の系統)",
   facLounge:"スポンサーのミッションを達成する(報酬がラウンジの系統)", facMed:"スポンサーのミッションを達成する(報酬がケア・疲労・ケガの系統)",

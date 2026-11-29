@@ -302,3 +302,12 @@ const LEGEND_ROWS=[
   ["acm15",0,4,"K.ベラーボ","CB/LSB",27,2.0,"d++p+","stopper","GEO",10,"cb_stop","","compet"],
   ["acm16",0,5,"A.コスタクゲタ","CB",39,2.0,"d++t+s-","cover","ITA",3,"cb_cover","","leader"]
 ];
+const ROOKIE_ROWS=[
+  ["rcnld56",2,56,"M.ダウパン","RWG/OMF",16,0.8,"t++s+","drib","ENG",0,"w_drib","","mypace"],
+  ["rcmsd73",3,73,"R.ングモビ","LWG",17,0.7,"s++t+","drib","ENG",3,"w_drib","","cheer"],
+  ["rcmur42",14,42,"L.ヂーザ","RWG/OMF",17,0.9,"t++o+","cutin","GER",6,"w_cutin","","ambit"],
+  ["rccat27",5,27,"D.フェルソンデス","OMF/CMF",17,0.8,"t++","fanta","ESP",1,"om_10","","mypace"],
+  ["rccat42",5,42,"T.フェビナンデス","RWG",17,0.6,"s+t+","wing","ESP",5,"w_drib","","compet"],
+  ["rcmcb87",0,87,"D.ムカモ","OMF",18,0.6,"t+","maker","ENG",4,"om_creator","","praise"],
+  ["rcmdb35",6,35,"J.セスガヘ","CMF",19,0.5,"t+a+","passer","ESP",1,"cm_maker","","craft"]
+];

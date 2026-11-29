@@ -733,9 +733,9 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   console.log("    一覧 "+P.length+"枚  "+E.RAR_ORDER.map(r=>E.RARITY[r].name+" "+(rar[r]||0)).join(" / "));
   let ok=true;
   for(const id of P){ const c=E.CARDS[id];
-    if(!E.SKILLS[c.skill]||!E.RARITY[c.rar]||!(c.age>=18)||!c.club)ok=false;
+    if(!E.SKILLS[c.skill]||!E.RARITY[c.rar]||!(c.age>=(c.rc?15:18))||!c.club)ok=false;   // ルーキーカードは15歳から(→docs/43 B)
     for(const k of E.STATS)if(!(c[k]>=1&&c[k]<=20))ok=false; }
-  check("一覧は 実在16クラブ × 16人 = 256枚 + オールタイムレジェンド(→docs/43)。どのカードもスキル・レアリティ・年齢・クラブを持つ",P.length===256+(E.LEGEND_ROWS||[]).length&&ok,P.length+"枚");
+  check("一覧は 実在16クラブ × 16人 = 256枚 + オールタイムレジェンド(→docs/43)。どのカードもスキル・レアリティ・年齢・クラブを持つ",P.length===256+(E.LEGEND_ROWS||[]).length+(E.ROOKIE_ROWS||[]).length&&ok,P.length+"枚");
   check("本体の名前は偽名だけ(実名パックを読んでいない状態では PACK が空)",Object.keys(E.PACK.names).length===0);
   { const byTier=t=>E.REAL_IDS.filter(id=>E.TEAMS[id].tier===t).length;
     check("実在クラブは相手として登場する(段5 8クラブ / 段4 8クラブ)",byTier(5)===8&&byTier(4)===8&&
@@ -1123,6 +1123,19 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("伝説のカードはすべて ALL-TIME LEGENDS(A)",T.xi.concat(T.bench).every(id=>E.CARDS[id].rar==="A"&&E.CARDS[id].season==="04-05"));
   const S=E.newCareer(9); let a=0; for(let k=0;k<5000;k++){ S.played=k; if(E.CARDS[E.drawCard(S)].rar==="A")a++; }
   check("オールタイムレジェンドはめったに出ない(5000枚で 3〜25枚)",a>=3&&a<=25,a+"枚");
+}
+// ルーキーカード(→docs/43 B)
+{
+  console.log("\n■ ルーキーカード");
+  const rc=(E.ROOKIE_ROWS||[]).map(r=>r[0]);
+  check("ルーキーカードはパックから出て、相手のクラブの16人には入らない",rc.length>0&&rc.every(id=>E.CARDS[id].rc&&E.POOL.includes(id))&&!Object.values(E.TEAMS).some(T=>(T.xi||[]).concat(T.bench||[]).some(id=>rc.includes(id))));
+  const S=E.newCareer(71), id=rc[0], base=Object.assign({},E.CARDS[id],{ rc:false });
+  E.CARDS["_rc_base"]=Object.assign({},base,{ id:"_rc_base" });
+  check("ルーキーカードは育ちやすい(経験 ×1.3)",Math.abs(E.growK(id,S)/E.growK("_rc_base",S)-E.TUNING.rc.grow)<1e-9);
+  delete E.CARDS["_rc_base"];
+  S.coll[id]=1; E.swapSquad(S,S.sq[12],id); const o=[]; S.g.pl[id].is=E.TUNING.rc.starIs; S.played++;
+  E.playerTagsAfterMatch(S,{ kind:"friendly" },{ played:[], starters:[], goals:{}, rate:{}, win:false, lose:false, inj:[] },o,null);
+  check("個人能力が ★4 に届くと「ライジングスター」(能力すべて +1)",(S.g.pl[id].tags||[]).some(t=>t.id==="rising"),o.join(" / "));
 }
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);

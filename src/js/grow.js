@@ -39,7 +39,7 @@ const ageBand=id=>{ const a=CARDS[id].age||26, b=TUNING.grow.age.band; let i=0; 
 function growK(id,S){
   const G0=TUNING.grow, c=CARDS[id], A=G0.abil, yk=S&&c.age<=21?(tsetOf(S,"youngK")||1):1;   // 生え抜き: 若手が伸びやすい
   const top=STATS.map(k=>c[k]).sort((a,b)=>b-a), best=(top[0]+top[1])/2;
-  return G0.age.grow[ageBand(id)]*clamp(1-(best-A.ref)*A.k,A.lo,A.hi)*yk;
+  return G0.age.grow[ageBand(id)]*clamp(1-(best-A.ref)*A.k,A.lo,A.hi)*yk*(c.rc?TUNING.rc.grow:1);   // ルーキーカードは育ちやすい(→docs/43 B)
 }
 /** やる気の上下の起きやすさ。若いほどむらがある */
 const motSwing=id=>TUNING.grow.age.swing[ageBand(id)];
@@ -1324,6 +1324,7 @@ function playerTagsAfterMatch(S,fx,res,out,st0){
     c.hot=g.mot===4?(c.hot||0)+1:0;
     if(c.hot===CH.zone)addPlayerTag(S,id,"zone",out);
     if(fin&&gl>0)add("bigstage");
+    if(CARDS[id].rc&&g.is>=TUNING.rc.starIs)add("rising");   // ルーキーカードが育った(→docs/43 B)
     if(fin&&res.mvp===id&&fx&&COMPS[fx.comp]&&/^[SA]$/.test(COMPS[fx.comp].grade))addPlayerTag(S,id,"mvp",out);
     // ④ 特性: そのポジションで好採点が続く
     const r=res.rate&&res.rate[id];

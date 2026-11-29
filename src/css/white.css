@@ -621,3 +621,7 @@ body.th-wl .paper .pp-scoop.done{border-color:#9aa0aa;color:#6b717c;font-style:n
 @keyframes alSheen{from{background-position:120% 0}to{background-position:-120% 0}}
 .rar.r-A{color:#f7e7a6!important;background:linear-gradient(100deg,#0b0b0b,#2b2410 45%,#d4af37 70%,#0b0b0b)!important;padding:0 8px}
 @media (prefers-reduced-motion:reduce){.kc.r-A::after{animation:none}}
+/* ルーキーカードの RC の印(→docs/43 B) */
+.kc .k-rc{position:absolute;left:6%;top:20%;z-index:4;font:900 italic 11px var(--f-num);letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#c8102e,#7a0a1b);
+  padding:1px 5px;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transform:rotate(-8deg)}
+.kc.kc-s .k-rc{font-size:8px;padding:0 3px;border-width:1px}

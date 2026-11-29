@@ -70,6 +70,15 @@ const POOL=(()=>{
       nat:nat||NAT_POOL[hashStr("nat:"+id)%NAT_POOL.length], ani:ani!=null?ani:hashStr("ani:"+id)%ANIMALS.length },st);
     out.push(id);
   }
+  // ルーキーカード(RC。→docs/43 B)。プロデビューの年の選手。相手のクラブの16人には入らず、パックからだけ出る
+  if(typeof ROOKIE_ROWS!=="undefined")for(const r of ROOKIE_ROWS){
+    const [id,ci,no,name,roles,age,grade,traits,skill,nat,ani,ptype,kp,pers]=r, rl=roles.split("/"), g=GEN_ROLE[baseRole(rl[0])];
+    const ty=PTYPES[ptype]?ptype:ptypesOf(rl[0])[0], st=cardStats(ptypeSt(ty),grade,traits);
+    CARDS[id]=Object.assign({ id, no, name, pos:g.pos, roles:rl, skill, age, grade, ptype:ty, kp:STYLES[kp]?kp:null,
+      rar:rarOf(grade), rc:true, pers:pers||null, club:REAL_CLUBS[ci][1], team:REAL_CLUBS[ci][0],
+      nat:nat||NAT_POOL[hashStr("nat:"+id)%NAT_POOL.length], ani:ani!=null?ani:hashStr("ani:"+id)%ANIMALS.length },st);
+    out.push(id);
+  }
   if(typeof LEGEND_CLUBS!=="undefined")LEGEND_CLUBS.forEach((c,ci)=>{
     const [cid,name,short,color,form,kp,season]=c, ids=LEGEND_ROWS.filter(r=>r[1]===ci).map(r=>r[0]), xi=ids.slice(0,11), links=[];
     for(let k=0;k<xi.length;k++)for(let j=k+1;j<xi.length;j++)if((hashStr("lk:"+xi[k]+xi[j])%5)===0)links.push([xi[k],xi[j],3]);   // 伝説のチームは黄金の線が多い
