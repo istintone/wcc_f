@@ -513,6 +513,7 @@ function applyResult(S,W,fx,res){
       cup.st="won"; got+=prize(pw*C.prize.titleK);
       S.titles.push({ term:S.term, cyc:S.cyc, comp:fx.comp });
       out.push("🏆 "+comp.name+" 優勝");
+      if(typeof lmOnTitle==="function")lmOnTitle(S,fx.comp,out);   // 2大巨頭を獲ったら、伝説からの招待状(→docs/44)
     }
   }else if(win||hg>ag)got+=prize(C.prize.friendly);
   if(got)out.push("賞金 +"+got.toFixed(1)+"億");
@@ -604,6 +605,7 @@ function newTerm(S,W){
   S.tgoals={};                                  // この任期の選手ごとの得点(ゴールのアップの「今季N点目」)
   S.tstat={};                                   // この任期の選手ごとの成績(選手の調書。→docs/34 §34.4)
   S.lstat={}; S.awAcc={};                       // 賞の記録(→docs/37)
+  if(S.lm)S.lm.inv=null;                        // 使わなかった招待状は任期で消える(→docs/44)
   S.g=newGrowth(S.sq);                        // 育成は任期ごと(絆の深い選手は startNextTerm が引き継ぐ)
   if(S.ht)S.ht.set=S.ht.set.filter(x=>/^b/.test(x));   // ハーフタイムの指示も任期ごと(→docs/26 §26.5)
   // 本家と同じく、任期が終わると別のクラブへ移る(→docs/08 §8.12)。クラブの持ち物(資金・ファン・スタジアム・施設)は元に戻す。

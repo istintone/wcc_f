@@ -4925,6 +4925,15 @@ body.th-wl .paper .pp-scoop.done{border-color:#9aa0aa;color:#6b717c;font-style:n
 .kc .k-rc{position:absolute;left:6%;top:20%;z-index:4;font:900 italic 11px var(--f-num);letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#c8102e,#7a0a1b);
   padding:1px 5px;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transform:rotate(-8deg)}
 .kc.kc-s .k-rc{font-size:8px;padding:0 3px;border-width:1px}
+/* レジェンドマッチ(→docs/44): 招待状の札と、黒と金の対戦カード */
+body.th-wl #club .sec-tag.lm{background:linear-gradient(100deg,#0b0b0b,#2b2410 45%,#d4af37 75%);color:#f7e7a6}
+body.th-wl #club .lm-inv{border-left-color:#d4af37!important;background:linear-gradient(180deg,#fffdf4,#fff)}
+body.th-wl #club .lm-vs{margin:4px 0 8px;font-weight:800}
+body.th-wl #club .lm-vs b{font-family:var(--f-num);font-style:italic;letter-spacing:.14em;color:#fff;background:linear-gradient(100deg,#0b0b0b,#2b2410 50%,#a8841f);padding:1px 8px;margin-right:6px}
+body.th-wl #club .lm-vs small{color:#a8841f;font-family:var(--f-num)}
+#scene.lm{background:radial-gradient(120% 70% at 50% 0%,#2b2410 0,#0b0b0b 70%)!important}
+#scene.lm .vs-band{background:linear-gradient(100deg,#0b0b0b,#2b2410 40%,#d4af37 75%,#0b0b0b)!important;color:#f7e7a6!important}
+#scene.lm .vs-band b,#scene.lm .vs-band i,#scene.lm .vs-band em{color:#f7e7a6!important}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -6156,6 +6165,8 @@ TUNING.pers={ meet:[0,1,2,1,2,0,2,0,1,2], consult:[0,1,2,0,2,0,1,0,1,2],
   fx:{ hot:{ motUp:"+m", cap:1 }, cool:{ motUp:"-s", motDown:"-m" }, cheer:{ lounge:"+m" }, craft:{ indExp:"+m", meet:"-s" },
        sens:{ motUp:"+m", motDown:"+m" }, ambit:{ big:"s" }, leader:{ teamMotDown:"-s", cap:1 } } };
 const persIdOf=id=>(typeof CARDS!=="undefined"&&CARDS[id]&&CARDS[id].pers&&PERS_IDS.includes(CARDS[id].pers))?CARDS[id].pers:PERS_IDS[hashStr("pers:"+id)%PERS_IDS.length];
+// 隠しイベント: レジェンドマッチ(→docs/44)。comps … 招待状が届く大会(2大巨頭)/ rareP … OB に会っていないときに届く率 / packA … レジェンドパックの2枚目・3枚目がオールタイムレジェンドになる率
+TUNING.lm={ comps:["CT","ICC"], rareP:0.15, packA:0.3 };
 TUNING.award={ share:[0.28,0.40], asShare:[0.12,0.22], minAp:5, xiRate:6.8, youngAge:23,
   poyW:{ gl:3, as:2, mvp:4, rate:10, title:2 }, mgrTitle:8,
   prize:{ poy:5, shoe:3, gk:3, young:2, mgr:3 }, fans:{ poy:3000, shoe:2000, gk:1500, young:1500, mgr:2000 } };   // 長い期間の賞(→docs/37)
@@ -8412,6 +8423,7 @@ function applyResult(S,W,fx,res){
       cup.st="won"; got+=prize(pw*C.prize.titleK);
       S.titles.push({ term:S.term, cyc:S.cyc, comp:fx.comp });
       out.push("🏆 "+comp.name+" 優勝");
+      if(typeof lmOnTitle==="function")lmOnTitle(S,fx.comp,out);   // 2大巨頭を獲ったら、伝説からの招待状(→docs/44)
     }
   }else if(win||hg>ag)got+=prize(C.prize.friendly);
   if(got)out.push("賞金 +"+got.toFixed(1)+"億");
@@ -8503,6 +8515,7 @@ function newTerm(S,W){
   S.tgoals={};                                  // この任期の選手ごとの得点(ゴールのアップの「今季N点目」)
   S.tstat={};                                   // この任期の選手ごとの成績(選手の調書。→docs/34 §34.4)
   S.lstat={}; S.awAcc={};                       // 賞の記録(→docs/37)
+  if(S.lm)S.lm.inv=null;                        // 使わなかった招待状は任期で消える(→docs/44)
   S.g=newGrowth(S.sq);                        // 育成は任期ごと(絆の深い選手は startNextTerm が引き継ぐ)
   if(S.ht)S.ht.set=S.ht.set.filter(x=>/^b/.test(x));   // ハーフタイムの指示も任期ごと(→docs/26 §26.5)
   // 本家と同じく、任期が終わると別のクラブへ移る(→docs/08 §8.12)。クラブの持ち物(資金・ファン・スタジアム・施設)は元に戻す。
@@ -12036,7 +12049,7 @@ function scoopAnswer(S,i){
   if(R.link&&r.id&&r.id2&&S.g.pl[r.id]&&S.g.pl[r.id2]&&typeof linkExp==="function"){ linkExp(S,r.id,r.id2,K.linkExp); out.push("🔗 "+nameOf(CARDS[r.id])+" と "+nameOf(CARDS[r.id2])+" の連携が深まった"); }
   if(R.spX2&&S.biz){ S.money=Math.round((S.money-K.spCost)*100)/100; S.biz.spX2=true; out.push("📣 次のミッションの報酬は2倍(資金 −"+K.spCost+"億)"); }
   if(R.plan){ Z.plan={ opp:r.opp }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" の布陣の変更に備える"); }
-  if(R.ob){ S.obSeed=true; out.push("🤝 伝説の OB と話した。いつか何かが起きるかもしれない"); }
+  if(R.ob){ S.obSeed=true; out.push("🤝 伝説の OB「チャンピオンズトロフィーか、インターナショナルクラブチャンピオンシップ。どちらかを獲ってみせたら、わしの昔の仲間たちと一戦どうだ」"); }   // 2大巨頭のほのめかし(→docs/44)
   if(!out.length)out.push("いつもどおりに戻った");
   return out;
 }
@@ -12050,6 +12063,72 @@ function scoopOppDef(S,fx,d){
     d.xi=d.xi.map(x=>x.card.id!==Z.weak.id?x:Object.assign({},x,{ card:Object.assign({},x.card,{ off:Math.max(1,x.card.off-k), spd:Math.max(1,x.card.spd-k), tec:Math.max(1,x.card.tec-k) }) })); }
   if(Z.plan&&Z.plan.opp===fx.opp)d.pers="stubborn";
   return d;
+}
+
+/**
+ * 隠しイベント: レジェンドチームとの一戦(→docs/44)。
+ * 招待状: 伝説の OB に会ったあと(S.obSeed)にチャンピオンズトロフィー(CT)かインターナショナルクラブチャンピオンシップ(ICC)を獲る。
+ *   OB に会っていなくても、CT・ICC を獲ったときにまれに届く。任期に1回(勝っても負けても)
+ * 試合: 記録に残らない一戦(練習試合と同じ)。勝てばレジェンドパック3枚
+ * 前半(lmState / lmOnTitle / lmTeamOf / lmPack)は DOM に触らない。後半(lm…Html / lmMatchStart / lmMatchEnd)は画面
+ */
+const lmState=S=>S.lm||(S.lm={ inv:null, done:0, won:{} });
+/** 挑む伝説のチーム(まだ勝っていないチームから。全部勝っていれば最初のチーム) */
+function lmTeamOf(S){
+  const L=typeof LEGEND_CLUBS!=="undefined"?LEGEND_CLUBS.map(c=>c[0]).filter(id=>TEAMS[id]):[]; if(!L.length)return null;
+  return L.find(id=>!lmState(S).won[id])||L[0];
+}
+/** 大会を獲ったとき(applyResult から)。CT・ICC なら招待状を立てる */
+function lmOnTitle(S,comp,out){
+  const K=TUNING.lm, Z=lmState(S);
+  if(!K.comps.includes(comp)||Z.done===S.term||Z.inv||S.termOver)return;
+  const rare=mulberry32((S.seed^hashStr("lm:"+S.term+":"+S.played))>>>0)()<K.rareP;
+  if(!S.obSeed&&!rare)return;
+  const team=lmTeamOf(S); if(!team)return;
+  Z.inv={ team, term:S.term, ob:!!S.obSeed };
+  out.push("✉ 伝説の OB から、一通の招待状が届いた");
+}
+/** レジェンドパック: 1枚は勝った伝説のチームから確定。残り2枚は packA の率でオールタイムレジェンド、ほかはふつうの抽選 */
+function lmPack(S,team){
+  const K=TUNING.lm, T=TEAMS[team], rng=mulberry32((S.seed^hashStr("lmp:"+S.term+":"+team))>>>0), pick=a=>a[Math.floor(rng()*a.length)];
+  const own=T.xi.concat(T.bench), all=POOL.filter(id=>CARDS[id].rar==="A"), ids=[pick(own)];
+  for(let i=0;i<2;i++)ids.push(rng()<K.packA?pick(all):drawCard(S,"lm"+i));
+  return ids.map(id=>{ const isNew=!S.coll[id]; S.coll[id]=(S.coll[id]||0)+1; return { id, isNew }; });
+}
+
+/* ---- 画面 ---- */
+/** HOME の招待状(秘書の札) */
+function lmInviteHtml(){
+  const S=CL.S, Z=lmState(S); if(!Z.inv||S.termOver)return "";
+  const T=TEAMS[Z.inv.team];
+  return '<section class="sec sec-ev lm-inv">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag lm">LEGEND</em></b>'+
+    '<p>'+(Z.inv.ob?'あの伝説の OB から、招待状が届きました。「約束どおり、わしの昔の仲間たちと一戦どうだ」とのことです。':'差出人のない招待状が届きました。「頂点に立ったクラブへ。伝説と一戦、交えてみないか」……。')+'</p>'+
+    '<p class="lm-vs"><b>LEGEND MATCH</b> '+teamNameOf(T)+' <small>'+(T.season||"")+'</small></p>'+
+    '<div class="sec-ch"><button class="btn ch" data-act="lmgo">挑む</button></div></div></section>';
+}
+/** レジェンドマッチを始める。相手は全盛期(成長グラフの上限・全軸の金色・レア KP) */
+function lmMatchStart(){
+  const S=CL.S, Z=lmState(S); if(!Z.inv)return;
+  const team=Z.inv.team, fx={ opp:team, kind:"cup", comp:"FR", no:0, label:"" }, home=playerDef(S,fx), away=oppDefOf(S,fx), mx=TUNING.grow.graph.max;
+  away.graph={ O:mx, D:mx, R:mx, C:mx, S:mx, P:mx, gold:{ O:true, D:true, R:true, C:true, S:true, P:true } }; away.rareOpp=true;
+  const seed=(S.seed^hashStr("lmm:"+S.term))>>>0, T=TEAMS[team];
+  sceneMatchup(fx,()=>{
+    sceneHide(); hideClub();
+    newMatch(home,away,seed,{ final:true },{ title:"LEGEND MATCH", en:{ name:"LEGEND MATCH", round:teamNameOf(T)+" "+(T.season||"") }, lm:true, team, career:false });
+  });
+  const el=SC.el; el.classList.add("lm");   // 対戦カードを黒と金に
+  const band=el.querySelector(".vs-band"); if(band)band.innerHTML='<i>ALL-TIME</i><b>LEGEND MATCH</b><em>'+(T.season||"")+'</em>';
+}
+/** 試合が終わった(main.js の FULL TIME から)。勝てばレジェンドパック。勝っても負けても、任期に1回 */
+function lmMatchEnd(M){
+  const S=CL.S, Z=lmState(S), team=G.meta.team, win=M.home.score>M.away.score||(M.pso&&M.pso[0]>M.pso[1]);
+  Z.inv=null; Z.done=S.term;
+  if(!win){ persist(S); showClub(); setTimeout(()=>infoBar(["✉ 伝説の OB「いい試合だった。また挑みに来い」"]),300); return; }
+  Z.won[team]=true;
+  const got=lmPack(S,team); persist(S);
+  infoBar(["🏆 伝説を破った! レジェンドパックを開ける"]);
+  const next=i=>{ if(i>=got.length){ sceneHide(); showClub(); return; } sceneCard(got[i].id,got[i].isNew,()=>next(i+1)); };
+  next(0);
 }
 
 // ================= 紋章の意匠(pftb docs/10 §3.54b)=================
@@ -16123,7 +16202,7 @@ function homeHtml(){
   // スポンサー: 契約が無ければ選ぶまで始められない。区切りでは選び直せる(続けてもよい)
   if(S.biz&&S.biz.offers&&!S.biz.sp&&!S.termOver)return homeHeadHtml()+alertBox+spPickHtml(true);
   // 次の試合が主役。その下に WEEKLY NEWS の1行。秘書・スポンサー・改修は、答えや判断が要るときだけ(→docs/14 第2弾)
-  return homeHeadHtml()+(S.termOver?termEndHtml():nextTileHtml()+(typeof tutTileHtml==="function"?tutTileHtml():'')+teamTagsHtml()+oneAtATime([scoopRepHtml(),tagEventHtml(),stadOfferHtml()])+scoopNudgeHtml()+expTileHtml()+newsLineHtml()+mrepLineHtml()+
+  return homeHeadHtml()+(S.termOver?termEndHtml():nextTileHtml()+(typeof tutTileHtml==="function"?tutTileHtml():'')+teamTagsHtml()+oneAtATime([lmInviteHtml(),scoopRepHtml(),tagEventHtml(),stadOfferHtml()])+scoopNudgeHtml()+expTileHtml()+newsLineHtml()+mrepLineHtml()+
     (S.biz&&S.biz.offers?(CL.spOpen?spPickHtml(false):spRenewBarHtml()):'')+playerVoiceHtml()+(secNeeded(S)?secHtml():''));
 }
 /** SEASON の賞レース(→docs/37 §37.4): リーグの得点王・アシスト王と、任期のゴールデンシュー。自分の選手とライバルが混ざる */
@@ -16375,7 +16454,8 @@ function onClubClick(e){
   if(act==="tab"){ CL.tab=b.dataset.v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); return; }
   if(act==="secpick"){ chooseSec(S,b.dataset.v); CL.secOpen=false; CL.msg=[secOf(S).name+"「"+SEC_LINES[secOf(S).id].hello+"」"]; save(); showClub(true); return; }
   if(act==="secopen"){ CL.secOpen=true; showClub(true); return; }
-  if(act==="tutgo"){ tutMatchStart(); return; }   // 練習試合(→docs/36 §36.3)
+  if(act==="tutgo"){ tutMatchStart(); return; }
+  if(act==="lmgo"){ lmMatchStart(); return; }   // レジェンドマッチ(→docs/44)   // 練習試合(→docs/36 §36.3)
   if(act==="tutno"){ tutState(S).match=true; save(); showClub(true); return; }
   if(act==="chatx"){ CL.pick=[]; showClub(true); return; }
   if(act==="chatok"){ CL.chat=null; showClub(true); return; }
@@ -17648,7 +17728,7 @@ const SPEEDS=[1,2,4];
  * 何も渡さなければ、その場かぎりの練習試合(検証用の ?quick=1)。
  */
 function newMatch(homeDef,awayDef,seed,opts,meta){
-  if(typeof bgmPlay==="function"&&(!meta||meta.career||meta.tut))bgmPlay("match");   // 試合の BGM(クラブハウスの下に作る見本の試合では鳴らさない)
+  if(typeof bgmPlay==="function"&&(!meta||meta.career||meta.tut||meta.lm))bgmPlay("match");   // 試合の BGM(クラブハウスの下に作る見本の試合では鳴らさない)
   G.seed=seed>>>0;
   G.meta=meta||{ title:"KICK OFF", career:false };
   G.M=createMatch(homeDef||makeTeamDef("azr",false),awayDef||makeTeamDef("ros",true),G.seed,opts);
@@ -17996,7 +18076,7 @@ function startEvent(ev){
     const d=pso?pso[0]-pso[1]:H.score-A.score;
     // 試合の結果は結果の画面で出すので、ここは短い字幕だけ。数秒で結果へ(練習試合は次の試合へ)
     overlay("FULL TIME",'<span class="sc">'+H.score+' - '+A.score+'</span>'+(pso?'<small>PK '+pso[0]+' - '+pso[1]+'</small>':''),TUNING.play.capEnd,
-      ()=>{ if(G.meta.career)finishFixture(G.M); else if(G.meta.tut)tutMatchEnd(); else newMatch(null,null,G.seed+1); });   // 練習試合はクラブハウスへ(→docs/36)
+      ()=>{ if(G.meta.career)finishFixture(G.M); else if(G.meta.tut)tutMatchEnd(); else if(G.meta.lm)lmMatchEnd(G.M); else newMatch(null,null,G.seed+1); });   // レジェンドマッチ(→docs/44)   // 練習試合はクラブハウスへ(→docs/36)
     return;
   }
   if(!ev.from)return;                        // 知らない種類のイベントは読み飛ばす

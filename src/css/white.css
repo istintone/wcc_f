@@ -625,3 +625,12 @@ body.th-wl .paper .pp-scoop.done{border-color:#9aa0aa;color:#6b717c;font-style:n
 .kc .k-rc{position:absolute;left:6%;top:20%;z-index:4;font:900 italic 11px var(--f-num);letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#c8102e,#7a0a1b);
   padding:1px 5px;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transform:rotate(-8deg)}
 .kc.kc-s .k-rc{font-size:8px;padding:0 3px;border-width:1px}
+/* レジェンドマッチ(→docs/44): 招待状の札と、黒と金の対戦カード */
+body.th-wl #club .sec-tag.lm{background:linear-gradient(100deg,#0b0b0b,#2b2410 45%,#d4af37 75%);color:#f7e7a6}
+body.th-wl #club .lm-inv{border-left-color:#d4af37!important;background:linear-gradient(180deg,#fffdf4,#fff)}
+body.th-wl #club .lm-vs{margin:4px 0 8px;font-weight:800}
+body.th-wl #club .lm-vs b{font-family:var(--f-num);font-style:italic;letter-spacing:.14em;color:#fff;background:linear-gradient(100deg,#0b0b0b,#2b2410 50%,#a8841f);padding:1px 8px;margin-right:6px}
+body.th-wl #club .lm-vs small{color:#a8841f;font-family:var(--f-num)}
+#scene.lm{background:radial-gradient(120% 70% at 50% 0%,#2b2410 0,#0b0b0b 70%)!important}
+#scene.lm .vs-band{background:linear-gradient(100deg,#0b0b0b,#2b2410 40%,#d4af37 75%,#0b0b0b)!important;color:#f7e7a6!important}
+#scene.lm .vs-band b,#scene.lm .vs-band i,#scene.lm .vs-band em{color:#f7e7a6!important}

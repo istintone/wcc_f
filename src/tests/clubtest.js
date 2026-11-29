@@ -1137,5 +1137,22 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   E.playerTagsAfterMatch(S,{ kind:"friendly" },{ played:[], starters:[], goals:{}, rate:{}, win:false, lose:false, inj:[] },o,null);
   check("個人能力が ★4 に届くと「ライジングスター」(能力すべて +1)",(S.g.pl[id].tags||[]).some(t=>t.id==="rising"),o.join(" / "));
 }
+// レジェンドマッチ(→docs/44)
+{
+  console.log("\n■ レジェンドマッチ");
+  const S=E.newCareer(81), o=[];
+  E.lmOnTitle(S,"CONTI",o);
+  check("2大巨頭(CT・ICC)以外の優勝では招待状は届かない",!E.lmState(S).inv);
+  S.obSeed=true; E.lmOnTitle(S,"CT",o);
+  check("OB に会ったあとに CT を獲ると、招待状(伝説のチーム)",E.lmState(S).inv&&E.lmState(S).inv.team==="ACM",o.join(" / "));
+  const Z=E.lmState(S); Z.inv=null; Z.done=S.term; E.lmOnTitle(S,"ICC",o);
+  check("勝っても負けても、任期に1回まで",!Z.inv);
+  let n=0; for(let k=0;k<400;k++){ const T=E.newCareer(1000+k); T.played=k; E.lmOnTitle(T,"ICC",[]); if(E.lmState(T).inv)n++; }
+  check("OB に会っていなくても、まれに届く(400回で 20〜110回 = 約15%)",n>=20&&n<=110,n+"回");
+  const P=E.newCareer(82), got=E.lmPack(P,"ACM"), own=E.TEAMS.ACM.xi.concat(E.TEAMS.ACM.bench);
+  check("レジェンドパックは3枚。1枚目は勝った伝説のチームから(ALL-TIME LEGENDS)",got.length===3&&own.includes(got[0].id)&&got.every(g=>P.coll[g.id]>=1));
+  let a=0; for(let k=0;k<300;k++){ const Q=E.newCareer(2000+k); Q.term=k+1; for(const g of E.lmPack(Q,"ACM").slice(1))if(E.CARDS[g.id].rar==="A")a++; }
+  check("2枚目・3枚目は約30%でオールタイムレジェンド(600枚で 140〜230枚)",a>=140&&a<=230,a+"枚");
+}
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);
