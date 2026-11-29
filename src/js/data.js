@@ -300,7 +300,7 @@ const TUNING={
   //   rate  … 払い出しのレアリティの率(白 / 黒 / キラ / レジェンド)
   //   trait … 特徴(+/−)1つぶんの能力 / lowK … 低い能力(6以下)に格が乗る割合
   //   gradeBase/gradeK … 格を能力のずれに換算する: (格 − base) × K。相手の段(段4 ≒ +0.4 / 段5 ≒ +1.1)に揃える
-  pack:{ rate:{ W:0.60, B:0.30, K:0.085, L:0.015 }, oilK:2,   // oilK … オイルマネー(レアスポンサー)のときの金パック(K・L)の率の倍率(→docs/23)
+  pack:{ rate:{ W:0.598, B:0.30, K:0.085, L:0.015, A:0.002 }, oilK:2,   // A … オールタイムレジェンド(→docs/43。500枚に1枚) / oilK … オイルマネー(レアスポンサー)のときの金パック(K・L)の率の倍率(→docs/23)
     trait:1.5, lowK:0.5, gradeBase:1.4, gradeK:0.8,
     // 選手のブラッシュアップ(→docs/32 §32.8): 特徴は + / − 1つで traitU。格は平均 gradeMid を境に gradeK2 で広げ、
     // 上がる分は強い能力から gradeW の比で厚く乗せる(下がる分は均等)
@@ -901,7 +901,9 @@ for(const c of Object.values(CARDS))if(c.roles.some(r=>LR_ROLE[r]))c.roles=sided
  * 表示の差し替え層。実名パックや画像はここへ流し込む(→docs/01 §1.4)。
  * 本体には架空名だけを持ち、PACK は端末に読み込んだときだけ埋まる。
  */
-const PACK={ names:{}, teams:{}, images:{}, art:{} };   // art … 実在選手に似せた絵(カードid → { stand, play, goal }。→docs/41)
+const PACK={ names:{}, teams:{}, images:{}, art:{} };
+/** レアリティのクラス名。オールタイムレジェンド(A)はレジェンド(L)の見た目に黒と金を重ねる(→docs/43) */
+const rarCls=r=>r==="A"?"L r-A":(r||"B");   // art … 実在選手に似せた絵(カードid → { stand, play, goal }。→docs/41)
 const nameOf=card=>PACK.names[card.id]||card.name;
 const teamNameOf=t=>(PACK.teams[t.id]&&PACK.teams[t.id].name)||t.name;
 

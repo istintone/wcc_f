@@ -30,6 +30,10 @@ SIG_MAP = {
     "lisandro_martinez": "mcr04", "cubarsi": "cat03", "van_dyck": "msd03", "haland": "mcb10", "bellingham": "mdb08",
     "rodri": "mcb06", "courtois": "mdb01", "cucurella": "ldb05", "gvardiol": "mcb04", "mbappe": "mdb10", "olise": "mur08",
     "mastantuono": "mdb16", "cole_palmer": "ldb09", "yamal": "cat09", "timber": "nld02", "estevao": "ldb08", "wirtz": "msd09",
+    # オールタイムレジェンド: ACミラン 2004-05(tools/legends.local.txt。→docs/43)
+    "dida": "acm01", "cafu": "acm02", "nesta": "acm03", "stam": "acm04", "maldini": "acm05", "pirlo": "acm06", "gattuso": "acm07",
+    "seedorf": "acm08", "kaka": "acm09", "shevchenko": "acm10", "crespo": "acm11", "inzaghi": "acm12", "ambrosini": "acm13",
+    "rui_costa": "acm14", "kaladze": "acm15", "costacruta": "acm16",
 }
 
 

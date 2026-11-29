@@ -13,9 +13,10 @@ const RARITY={
   W:{ name:"白",         at:-9 },
   B:{ name:"黒",         at:1.6 },
   K:{ name:"キラ",       at:2.2 },
-  L:{ name:"レジェンド", at:2.8 }
+  L:{ name:"レジェンド", at:2.8 },
+  A:{ name:"オールタイムレジェンド", at:99 }   // 格では決まらない。伝説のチームのカードだけ(→docs/43)
 };
-const RAR_ORDER=["W","B","K","L"];
+const RAR_ORDER=["W","B","K","L","A"];
 const rarOf=r=>RAR_ORDER.slice().reverse().find(k=>r>=RARITY[k].at);
 /** 特徴の文字 → 能力 */
 const TRAIT_STAT={ o:"off", d:"def", t:"tec", p:"pow", s:"spd", a:"sta" };
@@ -59,6 +60,20 @@ const POOL=(()=>{
       links.push([a,b,clamp(Math.round(tier/2+rng()*1.2),1,3)]);
     }
     TEAMS[cid]={ id:cid, name, short, color, form, kp:ids[kp-1], xi, bench:ids.slice(11), links, tier, real:true };
+  });
+  // オールタイムレジェンド(→docs/43 C)。カードは ALL-TIME LEGENDS(A)。チームは legend の印(通常のリーグ・大会には入らない。課題13の相手)
+  if(typeof LEGEND_ROWS!=="undefined")for(const r of LEGEND_ROWS){
+    const [id,ci,no,name,roles,age,grade,traits,skill,nat,ani,ptype,kp,pers]=r, rl=roles.split("/"), g=GEN_ROLE[baseRole(rl[0])];
+    const ty=PTYPES[ptype]?ptype:ptypesOf(rl[0])[0], st=cardStats(ptypeSt(ty),grade,traits), LC=LEGEND_CLUBS[ci];
+    CARDS[id]=Object.assign({ id, no, name, pos:g.pos, roles:rl, skill, age, grade, ptype:ty, kp:STYLES[kp]?kp:null,
+      rar:"A", legend:true, season:LC[6]||"", pers:pers||null, club:LC[1], team:LC[0],
+      nat:nat||NAT_POOL[hashStr("nat:"+id)%NAT_POOL.length], ani:ani!=null?ani:hashStr("ani:"+id)%ANIMALS.length },st);
+    out.push(id);
+  }
+  if(typeof LEGEND_CLUBS!=="undefined")LEGEND_CLUBS.forEach((c,ci)=>{
+    const [cid,name,short,color,form,kp,season]=c, ids=LEGEND_ROWS.filter(r=>r[1]===ci).map(r=>r[0]), xi=ids.slice(0,11), links=[];
+    for(let k=0;k<xi.length;k++)for(let j=k+1;j<xi.length;j++)if((hashStr("lk:"+xi[k]+xi[j])%5)===0)links.push([xi[k],xi[j],3]);   // 伝説のチームは黄金の線が多い
+    TEAMS[cid]={ id:cid, name, short, color, form, kp:ids[kp-1], xi, bench:ids.slice(11), links, tier:5, real:true, legend:true, season };
   });
   return out;
 })();

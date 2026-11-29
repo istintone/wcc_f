@@ -313,7 +313,7 @@ function sceneAwards(list,go){
  * TUNING.pack.promo の割合で一段下の光り方から始まり、少しして本来の光り方へ「昇格」する。どちらになるかはたねで決まる */
 const OMEN_ORD=["W","B","K","L"];
 function sceneCard(id,isNew,go){
-  const c=CARDS[id], r=c.rar||"W", P=TUNING.pack, S=CL.S;
+  const c=CARDS[id], r=c.rar==="A"?"L":(c.rar||"W"), P=TUNING.pack, S=CL.S;   // オールタイムレジェンドの予兆はレジェンドと同じ金(→docs/43)
   const promo=r!=="W"&&(hashStr("om:"+id+":"+(S?S.term+":"+S.played:0))%1000)/1000<(P.promo[r]||0);
   const shown=promo?OMEN_ORD[OMEN_ORD.indexOf(r)-1]:r;
   // 本家と同じく、上の排出口からパックを引き出し(①)、パックを破って中身を見る(②)。予兆の光は引き出したパックの後ろで
@@ -322,7 +322,7 @@ function sceneCard(id,isNew,go){
     '<div class="pk-mouth top"><i></i></div>'+
     '<div class="pk-slot st0"><i class="pk-aura"></i>'+   // 金の放射(rays)はやめた。ゴールドパックが予兆の役目(→docs/14 §14.118)
       '<div class="pk-pack" data-sc="flip">'+
-        '<div class="pk-cardin r-'+r+'">'+k3dHtml(id,"kFlipPk").replace('data-act="none"','')+'</div>'+   // CARDS と同じ大きなカード(はじくと裏返る)
+        '<div class="pk-cardin r-'+rarCls(c.rar||r)+'">'+k3dHtml(id,"kFlipPk").replace('data-act="none"','')+'</div>'+   // CARDS と同じ大きなカード(はじくと裏返る)
         '<div class="pk-wrap"><div class="pk-top" style="clip-path:'+packClip("top")+'"></div>'+
           '<div class="pk-body" style="clip-path:'+packClip("body")+'">'+(typeof LOGO_IMG!=="undefined"?'<img class="pk-logo" src="'+LOGO_IMG.white+'" alt="WCC/F">':'<b>WCC/F</b>')+'<i></i><em class="pk-crimp"></em></div></div>'+
         '<i class="pk-slash"></i>'+   // レアの閃光(破れ目に沿って走る。→docs/14 §14.173)
@@ -382,7 +382,7 @@ function packStep(){
     if(K.r==="L"){ SC.el.classList.add("glow-L"); setTimeout(sndFanfare,350); setTimeout(()=>sndShimmer(true),500); }
     else if(K.r==="K"){ SC.el.classList.add("glow-K"); setTimeout(()=>sndShimmer(false),350); }
     else setTimeout(()=>sndUi("ok"),300);
-    msg.innerHTML='<b class="rar r-'+K.r+'">'+RAR_TAG[K.r]+'</b>'+(K.isNew?' <b class="new">NEW</b>':'')+
+    msg.innerHTML='<b class="rar r-'+rarCls(K.c.rar||K.r)+'">'+RAR_TAG[K.c.rar||K.r]+'</b>'+(K.isNew?' <b class="new">NEW</b>':'')+
       '<br><span>'+nameOf(K.c)+' ・ '+clubOfCard(K.c)+'</span>';
     // 監督室へは、下の「TOUCH HERE」の周りを押したときだけ(カードをつまんで引っ張っても戻らない。→docs/14 §14.118・§14.172)
     const go=document.createElement("button"); go.className="pk-go"; go.dataset.sc="cardgo"; go.innerHTML="<small>TOUCH HERE</small>";
@@ -447,7 +447,7 @@ function cutIn(c,side,ms,fn){
   const old=document.querySelector(".cutin"); if(old)old.remove();
   const sk=c.skill?SKILLS[c.skill]:null, mv=R.mv?RARE_MOVES[R.mv]:null, img=typeof artSrc==="function"?artSrc(c,"play"):null;
   const el=document.createElement("div");
-  el.className="cutin r-"+c.rar+(side==="A"?" opp":"");
+  el.className="cutin r-"+rarCls(c.rar)+(side==="A"?" opp":"");
   el.innerHTML='<div class="ci-band"><i class="ci-line"></i>'+(img?'<img src="'+img+'" alt="">':'')+
     '<div class="ci-tx"><small>'+(side==="A"?"相手の ":"")+'RARE KP ・ ★5</small><b>'+R.name+'</b>'+
     '<i>'+nameOf(c)+(sk?' ・ '+sk.label+'の極み':'')+'</i>'+(mv?'<em>技: '+mv.label+'</em>':'')+'</div></div>';

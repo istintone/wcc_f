@@ -406,7 +406,7 @@ function sqTokenHtml(id,i,on,o){
   if(on){ const l=S.layout[id], p=sqPos(l[0],l[1]); rl=sqRole(id,i,l[0],l[1]);
     pos=' style="left:'+p.l.toFixed(2)+'%;top:'+p.t.toFixed(2)+'%;--cc:'+col+'"'; }
   else pos=' style="--cc:'+col+'"';
-  return (o?'<button':'<div')+' class="sqc '+c.pos.toLowerCase()+' r-'+(c.rar||"B")+(!o&&CL.sqSel===id?' sel':'')+(on?'':' bn')+(S.kp===id&&on?' kp':'')+
+  return (o?'<button':'<div')+' class="sqc '+c.pos.toLowerCase()+' r-'+rarCls(c.rar||"B")+(!o&&CL.sqSel===id?' sel':'')+(on?'':' bn')+(S.kp===id&&on?' kp':'')+
     // 疲れているほど暗く(3段。→docs/14 §14.57)
     (g&&g.fat>=TUNING.grow.int.tiredSign?' tired t'+(3-batteryOf(g)):'')+(o?' cmx'+(o.hi?' on':'')+(o.sign?' hsg':'')+(g&&g.mot===0?' inj':''):'')+'"'+(o?' data-act="'+(o.act||"pick")+'"':'')+' data-id="'+id+'" data-i="'+i+'"'+pos+'>'+
     // ヘッダは「背番号.ポジション」、本体はカードの数値と選手名(盤面はどの画面も同じ並び。→docs/14 §14.189)
@@ -490,7 +490,7 @@ function sqDetailHtml(){
       (on?'<i class="sr-stamp pr-role '+c.pos.toLowerCase()+' '+rl.cls+'">'+rl.role+' '+rl.mark+'</i>':'<i class="sr-stamp pr-role">SUB</i>')+'</header>'+
     '<dl class="sr-meta"><dt>選手</dt><dd><b class="pr-no">'+c.no+'</b><b>'+nameOf(c)+'</b></dd>'+
       '<dt>所属・年齢</dt><dd>'+clubOfCard(c)+' ・ '+c.age+'歳 ・ '+natTxt(c)+'</dd>'+
-      '<dt>カード</dt><dd>'+RAR_TAG[c.rar||"B"]+' '+CARD_SEASON+' ・ '+cardNoOf(c)+' ・ 持っている枚数 '+(S.coll[id]||0)+'</dd></dl>'+
+      '<dt>カード</dt><dd>'+RAR_TAG[c.rar||"B"]+' '+(c.season||CARD_SEASON)+' ・ '+cardNoOf(c)+' ・ 持っている枚数 '+(S.coll[id]||0)+'</dd></dl>'+
     no(["SPEC","INFORMATION"])+
     '<div class="pr-card"><div class="pr-front">'+cardHtml(id,"s")+'</div><div class="pr-map">'+aptMapSvg(cc)+'<small>'+c.roles.join(" / ")+'</small></div>'+
     '<table class="pr-st">'+STATS.map(stRow).join("")+'<tr class="tot"><th>合計</th><td></td><td class="v">'+Math.round(STATS.reduce((a,k)=>a+c[k],0))+
@@ -828,11 +828,11 @@ const artSrc=(c,kind)=>{ const a=c&&typeof PACK!=="undefined"&&PACK.art&&PACK.ar
 /** カードのクラブ(エンブレムを描くため) */
 const cardTeam=c=>c.team&&TEAMS[c.team]?TEAMS[c.team]:c.id[0]==="h"?TEAMS.azr:c.id[0]==="a"?TEAMS.ros:null;
 // レアリティの呼び方(→docs/08 §8.10): 白 = REGULAR / 黒 = SPECIAL / キラ = WORLD CLASS / レジェンド = LEGENDS
-const RAR_TAG={ W:"REGULAR", B:"SPECIAL", K:"WORLD CLASS", L:"LEGENDS" };
+const RAR_TAG={ W:"REGULAR", B:"SPECIAL", K:"WORLD CLASS", L:"LEGENDS", A:"ALL-TIME LEGENDS" };
 /** カードのシーズン(活躍した年。カテゴリの後ろに付ける。→docs/14 §14.117)。シーズンを足すときはここから */
 const CARD_SEASON="25-26";
 /** レアカードの刻印: WC / LE + メインポジション */
-const EMB_PRE={ K:"WC", L:"LE" }, EMB_POS={ GK:"GOALKEEPER", DF:"DEFENDER", MF:"MIDFIELDER", FW:"FORWARD" };
+const EMB_PRE={ K:"WC", L:"LE", A:"AL" }, EMB_POS={ GK:"GOALKEEPER", DF:"DEFENDER", MF:"MIDFIELDER", FW:"FORWARD" };
 /** カードのクラブの色(実在クラブ・アズーロFC) */
 const cardColor=c=>(c.team&&TEAMS[c.team]?TEAMS[c.team].color:c.id&&c.id[0]==="h"?TEAMS.azr.color:"#888");
 /**
@@ -844,11 +844,11 @@ function cardHtml(id,size,extra){
   const c=CARDS[id], r=c.rar||"B", st=styleOfCard(c), sk=c.skill?SKILLS[c.skill]:null;
   const top=STATS.slice().sort((a,b)=>c[b]-c[a]).slice(0,3);
   const n=CL.S&&CL.S.coll[id]||0;
-  return '<div class="kc r-'+r+' kc-'+size+(extra||"")+'" data-act="card" data-id="'+id+'" style="--tc:'+cardColor(c)+'">'+
+  return '<div class="kc r-'+rarCls(r)+' kc-'+size+(extra||"")+'" data-act="card" data-id="'+id+'" style="--tc:'+cardColor(c)+'">'+
     '<i class="k-band"></i>'+(EMB_PRE[r]?'<i class="k-emb2" data-t="'+EMB_PRE[r]+' '+(EMB_POS[c.pos]||c.pos)+'">'+EMB_PRE[r]+' '+(EMB_POS[c.pos]||c.pos)+'</i>':'')+'<div class="k-art">'+(artSrc(c,"play")?'<img class="k-img" src="'+artSrc(c,"play")+'" alt="">':poseSvg(c))+'</div>'+
     (cardTeam(c)?'<i class="k-emb">'+emblemSvg(cardTeam(c),size==="m"?22:13)+'</i>':'')+
     '<div class="k-top"><b class="k-no">'+statTotal(c)+'</b><i class="k-pos '+c.pos.toLowerCase()+'">'+c.pos+'</i></div>'+
-    '<div class="k-rar">'+RAR_TAG[r]+' '+CARD_SEASON+'</div>'+
+    '<div class="k-rar">'+RAR_TAG[r]+' '+(c.season||CARD_SEASON)+'</div>'+
     '<div class="k-name"><b>'+nameOf(c)+'</b><small>'+clubOfCard(c)+'<em class="k-num">'+c.no+'</em></small></div>'+
     '<i class="k-cno">'+cardNoOf(c)+'</i>'+
     // WORLD CLASS・LEGENDS: メタリックの輝き(一覧ではゆっくり流れ、大きく開くと指に合わせて動く。→docs/14 §14.114)
@@ -943,7 +943,7 @@ function kBackHtml(id){
   const S=CL.S, c0=CARDS[id], g=S.g.pl[id], c=g?growCard(S,c0):c0, r=c0.rar||"B";
   const sk=c0.skill?SKILLS[c0.skill]:null, st=styleOfCard(c0), RK=rareOfCard(c0), tot=Math.round(STATS.reduce((a,k)=>a+c[k],0));
   const bar=k=>'<div class="kb-st"><i>'+STAT_LABEL[k]+'</i><em><u style="width:'+(c[k]/STAT_MAX*100).toFixed(0)+'%"></u></em><b>'+Math.round(c[k])+'</b></div>';
-  return '<div class="kb r-'+r+'" style="--tc:'+cardColor(c0)+'">'+
+  return '<div class="kb r-'+rarCls(r)+'" style="--tc:'+cardColor(c0)+'">'+
     '<div class="kb-head"><b class="kb-no">'+c0.no+'</b><div class="kb-nm"><b>'+nameOf(c0)+'</b><small>'+clubOfCard(c0)+(c0.age?' ・ '+c0.age+'歳':'')+' ・ '+natTxt(c0)+'</small></div>'+
       '<i class="kb-pos '+c0.pos.toLowerCase()+'">'+c0.pos+'</i></div>'+
     '<div class="kb-mid"><div class="kb-map">'+aptMapSvg(c)+'<small>'+c0.roles.join(" / ")+'</small></div>'+
@@ -954,7 +954,7 @@ function kBackHtml(id){
       (()=>{ const ps=S.persSeen&&S.persSeen[id], an=S.aniSeen&&S.aniSeen[id]&&aniTxt(c0);   // 性格は★突破の成功、動物は HOME で選手がほのめかすと分かる(→docs/24 G3・docs/14 §14.183)
         return ps||an?'<p>'+(ps?'<b>性格</b>'+PERS_LABEL[persOf(id)]:'')+(an?'<b class="kb-ani'+(ps?'':' first')+'">動物</b>'+an:'')+'</p>':''; })()+
       '<p class="kb-roles"><b>CAP</b>'+CAP_MARK[capApt(c0)]+(()=>{ const k=kickGrades(c0); return '<b>PK</b>'+k.pk+'<b>FK</b>'+k.fk+'<b>CK</b>'+k.ck; })()+'</p></div>'+   // 育成の★は SQUAD で見せる
-    '<div class="kb-foot"><b>'+RAR_TAG[r]+' '+CARD_SEASON+'</b><span>'+cardNoOf(c0)+'</span><span>×'+(S.coll[id]||0)+(dupOf(S,id)?' ・ 経験 +'+Math.round(TUNING.grow.dup.indK*dupOf(S,id)*100)+'%':'')+'</span></div>'+
+    '<div class="kb-foot"><b>'+RAR_TAG[r]+' '+(c0.season||CARD_SEASON)+'</b><span>'+cardNoOf(c0)+'</span><span>×'+(S.coll[id]||0)+(dupOf(S,id)?' ・ 経験 +'+Math.round(TUNING.grow.dup.indK*dupOf(S,id)*100)+'%':'')+'</span></div>'+
     '<i class="k-glare"></i></div>';
 }
 /** 長押しのボタン(→docs/14 §14.124): 押している間ゲージが満ち、HOLD_MS 押し続けたら data-hold の動き(クリックと同じ)をする。離すと戻る */

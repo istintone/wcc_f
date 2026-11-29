@@ -735,7 +735,7 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   for(const id of P){ const c=E.CARDS[id];
     if(!E.SKILLS[c.skill]||!E.RARITY[c.rar]||!(c.age>=18)||!c.club)ok=false;
     for(const k of E.STATS)if(!(c[k]>=1&&c[k]<=20))ok=false; }
-  check("一覧は 実在16クラブ × 16人 = 256枚。どのカードもスキル・レアリティ・年齢・クラブを持つ",P.length===256&&ok);
+  check("一覧は 実在16クラブ × 16人 = 256枚 + オールタイムレジェンド(→docs/43)。どのカードもスキル・レアリティ・年齢・クラブを持つ",P.length===256+(E.LEGEND_ROWS||[]).length&&ok,P.length+"枚");
   check("本体の名前は偽名だけ(実名パックを読んでいない状態では PACK が空)",Object.keys(E.PACK.names).length===0);
   { const byTier=t=>E.REAL_IDS.filter(id=>E.TEAMS[id].tier===t).length;
     check("実在クラブは相手として登場する(段5 8クラブ / 段4 8クラブ)",byTier(5)===8&&byTier(4)===8&&
@@ -1114,6 +1114,15 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("熱血漢はキャプテンに向く",E.capApt(E.CARDS[hot])>=E.capApt(base)&&E.capApt(E.CARDS[hot])>0);
   const sens=Object.keys(E.CARDS).find(id=>E.persIdOf(id)==="sens"), cool=Object.keys(E.CARDS).find(id=>E.persIdOf(id)==="cool");
   check("繊細は調子が上下しやすく、クールは落ちにくい",E.persK(sens,"motDown")>1&&E.persK(cool,"motDown")<1,E.persK(sens,"motDown")+" / "+E.persK(cool,"motDown"));
+}
+// オールタイムレジェンド(→docs/43)
+{
+  console.log("\n■ オールタイムレジェンド");
+  const T=E.TEAMS.ACM, W=E.worldOf(E.newCareer(3));
+  check("伝説のチーム(ACミラン 2004-05)は16人で、世界のリーグ・大会には入らない",!!T&&T.legend&&T.xi.length===11&&T.bench.length===5&&!W.clubs.includes("ACM"));
+  check("伝説のカードはすべて ALL-TIME LEGENDS(A)",T.xi.concat(T.bench).every(id=>E.CARDS[id].rar==="A"&&E.CARDS[id].season==="04-05"));
+  const S=E.newCareer(9); let a=0; for(let k=0;k<5000;k++){ S.played=k; if(E.CARDS[E.drawCard(S)].rar==="A")a++; }
+  check("オールタイムレジェンドはめったに出ない(5000枚で 3〜25枚)",a>=3&&a<=25,a+"枚");
 }
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);

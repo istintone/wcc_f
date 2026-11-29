@@ -93,7 +93,7 @@ function cardBackHtml(c,x){
   x=x||{};
   const sk=c.skill?SKILLS[c.skill]:null, st=styleOfCard(c), R=typeof rareOfCard==="function"?rareOfCard(c):null;
   const bar=k=>{ const v=c[k], w=v/STAT_MAX*100; return '<div class="cb-st"><i>'+STAT_LABEL[k]+'</i><em><u style="width:'+w.toFixed(0)+'%"></u></em><b>'+(Math.round(v*10)/10)+'</b></div>'; };
-  return '<div class="cardback r-'+(c.rar||"B")+'">'+
+  return '<div class="cardback r-'+rarCls(c.rar||"B")+'">'+
     '<div class="cb-head"><b class="cb-no">'+c.no+'</b><div><b>'+nameOf(c)+'</b><small>'+(typeof cardNoOf==="function"?cardNoOf(c)+' ・ ':'')+(typeof clubOfCard==="function"?clubOfCard(c):'')+(c.age?' ・ '+c.age+'歳':'')+'</small></div>'+
       '<span class="cb-pos '+c.pos.toLowerCase()+'">'+c.pos+'</span></div>'+
     '<div class="cb-body'+(x.front?' wf':'')+'">'+(x.front?'<div class="cb-front">'+x.front+'</div>':'')+'<div class="cb-map">'+aptMapSvg(c)+'<small>'+c.roles.join(" / ")+'</small></div>'+

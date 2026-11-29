@@ -1,7 +1,8 @@
-/* 生成物。手で編集しない。 python tools/gen_cards.py が tools/squads.local.txt から書き出す。
+/* 生成物。手で編集しない。 python tools/gen_cards.py が tools/squads.local.txt と tools/legends.local.txt から書き出す。
    実在クラブの選手(→docs/06)。**名前は偽名**。実名は packs/real.local.json(Git管理外)。
    REAL_CLUBS: [id, 偽名クラブ, 略称, 色, 陣形, KPの並び位置(1〜16)]
    REAL_ROWS : [カードid, クラブの番号, 背番号, 偽名, 役割, 年齢, 格, 特徴, スキル, 国籍, 動物, 型, KPの型, 性格]
+   LEGEND_CLUBS: [id, 偽名クラブ, 略称, 色, 陣形, KPの並び位置, シーズン] / LEGEND_ROWS: REAL_ROWS と同じ形(オールタイムレジェンド。→docs/43)
      動物は生年月日から出した番号(→data.js の ANIMALS)。生年月日そのものは本体に載せない
      並びは陣形の枠の順に先発11人 → 控え5人。能力は型のひな形 + 格 + 特徴から pool.js が作る(→docs/32) */
 const REAL_CLUBS=[
@@ -279,4 +280,25 @@ const REAL_ROWS=[
   ["dog14",15,7,"J.ベリフガシス","CMF/OMF",21,1.3,"a++","gegen","ENG",0,"cm_b2b","K19","ambit"],
   ["dog15",15,10,"J.ブズコト","OMF",30,1.5,"t++","chance","GER",1,"om_10","K07",""],
   ["dog16",15,14,"M.バヌペー","CF/LWG",24,1.4,"o++s+","runner","GER",2,"cf_speed","K03",""]
+];
+const LEGEND_CLUBS=[
+  ["ACM","ミラノ・ロッソネリ","ACM","#c8102e","4-4-2ダイヤ",9,"04-05"]
+];
+const LEGEND_ROWS=[
+  ["acm01",0,1,"ユーダ","GK",31,2.6,"d++p+t-","pkstop","BRA",2,"gk_stop","","cool"],
+  ["acm02",0,2,"プガー","RSB",34,2.7,"s++a++o+","allout","BRA",8,"sb_atk","","cheer"],
+  ["acm03",0,13,"A.ネノタ","CB",29,2.9,"d+++t++","cover","ITA",8,"cb_cover","","cool"],
+  ["acm04",0,31,"J.カタド","CB",32,2.6,"p+++d++s-","stopper","NED",11,"cb_stop","","craft"],
+  ["acm05",0,3,"P.マテクィーニ","LSB/CB",36,3.0,"d+++t++","leader","ITA",5,"sb_def","","leader"],
+  ["acm06",0,21,"A.ゲルロ","DMF/CMF",26,3.0,"t+++o+p-","longp","ITA",0,"dm_regista","","mypace"],
+  ["acm07",0,8,"G.ムットゥーシ","CMF/DMF",27,2.5,"d++a++t-","hunt","ITA",9,"dm_destroy","","hot"],
+  ["acm08",0,20,"C.セードベリ","CMF/OMF",29,2.6,"t++o+p+","middle","NED",9,"cm_b2b","","ambit"],
+  ["acm09",0,22,"セカ","OMF/CMF",23,3.1,"o++s++t++","drib","BRA",1,"om_shadow","","praise"],
+  ["acm10",0,7,"A.シェテチェヒコ","CF",28,3.2,"o+++s+","hunter","UKR",10,"cf_poach","","craft"],
+  ["acm11",0,11,"H.レレモポ","CF",29,2.7,"o++p+","area","ARG",2,"cf_poach","","compet"],
+  ["acm12",0,9,"F.メンメーギ","CF/ST",31,2.6,"o+++p--","jackal","ITA",3,"cf_poach","","compet"],
+  ["acm13",0,23,"M.アスブロジーヌ","CMF/DMF",27,2.0,"d++p+","dynamo","ITA",1,"cm_runner","","craft"],
+  ["acm14",0,10,"R.コタゴ","OMF",33,2.4,"t+++o+s-","fanta","POR",9,"om_10","","sens"],
+  ["acm15",0,4,"K.ベラーボ","CB/LSB",27,2.0,"d++p+","stopper","GEO",10,"cb_stop","","compet"],
+  ["acm16",0,5,"A.コスタクゲタ","CB",39,2.0,"d++t+s-","cover","ITA",3,"cb_cover","","leader"]
 ];

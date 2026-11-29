@@ -613,3 +613,11 @@ body.th-wl .paper .pp-scoop.on{border-color:#c9a227;color:#7a5a10;font-style:nor
 body.th-wl .paper .pp-scoop.done{border-color:#9aa0aa;color:#6b717c;font-style:normal;font-family:inherit;font-size:10px}
 @keyframes scoopPulse{50%{box-shadow:0 0 0 3px rgba(200,16,46,.18)}}
 @media (prefers-reduced-motion:reduce){body.th-wl .paper button.pp-scoop{animation:none}}
+/* オールタイムレジェンド(→docs/43): レジェンドの金の上に、黒と金の縁と、ゆっくり走る光 */
+.kc.r-A,.kb.r-A,.cardback.r-A{box-shadow:0 0 0 2px #0b0b0b,0 0 0 4px #d4af37,0 6px 18px rgba(0,0,0,.45)!important}
+.kc.r-A .k-rar,.kb.r-A .kb-foot b{background:linear-gradient(100deg,#0b0b0b,#2b2410 45%,#d4af37 70%,#0b0b0b)!important;color:#f7e7a6!important;letter-spacing:.08em}
+.kc.r-A::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,240,180,.35) 45%,transparent 60%);
+  background-size:250% 100%;animation:alSheen 3.6s linear infinite}
+@keyframes alSheen{from{background-position:120% 0}to{background-position:-120% 0}}
+.rar.r-A{color:#f7e7a6!important;background:linear-gradient(100deg,#0b0b0b,#2b2410 45%,#d4af37 70%,#0b0b0b)!important;padding:0 8px}
+@media (prefers-reduced-motion:reduce){.kc.r-A::after{animation:none}}

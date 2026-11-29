@@ -4913,6 +4913,14 @@ body.th-wl .paper .pp-scoop.on{border-color:#c9a227;color:#7a5a10;font-style:nor
 body.th-wl .paper .pp-scoop.done{border-color:#9aa0aa;color:#6b717c;font-style:normal;font-family:inherit;font-size:10px}
 @keyframes scoopPulse{50%{box-shadow:0 0 0 3px rgba(200,16,46,.18)}}
 @media (prefers-reduced-motion:reduce){body.th-wl .paper button.pp-scoop{animation:none}}
+/* オールタイムレジェンド(→docs/43): レジェンドの金の上に、黒と金の縁と、ゆっくり走る光 */
+.kc.r-A,.kb.r-A,.cardback.r-A{box-shadow:0 0 0 2px #0b0b0b,0 0 0 4px #d4af37,0 6px 18px rgba(0,0,0,.45)!important}
+.kc.r-A .k-rar,.kb.r-A .kb-foot b{background:linear-gradient(100deg,#0b0b0b,#2b2410 45%,#d4af37 70%,#0b0b0b)!important;color:#f7e7a6!important;letter-spacing:.08em}
+.kc.r-A::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,240,180,.35) 45%,transparent 60%);
+  background-size:250% 100%;animation:alSheen 3.6s linear infinite}
+@keyframes alSheen{from{background-position:120% 0}to{background-position:-120% 0}}
+.rar.r-A{color:#f7e7a6!important;background:linear-gradient(100deg,#0b0b0b,#2b2410 45%,#d4af37 70%,#0b0b0b)!important;padding:0 8px}
+@media (prefers-reduced-motion:reduce){.kc.r-A::after{animation:none}}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -5273,7 +5281,7 @@ const TUNING={
   //   rate  … 払い出しのレアリティの率(白 / 黒 / キラ / レジェンド)
   //   trait … 特徴(+/−)1つぶんの能力 / lowK … 低い能力(6以下)に格が乗る割合
   //   gradeBase/gradeK … 格を能力のずれに換算する: (格 − base) × K。相手の段(段4 ≒ +0.4 / 段5 ≒ +1.1)に揃える
-  pack:{ rate:{ W:0.60, B:0.30, K:0.085, L:0.015 }, oilK:2,   // oilK … オイルマネー(レアスポンサー)のときの金パック(K・L)の率の倍率(→docs/23)
+  pack:{ rate:{ W:0.598, B:0.30, K:0.085, L:0.015, A:0.002 }, oilK:2,   // A … オールタイムレジェンド(→docs/43。500枚に1枚) / oilK … オイルマネー(レアスポンサー)のときの金パック(K・L)の率の倍率(→docs/23)
     trait:1.5, lowK:0.5, gradeBase:1.4, gradeK:0.8,
     // 選手のブラッシュアップ(→docs/32 §32.8): 特徴は + / − 1つで traitU。格は平均 gradeMid を境に gradeK2 で広げ、
     // 上がる分は強い能力から gradeW の比で厚く乗せる(下がる分は均等)
@@ -5874,7 +5882,9 @@ for(const c of Object.values(CARDS))if(c.roles.some(r=>LR_ROLE[r]))c.roles=sided
  * 表示の差し替え層。実名パックや画像はここへ流し込む(→docs/01 §1.4)。
  * 本体には架空名だけを持ち、PACK は端末に読み込んだときだけ埋まる。
  */
-const PACK={ names:{}, teams:{}, images:{}, art:{} };   // art … 実在選手に似せた絵(カードid → { stand, play, goal }。→docs/41)
+const PACK={ names:{}, teams:{}, images:{}, art:{} };
+/** レアリティのクラス名。オールタイムレジェンド(A)はレジェンド(L)の見た目に黒と金を重ねる(→docs/43) */
+const rarCls=r=>r==="A"?"L r-A":(r||"B");   // art … 実在選手に似せた絵(カードid → { stand, play, goal }。→docs/41)
 const nameOf=card=>PACK.names[card.id]||card.name;
 const teamNameOf=t=>(PACK.teams[t.id]&&PACK.teams[t.id].name)||t.name;
 
@@ -6279,10 +6289,11 @@ const TRAIN_SP=[
   { name:"非公開練習", slot:"any", eff:{ link:2, sp:2, set:3 }, up:"ODRCSP", down:"" }
 ];
 
-/* 生成物。手で編集しない。 python tools/gen_cards.py が tools/squads.local.txt から書き出す。
+/* 生成物。手で編集しない。 python tools/gen_cards.py が tools/squads.local.txt と tools/legends.local.txt から書き出す。
    実在クラブの選手(→docs/06)。**名前は偽名**。実名は packs/real.local.json(Git管理外)。
    REAL_CLUBS: [id, 偽名クラブ, 略称, 色, 陣形, KPの並び位置(1〜16)]
    REAL_ROWS : [カードid, クラブの番号, 背番号, 偽名, 役割, 年齢, 格, 特徴, スキル, 国籍, 動物, 型, KPの型, 性格]
+   LEGEND_CLUBS: [id, 偽名クラブ, 略称, 色, 陣形, KPの並び位置, シーズン] / LEGEND_ROWS: REAL_ROWS と同じ形(オールタイムレジェンド。→docs/43)
      動物は生年月日から出した番号(→data.js の ANIMALS)。生年月日そのものは本体に載せない
      並びは陣形の枠の順に先発11人 → 控え5人。能力は型のひな形 + 格 + 特徴から pool.js が作る(→docs/32) */
 const REAL_CLUBS=[
@@ -6560,6 +6571,27 @@ const REAL_ROWS=[
   ["dog14",15,7,"J.ベリフガシス","CMF/OMF",21,1.3,"a++","gegen","ENG",0,"cm_b2b","K19","ambit"],
   ["dog15",15,10,"J.ブズコト","OMF",30,1.5,"t++","chance","GER",1,"om_10","K07",""],
   ["dog16",15,14,"M.バヌペー","CF/LWG",24,1.4,"o++s+","runner","GER",2,"cf_speed","K03",""]
+];
+const LEGEND_CLUBS=[
+  ["ACM","ミラノ・ロッソネリ","ACM","#c8102e","4-4-2ダイヤ",9,"04-05"]
+];
+const LEGEND_ROWS=[
+  ["acm01",0,1,"ユーダ","GK",31,2.6,"d++p+t-","pkstop","BRA",2,"gk_stop","","cool"],
+  ["acm02",0,2,"プガー","RSB",34,2.7,"s++a++o+","allout","BRA",8,"sb_atk","","cheer"],
+  ["acm03",0,13,"A.ネノタ","CB",29,2.9,"d+++t++","cover","ITA",8,"cb_cover","","cool"],
+  ["acm04",0,31,"J.カタド","CB",32,2.6,"p+++d++s-","stopper","NED",11,"cb_stop","","craft"],
+  ["acm05",0,3,"P.マテクィーニ","LSB/CB",36,3.0,"d+++t++","leader","ITA",5,"sb_def","","leader"],
+  ["acm06",0,21,"A.ゲルロ","DMF/CMF",26,3.0,"t+++o+p-","longp","ITA",0,"dm_regista","","mypace"],
+  ["acm07",0,8,"G.ムットゥーシ","CMF/DMF",27,2.5,"d++a++t-","hunt","ITA",9,"dm_destroy","","hot"],
+  ["acm08",0,20,"C.セードベリ","CMF/OMF",29,2.6,"t++o+p+","middle","NED",9,"cm_b2b","","ambit"],
+  ["acm09",0,22,"セカ","OMF/CMF",23,3.1,"o++s++t++","drib","BRA",1,"om_shadow","","praise"],
+  ["acm10",0,7,"A.シェテチェヒコ","CF",28,3.2,"o+++s+","hunter","UKR",10,"cf_poach","","craft"],
+  ["acm11",0,11,"H.レレモポ","CF",29,2.7,"o++p+","area","ARG",2,"cf_poach","","compet"],
+  ["acm12",0,9,"F.メンメーギ","CF/ST",31,2.6,"o+++p--","jackal","ITA",3,"cf_poach","","compet"],
+  ["acm13",0,23,"M.アスブロジーヌ","CMF/DMF",27,2.0,"d++p+","dynamo","ITA",1,"cm_runner","","craft"],
+  ["acm14",0,10,"R.コタゴ","OMF",33,2.4,"t+++o+s-","fanta","POR",9,"om_10","","sens"],
+  ["acm15",0,4,"K.ベラーボ","CB/LSB",27,2.0,"d++p+","stopper","GEO",10,"cb_stop","","compet"],
+  ["acm16",0,5,"A.コスタクゲタ","CB",39,2.0,"d++t+s-","cover","ITA",3,"cb_cover","","leader"]
 ];
 
 /* 生成物。手で編集しない。 python tools/gen_rarekp.py が tools/rarekp_source.txt から書き出す(→docs/11)。
@@ -9128,9 +9160,10 @@ const RARITY={
   W:{ name:"白",         at:-9 },
   B:{ name:"黒",         at:1.6 },
   K:{ name:"キラ",       at:2.2 },
-  L:{ name:"レジェンド", at:2.8 }
+  L:{ name:"レジェンド", at:2.8 },
+  A:{ name:"オールタイムレジェンド", at:99 }   // 格では決まらない。伝説のチームのカードだけ(→docs/43)
 };
-const RAR_ORDER=["W","B","K","L"];
+const RAR_ORDER=["W","B","K","L","A"];
 const rarOf=r=>RAR_ORDER.slice().reverse().find(k=>r>=RARITY[k].at);
 /** 特徴の文字 → 能力 */
 const TRAIT_STAT={ o:"off", d:"def", t:"tec", p:"pow", s:"spd", a:"sta" };
@@ -9174,6 +9207,20 @@ const POOL=(()=>{
       links.push([a,b,clamp(Math.round(tier/2+rng()*1.2),1,3)]);
     }
     TEAMS[cid]={ id:cid, name, short, color, form, kp:ids[kp-1], xi, bench:ids.slice(11), links, tier, real:true };
+  });
+  // オールタイムレジェンド(→docs/43 C)。カードは ALL-TIME LEGENDS(A)。チームは legend の印(通常のリーグ・大会には入らない。課題13の相手)
+  if(typeof LEGEND_ROWS!=="undefined")for(const r of LEGEND_ROWS){
+    const [id,ci,no,name,roles,age,grade,traits,skill,nat,ani,ptype,kp,pers]=r, rl=roles.split("/"), g=GEN_ROLE[baseRole(rl[0])];
+    const ty=PTYPES[ptype]?ptype:ptypesOf(rl[0])[0], st=cardStats(ptypeSt(ty),grade,traits), LC=LEGEND_CLUBS[ci];
+    CARDS[id]=Object.assign({ id, no, name, pos:g.pos, roles:rl, skill, age, grade, ptype:ty, kp:STYLES[kp]?kp:null,
+      rar:"A", legend:true, season:LC[6]||"", pers:pers||null, club:LC[1], team:LC[0],
+      nat:nat||NAT_POOL[hashStr("nat:"+id)%NAT_POOL.length], ani:ani!=null?ani:hashStr("ani:"+id)%ANIMALS.length },st);
+    out.push(id);
+  }
+  if(typeof LEGEND_CLUBS!=="undefined")LEGEND_CLUBS.forEach((c,ci)=>{
+    const [cid,name,short,color,form,kp,season]=c, ids=LEGEND_ROWS.filter(r=>r[1]===ci).map(r=>r[0]), xi=ids.slice(0,11), links=[];
+    for(let k=0;k<xi.length;k++)for(let j=k+1;j<xi.length;j++)if((hashStr("lk:"+xi[k]+xi[j])%5)===0)links.push([xi[k],xi[j],3]);   // 伝説のチームは黄金の線が多い
+    TEAMS[cid]={ id:cid, name, short, color, form, kp:ids[kp-1], xi, bench:ids.slice(11), links, tier:5, real:true, legend:true, season };
   });
   return out;
 })();
@@ -13218,7 +13265,7 @@ function cardBackHtml(c,x){
   x=x||{};
   const sk=c.skill?SKILLS[c.skill]:null, st=styleOfCard(c), R=typeof rareOfCard==="function"?rareOfCard(c):null;
   const bar=k=>{ const v=c[k], w=v/STAT_MAX*100; return '<div class="cb-st"><i>'+STAT_LABEL[k]+'</i><em><u style="width:'+w.toFixed(0)+'%"></u></em><b>'+(Math.round(v*10)/10)+'</b></div>'; };
-  return '<div class="cardback r-'+(c.rar||"B")+'">'+
+  return '<div class="cardback r-'+rarCls(c.rar||"B")+'">'+
     '<div class="cb-head"><b class="cb-no">'+c.no+'</b><div><b>'+nameOf(c)+'</b><small>'+(typeof cardNoOf==="function"?cardNoOf(c)+' ・ ':'')+(typeof clubOfCard==="function"?clubOfCard(c):'')+(c.age?' ・ '+c.age+'歳':'')+'</small></div>'+
       '<span class="cb-pos '+c.pos.toLowerCase()+'">'+c.pos+'</span></div>'+
     '<div class="cb-body'+(x.front?' wf':'')+'">'+(x.front?'<div class="cb-front">'+x.front+'</div>':'')+'<div class="cb-map">'+aptMapSvg(c)+'<small>'+c.roles.join(" / ")+'</small></div>'+
@@ -14503,7 +14550,7 @@ function sqTokenHtml(id,i,on,o){
   if(on){ const l=S.layout[id], p=sqPos(l[0],l[1]); rl=sqRole(id,i,l[0],l[1]);
     pos=' style="left:'+p.l.toFixed(2)+'%;top:'+p.t.toFixed(2)+'%;--cc:'+col+'"'; }
   else pos=' style="--cc:'+col+'"';
-  return (o?'<button':'<div')+' class="sqc '+c.pos.toLowerCase()+' r-'+(c.rar||"B")+(!o&&CL.sqSel===id?' sel':'')+(on?'':' bn')+(S.kp===id&&on?' kp':'')+
+  return (o?'<button':'<div')+' class="sqc '+c.pos.toLowerCase()+' r-'+rarCls(c.rar||"B")+(!o&&CL.sqSel===id?' sel':'')+(on?'':' bn')+(S.kp===id&&on?' kp':'')+
     // 疲れているほど暗く(3段。→docs/14 §14.57)
     (g&&g.fat>=TUNING.grow.int.tiredSign?' tired t'+(3-batteryOf(g)):'')+(o?' cmx'+(o.hi?' on':'')+(o.sign?' hsg':'')+(g&&g.mot===0?' inj':''):'')+'"'+(o?' data-act="'+(o.act||"pick")+'"':'')+' data-id="'+id+'" data-i="'+i+'"'+pos+'>'+
     // ヘッダは「背番号.ポジション」、本体はカードの数値と選手名(盤面はどの画面も同じ並び。→docs/14 §14.189)
@@ -14587,7 +14634,7 @@ function sqDetailHtml(){
       (on?'<i class="sr-stamp pr-role '+c.pos.toLowerCase()+' '+rl.cls+'">'+rl.role+' '+rl.mark+'</i>':'<i class="sr-stamp pr-role">SUB</i>')+'</header>'+
     '<dl class="sr-meta"><dt>選手</dt><dd><b class="pr-no">'+c.no+'</b><b>'+nameOf(c)+'</b></dd>'+
       '<dt>所属・年齢</dt><dd>'+clubOfCard(c)+' ・ '+c.age+'歳 ・ '+natTxt(c)+'</dd>'+
-      '<dt>カード</dt><dd>'+RAR_TAG[c.rar||"B"]+' '+CARD_SEASON+' ・ '+cardNoOf(c)+' ・ 持っている枚数 '+(S.coll[id]||0)+'</dd></dl>'+
+      '<dt>カード</dt><dd>'+RAR_TAG[c.rar||"B"]+' '+(c.season||CARD_SEASON)+' ・ '+cardNoOf(c)+' ・ 持っている枚数 '+(S.coll[id]||0)+'</dd></dl>'+
     no(["SPEC","INFORMATION"])+
     '<div class="pr-card"><div class="pr-front">'+cardHtml(id,"s")+'</div><div class="pr-map">'+aptMapSvg(cc)+'<small>'+c.roles.join(" / ")+'</small></div>'+
     '<table class="pr-st">'+STATS.map(stRow).join("")+'<tr class="tot"><th>合計</th><td></td><td class="v">'+Math.round(STATS.reduce((a,k)=>a+c[k],0))+
@@ -14925,11 +14972,11 @@ const artSrc=(c,kind)=>{ const a=c&&typeof PACK!=="undefined"&&PACK.art&&PACK.ar
 /** カードのクラブ(エンブレムを描くため) */
 const cardTeam=c=>c.team&&TEAMS[c.team]?TEAMS[c.team]:c.id[0]==="h"?TEAMS.azr:c.id[0]==="a"?TEAMS.ros:null;
 // レアリティの呼び方(→docs/08 §8.10): 白 = REGULAR / 黒 = SPECIAL / キラ = WORLD CLASS / レジェンド = LEGENDS
-const RAR_TAG={ W:"REGULAR", B:"SPECIAL", K:"WORLD CLASS", L:"LEGENDS" };
+const RAR_TAG={ W:"REGULAR", B:"SPECIAL", K:"WORLD CLASS", L:"LEGENDS", A:"ALL-TIME LEGENDS" };
 /** カードのシーズン(活躍した年。カテゴリの後ろに付ける。→docs/14 §14.117)。シーズンを足すときはここから */
 const CARD_SEASON="25-26";
 /** レアカードの刻印: WC / LE + メインポジション */
-const EMB_PRE={ K:"WC", L:"LE" }, EMB_POS={ GK:"GOALKEEPER", DF:"DEFENDER", MF:"MIDFIELDER", FW:"FORWARD" };
+const EMB_PRE={ K:"WC", L:"LE", A:"AL" }, EMB_POS={ GK:"GOALKEEPER", DF:"DEFENDER", MF:"MIDFIELDER", FW:"FORWARD" };
 /** カードのクラブの色(実在クラブ・アズーロFC) */
 const cardColor=c=>(c.team&&TEAMS[c.team]?TEAMS[c.team].color:c.id&&c.id[0]==="h"?TEAMS.azr.color:"#888");
 /**
@@ -14941,11 +14988,11 @@ function cardHtml(id,size,extra){
   const c=CARDS[id], r=c.rar||"B", st=styleOfCard(c), sk=c.skill?SKILLS[c.skill]:null;
   const top=STATS.slice().sort((a,b)=>c[b]-c[a]).slice(0,3);
   const n=CL.S&&CL.S.coll[id]||0;
-  return '<div class="kc r-'+r+' kc-'+size+(extra||"")+'" data-act="card" data-id="'+id+'" style="--tc:'+cardColor(c)+'">'+
+  return '<div class="kc r-'+rarCls(r)+' kc-'+size+(extra||"")+'" data-act="card" data-id="'+id+'" style="--tc:'+cardColor(c)+'">'+
     '<i class="k-band"></i>'+(EMB_PRE[r]?'<i class="k-emb2" data-t="'+EMB_PRE[r]+' '+(EMB_POS[c.pos]||c.pos)+'">'+EMB_PRE[r]+' '+(EMB_POS[c.pos]||c.pos)+'</i>':'')+'<div class="k-art">'+(artSrc(c,"play")?'<img class="k-img" src="'+artSrc(c,"play")+'" alt="">':poseSvg(c))+'</div>'+
     (cardTeam(c)?'<i class="k-emb">'+emblemSvg(cardTeam(c),size==="m"?22:13)+'</i>':'')+
     '<div class="k-top"><b class="k-no">'+statTotal(c)+'</b><i class="k-pos '+c.pos.toLowerCase()+'">'+c.pos+'</i></div>'+
-    '<div class="k-rar">'+RAR_TAG[r]+' '+CARD_SEASON+'</div>'+
+    '<div class="k-rar">'+RAR_TAG[r]+' '+(c.season||CARD_SEASON)+'</div>'+
     '<div class="k-name"><b>'+nameOf(c)+'</b><small>'+clubOfCard(c)+'<em class="k-num">'+c.no+'</em></small></div>'+
     '<i class="k-cno">'+cardNoOf(c)+'</i>'+
     // WORLD CLASS・LEGENDS: メタリックの輝き(一覧ではゆっくり流れ、大きく開くと指に合わせて動く。→docs/14 §14.114)
@@ -15040,7 +15087,7 @@ function kBackHtml(id){
   const S=CL.S, c0=CARDS[id], g=S.g.pl[id], c=g?growCard(S,c0):c0, r=c0.rar||"B";
   const sk=c0.skill?SKILLS[c0.skill]:null, st=styleOfCard(c0), RK=rareOfCard(c0), tot=Math.round(STATS.reduce((a,k)=>a+c[k],0));
   const bar=k=>'<div class="kb-st"><i>'+STAT_LABEL[k]+'</i><em><u style="width:'+(c[k]/STAT_MAX*100).toFixed(0)+'%"></u></em><b>'+Math.round(c[k])+'</b></div>';
-  return '<div class="kb r-'+r+'" style="--tc:'+cardColor(c0)+'">'+
+  return '<div class="kb r-'+rarCls(r)+'" style="--tc:'+cardColor(c0)+'">'+
     '<div class="kb-head"><b class="kb-no">'+c0.no+'</b><div class="kb-nm"><b>'+nameOf(c0)+'</b><small>'+clubOfCard(c0)+(c0.age?' ・ '+c0.age+'歳':'')+' ・ '+natTxt(c0)+'</small></div>'+
       '<i class="kb-pos '+c0.pos.toLowerCase()+'">'+c0.pos+'</i></div>'+
     '<div class="kb-mid"><div class="kb-map">'+aptMapSvg(c)+'<small>'+c0.roles.join(" / ")+'</small></div>'+
@@ -15051,7 +15098,7 @@ function kBackHtml(id){
       (()=>{ const ps=S.persSeen&&S.persSeen[id], an=S.aniSeen&&S.aniSeen[id]&&aniTxt(c0);   // 性格は★突破の成功、動物は HOME で選手がほのめかすと分かる(→docs/24 G3・docs/14 §14.183)
         return ps||an?'<p>'+(ps?'<b>性格</b>'+PERS_LABEL[persOf(id)]:'')+(an?'<b class="kb-ani'+(ps?'':' first')+'">動物</b>'+an:'')+'</p>':''; })()+
       '<p class="kb-roles"><b>CAP</b>'+CAP_MARK[capApt(c0)]+(()=>{ const k=kickGrades(c0); return '<b>PK</b>'+k.pk+'<b>FK</b>'+k.fk+'<b>CK</b>'+k.ck; })()+'</p></div>'+   // 育成の★は SQUAD で見せる
-    '<div class="kb-foot"><b>'+RAR_TAG[r]+' '+CARD_SEASON+'</b><span>'+cardNoOf(c0)+'</span><span>×'+(S.coll[id]||0)+(dupOf(S,id)?' ・ 経験 +'+Math.round(TUNING.grow.dup.indK*dupOf(S,id)*100)+'%':'')+'</span></div>'+
+    '<div class="kb-foot"><b>'+RAR_TAG[r]+' '+(c0.season||CARD_SEASON)+'</b><span>'+cardNoOf(c0)+'</span><span>×'+(S.coll[id]||0)+(dupOf(S,id)?' ・ 経験 +'+Math.round(TUNING.grow.dup.indK*dupOf(S,id)*100)+'%':'')+'</span></div>'+
     '<i class="k-glare"></i></div>';
 }
 /** 長押しのボタン(→docs/14 §14.124): 押している間ゲージが満ち、HOLD_MS 押し続けたら data-hold の動き(クリックと同じ)をする。離すと戻る */
@@ -17386,7 +17433,7 @@ function sceneAwards(list,go){
  * TUNING.pack.promo の割合で一段下の光り方から始まり、少しして本来の光り方へ「昇格」する。どちらになるかはたねで決まる */
 const OMEN_ORD=["W","B","K","L"];
 function sceneCard(id,isNew,go){
-  const c=CARDS[id], r=c.rar||"W", P=TUNING.pack, S=CL.S;
+  const c=CARDS[id], r=c.rar==="A"?"L":(c.rar||"W"), P=TUNING.pack, S=CL.S;   // オールタイムレジェンドの予兆はレジェンドと同じ金(→docs/43)
   const promo=r!=="W"&&(hashStr("om:"+id+":"+(S?S.term+":"+S.played:0))%1000)/1000<(P.promo[r]||0);
   const shown=promo?OMEN_ORD[OMEN_ORD.indexOf(r)-1]:r;
   // 本家と同じく、上の排出口からパックを引き出し(①)、パックを破って中身を見る(②)。予兆の光は引き出したパックの後ろで
@@ -17395,7 +17442,7 @@ function sceneCard(id,isNew,go){
     '<div class="pk-mouth top"><i></i></div>'+
     '<div class="pk-slot st0"><i class="pk-aura"></i>'+   // 金の放射(rays)はやめた。ゴールドパックが予兆の役目(→docs/14 §14.118)
       '<div class="pk-pack" data-sc="flip">'+
-        '<div class="pk-cardin r-'+r+'">'+k3dHtml(id,"kFlipPk").replace('data-act="none"','')+'</div>'+   // CARDS と同じ大きなカード(はじくと裏返る)
+        '<div class="pk-cardin r-'+rarCls(c.rar||r)+'">'+k3dHtml(id,"kFlipPk").replace('data-act="none"','')+'</div>'+   // CARDS と同じ大きなカード(はじくと裏返る)
         '<div class="pk-wrap"><div class="pk-top" style="clip-path:'+packClip("top")+'"></div>'+
           '<div class="pk-body" style="clip-path:'+packClip("body")+'">'+(typeof LOGO_IMG!=="undefined"?'<img class="pk-logo" src="'+LOGO_IMG.white+'" alt="WCC/F">':'<b>WCC/F</b>')+'<i></i><em class="pk-crimp"></em></div></div>'+
         '<i class="pk-slash"></i>'+   // レアの閃光(破れ目に沿って走る。→docs/14 §14.173)
@@ -17455,7 +17502,7 @@ function packStep(){
     if(K.r==="L"){ SC.el.classList.add("glow-L"); setTimeout(sndFanfare,350); setTimeout(()=>sndShimmer(true),500); }
     else if(K.r==="K"){ SC.el.classList.add("glow-K"); setTimeout(()=>sndShimmer(false),350); }
     else setTimeout(()=>sndUi("ok"),300);
-    msg.innerHTML='<b class="rar r-'+K.r+'">'+RAR_TAG[K.r]+'</b>'+(K.isNew?' <b class="new">NEW</b>':'')+
+    msg.innerHTML='<b class="rar r-'+rarCls(K.c.rar||K.r)+'">'+RAR_TAG[K.c.rar||K.r]+'</b>'+(K.isNew?' <b class="new">NEW</b>':'')+
       '<br><span>'+nameOf(K.c)+' ・ '+clubOfCard(K.c)+'</span>';
     // 監督室へは、下の「TOUCH HERE」の周りを押したときだけ(カードをつまんで引っ張っても戻らない。→docs/14 §14.118・§14.172)
     const go=document.createElement("button"); go.className="pk-go"; go.dataset.sc="cardgo"; go.innerHTML="<small>TOUCH HERE</small>";
@@ -17520,7 +17567,7 @@ function cutIn(c,side,ms,fn){
   const old=document.querySelector(".cutin"); if(old)old.remove();
   const sk=c.skill?SKILLS[c.skill]:null, mv=R.mv?RARE_MOVES[R.mv]:null, img=typeof artSrc==="function"?artSrc(c,"play"):null;
   const el=document.createElement("div");
-  el.className="cutin r-"+c.rar+(side==="A"?" opp":"");
+  el.className="cutin r-"+rarCls(c.rar)+(side==="A"?" opp":"");
   el.innerHTML='<div class="ci-band"><i class="ci-line"></i>'+(img?'<img src="'+img+'" alt="">':'')+
     '<div class="ci-tx"><small>'+(side==="A"?"相手の ":"")+'RARE KP ・ ★5</small><b>'+R.name+'</b>'+
     '<i>'+nameOf(c)+(sk?' ・ '+sk.label+'の極み':'')+'</i>'+(mv?'<em>技: '+mv.label+'</em>':'')+'</div></div>';

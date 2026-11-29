@@ -25,6 +25,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).parent.parent
 SRC = ROOT / "tools" / "squads.local.txt"
+SRC_LEG = ROOT / "tools" / "legends.local.txt"   # オールタイムレジェンド(→docs/43)
 OUT_JS = ROOT / "src" / "js" / "realcards.js"
 OUT_PACK = ROOT / "packs" / "real.local.json"
 
@@ -53,6 +54,8 @@ def pseudo_birth(pid, age):
 # 細かいポジション(→docs/17)。左右の無い SB・SMF・WG も読めるが、書き出す前に左右付きにする(tools/squads.local.txt はすでに左右付き)
 ROLES = {"GK", "CB", "LSB", "RSB", "DMF", "CMF", "OMF", "LMF", "RMF", "ST", "CF", "LWG", "RWG", "SB", "SMF", "WG"}
 FORMS = {"4-3-3", "4-4-2", "4-2-3-1", "3-5-2"}
+# 伝説のチームは data.js の FORMS のどれでもよい(→docs/43)
+FORMS_LEG = FORMS | {"5-3-2", "4-3-1-2", "5-4-1", "3-4-3", "4-1-4-1", "4-3-2-1", "4-4-2ダイヤ"}
 
 # カタカナの行。母音 a i u e o の順
 ROWS = ["アイウエオ", "カキクケコ", "サシスセソ", "タチツテト", "ナニヌネノ", "ハヒフヘホ", "マミムメモ",
@@ -98,33 +101,39 @@ def pseudo(name):
     return head + sep + (new if new != word else word + "ス")
 
 
-def main():
+def read_clubs(src, with_season):
+    """一覧を読む。with_season … クラブの行の末尾にシーズン(伝説の一覧)"""
     clubs, cur = [], None
-    for ln, line in enumerate(SRC.read_text(encoding="utf-8").splitlines(), 1):
+    for ln, line in enumerate(src.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip() or line.startswith("#"):
             continue
         f = line.split("|")
         if line.startswith("@"):
-            cid, pname, rname, short, color, form, kp = f
-            assert form in FORMS, (ln, form)
+            cid, pname, rname, short, color, form, kp = f[:7]
+            assert form in (FORMS_LEG if with_season else FORMS), (src.name, ln, form)
             cur = {"id": cid[1:], "pname": pname, "rname": rname, "short": short, "color": color,
-                   "form": form, "kp": int(kp), "pl": []}
+                   "form": form, "kp": int(kp), "season": f[7].strip() if with_season and len(f) > 7 else "", "pl": []}
             clubs.append(cur)
             continue
         no, rname, roles, age, r, traits, skill = f[:7]
         nat = f[7].strip() if len(f) > 7 else ""
         birth = f[8].strip() if len(f) > 8 else ""
         ptype = f[9].strip() if len(f) > 9 else ""      # 型(→docs/32 §32.8)
-        pers = PERS_OF.get(f[11].strip(), "") if len(f) > 11 else ""   # 性格(→docs/40)。書いていなければ計算で決まる
         kpst = f[10].strip() if len(f) > 10 else ""     # KP の型(空欄ならスキルから)
-        assert re.fullmatch(r"(?:[odtpsa](?:\+{1,3}|-{1,2})){0,4}", traits), (ln, traits)
+        pers = PERS_OF.get(f[11].strip(), "") if len(f) > 11 else ""   # 性格(→docs/40)。書いていなければ計算で決まる
+        assert re.fullmatch(r"(?:[odtpsa](?:\+{1,3}|-{1,2})){0,4}", traits), (src.name, ln, traits)
         rl = roles.split("/")
-        assert all(x in ROLES for x in rl), (ln, roles)
-        assert nat == "" or (len(nat) == 3 and nat.isupper()), (ln, nat)
+        assert all(x in ROLES for x in rl), (src.name, ln, roles)
+        assert nat == "" or (len(nat) == 3 and nat.isupper()), (src.name, ln, nat)
         cur["pl"].append({"no": int(no), "rname": rname, "roles": rl, "age": int(age), "r": float(r),
                           "traits": traits, "skill": skill, "nat": nat, "ptype": ptype, "kp": kpst, "pers": pers,
                           "birth": datetime.date.fromisoformat(birth) if birth else None})
-    names, teams, rows, seen, births, n_pb = {}, {}, [], set(), {}, 0
+    return clubs
+
+
+def make_rows(clubs, names, teams, births, seen):
+    """カードの行(偽名)を作り、実名・生年月日を names / births に足す。返り値は (行, 疑似の誕生日の数)"""
+    rows, n_pb = [], 0
     for ci, c in enumerate(clubs):
         assert len(c["pl"]) == 16, (c["id"], len(c["pl"]))
         assert c["pl"][0]["roles"][0] == "GK", c["id"]
@@ -145,10 +154,20 @@ def main():
             rows.append('  ["%s",%d,%d,"%s","%s",%d,%s,"%s","%s","%s",%d,"%s","%s","%s"]' % (
                 pid, ci, p["no"], pn, "/".join(p["roles"]), p["age"], p["r"], p["traits"], p["skill"],
                 p["nat"], ani_of(b), p["ptype"], p["kp"], p["pers"]))
-    js = ["/* 生成物。手で編集しない。 python tools/gen_cards.py が tools/squads.local.txt から書き出す。",
+    return rows, n_pb
+
+
+def main():
+    clubs = read_clubs(SRC, False)
+    legs = read_clubs(SRC_LEG, True) if SRC_LEG.exists() else []   # オールタイムレジェンド(→docs/43)
+    names, teams, births, seen = {}, {}, {}, set()
+    rows, n_pb = make_rows(clubs, names, teams, births, seen)
+    lrows, _ = make_rows(legs, names, teams, births, seen)
+    js = ["/* 生成物。手で編集しない。 python tools/gen_cards.py が tools/squads.local.txt と tools/legends.local.txt から書き出す。",
           "   実在クラブの選手(→docs/06)。**名前は偽名**。実名は packs/real.local.json(Git管理外)。",
           "   REAL_CLUBS: [id, 偽名クラブ, 略称, 色, 陣形, KPの並び位置(1〜16)]",
           "   REAL_ROWS : [カードid, クラブの番号, 背番号, 偽名, 役割, 年齢, 格, 特徴, スキル, 国籍, 動物, 型, KPの型, 性格]",
+          "   LEGEND_CLUBS: [id, 偽名クラブ, 略称, 色, 陣形, KPの並び位置, シーズン] / LEGEND_ROWS: REAL_ROWS と同じ形(オールタイムレジェンド。→docs/43)",
           "     動物は生年月日から出した番号(→data.js の ANIMALS)。生年月日そのものは本体に載せない",
           "     並びは陣形の枠の順に先発11人 → 控え5人。能力は型のひな形 + 格 + 特徴から pool.js が作る(→docs/32) */",
           "const REAL_CLUBS=["]
@@ -158,13 +177,20 @@ def main():
     js.append("const REAL_ROWS=[")
     js.append(",\n".join(rows))
     js.append("];")
+    js.append("const LEGEND_CLUBS=[")
+    js.append(",\n".join('  ["%s","%s","%s","%s","%s",%d,"%s"]' % (c["id"], c["pname"], c["short"], c["color"], c["form"], c["kp"], c["season"])
+                         for c in legs))
+    js.append("];")
+    js.append("const LEGEND_ROWS=[")
+    js.append(",\n".join(lrows))
+    js.append("];")
     OUT_JS.write_text("\n".join(js) + "\n", encoding="utf-8", newline="\n")
     OUT_PACK.parent.mkdir(exist_ok=True)
     OUT_PACK.write_text(json.dumps({"names": names, "teams": teams, "births": births}, ensure_ascii=False, indent=1) + "\n",
                         encoding="utf-8", newline="\n")
     sample = [(p["rname"], pseudo(p["rname"])) for p in clubs[0]["pl"][:6]]
-    sys.stdout.buffer.write(("%d クラブ / %d 人(生年月日が空欄で疑似の値 %d 人)→ %s と %s\n例: %s\n" % (
-        len(clubs), len(rows), n_pb, OUT_JS.name, OUT_PACK.name,
+    sys.stdout.buffer.write(("%d クラブ / %d 人(生年月日が空欄で疑似の値 %d 人)+ レジェンド %d チーム / %d 人 → %s と %s\n例: %s\n" % (
+        len(clubs), len(rows), n_pb, len(legs), len(lrows), OUT_JS.name, OUT_PACK.name,
         " / ".join("%s→%s" % s for s in sample))).encode("utf-8"))
 
 
