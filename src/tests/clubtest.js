@@ -733,7 +733,7 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   console.log("    一覧 "+P.length+"枚  "+E.RAR_ORDER.map(r=>E.RARITY[r].name+" "+(rar[r]||0)).join(" / "));
   let ok=true;
   for(const id of P){ const c=E.CARDS[id];
-    if(!E.SKILLS[c.skill]||!E.RARITY[c.rar]||!(c.age>=(c.rc?15:18))||!c.club)ok=false;   // ルーキーカードは15歳から(→docs/43 B)
+    if(!E.SKILLS[c.skill]||!E.RARITY[c.rar]||!(c.age>=(c.rc||c.legend?15:18))||!c.club)ok=false;   // ルーキーカードと伝説のチーム(当時の年齢。2003-04 のファブレガスは16歳)は15歳から(→docs/43)
     for(const k of E.STATS)if(!(c[k]>=1&&c[k]<=20))ok=false; }
   check("一覧は 実在16クラブ × 16人 = 256枚 + オールタイムレジェンド(→docs/43)。どのカードもスキル・レアリティ・年齢・クラブを持つ",P.length===256+(E.LEGEND_ROWS||[]).length+(E.ROOKIE_ROWS||[]).length&&ok,P.length+"枚");
   check("本体の名前は偽名だけ(実名パックを読んでいない状態では PACK が空)",Object.keys(E.PACK.names).length===0);
