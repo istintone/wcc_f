@@ -3,6 +3,10 @@ packs/*.local.json
 *.local.md
 *.local.txt
 index.local.html
+*.local.html
+*.local.csv
+# 実在選手に似せた絵の置き場(→docs/42 §42.4)。公開しない
+assets/art/signature/
 tools/out/
 
 # OS / エディタ
