@@ -107,7 +107,8 @@ def keep_main(cell, gap=24):
     g = gap // 4
     B = comps[big][1]
     near = lambda b: not (b[2] < B[0] - g or b[0] > B[2] + g or b[3] < B[1] - g or b[1] > B[3] + g)
-    keep = {i + 1 for i, (cnt, b) in enumerate(comps) if i == big or near(b)}
+    line = lambda b: b[2] - b[0] <= 2 and b[3] - b[1] >= sh * 0.6   # セルの境目の線(細くて縦に長い)。Gemini が描くことがある
+    keep = {i + 1 for i, (cnt, b) in enumerate(comps) if i == big or (near(b) and not line(b))}
     px = cell.load()
     for y in range(cell.height):
         row = lab[min(sh - 1, y * sh // cell.height)]
@@ -117,11 +118,23 @@ def keep_main(cell, gap=24):
     return cell
 
 
+def erase_rules(im):
+    """縦に通った細い線(セルの境目の罫線。Gemini が描くことがある)を白く塗る。上から下まで 90% 以上が白でない列"""
+    im = im.convert("RGB")
+    w, h = im.size
+    px = im.load()
+    for x in range(w):
+        if sum(1 for y in range(0, h, 2) if sum(px[x, y]) < 708) >= h // 2 * 0.9:
+            for y in range(h):
+                px[x, y] = (255, 255, 255)
+    return im
+
+
 def cut3(f):
     """1枚(左から 立ち絵 / プレイ絵 / 喜びの絵)を3つに切り分け、白い背景を抜き、大きさをそろえて幅 W に。
     大きさ: 立ち絵の背丈を STAND_H にする倍率を3枚に同じく掛け、足元を FOOT_Y・横は真ん中に置く(はみ出すときだけ、その絵を縮める)。
     描いた側(Gemini など)の大きさが毎回ぶれても、ゲームの中では背丈がそろう(→docs/42 §42.5)"""
-    im = Image.open(f)
+    im = erase_rules(Image.open(f))
     cw = im.width / 3
     cells = [keep_main(clear_bg(im.crop((round(cw * k), 0, round(cw * (k + 1)), im.height)))) for k in range(3)]
     boxes = [c.getbbox() for c in cells]
