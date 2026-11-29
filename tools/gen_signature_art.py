@@ -77,15 +77,65 @@ def data_url(im):
     return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
 
+STAND_H = 374   # 立ち絵の背丈(セル 420×500 の物差し。docs/41 のサイズ基準)
+FOOT_Y = 470    # 足元
+
+
+def keep_main(cell, gap=24):
+    """いちばん大きなかたまり(選手)と、その近く(gap 以内)のもの(ボールなど)だけ残す。隣のセルからはみ出した切れ端を消す"""
+    a = cell.split()[3]
+    sw, sh = max(1, cell.width // 4), max(1, cell.height // 4)   # 1/4 に縮めて数える
+    m = a.resize((sw, sh)).load()
+    lab = [[0] * sw for _ in range(sh)]
+    comps = []
+    for y in range(sh):
+        for x in range(sw):
+            if m[x, y] > 40 and not lab[y][x]:
+                n = len(comps) + 1
+                st, box, cnt = [(x, y)], [x, y, x, y], 0
+                lab[y][x] = n
+                while st:
+                    cx, cy = st.pop(); cnt += 1
+                    box = [min(box[0], cx), min(box[1], cy), max(box[2], cx), max(box[3], cy)]
+                    for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                        if 0 <= nx < sw and 0 <= ny < sh and not lab[ny][nx] and m[nx, ny] > 40:
+                            lab[ny][nx] = n; st.append((nx, ny))
+                comps.append((cnt, box))
+    if len(comps) <= 1:
+        return cell
+    big = max(range(len(comps)), key=lambda i: comps[i][0])
+    g = gap // 4
+    B = comps[big][1]
+    near = lambda b: not (b[2] < B[0] - g or b[0] > B[2] + g or b[3] < B[1] - g or b[1] > B[3] + g)
+    keep = {i + 1 for i, (cnt, b) in enumerate(comps) if i == big or near(b)}
+    px = cell.load()
+    for y in range(cell.height):
+        row = lab[min(sh - 1, y * sh // cell.height)]
+        for x in range(cell.width):
+            if px[x, y][3] and row[min(sw - 1, x * sw // cell.width)] not in keep:
+                px[x, y] = (255, 255, 255, 0)
+    return cell
+
+
 def cut3(f):
-    """1枚(左から 立ち絵 / プレイ絵 / 喜びの絵)を3つに切り分け、白い背景を抜いて幅 W に"""
+    """1枚(左から 立ち絵 / プレイ絵 / 喜びの絵)を3つに切り分け、白い背景を抜き、大きさをそろえて幅 W に。
+    大きさ: 立ち絵の背丈を STAND_H にする倍率を3枚に同じく掛け、足元を FOOT_Y・横は真ん中に置く(はみ出すときだけ、その絵を縮める)。
+    描いた側(Gemini など)の大きさが毎回ぶれても、ゲームの中では背丈がそろう(→docs/42 §42.5)"""
     im = Image.open(f)
     cw = im.width / 3
+    cells = [keep_main(clear_bg(im.crop((round(cw * k), 0, round(cw * (k + 1)), im.height)))) for k in range(3)]
+    boxes = [c.getbbox() for c in cells]
+    s0 = STAND_H / max(1, (boxes[0][3] - boxes[0][1])) if boxes[0] else 1
     out = {}
     for k, kind in enumerate(KINDS):
-        cell = clear_bg(im.crop((round(cw * k), 0, round(cw * (k + 1)), im.height)))
-        h = round(cell.height * W / cell.width)
-        out[kind] = data_url(cell.resize((W, h), Image.LANCZOS))
+        b = boxes[k]
+        canvas = Image.new("RGBA", (420, 500), (255, 255, 255, 0))
+        if b:
+            piece = cells[k].crop(b)
+            s = min(s0, 410 / piece.width, FOOT_Y / piece.height)
+            piece = piece.resize((max(1, round(piece.width * s)), max(1, round(piece.height * s))), Image.LANCZOS)
+            canvas.alpha_composite(piece, (210 - piece.width // 2, FOOT_Y - piece.height))
+        out[kind] = data_url(canvas.resize((W, round(500 * W / 420)), Image.LANCZOS))
     return out
 
 

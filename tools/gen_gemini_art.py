@@ -22,8 +22,10 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).parent.parent
 OWN = ROOT / "assets" / "art" / "signature"
 MODEL = "gemini-3-pro-image"
-# お手本(画風だけ合わせる): GK とフィールドの選手を1枚ずつ
-REFS = ["MDB/mdb01_courtois.png", "MCB/mcb10_haland.png"]
+# お手本(画風だけ合わせる)。頼むポーズと同じ絵を持たないものを選ぶ(お手本のポーズを真似されないように)
+REFS_GK = ["MCB/mcb10_haland.png", "MSD/msd03_van_dyck.png"]      # GK のポーズを頼むとき(セービングなど)はフィールドの選手だけ
+REFS = ["MDB/mdb01_courtois.png", "MSD/msd03_van_dyck.png"]
+GK_POSES = ("パワーポジション", "セービング", "パンチング", "スローイング")
 
 
 def api_key():
@@ -55,7 +57,7 @@ def card_info(cid):
                                       len("const LEGEND_CLUBS=" if name == "LEGEND_ROWS" else "const REAL_CLUBS="):
                                       js.index("];", js.index("const %s=[" % ("LEGEND_CLUBS" if name == "LEGEND_ROWS" else "REAL_CLUBS"))) + 1])
                 club = clubs[r[1]]
-                return {"id": cid, "real": real["names"].get(cid, r[3]), "club_id": club[0],
+                return {"id": cid, "no": r[2], "real": real["names"].get(cid, r[3]), "club_id": club[0],
                         "club": real["teams"].get(club[0], {}).get("name", club[1]), "roles": r[4], "age": r[5],
                         "season": club[6] if len(club) > 6 else "2025-26"}
     sys.exit("カードが無い: " + cid)
@@ -63,13 +65,14 @@ def card_info(cid):
 
 def measure(path):
     """3つのセルごとに、白以外の範囲(上・下の y)を測る。下 = 足元(470 に近いほどよい)"""
-    im = Image.open(path).convert("RGB").resize((1260, 500))
+    im = Image.open(path).convert("RGB")
+    w, h = im.size
     out = []
     for k in range(3):
-        cell = im.crop((420 * k, 0, 420 * (k + 1), 500))
+        cell = im.crop((round(w * k / 3), 0, round(w * (k + 1) / 3), h))
         px = cell.load()
-        ys = [y for y in range(500) if any(sum(px[x, y]) < 700 for x in range(0, 420, 3))]
-        out.append((min(ys), max(ys)) if ys else None)
+        ys = [y for y in range(h) if any(sum(px[x, y]) < 700 for x in range(0, cell.width, 3))]
+        out.append((round(min(ys) * 500 / h), round(max(ys) * 500 / h)) if ys else None)   # 高さ 500 に換算
     return out
 
 
@@ -80,12 +83,15 @@ def main():
     model = sys.argv[4] if len(sys.argv) > 4 else MODEL
     c = card_info(cid)
     ask = (base_prompt() + "\n\n### 今回の選手\n"
-           "選手: %s(%s %s シーズン、%s歳)。ポジション: %s。ユニフォームはそのクラブのそのシーズンのもの\n"
+           "選手: %s(%s %s シーズン、%s歳)。ポジション: %s。背番号: %s\n"
+           "ユニフォーム: %s\n"
            "② プレイ絵の動詞: %s\n③ ゴールモーションの型: %s\n"
            "添付の2枚は画風の参考です(ポーズは真似しない)。文章での説明は不要です。画像だけを作成してください。") % (
-        c["real"], c["club"], c["season"], c["age"], c["roles"], pose2, pose3)
+        c["real"], c["club"], c["season"], c["age"], c["roles"], c["no"],
+        "そのクラブのそのシーズンの**ゴールキーパーのユニフォーム**(フィールドの選手とは違う色。グローブを付ける)" if c["roles"].split("/")[0] == "GK"
+        else "そのクラブのそのシーズンのユニフォーム", pose2, pose3)
     parts = [{"text": ask}]
-    for r in REFS:
+    for r in (REFS_GK if pose2 in GK_POSES else REFS):
         p = OWN / r
         mime = "image/png" if p.suffix == ".png" else "image/jpeg"
         parts.append({"inline_data": {"mime_type": mime, "data": base64.b64encode(p.read_bytes()).decode("ascii")}})
