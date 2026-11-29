@@ -33,6 +33,11 @@ EPOCH = datetime.date(1900, 1, 1)
 DATA_YEAR = 2026                             # 年齢の時点(2026年夏)
 
 
+# 性格の名前 → id(→docs/40。data.js の PERS_IDS)
+PERS_OF = {"褒められて伸びる": "praise", "負けず嫌い": "compet", "マイペース": "mypace", "熱血漢": "hot", "クール": "cool",
+           "陽気なムードメーカー": "cheer", "陽気": "cheer", "ムードメーカー": "cheer", "職人肌": "craft", "繊細": "sens",
+           "野心家": "ambit", "リーダー気質": "leader", "リーダー": "leader"}
+
 def ani_of(d):
     """生年月日 → 動物の番号。1900-01-01 からの日数を 12 で割った余り(data.js の aniOfDate と同じ)"""
     return (d - EPOCH).days % ANI_N
@@ -110,13 +115,14 @@ def main():
         nat = f[7].strip() if len(f) > 7 else ""
         birth = f[8].strip() if len(f) > 8 else ""
         ptype = f[9].strip() if len(f) > 9 else ""      # 型(→docs/32 §32.8)
+        pers = PERS_OF.get(f[11].strip(), "") if len(f) > 11 else ""   # 性格(→docs/40)。書いていなければ計算で決まる
         kpst = f[10].strip() if len(f) > 10 else ""     # KP の型(空欄ならスキルから)
         assert re.fullmatch(r"(?:[odtpsa](?:\+{1,3}|-{1,2})){0,4}", traits), (ln, traits)
         rl = roles.split("/")
         assert all(x in ROLES for x in rl), (ln, roles)
         assert nat == "" or (len(nat) == 3 and nat.isupper()), (ln, nat)
         cur["pl"].append({"no": int(no), "rname": rname, "roles": rl, "age": int(age), "r": float(r),
-                          "traits": traits, "skill": skill, "nat": nat, "ptype": ptype, "kp": kpst,
+                          "traits": traits, "skill": skill, "nat": nat, "ptype": ptype, "kp": kpst, "pers": pers,
                           "birth": datetime.date.fromisoformat(birth) if birth else None})
     names, teams, rows, seen, births, n_pb = {}, {}, [], set(), {}, 0
     for ci, c in enumerate(clubs):
@@ -136,13 +142,13 @@ def main():
                 births[pid] = b.isoformat()
             else:
                 b = pseudo_birth(pid, p["age"]); n_pb += 1
-            rows.append('  ["%s",%d,%d,"%s","%s",%d,%s,"%s","%s","%s",%d,"%s","%s"]' % (
+            rows.append('  ["%s",%d,%d,"%s","%s",%d,%s,"%s","%s","%s",%d,"%s","%s","%s"]' % (
                 pid, ci, p["no"], pn, "/".join(p["roles"]), p["age"], p["r"], p["traits"], p["skill"],
-                p["nat"], ani_of(b), p["ptype"], p["kp"]))
+                p["nat"], ani_of(b), p["ptype"], p["kp"], p["pers"]))
     js = ["/* 生成物。手で編集しない。 python tools/gen_cards.py が tools/squads.local.txt から書き出す。",
           "   実在クラブの選手(→docs/06)。**名前は偽名**。実名は packs/real.local.json(Git管理外)。",
           "   REAL_CLUBS: [id, 偽名クラブ, 略称, 色, 陣形, KPの並び位置(1〜16)]",
-          "   REAL_ROWS : [カードid, クラブの番号, 背番号, 偽名, 役割, 年齢, 格, 特徴, スキル, 国籍, 動物, 型, KPの型]",
+          "   REAL_ROWS : [カードid, クラブの番号, 背番号, 偽名, 役割, 年齢, 格, 特徴, スキル, 国籍, 動物, 型, KPの型, 性格]",
           "     動物は生年月日から出した番号(→data.js の ANIMALS)。生年月日そのものは本体に載せない",
           "     並びは陣形の枠の順に先発11人 → 控え5人。能力は型のひな形 + 格 + 特徴から pool.js が作る(→docs/32) */",
           "const REAL_CLUBS=["]

@@ -193,7 +193,7 @@ function rareOf(p,T){
 }
 /** CP適性(キャプテンシー)0=C 〜 3=S。スキル(キャプテン・リーダー)と年齢から(→docs/12 §12.4) */
 const CAP_SKILL={ captain:3, leader:3, libero:1, stopper:1, sweeper:1, cover:1, dynamo:1, maker:1 };
-const capApt=c=>c?Math.min(3,(CAP_SKILL[c.skill]||0)+(c.age>=30?1:0)):0;
+const capApt=c=>c?Math.min(3,(CAP_SKILL[c.skill]||0)+(c.age>=30?1:0)+((typeof TUNING!=="undefined"&&TUNING.pers&&TUNING.pers.fx[persIdOf(c.id)]||{}).cap||0)):0;   // 熱血漢・リーダー気質はキャプテンに向く(→docs/40)
 const CAP_MARK=["C","B","A","S"];
 /** 任命: 指名した選手がピッチにいればその人。キャプテンは相手(CPU)だけ自動で決める */
 function rolePlayer(T,kind){ const id=T.roles&&T.roles[kind]; return id?playerOf(T,id):null; }

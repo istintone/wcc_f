@@ -367,10 +367,11 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
   const bad=cnt(T=>E.doLounge(T,"h07","h08",(E.LOUNGE_BEST[E.compatOf("h07","h08")]+2)%3).res,600);
   console.log("    ラウンジ(大成功/成功/失敗)  合う手 "+good.map(pc).join(" ")+"  /  合わない手 "+bad.map(pc).join(" "));
   check("相性に合う手は大成功しやすく、合わない手は失敗しやすい",good[0]>0.5&&bad[2]>0.5);
-  const mt=ok=>cnt(T=>{ T.g.pl.h10.se=99; return E.doMeeting(T,"h10",ok?E.persOf("h10"):(E.persOf("h10")+1)%3).res; },600);
+  const pz=E.CARDS.h10.pers; E.CARDS.h10.pers="praise";   // 性格の効き目(職人肌など)が混ざらないように(→docs/40)
+  const mt=ok=>cnt(T=>{ T.g.pl.h10.se=99; const m=E.TUNING.pers.meet[E.persOf("h10")]; return E.doMeeting(T,"h10",ok?m:(m+1)%3).res; },600);
   const mOk=mt(true), mNg=mt(false);
   // 性格に合う言い方は成功しやすいが外れることもあり、合わなくても通ることがある(→docs/14 §14.108)
-  check("ミーティングの★突破は、性格に合う言い方で成功しやすい(外れも・合わなくても通ることも)",mOk[0]>0.6&&mOk[0]<0.95&&mNg[0]>0.15&&mNg[0]<0.45,pc(mOk[0])+" / "+pc(mNg[0]));
+  check("ミーティングの★突破は、性格に合う言い方で成功しやすい(外れも・合わなくても通ることも)",mOk[0]>0.6&&mOk[0]<0.95&&mNg[0]>0.15&&mNg[0]<0.45,pc(mOk[0])+" / "+pc(mNg[0])); E.CARDS.h10.pers=pz;
   // 個人練習の★突破(→docs/14 §14.201): 得意な能力のメニューで成功しやすい。外れ(例: FW の守備)も低い率で通り、選んだ能力が伸びる
   const itr=ok=>cnt(T=>{ const g=T.g.pl.h10; g.ie=99; const b=E.indBest(T,"h10"), k=ok?b:E.indOpts(T,"h10").map(o=>o.k).find(x=>x!==b); const u0=g.up[k]||0, r=E.doIndTrain(T,"h10",k).res; if(r===0&&!((g.up[k]||0)>u0))throw new Error("選んだ能力が伸びない"); return r; },600);
   const iOk=itr(true), iNg=itr(false);
@@ -1096,6 +1097,23 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   const rx=E.reactOf(S,id,"lounge",2);
   check("返事は種類と性格で変わる(ラウンジの失敗)",/「.+」/.test(rx),rx);
   check("監督の言葉は悩みに合わせる",E.mgrSay(S,"talk",0,v).length>0,E.mgrSay(S,"talk",0,v));
+}
+// 選手の性格(→docs/40)
+{
+  console.log("\n■ 性格");
+  check("性格は10",E.PERS_IDS.length===10&&E.PERS_LABEL.length===10);
+  check("手元の一覧で決めた性格がカードに乗る(エースの FW = 陽気なムードメーカー)",E.persIdOf("mcb10")==="cheer",E.persIdOf("mcb10"));
+  const S=E.newCareer(61), seen={}, bad=[];
+  for(const id of Object.keys(E.CARDS)){ const p=E.persIdOf(id); if(seen[p])continue; seen[p]=id; }
+  for(const p of E.PERS_IDS){ const id=seen[p]; if(!id){ bad.push(p+":カード無し"); continue; }
+    if(!S.g.pl[id])S.g.pl[id]=JSON.parse(JSON.stringify(S.g.pl[S.sq[0]]));
+    const v=E.voiceOf(S,id,"talk"), r=E.reactOf(S,id,"lounge",2), c=E.CONSULT.low.confess[E.persOf(id)];
+    if(!v||!r||/undefined/.test(r)||!c)bad.push(p); }
+  check("10の性格すべてで、話しかけ・返事・相談の言葉がある",bad.length===0,bad.join(","));
+  const hot=Object.keys(E.CARDS).find(id=>E.persIdOf(id)==="hot"&&!E.CARDS[id].age||E.persIdOf(id)==="hot"), base=Object.assign({},E.CARDS[hot],{ pers:"praise" });
+  check("熱血漢はキャプテンに向く",E.capApt(E.CARDS[hot])>=E.capApt(base)&&E.capApt(E.CARDS[hot])>0);
+  const sens=Object.keys(E.CARDS).find(id=>E.persIdOf(id)==="sens"), cool=Object.keys(E.CARDS).find(id=>E.persIdOf(id)==="cool");
+  check("繊細は調子が上下しやすく、クールは落ちにくい",E.persK(sens,"motDown")>1&&E.persK(cool,"motDown")<1,E.persK(sens,"motDown")+" / "+E.persK(cool,"motDown"));
 }
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);

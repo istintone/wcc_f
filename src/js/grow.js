@@ -25,9 +25,11 @@ const LOUNGE_HINT=["ふたりは張り合っているようだ","ふたりはま
 const LOUNGE_BEST=[2,0,1];                   // 相性 0/1/2 のときにいちばん合う手
 /** ミーティングの3択。選手の性格ごとに、響く言い方が違う */
 const MEET_CHOICE=["褒めて伸ばす","厳しく求める","本人に任せる"];
-const PERS_LABEL=["褒められて伸びる","負けず嫌い","マイペース"];
+const PERS_LABEL=["褒められて伸びる","負けず嫌い","マイペース","熱血漢","クール","陽気なムードメーカー","職人肌","繊細","野心家","リーダー気質"];   // →docs/40
 
-const persOf=id=>hashStr("pers:"+id)%3;
+const persOf=id=>PERS_IDS.indexOf(persIdOf(id));
+/** 性格のささやかな効き目(→docs/40)。無ければ 1 */
+function persK(id,key){ const v=(TUNING.pers.fx[persIdOf(id)]||{})[key]; return typeof v==="string"?tagFxK(v):1; }
 /** 年齢の区切り(0 = 21歳以下 〜 4 = 32歳以上) */
 const ageBand=id=>{ const a=CARDS[id].age||26, b=TUNING.grow.age.band; let i=0; while(i<b.length&&a>b[i])i++; return i; };
 /**
@@ -483,7 +485,7 @@ function doIndTrain(S,id,choice){
     }
   }else{
     // 重なったカード1枚ごとに +10%(→docs/08 §8.12)
-    g.ie+=C.ind*growK(id,S)*facK(S,"train")*(spBoost(S,"indExp")||1)*(1+TUNING.grow.dup.indK*dupOf(S,id))*(tsetOf(S,"indK")||1)*playerTagK(S,id,"exp");
+    g.ie+=C.ind*growK(id,S)*facK(S,"train")*(spBoost(S,"indExp")||1)*(1+TUNING.grow.dup.indK*dupOf(S,id))*(tsetOf(S,"indK")||1)*playerTagK(S,id,"exp")*persK(id,"indExp");
     out.push(nameOf(CARDS[id])+" に個別指導(個人能力の経験 +"+C.ind+")");
   }
   g.bond++;
@@ -545,7 +547,7 @@ function doLounge(S,a,b,choice){
   if(!canComm(S)||a===b||!S.g.pl[a]||!S.g.pl[b])return { res:-1, lines:out };
   const c=compatOf(a,b), best=LOUNGE_BEST[c];
   const p0=choice===best?L.pFit:choice===(best+1)%3?L.pMid:L.pBad, ok=(spBoost(S,"loungeOk")||0)+(tsetOf(S,"loungeOk")||0);
-  const ck=playerTagK(S,a,"comm")*playerTagK(S,b,"comm"), f=Math.min(1,Math.max(0,p0[2]-ok)*(ck>0?1/ck:1));   // 反抗期は失敗しやすく、成長期は失敗しにくい
+  const ck=playerTagK(S,a,"comm")*playerTagK(S,b,"comm")*persK(a,"lounge")*persK(b,"lounge"), f=Math.min(1,Math.max(0,p0[2]-ok)*(ck>0?1/ck:1));   // 反抗期は失敗しやすく、成長期は失敗しにくい
   const p=[Math.max(0,p0[0]+ok-(f-Math.max(0,p0[2]-ok))),p0[1],f];   // スポンサーの効果: 失敗のぶんが大成功に回る
   const tr=Math.min(p[2],L.trustK*(trustLv(S.g.pl[a])+trustLv(S.g.pl[b]))/2); p[2]-=tr; p[1]+=tr;   // 信頼が深い2人は失敗しにくい(→docs/14 §14.108)
   const r=mulberry32((S.seed^hashStr("lg:"+S.term+":"+S.played+":"+S.g.cn+":"+lkey(a,b)+":"+choice))>>>0)();
@@ -591,7 +593,7 @@ function doMeeting(S,id,choice){
   if(spReady(S,id)){
     // 性格に合う言い方は成功しやすいが外れることもある。合わなくても、信頼が深い・監督と動物の相性がよいと通ることがある(→docs/14 §14.108)
     const ma=S.mgr&&S.mgr.ani!=null&&ANIMALS[S.mgr.ani]&&ANIMALS[CARDS[id].ani]?aniCompat(S.mgr.ani,CARDS[id].ani):1;
-    const p=clamp(((choice===persOf(id)?P.qOk:P.qNg)+P.qTrust[trustLv(g)]+P.qAni[ma]+(tsetOf(S,"qOk")||0))*playerTagK(S,id,"comm"),P.qMin,P.qMax);   // 名将 / 反抗期・成長期
+    const p=clamp(((choice===TUNING.pers.meet[persOf(id)]?P.qOk:P.qNg)+P.qTrust[trustLv(g)]+P.qAni[ma]+(tsetOf(S,"qOk")||0))*playerTagK(S,id,"comm")*persK(id,"meet"),P.qMin,P.qMax);   // 名将 / 反抗期・成長期
     const r=mulberry32((S.seed^hashStr("mt:"+S.term+":"+S.played+":"+S.g.cn+":"+id+":"+choice))>>>0)();
     if(r<p){
       g.se-=P.need[g.ss]; g.ss++; res=0;
@@ -736,13 +738,13 @@ function afterMatchGrowth(S,fx,res){
     const sw=motSwing(id);                    // 若いほどむらがある
     if(played.includes(id)){
       g.bench=0;
-      if(res.win&&rng()<Mo.winUp*sw*(tsetOf(S,"winUpK")||1)*tagK(S,"motUp")*playerTagK(S,id,"motUp"))g.mot=Math.min(4,g.mot+1);
+      if(res.win&&rng()<Mo.winUp*sw*(tsetOf(S,"winUpK")||1)*tagK(S,"motUp")*playerTagK(S,id,"motUp")*persK(id,"motUp"))g.mot=Math.min(4,g.mot+1);
       else if(res.win&&giant&&rng()<giant)g.mot=Math.min(4,g.mot+1);   // 刺客: 格上に勝つと上がりやすい
-      else if(res.lose&&rng()<Mo.loseDown*sw*(spBoost(S,"keepForm")??1)*(fx.kind==="cup"?(tsetOf(S,"cupKeep")||1):1)*tagK(S,"motDown")*playerTagK(S,id,"motDown"))g.mot=Math.max(1,g.mot-1);
+      else if(res.lose&&rng()<Mo.loseDown*sw*(spBoost(S,"keepForm")??1)*(fx.kind==="cup"?(tsetOf(S,"cupKeep")||1):1)*tagK(S,"motDown")*playerTagK(S,id,"motDown")*persK(id,"motDown"))g.mot=Math.max(1,g.mot-1);
       else if(!res.win&&!res.lose&&rng()<Mo.drawSwing*sw)g.mot=clamp(g.mot+(rng()<0.5?1:-1),1,4);
     }else{
       g.bench=(g.bench||0)+1;
-      if(g.bench>=Mo.benchGrace&&rng()<Mo.benchDown*sw*(spBoost(S,"bench")??1)*(tsetOf(S,"benchK")||1)*tagK(S,"motDown")*playerTagK(S,id,"motDown"))g.mot=Math.max(1,g.mot-1);
+      if(g.bench>=Mo.benchGrace&&rng()<Mo.benchDown*sw*(spBoost(S,"bench")??1)*(tsetOf(S,"benchK")||1)*tagK(S,"motDown")*playerTagK(S,id,"motDown")*persK(id,"motDown"))g.mot=Math.max(1,g.mot-1);
       else if(res.win&&rng()<Mo.teamWinUp)g.mot=Math.min(4,g.mot+1);
     }
     if(g.mot===was&&g.mot!==Mo.start&&rng()<Mo.revert)g.mot+=g.mot<Mo.start?1:-1;
@@ -1078,8 +1080,10 @@ function motLockApply(S){ if(tagOn(S,"motLock"))for(const id in S.g.pl)if(S.g.pl
 /** チームのタグの効き目(掛け算)。無ければ 1 */
 function tagK(S,key){
   let k=1; for(const t of (S.g&&S.g.tags)||[]){ const T=TAGS[t.id]; if(T&&T.fx&&T.fx[key]&&T.fx[key]!=="on")k*=tagFxK(T.fx[key]); }
+  let pDone=false;
   for(const id of S.sq||[]){
     for(const t of (S.g&&S.g.pl[id]&&S.g.pl[id].tags)||[]){ const T=TAGS[t.id]; if(T&&T.teamFx&&T.teamFx[key])k*=tagFxK(T.teamFx[key]); }
+    const pv=(TUNING.pers.fx[persIdOf(id)]||{})["team"+key[0].toUpperCase()+key.slice(1)]; if(pv&&!pDone){ k*=tagFxK(pv); pDone=true; }   // リーダー気質(→docs/40)。何人いても1人分
     const U=TAGS["u_"+id]; if(U&&U.teamFx&&U.teamFx[key])k*=tagFxK(U.teamFx[key]); }
   return k;
 }
@@ -1389,6 +1393,8 @@ function applyTagStats(def,tagIds,S,fx,combos){
       if(P.capX)cap=T.statCapX;
       for(const x of P.stat){ if(x.when==="start"&&!start)continue; if(x.when==="sub"&&start)continue; if(x.when==="final"&&!fin)continue;
         if(x.when==="hot"&&c.gm!==4)continue; if(x.when==="cold"&&!(c.gm<=2))continue; put(x); } }
+    // 野心家: 決勝と格上の相手で能力すべて +(→docs/40)
+    if(S&&start){ const pf=TUNING.pers.fx[persIdOf(c.id)]; if(pf&&pf.big&&(fin||(fx&&fx.opp&&TEAMS[fx.opp]&&tierOf(fx.opp)>=S.grade+2)))put({ st:ALL6, k:pf.big }); }
     // 効いている特性の印(試合の処理と映像が、特性に合った動きをする。→docs/30)
     const tr=S&&start&&role?pTags(S,c.id).map(tg=>TAGS[tg.id]).find(P=>P&&P.kind==="trait"&&P.pos.includes(role)):null;
     if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length)return c;
@@ -1902,3 +1908,14 @@ const SEC_IND_READY={
   s2:["{n}、個人能力の壁の手前です。練習の選択が結果を左右します。","{n}、一段上への契機を練習に求めています。"],
   s3:["{n}が個人の壁を越えたがってるわ。何を鍛えるか、選んであげて。","{n}、一段上へのきっかけを探してるみたい。"]
 };
+
+/** 新しい7つの性格の言葉(talks2.js の PERS_X)を、性格の番号の位置に差し込む(→docs/40) */
+function persMerge(){
+  if(typeof PERS_X==="undefined")return;
+  for(const pid in PERS_X){ const i=PERS_IDS.indexOf(pid), X=PERS_X[pid]; if(i<0)continue;
+    VOICE_P[i]=X.voice; TRUST_SAY[i]=X.trust; REACT_P[i]=X.react.talk;
+    for(const sc in X.scene)if(VOICE_SCENE[sc])VOICE_SCENE[sc][i]=X.scene[sc];
+    for(const k in X.react)if(REACT_K[k])REACT_K[k][i]=X.react[k];
+    for(const w in X.confess)if(CONSULT[w])CONSULT[w].confess[i]=X.confess[w]; }
+}
+persMerge();

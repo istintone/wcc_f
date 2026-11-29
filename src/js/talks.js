@@ -91,4 +91,4 @@ const CONSULT={
     opts:["よく頑張ってくれてる。少し休め。","休むのも戦いだ。次に全力を出すために休め。","次の練習は軽めにする。体のケアに時間を使え。"] }
 };
 /** 性格ごとに合う言い方(0 共感 / 1 背中を押す / 2 助言) */
-const CONSULT_BEST=[0,1,2];
+const CONSULT_BEST=TUNING.pers.consult;   // 性格ごと(→docs/40)

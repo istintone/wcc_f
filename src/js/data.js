@@ -1155,6 +1155,17 @@ Object.assign(TAGS,{
 //   weakK … 突いた相手のエースの OFE・SPE・TEC の下げ / cheatP・cheatFans … 突いたときに「卑怯」と書かれる率とファンの減り / fairFans / linkExp / spCost(億)
 TUNING.scoop={ p:0.3, life:5, truth:[0.4,0.55,0.7,0.85], w:{ ace:2, transfer:2, night:2, pair:2, sponsor:1, plan:2, ob:1 },
   weakK:2, cheatP:0.4, cheatFans:1500, fairFans:800, linkExp:40, spCost:0.3 };
+/*
+ * 選手の性格(→docs/40)。並びは grow.js の PERS_LABEL と同じ。実在選手風のカードは tools/squads.local.txt の「性格」の列で決まり、無ければ id から計算
+ *   meet … ミーティングの★突破で合う言い方(0 褒める / 1 厳しく / 2 任せる)/ consult … 相談で合う言い方(0 共感 / 1 背中を押す / 2 助言)
+ *   fx … ささやかな効き目(タグの効き目と同じ強さの記号): motUp・motDown(調子の上下)/ lounge(ラウンジの成功)/ indExp(個人練習の経験)/
+ *        meet(ミーティングの成功)/ teamMotDown(SQUAD にいるとチームの調子が落ちにくい)/ cap(キャプテンの向き +)/ big(決勝・格上の相手で能力すべて +)
+ */
+const PERS_IDS=["praise","compet","mypace","hot","cool","cheer","craft","sens","ambit","leader"];
+TUNING.pers={ meet:[0,1,2,1,2,0,2,0,1,2], consult:[0,1,2,0,2,0,1,0,1,2],
+  fx:{ hot:{ motUp:"+m", cap:1 }, cool:{ motUp:"-s", motDown:"-m" }, cheer:{ lounge:"+m" }, craft:{ indExp:"+m", meet:"-s" },
+       sens:{ motUp:"+m", motDown:"+m" }, ambit:{ big:"s" }, leader:{ teamMotDown:"-s", cap:1 } } };
+const persIdOf=id=>(typeof CARDS!=="undefined"&&CARDS[id]&&CARDS[id].pers&&PERS_IDS.includes(CARDS[id].pers))?CARDS[id].pers:PERS_IDS[hashStr("pers:"+id)%PERS_IDS.length];
 TUNING.award={ share:[0.28,0.40], asShare:[0.12,0.22], minAp:5, xiRate:6.8, youngAge:23,
   poyW:{ gl:3, as:2, mvp:4, rate:10, title:2 }, mgrTitle:8,
   prize:{ poy:5, shoe:3, gk:3, young:2, mgr:3 }, fans:{ poy:3000, shoe:2000, gk:1500, young:1500, mgr:2000 } };   // 長い期間の賞(→docs/37)
