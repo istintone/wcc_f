@@ -38,3 +38,9 @@
 - **チェックリスト**: `python tools/gen_art_checklist.py` → `tools/art_checklist.local.html`(絵の小さな見本つき。クラブごとの進み具合・「絵なしだけ」の絞り込み・名前の検索)と `tools/art_checklist.local.csv`(表計算用)。どちらも実名入りで Git管理外
   - 項目: カードid・種類(現役 / ルーキー / レジェンド)・クラブ・背番号・実名・偽名・役割・年齢・格・レアリティ・性格・絵(あるならファイル、無いなら置くときの名前)
 
+## 42.5 Claude から Gemini の API で絵を作る(2026-11-29。試し)
+
+- 道具: `python tools/gen_gemini_art.py <カードid> "<②の動詞>" "<③の型>" [モデル]`。docs/41 のプロンプト + お手本の絵2枚(スキルは画像を見られないので毎回添える)+ 選手の指定を送り、`assets/art/signature/<クラブ>/<カードid>_gemini.png` に保存。3つのセルの足元と背丈を測って出す
+- キーは環境変数 `GEMINI_API_KEY` か、ホームの `~/.wcc_f_gemini.key`(リポジトリに置かない)
+- 試しの結果: キーは有効だが、画像のモデル(gemini-3-pro-image・3.1-flash-image・2.5-flash-image)はどれも**無料枠の上限が0**で止まった。AI Studio のプロジェクトで課金を有効にすれば動く(Gemini アプリの有料プランは API の枠に含まれない)
+
