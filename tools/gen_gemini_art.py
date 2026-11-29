@@ -63,6 +63,29 @@ def card_info(cid):
     sys.exit("カードが無い: " + cid)
 
 
+def avoid_sheet():
+    """今あるシグネチャーの ②プレイ絵・③喜び を1枚に並べた一覧(この中の構えと同じにしない、と添える)。packs/sig.local.json から"""
+    import io
+    sp = ROOT / "packs" / "sig.local.json"
+    if not sp.exists():
+        return None
+    art = json.loads(sp.read_text(encoding="utf-8")).get("art", {})
+    ids = sorted(art)
+    cols, cw, ch = 8, 110, 130
+    sheet = Image.new("RGB", (cols * cw * 2, ((len(ids) + cols - 1) // cols) * ch), "white")
+    for n, cid in enumerate(ids):
+        for k, kind in enumerate(("play", "goal")):
+            u = art[cid].get(kind)
+            if not u:
+                continue
+            im = Image.open(io.BytesIO(base64.b64decode(u.split(",")[1]))).convert("RGBA")
+            im.thumbnail((cw - 6, ch - 6))
+            bg = Image.new("RGBA", im.size, (255, 255, 255, 255)); bg.alpha_composite(im)
+            sheet.paste(bg.convert("RGB"), ((n % cols) * cw * 2 + k * cw, (n // cols) * ch))
+    buf = io.BytesIO(); sheet.save(buf, "PNG")
+    return buf.getvalue()
+
+
 def measure(path):
     """3つのセルごとに、白以外の範囲(上・下の y)を測る。下 = 足元(470 に近いほどよい)"""
     im = Image.open(path).convert("RGB")
@@ -86,7 +109,9 @@ def main():
            "選手: %s(%s %s シーズン、%s歳)。ポジション: %s。背番号: %s\n"
            "ユニフォーム: %s\n"
            "② プレイ絵の動詞: %s\n③ ゴールモーションの型: %s\n"
-           "添付の2枚は画風の参考です(ポーズは真似しない)。文章での説明は不要です。画像だけを作成してください。") % (
+           "**サッカーボールは描かないでください(3枚とも)。**ボールが無くても動きが伝わる構えにする\n"
+           "添付の1枚目・2枚目は画風の参考です(ポーズは真似しない)。3枚目は、すでに作った選手たちのプレイ絵と喜びの絵の一覧です。"
+           "**この一覧の中のどの構えとも違うポーズ**にしてください。文章での説明は不要です。画像だけを作成してください。") % (
         c["real"], c["club"], c["season"], c["age"], c["roles"], c["no"],
         "そのクラブのそのシーズンの**ゴールキーパーのユニフォーム**(フィールドの選手とは違う色。グローブを付ける)" if c["roles"].split("/")[0] == "GK"
         else "そのクラブのそのシーズンのユニフォーム", pose2, pose3)
@@ -95,6 +120,9 @@ def main():
         p = OWN / r
         mime = "image/png" if p.suffix == ".png" else "image/jpeg"
         parts.append({"inline_data": {"mime_type": mime, "data": base64.b64encode(p.read_bytes()).decode("ascii")}})
+    av = avoid_sheet()
+    if av:
+        parts.append({"inline_data": {"mime_type": "image/png", "data": base64.b64encode(av).decode("ascii")}})
     body = {"contents": [{"parts": parts}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "21:9"}}}
     req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent" % model,
