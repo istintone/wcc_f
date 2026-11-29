@@ -27,15 +27,20 @@ function storedTheme(){ try{ return localStorage.getItem(THEME_KEY)||THEME_DEFAU
 /** 実名パックの形を確かめる。{ names:{カードid:名前}, teams:{クラブid:{name}} } */
 function checkPack(d){
   if(!d||typeof d!=="object"||typeof d.names!=="object"||typeof d.teams!=="object")return "形が違う(names と teams が要る)";
-  const n=Object.keys(d.names).filter(id=>CARDS[id]&&typeof d.names[id]==="string").length;
-  if(!n)return "このゲームのカードに当てはまる名前が1つも無い";
+  const n=Object.keys(d.names).filter(id=>CARDS[id]&&typeof d.names[id]==="string").length+Object.keys(d.art||{}).filter(id=>CARDS[id]).length;   // 絵だけのパックも読める(→docs/41)
+  if(!n)return "このゲームのカードに当てはまる名前・絵が1つも無い";
   return null;
 }
 /** パックを PACK に流し込む(前のパックの名前は消す) */
 function applyPack(d){
   for(const k of Object.keys(PACK.names))delete PACK.names[k];
   for(const k of Object.keys(PACK.teams))delete PACK.teams[k];
+  for(const k of Object.keys(PACK.art))delete PACK.art[k];
   if(!d)return 0;
+  // 実在選手に似せた絵(→docs/41)。data:image の文字だけ受け取る
+  for(const id in d.art||{}){ const a=d.art[id]; if(!CARDS[id]||!a||typeof a!=="object")continue; const o={};
+    for(const k of ["stand","play","goal"])if(typeof a[k]==="string"&&/^data:image\/(webp|png|jpeg);base64,/.test(a[k]))o[k]=a[k];
+    if(Object.keys(o).length)PACK.art[id]=o; }
   let n=0;
   for(const id in d.names)if(CARDS[id]&&typeof d.names[id]==="string"){ PACK.names[id]=d.names[id]; n++; }
   for(const id in d.teams)if(TEAMS[id]&&d.teams[id]&&typeof d.teams[id].name==="string"){

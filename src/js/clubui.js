@@ -822,7 +822,9 @@ function poseSvg(c){
 const ART_POOL={ gk:[], out:[] };
 if(typeof PLAYER_ART!=="undefined")for(const k in PLAYER_ART){ const m=/^any-(gk|out)-(\w+)_play$/.exec(k); if(m)ART_POOL[m[1]].push(k.slice(0,-5)); }
 function artKeyOf(c){ const p=ART_POOL[c.pos==="GK"?"gk":"out"]; return p&&p.length?p[hashStr("art:"+c.id)%p.length]:null; }
-const artSrc=(c,kind)=>{ const k=artKeyOf(c); return k&&PLAYER_ART[k+"_"+kind]||null; };
+const artSrc=(c,kind)=>{ const a=c&&typeof PACK!=="undefined"&&PACK.art&&PACK.art[c.id];   // 実名パックの絵があればそれ(→docs/41)。喜びの絵が無い所はプレイ絵
+  if(a&&(a[kind]||(kind==="goal"&&a.play)))return a[kind]||a.play;
+  const k=artKeyOf(c); return k&&PLAYER_ART[k+"_"+kind]||null; };
 /** カードのクラブ(エンブレムを描くため) */
 const cardTeam=c=>c.team&&TEAMS[c.team]?TEAMS[c.team]:c.id[0]==="h"?TEAMS.azr:c.id[0]==="a"?TEAMS.ros:null;
 // レアリティの呼び方(→docs/08 §8.10): 白 = REGULAR / 黒 = SPECIAL / キラ = WORLD CLASS / レジェンド = LEGENDS

@@ -64,8 +64,9 @@ def _pack_js():
     out = []
     for f in sorted((ROOT / "packs").glob("*.local.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
-        out.append("Object.assign(PACK.names,%s);Object.assign(PACK.teams,%s);" % (
-            json.dumps(d.get("names", {}), ensure_ascii=False), json.dumps(d.get("teams", {}), ensure_ascii=False)))
+        out.append("Object.assign(PACK.names,%s);Object.assign(PACK.teams,%s);Object.assign(PACK.art,%s);" % (
+            json.dumps(d.get("names", {}), ensure_ascii=False), json.dumps(d.get("teams", {}), ensure_ascii=False),
+            json.dumps(d.get("art", {}), ensure_ascii=False)))   # art … 実在選手に似せた絵(sig.local.json。→docs/41)
     return "\n".join(out)
 
 

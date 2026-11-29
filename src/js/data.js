@@ -901,7 +901,7 @@ for(const c of Object.values(CARDS))if(c.roles.some(r=>LR_ROLE[r]))c.roles=sided
  * 表示の差し替え層。実名パックや画像はここへ流し込む(→docs/01 §1.4)。
  * 本体には架空名だけを持ち、PACK は端末に読み込んだときだけ埋まる。
  */
-const PACK={ names:{}, teams:{}, images:{} };
+const PACK={ names:{}, teams:{}, images:{}, art:{} };   // art … 実在選手に似せた絵(カードid → { stand, play, goal }。→docs/41)
 const nameOf=card=>PACK.names[card.id]||card.name;
 const teamNameOf=t=>(PACK.teams[t.id]&&PACK.teams[t.id].name)||t.name;
 
