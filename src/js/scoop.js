@@ -70,7 +70,7 @@ function scoopAnswer(S,i){
   if(R.link&&r.id&&r.id2&&S.g.pl[r.id]&&S.g.pl[r.id2]&&typeof linkExp==="function"){ linkExp(S,r.id,r.id2,K.linkExp); out.push("🔗 "+nameOf(CARDS[r.id])+" と "+nameOf(CARDS[r.id2])+" の連携が深まった"); }
   if(R.spX2&&S.biz){ S.money=Math.round((S.money-K.spCost)*100)/100; S.biz.spX2=true; out.push("📣 次のミッションの報酬は2倍(資金 −"+K.spCost+"億)"); }
   if(R.plan){ Z.plan={ opp:r.opp }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" の布陣の変更に備える"); }
-  if(R.ob){ S.obSeed=true; out.push("🤝 伝説の OB「チャンピオンズトロフィーか、インターナショナルクラブチャンピオンシップ。どちらかを獲ってみせたら、わしの昔の仲間たちと一戦どうだ」"); }   // 2大巨頭のほのめかし(→docs/44)
+  if(R.ob){ S.obSeed=true; out.push("🤝 伝説の OB「チャンピオンズトロフィーか、インターナショナルクラブチャンピオンシップ。どちらかを獲ってみせたら、わたしの昔の仲間たちと一戦、どうだろう」"); }   // 2大巨頭のほのめかし(→docs/44)
   if(!out.length)out.push("いつもどおりに戻った");
   return out;
 }

@@ -35,7 +35,7 @@ function lmInviteHtml(){
   const S=CL.S, Z=lmState(S); if(!Z.inv||S.termOver)return "";
   const T=TEAMS[Z.inv.team];
   return '<section class="sec sec-ev lm-inv">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag lm">LEGEND</em></b>'+
-    '<p>'+(Z.inv.ob?'あの伝説の OB から、招待状が届きました。「約束どおり、わしの昔の仲間たちと一戦どうだ」とのことです。':'差出人のない招待状が届きました。「頂点に立ったクラブへ。伝説と一戦、交えてみないか」……。')+'</p>'+
+    '<p>'+(Z.inv.ob?'あの伝説の OB から、招待状が届きました。「約束どおり、わたしの昔の仲間たちと一戦、どうだろう」とのことです。':'差出人のない招待状が届きました。「頂点に立ったクラブへ。伝説と一戦、交えてみないか」……。')+'</p>'+
     '<p class="lm-vs"><b>LEGEND MATCH</b> '+teamNameOf(T)+' <small>'+(T.season||"")+'</small></p>'+
     '<div class="sec-ch"><button class="btn ch" data-act="lmgo">挑む</button></div></div></section>';
 }
@@ -56,7 +56,7 @@ function lmMatchStart(){
 function lmMatchEnd(M){
   const S=CL.S, Z=lmState(S), team=G.meta.team, win=M.home.score>M.away.score||(M.pso&&M.pso[0]>M.pso[1]);
   Z.inv=null; Z.done=S.term;
-  if(!win){ persist(S); showClub(); setTimeout(()=>infoBar(["✉ 伝説の OB「いい試合だった。また挑みに来い」"]),300); return; }
+  if(!win){ persist(S); showClub(); setTimeout(()=>infoBar(["✉ 伝説の OB「いい試合だった。また挑みに来てくれ」"]),300); return; }
   Z.won[team]=true;
   const got=lmPack(S,team); persist(S);
   infoBar(["🏆 伝説を破った! レジェンドパックを開ける"]);
