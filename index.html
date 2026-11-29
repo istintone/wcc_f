@@ -16710,11 +16710,34 @@ function storedTheme(){ try{ return localStorage.getItem(THEME_KEY)||THEME_DEFAU
 
 /** 実名パックの形を確かめる。{ names:{カードid:名前}, teams:{クラブid:{name}} } */
 function checkPack(d){
-  if(!d||typeof d!=="object"||typeof d.names!=="object"||typeof d.teams!=="object")return "形が違う(names と teams が要る)";
+  if(!d||typeof d!=="object"||(typeof d.names!=="object"&&typeof d.art!=="object"))return "形が違う(names か art が要る)";
+  d.names=d.names||{}; d.teams=d.teams||{};
   const n=Object.keys(d.names).filter(id=>CARDS[id]&&typeof d.names[id]==="string").length+Object.keys(d.art||{}).filter(id=>CARDS[id]).length;   // 絵だけのパックも読める(→docs/41)
   if(!n)return "このゲームのカードに当てはまる名前・絵が1つも無い";
   return null;
 }
+/** パックを足し合わせる(後ろのものが上書き)。名前・クラブ・生年月日・絵をセットで持つ(→docs/42 §42.3) */
+function mergePack(a,b){
+  const o={ names:Object.assign({},a&&a.names), teams:Object.assign({},a&&a.teams), births:Object.assign({},a&&a.births), art:Object.assign({},a&&a.art) };
+  if(b){ Object.assign(o.names,b.names||{}); Object.assign(o.teams,b.teams||{}); Object.assign(o.births,b.births||{});
+    for(const id in b.art||{})o.art[id]=Object.assign({},o.art[id],b.art[id]); }
+  return o;
+}
+/* 端末への保存は IndexedDB(数百MB まで入る。localStorage は 5MB ほどで、1000人分の絵は入らない)。使えないときだけ localStorage */
+const PACK_DB="wcc_f.pack", PACK_ST="p";
+function packDb(){ return new Promise((ok,ng)=>{ setTimeout(()=>ng(new Error("timeout")),4000);   // 返事が無い端末では localStorage へ
+  try{ const r=indexedDB.open(PACK_DB,1); r.onupgradeneeded=()=>r.result.createObjectStore(PACK_ST); r.onsuccess=()=>ok(r.result); r.onerror=()=>ng(r.error); }catch(e){ ng(e); } }); }
+async function packSave(d){
+  try{ const db=await packDb(); await new Promise((ok,ng)=>{ const t=db.transaction(PACK_ST,"readwrite"); d?t.objectStore(PACK_ST).put(d,"pack"):t.objectStore(PACK_ST).delete("pack"); t.oncomplete=ok; t.onerror=()=>ng(t.error); });
+    try{ localStorage.removeItem(PACK_KEY); }catch(e){} return true; }
+  catch(e){ try{ if(d)localStorage.setItem(PACK_KEY,JSON.stringify(d)); else localStorage.removeItem(PACK_KEY); return true; }catch(e2){ return false; } }
+}
+async function packLoad(){
+  try{ const db=await packDb(); const v=await new Promise((ok,ng)=>{ const r=db.transaction(PACK_ST).objectStore(PACK_ST).get("pack"); r.onsuccess=()=>ok(r.result||null); r.onerror=()=>ng(r.error); }); if(v)return v; }catch(e){}
+  try{ const t=localStorage.getItem(PACK_KEY); return t?JSON.parse(t):null; }catch(e){ return null; }
+}
+/** いま流し込んでいるパック(足し合わせの元) */
+let PACK_NOW=null;
 /** パックを PACK に流し込む(前のパックの名前は消す) */
 function applyPack(d){
   for(const k of Object.keys(PACK.names))delete PACK.names[k];
@@ -16735,14 +16758,11 @@ function applyPack(d){
 }
 /** 起動時: 端末に保存したパックがあれば流し込む */
 function loadStoredPack(){
-  try{
-    const t=localStorage.getItem(PACK_KEY);
-    if(!t)return 0;
-    const d=JSON.parse(t);
-    return checkPack(d)?0:applyPack(d);
-  }catch(e){ return 0; }
+  packLoad().then(d=>{ if(!d||checkPack(d))return; PACK_NOW=d; applyPack(d);
+    if(typeof CL!=="undefined"&&CL.S&&document.getElementById("club").classList.contains("on"))showClub(true); });
+  return 0;
 }
-const packActive=()=>Object.keys(PACK.names).length>0;
+const packActive=()=>Object.keys(PACK.names).length>0||Object.keys(PACK.art).length>0;
 
 /** ファイルを文字列で読む(file:// でも動く。fetch は使わない) */
 function readFileText(file){
@@ -16771,9 +16791,9 @@ function settingsHtml(){
       '<button class="tab'+(BGM.on?' on':'')+'" data-act="bgmtoggle">BGM '+(BGM.on?'あり':'なし')+'</button></div>'+
     // テーマの選択は出さない(ホワイト × レッドだけ。→docs/14 §14.145)
     '<h4>実名パック</h4>'+
-    '<p class="dim">'+(packActive()?'読み込み済み('+Object.keys(PACK.names).length+'人)。この端末の中だけで実名を表示している'
-      :'未読み込み(偽名で表示中)。パックのファイル(.json)を選ぶと、この端末の中だけ実名で表示する')+'</p>'+
-    '<label class="btn btn-sub file">パックを読み込む<input type="file" accept=".json,application/json" data-file="pack"></label>'+
+    '<p class="dim">'+(packActive()?'読み込み済み(名前 '+Object.keys(PACK.names).length+'人 ・ 絵 '+Object.keys(PACK.art).length+'人)。この端末の中だけで使っている'
+      :'未読み込み(偽名で表示中)。パックのファイル(.json)を選ぶと、この端末の中だけ実名と絵で表示する')+'</p>'+
+    '<label class="btn btn-sub file">パックを読み込む(いくつでも足せる)<input type="file" multiple accept=".json,application/json" data-file="pack"></label>'+
     (packActive()?'<button class="btn btn-sub" data-act="unpack">パックを外す(偽名に戻す)</button>':'')+
     '<h4>セーブ</h4>'+
     '<p class="dim">第'+S.term+'任期 '+S.played+'試合目 ・ カード '+Object.keys(S.coll).length+'種 ・ '+kb+' KB。'+
@@ -16806,7 +16826,7 @@ function onSettingsClick(act,b){
   if(act==="rmbad"){ try{ [SAVE_BAD_KEY,SAVE_BAD_KEY+".1",SAVE_BAD_KEY+".2"].forEach(k=>CL.store.removeItem(k)); }catch(e){} settingsMsg("退避したセーブを消した"); return true; }
   if(act==="set"){ CL.alert=""; CL.set=!CL.set; CL.setMsg=""; CL.copyText=""; showClub(true); return true; }
   if(act==="unpack"){
-    try{ localStorage.removeItem(PACK_KEY); }catch(e){}
+    PACK_NOW=null; packSave(null);
     applyPack(null); settingsMsg("パックを外した(偽名に戻した)"); return true;
   }
   if(act==="export"){
@@ -16829,15 +16849,22 @@ function onSettingsClick(act,b){
 async function onSettingsFile(input){
   const f=input.files&&input.files[0], kind=input.dataset.file;
   if(!f)return;
+  if(kind==="pack"){
+    // 選んだファイルを全部、今のパックに足す(名前・絵をセットで。→docs/42 §42.3)
+    let d=PACK_NOW, n=0;
+    for(const file of input.files){
+      let x=null; try{ x=JSON.parse(await readFileText(file)); }catch(e){}
+      const bad=checkPack(x); if(bad){ settingsMsg(file.name+" を読み込めなかった: "+bad); return; }
+      d=mergePack(d,x); n++;
+    }
+    PACK_NOW=d; applyPack(d);
+    const ok=await packSave(d);
+    settingsMsg("パックを読み込んだ("+n+"ファイル ・ 名前 "+Object.keys(PACK.names).length+"人 ・ 絵 "+Object.keys(PACK.art).length+"人)"+(ok?"":"。端末に保存できなかったので、次に開いたときは読み込み直す"));
+    return;
+  }
   let text="";
   try{ text=await readFileText(f); }catch(e){ settingsMsg("ファイルを読めなかった"); return; }
-  if(kind==="pack"){
-    let d=null; try{ d=JSON.parse(text); }catch(e){}
-    const bad=checkPack(d);
-    if(bad){ settingsMsg("パックを読み込めなかった: "+bad); return; }
-    try{ localStorage.setItem(PACK_KEY,JSON.stringify(d)); }catch(e){}
-    settingsMsg("パックを読み込んだ("+applyPack(d)+"人を実名で表示)");
-  }else{
+  {
     const box={ v:text, getItem(){ return this.v; }, setItem(){}, removeItem(){} };
     const L=loadCareer(box);
     if(!L){ settingsMsg("セーブを読み込めなかった(形が違うか、壊れている)"); return; }

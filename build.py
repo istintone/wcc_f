@@ -59,6 +59,18 @@ def _font_css():
     return "\n".join(out)
 
 
+def merged_pack():
+    """packs/*.local.json(実名・絵)を1つにまとめる(後ろのファイルが上書き)。→docs/42 §42.3"""
+    o = {"names": {}, "teams": {}, "births": {}, "art": {}}
+    for f in sorted((ROOT / "packs").glob("*.local.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for k in ("names", "teams", "births"):
+            o[k].update(d.get(k, {}))
+        for cid, a in d.get("art", {}).items():
+            o["art"].setdefault(cid, {}).update(a)
+    return o
+
+
 def _pack_js():
     """packs/*.local.json(実名パック)を PACK に流し込む JS。main.js(起動)の直前に置く"""
     out = []
@@ -96,6 +108,11 @@ def assemble(real=False):
             sys.exit("ERROR: src/index.html に %s が1つだけ必要です" % mark)
     html = html.replace("/*__CSS__*/", _font_css() + "\n\n" + _join("css", CSS_FILES))
     js = _join("js", JS_FILES[:-1]) + "\n\n" + (_pack_js() + "\n\n" if real else "") + _join("js", JS_FILES[-1:])
+    if real:   # 電話で読み込む用に、実名と絵を1つにまとめたパックも書き出す(Git管理外。→docs/42 §42.3)
+        out = ROOT / "packs" / "out" / "wcc_f-pack.local.json"
+        out.parent.mkdir(exist_ok=True)
+        out.write_text(json.dumps(merged_pack(), ensure_ascii=False), encoding="utf-8")
+        print("実名パック(1つにまとめたもの) -> packs/out/" + out.name, "(%d KB。Git管理外・公開しない)" % (out.stat().st_size // 1024))
     if "--check" not in sys.argv:
         _check_js(js)
     return html.replace("/*__JS__*/", js)
