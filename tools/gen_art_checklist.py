@@ -77,8 +77,9 @@ def main():
         a = art.get(c["id"], {})
         imgs = "".join('<img src="%s" alt="">' % a[k] for k in ("stand", "play", "goal") if a.get(k)) if c["art"] else ""
         return ('<tr class="%s" data-q="%s">' % ("ok" if c["art"] else "ng", e((c["real"] + " " + c["fake"] + " " + c["id"]).lower())) +
-                '<td class="pic">%s</td><td><b>%s</b><small>%s ・ %s</small></td><td>%s</td><td>%s<small>%s歳</small></td>'
+                '<td class="pic"%s>%s</td><td><b>%s</b><small>%s ・ %s</small></td><td>%s</td><td>%s<small>%s歳</small></td>'
                 '<td><i class="r r-%s">%s</i><small>格 %s</small></td><td>%s</td><td class="st">%s</td></tr>' % (
+                    (' data-src="%s" data-nm="%s"' % (e("../" + c["file"]) if c["file"] else "", e(c["real"] + " " + c["id"]))) if c["art"] else "",
                     imgs or '<span class="none">絵なし</span>', e(c["real"]), e(c["id"]), e(c["fake"]) + ("" if c["kind"] != "ルーキー" else " <i class='rc'>RC</i>"),
                     e(str(c["no"])), e(c["roles"]), c["age"], c["rar"], c["rar"], c["grade"], e(c["pers"]),
                     ("✓ " + e(c["file"])) if c["art"] else ("置き場: <code>" + e(c["want"]) + "</code>")))
@@ -108,16 +109,31 @@ tr.ok td.st{color:#1a7a3a}td.st code{font-size:11px;background:#f6f4ef;padding:1
 .r{font-style:normal;font-weight:700;font-size:11px;padding:0 5px;color:#fff;background:#888}.r-L{background:#b8892c}.r-K{background:#6b4bd6}.r-B{background:#222}.r-A{background:linear-gradient(90deg,#0b0b0b,#d4af37)}
 .rc{font-style:normal;font-size:10px;color:#fff;background:var(--red);padding:0 4px}
 body.only-ng tr.ok{display:none}tr.hide{display:none}
+tr.ok td.pic{cursor:zoom-in}
+#zoom{position:fixed;inset:0;z-index:9;background:rgba(20,20,20,.96);display:none;overflow:auto;padding:16px;box-sizing:border-box;cursor:zoom-out}
+#zoom.on{display:block}#zoom h3{color:#fff;margin:0 0 10px;font-size:15px}
+#zoom .three{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#zoom .three{flex-wrap:nowrap}#zoom .three img{height:auto;width:calc((100% - 16px) / 3);max-width:240px;background:#2f7a43;image-rendering:pixelated}
+#zoom .orig{max-width:100%;height:auto;background:#fff}#zoom small{color:#bbb;display:block;margin:2px 0 6px}
 @media (max-width:640px){td.pic img{height:44px}td:nth-child(5),td:nth-child(6){display:none}}
 </style></head><body>
 <header><h1>選手の絵のチェックリスト <small style="font-weight:400;color:var(--mute)">(手元だけ・実名入り)</small></h1>
 <div class="bar"><b>絵あり {HAS} / {N} 人</b><button id="all" class="on">全員</button><button id="ng">絵なしだけ</button><input id="q" placeholder="名前・id で探す"></div>
 <div class="meter"><i style="width:{PCT}%"></i></div></header>
 <main>{MAIN}</main>
+<div id="zoom"></div>
 <script>
 const b=document.body, A=document.getElementById("all"), N=document.getElementById("ng");
 A.onclick=()=>{ b.classList.remove("only-ng"); A.classList.add("on"); N.classList.remove("on"); };
 N.onclick=()=>{ b.classList.add("only-ng"); N.classList.add("on"); A.classList.remove("on"); };
+const Z=document.getElementById("zoom");
+document.querySelectorAll("tr.ok td.pic").forEach(td=>td.onclick=()=>{
+  const im=[...td.querySelectorAll("img")].map(i=>'<img src="'+i.src+'" alt="">').join("");
+  Z.innerHTML='<h3>'+td.dataset.nm+'</h3><div class="three">'+im+'</div>'+(td.dataset.src?'<small>元の絵(置き場)</small><img class="orig" src="'+td.dataset.src+'" alt="">':'');
+  Z.classList.add("on");
+});
+Z.onclick=()=>Z.classList.remove("on");
+document.addEventListener("keydown",e=>{ if(e.key==="Escape")Z.classList.remove("on"); });
 document.getElementById("q").oninput=e=>{ const v=e.target.value.trim().toLowerCase(); document.querySelectorAll("tr[data-q]").forEach(t=>t.classList.toggle("hide",!!v&&!t.dataset.q.includes(v))); };
 </script></body></html>""".replace("{HAS}", str(has)).replace("{N}", str(n)).replace("{PCT}", "%.1f" % (has * 100 / n)).replace("{MAIN}", "".join(sec))
     OUT_HTML.write_text(page, encoding="utf-8")
