@@ -98,8 +98,8 @@ def data_url(im):
     return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
 
-STAND_H = 374   # 立ち絵の背丈(セル 420×500 の物差し。docs/41 のサイズ基準)
-FOOT_Y = 470    # 足元
+STAND_H = 455   # 立ち絵の背丈(セル 420×500 の物差し)。ゲームの汎用の絵(背丈が枠の 95%)に近づける(2026-11-30。374 では一回り小さかった)
+FOOT_Y = 494    # 足元(汎用の絵と同じく下端近く)
 
 
 def keep_main(cell, gap=24):
@@ -177,7 +177,7 @@ def cut3(f):
         canvas = Image.new("RGBA", (420, 500), (255, 255, 255, 0))
         if b:
             piece = cells[k].crop(b)
-            s = min(s0, 410 / piece.width, FOOT_Y / piece.height)
+            s = min(s0, 416 / piece.width, FOOT_Y / piece.height)
             piece = piece.resize((max(1, round(piece.width * s)), max(1, round(piece.height * s))), Image.LANCZOS)
             canvas.alpha_composite(piece, (210 - piece.width // 2, FOOT_Y - piece.height))
         out[kind] = data_url(canvas.resize((W, round(500 * W / 420)), Image.LANCZOS))
