@@ -79,6 +79,7 @@ def _pack_js():
         out.append("Object.assign(PACK.names,%s);Object.assign(PACK.teams,%s);Object.assign(PACK.art,%s);" % (
             json.dumps(d.get("names", {}), ensure_ascii=False), json.dumps(d.get("teams", {}), ensure_ascii=False),
             json.dumps(d.get("art", {}), ensure_ascii=False)))   # art … 実在選手に似せた絵(sig.local.json。→docs/41)
+    out.append("var PACK_EMBED=true;")   # 手元版: 埋め込んだパックを、端末に前に保存したパックより優先する(settings.js の loadStoredPack)
     return "\n".join(out)
 
 

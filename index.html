@@ -16923,6 +16923,7 @@ function applyPack(d){
 }
 /** 起動時: 端末に保存したパックがあれば流し込む */
 function loadStoredPack(){
+  if(typeof PACK_EMBED!=="undefined")return 0;   // 手元版(build.py --real)は埋め込んだパックが新しい。前に保存した古いパックで上書きしない
   packLoad().then(d=>{ if(!d||checkPack(d))return; PACK_NOW=d; applyPack(d);
     if(typeof CL!=="undefined"&&CL.S&&document.getElementById("club").classList.contains("on"))showClub(true); });
   return 0;
