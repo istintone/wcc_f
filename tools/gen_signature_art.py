@@ -68,6 +68,27 @@ def clear_bg(im):
         if x < w - 1: stack.append((x + 1, y))
         if y > 0: stack.append((x, y - 1))
         if y < h - 1: stack.append((x, y + 1))
+    # 2段目: 外とつながっていない真っ白の広い塊のうち、絵の下のほう(足元)にあるもの。脚と地面の影に囲まれた背景(2026-11-30。
+    # pftb の絵で脚の間の白が残った)。ユニフォームの白は陰影があって真っ白の面が小さいので残る
+    pure = lambda c: c[3] and min(c[:3]) >= 248
+    ys = [y for y in range(h) for x in range(0, w, 4) if px[x, y][3]]
+    top, bot = (min(ys), max(ys)) if ys else (0, h)
+    lab = bytearray(w * h)
+    for sy in range(h):
+        for sx in range(w):
+            if lab[sy * w + sx] or not pure(px[sx, sy]):
+                continue
+            comp, st = [], [(sx, sy)]
+            lab[sy * w + sx] = 1
+            while st:
+                x, y = st.pop(); comp.append((x, y))
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= nx < w and 0 <= ny < h and not lab[ny * w + nx] and pure(px[nx, ny]):
+                        lab[ny * w + nx] = 1; st.append((nx, ny))
+            if len(comp) >= w * h * 0.004 and max(y for _, y in comp) > top + (bot - top) * 0.75:
+                for x, y in comp:
+                    px[x, y] = (255, 255, 255, 0)
+    
     return im
 
 
@@ -119,14 +140,25 @@ def keep_main(cell, gap=24):
 
 
 def erase_rules(im):
-    """縦に通った細い線(セルの境目の罫線。Gemini が描くことがある)を白く塗る。上から下まで 90% 以上が白でない列"""
+    """縦に通った細い線(セルの境目の罫線。Gemini が描くことがある)を白く塗る。
+    罫線と見なすのは: 上から下まで 97% 以上が白でなく、その色が灰色(色みが無い)で、4px 離れた両隣の列がほぼ白の列。
+    選手の体を縦に貫く列(上から下までいっぱいに描いた絵の真ん中)を消さないため(2026-11-30。bar04・bar07 で縦の線が出た)"""
     im = im.convert("RGB")
     w, h = im.size
     px = im.load()
-    for x in range(w):
-        if sum(1 for y in range(0, h, 2) if sum(px[x, y]) < 708) >= h // 2 * 0.9:
+    ys = range(0, h, 2)
+    dark = lambda x, y: sum(px[x, y]) < 708
+    gray = lambda c: max(c) - min(c) < 24
+    for x in range(4, w - 4):
+        col = [y for y in ys if dark(x, y)]
+        if len(col) < len(ys) * 0.97 or sum(1 for y in col if gray(px[x, y])) < len(col) * 0.95:
+            continue
+        if any(sum(1 for y in ys if dark(x + d, y)) > len(ys) * 0.3 for d in (-4, 4)):
+            continue
+        for xx in range(x - 1, x + 2):
             for y in range(h):
-                px[x, y] = (255, 255, 255)
+                if gray(px[xx, y]):
+                    px[xx, y] = (255, 255, 255)
     return im
 
 
