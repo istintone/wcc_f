@@ -1827,47 +1827,84 @@ function paperFront(a,o){
     paperMatchBox(a)+
     (!p3&&a.side.length?'<aside id="ppGossip" class="pp-gos"><header><b>RUMORS</b><span>ゴシップ</span></header><ol>'+a.side.map(x=>'<li>'+x+'</li>').join("")+'</ol></aside>':'');
 }
-/** 面をめくる。d = +1 次の面(下からめくれて上へ)/ -1 前の面(上から降りてくる)。描き直さずに紙の印だけ替える */
-function ppTurn(d){
-  const pw=document.querySelector("#club .paper-wrap"); if(!pw)return false;
-  const sh=[...pw.querySelectorAll(".pp-sheet")], cur=CL.ppPg||0, nx=cur+d; if(nx<0||nx>=sh.length)return false;
-  sh.forEach(s=>{ s.classList.remove("drag"); s.style.transform=""; });
-  if(d>0){ sh[cur].classList.replace("cur","up"); sh[nx].classList.replace("dn","cur"); }
-  else{ sh[nx].classList.replace("up","cur"); sh[cur].classList.replace("cur","dn"); }
-  CL.ppPg=nx; pw.querySelectorAll(".pp-dots>i").forEach((x,k)=>x.classList.toggle("on",k===nx));
-  pw.scrollTo({ top:0, behavior:"smooth" });
-  if(typeof sndFlip==="function")try{ sndFlip(); }catch(e){}
-  return true;
+/* ---- 面をめくる(→docs/34 §34.14)。紙は平らなまま、右下の角から左上へ斜めの折り目が動く。
+   折り目の外は切り取り(clip-path)、その分を裏返った紙として折り目で映して重ねる。切り口から下の面が見え、折り目のそばに影 ---- */
+const PP_DIR=(()=>{ const x=-0.62, y=-1, l=Math.hypot(x,y); return [x/l,y/l]; })();   // 角が動く向き(左上。やや上向き)
+/** めくりの形を描く。q = めくった割合(0 = 平ら・1 = めくり切った) */
+function ppPeel(fx,q){
+  const W=fx.W, H=fx.H, [dx,dy]=PP_DIR, nX=-dx, nY=-dy;   // n … 折り目に垂直、角の側を向く
+  const t=q*(2*(W*nX+H*nY)+40), mX=W+dx*t/2, mY=H+dy*t/2;   // 角は (W,H) から t だけ動く。折り目は角と動いた先の真ん中
+  const side=(x,y)=>(x-mX)*nX+(y-mY)*nY;   // > 0 が切り取られる側
+  const R=[[0,0],[W,0],[W,H],[0,H]], keep=[], cut=[];
+  for(let i=0;i<4;i++){ const A=R[i], B=R[(i+1)%4], sa=side(A[0],A[1]), sb=side(B[0],B[1]);
+    (sa<=0?keep:cut).push(A);
+    if((sa<=0)!==(sb<=0)){ const k=sa/(sa-sb), X=[A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k]; keep.push(X); cut.push(X); } }
+  const poly=(P,ox,oy)=>P.length?"polygon("+P.map(p=>(p[0]+ox).toFixed(1)+"px "+(p[1]+oy).toFixed(1)+"px").join(",")+")":"polygon(0 0,0 0,0 0)";
+  const refl=cut.map(([x,y])=>{ const sd=side(x,y); return [x-2*sd*nX,y-2*sd*nY]; });
+  fx.s.style.clipPath=poly(keep,0,0);
+  fx.flap.style.clipPath=poly(refl,W,H);
+  fx.shade.style.clipPath=poly(cut,W,H);
+  const ang=Math.atan2(dy,dx)*180/Math.PI;   // 裏の紙の陰は折り目から角の動く向きへ
+  fx.flapG.style.transform=fx.shadeG.style.transform="translate("+(mX+W).toFixed(1)+"px,"+(mY+H).toFixed(1)+"px) rotate("+ang.toFixed(1)+"deg)";
+  fx.wrap.style.opacity=q>0.985?0:1;
 }
+/** めくりを始める。d = +1 次の面 / -1 前の面(めくり切った前の面を戻す) */
+function ppStart(d){
+  const pw=document.querySelector("#club .paper-wrap"); if(!pw)return null;
+  const sh=[...pw.querySelectorAll(".pp-sheet")], cur=CL.ppPg||0, nx=cur+d; if(nx<0||nx>=sh.length)return null;
+  const s=d>0?sh[cur]:sh[nx], under=d>0?sh[nx]:sh[cur], box=s.parentNode;
+  s.classList.add("peel"); under.classList.add("nx");
+  const W=s.offsetWidth, H=s.offsetHeight;
+  const wrap=document.createElement("div"); wrap.className="pp-flapw"; wrap.style.width=W+"px"; wrap.style.height=H+"px";
+  wrap.innerHTML='<i class="pp-shade"><b></b></i><span class="pp-flaps"><i class="pp-flap"><b></b></i></span>';   // 影は裏返った紙(pp-flaps)にだけ落とす
+  for(const e of wrap.querySelectorAll(".pp-shade,.pp-flap")){ e.style.left=-W+"px"; e.style.top=-H+"px"; e.style.width=3*W+"px"; e.style.height=3*H+"px"; }
+  box.appendChild(wrap);
+  const fx={ d, s, under, wrap, W, H, pw, cur, nx, flap:wrap.querySelector(".pp-flap"), shade:wrap.querySelector(".pp-shade"),
+    flapG:wrap.querySelector(".pp-flap>b"), shadeG:wrap.querySelector(".pp-shade>b"), q:d>0?0:1 };
+  ppPeel(fx,fx.q);
+  return fx;
+}
+/** めくりを終える。ok = 最後までめくる / 戻す。指を離したあとやボタンのときは動かして終える */
+function ppEnd(fx,ok){
+  const to=fx.d>0?(ok?1:0):(ok?0:1), from=fx.q, t0=performance.now(), T=Math.max(160,Math.abs(to-from)*520);
+  const ease=x=>1-Math.pow(1-x,3);
+  const step=now=>{ const k=Math.min(1,(now-t0)/T); fx.q=from+(to-from)*ease(k); ppPeel(fx,fx.q);
+    if(k<1){ requestAnimationFrame(step); return; }
+    fx.wrap.remove(); fx.s.classList.remove("peel"); fx.under.classList.remove("nx"); fx.s.style.clipPath="";
+    if(ok){ const sh=[...fx.pw.querySelectorAll(".pp-sheet")];
+      if(fx.d>0){ sh[fx.cur].classList.replace("cur","up"); sh[fx.nx].classList.replace("dn","cur"); }
+      else{ sh[fx.nx].classList.replace("up","cur"); sh[fx.cur].classList.replace("cur","dn"); }
+      CL.ppPg=fx.nx; fx.pw.querySelectorAll(".pp-dots>i").forEach((x,k)=>x.classList.toggle("on",k===fx.nx));
+      fx.pw.scrollTo({ top:0, behavior:"smooth" }); }
+    CL.ppBusy=false; };
+  CL.ppBusy=true;
+  if(ok&&typeof sndFlip==="function")try{ sndFlip(); }catch(e){}
+  requestAnimationFrame(step);
+}
+/** 面をめくる(右下の折り返し・ホイールから) */
+function ppTurn(d){ if(CL.ppBusy)return false; const fx=ppStart(d); if(!fx)return false; ppEnd(fx,true); return true; }
 /** 新聞の指の動き(→docs/34 §34.9・§34.14)
  *  横のスワイプ … 前後の号(バックナンバー)
- *  上へはらう   … いちばん下まで読んだ面が、下の端から持ち上がってめくれる(指に付いてくる。3割を超えて離すとめくる)
- *  下へはらう   … いちばん上にいるとき、前の面が上から降りてくる */
+ *  上へはらう   … いちばん下まで読んだ面が、右下の角から斜めにめくれる(指に付いてくる。3割を超えて離すとめくる)
+ *  下へはらう   … いちばん上にいるとき、前の面が左上から戻ってくる */
 function ppBind(pw){
-  let t0=null, drag=null, p=0;
-  const sheets=()=>[...pw.querySelectorAll(".pp-sheet")];
+  let t0=null, fx=null;
   const atTop=()=>pw.scrollTop<=2, atBot=()=>pw.scrollTop+pw.clientHeight>=pw.scrollHeight-4;
-  const ANG=104;   // めくり切った角度(90 を超えると裏返って見えなくなる)
-  pw.addEventListener("touchstart",e=>{ t0=[e.touches[0].clientX,e.touches[0].clientY,atTop(),atBot()]; drag=null; p=0; },{ passive:true });
+  pw.addEventListener("touchstart",e=>{ t0=CL.ppBusy?null:[e.touches[0].clientX,e.touches[0].clientY,atTop(),atBot()]; fx=null; },{ passive:true });
   pw.addEventListener("touchmove",e=>{ if(!t0)return;
-    const dx=e.touches[0].clientX-t0[0], dy=e.touches[0].clientY-t0[1], sh=sheets(), cur=CL.ppPg||0;
-    if(!drag){
+    const dx=e.touches[0].clientX-t0[0], dy=e.touches[0].clientY-t0[1];
+    if(!fx){
       if(Math.abs(dy)<12||Math.abs(dy)<Math.abs(dx)*1.2)return;
-      if(dy<0&&t0[3]&&cur<sh.length-1)drag={ d:1, s:sh[cur] };
-      else if(dy>0&&t0[2]&&cur>0)drag={ d:-1, s:sh[cur-1] };
-      else return;
-      drag.s.classList.add("drag");
+      if(dy<0&&t0[3])fx=ppStart(1); else if(dy>0&&t0[2])fx=ppStart(-1);
+      if(!fx){ t0=null; return; }
     }
     e.preventDefault();
-    const H=Math.max(240,drag.s.offsetHeight*0.55);
-    p=Math.min(1,Math.abs(dy)/H);
-    drag.s.style.transform="rotateX("+((drag.d>0?p:1-p)*ANG).toFixed(1)+"deg)";
+    const k=Math.min(1,Math.hypot(dx,dy)/Math.max(260,fx.H*0.6));   // 指が動いた長さ
+    fx.q=fx.d>0?k:1-k; ppPeel(fx,fx.q);
   },{ passive:false });
   pw.addEventListener("touchend",e=>{ if(!t0)return;
     const dx=e.changedTouches[0].clientX-t0[0], dy=e.changedTouches[0].clientY-t0[1]; t0=null;
-    if(drag){ const d=drag.d, s=drag.s; drag=null; s.classList.remove("drag");
-      if(p>0.3)ppTurn(d); else s.style.transform="";
-      return; }
+    if(fx){ const f=fx; fx=null; ppEnd(f,f.d>0?f.q>0.3:f.q<0.7); return; }
     if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
     const btn=pw.querySelector(dx<0?".pp-arw.r":".pp-arw.l"); if(btn&&!btn.disabled)btn.click(); });
   // PC: いちばん下でさらにホイールを回すとめくる・いちばん上で戻す
