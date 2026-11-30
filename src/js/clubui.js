@@ -72,11 +72,7 @@ function showClub(keepScroll){
   if(pitch)sqBind(pitch);
   k3dBind();                                   // 大きなカード(→docs/14 §14.114)
   holdBind();                                  // 長押しのボタン(→docs/14 §14.124)
-  { const pw=el.querySelector(".paper-wrap"); if(pw){ let t0=null;   // 新聞: 横のスワイプで前後の号(バックナンバー)。縦は面を下へ読む(→docs/34 §34.9)
-      pw.addEventListener("touchstart",e=>{ t0=[e.touches[0].clientX,e.touches[0].clientY]; },{ passive:true });
-      pw.addEventListener("touchend",e=>{ if(!t0)return; const dx=e.changedTouches[0].clientX-t0[0], dy=e.changedTouches[0].clientY-t0[1]; t0=null;
-        if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
-        const btn=pw.querySelector(dx<0?".pp-arw.r":".pp-arw.l"); if(btn&&!btn.disabled)btn.click(); }); } }
+  if(el.querySelector(".paper-wrap"))ppBind(el.querySelector(".paper-wrap"));
   // 画面の切り替えに向き(→docs/33 §33.10 GC2): タブは並びの右へ行くと右から、準備の段は進むと右から・戻ると左から入る
   const vk=CL.flow==="prep"&&!CL.S.termOver?["p",CL.S.g.step==="train"?1:CL.strat?4:CL.scout?3:2]:["t",TABS.findIndex(t=>t[0]===CL.tab)];
   if(main&&CL._vk&&(CL._vk[0]!==vk[0]?1:CL._vk[1]!==vk[1]))main.classList.add(CL._vk[0]!==vk[0]?(vk[0]==="p"?"sl-r":"sl-l"):vk[1]>CL._vk[1]?"sl-r":"sl-l");   /* タブ → 準備は右から、準備 → タブは左から(→docs/33 §33.15) */
@@ -1806,11 +1802,22 @@ function paperHtml(i){
   const heroArt=img?'<img class="pp-ph" src="'+img+'" alt="">':(a.stadLv?'<div class="pp-stad">'+stadiumSvg(a.stadLv)+'</div>':'');
   const lead=String(a.lead||""), drop=lead.slice(0,1), rest=lead.slice(1);
   const p2=paperPage2(a), p3=paperPage3(a), dir=CL.paperDir?' sl-'+CL.paperDir:''; CL.paperDir=null;
-  return '<div class="paper-wrap" data-act="paperclose">'+nav+'<div class="pp-view'+dir+'" data-act="none"><div class="pp-pages" data-act="none"><article class="paper v2 k-'+a.kind+'" data-act="none">'+
+  // 面は1枚ずつ。上へはらう(または右下の折り返し)と下からめくれて次の面、下へはらうと前の面が降りてくる(→docs/34 §34.14)
+  const pgs=['<article class="paper v2 k-'+a.kind+'" data-act="none">'+paperFront(a,{ town, short, isM, compLine:isM?compNm(a.comp)+(a.label?' ・ '+compEn(a).round:''):a.tag, heroArt, voto, score, ph, drop, rest, p3 })+'</article>',p2,p3].filter(Boolean);
+  if(CL.ppGos){ CL.ppPg=pgs.length-1; CL.ppGos=false; }   // ゴシップ欄から開く: ゴシップの載る面(3面があれば3面、なければ1面)
+  const pg=CL.ppPg=Math.max(0,Math.min(pgs.length-1,CL.ppPg||0));
+  const dots=pgs.length>1?'<i class="pp-dots">'+pgs.map((_,k)=>'<i class="'+(k===pg?'on':'')+'"></i>').join("")+'</i>':'';
+  return '<div class="paper-wrap" data-act="paperclose">'+nav.replace('</b>','</b>'+dots)+'<div class="pp-view'+dir+'" data-act="none"><div class="pp-pages flip" data-act="none">'+
+    pgs.map((h,k)=>'<div class="pp-sheet '+(k<pg?'up':k===pg?'cur':'dn')+'" data-pg="'+k+'" data-act="none">'+h+(k<pgs.length-1?'<button class="pp-ear" data-act="ppnext" aria-label="次の面"></button>':'')+'</div>').join("")+'</div></div></div>';
+}
+/** 1面の中身 */
+function paperFront(a,o){
+  const { town, short, isM, compLine, heroArt, voto, score, ph, drop, rest, p3 }=o;
+  return ''+
     '<div class="pp-strip"><span>第'+a.term+'任期 ・ No.'+a.no+'</span><span>'+town+'</span><span>¥150</span></div>'+
     '<header class="pp-mast"><b>'+short+'<em>SPORT</em></b><small>QUOTIDIANO SPORTIVO</small></header>'+
     '<div class="pp-hero">'+
-      '<p class="pp-kick">'+(isM?compNm(a.comp)+(a.label?' ・ '+compEn(a).round:''):a.tag)+'</p>'+
+      '<p class="pp-kick">'+compLine+'</p>'+
       heroArt+voto+(isM?score:'')+
       (ph?'<p class="pp-cap">'+nameOf(ph)+'</p>':'')+
     '</div>'+
@@ -1818,8 +1825,56 @@ function paperHtml(i){
     '<h1 class="pp-h1">'+a.head+'</h1><p class="pp-sub">'+a.sub+'</p>'+
     '<div class="pp-body"><p class="pp-lead"><b class="pp-drop">'+drop+'</b>'+rest+'</p>'+(a.quote?'<blockquote class="pp-q">'+a.quote+'</blockquote>':'')+'</div>'+
     paperMatchBox(a)+
-    (!p3&&a.side.length?'<aside id="ppGossip" class="pp-gos"><header><b>RUMORS</b><span>ゴシップ</span></header><ol>'+a.side.map(x=>'<li>'+x+'</li>').join("")+'</ol></aside>':'')+
-    '</article>'+(p2||'')+(p3||'')+'</div></div></div>';
+    (!p3&&a.side.length?'<aside id="ppGossip" class="pp-gos"><header><b>RUMORS</b><span>ゴシップ</span></header><ol>'+a.side.map(x=>'<li>'+x+'</li>').join("")+'</ol></aside>':'');
+}
+/** 面をめくる。d = +1 次の面(下からめくれて上へ)/ -1 前の面(上から降りてくる)。描き直さずに紙の印だけ替える */
+function ppTurn(d){
+  const pw=document.querySelector("#club .paper-wrap"); if(!pw)return false;
+  const sh=[...pw.querySelectorAll(".pp-sheet")], cur=CL.ppPg||0, nx=cur+d; if(nx<0||nx>=sh.length)return false;
+  sh.forEach(s=>{ s.classList.remove("drag"); s.style.transform=""; });
+  if(d>0){ sh[cur].classList.replace("cur","up"); sh[nx].classList.replace("dn","cur"); }
+  else{ sh[nx].classList.replace("up","cur"); sh[cur].classList.replace("cur","dn"); }
+  CL.ppPg=nx; pw.querySelectorAll(".pp-dots>i").forEach((x,k)=>x.classList.toggle("on",k===nx));
+  pw.scrollTo({ top:0, behavior:"smooth" });
+  if(typeof sndFlip==="function")try{ sndFlip(); }catch(e){}
+  return true;
+}
+/** 新聞の指の動き(→docs/34 §34.9・§34.14)
+ *  横のスワイプ … 前後の号(バックナンバー)
+ *  上へはらう   … いちばん下まで読んだ面が、下の端から持ち上がってめくれる(指に付いてくる。3割を超えて離すとめくる)
+ *  下へはらう   … いちばん上にいるとき、前の面が上から降りてくる */
+function ppBind(pw){
+  let t0=null, drag=null, p=0;
+  const sheets=()=>[...pw.querySelectorAll(".pp-sheet")];
+  const atTop=()=>pw.scrollTop<=2, atBot=()=>pw.scrollTop+pw.clientHeight>=pw.scrollHeight-4;
+  const ANG=104;   // めくり切った角度(90 を超えると裏返って見えなくなる)
+  pw.addEventListener("touchstart",e=>{ t0=[e.touches[0].clientX,e.touches[0].clientY,atTop(),atBot()]; drag=null; p=0; },{ passive:true });
+  pw.addEventListener("touchmove",e=>{ if(!t0)return;
+    const dx=e.touches[0].clientX-t0[0], dy=e.touches[0].clientY-t0[1], sh=sheets(), cur=CL.ppPg||0;
+    if(!drag){
+      if(Math.abs(dy)<12||Math.abs(dy)<Math.abs(dx)*1.2)return;
+      if(dy<0&&t0[3]&&cur<sh.length-1)drag={ d:1, s:sh[cur] };
+      else if(dy>0&&t0[2]&&cur>0)drag={ d:-1, s:sh[cur-1] };
+      else return;
+      drag.s.classList.add("drag");
+    }
+    e.preventDefault();
+    const H=Math.max(240,drag.s.offsetHeight*0.55);
+    p=Math.min(1,Math.abs(dy)/H);
+    drag.s.style.transform="rotateX("+((drag.d>0?p:1-p)*ANG).toFixed(1)+"deg)";
+  },{ passive:false });
+  pw.addEventListener("touchend",e=>{ if(!t0)return;
+    const dx=e.changedTouches[0].clientX-t0[0], dy=e.changedTouches[0].clientY-t0[1]; t0=null;
+    if(drag){ const d=drag.d, s=drag.s; drag=null; s.classList.remove("drag");
+      if(p>0.3)ppTurn(d); else s.style.transform="";
+      return; }
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    const btn=pw.querySelector(dx<0?".pp-arw.r":".pp-arw.l"); if(btn&&!btn.disabled)btn.click(); });
+  // PC: いちばん下でさらにホイールを回すとめくる・いちばん上で戻す
+  let wl=0;
+  pw.addEventListener("wheel",e=>{ const now=Date.now(); if(now-wl<700)return;
+    if(e.deltaY>30&&atBot()){ if(ppTurn(1))wl=now; }
+    else if(e.deltaY<-30&&atTop()){ if(ppTurn(-1))wl=now; } },{ passive:true });
 }
 /** 1面の下: 試合のデータ(支配率・シュート・得点の経過。→docs/34 §34.7) */
 function paperMatchBox(a){
@@ -1855,7 +1910,7 @@ function paperPage3(a){
   const next=T?'<section class="pp-box"><p class="pp-k">PROSSIMA ・ NEXT</p><b>'+teamNameOf(T)+' <small>'+"★".repeat(tierOf(a.next.opp))+'</small></b><p>'+(COMPS[a.next.comp]?compNm(a.next.comp)+'。':'')+(kp?'KP は '+nameOf(kp)+(st?'('+st.name+')':'')+'。':'')+(pers?'相手監督は'+pers+'型。':'')+'</p></section>':'';
   const ind=a.ad&&typeof SP_IND!=="undefined"?(SP_IND.find(x=>x.id===a.ad.ind)||{}).name:'';
   return '<article class="paper v2 pp-p3" data-act="none"><div class="pp-folio"><span>PROSSIMA &amp; PETTEGOLEZZI</span><span>3</span></div>'+next+
-    '<div class="pp-two">'+(a.side.length?'<section class="pp-sec"><p class="pp-k">RUMORS ・ ゴシップ</p><ol class="pp-rum">'+a.side.map(x=>'<li>'+x+(a.scoop&&x===a.scoop.txt?scoopStamp(a):'')+'</li>').join("")+'</ol></section>':'')+
+    '<div class="pp-two">'+(a.side.length?'<section id="ppGossip" class="pp-sec"><p class="pp-k">RUMORS ・ ゴシップ</p><ol class="pp-rum">'+a.side.map(x=>'<li>'+x+(a.scoop&&x===a.scoop.txt?scoopStamp(a):'')+'</li>').join("")+'</ol></section>':'')+
     (a.col?'<section class="pp-sec"><p class="pp-k">LA RUBRICA ・ コラム</p><div class="pp-col">'+secAv(S)+'<p><b>秘書 '+secOf(S).name+'</b><br>'+a.col+'</p></div></section>':'')+'</div>'+
     (a.letter?'<p class="pp-letter">「'+a.letter+'」<small>'+(S.club?S.club.town:'')+'・サポーター</small></p>':'')+
     (a.ad?'<div class="pp-ad" style="--spc:'+spColors(a.ad)[0]+'"><small>OFFICIAL SPONSOR</small>'+spLogoSvg(a.ad,true)+'<small>'+a.ad.name+' ・ '+ind+'</small></div>':'')+'</article>';   // 広告はスポンサーのロゴバナー(→docs/35 §35.3)
@@ -2214,10 +2269,11 @@ function onClubClick(e){
   if(act==="chatgo"){ CL.chat=null; CL.scout=true; showClub(); return; }   // 最後の1回の結果を見てから視察へ   // 最後の1回の結果を見てから戦略方針へ
   if(act==="ppage"){ CL.paperPg=+b.dataset.p; const box=document.querySelector(".pp-pages"); if(box){ box.style.transform="translateX("+(-100*CL.paperPg)+"%)";
       document.querySelectorAll(".pp-pager [data-p]").forEach(x=>x.setAttribute("aria-current",+x.dataset.p===CL.paperPg)); } return; }   // 新聞の面をめくる(→docs/34)
-  if(act==="paper"){ CL.paperDir=+b.dataset.i>CL.paperI?"r":"l"; CL.paperI=+b.dataset.i; if(CL.paperI===S.paper.length-1){ S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); } showClub(); return; }
-  if(act==="news"){ CL.paperI=S.paper.length-1; S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); showClub();
+  if(act==="ppnext"){ ppTurn(1); return; }
+  if(act==="paper"){ CL.paperDir=+b.dataset.i>CL.paperI?"r":"l"; CL.paperI=+b.dataset.i; CL.ppPg=0; if(CL.paperI===S.paper.length-1){ S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); } showClub(); return; }
+  if(act==="news"){ CL.paperI=S.paper.length-1; CL.ppGos=true; S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); showClub();
     const g=document.getElementById("ppGossip"); if(g)g.scrollIntoView({ block:"center" }); return; }   // ゴシップ欄から開く
-  if(act==="paperclose"){ CL.paperI=null; showClub(); return; }
+  if(act==="paperclose"){ CL.paperI=null; CL.ppPg=0; showClub(); return; }
   if(act==="scoop"){ const [t,n]=b.dataset.v.split(":").map(Number), a=(S.paper||[]).find(x=>x.term===t&&x.no===n);   // 秘書に調べてもらう(→docs/38)
     if(a&&scoopAsk(S,a.scoop)){ save(); infoBar(["🔎 "+secOf(S).name+" が調べてくれる(次の試合のあとに報告)"]); } showClub(true); return; }
   if(act==="scoopans"){ const out=scoopAnswer(S,+b.dataset.i); CL.msg=out; save(); showClub(true); return; }
