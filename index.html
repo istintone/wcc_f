@@ -5138,6 +5138,35 @@ body.th-wl .sc-card{background:
   linear-gradient(118deg,transparent 0 16%,rgba(208,16,47,.16) 16% 18.5%,transparent 18.5%),
   radial-gradient(ellipse at 50% 32%,#2c2e36 0%,#121318 55%,#050507 100%)!important}
 body.th-wl .pk-msg .rar.r-W{color:#d8d4cc} body.th-wl .pk-msg .rar.r-B{color:#fff}
+
+/* ---- 演出の型「帯が走る → 帯に沿って文字が横から滑り込む → 金の一閃」(2026-12-02。→docs/45 §45.10) ----
+   ゴール(gl)・セットプレーの予告(sp)・レアな技(mv)。赤の帯と金の線が −12° で左から走り、大きな斜体の文字は帯の角度で左から、
+   名前と補足は右から少し遅れて入る。得点者の絵はいちばん手前。相手のときは帯が黒。名前は白い四角をやめて白の太字に黒の影 */
+@keyframes fxBand{from{transform:rotate(-12deg) translateX(-130%)}to{transform:rotate(-12deg) translateX(0)}}
+@keyframes fxSlam{0%{opacity:0;transform:skewX(-12deg) scale(1.9);filter:blur(4px)}60%{opacity:1;transform:skewX(-12deg) scale(.94);filter:blur(0)}100%{opacity:1;transform:skewX(-12deg) scale(1)}}
+@keyframes fxGlint{from{transform:translateX(-140%) skewX(-20deg)}to{transform:translateX(140%) skewX(-20deg)}}
+@keyframes fxSlideL{0%{opacity:0;transform:rotate(-12deg) translateX(-120vw)}70%{opacity:1;transform:rotate(-12deg) translateX(4%)}100%{opacity:1;transform:rotate(-12deg) translateX(0)}}
+@keyframes fxSlideR{0%{opacity:0;transform:rotate(-12deg) translateX(120vw)}70%{opacity:1;transform:rotate(-12deg) translateX(-4%)}100%{opacity:1;transform:rotate(-12deg) translateX(0)}}
+@keyframes fxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.th-wl #flash:is(.gl,.sp,.mv){overflow:hidden;background:radial-gradient(ellipse at 50% 55%,rgba(18,19,24,.35),rgba(5,5,7,.72) 75%)}
+body.th-wl #flash:is(.gl,.sp,.mv)::before,body.th-wl #flash:is(.gl,.sp,.mv)::after{content:"";position:absolute;left:-30%;right:-30%;z-index:0;pointer-events:none;transform:rotate(-12deg)}
+body.th-wl #flash:is(.gl,.sp,.mv)::before{top:36%;height:28%;animation:fxBand .38s cubic-bezier(.2,.9,.25,1) both;
+  background:radial-gradient(circle,rgba(255,255,255,.22) 1px,transparent 1.4px) 0 0/6px 6px,linear-gradient(90deg,#8c0920,#d0102f 45%,#ff3552)}
+body.th-wl #flash:is(.gl,.sp,.mv)::after{top:66%;height:5px;animation:fxBand .38s .06s cubic-bezier(.2,.9,.25,1) both;background:linear-gradient(90deg,#8a6414,#f0cf75 50%,#c9971f)}
+body.th-wl #flash:is(.gl,.sp,.mv):not(.mine)::before{background:radial-gradient(circle,rgba(255,255,255,.14) 1px,transparent 1.4px) 0 0/6px 6px,linear-gradient(90deg,#050507,#121318 50%,#3d404a)}
+body.th-wl #flash:is(.gl,.sp,.mv) b{position:relative;z-index:2;display:inline-block;overflow:hidden;padding:0 .12em;font-size:76px;line-height:1;color:#fff;-webkit-text-fill-color:#fff;
+  text-shadow:4px 4px 0 #8c0920,0 0 24px rgba(0,0,0,.35);animation:fxSlideL .42s .12s cubic-bezier(.2,.85,.25,1) both}   /* 帯の角度に沿って左から */
+body.th-wl #flash:is(.gl,.sp,.mv):not(.mine) b{text-shadow:4px 4px 0 #121318}
+body.th-wl #flash:is(.gl,.sp,.mv) b::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;
+  background:linear-gradient(90deg,transparent,rgba(255,236,170,.95) 50%,transparent);mix-blend-mode:screen;animation:fxGlint .5s .48s ease-in both}
+body.th-wl #flash:is(.gl,.sp,.mv) i{position:relative;z-index:2;animation:fxSlideR .4s .3s cubic-bezier(.2,.85,.25,1) both;background:none!important;box-shadow:none!important;padding:0!important;
+  color:#fff!important;-webkit-text-fill-color:#fff;font-family:var(--f-num),var(--f-jp);font-style:italic;font-weight:900;font-size:22px;letter-spacing:.04em;
+  text-shadow:2px 2px 0 #121318,0 0 10px rgba(0,0,0,.5)}
+body.th-wl #flash:is(.gl,.sp,.mv) small{position:relative;z-index:2;animation:fxSlideR .4s .38s cubic-bezier(.2,.85,.25,1) both;color:#f0cf75;background:rgba(5,5,7,.55)!important}
+body.th-wl #flash .gl-art{z-index:3}   /* 得点者の絵はいちばん手前 */
+
+body.th-wl #flash.sp b{font-size:44px}   /* CORNER KICK など長い文字は小さめ */
+body.th-wl #flash.mv b{font-size:40px}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
