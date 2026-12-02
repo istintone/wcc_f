@@ -892,3 +892,17 @@ body.th-wl #flash:is(.gl,.sp,.mv) b::after{animation:fxGlint2 .55s .48s ease-in 
 /* チームの色の帯の上の文字の影は、敵味方とも黒(赤い影は色の帯の上で読みにくい) */
 body.th-wl #flash.mv b,body.th-wl #flash.mv:not(.mine) b{text-shadow:3px 3px 0 #121318,0 0 18px rgba(0,0,0,.45)!important}
 body.th-wl .cutin .ci-tx b{text-shadow:3px 3px 0 #121318!important}
+/* 試合結果の WIN / LOSE / DRAW とカードの排出の文字も同じ型(→docs/45 §45.10): 帯の角度(−12°)で左から滑り込む → 金の一閃 → 金の線が駆け抜ける */
+@keyframes fxRunX{0%{transform:translateX(-140%)}100%{transform:translateX(140%)}}
+body.th-wl #scene .res-word{position:relative;display:inline-block;align-self:center;overflow:visible;transform:rotate(-12deg);animation:fxSlideL .45s .05s cubic-bezier(.2,.85,.25,1) both!important}
+body.th-wl #scene .res-word::after{content:"";position:absolute;left:-60vw;right:-60vw;bottom:2px;height:5px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#8a6414 12%,#f0cf75 50%,#c9971f 88%,transparent);box-shadow:0 0 10px rgba(240,207,117,.6);animation:fxRunX .7s .2s cubic-bezier(.45,.05,.55,.95) both}
+body.th-wl #scene .sc-res,body.th-wl #scene.sc-res{overflow-x:hidden}
+body.th-wl #scene .pk-msg .rar,body.th-wl #scene .pk-msg .new{display:inline-block;transform:rotate(-12deg)}
+body.th-wl #scene .pk-msg .rar{animation:fxSlideL .42s cubic-bezier(.2,.85,.25,1) both}
+body.th-wl #scene .pk-msg .new{position:relative;overflow:hidden;animation:fxSlideR .42s .12s cubic-bezier(.2,.85,.25,1) both}
+body.th-wl #scene .pk-msg .new::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,236,170,.95) 50%,transparent);
+  mix-blend-mode:screen;animation:fxGlint2 .5s .5s ease-in both}
+body.th-wl #scene .pk-msg{position:relative}
+body.th-wl #scene .pk-msg:has(.rar)::after{content:"";position:absolute;left:-60vw;right:-60vw;top:46%;height:4px;pointer-events:none;transform:rotate(-12deg);
+  background:linear-gradient(90deg,transparent,#8a6414 12%,#f0cf75 50%,#c9971f 88%,transparent);box-shadow:0 0 10px rgba(240,207,117,.6);animation:fxRun .7s .1s cubic-bezier(.45,.05,.55,.95) both}
