@@ -801,3 +801,9 @@ body.th-wl .kc.r-K .k-foil{background:linear-gradient(115deg,transparent 22%,rgb
 body.th-wl .kc.r-K .k-emb2{background-image:linear-gradient(180deg,rgba(110,120,135,.32) 0%,rgba(110,120,135,.32) 40%,rgba(255,255,255,.95) 50%,rgba(110,120,135,.32) 60%,rgba(110,120,135,.32) 100%)!important}
 body.th-wl .kc.r-K .k-st b,body.th-wl .kc.r-K .k-sk{color:var(--w-ink)!important} body.th-wl .kc.r-K .k-st i,body.th-wl .kc.r-K .k-sk em{color:#5b6573!important}
 body.th-wl .cardback.r-K{border-color:var(--w-silver)}
+/* ボタン(→docs/45 §45.6): 線で囲むボタン(副)は角を切らない(切ると線が途切れて欠けて見える)。高さは M */
+body.th-wl #club .btn-sub,body.th-wl .btn-sub,body.th-wl #club .nx-go2 .sk,body.th-wl #club .prep-bot .go-soft{clip-path:none!important}
+body.th-wl #club .btn-sub,body.th-wl .btn-sub{height:var(--h-m)}
+body.th-wl #club .btn-sub:active,body.th-wl #club .nx-go2 .sk:active{background:#fdecef!important}
+body.th-wl #club .sec-ch .btn{height:var(--h-m)}
+body.th-wl #club .nx-go2 .go{background:var(--logo-ball-w) right -14px center/66px no-repeat,var(--w-dotfade-w) right center/cover no-repeat,linear-gradient(100deg,var(--w-red3),var(--w-red) 45%,var(--w-red2))!important}

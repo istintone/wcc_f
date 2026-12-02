@@ -576,3 +576,8 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:h
 #scene .res-log .ck.y{background:#ffd400} #scene .res-log .ck.r{background:#e0102e}
 #scene .res-log .ck.yr{background:linear-gradient(135deg,#ffd400 0 50%,#e0102e 50%)}
 #scene .res-log .rl-cd.r b,#scene .res-log .rl-cd.yr b{text-decoration:line-through;text-decoration-thickness:1.5px}
+
+/* 線のアイコン(icons.js。→docs/45 §45.7)。文字の大きさに合わせ、色は文字の色。金 = 獲った・レア / 赤 = 上がる・ケガ */
+.ei{display:inline-block;width:1.12em;height:1.12em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ei-g{stroke:#c9971f} .ei-r{stroke:#d0102f}
+.ei-t{display:inline}
