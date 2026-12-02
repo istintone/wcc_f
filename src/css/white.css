@@ -757,3 +757,47 @@ body.th-wl #club .nx-form .wdl.D,body.th-wl #club .recent .wdl.D{background:#b9b
 body.th-wl #club .nx-form .wdl.L,body.th-wl #club .recent .wdl.L{background:#fff;color:var(--w-ink);clip-path:none;box-shadow:inset 0 0 0 1.5px var(--w-ink);transform:skewX(-12deg)}
 body.th-wl #club .nx-form .wdl:last-child{box-shadow:inset 0 0 0 2px var(--w-gold2)}
 body.th-wl #club .nx-form .wdl.L:last-child{box-shadow:inset 0 0 0 1.5px var(--w-ink),inset 0 0 0 3.5px var(--w-gold2)}
+
+/* =========================================================================
+   デザインの決まり v2(2026-12-02。→docs/45)
+   色は3層(ブランド = 白・赤・黒・金 / 機能 = ポジションの4色と芝 / チーム)。札の色は 赤 = 良い・主役 / 黒 = 中立・悪い / 金 = 獲った・レア / 灰 = まだ・無効
+   ========================================================================= */
+body.th-wl{
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px;            /* 余白 */
+  --h-l:48px; --h-m:40px; --h-s:30px; --h-chip:18px;               /* 部品の高さ */
+  --skew:-12deg; --cut-l:8px; --cut-s:4px;                         /* 斜め・角の切り抜き */
+  --sh-1:0 1px 2px rgba(30,20,10,.07),0 4px 10px rgba(30,20,10,.06);
+  --sh-2:0 2px 4px rgba(30,20,10,.08),0 10px 24px rgba(30,20,10,.10);
+  --sh-3:0 6px 12px rgba(0,0,0,.18),0 22px 44px rgba(0,0,0,.22);
+  --fs-s:12px; --fs-xxl:26px;                                       /* 文字は 10.5 / 12 / 13 / 15 / 19 / 26 */
+  --w-silver:#8d96a3; --w-silver2:#dfe4ea;
+  /* 調子の5段: ケガ = 薄い灰 / 絶不調 = 黒 / 不調 = 灰 / 好調 = 明るい赤 / 絶好調 = 赤 */
+  --mot0:#b9b4ab; --mot1:#121318; --mot2:#8a8781; --mot3:#ef5a6f; --mot4:#d0102f;
+}
+/* 札(共通の形): 斜めの1行 */
+body.th-wl #club .gr,body.th-wl .gr{display:inline-block;min-width:15px;padding:0 4px;font-family:var(--f-num);font-style:italic;font-weight:800;text-align:center;color:#fff;background:var(--w-ink);
+  clip-path:polygon(var(--cut-s) 0,100% 0,calc(100% - var(--cut-s)) 100%,0 100%)}
+body.th-wl #club .gr.grS,body.th-wl .gr.grS{background:linear-gradient(100deg,#8a6414,var(--w-gold) 50%,var(--w-gold2));color:#1a1200}
+body.th-wl #club .gr.grD,body.th-wl #club .gr.grE,body.th-wl .gr.grD,body.th-wl .gr.grE{background:#b9b4ab}
+/* タグの数(札の右上): 上向き = 赤・下向き = 黒 */
+body.th-wl .ptags .t{border-radius:0;color:#fff;background:linear-gradient(100deg,var(--w-red3),var(--w-red) 60%,var(--w-red2));clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%);font-style:italic}
+body.th-wl .ptags .t.dn{background:var(--w-ink)}
+body.th-wl .ptags .t.fm{color:var(--w-gold);background:#fff;clip-path:none}
+body.th-wl #club .sqc .ptg.dn{background:var(--w-ink)}
+/* 調子の札(盤面の右下・選手の詳細) */
+body.th-wl #club .sqc .mtg,body.th-wl #club .mot{border-radius:0;font-style:italic}
+body.th-wl #club .sqc .mtg.m0 u{color:var(--w-red)}
+/* WORLD CLASS = 銀のホログラム(虹のきらめきは残す) */
+body.th-wl .kc.r-K{background:linear-gradient(135deg,#f6f8fb 0%,#dfe4ea 30%,#f9fbfd 52%,#d3d9e1 78%,#eef1f5 100%)!important;color:var(--w-ink)}
+body.th-wl .kc.r-K::after{border:3px double var(--w-silver)!important;border-image:none!important}
+body.th-wl .kc.r-K .k-rar,body.th-wl .pk-msg .rar.r-K{color:#5b6573!important}
+body.th-wl .kc.r-K .k-name{background:linear-gradient(90deg,color-mix(in srgb,var(--tc,#c8102e) 72%,#000) 55%,#7d8794)!important}
+body.th-wl :is(#club,#scene) .kb.r-K::after{border:3px double var(--w-silver)}
+body.th-wl :is(#club,#scene) .kb-txt .rkp b,body.th-wl #club .srep.pr .pr-key li i.rk2{color:#5b6573}
+body.th-wl #club .srep.pr .pr-key li i.rk2{background:var(--w-silver)}
+/* WORLD CLASS のきらめき: 白の光の筋に虹がかすかに乗る程度(銀に見えるように) */
+body.th-wl .kc.r-K .k-foil{background:linear-gradient(115deg,transparent 22%,rgba(255,255,255,.75) 34%,rgba(200,225,255,.28) 40%,rgba(255,215,235,.22) 46%,rgba(255,255,255,.6) 52%,transparent 64%)!important;
+  background-size:250% 100%!important;opacity:.85!important}
+body.th-wl .kc.r-K .k-emb2{background-image:linear-gradient(180deg,rgba(110,120,135,.32) 0%,rgba(110,120,135,.32) 40%,rgba(255,255,255,.95) 50%,rgba(110,120,135,.32) 60%,rgba(110,120,135,.32) 100%)!important}
+body.th-wl .kc.r-K .k-st b,body.th-wl .kc.r-K .k-sk{color:var(--w-ink)!important} body.th-wl .kc.r-K .k-st i,body.th-wl .kc.r-K .k-sk em{color:#5b6573!important}
+body.th-wl .cardback.r-K{border-color:var(--w-silver)}
