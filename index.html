@@ -5131,6 +5131,13 @@ body.th-wl #pad .act{border-radius:0!important;clip-path:polygon(18px 0,100% 0,1
 /* 十字の矢印: 黄色をやめて金(差し色) */
 body.th-wl #pad .tac.up::after,body.th-wl #pad .tac.dn::after,body.th-wl #pad .tac.lf::after,body.th-wl #pad .tac.rt::after{
   background:linear-gradient(180deg,#f7e1a0,var(--w-gold2) 30%,var(--w-gold) 70%,#8a6414)!important}
+/* 場面(→docs/45 §45.9 段階4): カードの排出は紺をやめて黒地に赤と金の細い斜めの帯・薄い網点。結果(勝ち = 赤・負け = 黒・分け = 紙)と対戦カード(紙)は決まりに沿っているので残す */
+body.th-wl .sc-card{background:
+  radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1.4px) 0 0/6px 6px,
+  linear-gradient(118deg,transparent 0 70%,rgba(208,16,47,.55) 70% 75%,transparent 75% 76%,rgba(201,151,31,.75) 76% 76.5%,transparent 76.5%),
+  linear-gradient(118deg,transparent 0 16%,rgba(208,16,47,.16) 16% 18.5%,transparent 18.5%),
+  radial-gradient(ellipse at 50% 32%,#2c2e36 0%,#121318 55%,#050507 100%)!important}
+body.th-wl .pk-msg .rar.r-W{color:#d8d4cc} body.th-wl .pk-msg .rar.r-B{color:#fff}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
