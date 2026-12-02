@@ -5213,6 +5213,10 @@ body.th-wl #scene .pk-msg:has(.rar)::after{content:"";position:absolute;left:-60
   background:linear-gradient(90deg,transparent,#8a6414 12%,#f0cf75 50%,#c9971f 88%,transparent);box-shadow:0 0 10px rgba(240,207,117,.6);animation:fxRun .7s .1s cubic-bezier(.45,.05,.55,.95) both}
 /* 前の作りの赤い影の効果(theme.css の #flash b の drop-shadow)が黒い影の外に残っていた → 帯の演出の文字では外す */
 body.th-wl #flash:is(.gl,.sp,.mv) b{filter:none!important}
+/* チームの色の帯の上の文字の影は、チームの色を暗くした色(チームの色 35% + 黒)。帯と同じ色の流れになる(オーナーの合意。→docs/45 §45.10) */
+body.th-wl #flash.mv b,body.th-wl #flash.mv:not(.mine) b{text-shadow:3px 3px 0 color-mix(in srgb,var(--tc,#d0102f) 35%,#000),0 0 18px rgba(0,0,0,.45)!important}
+body.th-wl #flash.mv i{text-shadow:2px 2px 0 color-mix(in srgb,var(--tc,#d0102f) 35%,#000),0 0 10px rgba(0,0,0,.5)!important}
+body.th-wl .cutin .ci-tx b{text-shadow:3px 3px 0 color-mix(in srgb,var(--tc,#d0102f) 35%,#000)!important}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
