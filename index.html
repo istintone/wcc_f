@@ -5167,6 +5167,22 @@ body.th-wl #flash .gl-art{z-index:3}   /* 得点者の絵はいちばん手前 *
 
 body.th-wl #flash.sp b{font-size:44px}   /* CORNER KICK など長い文字は小さめ */
 body.th-wl #flash.mv b{font-size:40px}
+/* レアな技・KP のカットインの帯はチームの色(--tc。main.js の bandColor。相手と近い色なら黒か金に置き換え)。金の線はそのまま */
+body.th-wl #flash.mv::before,body.th-wl #flash.mv:not(.mine)::before{background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.4px) 0 0/6px 6px,
+  linear-gradient(90deg,color-mix(in srgb,var(--tc,#d0102f) 55%,#000),var(--tc,#d0102f) 45%,color-mix(in srgb,var(--tc,#d0102f) 70%,#fff))!important}
+body.th-wl #flash.mv b,body.th-wl #flash.mv:not(.mine) b{text-shadow:3px 3px 0 color-mix(in srgb,var(--tc,#d0102f) 45%,#000),0 0 18px rgba(0,0,0,.45)}
+body.th-wl .cutin .ci-band{transform:rotate(-12deg);background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.4px) 0 0/6px 6px,
+  linear-gradient(90deg,color-mix(in srgb,var(--tc,#d0102f) 55%,#000),var(--tc,#d0102f) 45%,color-mix(in srgb,var(--tc,#d0102f) 70%,#fff))!important;
+  box-shadow:0 0 0 3px #fff,0 0 0 6px var(--w-gold),0 20px 40px rgba(0,0,0,.6)!important}
+body.th-wl .cutin.opp .ci-band{filter:none}
+body.th-wl .cutin img,body.th-wl .cutin .ci-tx{transform:rotate(12deg)} body.th-wl .cutin.opp img{transform:rotate(12deg) scaleX(-1)}
+body.th-wl .cutin .ci-tx b{font-family:var(--f-num),var(--f-jp);font-style:italic;text-shadow:3px 3px 0 color-mix(in srgb,var(--tc,#d0102f) 40%,#000)}
+body.th-wl .cutin .ci-tx small{color:var(--w-gold2)} body.th-wl .cutin .ci-tx em{border-radius:0;color:var(--w-ink)}
+@keyframes ciIn{from{transform:rotate(-12deg) translateX(-110%)}} @keyframes ciInR{from{transform:rotate(-12deg) translateX(110%)}}
+/* セットプレーの予告は細い帯(ゴールと見分ける): 帯は高さ 13%・金の線は帯のすぐ下、文字は 34 */
+body.th-wl #flash.sp::before{top:43%;height:13%}
+body.th-wl #flash.sp::after{top:57.5%;height:3px}
+body.th-wl #flash.sp b{font-size:34px;text-shadow:3px 3px 0 #8c0920}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -18187,6 +18203,8 @@ function cutIn(c,side,ms,fn){
   const sk=c.skill?SKILLS[c.skill]:null, mv=R.mv?RARE_MOVES[R.mv]:null, img=typeof artSrc==="function"?artSrc(c,"play"):null;
   const el=document.createElement("div");
   el.className="cutin r-"+rarCls(c.rar)+(side==="A"?" opp":"");
+  { const inMatch=typeof G!=="undefined"&&G.M&&typeof bandColor==="function"&&!(document.getElementById("club")||{classList:{contains:()=>false}}).classList.contains("on");
+    el.style.setProperty("--tc",inMatch?bandColor(side):(typeof CL!=="undefined"&&CL.S&&typeof myTeam==="function"?myTeam(CL.S).color:"#d0102f")); }   // 帯はチームの色(→docs/45 §45.10)
   el.innerHTML='<div class="ci-band"><i class="ci-line"></i>'+(img?'<img src="'+img+'" alt="">':'')+
     '<div class="ci-tx"><small>'+(side==="A"?"相手の ":"")+'RARE KP ・ ★5</small><b>'+R.name+'</b>'+
     '<i>'+nameOf(c)+(sk?' ・ '+sk.label+'の極み':'')+'</i>'+(mv?'<em>技: '+mv.label+'</em>':'')+'</div></div>';
@@ -18610,10 +18628,19 @@ function endEvent(ev){
     G.rec=[];
   }else{ G.hold=P.shotHold; if(ev.res==="save"||ev.res==="miss")sndAww(); }
 }
+/** 帯の色(→docs/45 §45.10): チームの色。両チームの色が近いときは、相手の帯を黒(自分が暗い色なら金)にして見分けられるようにする */
+function bandColor(side){
+  const rgb=h=>{ const m=/^#?([0-9a-f]{6})$/i.exec(String(h||"")); const n=m?parseInt(m[1],16):0xd0102f; return [n>>16&255,n>>8&255,n&255]; };
+  const H=G.M?G.M.home.color:"#d0102f", A=G.M?G.M.away.color:"#121318";
+  if(side==="H")return H||"#d0102f";
+  const a=rgb(H), b=rgb(A), d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]), lum=x=>0.3*x[0]+0.59*x[1]+0.11*x[2];
+  return d>=110?A:(lum(a)>70?"#121318":"#c9971f");
+}
 /** 技の名前をモニターに大きく出す(→docs/11 §11.6) */
 function mvFlash(ev){
   const f=$("flash"), T=teamOf(G.M,ev.side), mine=(ev.mvBy&&playerOf(G.M.home,ev.mvBy))?" mine":"";
   f.innerHTML='<b>'+ev.mv+'！</b><i>'+nm(ev.mvBy)+'</i><small>RARE KP</small>';
+  f.style.setProperty("--tc",bandColor(ev.side));   // レアな技の帯はチームの色
   f.className="on mv"+mine; G.flash=true; G.hold=Math.max(G.hold||0,TUNING.rare.mvHold);
   if(typeof sndShimmer==="function")sndShimmer(false);
 }

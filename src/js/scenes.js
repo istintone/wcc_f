@@ -448,6 +448,8 @@ function cutIn(c,side,ms,fn){
   const sk=c.skill?SKILLS[c.skill]:null, mv=R.mv?RARE_MOVES[R.mv]:null, img=typeof artSrc==="function"?artSrc(c,"play"):null;
   const el=document.createElement("div");
   el.className="cutin r-"+rarCls(c.rar)+(side==="A"?" opp":"");
+  { const inMatch=typeof G!=="undefined"&&G.M&&typeof bandColor==="function"&&!(document.getElementById("club")||{classList:{contains:()=>false}}).classList.contains("on");
+    el.style.setProperty("--tc",inMatch?bandColor(side):(typeof CL!=="undefined"&&CL.S&&typeof myTeam==="function"?myTeam(CL.S).color:"#d0102f")); }   // 帯はチームの色(→docs/45 §45.10)
   el.innerHTML='<div class="ci-band"><i class="ci-line"></i>'+(img?'<img src="'+img+'" alt="">':'')+
     '<div class="ci-tx"><small>'+(side==="A"?"相手の ":"")+'RARE KP ・ ★5</small><b>'+R.name+'</b>'+
     '<i>'+nameOf(c)+(sk?' ・ '+sk.label+'の極み':'')+'</i>'+(mv?'<em>技: '+mv.label+'</em>':'')+'</div></div>';

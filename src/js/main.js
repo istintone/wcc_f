@@ -410,10 +410,19 @@ function endEvent(ev){
     G.rec=[];
   }else{ G.hold=P.shotHold; if(ev.res==="save"||ev.res==="miss")sndAww(); }
 }
+/** 帯の色(→docs/45 §45.10): チームの色。両チームの色が近いときは、相手の帯を黒(自分が暗い色なら金)にして見分けられるようにする */
+function bandColor(side){
+  const rgb=h=>{ const m=/^#?([0-9a-f]{6})$/i.exec(String(h||"")); const n=m?parseInt(m[1],16):0xd0102f; return [n>>16&255,n>>8&255,n&255]; };
+  const H=G.M?G.M.home.color:"#d0102f", A=G.M?G.M.away.color:"#121318";
+  if(side==="H")return H||"#d0102f";
+  const a=rgb(H), b=rgb(A), d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]), lum=x=>0.3*x[0]+0.59*x[1]+0.11*x[2];
+  return d>=110?A:(lum(a)>70?"#121318":"#c9971f");
+}
 /** 技の名前をモニターに大きく出す(→docs/11 §11.6) */
 function mvFlash(ev){
   const f=$("flash"), T=teamOf(G.M,ev.side), mine=(ev.mvBy&&playerOf(G.M.home,ev.mvBy))?" mine":"";
   f.innerHTML='<b>'+ev.mv+'！</b><i>'+nm(ev.mvBy)+'</i><small>RARE KP</small>';
+  f.style.setProperty("--tc",bandColor(ev.side));   // レアな技の帯はチームの色
   f.className="on mv"+mine; G.flash=true; G.hold=Math.max(G.hold||0,TUNING.rare.mvHold);
   if(typeof sndShimmer==="function")sndShimmer(false);
 }

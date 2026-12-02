@@ -862,3 +862,19 @@ body.th-wl #flash .gl-art{z-index:3}   /* 得点者の絵はいちばん手前 *
 
 body.th-wl #flash.sp b{font-size:44px}   /* CORNER KICK など長い文字は小さめ */
 body.th-wl #flash.mv b{font-size:40px}
+/* レアな技・KP のカットインの帯はチームの色(--tc。main.js の bandColor。相手と近い色なら黒か金に置き換え)。金の線はそのまま */
+body.th-wl #flash.mv::before,body.th-wl #flash.mv:not(.mine)::before{background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.4px) 0 0/6px 6px,
+  linear-gradient(90deg,color-mix(in srgb,var(--tc,#d0102f) 55%,#000),var(--tc,#d0102f) 45%,color-mix(in srgb,var(--tc,#d0102f) 70%,#fff))!important}
+body.th-wl #flash.mv b,body.th-wl #flash.mv:not(.mine) b{text-shadow:3px 3px 0 color-mix(in srgb,var(--tc,#d0102f) 45%,#000),0 0 18px rgba(0,0,0,.45)}
+body.th-wl .cutin .ci-band{transform:rotate(-12deg);background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.4px) 0 0/6px 6px,
+  linear-gradient(90deg,color-mix(in srgb,var(--tc,#d0102f) 55%,#000),var(--tc,#d0102f) 45%,color-mix(in srgb,var(--tc,#d0102f) 70%,#fff))!important;
+  box-shadow:0 0 0 3px #fff,0 0 0 6px var(--w-gold),0 20px 40px rgba(0,0,0,.6)!important}
+body.th-wl .cutin.opp .ci-band{filter:none}
+body.th-wl .cutin img,body.th-wl .cutin .ci-tx{transform:rotate(12deg)} body.th-wl .cutin.opp img{transform:rotate(12deg) scaleX(-1)}
+body.th-wl .cutin .ci-tx b{font-family:var(--f-num),var(--f-jp);font-style:italic;text-shadow:3px 3px 0 color-mix(in srgb,var(--tc,#d0102f) 40%,#000)}
+body.th-wl .cutin .ci-tx small{color:var(--w-gold2)} body.th-wl .cutin .ci-tx em{border-radius:0;color:var(--w-ink)}
+@keyframes ciIn{from{transform:rotate(-12deg) translateX(-110%)}} @keyframes ciInR{from{transform:rotate(-12deg) translateX(110%)}}
+/* セットプレーの予告は細い帯(ゴールと見分ける): 帯は高さ 13%・金の線は帯のすぐ下、文字は 34 */
+body.th-wl #flash.sp::before{top:43%;height:13%}
+body.th-wl #flash.sp::after{top:57.5%;height:3px}
+body.th-wl #flash.sp b{font-size:34px;text-shadow:3px 3px 0 #8c0920}
