@@ -5194,6 +5194,9 @@ body.th-wl .cutin::after{content:"";position:absolute;left:-10%;right:-10%;top:c
 /* 文字の上の金の一閃も、文字の外まで駆け抜けて消える(止まって残らない) */
 @keyframes fxGlint2{0%{transform:translateX(-120%) skewX(-20deg);opacity:1}90%{opacity:1}100%{transform:translateX(260%) skewX(-20deg);opacity:0}}
 body.th-wl #flash:is(.gl,.sp,.mv) b::after{animation:fxGlint2 .55s .48s ease-in both!important}
+/* チームの色の帯の上の文字の影は、敵味方とも黒(赤い影は色の帯の上で読みにくい) */
+body.th-wl #flash.mv b,body.th-wl #flash.mv:not(.mine) b{text-shadow:3px 3px 0 #121318,0 0 18px rgba(0,0,0,.45)!important}
+body.th-wl .cutin .ci-tx b{text-shadow:3px 3px 0 #121318!important}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
