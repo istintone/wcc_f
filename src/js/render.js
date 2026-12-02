@@ -366,9 +366,17 @@ function drawFrame(G,dt){
   let target, lift=0, holderId=null, snapId=null, trail=false;
   RV.kick=null;
   if(ev&&ev.from){
-    const t=clamp(G.curT/ev.dur,0,1);
+    const t0=clamp(G.curT/ev.dur,0,1);
     const a=scrOf(ev.side,ev.from[0],ev.from[1]), b=scrOf(ev.side,ev.dest[0],ev.dest[1]);
+    // 蹴る人が蹴る位置に着くまで蹴らない(見た目だけ。→docs/29。2026-12-02 オーナーの指摘: 誰も蹴っていないのにボールが飛ぶ)。
+    // 待つ間ボールは蹴る位置へ転がり、蹴る人は急ぐ(RV.kw.rush)。着いたら残りの時間で蹴る。出来事の 7 割までには必ず蹴る
+    if(!RV.kw||RV.kw.ev!==ev)RV.kw={ ev, go:false, ts:0, rush:null };
+    const KW=RV.kw, kst=RV.vis.get(ev.by);
+    if(!KW.go){ const far=ev.type!=="carry"&&ev.type!=="kickoff"&&kst?Math.hypot(kst.x-a[0],kst.y-a[1]):0;
+      if(far<0.035||t0>=0.7){ KW.go=true; KW.ts=t0; KW.rush=null; } else KW.rush=ev.by; }
+    const t=KW.go?clamp((t0-KW.ts)/Math.max(0.05,1-KW.ts),0,1):0;
     const B=ballPath(ev,t,a,b); target=B.pos; lift=B.lift; trail=!!B.trail;
+    if(!KW.go){ const k=1-Math.exp(-dt*RV.spd/140); target=[lerp(RV.ball[0],a[0],k),lerp(RV.ball[1],a[1],k)]; lift=0; trail=false; }
     if(B.k==="carry"){   // ドリブル: ボールは足元の少し前で、小さくタッチしながら運ぶ
       const du=b[0]-a[0], dv=b[1]-a[1], dl=Math.hypot(du,dv)||1, tp=0.5+0.5*Math.sin(t*Math.PI*6);
       pin.set(ev.by,target); holderId=ev.by; snapId=ev.by;
@@ -392,6 +400,7 @@ function drawFrame(G,dt){
       pin.set(ev.vs,[lerp(cpt[0],target[0],0.3)+(ev.side==="H"?0.022:-0.022),cpt[1]]);
     }
   }else if(M.ball){
+    RV.kw=null;
     RV.spZoom=false; RV.spot=null;
     target=scrOf(M.ball.side,M.ball.h,M.ball.x);
     const k=1-Math.exp(-dt*RV.spd/90);
@@ -450,7 +459,7 @@ else{
       // 走る・止まる: 速度と加速度で目標へ(スピードが高いほど速い)。ボールに絡む人(pin)は速く、ドリブルする人はボールに合わせる(→docs/29 §29.2)
       // 倍速では試合の時間が速く進むので、走りにも同じだけの時間を渡す(実時間のままだとボールだけが先に行き、選手が取り残される。
       // とくにセットプレーで目立った。2026-12-02 オーナーの指摘)。大きな時間を一度に渡すと加速が暴れるので 30ms ずつに刻む
-      { let rem=Math.min(dt,60)*RV.spd;
+      { let rem=Math.min(dt,60)*RV.spd*(RV.kw&&RV.kw.rush===p.id?2.6:1);   // 蹴る位置へ急ぐ人は時間を多めに進める
         while(rem>0){ const s=Math.min(rem,30); kinStep(st,goal,p,pin.has(p.id),s,p.id===snapId); rem-=s; } }
       // 走り出し・蹴った瞬間の砂埃 / スライディングの跡(→docs/29 §29.5)
       const FX=TUNING.view.fx, kicking=RV.kick&&RV.kick.id===p.id;
