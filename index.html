@@ -5183,6 +5183,14 @@ body.th-wl .cutin .ci-tx small{color:var(--w-gold2)} body.th-wl .cutin .ci-tx em
 body.th-wl #flash.sp::before{top:43%;height:13%}
 body.th-wl #flash.sp::after{top:57.5%;height:3px}
 body.th-wl #flash.sp b{font-size:34px;text-shadow:3px 3px 0 #8c0920}
+/* 名前の前の赤いバーはやめる。金の線は止まらずに画面を駆け抜ける(→docs/45 §45.10) */
+body.th-wl #flash:is(.gl,.sp,.mv) i{border-left:0!important}
+@keyframes fxRun{0%{transform:rotate(-12deg) translateX(-140%)}100%{transform:rotate(-12deg) translateX(140%)}}
+body.th-wl #flash:is(.gl,.sp,.mv)::after{left:-10%;right:-10%;animation:fxRun .7s .08s cubic-bezier(.45,.05,.55,.95) both!important;
+  background:linear-gradient(90deg,transparent,#8a6414 12%,#f0cf75 50%,#c9971f 88%,transparent)!important;box-shadow:0 0 10px rgba(240,207,117,.6)}
+body.th-wl .cutin::after{content:"";position:absolute;left:-10%;right:-10%;top:calc(50% + 92px);height:5px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#8a6414 12%,#f0cf75 50%,#c9971f 88%,transparent);box-shadow:0 0 10px rgba(240,207,117,.6);
+  animation:fxRun .7s .15s cubic-bezier(.45,.05,.55,.95) both}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
