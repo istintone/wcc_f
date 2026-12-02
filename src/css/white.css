@@ -721,3 +721,39 @@ body.th-wl #club .pp-top .pp-dots{display:inline-flex;gap:5px;margin-left:10px;v
 body.th-wl #club .pp-top .pp-dots>i{width:6px;height:6px;background:rgba(255,255,255,.35);transform:rotate(45deg);transition:background .3s}
 body.th-wl #club .pp-top .pp-dots>i.on{background:#fff}
 @media (prefers-reduced-motion:reduce){body.th-wl #club .paper-wrap .pp-sheet{transition:none}body.th-wl #club .paper-wrap .pp-sheet.cur .pp-ear{animation:none}}
+
+/* 見出しの網点の帯(文字の右に、右へ消えていく薄いグレーの網点)・下のメニューの選んでいるタブの網点(→docs/14 §14.216) */
+body.th-wl{--w-dotfade-gl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='10'%3E%3Cdefs%3E%3Cpattern id='p' width='5' height='5' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='2.5' cy='2.5' r='1.1' fill='%238a8781' fill-opacity='.5'/%3E%3C/pattern%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.8' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='400' height='10' fill='url%28%23g%29'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='400' height='10' fill='url%28%23p%29' mask='url%28%23m%29'/%3E%3C/svg%3E")}
+body.th-wl #club .tabbar button.on{background:radial-gradient(circle,rgba(255,255,255,.12) .9px,transparent 1.3px) 0 0/4px 4px,linear-gradient(180deg,rgba(208,16,47,.26),transparent 85%)}
+body.th-wl #club .card h3::after{content:"";flex:1 1 30px;align-self:center;min-width:30px;height:9px;margin-left:6px;
+  background:var(--w-dotfade-gl) left center/auto 100% no-repeat}
+
+/* 日程の勝ち負けの印・トロフィー棚・上の帯(→docs/14 §14.216)。勝ち = 赤の斜めの札・負け = 黒の線・分け = 灰(緑はやめた) */
+body.th-wl{--w-dots-g:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Ccircle cx='2.5' cy='2.5' r='1' fill='%238a8781' fill-opacity='.3'/%3E%3C/svg%3E")}
+/* 日程: 勝ち = 赤の斜めの札・負け = 黒の線・分け = 灰。勝ったスコアは赤の太字。H/A も斜めの札 */
+body.th-wl #club .sched .sd-res{width:24px;height:18px;line-height:18px;font-style:italic;letter-spacing:.04em;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+body.th-wl #club .sched .sd-res.W{background:linear-gradient(100deg,var(--w-red3),var(--w-red) 60%,var(--w-red2))}
+body.th-wl #club .sched .sd-res.L{background:#fff;color:var(--w-ink);clip-path:none;box-shadow:inset 0 0 0 1.5px var(--w-ink);transform:skewX(-12deg)}
+body.th-wl #club .sched .sd-res.D{background:#b9b4ab}
+body.th-wl #club .sched .sd-row.past:has(.sd-res.W) .sd-sc{color:var(--w-red);font-weight:900}
+body.th-wl #club .sched .sd-sc{font-family:var(--f-num);font-style:italic;font-weight:800;letter-spacing:.04em}
+body.th-wl #club .sched .sd-ha{font-style:italic;width:16px;height:16px;line-height:16px;transform:skewX(-12deg)}
+body.th-wl #club .sched .sd-res.nx{width:auto;font-style:normal;letter-spacing:.12em;background:var(--w-dotfade-w) right center/cover no-repeat,linear-gradient(100deg,var(--w-red3),var(--w-red) 55%,var(--w-red2))}
+/* トロフィー棚: 杯ごとに網点の台座。獲っていない杯は薄い影の形 */
+body.th-wl #club .tro::after{content:"";position:absolute;left:50%;bottom:30px;width:58px;height:46px;transform:translateX(-50%);z-index:-1;
+  background:var(--w-dots-g);-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent)}
+body.th-wl #club .tro{isolation:isolate}
+body.th-wl #club .tro-ic.off path,body.th-wl #club .tro-ic.off circle,body.th-wl #club .tro-ic.off rect{fill:#e3ded5;stroke:#d4cec3;stroke-width:1}
+body.th-wl #club .tro small{font-family:var(--f-num);font-style:italic;font-weight:700;letter-spacing:.06em}
+body.th-wl #club .tro.won small{color:var(--w-ink);font-weight:800}
+/* 上の帯: 数字の間に細い斜めの区切り・右に網点 */
+body.th-wl #club .chd{background:var(--w-dotfade-g) right center/auto 100% no-repeat,#fff}
+body.th-wl #club .chd .num{position:relative}
+body.th-wl #club .chd .num+.num::before{content:"";position:absolute;left:-5px;top:4px;bottom:4px;width:1px;background:var(--w-line2);transform:skewX(-16deg)}
+/* HOME の直近の試合の印も同じ形 */
+body.th-wl #club .nx-form .wdl,body.th-wl #club .recent .wdl{border-radius:0;font-style:italic;font-weight:800;clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%)}
+body.th-wl #club .nx-form .wdl.W,body.th-wl #club .recent .wdl.W{background:linear-gradient(100deg,var(--w-red3),var(--w-red) 60%,var(--w-red2))}
+body.th-wl #club .nx-form .wdl.D,body.th-wl #club .recent .wdl.D{background:#b9b4ab}
+body.th-wl #club .nx-form .wdl.L,body.th-wl #club .recent .wdl.L{background:#fff;color:var(--w-ink);clip-path:none;box-shadow:inset 0 0 0 1.5px var(--w-ink);transform:skewX(-12deg)}
+body.th-wl #club .nx-form .wdl:last-child{box-shadow:inset 0 0 0 2px var(--w-gold2)}
+body.th-wl #club .nx-form .wdl.L:last-child{box-shadow:inset 0 0 0 1.5px var(--w-ink),inset 0 0 0 3.5px var(--w-gold2)}
