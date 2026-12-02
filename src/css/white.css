@@ -906,3 +906,5 @@ body.th-wl #scene .pk-msg .new::after{content:"";position:absolute;top:0;bottom:
 body.th-wl #scene .pk-msg{position:relative}
 body.th-wl #scene .pk-msg:has(.rar)::after{content:"";position:absolute;left:-60vw;right:-60vw;top:46%;height:4px;pointer-events:none;transform:rotate(-12deg);
   background:linear-gradient(90deg,transparent,#8a6414 12%,#f0cf75 50%,#c9971f 88%,transparent);box-shadow:0 0 10px rgba(240,207,117,.6);animation:fxRun .7s .1s cubic-bezier(.45,.05,.55,.95) both}
+/* 前の作りの赤い影の効果(theme.css の #flash b の drop-shadow)が黒い影の外に残っていた → 帯の演出の文字では外す */
+body.th-wl #flash:is(.gl,.sp,.mv) b{filter:none!important}
