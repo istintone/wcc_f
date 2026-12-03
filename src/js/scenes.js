@@ -401,14 +401,17 @@ function packExit(f){
   const fly=()=>{
     const r=cin?cin.getBoundingClientRect():null, st=slot&&slot.querySelector(".pk-stamp");
     let gh=null;
-    if(r&&!calm){ gh=document.createElement("div"); gh.className="pk-cardin pk-ghost";
-      const face=cin.querySelector(".k3d-f .kc")||cin.querySelector(".kc"); gh.innerHTML=(face?face.outerHTML:"")+(st?st.outerHTML:"");   // 表の面だけ写す
-      Object.assign(gh.style,{ left:r.left+"px", top:r.top+"px", width:r.width+"px", height:r.height+"px" }); }
+    // 飛ぶカードは、いまのカードを丸ごと写す(裏表と傾きの状態ごと)。中の絵の大きさは「場面の中のカード」の指定で決まるので、
+    // 写しは場面の中(#scene)に置いて同じ指定を効かせる。監督室へ替わるときに場面は消えるので、その直前に #club へ移す(→docs/33 §33.15)
+    if(r&&!calm){ gh=cin.cloneNode(true); gh.classList.add("pk-ghost");
+      if(st)gh.appendChild(st.cloneNode(true));
+      Object.assign(gh.style,{ left:r.left+"px", top:r.top+"px", width:r.width+"px", height:r.height+"px", inset:"auto" }); }
     const band=document.createElement("div"); band.className="pk-wipe"; band.innerHTML="<i></i><i></i><i></i>";
-    document.body.appendChild(band); if(gh)document.body.appendChild(gh);
+    document.body.appendChild(band); if(gh)SC.el.appendChild(gh);
     sndPull();
     setTimeout(()=>{
       SC.card=null; SC.busy=false; f();
+      if(gh){ const club=document.getElementById("club"); (club||document.body).appendChild(gh); }   // 監督室を描き直したあとに移す(場面の中の写しは、場面が消えても手元にある)
       const tb=document.querySelector('#club .tabbar [data-v="cards"]');
       const got=()=>{ if(!tb)return; tb.classList.add("got"); const pl=document.createElement("b"); pl.className="tb-plus"; pl.textContent="+1"; tb.appendChild(pl);
         sndUi("ok"); setTimeout(()=>{ tb.classList.remove("got"); pl.remove(); },1200); };
