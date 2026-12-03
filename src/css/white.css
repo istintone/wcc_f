@@ -1159,3 +1159,9 @@ body.th-wl #club .tbl.cups .cp-st.k-out{background:var(--w-ink)}
 body.th-wl #club .tbl.cups tr.st-out td,body.th-wl #club .tbl.cups tr.st-quit td{opacity:1}
 body.th-wl #club .tbl.cups tr.st-out .nm2,body.th-wl #club .tbl.cups tr.st-quit .nm2{opacity:.55}
 body.th-wl #club .tbl.cups td:last-child::after{content:none!important}
+/* 大会のロゴの置き方(→docs/45 §45.18) */
+body.th-wl #club .tbl.cups td.cp-gl{white-space:nowrap;width:1%}
+body.th-wl #club .tbl.cups td.cp-gl .cup-logo{vertical-align:middle;margin-left:4px}
+body.th-wl #club .nx-band .cup-logo{flex:none;margin:0 2px 0 0;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 1px #fff)}
+body.th-wl #club .sched .sd-comp .cup-logo{vertical-align:-5px;margin:0 3px 0 1px}
+body.th-wl #club .sched .sd-comp .cup-logo{flex:none;display:inline-block;min-width:20px}   /* 長い大会名に押し縮められないように */

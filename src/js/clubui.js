@@ -1191,7 +1191,7 @@ function homeHeadHtml(){
 function nxPastPanel(h){
   const pso=h[5], w=h[2]>h[3]||(h[2]===h[3]&&pso&&pso[0]>pso[1]), l=h[2]<h[3]||(h[2]===h[3]&&pso&&pso[0]<pso[1]), r=w?'W':l?'L':'D', t=TEAMS[h[1]];
   return '<section class="tile next nx-p past">'+
-    '<div class="nx-band"><b>'+compNm(h[0])+'</b><em>'+(h[4]?compEn({ comp:h[0], label:h[4] }).round:'')+'</em><i>GAME '+(h[6]||'')+'</i></div>'+
+    '<div class="nx-band">'+(COMPS[h[0]]&&COMPS[h[0]].grade?gradeTag(COMPS[h[0]].grade):'')+compLogo(h[0],26,true)+'<b>'+compNm(h[0])+'</b><em>'+(h[4]?compEn({ comp:h[0], label:h[4] }).round:'')+'</em><i>GAME '+(h[6]||'')+'</i></div>'+
     // チームは「エンブレムと3文字(横並び)→ 小さくチームの名前 → 得点者」。真ん中の相手の名前の行は出さない(→docs/45 §45.16)
     '<div class="nx-vs"><div class="me"><span class="tm">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></span><small class="tn">'+myTeam(CL.S).name+'</small>'+nxScorers(h,"H")+'</div>'+
       '<span class="nx-sc r-'+r+'">'+h[2]+'<i>-</i>'+h[3]+(pso?'<small>PK '+pso[0]+'-'+pso[1]+'</small>':'')+'<em class="nx-res"><b class="sd-res '+r+'">'+r+'</b></em></span>'+   // 勝ち負けの札はスコアのすぐ下
@@ -1207,7 +1207,7 @@ function nxScorers(h,side){
 function nxFutPanel(r){
   const t=r.opp&&TEAMS[r.opp], comp=COMPS[r.comp];
   return '<section class="tile next nx-p fut">'+
-    '<div class="nx-band">'+(comp&&comp.grade?gradeTag(comp.grade):'')+'<b>'+compNm(r.comp)+'</b><em>'+(r.label?compEn(r).round:'')+'</em><i>GAME '+r.no+'</i></div>'+
+    '<div class="nx-band">'+(comp&&comp.grade?gradeTag(comp.grade):'')+compLogo(r.comp,26,true)+'<b>'+compNm(r.comp)+'</b><em>'+(r.label?compEn(r).round:'')+'</em><i>GAME '+r.no+'</i></div>'+
 
     '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></div><span class="vs">VS</span>'+
       '<div class="op">'+(t?emblemSvg(Object.assign({ id:r.opp },t),46)+'<b>'+t.short+'</b>':'<i class="ms-q">?</i><b>—</b>')+'</div></div>'+
@@ -1242,7 +1242,7 @@ function nextTileHtml(){
   if(fx.ask&&S.g.step==="train")return entryTileHtml();
   const fr=fx.kind==="friendly"&&fx.missed&&S.g.step==="train";   // フレンドリー: 節を飛ばせる(→docs/22)
   const h='<section class="tile next'+(fr?' two':'')+'"'+(fr?'':' data-act="go"')+'>'+
-    '<div class="nx-band">'+gradeTag(comp.grade)+'<b>'+compNm(fx.comp)+'</b><em>'+compEn(fx).round+'</em><i>GAME '+fx.no+'</i></div>'+
+    '<div class="nx-band">'+gradeTag(comp.grade)+compLogo(fx.comp,26,true)+'<b>'+compNm(fx.comp)+'</b><em>'+compEn(fx).round+'</em><i>GAME '+fx.no+'</i></div>'+
     '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></div>'+
       '<span class="vs">VS</span>'+
       '<div class="op">'+emblemSvg(t,46)+'<b>'+t.short+'</b></div></div>'+
@@ -1263,7 +1263,7 @@ function entryTileHtml(){
   const S=CL.S, fx=CL.fx, comp=COMPS[fx.comp], st=comp.stages;
   const flow=st.map(x=>compEn({ comp:fx.comp, label:x[1].replace(/ 第\d試合$/,"") }).round).filter((x,i,a)=>a.indexOf(x)===i).join(" → ");
   return '<section class="tile next two entry">'+
-    '<div class="nx-band">'+gradeTag(comp.grade)+'<b>'+compNm(fx.comp)+'</b><em>ENTRY</em><i>GAME '+fx.no+'</i></div>'+
+    '<div class="nx-band">'+gradeTag(comp.grade)+compLogo(fx.comp,26,true)+'<b>'+compNm(fx.comp)+'</b><em>ENTRY</em><i>GAME '+fx.no+'</i></div>'+
     '<p class="nx-hype">出場の権利を得た。出るか、見送るか。</p>'+
     '<div class="en-cup">'+trophyIconSvg(fx.comp,false)+'<div><b>'+compNm(fx.comp)+'</b><small>'+flow+'(全'+st.length+'試合)</small>'+
       '<small>組み合わせはエントリーで発表</small></div></div>'+
@@ -2192,7 +2192,7 @@ function schedRowHtml(r){
   const res=r.res?'<b class="sd-res '+r.res+'">'+r.res+'</b><span class="sd-sc">'+r.sc+'</span>'+(r.pk?'<small class="sd-pk">'+r.pk+'</small>':'')
     :r.next?'<b class="sd-res nx">NEXT</b>':(r.ifWin?'<i class="sd-if">勝ち進めば</i>':'<i class="sd-if">—</i>');
   return '<li class="sd-row'+(r.res?' past':'')+(r.next?' next':'')+(r.comp==="FR"?' fr':'')+'"><i class="sd-no">'+r.no+'</i>'+
-    '<span class="sd-comp"><b>'+(g&&g!=="-"?gradeTag(g):'')+schedComp(r.comp)+(r.n>1?' <em class="sd-n">×'+r.n+'</em>':'')+'</b><small>'+(r.label?compEn(r).round:"")+'</small></span>'+
+    '<span class="sd-comp"><b>'+(g&&g!=="-"?gradeTag(g):'')+compLogo(r.comp,20,true)+schedComp(r.comp)+(r.n>1?' <em class="sd-n">×'+r.n+'</em>':'')+'</b><small>'+(r.label?compEn(r).round:"")+'</small></span>'+
     '<i class="sd-ha'+(T?(r.home?' h':' a'):'')+'">'+(T?(r.home?'H':'A'):'')+'</i>'+
     opp+'<span class="sd-r">'+res+'</span></li>';
 }
@@ -2234,7 +2234,7 @@ function seasonHtml(){
       const k=c.st==="wait"?(past?"none":ok?"ok":"need"):c.st, lb={ none:"出場なし", ok:"出場可能", need:"条件達成で出場", in:"出場中", out:"敗退", quit:"棄権", won:"優勝" }[k]||stTxt[c.st];
       const txt='<button class="cp-st k-'+k+'" data-act="cupneed" data-v="'+id+'">'+lb+'</button>';
       const cond=CUP_DESC[id]?'<small class="cond">'+CUP_DESC[id]+'</small>':'';
-      return '<tr class="st-'+c.st+(c.st==="wait"&&!past&&ok?' ok':'')+'"><td>'+gradeTag(COMPS[id].grade)+'</td><td class="nm2">'+(id===nextComp?'▶ ':'')+(c.rmap&&c.st!=="quit"?'<button class="lnk oppv" data-act="bracket" data-v="'+id+'">'+compNm(id)+'</button>':compNm(id))+cond+'</td><td>'+txt+'</td></tr>'; }).join("")+
+      return '<tr class="st-'+c.st+(c.st==="wait"&&!past&&ok?' ok':'')+'"><td class="cp-gl">'+gradeTag(COMPS[id].grade)+compLogo(id,34)+'</td><td class="nm2">'+(id===nextComp?'▶ ':'')+(c.rmap&&c.st!=="quit"?'<button class="lnk oppv" data-act="bracket" data-v="'+id+'">'+compNm(id)+'</button>':compNm(id))+cond+'</td><td>'+txt+'</td></tr>'; }).join("")+
     '</table></section>';
   return h;
 }
@@ -2265,7 +2265,9 @@ function bracketModalHtml(){
 }
 /* ---- トロフィーの棚(→docs/14 §14.20): 全大会のトロフィーを並べ、獲得したものだけ光らせる ---- */
 const TROPHY_ORDER=["ICC","CT","JT","LGP","CONTI","CSC","LG1","W4","KINGS","NSC","LG2","ENT","PRE"];      // 格の高い順。リーグは Div ごと(→docs/19)
-const LG_KEY=["LG2","LG2","LG1","LGP"];                 // div(1〜3)→ 棚の id(div の無い前の記録は 2nd Div)
+const LG_KEY=["LG2","LG2","LG1","LGP"];
+/** 大会のロゴ(cuplogo.js。→docs/45 §45.18)。リーグは今の Div のロゴ。フレンドリーは無し */
+const compLogo=(comp,size,noWord)=>comp==="FR"||typeof cupLogoSvg!=="function"?'':cupLogoSvg(comp==="LG"?LG_KEY[CL.S&&CL.S.grade||1]:comp,size,noWord);                 // div(1〜3)→ 棚の id(div の無い前の記録は 2nd Div)
 const trophyKey=t=>t.comp==="LG"?LG_KEY[t.div||1]:t.comp;
 const trophyName=id=>/^LG/.test(id)?"REGULAR LEAGUE "+({ LGP:"PREMIER DIV", LG1:"1ST DIV", LG2:"2ND DIV" })[id]:compNm(id);
 const TROPHY_SHORT={ ICC:"INT'L CC", CT:"CHAMPIONS", JT:"JAPAN", LG:"LEAGUE", CONTI:"CONTINENTAL", CSC:"CONTI SC",
