@@ -406,7 +406,7 @@ function packExit(f){
     if(r&&!calm){ gh=cin.cloneNode(true); gh.classList.add("pk-ghost");
       if(st)gh.appendChild(st.cloneNode(true));
       cin.style.visibility="hidden"; if(st)st.style.visibility="hidden";   // 本物は隠す(写しと2枚に見えないように)
-      Object.assign(gh.style,{ left:r.left+"px", top:r.top+"px", width:r.width+"px", height:r.height+"px", inset:"auto" }); }
+      Object.assign(gh.style,{ right:"auto", bottom:"auto", left:r.left+"px", top:r.top+"px", width:r.width+"px", height:r.height+"px" }); }   // inset を使うと left・top が消える
     const band=document.createElement("div"); band.className="pk-wipe"; band.innerHTML="<i></i><i></i><i></i>";
     document.body.appendChild(band); if(gh)SC.el.appendChild(gh);
     sndPull();
