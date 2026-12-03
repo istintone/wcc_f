@@ -5453,6 +5453,7 @@ body.th-wl #club .nx-p.past .nx-vs .tn{font-size:var(--fs-xs,10.5px);color:var(-
 body.th-wl #club .nx-p.past .nx-vs>.nx-sc{align-self:flex-start!important;flex:none;margin-top:8px;line-height:1;display:flex;flex-direction:column;align-items:center}
 body.th-wl #club .nx-p.past .nx-sc small{font-size:var(--fs-xs,10.5px);color:var(--w-mute);font-style:normal;margin-top:3px}
 body.th-wl #club .nx-p.past .nx-vs>.nx-sc{display:block!important;white-space:nowrap;text-align:center} body.th-wl #club .nx-p.past .nx-sc small{display:block}
+body.th-wl #club .nx-p.past .nx-sc .nx-res{display:block;margin:6px 0 0;font-style:normal;line-height:1}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -16071,9 +16072,9 @@ function nxPastPanel(h){
     '<div class="nx-band"><b>'+compNm(h[0])+'</b><em>'+(h[4]?compEn({ comp:h[0], label:h[4] }).round:'')+'</em><i>GAME '+(h[6]||'')+'</i></div>'+
     // チームは「エンブレムと3文字(横並び)→ 小さくチームの名前 → 得点者」。真ん中の相手の名前の行は出さない(→docs/45 §45.16)
     '<div class="nx-vs"><div class="me"><span class="tm">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></span><small class="tn">'+myTeam(CL.S).name+'</small>'+nxScorers(h,"H")+'</div>'+
-      '<span class="nx-sc r-'+r+'">'+h[2]+'<i>-</i>'+h[3]+(pso?'<small>PK '+pso[0]+'-'+pso[1]+'</small>':'')+'</span>'+
+      '<span class="nx-sc r-'+r+'">'+h[2]+'<i>-</i>'+h[3]+(pso?'<small>PK '+pso[0]+'-'+pso[1]+'</small>':'')+'<em class="nx-res"><b class="sd-res '+r+'">'+r+'</b></em></span>'+   // 勝ち負けの札はスコアのすぐ下
       '<div class="op">'+(t?'<span class="tm">'+emblemSvg(Object.assign({ id:h[1] },t),46)+'<b>'+t.short+'</b></span><small class="tn">'+teamNameOf(t)+'</small>'+nxScorers(h,"A"):'')+'</div></div>'+
-    '<p class="nx-res"><b class="sd-res '+r+'">'+r+'</b></p></section>';
+    '</section>';
 }
 /** 試合のあとのパネル: その側の得点者を最大3人(その試合のクラブ新聞の記事から。名前と分) */
 function nxScorers(h,side){
