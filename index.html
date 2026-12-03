@@ -16970,7 +16970,12 @@ function paperPage3(a){
     (a.ad?'<div class="pp-ad" style="--spc:'+spColors(a.ad)[0]+'"><small>OFFICIAL SPONSOR</small>'+spLogoSvg(a.ad,true)+'<small>'+a.ad.name+' ・ '+ind+'</small></div>':'')+'</article>';   // 広告はスポンサーのロゴバナー(→docs/35 §35.3)
 }
 /** 答えが要る出来事は1つずつ出し、ほかは数だけ(→docs/33 GD1) */
-function oneAtATime(list){ const L=list.filter(Boolean); if(!L.length)return ''; return (L.length>1?'<p class="ev-count">1 / '+L.length+'</p>':'')+L[0]; }
+function oneAtATime(list){
+  // 答えたあとの吹き出し(class に done)は数えず下に残す。まだ答えていないものを1つ、その上に出す(→docs/14 §14.219)
+  const L=list.filter(Boolean), isDone=h=>/^<section class="[^"]*\bdone\b/.test(h), P=L.filter(h=>!isDone(h)), D=L.filter(isDone);
+  if(!L.length)return '';
+  return (P.length>1?'<p class="ev-count">1 / '+P.length+'</p>':'')+(P[0]||'')+D.join("");
+}
 /* ---- MATCH REPORT(→docs/34 §34.10): 試合のあとのアナリストの1枚。直近の試合だけ ---- */
 function matchReportData(S,M,L,RT){
   const H=M.home, A=M.away, all=H.st.steps+A.st.steps, nm=id=>CARDS[id]?nameOf(CARDS[id]):"";
