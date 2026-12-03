@@ -2249,16 +2249,16 @@ function clubInfoHtml(){
   if(CL.clubEdit)return contractHtml(true);
   const T=myTeam(S);
   return '<section class="card club-card"><h3>CLUB</h3>'+
-    '<div class="cc-top">'+emblemSvg(T,72)+'<div><b>'+embEsc(T.name)+'</b><small>'+embEsc(T.short)+' ・ '+(leagueOf(S.cprof)?leagueOf(S.cprof)+' ':'')+divName(S.grade)+'</small>'+
-      '<button class="ebtn" data-act="cedit" aria-label="クラブを編集する">✎</button></div></div></section>';
+    // MANAGER と同じ並び: 左に絵(エンブレム)、右に名前と編集ボタンを1行、その下に小さな行(→docs/45 §45.15)
+    '<div class="mg-top cc-top">'+emblemSvg(T,72)+'<div class="mg-body"><div class="mg-name"><b>'+embEsc(T.name)+'</b><button class="ebtn" data-act="cedit" aria-label="クラブを編集する">✎</button></div>'+
+      '<small class="cc-sub">'+embEsc(T.short)+' ・ '+(leagueOf(S.cprof)?leagueOf(S.cprof)+' ':'')+divName(S.grade)+'</small></div></div></section>';
 }
 function clubTabHtml(){
   const S=CL.S, r=S.rec, names=S.titles.filter(t=>t.term===S.term).map(t=>trophyName(trophyKey(t)));
   return clubInfoHtml()+'<section class="card"><h3>THIS TERM</h3>'+
     '<div class="rec"><div><b>'+r.w+'</b><small>勝</small></div><div><b>'+r.d+'</b><small>分</small></div><div><b>'+r.l+'</b><small>敗</small></div>'+
     '<div><b>'+r.gf+'</b><small>得点</small></div><div><b>'+r.ga+'</b><small>失点</small></div></div>'+
-    '<p class="dim">タイトル '+names.length+(names.length?': '+names.join(" / "):'')+'</p>'+
-    '<p class="dim">'+divName(S.grade)+(S.cprof&&S.cprof.name?' ・ '+S.cprof.name:'')+'</p></section>'+
+'</section>'+   // 成績の下の説明の行は出さない(→docs/45 §45.15)
     trophyShelfHtml(true)+spTileHtml()+bizClubHtml();   // クラブのトロフィーはこの任期のぶんだけ
 }
 /**

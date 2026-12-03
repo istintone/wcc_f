@@ -1070,3 +1070,10 @@ body.th-wl #club .br-box .bp.mine{box-shadow:0 0 0 2px var(--w-red)!important}
 /* KP のカットインの帯は、傾けても左右の端の角が画面に入らない長さ(→docs/45 §45.10) */
 body.th-wl .cutin{overflow:hidden}
 body.th-wl .cutin .ci-band{flex:none;width:max(300vw,1800px)!important}
+/* CLUB のパネルは MANAGER と同じ並び(→docs/45 §45.15) */
+body.th-wl #club .club-card .cc-top{align-items:center;gap:16px}
+body.th-wl #club .club-card .mg-body{flex:1;min-width:0}
+body.th-wl #club .club-card .mg-name{display:flex;align-items:center;gap:10px;margin:2px 0 4px}
+body.th-wl #club .club-card .mg-name b{font-size:var(--fs-xl,19px);font-weight:900;margin:0}
+body.th-wl #club .club-card .mg-name .ebtn{position:static!important;margin:0!important;flex:none}
+body.th-wl #club .club-card .cc-sub{display:block;font-size:var(--fs-s,12px);color:var(--w-mute);margin:0}
