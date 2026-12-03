@@ -6,6 +6,9 @@
 const CUP_INK="#14214d";
 function cupLogoSvg(id,size,noWord){
   const sz=size||40, N=CUP_INK, u="cl"+id+Math.random().toString(36).slice(2,7);
+  // 絵で差し替えた大会(tools/gen_cup_art.py → art-cups.js)。文字は絵に入っているので noWord でもそのまま
+  const A=typeof CUP_ART!=="undefined"&&CUP_ART[id];
+  if(A){ const w=100*A.w/A.h; return '<svg class="cup-logo" width="'+sz+'" height="'+sz+'" viewBox="0 0 100 100" aria-hidden="true"><image href="'+A.src+'" x="'+((100-w)/2).toFixed(1)+'" y="0" width="'+w.toFixed(1)+'" height="100"/></svg>'; }
   const gd=[], g=(a,b,ang)=>{ const k=u+gd.length; gd.push('<linearGradient id="'+k+'" x1="0" y1="0" x2="'+(ang==="h"?1:0.35)+'" y2="'+(ang==="h"?0:1)+'"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'); return 'url(#'+k+')'; };
   const GOLD=()=>g("#f3d98a","#b8862a"), NAVY=()=>g("#2a3c7a","#0f1838");
   const star=(x,y,r,f,rot)=>{ let p=""; for(let i=0;i<10;i++){ const a=-Math.PI/2+(rot||0)+i*Math.PI/5, rr=i%2?r*0.42:r; p+=(i?"L":"M")+(x+Math.cos(a)*rr).toFixed(1)+" "+(y+Math.sin(a)*rr).toFixed(1); } return '<path d="'+p+'Z" fill="'+f+'"/>'; };
