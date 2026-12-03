@@ -1040,3 +1040,30 @@ body.th-wl #club .tinfo .ti-act .ti-form{flex:1.15;min-width:0;height:var(--h-s)
 body.th-wl #club .tinfo .ti-act .sq-mb{font-size:var(--fs-xs)}
 body.th-wl #club .tinfo .ti-act .sq-mb[data-act="kpopen"]{background:linear-gradient(100deg,#8a6414,var(--w-gold) 50%,var(--w-gold2));color:#1a1200;box-shadow:none}
 body.th-wl #club .tinfo .ti-act>*{height:30px!important;min-height:30px;box-sizing:border-box;margin:0!important}   /* 陣形・KP 設定・最適配置の高さをそろえる */
+
+/* 黒い窓(KP 設定・OVR の内訳・トーナメント表)を視察のレポートと同じ紙の窓に。見出しは書類の題(→docs/45 §45.14) */
+body.th-wl #club :is(.kp-box,.gg-box,.br-box){background:#fbf9f3!important;color:var(--w-ink)!important;box-shadow:0 -6px 24px rgba(0,0,0,.25)!important;border-top:4px solid var(--w-red)!important}
+body.th-wl #club :is(.kp-box,.gg-box,.br-box) .km-head{background:transparent!important;color:var(--w-ink)!important;border-bottom:1px solid var(--w-line2)!important;box-shadow:none!important}
+body.th-wl #club :is(.kp-box,.gg-box,.br-box) .km-head b{font-family:var(--f-num),var(--f-jp);font-style:italic;font-weight:900;font-size:var(--fs-l);letter-spacing:.04em;color:var(--w-ink)!important}
+body.th-wl #club :is(.kp-box,.gg-box,.br-box) .km-head small{color:var(--w-mute)!important}
+body.th-wl #club :is(.kp-box,.gg-box,.br-box) .km-x{background:var(--w-red)!important;color:#fff!important}
+/* KP の行 */
+body.th-wl #club .kp-row{background:#fff!important;color:var(--w-ink)!important;border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--w-line2)!important}
+body.th-wl #club .kp-row .no{color:var(--w-ink)}
+body.th-wl #club .kp-row span small{color:var(--w-mute);opacity:1}
+body.th-wl #club .kp-row span small em{color:var(--w-red)}
+body.th-wl #club .kp-row.on{background:linear-gradient(90deg,rgba(208,16,47,.12),rgba(208,16,47,.02)),#fff!important;box-shadow:inset 3px 0 0 var(--w-red),inset 0 0 0 1px rgba(208,16,47,.5)!important}
+/* トーナメント表 */
+body.th-wl #club .br-box .br-body{color:var(--w-ink)}
+body.th-wl #club .br-box h5,body.th-wl #club .br-box .br-rd>b,body.th-wl #club .br-box .br-col>b{color:var(--w-mute)!important}
+body.th-wl #club .bt{background:#fff!important;color:var(--w-ink)!important;box-shadow:inset 0 0 0 1px var(--w-line2)!important;border:0!important}
+body.th-wl #club .bt.me b{color:var(--w-red)!important}
+body.th-wl #club .bt.win{background:#fff!important;box-shadow:inset 3px 0 0 var(--w-gold),inset 0 0 0 1px var(--w-line2)!important}
+body.th-wl #club .bt.lose{opacity:.45}
+body.th-wl #club .br-box *{border-color:var(--w-line2)}
+body.th-wl #club .br-box .dim,body.th-wl #club .br-box p{color:var(--w-mute)!important}
+/* OVR の内訳 */
+body.th-wl #club .gg-box,body.th-wl #club .gg-box *{color:var(--w-ink)}
+body.th-wl #club .br-box .br-body{background:transparent!important}
+body.th-wl #club .br-box .bp{background:transparent!important;box-shadow:none!important}
+body.th-wl #club .br-box .bp.mine{box-shadow:0 0 0 2px var(--w-red)!important}

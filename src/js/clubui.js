@@ -692,7 +692,7 @@ function kpModalHtml(){
     return '<button class="kp-row'+(S.kp===id?' on':'')+'" data-act="kppick" data-id="'+id+'"><i class="no">'+c.no+'</i><span><b>'+nameOf(c)+'</b><small>'+c.pos+' ・ 特★'+(g?g.ss:0)+(rareOn(S,id)?' ・ <em>RARE</em>':'')+'</small></span>'+
       '<span class="st"><b>'+st.name+'</b><small>'+(st.scope==="team"?"全体":"個人")+' ・ '+styleAxes(st).map(a=>AXIS_ABBR[a]).join("・")+'</small></span>'+rankChip(rk)+'</button>'; }).join("");
   return '<div class="kmodal mid" data-act="kpclose"><div class="kmod-box kp-box" data-act="none">'+
-    '<header class="km-head"><span></span><b>KP を選ぶ</b><small>先発 '+xi.length+'人</small><span></span><button class="km-x" data-act="kpclose" aria-label="閉じる">×</button></header>'+
+    '<header class="km-head"><span></span><b>KP NOMINATION</b><small>KP を選ぶ ・ 先発 '+xi.length+'人</small><span></span><button class="km-x" data-act="kpclose" aria-label="閉じる">×</button></header>'+
     '<div class="kp-list">'+(rows||'<p class="dim">スタイルを持つ先発の選手がいない</p>')+'</div></div></div>';
 }
 /** 戦力(盤面の11人の能力の平均。軸ごと)。6つを足すと OVR(teamPower)になる */
@@ -711,7 +711,7 @@ function ggModalHtml(){
   const cur={}, gv={}; for(const a in pw){ cur[a]=(pw[a]-8)/9; gv[a]=(G[a]||0)/R.max; }
   const col=teamColor(myTeam(S)), gry="#9aa1ad";
   return '<div class="kmodal gg mid" data-act="ggclose"><div class="kmod-box gg-box" data-act="none">'+
-    '<header class="km-head"><span></span><b>OVR</b><small>選手 + 育成</small><span></span><button class="km-x" data-act="ggclose" aria-label="閉じる">×</button></header>'+
+    '<header class="km-head"><span></span><b>TEAM POWER</b><small>OVR ・ 選手 + 育成</small><span></span><button class="km-x" data-act="ggclose" aria-label="閉じる">×</button></header>'+
     '<div class="gg-radar gg-ovrw">'+radarSvg([{ v:cur, color:gry, fill:gry, op:0.25 },{ v:gv, color:col, fill:col, op:0.2 }],{ vals:pw, cls:"gg-vals", gold:S.g.gold })+
       '<div class="gg-ovr"><small>OVR</small><b>'+ovr.toFixed(1)+'</b><span>(<i style="color:'+gry+'">'+pl.toFixed(1)+'</i> + <i style="color:'+col+'">'+gr.toFixed(1)+'</i>)</span></div>'+
       '<small class="gg-leg"><i class="p" style="background:'+gry+'"></i>選手 <i class="g" style="background:'+col+'"></i>育成</small></div>'+
@@ -2195,7 +2195,7 @@ function bracketModalHtml(){
     return '<div class="bg"><h5>'+lab+'</h5>'+o.map((c,i)=>'<div class="bt'+(c==="me"?' me':'')+(i<(comp.adv||1)?' win':'')+'"'+(c!=="me"?' data-act="oppview" data-id="'+c+'"':'')+'>'+
       '<i class="rk">'+(i+1)+'</i>'+em(c)+'<b>'+sh(c)+'</b><i>'+g.table[c].pts+'点</i></div>').join("")+'</div>'; };
   return '<div class="kmodal" data-act="brclose"><div class="kmod-box br-box" data-act="none">'+
-    '<header class="km-head"><span></span><b>'+compNm(id)+'</b><small>'+gradeTag(comp.grade)+'</small><span></span><button class="km-x" data-act="brclose" aria-label="閉じる">×</button></header>'+
+    '<header class="km-head"><span></span><b>TOURNAMENT</b><small>'+gradeTag(comp.grade)+' '+compNm(id)+'</small><span></span><button class="km-x" data-act="brclose" aria-label="閉じる">×</button></header>'+
     '<div class="br-body">'+
       (cup.grp?'<div class="br-grps">'+grpT(cup.grp,"GROUP A")+grpT(cup.grp2,"GROUP B")+'</div>':'')+
       '<div class="br-cols">'+rounds.map(R=>'<div class="br-col"><h5>'+R.lab+'</h5><div class="br-ps">'+R.P.map(p=>
