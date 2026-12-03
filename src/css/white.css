@@ -992,3 +992,4 @@ body.th-wl #club .btn-sub.br-rec{white-space:nowrap}
 body.th-wl #club .prep-vs .br-ctl{position:absolute;right:10px;top:50%;display:flex;align-items:center;gap:6px;margin-top:-13px}
 body.th-wl #club .prep-vs .br-ctl .br-face{position:static;margin:0}
 body.th-wl #club .prep-vs{flex-shrink:0!important;min-height:34px;box-sizing:border-box}   /* 視察の段で中身が長いと縮んでいた(→docs/46) */
+body.th-wl #scene .vs-mid .vs-radar:last-child{transform:translateX(8px)}   /* VS は斜体で右に影があり、見た目が右へ寄るので、右のレーダーを左と同じ離れ具合まで離す */
