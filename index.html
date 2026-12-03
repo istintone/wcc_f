@@ -5238,6 +5238,19 @@ body.th-wl #scene.sc-title .club>*{transform:none!important}
 body.th-wl #scene.sc-title .club svg{filter:drop-shadow(0 4px 8px rgba(30,20,10,.25))}
 body.th-wl #scene.sc-title .club b{font-size:var(--fs-xl,19px);font-weight:900;font-style:normal;letter-spacing:.08em;color:var(--w-ink);text-shadow:0 1px 0 #fff}
 body.th-wl #scene.sc-title .club{margin-top:120px!important}
+
+/* ---- 盤面の画面の骨組み(2026-12-03。→docs/45 §45.12) ----
+   SQUAD・練習・コーチングは「上の帯 → 上段のパネル → 盤面」。盤面は画面の下(下の帯のすぐ上)に寄せて、下の端をそろえる。
+   上段との間は空いた分だけ広がる。控えの列は白い地。SQUAD の KP 設定・最適配置は上段のチームの情報の下へ */
+body.th-wl #club .cl-main.tab-squad>.sq-3col,body.th-wl #club .cl-main.prep>.tr-fx,body.th-wl #club .cl-main.prep>.cm-board{margin-top:auto!important}
+body.th-wl #club .cm-board,body.th-wl #club .tr-fx .cm-board,body.th-wl #club .sq-3col{margin-bottom:0!important}
+body.th-wl #club .tr-fx{padding:0!important;border:0!important}
+body.th-wl #club .cm-board .sq-bench{background:#fff!important;box-shadow:var(--sh-1)!important;border-radius:0!important;padding:6px 2px!important}
+body.th-wl #club .tinfo .ti-act{display:flex;gap:6px;margin-top:6px}
+body.th-wl #club .tinfo .ti-act .sq-mb{flex:1;height:var(--h-s);border-radius:0;font-family:var(--f-jp);font-size:var(--fs-s);font-weight:800;letter-spacing:.04em;
+  background:#fff;color:var(--w-ink);box-shadow:inset 0 0 0 1px var(--w-line2),inset 3px 0 0 var(--w-red)}
+body.th-wl #club .tinfo .ti-act .sq-mb:first-child{background:linear-gradient(100deg,#8a6414,var(--w-gold) 50%,var(--w-gold2));color:#1a1200;box-shadow:none}
+body.th-wl #club .cl-main.tab-squad>.sq-top{padding-top:8px}   /* レーダーの上端を準備の画面(y99)とそろえる */
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -15224,7 +15237,7 @@ function teamInfoHtml(o){
   const kp=o.kc&&o.st?'<div class="ti-kp"><i>KP</i><b>'+nameOf(o.kc)+'</b><span>'+o.st.name+' '+rankChip(o.rk)+'</span></div>':'<div class="ti-kp none"><i>KP</i><span>なし</span></div>';
   return '<div class="tinfo"><div class="ti-head">'+emblemSvg(o.team,30)+'<div><b>'+o.name+'</b><small>'+o.sub+'</small></div></div>'+
     '<div class="ti-mid"><div class="ti-ovr"><small>OVR</small><b>'+o.ovr.toFixed(1)+'</b></div>'+kp+'</div>'+
-    (o.tags&&o.tags.length?'<div class="ti-tags">'+o.tags.map(tagChip).join("")+'</div>':'')+'</div>';
+    (o.tags&&o.tags.length?'<div class="ti-tags">'+o.tags.map(tagChip).join("")+'</div>':'')+(o.act||'')+'</div>';
 }
 /** タグの札(HOME・SQUAD・視察・選手で共通。押すと通知バーで効き目。→docs/14 §14.141)。t = { name, cls, desc, left } */
 const tagEsc=s=>String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
@@ -15253,7 +15266,9 @@ function squadHtml(){
   let h=homeHeadHtml()+'<section class="sq-top"><button class="tf-g sq-gbtn" data-act="ggopen" aria-label="OVR の内訳を開く">'+
       radarSvg([{ v:pv, color:"#5e6470", fill:"#5e6470", op:0.2 },{ v:gv, color:allG?'#e8b11c':teamColor(myTeam(S)), op:allG?0.55:0.35 }],{ gold:S.g.gold, cls:"tf-radar"+(allG?' gold':'') })+
       '<small class="gg-leg2"><span>育成</span><i class="g" style="background:'+(allG?'#e8b11c':teamColor(myTeam(S)))+'"></i><span>選手</span><i class="p"></i></small></button>'+
-    teamInfoHtml({ team:myTeam(S), name:myTeam(S).name, sub:S.form+' ・ 監督 '+(S.mgr?S.mgr.name:''), ovr:teamOvr(S), kc, st:kst, rk:krk, tags:myTagChips(S) })+'</section>';
+    teamInfoHtml({ team:myTeam(S), name:myTeam(S).name, sub:S.form+' ・ 監督 '+(S.mgr?S.mgr.name:''), ovr:teamOvr(S), kc, st:kst, rk:krk, tags:myTagChips(S),
+      // KP の設定と最適配置は上段のチームの情報の下に(盤面の下の端を準備の画面とそろえるため、控えの列の下から移した。→docs/45 §45.12)
+      act:'<div class="ti-act"><button class="sq-mb" data-act="kpopen">KP 設定</button><button class="sq-mb" data-act="sqauto">最適配置</button></div>' })+'</section>';
   // 2列: 左にピッチ、右に控え(SUB)とその下に任命(ORDER)。ピッチはチーム練習・個別指導の盤面と同じ大きさ(→docs/14 §14.89)
   h+='<div class="sq-3col sq-2col">'+
     '<div class="sq-pitch" id="sqPitch">'+
@@ -15266,9 +15281,7 @@ function squadHtml(){
     '<div class="sq-lkrow"><span class="lklg"><span><i class="l1"></i>薄</span><span><i class="l2"></i>太</span><span><i class="l3"></i>黄金</span><span><i class="omen"></i>兆し</span></span>'+
       '<span class="tgs"><span><small>覚醒</small><button class="lk-tg'+(CL.noStars?' off':'')+'" data-act="sttoggle" aria-label="覚醒の★の表示"><i></i></button></span>'+
       '<span><small>連携線</small><button class="lk-tg'+(CL.noLinks?' off':'')+'" data-act="lktoggle" aria-label="連携線の表示"><i></i></button></span></span></div>'+'</div>'+
-    '<div class="sq-side"><div class="sq-bench"><span class="lbl">SUB</span>'+bench.map((id,j)=>sqTokenHtml(id,11+j,false)).join("")+'</div>'+sqRolesHtml()+
-      // KP設定と最適配置は ORDER の下に1段ずつ(→docs/14 §14.132)
-      '<div class="sq-mini"><button class="sq-mb" data-act="kpopen">KP</button><button class="sq-mb" data-act="sqauto">最適配置</button></div></div></div>';
+    '<div class="sq-side"><div class="sq-bench"><span class="lbl">SUB</span>'+bench.map((id,j)=>sqTokenHtml(id,11+j,false)).join("")+'</div>'+sqRolesHtml()+'</div></div>';
   // 選手の詳細はフロート(sqModalHtml)、任命の案内と結果はインフォバー(→docs/14 §14.48)
   // ハーフタイムの指示は戦略方針へ移した(→docs/14 §14.31)
   return h;

@@ -933,3 +933,16 @@ body.th-wl #scene.sc-title .club>*{transform:none!important}
 body.th-wl #scene.sc-title .club svg{filter:drop-shadow(0 4px 8px rgba(30,20,10,.25))}
 body.th-wl #scene.sc-title .club b{font-size:var(--fs-xl,19px);font-weight:900;font-style:normal;letter-spacing:.08em;color:var(--w-ink);text-shadow:0 1px 0 #fff}
 body.th-wl #scene.sc-title .club{margin-top:120px!important}
+
+/* ---- 盤面の画面の骨組み(2026-12-03。→docs/45 §45.12) ----
+   SQUAD・練習・コーチングは「上の帯 → 上段のパネル → 盤面」。盤面は画面の下(下の帯のすぐ上)に寄せて、下の端をそろえる。
+   上段との間は空いた分だけ広がる。控えの列は白い地。SQUAD の KP 設定・最適配置は上段のチームの情報の下へ */
+body.th-wl #club .cl-main.tab-squad>.sq-3col,body.th-wl #club .cl-main.prep>.tr-fx,body.th-wl #club .cl-main.prep>.cm-board{margin-top:auto!important}
+body.th-wl #club .cm-board,body.th-wl #club .tr-fx .cm-board,body.th-wl #club .sq-3col{margin-bottom:0!important}
+body.th-wl #club .tr-fx{padding:0!important;border:0!important}
+body.th-wl #club .cm-board .sq-bench{background:#fff!important;box-shadow:var(--sh-1)!important;border-radius:0!important;padding:6px 2px!important}
+body.th-wl #club .tinfo .ti-act{display:flex;gap:6px;margin-top:6px}
+body.th-wl #club .tinfo .ti-act .sq-mb{flex:1;height:var(--h-s);border-radius:0;font-family:var(--f-jp);font-size:var(--fs-s);font-weight:800;letter-spacing:.04em;
+  background:#fff;color:var(--w-ink);box-shadow:inset 0 0 0 1px var(--w-line2),inset 3px 0 0 var(--w-red)}
+body.th-wl #club .tinfo .ti-act .sq-mb:first-child{background:linear-gradient(100deg,#8a6414,var(--w-gold) 50%,var(--w-gold2));color:#1a1200;box-shadow:none}
+body.th-wl #club .cl-main.tab-squad>.sq-top{padding-top:8px}   /* レーダーの上端を準備の画面(y99)とそろえる */
