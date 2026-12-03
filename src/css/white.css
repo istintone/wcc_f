@@ -1209,3 +1209,9 @@ body.th-wl #club .chat-sheet{border-top:4px solid var(--w-red)}
 body.th-wl #club .ch-head{min-height:50px;box-sizing:border-box;padding:0 0 0 14px!important;background:#fff}
 body.th-wl #club .ch-head b{font-style:italic}
 body.th-wl #club .ch-x{flex:none;width:46px!important;height:46px!important;margin-left:auto;border-radius:0!important;clip-path:none!important;background:var(--w-red)!important;color:#fff;font-size:22px}
+
+/* 大会のエントリーの札: 右の余白に大会のロゴを薄く大きく(→docs/45 §45.18) */
+body.th-wl #club .tile.entry{position:relative;overflow:hidden}
+body.th-wl #club .tile.entry>.en-wm{position:absolute;right:-18px;top:34px;width:170px;height:170px;opacity:.1;pointer-events:none;z-index:0;transform:rotate(-8deg)}
+body.th-wl #club .tile.entry>.en-wm svg{display:block;width:100%;height:100%}
+body.th-wl #club .tile.entry>:not(.en-wm){position:relative;z-index:1}

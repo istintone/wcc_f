@@ -5514,6 +5514,12 @@ body.th-wl #club .chat-sheet{border-top:4px solid var(--w-red)}
 body.th-wl #club .ch-head{min-height:50px;box-sizing:border-box;padding:0 0 0 14px!important;background:#fff}
 body.th-wl #club .ch-head b{font-style:italic}
 body.th-wl #club .ch-x{flex:none;width:46px!important;height:46px!important;margin-left:auto;border-radius:0!important;clip-path:none!important;background:var(--w-red)!important;color:#fff;font-size:22px}
+
+/* 大会のエントリーの札: 右の余白に大会のロゴを薄く大きく(→docs/45 §45.18) */
+body.th-wl #club .tile.entry{position:relative;overflow:hidden}
+body.th-wl #club .tile.entry>.en-wm{position:absolute;right:-18px;top:34px;width:170px;height:170px;opacity:.1;pointer-events:none;z-index:0;transform:rotate(-8deg)}
+body.th-wl #club .tile.entry>.en-wm svg{display:block;width:100%;height:100%}
+body.th-wl #club .tile.entry>:not(.en-wm){position:relative;z-index:1}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -16201,6 +16207,7 @@ function entryTileHtml(){
   const S=CL.S, fx=CL.fx, comp=COMPS[fx.comp], st=comp.stages;
   const flow=st.map(x=>compEn({ comp:fx.comp, label:x[1].replace(/ 第\d試合$/,"") }).round).filter((x,i,a)=>a.indexOf(x)===i).join(" → ");
   return '<section class="tile next two entry">'+
+    '<i class="en-wm" aria-hidden="true">'+compLogo(fx.comp,170,true)+'</i>'+   // 右の余白に大会のロゴを薄く大きく(→docs/45 §45.18)
     '<div class="nx-band">'+gradeTag(comp.grade)+compLogo(fx.comp,26,true)+'<b>'+compNm(fx.comp)+'</b><em>ENTRY</em><i>GAME '+fx.no+'</i></div>'+
     '<p class="nx-hype">出場の権利を得た。出るか、見送るか。</p>'+
     '<div class="en-cup">'+trophyIconSvg(fx.comp,false)+'<div><b>'+compNm(fx.comp)+'</b><small>'+flow+'(全'+st.length+'試合)</small>'+
