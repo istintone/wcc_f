@@ -1114,3 +1114,15 @@ body.th-wl #club .nx-p .nx-res .sd-res.L{background:#fff;color:var(--w-ink);box-
 body.th-wl #club .nx-p .nx-res .sd-res.D{background:#b9b4ab;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
 body.th-wl #club .nx-btm{margin:2px 12px 0}
 body.th-wl #club .nx-go.nx-btm{cursor:pointer}
+/* パネルの外に出した準備のボタン(nx-btm)も、パネルの中にあったときと同じ赤の帯(→docs/45 §45.16) */
+body.th-wl #club .nx-car .nx-go{margin:6px 12px 0;text-align:center}
+body.th-wl #club .nx-car .nx-go span{display:block;padding:12px 0;font-weight:900;color:#fff;font-size:var(--fs-l);letter-spacing:.08em;
+  background:var(--logo-ball-w,none) right -14px center/76px no-repeat,var(--w-dotfade-w) right center/cover no-repeat,linear-gradient(100deg,var(--w-red3),var(--w-red) 45%,var(--w-red2))!important;
+  clip-path:polygon(var(--w-cut) 0,100% 0,100% calc(100% - var(--w-cut)),calc(100% - var(--w-cut)) 100%,0 100%,0 var(--w-cut))}
+body.th-wl #club .nx-car .nx-go span::after{content:" ›"}
+/* 見出しの帯の大会の名前が長いときは1行で(…) */
+body.th-wl #club .nx-p .nx-band b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.th-wl #club .nx-p .nx-band em,body.th-wl #club .nx-p .nx-band i{white-space:nowrap;flex:none}
+body.th-wl #club .nx-p .nx-band b{font-size:var(--fs-m,13px)}
+body.th-wl #club .nx-p .nx-band em{font-size:var(--fs-xs,10.5px)!important;font-family:var(--f-num);font-weight:700;letter-spacing:.04em}
+body.th-wl #club .nx-p .nx-band b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}   /* 長い大会の名前は切らずに2行に(MATCHDAY・GAME は1行のまま) */
