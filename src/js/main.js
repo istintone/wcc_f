@@ -27,8 +27,7 @@ function newMatch(homeDef,awayDef,seed,opts,meta){
   $("hudHc").innerHTML=emblemSvg(M.home,22); $("hudAc").innerHTML=emblemSvg(M.away,22);
   // 大会名と回戦は英字で2行(→docs/14 §14.163)
   const en=G.meta.career&&G.meta.en?G.meta.en:{ name:"FRIENDLY", round:"" };
-  const lg=G.meta.career&&CL.fx&&typeof compLogo==="function"?compLogo(CL.fx.comp,24,true):'';   // 大会のロゴ(→docs/45 §45.18)
-  $("hudComp").innerHTML=lg+'<span><b>'+en.name+'</b>'+(en.round?'<i>'+en.round+'</i>':'')+'</span>';
+  $("hudComp").innerHTML='<b>'+en.name+'</b>'+(en.round?'<i>'+en.round+'</i>':'');
   setHud(0,0,"0'");
   G.tk=[];
   say(teamNameOf(M.home)+" vs "+teamNameOf(M.away));
