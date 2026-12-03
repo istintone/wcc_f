@@ -1039,3 +1039,4 @@ body.th-wl #club .tinfo .ti-act .ti-form{flex:1.15;min-width:0;height:var(--h-s)
   -webkit-appearance:none;appearance:none;position:static!important}
 body.th-wl #club .tinfo .ti-act .sq-mb{font-size:var(--fs-xs)}
 body.th-wl #club .tinfo .ti-act .sq-mb[data-act="kpopen"]{background:linear-gradient(100deg,#8a6414,var(--w-gold) 50%,var(--w-gold2));color:#1a1200;box-shadow:none}
+body.th-wl #club .tinfo .ti-act>*{height:30px!important;min-height:30px;box-sizing:border-box;margin:0!important}   /* 陣形・KP 設定・最適配置の高さをそろえる */
