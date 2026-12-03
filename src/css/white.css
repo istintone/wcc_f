@@ -1012,3 +1012,7 @@ body.th-wl #club .tg.fm::before{content:"";position:absolute;inset:1.2px;z-index
 body.th-wl #club .tg.fm b,body.th-wl #club .tg.fm i{color:var(--w-ink)!important}
 body.th-wl .ptags .t.fm{position:relative;isolation:isolate;background:var(--w-ink)!important;box-shadow:none!important;clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)!important}
 body.th-wl .ptags .t.fm::before{content:"";position:absolute;inset:1px;z-index:-1;background:#fff;clip-path:polygon(2.7px 0,100% 0,calc(100% - 2.7px) 100%,0 100%)}
+/* 個人・特殊の★の数: タグと同じ斜めの札(個人 = 黄・特殊 = 青。★の機能の色。→docs/45 §45.2) */
+body.th-wl .ptags .t.aw{width:auto;font-size:9.5px;line-height:13px;text-shadow:none;box-shadow:none;border-radius:0;font-style:italic}
+body.th-wl .ptags .t.aw.is{background:linear-gradient(100deg,#d9a800,#ffe14a 60%,#ffd000);color:#2a1d00}
+body.th-wl .ptags .t.aw.ss{background:linear-gradient(100deg,#0f6fc4,#2fa8ff 60%,#1a8ee8);color:#fff}

@@ -476,8 +476,8 @@ function sqTokenHtml(id,i,on,o){
     // 選手のタグの印(→docs/23 §23.6): CAP・KP の札と同じ形で、反対の右上に(→docs/14 §14.83)
     // 数だけ: 良いタグは種類ごとの色で「+n」、悪いタグは黒で「−n」(→docs/45 §45.2)
     (()=>{ const v=g?playerTagsView(S,id):[];
-      // SQUAD の札: 覚醒(★5)を終えた選手は、タグの下に個人(黄)・特殊(青)の★を1つずつ。「覚醒」のトグルで出し入れ(→docs/14 §14.204)
-      const aw=!o&&g&&!CL.noStars&&(g.is>=5||g.ss>=5)?'<span class="aws">'+(g.is>=5?'<i class="aw is">★</i>':'')+(g.ss>=5?'<i class="aw ss">★</i>':'')+'</span>':'';
+      // 個人(黄)・特殊(青)の★の数を、タグと同じ斜めの札で「+n」(1〜5)。「覚醒」のトグルで出し入れ(→docs/45 §45.2)
+      const aw=!o&&g&&!CL.noStars&&(g.is>0||g.ss>0)?'<span class="aws">'+(g.is>0?'<i class="t aw is">+'+g.is+'</i>':'')+(g.ss>0?'<i class="t aw ss">+'+g.ss+'</i>':'')+'</span>':'';
       if(!v.length&&!aw)return '';
       const fm=v.filter(t=>t.fame), w=v.filter(t=>!t.fame), up=w.filter(t=>t.pol>0).length, dn=w.length-up;
       // 話題のタグ(白。→docs/23 §23.11)も数で: スターなど良いものは「+n」、問題児など悪いものは「−n」(同じ種類のタグが増えても並ぶように。→docs/14 §14.185)
