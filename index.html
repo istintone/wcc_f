@@ -5232,6 +5232,12 @@ body.th-wl .ptags .t.ttl{background:linear-gradient(100deg,#8a6414,#e2b84a 50%,#
 body.th-wl .ptags .t.unq{background:var(--w-ink);color:var(--w-gold2);box-shadow:inset 0 0 0 1px var(--w-gold)}
 body.th-wl .ptags .t.cmb{background:linear-gradient(100deg,#7d8794,#dfe4ea 50%,#aab3bf);color:var(--w-ink)}
 body.th-wl .ptags .t.fm{color:var(--w-ink);background:#fff;box-shadow:inset 0 0 0 1px var(--w-ink)} body.th-wl .ptags .t.fm.bad{color:var(--w-red)}
+/* TOP のクラブ: 枠をやめ、エンブレムの下にチーム名だけ(2026-12-03。→docs/45 §45.11) */
+body.th-wl #scene.sc-title .club{flex-direction:column;gap:8px;padding:0;background:none!important;border:0!important;box-shadow:none!important;transform:none!important}
+body.th-wl #scene.sc-title .club>*{transform:none!important}
+body.th-wl #scene.sc-title .club svg{filter:drop-shadow(0 4px 8px rgba(30,20,10,.25))}
+body.th-wl #scene.sc-title .club b{font-size:var(--fs-xl,19px);font-weight:900;font-style:normal;letter-spacing:.08em;color:var(--w-ink);text-shadow:0 1px 0 #fff}
+body.th-wl #scene.sc-title .club{margin-top:120px!important}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -17862,11 +17868,11 @@ function emblemSvg(team,size){
 /** 明るい地のテーマ(白 × レッド)か。そのときロゴは反転前の黒い線の版(→docs/14 §14.17) */
 const logoLight=()=>document.body.classList.contains("th-wr")&&!document.body.classList.contains("th-bk");
 function sceneTitle(onStart){
-  const S=CL.S, sub=S?"第"+S.term+"任期 ・ "+S.played+"/"+TUNING.club.termLen+" 試合":"";
+  // クラブはエンブレムとチーム名だけ(枠・任期と試合数はやめた。→docs/45 §45.11)
   sceneShow("sc-title",
     '<div class="beams"><i></i><i></i><i></i><i></i></div>'+
     '<div class="logo">'+(typeof LOGO_IMG!=="undefined"?'<span class="lg-wrap'+(logoLight()?' lt':'')+'"><img class="lg-img" src="'+(logoLight()?LOGO_IMG.black:LOGO_IMG.white)+'" alt="WCC/F"></span>':logoSvg(true))+'</div>'+   // オーナーが作ったロゴ(白黒反転の版。→docs/14 §14.17)
-    '<div class="club">'+emblemSvg(myTeam(CL.S),46)+'<div><b>'+myTeam(CL.S).name+'</b><small>'+sub+'</small></div></div>'+
+    '<div class="club">'+emblemSvg(myTeam(CL.S),64)+'<b>'+myTeam(CL.S).name+'</b></div>'+
     '<div class="touch">TOUCH TO START</div>'+
     '<button class="snd" data-sc="snd">'+(SND.on?"🔊 音あり":"🔇 音なし")+'</button>',
     { next:()=>{ sndUnlock(); sndUi("ok"); bgmPlay("club"); onStart(); } });
