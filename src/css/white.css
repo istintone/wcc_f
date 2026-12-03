@@ -966,3 +966,5 @@ body.th-wl #club .tr-top .tf-g,body.th-wl #club .sq-top .sq-gbtn{display:flex!im
 body.th-wl #club .tr-top .tf-radar,body.th-wl #club .sq-top .tf-radar{width:126px!important;height:126px!important;margin:0!important}
 /* レーダーのパネルは白をやめてグレーの半透明(WCCF の色味。→docs/45 §45.13) */
 body.th-wl #club .tr-top .tf-g,body.th-wl #club .sq-top .sq-gbtn{background:rgba(18,19,24,.42)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),var(--sh-1)!important}
+/* レーダーのパネル: 紙よりわずかに濃い色(B 紙になじむ形。→docs/45 §45.13) */
+body.th-wl #club .tr-top .tf-g,body.th-wl #club .sq-top .sq-gbtn{background:#ebe7e0!important;box-shadow:inset 0 0 0 1px rgba(18,19,24,.06)!important}

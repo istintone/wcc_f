@@ -218,7 +218,7 @@ function trainEffectHtml(part){
   // part="graph" … 練習の候補の左に置くグラフ / それ以外 … 盤面(→docs/14 §14.34)
   const hl={}, delta={}; diff.forEach(x=>{ hl[x.a]=x.d>0?"u":"d"; delta[x.a]=x.d; });
   // part="graph" … 候補の左のグラフ / "chips" … 候補の下の変わる軸と凡例 / それ以外 … 盤面(→docs/14 §14.35)
-  if(part==="graph")return '<div class="tf-g">'+radarSvg(sets,{ gold:S.g.gold, hl, delta, cls:"tf-radar" })+'</div>';
+  if(part==="graph")return '<div class="tf-g">'+radarSvg(sets,{ gold:S.g.gold, hl, cls:"tf-radar" })+'</div>';   // 伸びる量の数字は出さない(軸の字の色で伝える。上下の余白を均等に。→docs/45 §45.13)
   if(part==="chips")return '<div class="tf-chips">'+chips+(pv?'<span class="tf-leg"><i class="tf-fit"></i>よく伸びる選手</span>':'')+'</div>';
   return '<section class="tr-fx">'+
     (()=>{ // 練習の強さを選んでいれば、練習のあとの疲労で電池を描く(減る目盛りが赤く点滅。→docs/14 §14.87)
