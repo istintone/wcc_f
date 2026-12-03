@@ -1140,8 +1140,11 @@ body.th-wl #club .nx-p .nx-band{margin-bottom:10px}
 body.th-wl #club .nx-p.past .nx-vs .me,body.th-wl #club .nx-p.past .nx-vs .op{flex-wrap:wrap;justify-content:center;min-width:0}
 body.th-wl #club .nx-p.past .nx-gl{flex:0 0 100%}
 body.th-wl #club .nx-p.past .nx-sc{font-size:30px;padding:0 2px}
-/* 試合のパネル: チームは「エンブレム → 名前 → 得点者」の縦。スコア(VS)は真ん中でエンブレムの高さにそろえる(→docs/45 §45.16) */
-body.th-wl #club .nx-p .nx-vs{display:flex!important;align-items:flex-start!important;justify-content:center;gap:6px}
-body.th-wl #club .nx-p .nx-vs .me,body.th-wl #club .nx-p .nx-vs .op{flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px;min-width:0}
-body.th-wl #club .nx-p .nx-vs .me b,body.th-wl #club .nx-p .nx-vs .op b{margin:0!important}
-body.th-wl #club .nx-p .nx-vs>.nx-sc,body.th-wl #club .nx-p .nx-vs>.vs{align-self:flex-start!important;flex:none;margin-top:6px;line-height:1}
+/* 試合のあとのパネル: チームは「エンブレムと3文字(横並び)→ 小さくチームの名前 → 得点者」の縦。スコアはエンブレムの高さ(→docs/45 §45.16) */
+body.th-wl #club .nx-p.past .nx-vs{display:flex!important;align-items:flex-start!important;justify-content:center;gap:4px}
+body.th-wl #club .nx-p.past .nx-vs .me,body.th-wl #club .nx-p.past .nx-vs .op{flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:1px;min-width:0}
+body.th-wl #club .nx-p.past .nx-vs .tm{display:flex;align-items:center;gap:6px}
+body.th-wl #club .nx-p.past .nx-vs .tn{font-size:var(--fs-xs,10.5px);color:var(--w-ink2);font-weight:700;white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+body.th-wl #club .nx-p.past .nx-vs>.nx-sc{align-self:flex-start!important;flex:none;margin-top:8px;line-height:1;display:flex;flex-direction:column;align-items:center}
+body.th-wl #club .nx-p.past .nx-sc small{font-size:var(--fs-xs,10.5px);color:var(--w-mute);font-style:normal;margin-top:3px}
+body.th-wl #club .nx-p.past .nx-vs>.nx-sc{display:block!important;white-space:nowrap;text-align:center} body.th-wl #club .nx-p.past .nx-sc small{display:block}

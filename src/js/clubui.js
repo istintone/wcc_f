@@ -1192,10 +1192,10 @@ function nxPastPanel(h){
   const pso=h[5], w=h[2]>h[3]||(h[2]===h[3]&&pso&&pso[0]>pso[1]), l=h[2]<h[3]||(h[2]===h[3]&&pso&&pso[0]<pso[1]), r=w?'W':l?'L':'D', t=TEAMS[h[1]];
   return '<section class="tile next nx-p past">'+
     '<div class="nx-band"><b>'+compNm(h[0])+'</b><em>'+(h[4]?compEn({ comp:h[0], label:h[4] }).round:'')+'</em><i>GAME '+(h[6]||'')+'</i></div>'+
-    '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b>'+nxScorers(h,"H")+'</div>'+
-      '<span class="nx-sc r-'+r+'">'+h[2]+'<i>-</i>'+h[3]+'</span>'+
-      '<div class="op">'+(t?emblemSvg(Object.assign({ id:h[1] },t),46)+'<b>'+t.short+'</b>'+nxScorers(h,"A"):'')+'</div></div>'+
-    '<p class="nx-opp">'+(t?teamNameOf(t):'')+(pso?' <span>PK '+pso[0]+'-'+pso[1]+'</span>':'')+'</p>'+
+    // チームは「エンブレムと3文字(横並び)→ 小さくチームの名前 → 得点者」。真ん中の相手の名前の行は出さない(→docs/45 §45.16)
+    '<div class="nx-vs"><div class="me"><span class="tm">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></span><small class="tn">'+myTeam(CL.S).name+'</small>'+nxScorers(h,"H")+'</div>'+
+      '<span class="nx-sc r-'+r+'">'+h[2]+'<i>-</i>'+h[3]+(pso?'<small>PK '+pso[0]+'-'+pso[1]+'</small>':'')+'</span>'+
+      '<div class="op">'+(t?'<span class="tm">'+emblemSvg(Object.assign({ id:h[1] },t),46)+'<b>'+t.short+'</b></span><small class="tn">'+teamNameOf(t)+'</small>'+nxScorers(h,"A"):'')+'</div></div>'+
     '<p class="nx-res"><b class="sd-res '+r+'">'+r+'</b></p></section>';
 }
 /** 試合のあとのパネル: その側の得点者を最大3人(その試合のクラブ新聞の記事から。名前と分) */
