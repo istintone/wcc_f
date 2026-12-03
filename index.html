@@ -16822,7 +16822,6 @@ function paperHtml(i){
   const p2=paperPage2(a), p3=paperPage3(a), dir=CL.paperDir?' sl-'+CL.paperDir:''; CL.paperDir=null;
   // 面は1枚ずつ。上へはらう(または右下の折り返し)と下からめくれて次の面、下へはらうと前の面が降りてくる(→docs/34 §34.14)
   const pgs=['<article class="paper v2 k-'+a.kind+'" data-act="none">'+paperFront(a,{ town, short, isM, compLine:isM?compNm(a.comp)+(a.label?' ・ '+compEn(a).round:''):a.tag, heroArt, voto, score, ph, drop, rest, p3 })+'</article>',p2,p3].filter(Boolean);
-  if(CL.ppGos){ CL.ppPg=pgs.length-1; CL.ppGos=false; }   // ゴシップ欄から開く: ゴシップの載る面(3面があれば3面、なければ1面)
   const pg=CL.ppPg=Math.max(0,Math.min(pgs.length-1,CL.ppPg||0));
   const dots=pgs.length>1?'<i class="pp-dots">'+pgs.map((_,k)=>'<i class="'+(k===pg?'on':'')+'"></i>').join("")+'</i>':'';
   return '<div class="paper-wrap" data-act="paperclose">'+nav.replace('</b>','</b>'+dots)+'<div class="pp-view'+dir+'" data-act="none"><div class="pp-pages flip" data-act="none">'+
@@ -17337,8 +17336,7 @@ function onClubClick(e){
       document.querySelectorAll(".pp-pager [data-p]").forEach(x=>x.setAttribute("aria-current",+x.dataset.p===CL.paperPg)); } return; }   // 新聞の面をめくる(→docs/34)
   if(act==="ppnext"){ ppTurn(1); return; }
   if(act==="paper"){ CL.paperDir=+b.dataset.i>CL.paperI?"r":"l"; CL.paperI=+b.dataset.i; CL.ppPg=0; if(CL.paperI===S.paper.length-1){ S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); } showClub(); return; }
-  if(act==="news"){ CL.paperI=S.paper.length-1; CL.ppGos=true; S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); showClub();
-    const g=document.getElementById("ppGossip"); if(g)g.scrollIntoView({ block:"center" }); return; }   // ゴシップ欄から開く
+  if(act==="news"){ CL.paperI=S.paper.length-1; CL.ppPg=0; S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); showClub(); return; }   // 最新号の1面から開く
   if(act==="brief"){ briefShow(); return; }
   if(act==="cupneed"){ const id=b.dataset.v; infoBar([compNm(id)+" ・ 出場条件: "+(ENTRY_NEED[id]||"条件なし(日程どおりに出場)")]); return; }   // 大会の札を押すと出場条件(→docs/45 §45.17)
   if(act==="brieftg"){ S.briefOff=!S.briefOff; save(); if(S.briefOff){ const e=document.getElementById("secBrief"); if(e)e.remove(); } showClub(true); return; }   // 秘書のアドバイスを出さない(→docs/46)
