@@ -5481,6 +5481,37 @@ body.th-wl #club .nx-go2 .sk:active::before{background:#fdecef}
 /* 「準備をはじめる」と同じ平行四辺形(左右の辺が斜め) */
 body.th-wl #club .nx-go2 .sk{clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)!important}
 body.th-wl #club .nx-go2 .sk::before{inset:1.6px 2.6px;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
+
+/* ---- 浮く画面の帯をそろえる(A: 白い帯・上に赤い線・右に赤い角の ×。→docs/45 §45.19)
+   並び: 前後の矢印(あるとき)→ 英字の題 → 小さい補足 → 何番目か(ct)→ ×。帯は上に貼り付き、中身を流しても残る ---- */
+body.th-wl #club .kmodal .kmod-box{border-top:0!important}
+body.th-wl #club .kmodal .kmod-box .km-head,body.th-wl #club .kmodal.kcard .kmod-box .km-head{position:sticky;top:0;z-index:3;display:flex!important;align-items:center;gap:0;height:50px;box-sizing:border-box;margin:0 0 8px!important;padding:0 0 0 14px!important;
+  background:#fff!important;color:var(--w-ink)!important;border:0!important;border-top:4px solid var(--w-red)!important;border-bottom:1px solid var(--w-line2)!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important;border-radius:0!important;clip-path:none!important}
+body.th-wl #club .kmodal .km-head>span:empty{display:none}
+body.th-wl #club .kmodal .kmod-box .km-head b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--f-num),var(--f-jp);font-style:italic;font-weight:900;font-size:var(--fs-l);letter-spacing:.04em;color:var(--w-ink)!important;text-shadow:none!important}
+body.th-wl #club .kmodal .kmod-box .km-head small{flex:1 1 auto;min-width:0;margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-xs);color:var(--w-mute)!important;opacity:1}
+body.th-wl #club .kmodal .kmod-box .km-head small.ct{text-align:right;margin-right:4px;font-family:var(--f-num);font-weight:700;color:var(--w-ink)!important}
+body.th-wl #club .kmodal .kmod-box .km-head .km-nav{flex:none;width:30px!important;height:46px!important;padding:0;border:0;background:transparent!important;color:var(--w-ink)!important;border-radius:0!important;clip-path:none!important;font-size:22px;font-weight:700}
+body.th-wl #club .kmodal .kmod-box .km-head .km-nav:first-child{margin-left:-10px}
+body.th-wl #club .kmodal .kmod-box .km-head .km-nav[disabled]{opacity:.25}
+body.th-wl #club .km-x,body.th-wl #club .kmodal .kmod-box .km-head .km-x,body.th-wl #club .paper-wrap .pp-top .km-x{flex:none;width:46px!important;height:46px!important;margin-left:auto;padding:0;border:0!important;border-radius:0!important;clip-path:none!important;
+  background:var(--w-red)!important;color:#fff!important;font-size:22px!important;font-weight:700;line-height:1;box-shadow:none!important}
+/* 新聞: 号数と × だけの帯 */
+body.th-wl #club .paper-wrap .pp-top{position:sticky;top:0;z-index:83;display:flex;align-items:center;height:50px;box-sizing:border-box;width:calc(100% - 84px);max-width:380px;margin:0 auto 8px;padding:0 0 0 14px;
+  background:#fff;color:var(--w-ink);border-top:4px solid var(--w-red);border-bottom:1px solid var(--w-line2);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+body.th-wl #club .paper-wrap .pp-top b{font-family:var(--f-num);font-style:italic;font-weight:900;font-size:var(--fs-l);color:var(--w-ink)}
+body.th-wl #club .pp-top .pp-dots>i{background:rgba(0,0,0,.18)}
+body.th-wl #club .pp-top .pp-dots>i.on{background:var(--w-red)}
+/* 投資の確認: × は付けず(「やめる」で閉じる)、帯の形だけ */
+body.th-wl #club .kmodal.cfm .cf-box{padding-top:0!important;border-top:0!important}
+body.th-wl #club .cf-h{display:flex;align-items:baseline;gap:8px;height:50px;box-sizing:border-box;margin:0 -16px 12px;padding:0 14px;align-items:center;border-top:4px solid var(--w-red);border-bottom:1px solid var(--w-line2)}
+body.th-wl #club .cf-h small{order:2;display:inline;font-size:var(--fs-xs,10.5px);letter-spacing:.12em}
+body.th-wl #club .cf-h b{order:1;display:inline;margin:0;font-style:italic;font-weight:900}
+/* チャット: 帯の形だけ(× があるときは同じ赤い角) */
+body.th-wl #club .chat-sheet{border-top:4px solid var(--w-red)}
+body.th-wl #club .ch-head{min-height:50px;box-sizing:border-box;padding:0 0 0 14px!important;background:#fff}
+body.th-wl #club .ch-head b{font-style:italic}
+body.th-wl #club .ch-x{flex:none;width:46px!important;height:46px!important;margin-left:auto;border-radius:0!important;clip-path:none!important;background:var(--w-red)!important;color:#fff;font-size:22px}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -15424,7 +15455,7 @@ function sqModalHtml(){
   const i=S.sq.indexOf(id), c=CARDS[id];
   const nav=(d,t)=>{ const j=S.sq[i+d]; return '<button class="km-nav" data-act="sqnav" data-id="'+(j||"")+'"'+(j?'':' disabled')+'>'+t+'</button>'; };
   return '<div class="kmodal" data-act="sqclose"><div class="kmod-box sq-mbox srep-box pr-box" data-act="none">'+
-    '<header class="km-head">'+nav(-1,"‹")+'<b>'+c.no+' '+nameOf(c)+'</b><small>'+(i+1)+' / '+S.sq.length+'</small>'+nav(1,"›")+
+    '<header class="km-head">'+nav(-1,"‹")+'<b>'+c.no+' '+nameOf(c)+'</b><small class="ct">'+(i+1)+' / '+S.sq.length+'</small>'+nav(1,"›")+
       '<button class="km-x" data-act="sqclose" aria-label="閉じる">×</button></header>'+sqDetailHtml()+'</div></div>';
 }
 /**
@@ -15847,7 +15878,7 @@ function cardModalHtml(id,list){
   const nav=(d,t)=>{ const j=i+d; return '<button class="ko-arw kn" data-act="card" data-id="'+(list[j]||"")+'"'+(i>=0&&list[j]?'':' disabled')+' aria-label="'+(d<0?'前のカード':'次のカード')+'">'+t+'</button>'; };
   // 枠のない窓: 暗くした背景にカードとボタンだけを浮かべる(→docs/14 §14.136)
   let h='<div class="kmodal kcard mid" data-act="kclose"><div class="kmod-box'+(CL.kSwap?' cmp':'')+'" data-act="none">'+
-    '<header class="km-head"><span></span><b>'+c.no+' '+nameOf(c)+'</b><small>'+(i>=0?(i+1)+' / '+list.length:'')+'</small><span></span>'+
+    '<header class="km-head"><span></span><b>'+c.no+' '+nameOf(c)+'</b><small class="ct">'+(i>=0?(i+1)+' / '+list.length:'')+'</small><span></span>'+
       '<button class="km-x" data-act="kclose" aria-label="閉じる">×</button></header>'+
     '<div class="ko-row">'+nav(-1,"‹")+k3dHtml(id,"kFlip",CL.kSwap&&!inSq?"in":null)+nav(1,"›")+'</div>';
   if(!inSq){   // 登録中の選手の説明文は出さない(→docs/14 §14.115)
@@ -16440,7 +16471,7 @@ function scoutRepModalHtml(inline,fx0){
   const no=n=>'<h4><i>'+n[0]+'</i>'+n[1]+'</h4>';
   // inline … 視察の画面にそのまま置く(→docs/34 §34.11)。モーダルの枠と × は付けない
   return (inline?'<div class="srep-inline">':'<div class="kmodal" data-act="screpclose"><div class="kmod-box sc-rbox srep-box" data-act="none">'+
-    '<button class="km-x sr-x" data-act="screpclose" aria-label="閉じる">×</button>')+
+    '<header class="km-head"><span></span><b>SCOUTING REPORT</b><small>'+(t?teamNameOf(t):'')+'</small><span></span><button class="km-x" data-act="screpclose" aria-label="閉じる">×</button></header>')+
     '<article class="srep">'+
       '<header class="sr-top"><small>WCC F ・ SCOUTING DEPARTMENT</small><h2>SCOUTING REPORT</h2><i class="sr-stamp">CONFIDENTIAL</i></header>'+
       '<dl class="sr-meta"><dt>対戦相手</dt><dd>'+emblemSvg(Object.assign({ id:fx.opp },t),18)+'<b>'+teamNameOf(t)+'</b> <span class="sr-tier">'+"★".repeat(R.tier)+'</span></dd>'+
@@ -17009,7 +17040,7 @@ function mrepModalHtml(){
   const resJa={ goal:"ゴール", save:"セーブ", miss:"枠外", block:"ブロック", post:"ポスト" };
   const shots=r.shots.map(x=>'<li class="'+(x[1]==="H"?'me':'op')+(x[3]==="goal"?' gl':'')+'"><b>'+x[0]+"'</b>"+nm(x[2])+' <small>'+(resJa[x[3]]||x[3]||'')+(x[4]==="pk"?' ・ PK':x[4]==="fk"?' ・ FK':x[4]==="hdr"?' ・ ヘディング':'')+'</small></li>').join("");
   return '<div class="kmodal" data-act="mrepclose"><div class="kmod-box sc-rbox srep-box" data-act="none">'+
-    '<button class="km-x sr-x" data-act="mrepclose" aria-label="閉じる">×</button><article class="srep mrep">'+
+    '<header class="km-head"><span></span><b>MATCH REPORT</b><small>GAME '+r.no+'</small><span></span><button class="km-x" data-act="mrepclose" aria-label="閉じる">×</button></header><article class="srep mrep">'+
     '<header class="sr-top"><small>WCC F ・ ANALYSIS DEPARTMENT</small><h2>MATCH REPORT</h2><i class="sr-stamp">GAME '+r.no+'</i></header>'+
     '<dl class="sr-meta"><dt>試合</dt><dd>'+compNm(r.comp)+(r.label?' ・ '+r.label:'')+'</dd><dt>結果</dt><dd><b>'+myTeam(S).short+' '+r.hg+' - '+r.ag+' '+t.short+'</b>'+(r.pso?' (PK '+r.pso[0]+'-'+r.pso[1]+')':'')+'</dd><dt>作成</dt><dd>'+se.name+'(監督付き秘書)</dd></dl>'+
     no(["01","数字"])+'<table class="sr-ax mr-ax"><thead><tr><th></th><th>'+myTeam(S).short+'</th><th></th><th>'+t.short+'</th></tr></thead><tbody>'+
@@ -17033,7 +17064,7 @@ function trepModalHtml(){
   const word=TREP_WORD[lv][hashStr("trep:"+S.term)%2];
   const up=e.pay0!=null&&e.salary>=e.pay0;
   return '<div class="kmodal" data-act="trepclose"><div class="kmod-box sc-rbox srep-box" data-act="none">'+
-    '<button class="km-x sr-x" data-act="trepclose" aria-label="閉じる">×</button><article class="srep trep">'+
+    '<header class="km-head"><span></span><b>TERM REPORT</b><small>第'+e.term+'任期</small><span></span><button class="km-x" data-act="trepclose" aria-label="閉じる">×</button></header><article class="srep trep">'+
     '<header class="sr-top"><small>'+myTeam(S).name+' ・ BOARD OF DIRECTORS</small><h2>TERM REPORT</h2><i class="sr-stamp">'+(lv==="over"?'EXCELLENT':lv==="meet"?'APPROVED':'REVIEW')+'</i></header>'+
     '<dl class="sr-meta"><dt>任期</dt><dd>第'+e.term+'任期</dd><dt>監督</dt><dd>'+(S.mgr?S.mgr.name:'')+' 監督</dd><dt>監督称号</dt><dd><b>'+t.name+'</b></dd></dl>'+
     no(["01","成績"])+'<p class="tr-rec"><b>'+x.w+'勝 '+x.d+'分 '+x.l+'敗</b> 勝率 '+Math.round(x.wr*100)+'% ・ 賞金 '+Math.round(x.money)+'億</p>'+

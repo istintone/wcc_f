@@ -519,7 +519,7 @@ function sqModalHtml(){
   const i=S.sq.indexOf(id), c=CARDS[id];
   const nav=(d,t)=>{ const j=S.sq[i+d]; return '<button class="km-nav" data-act="sqnav" data-id="'+(j||"")+'"'+(j?'':' disabled')+'>'+t+'</button>'; };
   return '<div class="kmodal" data-act="sqclose"><div class="kmod-box sq-mbox srep-box pr-box" data-act="none">'+
-    '<header class="km-head">'+nav(-1,"‹")+'<b>'+c.no+' '+nameOf(c)+'</b><small>'+(i+1)+' / '+S.sq.length+'</small>'+nav(1,"›")+
+    '<header class="km-head">'+nav(-1,"‹")+'<b>'+c.no+' '+nameOf(c)+'</b><small class="ct">'+(i+1)+' / '+S.sq.length+'</small>'+nav(1,"›")+
       '<button class="km-x" data-act="sqclose" aria-label="閉じる">×</button></header>'+sqDetailHtml()+'</div></div>';
 }
 /**
@@ -942,7 +942,7 @@ function cardModalHtml(id,list){
   const nav=(d,t)=>{ const j=i+d; return '<button class="ko-arw kn" data-act="card" data-id="'+(list[j]||"")+'"'+(i>=0&&list[j]?'':' disabled')+' aria-label="'+(d<0?'前のカード':'次のカード')+'">'+t+'</button>'; };
   // 枠のない窓: 暗くした背景にカードとボタンだけを浮かべる(→docs/14 §14.136)
   let h='<div class="kmodal kcard mid" data-act="kclose"><div class="kmod-box'+(CL.kSwap?' cmp':'')+'" data-act="none">'+
-    '<header class="km-head"><span></span><b>'+c.no+' '+nameOf(c)+'</b><small>'+(i>=0?(i+1)+' / '+list.length:'')+'</small><span></span>'+
+    '<header class="km-head"><span></span><b>'+c.no+' '+nameOf(c)+'</b><small class="ct">'+(i>=0?(i+1)+' / '+list.length:'')+'</small><span></span>'+
       '<button class="km-x" data-act="kclose" aria-label="閉じる">×</button></header>'+
     '<div class="ko-row">'+nav(-1,"‹")+k3dHtml(id,"kFlip",CL.kSwap&&!inSq?"in":null)+nav(1,"›")+'</div>';
   if(!inSq){   // 登録中の選手の説明文は出さない(→docs/14 §14.115)
@@ -1535,7 +1535,7 @@ function scoutRepModalHtml(inline,fx0){
   const no=n=>'<h4><i>'+n[0]+'</i>'+n[1]+'</h4>';
   // inline … 視察の画面にそのまま置く(→docs/34 §34.11)。モーダルの枠と × は付けない
   return (inline?'<div class="srep-inline">':'<div class="kmodal" data-act="screpclose"><div class="kmod-box sc-rbox srep-box" data-act="none">'+
-    '<button class="km-x sr-x" data-act="screpclose" aria-label="閉じる">×</button>')+
+    '<header class="km-head"><span></span><b>SCOUTING REPORT</b><small>'+(t?teamNameOf(t):'')+'</small><span></span><button class="km-x" data-act="screpclose" aria-label="閉じる">×</button></header>')+
     '<article class="srep">'+
       '<header class="sr-top"><small>WCC F ・ SCOUTING DEPARTMENT</small><h2>SCOUTING REPORT</h2><i class="sr-stamp">CONFIDENTIAL</i></header>'+
       '<dl class="sr-meta"><dt>対戦相手</dt><dd>'+emblemSvg(Object.assign({ id:fx.opp },t),18)+'<b>'+teamNameOf(t)+'</b> <span class="sr-tier">'+"★".repeat(R.tier)+'</span></dd>'+
@@ -2104,7 +2104,7 @@ function mrepModalHtml(){
   const resJa={ goal:"ゴール", save:"セーブ", miss:"枠外", block:"ブロック", post:"ポスト" };
   const shots=r.shots.map(x=>'<li class="'+(x[1]==="H"?'me':'op')+(x[3]==="goal"?' gl':'')+'"><b>'+x[0]+"'</b>"+nm(x[2])+' <small>'+(resJa[x[3]]||x[3]||'')+(x[4]==="pk"?' ・ PK':x[4]==="fk"?' ・ FK':x[4]==="hdr"?' ・ ヘディング':'')+'</small></li>').join("");
   return '<div class="kmodal" data-act="mrepclose"><div class="kmod-box sc-rbox srep-box" data-act="none">'+
-    '<button class="km-x sr-x" data-act="mrepclose" aria-label="閉じる">×</button><article class="srep mrep">'+
+    '<header class="km-head"><span></span><b>MATCH REPORT</b><small>GAME '+r.no+'</small><span></span><button class="km-x" data-act="mrepclose" aria-label="閉じる">×</button></header><article class="srep mrep">'+
     '<header class="sr-top"><small>WCC F ・ ANALYSIS DEPARTMENT</small><h2>MATCH REPORT</h2><i class="sr-stamp">GAME '+r.no+'</i></header>'+
     '<dl class="sr-meta"><dt>試合</dt><dd>'+compNm(r.comp)+(r.label?' ・ '+r.label:'')+'</dd><dt>結果</dt><dd><b>'+myTeam(S).short+' '+r.hg+' - '+r.ag+' '+t.short+'</b>'+(r.pso?' (PK '+r.pso[0]+'-'+r.pso[1]+')':'')+'</dd><dt>作成</dt><dd>'+se.name+'(監督付き秘書)</dd></dl>'+
     no(["01","数字"])+'<table class="sr-ax mr-ax"><thead><tr><th></th><th>'+myTeam(S).short+'</th><th></th><th>'+t.short+'</th></tr></thead><tbody>'+
@@ -2128,7 +2128,7 @@ function trepModalHtml(){
   const word=TREP_WORD[lv][hashStr("trep:"+S.term)%2];
   const up=e.pay0!=null&&e.salary>=e.pay0;
   return '<div class="kmodal" data-act="trepclose"><div class="kmod-box sc-rbox srep-box" data-act="none">'+
-    '<button class="km-x sr-x" data-act="trepclose" aria-label="閉じる">×</button><article class="srep trep">'+
+    '<header class="km-head"><span></span><b>TERM REPORT</b><small>第'+e.term+'任期</small><span></span><button class="km-x" data-act="trepclose" aria-label="閉じる">×</button></header><article class="srep trep">'+
     '<header class="sr-top"><small>'+myTeam(S).name+' ・ BOARD OF DIRECTORS</small><h2>TERM REPORT</h2><i class="sr-stamp">'+(lv==="over"?'EXCELLENT':lv==="meet"?'APPROVED':'REVIEW')+'</i></header>'+
     '<dl class="sr-meta"><dt>任期</dt><dd>第'+e.term+'任期</dd><dt>監督</dt><dd>'+(S.mgr?S.mgr.name:'')+' 監督</dd><dt>監督称号</dt><dd><b>'+t.name+'</b></dd></dl>'+
     no(["01","成績"])+'<p class="tr-rec"><b>'+x.w+'勝 '+x.d+'分 '+x.l+'敗</b> 勝率 '+Math.round(x.wr*100)+'% ・ 賞金 '+Math.round(x.money)+'億</p>'+
