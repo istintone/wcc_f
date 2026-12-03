@@ -961,3 +961,8 @@ body.th-wl #club .tr-top .tr-right{display:flex;flex-direction:column;justify-co
 body.th-wl #club .tr-top .trs:not(.two){flex:1;display:flex}
 body.th-wl #club .tr-top .trs:not(.two) .tr.rest{flex:1;min-height:91px;display:flex;align-items:center;justify-content:center;font-size:var(--fs-l)}
 body.th-wl #scene .vs-radar p{margin-top:8px!important}   /* レーダーの DEF の札にかからないように */
+/* レーダーはパネルの上下左右の真ん中に(→docs/45 §45.13) */
+body.th-wl #club .tr-top .tf-g,body.th-wl #club .sq-top .sq-gbtn{display:flex!important;align-items:center!important;justify-content:center!important;height:132px!important;padding:0!important}
+body.th-wl #club .tr-top .tf-radar,body.th-wl #club .sq-top .tf-radar{width:126px!important;height:126px!important;margin:0!important}
+/* レーダーのパネルは白をやめてグレーの半透明(WCCF の色味。→docs/45 §45.13) */
+body.th-wl #club .tr-top .tf-g,body.th-wl #club .sq-top .sq-gbtn{background:rgba(18,19,24,.42)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),var(--sh-1)!important}
