@@ -1096,7 +1096,7 @@ body.th-wl #club .ms-c.ms-more b{color:#fff;font-size:11px;letter-spacing:.08em}
 body.th-wl #club .ms-q{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;font-style:normal;font-weight:900;color:var(--w-mute);background:var(--t-paper2);border-radius:50%}
 /* 次の試合のパネルを回す(→docs/45 §45.16) */
 body.th-wl #club .nx-car{margin:0 -12px}
-body.th-wl #club .nx-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 24px 8px;align-items:stretch}
+body.th-wl #club .nx-row{isolation:isolate;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 24px 8px;align-items:stretch}
 body.th-wl #club .nx-row::-webkit-scrollbar{display:none}
 body.th-wl #club .nx-row>.nx-p{flex:0 0 calc(100% - 48px);scroll-snap-align:center;margin:0!important;will-change:transform;cursor:default}
 body.th-wl #club .nx-p.past .nx-band,body.th-wl #club .nx-p.fut .nx-band{background:var(--w-ink)!important}
