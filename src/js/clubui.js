@@ -82,6 +82,7 @@ function showClub(keepScroll){
   CL._modal=!!kb2;
   if(typeof tutCheck==="function")tutCheck();   // 初めての場面なら秘書が案内する(→docs/36)
   briefCheck();   // 準備の段に入ったら秘書のブリーフィング(→docs/46)
+  msBind();       // HOME の試合の帯(→docs/45 §45.16)
 }
 function hideClub(){ document.getElementById("club").classList.remove("on"); CL._vk=null; }   // 試合から戻ったときは向きの動きを付けない
 
@@ -1184,13 +1185,56 @@ function homeHeadHtml(){
     (S.biz?'<div class="num"><small>サポーター</small><b>'+(S.biz.fans/10000).toFixed(1)+'<i>万</i></b></div>':'')+'</header>';
 }
 /** 次の試合のタイル。**タイル全体が押す面**で、中にボタンを置かない(pftb の決まり) */
+/* ---- HOME の試合のパネルを回す(→docs/45 §45.16) ----
+   過去の試合(結果)→ 次の試合 → この先の試合の大きなパネルを横に並べ、スワイプで回す(真ん中から離れたパネルほど奥へ傾く)。
+   準備のボタンはパネルの下に固定。ほかのパネルを見ているときに押すと、次の試合のパネルまで回ってから準備に入る */
+function nxPastPanel(h){
+  const pso=h[5], w=h[2]>h[3]||(h[2]===h[3]&&pso&&pso[0]>pso[1]), l=h[2]<h[3]||(h[2]===h[3]&&pso&&pso[0]<pso[1]), r=w?'W':l?'L':'D', t=TEAMS[h[1]];
+  return '<section class="tile next nx-p past">'+
+    '<div class="nx-band"><b>'+compNm(h[0])+'</b><em>'+(h[4]?compEn({ comp:h[0], label:h[4] }).round:'')+'</em><i>GAME '+(h[6]||'')+'</i></div>'+
+    '<p class="nx-hype">'+(w?'勝利':l?'敗戦':'引き分け')+'</p>'+
+    '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></div>'+
+      '<span class="nx-sc r-'+r+'">'+h[2]+'<i>-</i>'+h[3]+'</span>'+
+      '<div class="op">'+(t?emblemSvg(Object.assign({ id:h[1] },t),46)+'<b>'+t.short+'</b>':'')+'</div></div>'+
+    '<p class="nx-opp">'+(t?teamNameOf(t):'')+(pso?' <span>PK '+pso[0]+'-'+pso[1]+'</span>':'')+'</p>'+
+    '<p class="nx-res"><b class="sd-res '+r+'">'+r+'</b></p></section>';
+}
+function nxFutPanel(r){
+  const t=r.opp&&TEAMS[r.opp], comp=COMPS[r.comp];
+  return '<section class="tile next nx-p fut">'+
+    '<div class="nx-band">'+(comp&&comp.grade?gradeTag(comp.grade):'')+'<b>'+compNm(r.comp)+'</b><em>'+(r.label?compEn(r).round:'')+'</em><i>GAME '+r.no+'</i></div>'+
+    '<p class="nx-hype">この先の試合</p>'+
+    '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></div><span class="vs">VS</span>'+
+      '<div class="op">'+(t?emblemSvg(Object.assign({ id:r.opp },t),46)+'<b>'+t.short+'</b>':'<i class="ms-q">?</i><b>—</b>')+'</div></div>'+
+    '<p class="nx-opp">'+(t?teamNameOf(t)+' <span>'+"★".repeat(tierOf(r.opp))+'</span>':(r.note||'相手は当日に決まる'))+'</p>'+
+    '<p class="nx-meta">'+(r.comp==="FR"?'FRIENDLY':(r.home?'HOME':'AWAY'))+'</p></section>';
+}
+/** パネルを回す仕組み: 次の試合を真ん中に置き、回すと傾ける。to(i, fn) … i 番目まで回して fn */
+function msBind(){
+  const row=document.querySelector("#club .nx-row"); if(!row)return;
+  const cs=[...row.children], now=+row.dataset.now||0;
+  const tilt=()=>{ const c=row.scrollLeft+row.clientWidth/2;
+    cs.forEach(e=>{ const d=(e.offsetLeft+e.offsetWidth/2-c)/row.clientWidth, a=Math.max(-1,Math.min(1,d*1.6));
+      e.style.transform='perspective(900px) rotateY('+(-a*42).toFixed(1)+'deg) scale('+(1-Math.abs(a)*0.12).toFixed(3)+')'; e.style.opacity=(1-Math.abs(a)*0.5).toFixed(2); }); };
+  const at=i=>cs[i].offsetLeft+cs[i].offsetWidth/2-row.clientWidth/2;
+  row.scrollLeft=at(now); tilt();
+  row.addEventListener("scroll",()=>requestAnimationFrame(tilt),{ passive:true });
+  CL.nxSpin=fn=>{ const from=row.scrollLeft, to=at(now);
+    if(Math.abs(from-to)<4){ fn(); return; }
+    // くるくるっと: 次の試合のパネルまで回す(遠いほど少し長く)
+    const T=Math.min(700,280+Math.abs(from-to)/row.clientWidth*160), t0=performance.now(), ease=x=>1-Math.pow(1-x,3);
+    row.style.scrollSnapType="none";
+    const step=n=>{ const k=Math.min(1,(n-t0)/T); row.scrollLeft=from+(to-from)*ease(k); tilt();
+      if(k<1)requestAnimationFrame(step); else{ row.style.scrollSnapType=""; setTimeout(fn,120); } };
+    requestAnimationFrame(step); };
+}
 function nextTileHtml(){
   const S=CL.S, fx=CL.fx, comp=COMPS[fx.comp], t=TEAMS[fx.opp], kp=CARDS[t.kp], st=styleOfCard(kp);
   const go=S.g.step==="train"?"準備をはじめる":"準備のつづき";
   // カップの1戦目: エントリーか棄権を選ぶまで準備に入れない(準備を始めたあとの古いセーブはそのまま対戦へ)
   if(fx.ask&&S.g.step==="train")return entryTileHtml();
   const fr=fx.kind==="friendly"&&fx.missed&&S.g.step==="train";   // フレンドリー: 節を飛ばせる(→docs/22)
-  return '<section class="tile next'+(fr?' two':'')+'"'+(fr?'':' data-act="go"')+'>'+
+  const h='<section class="tile next'+(fr?' two':'')+'"'+(fr?'':' data-act="go"')+'>'+
     '<div class="nx-band">'+gradeTag(comp.grade)+'<b>'+compNm(fx.comp)+'</b><em>'+compEn(fx).round+'</em><i>GAME '+fx.no+'</i></div>'+
     '<p class="nx-hype">'+hypeOf(S,fx)+'</p>'+
     '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></div>'+
@@ -1200,9 +1244,13 @@ function nextTileHtml(){
     '<p class="nx-meta">KP '+nameOf(kp)+(st?' ・ '+st.name:'')+' ・ '+t.form+
       (fx.kind==="friendly"?"":fx.home?" ・ HOME":" ・ AWAY")+(fx.agg?' ・ 第1試合 '+fx.agg[0]+'-'+fx.agg[1]:fx.ko?' ・ KNOCK OUT':'')+'</p>'+
     (fx.missed?'<p class="nx-meta dim">'+compNm(fx.missed)+'('+fx.why+')の枠</p>':'')+
-    formHtml(S)+
-    (fr?'<div class="nx-go2"><button class="go" data-act="go">'+go+'</button><button class="sk" data-act="skipslot">スキップ</button></div>'
-      :'<div class="nx-go"><span>'+go+'</span></div>')+'</section>';
+    '</section>';
+  // パネルを回す: 過去の試合(最大4)→ 次の試合 → この先(4)。直近の結果は過去のパネルで見せる(「直近」の行はやめた。→docs/45 §45.16)
+  const past=(S.history||[]).slice(-4).map(nxPastPanel), fut=upcoming(S,5).slice(1).map(nxFutPanel);
+  const now=h.replace('<section class="tile next'+(fr?' two':'')+'"'+(fr?'':' data-act="go"'),'<section class="tile next nx-p now'+(fr?' two':'')+'"');
+  return '<div class="nx-car"><div class="nx-row" data-now="'+past.length+'">'+past.join("")+now+fut.join("")+'</div>'+
+    (fr?'<div class="nx-go2 nx-btm"><button class="go" data-act="nxgo" data-v="go">'+go+'</button><button class="sk" data-act="nxgo" data-v="skipslot">スキップ</button></div>'
+      :'<div class="nx-go nx-btm" data-act="nxgo" data-v="go"><span>'+go+'</span></div>')+'</div>';
 }
 /** カップのエントリー受付(1戦目の前。→docs/20 §20.4)。エントリーすると対戦の札、棄権するとフレンドリーの札に変わる */
 function entryTileHtml(){
@@ -2352,6 +2400,8 @@ function onClubClick(e){
   if(act!=="reset")CL.armReset=false;
   if(act!=="strat")CL.armPlay=false;
   if(onSettingsClick(act,b))return;
+  if(act==="nxgo"){ const v=b.dataset.v, run=()=>{ const t=document.createElement("button"); t.dataset.act=v; onClubClick({ target:t }); };   // 次の試合のパネルまで回してから(→docs/45 §45.16)
+    if(CL.nxSpin)CL.nxSpin(run); else run(); return; }
   if(act==="comm")CL.chat=null;
   if(act==="tab"){ CL.tab=b.dataset.v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); return; }
   if(act==="secpick"){ chooseSec(S,b.dataset.v); CL.secOpen=false; CL.msg=[secOf(S).name+"「"+SEC_LINES[secOf(S).id].hello+"」"]; save(); showClub(true); return; }
