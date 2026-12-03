@@ -1191,6 +1191,8 @@ body.th-wl #club .kmodal .kmod-box .km-head .km-nav:first-child{margin-left:-10p
 body.th-wl #club .kmodal .kmod-box .km-head .km-nav[disabled]{opacity:.25}
 body.th-wl #club .km-x,body.th-wl #club .kmodal .kmod-box .km-head .km-x,body.th-wl #club .paper-wrap .pp-top .km-x{flex:none;width:46px!important;height:46px!important;margin-left:auto;padding:0;border:0!important;border-radius:0!important;clip-path:none!important;
   background:var(--w-red)!important;color:#fff!important;font-size:22px!important;font-weight:700;line-height:1;box-shadow:none!important}
+/* カードを拡大した画面だけは帯を出さない(カードが主役。閉じるのは周りの暗いところを押す。→docs/45 §45.19) */
+body.th-wl #club .kmodal.kcard .kmod-box .km-head{display:none!important}
 /* 新聞: 号数と × だけの帯 */
 body.th-wl #club .paper-wrap .pp-top{position:sticky;top:0;z-index:83;display:flex;align-items:center;height:50px;box-sizing:border-box;width:calc(100% - 84px);max-width:380px;margin:0 auto 8px;padding:0 0 0 14px;
   background:#fff;color:var(--w-ink);border-top:4px solid var(--w-red);border-bottom:1px solid var(--w-line2);box-shadow:0 2px 8px rgba(0,0,0,.12)}
