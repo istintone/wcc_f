@@ -946,3 +946,17 @@ body.th-wl #club .tinfo .ti-act .sq-mb{flex:1;height:var(--h-s);border-radius:0;
   background:#fff;color:var(--w-ink);box-shadow:inset 0 0 0 1px var(--w-line2),inset 3px 0 0 var(--w-red)}
 body.th-wl #club .tinfo .ti-act .sq-mb:first-child{background:linear-gradient(100deg,#8a6414,var(--w-gold) 50%,var(--w-gold2));color:#1a1200;box-shadow:none}
 body.th-wl #club .cl-main.tab-squad>.sq-top{padding-top:8px}   /* レーダーの上端を準備の画面(y99)とそろえる */
+
+/* ---- レーダー(2026-12-03。→docs/45 §45.13) ----
+   SQUAD と練習で同じ形: 白いパネル(1 置く)に、132×132 のレーダー。項目名は札(cardback.js の radarSvg)。外の輪は少し濃く */
+body.th-wl #club .tr-top .tf-g,body.th-wl #club .sq-top .sq-gbtn{width:132px;height:auto;min-height:132px;box-sizing:border-box;padding:4px;background:#fff!important;box-shadow:var(--sh-1);border:0;border-radius:0;color:var(--w-ink)}
+body.th-wl #club .tr-top .tf-radar,body.th-wl #club .sq-top .tf-radar{width:124px!important;height:auto;display:block}
+body.th-wl .radar .rd-lb text{filter:none!important;font-family:var(--f-num);letter-spacing:.04em}
+body.th-wl .radar .rd-grid polygon:first-child{stroke-opacity:.45}
+body.th-wl #club .sq-top .gg-leg2{position:static;display:flex;justify-content:center;gap:4px;margin-top:2px;font-size:var(--fs-xs)}
+body.th-wl #club .sq-top .gg-leg2{margin-top:6px}
+/* 休養を選んでも右の列が動かない(→docs/45 §45.12): 右の列は上詰め。「休養する」の枠は練習のボタン3段と同じ高さ */
+body.th-wl #club .tr-top{align-items:stretch!important}
+body.th-wl #club .tr-top .tr-right{display:flex;flex-direction:column;justify-content:flex-start!important;align-self:stretch}
+body.th-wl #club .tr-top .trs:not(.two){flex:1;display:flex}
+body.th-wl #club .tr-top .trs:not(.two) .tr.rest{flex:1;min-height:91px;display:flex;align-items:center;justify-content:center;font-size:var(--fs-l)}
