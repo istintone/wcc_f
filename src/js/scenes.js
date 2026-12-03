@@ -405,6 +405,7 @@ function packExit(f){
     // 写しは場面の中(#scene)に置いて同じ指定を効かせる。監督室へ替わるときに場面は消えるので、その直前に #club へ移す(→docs/33 §33.15)
     if(r&&!calm){ gh=cin.cloneNode(true); gh.classList.add("pk-ghost");
       if(st)gh.appendChild(st.cloneNode(true));
+      cin.style.visibility="hidden"; if(st)st.style.visibility="hidden";   // 本物は隠す(写しと2枚に見えないように)
       Object.assign(gh.style,{ left:r.left+"px", top:r.top+"px", width:r.width+"px", height:r.height+"px", inset:"auto" }); }
     const band=document.createElement("div"); band.className="pk-wipe"; band.innerHTML="<i></i><i></i><i></i>";
     document.body.appendChild(band); if(gh)SC.el.appendChild(gh);
