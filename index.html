@@ -5310,6 +5310,13 @@ body.th-wl #club .ti-tags .tg.unq b{color:var(--w-gold2)!important}
 body.th-wl #club .ti-tags .tg.cmb{background:linear-gradient(100deg,#7d8794,#dfe4ea 45%,#f9fbfd 55%,#aab3bf 80%)!important}
 body.th-wl #club .ti-tags .tg.cmb b,body.th-wl #club .ti-tags .tg.cmb i{color:var(--w-ink)!important}
 body.th-wl #club .tt-row .tg{clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)!important}   /* HOME も斜めの札に(theme.css の clip-path:none!important に負けていた) */
+/* 話題のタグ(白に黒の線)も斜めの札(→docs/45 §45.2): 黒の斜めの札の 1px 内側に白の斜めの札を重ねて縁にする(枠線を斜めに切ると斜めの辺の線が消えるため) */
+body.th-wl #club .tt-row .tg.fm,body.th-wl #club .tg.fm,body.th-wl #club .ti-tags .tg.fm{position:relative;isolation:isolate;background:var(--w-ink)!important;box-shadow:none!important;
+  clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)!important}
+body.th-wl #club .tg.fm::before{content:"";position:absolute;inset:1.2px;z-index:-1;background:#fff;clip-path:polygon(4.6px 0,100% 0,calc(100% - 4.6px) 100%,0 100%)}
+body.th-wl #club .tg.fm b,body.th-wl #club .tg.fm i{color:var(--w-ink)!important}
+body.th-wl .ptags .t.fm{position:relative;isolation:isolate;background:var(--w-ink)!important;box-shadow:none!important;clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)!important}
+body.th-wl .ptags .t.fm::before{content:"";position:absolute;inset:1px;z-index:-1;background:#fff;clip-path:polygon(2.7px 0,100% 0,calc(100% - 2.7px) 100%,0 100%)}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
