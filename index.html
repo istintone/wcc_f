@@ -16993,7 +16993,7 @@ function bracketModalHtml(){
   const grpT=(g,lab)=>{ if(!g)return ""; const o=sortTable(g.table);
     return '<div class="bg"><h5>'+lab+'</h5>'+o.map((c,i)=>'<div class="bt'+(c==="me"?' me':'')+(i<(comp.adv||1)?' win':'')+'"'+(c!=="me"?' data-act="oppview" data-id="'+c+'"':'')+'>'+
       '<i class="rk">'+(i+1)+'</i>'+em(c)+'<b>'+sh(c)+'</b><i>'+g.table[c].pts+'点</i></div>').join("")+'</div>'; };
-  return '<div class="kmodal" data-act="brclose"><div class="kmod-box br-box" data-act="none">'+
+  return '<div class="kmodal mid" data-act="brclose"><div class="kmod-box br-box" data-act="none">'+
     '<header class="km-head"><span></span><b>TOURNAMENT</b><small>'+gradeTag(comp.grade)+' '+compNm(id)+'</small><span></span><button class="km-x" data-act="brclose" aria-label="閉じる">×</button></header>'+
     '<div class="br-body">'+
       (cup.grp?'<div class="br-grps">'+grpT(cup.grp,"GROUP A")+grpT(cup.grp2,"GROUP B")+'</div>':'')+
