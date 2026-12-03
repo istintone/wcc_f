@@ -15121,7 +15121,7 @@ function trainEffectHtml(part){
   // 盤面: 選んだ練習でよく伸びる選手(個人の進みが平均より大きい)を光らせ、札に伸びを出す
   const vals=pv?Object.values(pv.pl).map(x=>x.ind):[], avg=vals.length?vals.reduce((s,x)=>s+x,0)/vals.length:0;
   const fit=pv?Object.keys(pv.pl).filter(id=>pv.pl[id].ind>avg*1.15):[];
-  const info=()=>"";   // 育成度・伸びの % は出さない(よく伸びる選手が光るだけ。→docs/14 §14.78)。兆しは★の点滅で(§14.202)
+  const info=()=>"";   // 育成度・伸びの % は出さない(よく伸びる選手が光るだけ。→docs/14 §14.78)
   // part="graph" … 練習の候補の左に置くグラフ / それ以外 … 盤面(→docs/14 §14.34)
   const hl={}, delta={}; diff.forEach(x=>{ hl[x.a]=x.d>0?"u":"d"; delta[x.a]=x.d; });
   // part="graph" … 候補の左のグラフ / "chips" … 候補の下の変わる軸と凡例 / それ以外 … 盤面(→docs/14 §14.35)
@@ -15131,7 +15131,7 @@ function trainEffectHtml(part){
     (()=>{ // 練習の強さを選んでいれば、練習のあとの疲労で電池を描く(減る目盛りが赤く点滅。→docs/14 §14.87)
       const N=TUNING.grow.int, add=CL.int!=null&&CL.int>=0?N.fat[CL.int]||0:0;
       if(add>0){ CL.batTo={}; for(const id in S.g.pl){ const g=S.g.pl[id]; CL.batTo[id]=batteryOf({ fat:Math.min(N.fatMax,g.fat+add) }); } }
-      const h=commBoardHtml(Object.keys(S.g.pl),fit,info,"is"); CL.batTo=null; return h; })()+'</section>';
+      const h=commBoardHtml(Object.keys(S.g.pl),fit,info,null); CL.batTo=null; return h; })()+'</section>';   // ★は出さない(★に効くのはコーチングだけ。→docs/14 §14.217)
 }
 /** 休憩の見通し(→docs/14 §14.37): 盤面に選手ごとの疲労(今 → 休憩のあと)。疲れている選手は暗く(試合中と同じ) */
 function restEffectHtml(){
