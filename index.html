@@ -5321,6 +5321,15 @@ body.th-wl .ptags .t.fm::before{content:"";position:absolute;inset:1px;z-index:-
 body.th-wl .ptags .t.aw{width:auto;font-size:9.5px;line-height:13px;text-shadow:none;box-shadow:none;border-radius:0;font-style:italic}
 body.th-wl .ptags .t.aw.is{background:linear-gradient(100deg,#d9a800,#ffe14a 60%,#ffd000);color:#2a1d00}
 body.th-wl .ptags .t.aw.ss{background:linear-gradient(100deg,#0f6fc4,#2fa8ff 60%,#1a8ee8);color:#fff}
+/* ORDER の枠: 見出し(黒)の下の白い枠は1行。左端にランク、その右に選手名(はみ出す分は …) */
+body.th-wl #club .sq-2col .sq-side .sq-roles .rs{display:flex!important;flex-direction:column;height:auto!important;padding:0!important;gap:0}
+body.th-wl #club .sq-roles .rs .r1{display:flex;align-items:center;gap:3px;min-width:0;height:18px;padding:0 3px;background:#fff}
+body.th-wl #club .sq-roles .rs .r1 .mk{position:static!important;flex:none;margin:0!important;transform:none!important}
+body.th-wl #club .sq-roles .rs .r1 .nm{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;font-size:var(--fs-xs,10.5px)!important;line-height:18px!important}
+body.th-wl #club .sq-roles .rs .r1 .nm.auto{text-align:center;color:var(--w-mute)}
+body.th-wl #club .sq-2col .sq-side .sq-roles .rs{align-items:stretch!important;overflow:hidden}
+body.th-wl #club .sq-roles .rs .r1{width:100%;box-sizing:border-box;overflow:hidden}
+body.th-wl #club .sq-roles .rs .r1 .mk{padding:0 2px!important}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -15494,8 +15503,9 @@ function sqRolesHtml(){
     const id=R[k], c=id&&CARDS[id], on=id&&S.sq.slice(0,11).includes(id);
     const mk=!c?"":k==="cap"?CAP_MARK[capApt(c)]:kickMark(S,id,k);
     return '<button class="rs'+(CL.roleSel===k?' sel':'')+(c?' set':'')+(c&&!on?' off':'')+'" data-act="sqrole" data-v="'+k+'">'+
-      '<b>'+ROLE_LABEL[k]+'</b>'+(c?'<i class="no">'+c.no+'</i><span class="nm">'+nameOf(c)+'</span><em class="mk m'+mk+'">'+mk+'</em>'
-        :'<span class="nm auto">'+(k==="cap"?'未任命':'自動')+'</span>')+
+      // 白い枠は1行: 左端にランク(B〜S)、その右に選手名(入るだけ。背番号は出さない。→docs/45 §45.12)
+      '<b>'+ROLE_LABEL[k]+'</b><span class="r1">'+(c?'<em class="mk m'+mk+'">'+mk+'</em><span class="nm">'+nameOf(c)+'</span>'
+        :'<span class="nm auto">'+(k==="cap"?'未任命':'自動')+'</span>')+'</span>'+
       (c&&!on?'<small>SUB</small>':'')+'</button>'; }).join("")+'</div>';
 }
 /** 選手を選ぶ。2人目で入れ替え(→pool.js moveSquad)。任命の枠を選んでいるときは、その役に任命する */

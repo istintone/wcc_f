@@ -749,8 +749,9 @@ function sqRolesHtml(){
     const id=R[k], c=id&&CARDS[id], on=id&&S.sq.slice(0,11).includes(id);
     const mk=!c?"":k==="cap"?CAP_MARK[capApt(c)]:kickMark(S,id,k);
     return '<button class="rs'+(CL.roleSel===k?' sel':'')+(c?' set':'')+(c&&!on?' off':'')+'" data-act="sqrole" data-v="'+k+'">'+
-      '<b>'+ROLE_LABEL[k]+'</b>'+(c?'<i class="no">'+c.no+'</i><span class="nm">'+nameOf(c)+'</span><em class="mk m'+mk+'">'+mk+'</em>'
-        :'<span class="nm auto">'+(k==="cap"?'未任命':'自動')+'</span>')+
+      // 白い枠は1行: 左端にランク(B〜S)、その右に選手名(入るだけ。背番号は出さない。→docs/45 §45.12)
+      '<b>'+ROLE_LABEL[k]+'</b><span class="r1">'+(c?'<em class="mk m'+mk+'">'+mk+'</em><span class="nm">'+nameOf(c)+'</span>'
+        :'<span class="nm auto">'+(k==="cap"?'未任命':'自動')+'</span>')+'</span>'+
       (c&&!on?'<small>SUB</small>':'')+'</button>'; }).join("")+'</div>';
 }
 /** 選手を選ぶ。2人目で入れ替え(→pool.js moveSquad)。任命の枠を選んでいるときは、その役に任命する */
