@@ -1165,3 +1165,9 @@ body.th-wl #club .tbl.cups td.cp-gl .cup-logo{vertical-align:middle;margin-left:
 body.th-wl #club .nx-band .cup-logo{flex:none;margin:0 2px 0 0;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.9)) drop-shadow(0 0 1px #fff)}
 body.th-wl #club .sched .sd-comp .cup-logo{vertical-align:-5px;margin:0 3px 0 1px}
 body.th-wl #club .sched .sd-comp .cup-logo{flex:none;display:inline-block;min-width:20px}   /* 長い大会名に押し縮められないように */
+/* 対戦カードの帯・試合画面の左上の大会のロゴ(→docs/45 §45.18) */
+body.th-wl #scene .vs-band .cup-logo{flex:none;vertical-align:middle;margin:0 6px 0 4px;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
+body.th-wl #hudComp{display:flex!important;align-items:center;gap:5px}
+body.th-wl #hudComp .cup-logo{flex:none;filter:drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 .8px #fff)}
+body.th-wl #hudComp>span{display:flex;flex-direction:column;min-width:0}
+body.th-wl #hudComp{flex-direction:row!important}
