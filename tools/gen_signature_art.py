@@ -12,6 +12,7 @@
 build.py --real(index.local.html)か、設定の「パックを読み込む」で、この端末の中だけで使う。
 """
 import base64
+import hashlib
 import io
 import json
 import pathlib
@@ -200,15 +201,33 @@ def sources():
 
 
 def main():
+    """変わった絵だけ作り直す(前回の結果と、元の絵の大きさ・更新時刻・切り出しの道具の版を覚えておく)。全部やり直すときは --all"""
     src = sources()
     if not src:
         sys.exit("取り込む絵が見つからない: " + str(SRC) + " / " + str(OWN))
-    art = {cid: cut3(f) for cid, (f, _) in src.items()}
+    cache_p = OUT.with_name("sig.cache.local.json")
+    ver = hashlib.md5(pathlib.Path(__file__).read_bytes()).hexdigest()   # 切り出しの道具を直したら全部やり直す
+    cache = {} if "--all" in sys.argv or not cache_p.exists() else json.loads(cache_p.read_text(encoding="utf-8"))
+    if cache.get("ver") != ver:
+        cache = {"ver": ver, "items": {}}
+    items, art, n_new = cache["items"], {}, 0
+    for cid, (f, _) in src.items():
+        st = f.stat()
+        key = "%s|%d|%d" % (f.name, st.st_size, int(st.st_mtime))
+        old = items.get(cid)
+        if old and old.get("key") == key:
+            art[cid] = old["art"]
+        else:
+            art[cid] = cut3(f); items[cid] = {"key": key, "art": art[cid]}; n_new += 1
+    for cid in list(items):
+        if cid not in src:
+            del items[cid]
+    cache_p.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps({"names": {}, "teams": {}, "art": art}, ensure_ascii=False), encoding="utf-8")
     kb = OUT.stat().st_size // 1024
     n_own = sum(1 for v in src.values() if v[1] == "wcc_f")
-    print("取り込んだ %d 人(wcc_f の置き場 %d ・ pftb %d)(%d KB)→ %s" % (len(art), n_own, len(art) - n_own, kb, OUT.name))
+    print("取り込んだ %d 人(作り直し %d ・ wcc_f の置き場 %d ・ pftb %d)(%d KB)→ %s" % (len(art), n_new, n_own, len(art) - n_own, kb, OUT.name))
 
 
 if __name__ == "__main__":
