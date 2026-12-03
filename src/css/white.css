@@ -1025,3 +1025,6 @@ body.th-wl #club .sq-roles .rs .r1 .nm.auto{text-align:center;color:var(--w-mute
 body.th-wl #club .sq-2col .sq-side .sq-roles .rs{align-items:stretch!important;overflow:hidden}
 body.th-wl #club .sq-roles .rs .r1{width:100%;box-sizing:border-box;overflow:hidden}
 body.th-wl #club .sq-roles .rs .r1 .mk{padding:0 2px!important}
+body.th-wl #club .sq-roles .rs .r1 .nm{font-size:9px!important;letter-spacing:-.02em}   /* 名前を一段小さく(入る文字を増やす) */
+body.th-wl #club .sq-2col .sq-side .sq-roles .rs .r1 .nm{font-size:9px!important;letter-spacing:-.02em;font-weight:700}
+body.th-wl #club .sq-2col .sq-side .sq-roles .rs .r1{gap:2px;padding:0 2px} body.th-wl #club .sq-2col .sq-side .sq-roles .rs .r1 .mk{padding:0 1.5px!important;font-size:9px!important}
