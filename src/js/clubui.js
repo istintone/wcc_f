@@ -1213,9 +1213,11 @@ function nxFutPanel(r){
 function msBind(){
   const row=document.querySelector("#club .nx-row"); if(!row)return;
   const cs=[...row.children], now=+row.dataset.now||0;
+  row.style.setProperty("--pw",(row.clientWidth-70)+"px");   // パネルの幅(となりが左右の端に 35px ほどのぞく)
   const tilt=()=>{ const c=row.scrollLeft+row.clientWidth/2;
-    cs.forEach(e=>{ const d=(e.offsetLeft+e.offsetWidth/2-c)/row.clientWidth, a=Math.max(-1,Math.min(1,d*1.6));
-      e.style.transform='perspective(900px) rotateY('+(-a*42).toFixed(1)+'deg) scale('+(1-Math.abs(a)*0.12).toFixed(3)+')'; e.style.opacity=(1-Math.abs(a)*0.5).toFixed(2); }); };
+    cs.forEach(e=>{ const d=(e.offsetLeft+e.offsetWidth/2-c)/row.clientWidth, a=Math.max(-1.4,Math.min(1.4,d*1.4)), q=Math.abs(a);
+      e.style.transform='perspective(900px) rotateY('+(-a*28).toFixed(1)+'deg) scale('+(1-Math.min(1,q)*0.14).toFixed(3)+')';
+      e.style.opacity=(1-Math.min(1,q)*0.35).toFixed(2); e.style.zIndex=String(100-Math.round(q*40)); }); };   // 真ん中が手前、となりは奥で端がのぞく
   const at=i=>cs[i].offsetLeft+cs[i].offsetWidth/2-row.clientWidth/2;
   row.scrollLeft=at(now); tilt();
   row.addEventListener("scroll",()=>requestAnimationFrame(tilt),{ passive:true });

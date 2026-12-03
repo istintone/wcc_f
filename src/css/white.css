@@ -1126,3 +1126,7 @@ body.th-wl #club .nx-p .nx-band em,body.th-wl #club .nx-p .nx-band i{white-space
 body.th-wl #club .nx-p .nx-band b{font-size:var(--fs-m,13px)}
 body.th-wl #club .nx-p .nx-band em{font-size:var(--fs-xs,10.5px)!important;font-family:var(--f-num);font-weight:700;letter-spacing:.04em}
 body.th-wl #club .nx-p .nx-band b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}   /* 長い大会の名前は切らずに2行に(MATCHDAY・GAME は1行のまま) */
+/* となりのパネルが左右の端から少しのぞくように重ねて並べる(真ん中のパネルが手前) */
+body.th-wl #club .nx-row{gap:0!important;padding:4px 63px 10px!important}
+body.th-wl #club .nx-row>.nx-p{flex:0 0 calc(100% - 126px + 56px)!important;margin:0 -28px!important;position:relative}
+body.th-wl #club .nx-row>.nx-p{flex:0 0 var(--pw,320px)!important}   /* パネルの幅は帯の幅 − 70(msBind が決める) */

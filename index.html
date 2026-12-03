@@ -5431,6 +5431,10 @@ body.th-wl #club .nx-p .nx-band em,body.th-wl #club .nx-p .nx-band i{white-space
 body.th-wl #club .nx-p .nx-band b{font-size:var(--fs-m,13px)}
 body.th-wl #club .nx-p .nx-band em{font-size:var(--fs-xs,10.5px)!important;font-family:var(--f-num);font-weight:700;letter-spacing:.04em}
 body.th-wl #club .nx-p .nx-band b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}   /* 長い大会の名前は切らずに2行に(MATCHDAY・GAME は1行のまま) */
+/* となりのパネルが左右の端から少しのぞくように重ねて並べる(真ん中のパネルが手前) */
+body.th-wl #club .nx-row{gap:0!important;padding:4px 63px 10px!important}
+body.th-wl #club .nx-row>.nx-p{flex:0 0 calc(100% - 126px + 56px)!important;margin:0 -28px!important;position:relative}
+body.th-wl #club .nx-row>.nx-p{flex:0 0 var(--pw,320px)!important}   /* パネルの幅は帯の幅 − 70(msBind が決める) */
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -16068,9 +16072,11 @@ function nxFutPanel(r){
 function msBind(){
   const row=document.querySelector("#club .nx-row"); if(!row)return;
   const cs=[...row.children], now=+row.dataset.now||0;
+  row.style.setProperty("--pw",(row.clientWidth-70)+"px");   // パネルの幅(となりが左右の端に 35px ほどのぞく)
   const tilt=()=>{ const c=row.scrollLeft+row.clientWidth/2;
-    cs.forEach(e=>{ const d=(e.offsetLeft+e.offsetWidth/2-c)/row.clientWidth, a=Math.max(-1,Math.min(1,d*1.6));
-      e.style.transform='perspective(900px) rotateY('+(-a*42).toFixed(1)+'deg) scale('+(1-Math.abs(a)*0.12).toFixed(3)+')'; e.style.opacity=(1-Math.abs(a)*0.5).toFixed(2); }); };
+    cs.forEach(e=>{ const d=(e.offsetLeft+e.offsetWidth/2-c)/row.clientWidth, a=Math.max(-1.4,Math.min(1.4,d*1.4)), q=Math.abs(a);
+      e.style.transform='perspective(900px) rotateY('+(-a*28).toFixed(1)+'deg) scale('+(1-Math.min(1,q)*0.14).toFixed(3)+')';
+      e.style.opacity=(1-Math.min(1,q)*0.35).toFixed(2); e.style.zIndex=String(100-Math.round(q*40)); }); };   // 真ん中が手前、となりは奥で端がのぞく
   const at=i=>cs[i].offsetLeft+cs[i].offsetWidth/2-row.clientWidth/2;
   row.scrollLeft=at(now); tilt();
   row.addEventListener("scroll",()=>requestAnimationFrame(tilt),{ passive:true });
