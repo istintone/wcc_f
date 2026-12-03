@@ -1192,18 +1192,23 @@ function nxPastPanel(h){
   const pso=h[5], w=h[2]>h[3]||(h[2]===h[3]&&pso&&pso[0]>pso[1]), l=h[2]<h[3]||(h[2]===h[3]&&pso&&pso[0]<pso[1]), r=w?'W':l?'L':'D', t=TEAMS[h[1]];
   return '<section class="tile next nx-p past">'+
     '<div class="nx-band"><b>'+compNm(h[0])+'</b><em>'+(h[4]?compEn({ comp:h[0], label:h[4] }).round:'')+'</em><i>GAME '+(h[6]||'')+'</i></div>'+
-    '<p class="nx-hype">'+(w?'勝利':l?'敗戦':'引き分け')+'</p>'+
-    '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></div>'+
+    '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b>'+nxScorers(h,"H")+'</div>'+
       '<span class="nx-sc r-'+r+'">'+h[2]+'<i>-</i>'+h[3]+'</span>'+
-      '<div class="op">'+(t?emblemSvg(Object.assign({ id:h[1] },t),46)+'<b>'+t.short+'</b>':'')+'</div></div>'+
+      '<div class="op">'+(t?emblemSvg(Object.assign({ id:h[1] },t),46)+'<b>'+t.short+'</b>'+nxScorers(h,"A"):'')+'</div></div>'+
     '<p class="nx-opp">'+(t?teamNameOf(t):'')+(pso?' <span>PK '+pso[0]+'-'+pso[1]+'</span>':'')+'</p>'+
     '<p class="nx-res"><b class="sd-res '+r+'">'+r+'</b></p></section>';
+}
+/** 試合のあとのパネル: その側の得点者を最大3人(その試合のクラブ新聞の記事から。名前と分) */
+function nxScorers(h,side){
+  const a=(CL.S.paper||[]).find(x=>x.term===CL.S.term&&x.no===h[6]&&x.goals); if(!a)return '';
+  const g=a.goals.filter(x=>side==="A"?x[2]==="A":x[2]!=="A").slice(0,3);
+  return g.length?'<ul class="nx-gl">'+g.map(x=>'<li>'+(CARDS[x[1]]?nameOf(CARDS[x[1]]):'')+' <i>'+x[0]+"'</i></li>").join("")+'</ul>':'';
 }
 function nxFutPanel(r){
   const t=r.opp&&TEAMS[r.opp], comp=COMPS[r.comp];
   return '<section class="tile next nx-p fut">'+
     '<div class="nx-band">'+(comp&&comp.grade?gradeTag(comp.grade):'')+'<b>'+compNm(r.comp)+'</b><em>'+(r.label?compEn(r).round:'')+'</em><i>GAME '+r.no+'</i></div>'+
-    '<p class="nx-hype">この先の試合</p>'+
+
     '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></div><span class="vs">VS</span>'+
       '<div class="op">'+(t?emblemSvg(Object.assign({ id:r.opp },t),46)+'<b>'+t.short+'</b>':'<i class="ms-q">?</i><b>—</b>')+'</div></div>'+
     '<p class="nx-opp">'+(t?teamNameOf(t)+' <span>'+"★".repeat(tierOf(r.opp))+'</span>':(r.note||'相手は当日に決まる'))+'</p>'+
@@ -1238,7 +1243,6 @@ function nextTileHtml(){
   const fr=fx.kind==="friendly"&&fx.missed&&S.g.step==="train";   // フレンドリー: 節を飛ばせる(→docs/22)
   const h='<section class="tile next'+(fr?' two':'')+'"'+(fr?'':' data-act="go"')+'>'+
     '<div class="nx-band">'+gradeTag(comp.grade)+'<b>'+compNm(fx.comp)+'</b><em>'+compEn(fx).round+'</em><i>GAME '+fx.no+'</i></div>'+
-    '<p class="nx-hype">'+hypeOf(S,fx)+'</p>'+
     '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></div>'+
       '<span class="vs">VS</span>'+
       '<div class="op">'+emblemSvg(t,46)+'<b>'+t.short+'</b></div></div>'+
