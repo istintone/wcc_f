@@ -5333,6 +5333,10 @@ body.th-wl #club .sq-roles .rs .r1 .mk{padding:0 2px!important}
 body.th-wl #club .sq-roles .rs .r1 .nm{font-size:9px!important;letter-spacing:-.02em}   /* 名前を一段小さく(入る文字を増やす) */
 body.th-wl #club .sq-2col .sq-side .sq-roles .rs .r1 .nm{font-size:9px!important;letter-spacing:-.02em;font-weight:700}
 body.th-wl #club .sq-2col .sq-side .sq-roles .rs .r1{gap:2px;padding:0 2px} body.th-wl #club .sq-2col .sq-side .sq-roles .rs .r1 .mk{padding:0 1.5px!important;font-size:9px!important}
+/* 盤面の右下のトグル: 「覚醒 [ ] 連携 [ ]」を1行に横並び(→docs/45 §45.12) */
+body.th-wl #club .sq-lkrow{justify-content:flex-end!important}
+body.th-wl #club .sq-lkrow .tgs{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}
+body.th-wl #club .sq-lkrow .tgs>span{display:flex!important;flex-direction:row!important;align-items:center;gap:4px}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -15429,7 +15433,7 @@ function squadHtml(){
     '<div class="sq-lkrow">'+   // 連携線の見方(薄・太・黄金・兆し)は出さない(→docs/45 §45.12)
 
       '<span class="tgs"><span><small>覚醒</small><button class="lk-tg'+(CL.noStars?' off':'')+'" data-act="sttoggle" aria-label="覚醒の★の表示"><i></i></button></span>'+
-      '<span><small>連携線</small><button class="lk-tg'+(CL.noLinks?' off':'')+'" data-act="lktoggle" aria-label="連携線の表示"><i></i></button></span></span></div>'+'</div>'+
+      '<span><small>連携</small><button class="lk-tg'+(CL.noLinks?' off':'')+'" data-act="lktoggle" aria-label="連携線の表示"><i></i></button></span></span></div>'+'</div>'+
     '<div class="sq-side"><div class="sq-bench"><span class="lbl">SUB</span>'+bench.map((id,j)=>sqTokenHtml(id,11+j,false)).join("")+'</div>'+sqRolesHtml()+'</div></div>';
   // 選手の詳細はフロート(sqModalHtml)、任命の案内と結果はインフォバー(→docs/14 §14.48)
   // ハーフタイムの指示は戦略方針へ移した(→docs/14 §14.31)

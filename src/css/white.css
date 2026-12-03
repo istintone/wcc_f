@@ -1028,3 +1028,7 @@ body.th-wl #club .sq-roles .rs .r1 .mk{padding:0 2px!important}
 body.th-wl #club .sq-roles .rs .r1 .nm{font-size:9px!important;letter-spacing:-.02em}   /* 名前を一段小さく(入る文字を増やす) */
 body.th-wl #club .sq-2col .sq-side .sq-roles .rs .r1 .nm{font-size:9px!important;letter-spacing:-.02em;font-weight:700}
 body.th-wl #club .sq-2col .sq-side .sq-roles .rs .r1{gap:2px;padding:0 2px} body.th-wl #club .sq-2col .sq-side .sq-roles .rs .r1 .mk{padding:0 1.5px!important;font-size:9px!important}
+/* 盤面の右下のトグル: 「覚醒 [ ] 連携 [ ]」を1行に横並び(→docs/45 §45.12) */
+body.th-wl #club .sq-lkrow{justify-content:flex-end!important}
+body.th-wl #club .sq-lkrow .tgs{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}
+body.th-wl #club .sq-lkrow .tgs>span{display:flex!important;flex-direction:row!important;align-items:center;gap:4px}
