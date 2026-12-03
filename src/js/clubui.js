@@ -659,12 +659,11 @@ function squadHtml(){
       '</button>'+   // 育成・選手の見方は出さない(→docs/45 §45.13)
     teamInfoHtml({ team:myTeam(S), name:myTeam(S).name, sub:S.form+' ・ 監督 '+(S.mgr?S.mgr.name:''), ovr:teamOvr(S), kc, st:kst, rk:krk, tags:myTagChips(S), noHead:true,
       // KP の設定と最適配置は上段のチームの情報の下に(盤面の下の端を準備の画面とそろえるため、控えの列の下から移した。→docs/45 §45.12)
-      act:'<div class="ti-act"><button class="sq-mb" data-act="kpopen">KP 設定</button><button class="sq-mb" data-act="sqauto">最適配置</button></div>' })+'</section>';
+      act:'<div class="ti-act"><select class="sq-formsel ti-form" data-chg="sqform" aria-label="フォーメーション">'+SQ_FORMS.map(f=>'<option value="'+f+'"'+(S.form===f?' selected':'')+'>'+f+'</option>').join("")+'</select><button class="sq-mb" data-act="kpopen">KP 設定</button><button class="sq-mb" data-act="sqauto">最適配置</button></div>' })+'</section>';
   // 2列: 左にピッチ、右に控え(SUB)とその下に任命(ORDER)。ピッチはチーム練習・個別指導の盤面と同じ大きさ(→docs/14 §14.89)
   h+='<div class="sq-3col sq-2col">'+
     '<div class="sq-pitch" id="sqPitch">'+
-    // 陣形の選択はピッチの左上に小さく(→docs/14 §14.128)
-    '<select class="sq-formsel sq-form-in" data-chg="sqform" aria-label="フォーメーション">'+SQ_FORMS.map(f=>'<option value="'+f+'"'+(S.form===f?' selected':'')+'>'+f+'</option>').join("")+'</select>'+
+    // 陣形の選択は上段の「KP 設定・最適配置」と同じ段へ(→docs/45 §45.12)
     '<i class="pm half"></i><i class="pm circ"></i><i class="pm pa top"></i><i class="pm pa bot"></i>'+
     '<i class="pm ga top"></i><i class="pm ga bot"></i>'+(CL.noLinks?'':sqLinksSvg())+
     on.map((id,i)=>sqTokenHtml(id,i,true)).join("")+

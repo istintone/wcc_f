@@ -1032,3 +1032,10 @@ body.th-wl #club .sq-2col .sq-side .sq-roles .rs .r1{gap:2px;padding:0 2px} body
 body.th-wl #club .sq-lkrow{justify-content:flex-end!important}
 body.th-wl #club .sq-lkrow .tgs{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}
 body.th-wl #club .sq-lkrow .tgs>span{display:flex!important;flex-direction:row!important;align-items:center;gap:4px}
+/* 陣形の選択は「KP 設定・最適配置」と同じ段(→docs/45 §45.12) */
+body.th-wl #club .tinfo .ti-act{gap:4px}
+body.th-wl #club .tinfo .ti-act .ti-form{flex:1.15;min-width:0;height:var(--h-s);margin:0;padding:0 18px 0 6px;border:0;border-radius:0;font-family:var(--f-num);font-style:italic;font-weight:800;font-size:var(--fs-m);color:#fff;
+  background:var(--w-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23fff'/%3E%3C/svg%3E") right 6px center/8px 5px no-repeat;
+  -webkit-appearance:none;appearance:none;position:static!important}
+body.th-wl #club .tinfo .ti-act .sq-mb{font-size:var(--fs-xs)}
+body.th-wl #club .tinfo .ti-act .sq-mb[data-act="kpopen"]{background:linear-gradient(100deg,#8a6414,var(--w-gold) 50%,var(--w-gold2));color:#1a1200;box-shadow:none}
