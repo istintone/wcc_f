@@ -1149,3 +1149,5 @@ body.th-wl #club .nx-p.past .nx-vs>.nx-sc{align-self:flex-start!important;flex:n
 body.th-wl #club .nx-p.past .nx-sc small{font-size:var(--fs-xs,10.5px);color:var(--w-mute);font-style:normal;margin-top:3px}
 body.th-wl #club .nx-p.past .nx-vs>.nx-sc{display:block!important;white-space:nowrap;text-align:center} body.th-wl #club .nx-p.past .nx-sc small{display:block}
 body.th-wl #club .nx-p.past .nx-sc .nx-res{display:block;margin:6px 0 0;font-style:normal;line-height:1}
+body.th-wl #club .nx-row>.nx-p{height:176px!important;box-sizing:border-box;overflow:hidden}   /* パネルの高さは固定(中身で変わらない。→docs/45 §45.16) */
+body.th-wl #club .nx-p .nx-meta.dim{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
