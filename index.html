@@ -5296,6 +5296,7 @@ body.th-wl #club .btn-sub.br-rec{white-space:nowrap}
 
 body.th-wl #club .prep-vs .br-ctl{position:absolute;right:10px;top:50%;display:flex;align-items:center;gap:6px;margin-top:-13px}
 body.th-wl #club .prep-vs .br-ctl .br-face{position:static;margin:0}
+body.th-wl #club .prep-vs{flex-shrink:0!important;min-height:34px;box-sizing:border-box}   /* 視察の段で中身が長いと縮んでいた(→docs/46) */
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -15109,7 +15110,7 @@ function commStepHtml(){
   let h='<div class="step-h one cm-h"><span class="cm-left'+(left?'':' out')+'">残り <em>'+left+'</em>/'+max+'</span></div>'+
     '<div class="tabs t4">'+Object.keys(COMM_UI).map(k=>'<button class="tab'+(CL.comm===k?' on':'')+(BRF.comm===k?' br-rec':'')+'" data-act="comm" data-v="'+k+'"'+
       (left?'':' disabled')+'>'+COMM_LABEL[k]+(Object.keys(S.g.pl).some(id=>commSign(S,id,k))?'<b class="tsg">'+BUB+'</b>':'')+'<small>'+commFacHtml(S,k)+'</small></button>').join("")+'</div>';   // 2段目は施設のレベルだけ(→docs/14 §14.93)
-  if(!left)return h+cmSayHtml(secSay(S,"cmDone"))+commChatHtml();   // 最後の1回の結果はここで見せる
+  if(!left)return h+commChatHtml();   // 「個別指導は終了です」の言葉は出さない(→docs/46)   // 最後の1回の結果はここで見せる
   if(!U)return h;
   h+=(CL.pick&&CL.pick.length?cmSayHtml(cmLine(S)):'')+commBoardHtml(all,CL.pick,U.info);   // 段の初めの言葉は秘書のブリーフィングへ(選手を選んだあとの案内だけ残す。→docs/46)
   h+=commChatHtml();
