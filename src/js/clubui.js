@@ -2173,6 +2173,11 @@ function awardsHtml(){
 }
 /** SEASON: リーグの順位と大会 */
 /** 大会に出る条件(club.js の entryOk と同じ中身を言葉で) */
+/** 大会の紹介(SEASON の大会の一覧で、名前の下に。→docs/45 §45.17) */
+const CUP_DESC={ PRE:"シーズン前の腕試し。新しい形を確かめる大会", W4:"前の周のリーグ上位4クラブが集まる大会",
+  KINGS:"国内のクラブが王座を争う伝統のカップ", NSC:"国内のカップの王者が集まるスーパーカップ", ENT:"企業が主催する勝ち上がり式の大会",
+  CONTI:"大陸の強豪クラブが集まる国際大会", CSC:"大陸の王者が戦うスーパーカップ", CT:"クラブチームの最高峰を決める大会",
+  JT:"王者どうしが国の頂点を争う大会", ICC:"国際大会。各大陸の王者が集まる最大級の大会" };
 const ENTRY_NEED={ NSC:"この周にプレシーズンカップかキングスクラブカップで優勝", W4:"前の周のリーグ4位以内",
   CONTI:"前の周のリーグ2位以内、または前の周にエンタープライズ・キングスクラブ・ナショナルスーパー・W4のどれかで優勝",
   CSC:"この周にコンチネンタルカップで優勝", CT:"前の周のリーグ優勝、または前の周にコンチネンタルカップかW4で優勝",
@@ -2225,8 +2230,10 @@ function seasonHtml(){
   const firstSlot=id=>SCHED.findIndex(x=>x[0]===id), nextComp=SCHED[S.slot]?SCHED[S.slot][0]:null;
   h+='<section class="card"><h3>COMPETITIONS</h3><table class="tbl cups">'+
     CUP_IDS.slice().sort((a,b)=>firstSlot(a)-firstSlot(b)).map(id=>{ const c=S.cups[id], past=SCHED.findIndex(x=>x[0]===id)<S.slot, ok=entryOk(S,id);
-      const txt=c.st==="wait"?(past?"出場なし":ok?"出場可能":"条件待ち"):stTxt[c.st];
-      const cond=c.st==="wait"&&!past&&!ok&&ENTRY_NEED[id]?'<small class="cond">'+ENTRY_NEED[id]+'</small>':'';
+      // 状態は札(→docs/45 §45.17): 出場中 = 赤 / 出場可能 = 赤の線 / 条件達成で出場・出場なし・棄権 = 灰 / 敗退 = 黒 / 優勝 = 金。押すと出場条件を知らせの帯で
+      const k=c.st==="wait"?(past?"none":ok?"ok":"need"):c.st, lb={ none:"出場なし", ok:"出場可能", need:"条件達成で出場", in:"出場中", out:"敗退", quit:"棄権", won:"優勝" }[k]||stTxt[c.st];
+      const txt='<button class="cp-st k-'+k+'" data-act="cupneed" data-v="'+id+'">'+lb+'</button>';
+      const cond=CUP_DESC[id]?'<small class="cond">'+CUP_DESC[id]+'</small>':'';
       return '<tr class="st-'+c.st+(c.st==="wait"&&!past&&ok?' ok':'')+'"><td>'+gradeTag(COMPS[id].grade)+'</td><td class="nm2">'+(id===nextComp?'▶ ':'')+(c.rmap&&c.st!=="quit"?'<button class="lnk oppv" data-act="bracket" data-v="'+id+'">'+compNm(id)+'</button>':compNm(id))+cond+'</td><td>'+txt+'</td></tr>'; }).join("")+
     '</table></section>';
   return h;
@@ -2426,6 +2433,7 @@ function onClubClick(e){
   if(act==="news"){ CL.paperI=S.paper.length-1; CL.ppGos=true; S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); showClub();
     const g=document.getElementById("ppGossip"); if(g)g.scrollIntoView({ block:"center" }); return; }   // ゴシップ欄から開く
   if(act==="brief"){ briefShow(); return; }
+  if(act==="cupneed"){ const id=b.dataset.v; infoBar([compNm(id)+" ・ 出場条件: "+(ENTRY_NEED[id]||"条件なし(日程どおりに出場)")]); return; }   // 大会の札を押すと出場条件(→docs/45 §45.17)
   if(act==="brieftg"){ S.briefOff=!S.briefOff; save(); if(S.briefOff){ const e=document.getElementById("secBrief"); if(e)e.remove(); } showClub(true); return; }   // 秘書のアドバイスを出さない(→docs/46)
   if(act==="paperclose"){ CL.paperI=null; CL.ppPg=0; showClub(); return; }
   if(act==="scoop"){ const [t,n]=b.dataset.v.split(":").map(Number), a=(S.paper||[]).find(x=>x.term===t&&x.no===n);   // 秘書に調べてもらう(→docs/38)

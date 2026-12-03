@@ -164,12 +164,8 @@ body.th-wl #club .cr.ok{background:var(--w-black);color:#fff}
 /* ---- SEASON: 大会の状態を札に ---- */
 body.th-wl #club .tbl.cups td:last-child{position:relative;white-space:nowrap;text-align:right;font-size:var(--fs-xs);font-weight:700;color:var(--w-mute)}
 body.th-wl #club .tbl.cups tr.st-in td,body.th-wl #club .tbl.cups tr.ok td,body.th-wl #club .tbl.cups tr.st-won td{color:var(--w-ink)}
-body.th-wl #club .tbl.cups tr.st-in td:last-child,body.th-wl #club .tbl.cups tr.ok td:last-child,body.th-wl #club .tbl.cups tr.st-won td:last-child{color:transparent}
-body.th-wl #club .tbl.cups tr.st-in td:last-child::after,body.th-wl #club .tbl.cups tr.ok td:last-child::after,body.th-wl #club .tbl.cups tr.st-won td:last-child::after{
   position:absolute;right:0;top:50%;transform:translateY(-50%);padding:0 8px;font-size:var(--fs-xs,10.5px);font-weight:900;letter-spacing:.04em;line-height:18px;
   clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
-body.th-wl #club .tbl.cups tr.st-in td:last-child::after{content:"出場中";color:#fff;background:linear-gradient(100deg,var(--w-red3),var(--w-red))}
-body.th-wl #club .tbl.cups tr.ok td:last-child::after{content:"出場できる";color:#fff;background:#14935a}
 body.th-wl #club .tbl.cups tr.st-won td:last-child::after{content:"優勝";color:#1a1200;background:linear-gradient(100deg,var(--w-gold),var(--w-gold2))}
 body.th-wl #club .tbl.cups tr.st-in .nm2{font-weight:800}
 body.th-wl #club .tbl.cups tr.st-out td,body.th-wl #club .tbl.cups tr.st-quit td{opacity:.5}
@@ -1151,3 +1147,15 @@ body.th-wl #club .nx-p.past .nx-vs>.nx-sc{display:block!important;white-space:no
 body.th-wl #club .nx-p.past .nx-sc .nx-res{display:block;margin:6px 0 0;font-style:normal;line-height:1}
 body.th-wl #club .nx-row>.nx-p{height:176px!important;box-sizing:border-box;overflow:hidden}   /* パネルの高さは固定(中身で変わらない。→docs/45 §45.16) */
 body.th-wl #club .nx-p .nx-meta.dim{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+
+/* 大会の一覧の状態の札(→docs/45 §45.17)。押すと出場条件 */
+body.th-wl #club .tbl.cups .cp-st{display:inline-block;padding:2px 9px 1px;border:0;cursor:pointer;font:inherit;font-size:var(--fs-xs);font-weight:800;line-height:15px;white-space:nowrap;
+  clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);background:#b9b4ab;color:#fff}
+body.th-wl #club .tbl.cups .cp-st.k-in{background:linear-gradient(100deg,var(--w-red3),var(--w-red) 60%,var(--w-red2))}
+body.th-wl #club .tbl.cups .cp-st.k-ok{position:relative;isolation:isolate;background:var(--w-red);color:var(--w-red)}
+body.th-wl #club .tbl.cups .cp-st.k-ok::before{content:"";position:absolute;inset:1.2px;z-index:-1;background:#fff;clip-path:polygon(3.7px 0,100% 0,calc(100% - 3.7px) 100%,0 100%)}
+body.th-wl #club .tbl.cups .cp-st.k-won{background:linear-gradient(100deg,#8a6414,var(--w-gold) 50%,var(--w-gold2));color:#1a1200}
+body.th-wl #club .tbl.cups .cp-st.k-out{background:var(--w-ink)}
+body.th-wl #club .tbl.cups tr.st-out td,body.th-wl #club .tbl.cups tr.st-quit td{opacity:1}
+body.th-wl #club .tbl.cups tr.st-out .nm2,body.th-wl #club .tbl.cups tr.st-quit .nm2{opacity:.55}
+body.th-wl #club .tbl.cups td:last-child::after{content:none!important}
