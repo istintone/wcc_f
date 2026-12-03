@@ -5372,6 +5372,9 @@ body.th-wl #club .gg-box,body.th-wl #club .gg-box *{color:var(--w-ink)}
 body.th-wl #club .br-box .br-body{background:transparent!important}
 body.th-wl #club .br-box .bp{background:transparent!important;box-shadow:none!important}
 body.th-wl #club .br-box .bp.mine{box-shadow:0 0 0 2px var(--w-red)!important}
+/* KP のカットインの帯は、傾けても左右の端の角が画面に入らない長さ(→docs/45 §45.10) */
+body.th-wl .cutin{overflow:hidden}
+body.th-wl .cutin .ci-band{flex:none;width:max(300vw,1800px)!important}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
