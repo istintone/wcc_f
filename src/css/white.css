@@ -969,3 +969,25 @@ body.th-wl #club .tr-top .tf-g,body.th-wl #club .sq-top .sq-gbtn{background:rgba
 /* レーダーのパネル: 紙よりわずかに濃い色(B 紙になじむ形。→docs/45 §45.13) */
 body.th-wl #club .tr-top .tf-g,body.th-wl #club .sq-top .sq-gbtn{background:#ebe7e0!important;box-shadow:inset 0 0 0 1px rgba(18,19,24,.06)!important}
 body.th-wl #club .tr-top .tf-g,body.th-wl #club .sq-top .sq-gbtn{box-shadow:none!important;border:0!important;outline:0!important}   /* パネルの縁の線はなし(→docs/45 §45.13) */
+
+/* ---- 秘書のブリーフィング(2026-12-03。→docs/46) ---- */
+#secBrief{position:fixed;left:12px;right:12px;top:94px;z-index:70;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 10px;background:#fff;
+  box-shadow:var(--sh-2,0 10px 24px rgba(30,20,10,.12));border-left:3px solid var(--w-red,#d0102f);animation:brIn .32s cubic-bezier(.2,.9,.3,1) both;max-width:366px;margin:0 auto}
+#secBrief.out{animation:brOut .36s ease-in forwards}
+#secBrief .sec-av{flex:none;width:38px;height:38px}
+#secBrief b{display:block;font-size:var(--fs-xs,10.5px);font-weight:800;color:var(--w-red,#d0102f);letter-spacing:.04em}
+#secBrief p{margin:1px 0 0;font-size:var(--fs-m,13px);line-height:1.5;color:var(--w-ink,#121318)}
+@keyframes brIn{from{opacity:0;transform:translateY(-14px)}} @keyframes brOut{to{opacity:0;transform:translateY(-10px)}}
+body.th-wl #club .prep-vs{position:relative}
+body.th-wl #club .prep-vs .br-face{position:absolute;right:10px;top:50%;width:26px;height:26px;margin-top:-13px;padding:0;border:0;background:none;cursor:pointer}
+body.th-wl #club .prep-vs .br-face .sec-av{width:26px;height:26px;margin:0;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px var(--w-gold)}
+/* 秘書のおすすめの印: ボタンの右上の角に金の小さな三角 */
+body.th-wl #club .br-rec{position:relative}
+body.th-wl #club .br-rec::before{content:"";position:absolute;right:0;top:0;z-index:2;width:14px;height:14px;pointer-events:none;
+  background:linear-gradient(225deg,var(--w-gold) 0 50%,transparent 50%)}
+/* 練習の選んだボタンの右端の菱形はやめる(選んだことはボタンが赤く点くので伝わる) */
+body.th-wl #club .tr.on::after{display:none!important}
+body.th-wl #club .btn-sub.br-rec{white-space:nowrap}
+
+body.th-wl #club .prep-vs .br-ctl{position:absolute;right:10px;top:50%;display:flex;align-items:center;gap:6px;margin-top:-13px}
+body.th-wl #club .prep-vs .br-ctl .br-face{position:static;margin:0}

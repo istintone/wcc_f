@@ -81,6 +81,7 @@ function showClub(keepScroll){
   if(kb2&&!CL._modal)kb2.closest(".kmodal").classList.add("enter");
   CL._modal=!!kb2;
   if(typeof tutCheck==="function")tutCheck();   // 初めての場面なら秘書が案内する(→docs/36)
+  briefCheck();   // 準備の段に入ったら秘書のブリーフィング(→docs/46)
 }
 function hideClub(){ document.getElementById("club").classList.remove("on"); CL._vk=null; }   // 試合から戻ったときは向きの動きを付けない
 
@@ -236,18 +237,73 @@ function restEffectHtml(){
   CL.batTo=null; CL.motTo=null;
   return h;
 }
+/* ---- 秘書のブリーフィング(準備の4段。→docs/46) ----
+   段に入ると、上の帯のすぐ下に秘書の顔と1〜2行の吹き出しが下りてきて、4秒ほどで消える。勧めたものはボタンに金の三角の印 */
+const BR_AX={ O:"攻撃", D:"守備", R:"技術", C:"スタミナ", S:"スピード", P:"パワー" };
+const BR_MAB={ O:"duel", D:"setpiece", S:"dfc", R:"counter", P:"saving", C:"spurt" };   // 相手のいちばんの強み → 合うチームスタイル
+const briefStep=S=>S.g.step==="train"?1:CL.strat?4:CL.scout?3:2;
+/** いまの段の言葉と印。{ t:言葉, rec:{ rest | train:候補の番号 | comm:種類 | mab:スタイル } } */
+function briefOf(S){
+  if(!S||!S.g||CL.flow!=="prep")return null;
+  const st=briefStep(S), nm=id=>CARDS[id]?nameOf(CARDS[id]):"", xi=S.sq.slice(0,11).filter(id=>S.g.pl[id]);
+  if(st===1){
+    const tired=xi.filter(id=>(S.g.pl[id].fat||0)>=TUNING.grow.int.tiredSign).length;
+    if(tired>=4)return { t:"疲れがたまっている選手が "+tired+" 人います。今回は休養も考えてみてください。", rec:{ rest:true } };
+    // 前の試合の課題から、いま候補にある練習だけを勧める(候補にない練習は言わない)
+    const r=S.mrep, opts=trainOptions(S), has=p=>opts.findIndex(o=>o.sp<0&&!o.ev&&o.param===p);
+    const iss=r?[[r.sh[0]>=8&&r.on[0]<=r.sh[0]*0.35,"off","前の試合は、シュートが枠に飛びませんでした。攻撃練習がよさそうです。"],
+      [r.sh[1]>=r.sh[0]+4,"def","前の試合は、相手にシュートを多く打たれました。守備練習で備えましょう。"],
+      [r.poss<=42,"tec","前の試合は、ボールを持てる時間が短かったです。パス練習がよさそうです。"]]:[];
+    for(const [hit,p,t] of iss)if(hit&&has(p)>=0)return { t, rec:{ train:has(p) } };
+    return { t:r?"前の試合の流れはよかったです。伸ばしたい軸を選びましょう。":"まずは、伸ばしたい軸の練習を選びましょう。", rec:{} };
+  }
+  if(st===2){
+    const hurt=xi.find(id=>S.g.pl[id].mot===0);
+    if(hurt)return { t:nm(hurt)+"さんがケガをしています。メディカルで手当てをしてあげてください。", rec:{ comm:"talk" } };
+    for(const k of ["ind","meet","lounge","talk"]){ const id=Object.keys(S.g.pl).find(x=>commSign(S,x,k)); if(id)return { t:nm(id)+"さんの様子が気になります。"+COMM_LABEL[k]+"で声をかけてみては。", rec:{ comm:k } }; }
+    return { t:"今日はラウンジで、選手同士の連携を深めるのはどうでしょう。", rec:{ comm:"lounge" } };
+  }
+  const T=CL.fx&&TEAMS[CL.fx.opp]; if(!T)return null;
+  const ax=vsAxes(T,false), top=RADAR_AX.slice().sort((a,b)=>ax[b]-ax[a])[0];
+  if(st===3){ const kp=T.kp&&CARDS[T.kp], ks=kp?styleOfCard(kp):null, pers=(TUNING.coach.pers[persOfClub(T.id)]||{}).name;
+    return { t:(kp?"要注意は KP の "+nameOf(kp)+(ks?"("+ks.name+")":"")+"。":"")+"相手の強みは"+BR_AX[top]+"です。"+(pers?"相手監督は"+pers+"型です。":""), rec:{} }; }
+  const m=MAB.find(x=>x.id===BR_MAB[top]);
+  return { t:"相手の強みは"+BR_AX[top]+"です。チームスタイルは「"+m.name+"」が合いそうです。", rec:{ mab:m.id } };
+}
+/** 吹き出しを出す(4秒ほどで消える。触るとすぐ消える) */
+function briefShow(){
+  const S=CL.S, b=briefOf(S); if(!b)return;
+  const old=document.getElementById("secBrief"); if(old)old.remove();
+  const el=document.createElement("div"); el.id="secBrief";
+  el.innerHTML=secAv(S)+'<div><b>'+secOf(S).name+'</b><p>'+b.t+'</p></div>';
+  const out=()=>{ if(!el.classList.contains("out")){ el.classList.add("out"); setTimeout(()=>el.remove(),380); } };
+  el.addEventListener("pointerdown",out);
+  document.getElementById("club").appendChild(el);
+  clearTimeout(briefShow.t); briefShow.t=setTimeout(out,4200);
+}
+/** 準備の段に入ったとき(描き終わりから)。同じ試合の準備の中では、1つの段で自動に出すのは1回。練習の段は先に結果の行を知らせの帯で流す */
+function briefCheck(){
+  const S=CL.S;
+  if(CL.flow!=="prep"||!S||S.termOver){ const e=document.getElementById("secBrief"); if(e)e.remove(); return; }
+  const st=briefStep(S), key=S.term+":"+S.played+":"+st;
+  CL.briefSeen=CL.briefSeen||{}; if(CL.briefSeen[key])return; CL.briefSeen[key]=true;
+  let d=350;
+  if(st===1&&CL.msg&&CL.msg.length){ const L=CL.msg.slice(); CL.msg=[]; infoBar(L); d=4300+(L.length-1)*450; }   // 知らせの帯が消えてから
+  if(S.briefOff)return;   // アドバイスを切っているときは自動で出さない(顔を押せば出る)
+  setTimeout(()=>{ if(CL.flow==="prep"&&CL.S&&briefStep(CL.S)===st&&!CL.S.briefOff)briefShow(); },d);
+}
 /** ① チーム練習 */
 function trainStepHtml(){
-  const S=CL.S, N=TUNING.grow.int, fat=teamFatigue(S);
+  const S=CL.S, N=TUNING.grow.int, fat=teamFatigue(S), BRF=(!S.briefOff&&briefOf(S)||{}).rec||{};   // 秘書のおすすめの印(→docs/46)
   return ''+   // 説明文・疲労の数字は出さない(疲労は盤面の電池で見せる。→docs/14 §14.174・§14.175)
     // グラフを左に大きく、右に強さの4択と練習のボタンを詰める(→docs/14 §14.127)
     '<div class="tr-top tr-top2">'+trainEffectHtml("graph")+'<div class="tr-right">'+
-    '<div class="ints i4"><button class="tab rest'+(CL.int===-1?' on':'')+'" data-act="int" data-i="-1">休養</button>'+
+    '<div class="ints i4"><button class="tab rest'+(CL.int===-1?' on':'')+(BRF.rest?' br-rec':'')+'" data-act="int" data-i="-1">休養</button>'+
       INT_LABEL.map((t,i)=>'<button class="tab'+(CL.int===i?' on':'')+'" data-act="int" data-i="'+i+'">'+t+'</button>').join("")+'</div>'+
     (CL.int===-1
       ?'<div class="trs"><button class="tr rest" data-act="rest"><b>休養する</b></button></div></div></div>'+restEffectHtml()
       :'<div class="trs two">'+trainOptions(S).map((o,i)=>{ const st=htStars(S,o.sp);   // 称号のレア訓練は金の札に指示の ★、イベントは銀の札(→docs/26 §26.8)
-        return '<button class="tr'+(o.sp>=0?' sp':'')+(o.ev?' ev':'')+(CL.trSel===i?' on':'')+'" data-act="train" data-i="'+i+'">'+
+        return '<button class="tr'+(o.sp>=0?' sp':'')+(o.ev?' ev':'')+(CL.trSel===i?' on':'')+(BRF.train===i?' br-rec':'')+'" data-act="train" data-i="'+i+'">'+
         '<b>'+trainLabel(o)+'</b>'+(!o.ev&&st?'<small class="trh">'+st+'</small>':'')+'</button>'; }).join("")+'</div></div></div>'+trainEffectHtml());
 }
 /** ② コミュニケーション */
@@ -327,15 +383,15 @@ function cmLine(S){
   return secSay(S,"cmInd");
 }
 function commStepHtml(){
-  const S=CL.S, g=S.g, all=Object.keys(g.pl), left=commLeft(S), U=COMM_UI[CL.comm];
+  const S=CL.S, g=S.g, all=Object.keys(g.pl), left=commLeft(S), U=COMM_UI[CL.comm], BRF=(!S.briefOff&&briefOf(S)||{}).rec||{};
   // 残りは右端に「残り n/最大」。案内は秘書の呼びかけで(説明文にしない。→docs/14 §14.94)
   const max=TUNING.grow.comm.max;
   let h='<div class="step-h one cm-h"><span class="cm-left'+(left?'':' out')+'">残り <em>'+left+'</em>/'+max+'</span></div>'+
-    '<div class="tabs t4">'+Object.keys(COMM_UI).map(k=>'<button class="tab'+(CL.comm===k?' on':'')+'" data-act="comm" data-v="'+k+'"'+
+    '<div class="tabs t4">'+Object.keys(COMM_UI).map(k=>'<button class="tab'+(CL.comm===k?' on':'')+(BRF.comm===k?' br-rec':'')+'" data-act="comm" data-v="'+k+'"'+
       (left?'':' disabled')+'>'+COMM_LABEL[k]+(Object.keys(S.g.pl).some(id=>commSign(S,id,k))?'<b class="tsg">'+BUB+'</b>':'')+'<small>'+commFacHtml(S,k)+'</small></button>').join("")+'</div>';   // 2段目は施設のレベルだけ(→docs/14 §14.93)
   if(!left)return h+cmSayHtml(secSay(S,"cmDone"))+commChatHtml();   // 最後の1回の結果はここで見せる
   if(!U)return h;
-  h+=cmSayHtml(cmLine(S))+commBoardHtml(all,CL.pick,U.info);
+  h+=(CL.pick&&CL.pick.length?cmSayHtml(cmLine(S)):'')+commBoardHtml(all,CL.pick,U.info);   // 段の初めの言葉は秘書のブリーフィングへ(選手を選んだあとの案内だけ残す。→docs/46)
   h+=commChatHtml();
   return h;
 }
@@ -351,8 +407,8 @@ function prepHtml(){
     '<div class="steps s4">'+["TRAINING","COACHING","SCOUT","TACTICS"].map((t,i)=>
       '<span class="'+(i+1<no?'done':i+1===no?'now':'')+'"><i>'+(i+1)+'</i>'+t+'</span>').join("")+'</div></header>'+
     '<div class="prep-vs">'+gradeTag(comp.grade)+'<b>'+compNm(fx.comp)+'</b> '+compEn(fx).round+
-      ' <span>vs '+teamNameOf(TEAMS[fx.opp])+'</span></div>'+
-    '<div class="cl-main prep">'+(st==="train"?msgHtml():'')+(st==="train"?trainStepHtml():CL.strat?stratStepHtml():CL.scout?scoutStepHtml():commStepHtml())+'</div>'+
+      ' <span>vs '+teamNameOf(TEAMS[fx.opp])+'</span><span class="br-ctl"><button class="lk-tg'+(S.briefOff?' off':'')+'" data-act="brieftg" aria-label="秘書のアドバイスの表示"><i></i></button><button class="br-face" data-act="brief" aria-label="秘書の話をもう一度">'+secAv(S)+'</button></span></div>'+
+    '<div class="cl-main prep">'+(st==="train"?trainStepHtml():CL.strat?stratStepHtml():CL.scout?scoutStepHtml():commStepHtml())+'</div>'+
     '<footer class="prep-bot'+(CL.scout||CL.strat?' has-back':'')+'">'+
       // 戻る: 視察 → 個別指導、戦略方針 → 視察(チーム練習は済ませたら戻れない。→docs/33 §33.10)
       (CL.strat?'<button class="btn pb-back" data-act="stratback">‹ SCOUT</button>':CL.scout?'<button class="btn pb-back" data-act="scoutback">‹ COACHING</button>':'')+
@@ -1483,17 +1539,17 @@ function oppCardModalHtml(){
 /** ④ 戦略方針: 監督能力を選ぶ(→docs/14) */
 function stratStepHtml(){
   return ''+   // 戻るは見出しの右端(→docs/14 §14.148)
-    cmSayHtml(secStratLine(CL.S,CL.fx&&TEAMS[CL.fx.opp]?teamNameOf(TEAMS[CL.fx.opp]):""))+   // 秘書の呼びかけ(個別指導と同じ形。→docs/14 §14.176)
+    // 秘書の呼びかけは秘書のブリーフィングへ(→docs/46)
     mabHtml()+htSetHtml();   // 監督能力は閉じた状態から。ハーフタイムの指示は SQUAD から移した(→docs/14 §14.31)
 }
 function mabHtml(){
-  const S=CL.S, set=S.mab.set, M=TUNING.mab;
+  const S=CL.S, set=S.mab.set, M=TUNING.mab, rm=CL.flow==="prep"&&!S.briefOff?((briefOf(S)||{}).rec||{}).mab:null;
   const chip=k=>{ const a=MAB.find(x=>x.id===k), r=mabRank(S,k), on=set.includes(k), xp=S.mab.xp[k]||0, nx=M.rankAt[r+1];
-    return '<button class="mab'+(on?' on':'')+'" data-act="mab" data-v="'+k+'"><b>'+a.name+'</b><i>'+MAB_RANK[r]+'</i>'+
+    return '<button class="mab'+(on?' on':'')+(rm===k?' br-rec':'')+'" data-act="mab" data-v="'+k+'"><b>'+a.name+'</b><i>'+MAB_RANK[r]+'</i>'+
       '<small>'+a.desc+(nx!=null?' ・ 次のランクまで '+(nx-xp)+'試合':'')+'</small></button>'; };
   return '<section class="card mabs"><h3>TEAM STYLE</h3>'+   // 名称は「チームスタイル」、見出しの説明は外した(→docs/14 §14.176)
     (CL.mabOpen?'<div class="mab-list">'+MAB.map(a=>chip(a.id)).join("")+'</div>'+foldBtn("mabopen",true)
-      :'<div class="mab-set">'+set.map(chip).join("")+'</div><button class="btn btn-sub" data-act="mabopen">チームスタイルを選ぶ</button>')+'</section>';
+      :'<div class="mab-set">'+set.map(chip).join("")+'</div><button class="btn btn-sub'+(rm&&!set.includes(rm)?' br-rec':'')+'" data-act="mabopen">チームスタイルを選ぶ</button>')+'</section>';
 }
 /* ---- 称号のセット(→docs/10 §10.2 B) ---- */
 function titleSetHtml(){
@@ -2312,6 +2368,8 @@ function onClubClick(e){
   if(act==="paper"){ CL.paperDir=+b.dataset.i>CL.paperI?"r":"l"; CL.paperI=+b.dataset.i; CL.ppPg=0; if(CL.paperI===S.paper.length-1){ S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); } showClub(); return; }
   if(act==="news"){ CL.paperI=S.paper.length-1; CL.ppGos=true; S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); showClub();
     const g=document.getElementById("ppGossip"); if(g)g.scrollIntoView({ block:"center" }); return; }   // ゴシップ欄から開く
+  if(act==="brief"){ briefShow(); return; }
+  if(act==="brieftg"){ S.briefOff=!S.briefOff; save(); if(S.briefOff){ const e=document.getElementById("secBrief"); if(e)e.remove(); } showClub(true); return; }   // 秘書のアドバイスを出さない(→docs/46)
   if(act==="paperclose"){ CL.paperI=null; CL.ppPg=0; showClub(); return; }
   if(act==="scoop"){ const [t,n]=b.dataset.v.split(":").map(Number), a=(S.paper||[]).find(x=>x.term===t&&x.no===n);   // 秘書に調べてもらう(→docs/38)
     if(a&&scoopAsk(S,a.scoop)){ save(); infoBar(["🔎 "+secOf(S).name+" が調べてくれる(次の試合のあとに報告)"]); } showClub(true); return; }
