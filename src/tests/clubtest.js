@@ -983,7 +983,7 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   const [g0,e0]=run();
   E.addPlayerTag(S,S.sq[1],"star",o); E.addPlayerTag(S,S.sq[2],"star",o);
   const [g1,e1]=run();
-  check("スター2人で入場料 ×1.3²(資金)",Math.abs(g1/g0-F.star*F.star)<0.02,g0.toFixed(1)+" → "+g1.toFixed(1)+"億");
+  check("スター2人で入場料 ×1.3²(資金。0.1億の丸めがあるので誤差 0.05 まで)",Math.abs(g1/g0-F.star*F.star)<0.05,g0.toFixed(1)+" → "+g1.toFixed(1)+"億");
   check("年俸の稼ぎには数えない(元の入場料のまま)",Math.abs(e1-e0)<1e-9,e0.toFixed(1)+" / "+e1.toFixed(1));
   E.addPlayerTag(S,S.sq[3],"gossip",o); E.addPlayerTag(S,S.sq[3],"gossip",o);
   const tr=(S.g.pl[S.sq[3]].tags||[]).some(t=>t.id==="trouble");

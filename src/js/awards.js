@@ -110,7 +110,7 @@ function awTermEnd(S){
   list.push({ key:"mgr", cand:rk([me].concat(rm)) });
   for(const a of list){ const w=a.cand[0]; if(!w)continue; a.win=w; awRecord(S,a.key,w.id,w.v,w.club);
     if(w.club!=="me")continue;
-    S.money+=A.prize[a.key]||0; if(S.biz)S.biz.fans+=A.fans[a.key]||0;
+    S.money+=(A.prize[a.key]||0)*TUNING.biz.incomeK; if(S.biz)S.biz.fans+=A.fans[a.key]||0;
     if(a.key!=="mgr")(S.awNext||(S.awNext=[])).push({ id:w.id, key:a.key }); else S.mgrAwards=(S.mgrAwards||0)+1; }
   S.tAwards=list.filter(a=>a.win); S.tAwShown=false;
   S.awAcc={}; S.lstat={};

@@ -296,7 +296,7 @@ const TUNING={
                  big: { fans:[18000,26000], money:[30,60],  graph:[20,35], stad:2, fac:1 },
                  mega:{ fans:[32000,45000], money:[60,100], graph:[35,50], stad:3, fac:1 } },
           divK:[1,0.7,0.5], lean:15, spread:[0.6,0.32], rareP:0.05, rareSal:0.003, rareMax:0.25, oilMoney:100,
-          target:[70,80,95,110,125,140,160], targetSal:4,
+          target:[49,56,67,77,88,98,112], targetSal:4,
           misP:[0.1,0.17,0.24,0.31,0.38,0.45,0.5], misWin:4, misLose:3 },
   // カード(→docs/06)
   //   rate  … 払い出しのレアリティの率(白 / 黒 / ワールドクラス / レジェンド)
@@ -326,7 +326,8 @@ const TUNING={
   //   fansStadK … スタジアムの段ごとに勝ったときの増え方が増す割合 / fansTitle・fansPromo・fansStad … 優勝・昇格・改修で増えるファン
   //   stad … スタジアムの段(cap 収容人数 / cost 改修の費用)/ chanceK … 優勝・昇格のときの改修費の割引 / cool … 見送ったあと知らせない試合数
   //   facCost … 施設の段ごとの費用 / facK … 練習場・戦術室・ラウンジの効き目(経験の倍率)/ medFat … 疲労の残り方 / medHeal … ケガの治りやすさ
-  biz:{ fans0:6000, fansMin:2000, fill:0.9, price:0.00006, cupK:1.25, finalK:1.6, friendlyK:0.6,
+  // incomeK … 入る資金(賞金・入場料・スポンサー・賞)にまとめて掛ける。施設を全部は育てられない程度に絞る(→docs/47 §47.9)
+  biz:{ incomeK:0.7, fans0:6000, fansMin:2000, fill:0.9, price:0.00006, cupK:1.25, finalK:1.6, friendlyK:0.6,
         fansWin:260, fansDraw:60, fansLose:-120, fansStadK:0.15, fansTitle:2500, fansPromo:4000, fansStad:3000,
         stad:[ { cap:8000,  cost:0,   name:"地方の小さなスタジアム" }, { cap:15000, cost:20,  name:"スタンドを広げたスタジアム" },
                { cap:25000, cost:40,  name:"照明塔の立つスタジアム" }, { cap:40000, cost:80,  name:"大きなスタジアム" },

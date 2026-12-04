@@ -451,7 +451,7 @@ function applyResult(S,W,fx,res){
   if(res.kp)S.kp=res.kp;
   // 上のリーグほど賞金が大きい(リーグ・カップ。→docs/16 §16.3)。獲得賞金は期待値と比べる
   const grade=COMPS[fx.comp].grade, gk=fx.kind==="friendly"?1:C.prize.gradeK[S.grade-1]||1,
-    prize=x=>{ x*=gk; S.money+=x; S.ts.prize=(S.ts.prize||0)+x; return x; };   // 獲得賞金は期待値と比べる(→docs/16 §16.3)
+    prize=x=>{ x*=gk*TUNING.biz.incomeK; S.money+=x; S.ts.prize=(S.ts.prize||0)+x; return x; };   // 獲得賞金は期待値と比べる(→docs/16 §16.3)
   let got=0;
   if(fx.kind==="league"){
     const ix=SCHED[fx.slot][1], L=S.league;
@@ -756,7 +756,7 @@ function bizAfterMatch(S,fx,res,out){
   if(fx.home){
     Z.att=attendanceOf(S,fx,rng); gate=Math.round(Z.att*B.price*(typeof tagK==="function"?tagK(S,"money"):1)*10)/10;   // スポンサー景気・経営難(→docs/23)
     // スター選手の倍率は資金だけに掛ける(年俸の稼ぎ earn には元の入場料を数える。→docs/23 §23.11)
-    const fk=typeof fameK==="function"?fameK(S,"gate"):1, paid=Math.round(gate*fk*10)/10;
+    const fk=typeof fameK==="function"?fameK(S,"gate"):1, paid=Math.round(gate*fk*B.incomeK*10)/10;
     S.money+=paid;
     out.push("観客 "+(Z.att/10000).toFixed(1)+"万人(入場料 +"+paid.toFixed(1)+"億"+(fk!==1?" ・ スター ×"+fk.toFixed(2):"")+")");
   }else Z.att=0;
@@ -905,7 +905,7 @@ function spAfterMatch(S,fx,r,out){
   for(const k in Z.boost)if(Z.boost[k]>0)Z.boost[k]--;
   if(!sp)return 0;
   // スター・問題児の倍率は資金だけに掛ける(返り値 = 年俸の稼ぎに数える元の額。→docs/23 §23.11)
-  const pay=sp.pay, fk=typeof fameK==="function"?fameK(S,"sp"):1, paid=Math.round(pay*fk*100)/100; S.money+=paid;
+  const pay=sp.pay, fk=typeof fameK==="function"?fameK(S,"sp"):1, paid=Math.round(pay*fk*TUNING.biz.incomeK*100)/100; S.money+=paid;
   out.push("スポンサー収入 +"+paid.toFixed(2)+"億("+sp.name+(fk!==1?" ・ ×"+fk.toFixed(2):"")+")");
   const won=r.hg>r.ag||r.winPso, lost=r.hg<r.ag&&!r.winPso, ind=spIndOf(sp.ind);
   for(const m of sp.ms){
