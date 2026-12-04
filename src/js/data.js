@@ -248,12 +248,14 @@ const TUNING={
   //   comm … コミュニケーション。max=1試合の回数 / ind=個人練習の経験 / talk・talkLow=ケアで上がるやる気(落ちている選手は2段)
   //          missRate=この採点より低いと「ミスの場面」の話しかけ / consultMot・consultFat=相談で合う言い方を選んだときの、やる気の上乗せと疲れの抜け(→docs/39)
   grow:{ startOff:0, startKeep:6, spChance:0.12, evTrainK:1.3, trainEvP:0.10,   // イベントのレア訓練: 経験の倍率・試合ごとに出来事が起きる率(→docs/26 §26.4)
-         ind:{ need:[26,48,68,94], awake:40, train:0.4, trainFit:0.4, spTrain:0.4, match:0.3, starUp:0.5, awakeP:0.6, awakeNew:0.5 },
+         ind:{ need:[35,65,92,127], awake:54, train:0.4, trainFit:0.4, spTrain:0.4, match:0.3, starUp:0.5, awakeP:0.6, awakeNew:0.5 },
          // dup … 重なったカード(→docs/08 §8.12)。indK … 重なり1枚ごとの個別指導の経験の上乗せ / max … 数える枚数の上限
          //   awakeP … 覚醒で上がる値 1/2/3 の率(重なりなし)/ awakeStep … 重なり1枚ごとに足す率(1 から引き、2・3 に足す)
          commSignK:0.8,   // コミュニケーションの「！」: 次の★・連携の段まで 80% 以上なら付ける
-         dup:{ indK:0.1, max:5, awakeP:[0.7,0.25,0.05], awakeStep:[-0.08,0.03,0.05] },
-         sp:{ need:[12,18,24,30], awake:30, meet:14, train:1, qOk:0.70, qNg:0.30, qTrust:[0,0.05,0.10,0.15], qAni:[-0.05,0,0.08], qMin:0.10, qMax:0.95, failKeep:0.5, star5P:0.6, buff:0.05,
+         // ラウンジの吹き出しの印(→docs/47 §47.8): 黄金線の兆しか、次の段まで k 以上の組のうち、上位 pairs 組の選手だけに付ける
+         loungeSign:{ k:0.9, pairs:2 },
+         dup:{ indK:0.1, max:5, awakeP:[0.7,0.25,0.05], awakeStep:[-0.08,0.03,0.05], awakeAdd:1 },   // awakeAdd … 覚醒で上がる値に足す(1〜3 → 2〜4。覚醒の価値を上げる。→docs/47 §47.8)
+         sp:{ need:[16,24,32,40], awake:40, meet:14, train:1, qOk:0.70, qNg:0.30, qTrust:[0,0.05,0.10,0.15], qAni:[-0.05,0,0.08], qMin:0.10, qMax:0.95, failKeep:0.5, star5P:0.6, buff:0.05,
               // ミーティングは周りにも効く(→docs/08 §8.3・docs/05)。呼んだ先発の、SQUAD の盤面で近い先発 max 人まで(距離 r 以内)
               //   se … 周りに入る特殊能力の経験(meet に対する割合) / up … ★突破が成功したとき周りのやる気が上がる率 / down … 失敗で下がる率
               near:{ r:0.35, max:3, se:0.35, up:0.5, down:0.3 } },

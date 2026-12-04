@@ -646,7 +646,7 @@ const dupOf=(S,id)=>Math.min(TUNING.grow.dup.max,Math.max(0,((S.coll&&S.coll[id]
 /** 覚醒で上がるポイント(1〜3 = 無地 / ＋ / ＋＋)。重なり n 枚が多いほど大きい値が出やすい(相手クラブは n = 0。→docs/31) */
 function awakePts(n,rng){
   const D=TUNING.grow.dup, p=D.awakeP.map((v,i)=>Math.max(0,v+D.awakeStep[i]*n)), t=p.reduce((a,b)=>a+b,0);
-  let r=rng()*t; for(let i=0;i<3;i++){ if(r<p[i])return i+1; r-=p[i]; } return 1;
+  const a=D.awakeAdd||0; let r=rng()*t; for(let i=0;i<3;i++){ if(r<p[i])return i+1+a; r-=p[i]; } return 1+a;
 }
 const awakeGain=(S,id,rng)=>awakePts(dupOf(S,id),rng);
 /** 覚醒のポイントを能力に割り振る(自分の選手と相手クラブで同じ。→docs/14 §14.207・docs/31)。up = いまの上乗せ。返り値は { 能力: 上がる値 } */
@@ -672,7 +672,7 @@ function awaken(S,id,rng,out){
   const got=STATS.filter(k=>add[k]).map(k=>{ g.up[k]=(g.up[k]||0)+add[k]; return STAT_LABEL[k]+" +"+add[k]; });
   const sum=STATS.reduce((a,k)=>a+(add[k]||0),0);
   g.is=5; g.q=false; g.ie=0;
-  out.push("⭐ "+nameOf(card)+" が覚醒！("+got.join("・")+")"+GAIN_MARK[sum]); plHist(S,id,"覚醒("+got.join("・")+")");
+  out.push("⭐ "+nameOf(card)+" が覚醒！("+got.join("・")+")"+(GAIN_MARK[sum-(TUNING.grow.dup.awakeAdd||0)]||"")); plHist(S,id,"覚醒("+got.join("・")+")");
   if(S.ts&&S.ts.awake!=null)S.ts.awake++;
   newsOf("awake",[id],out);
 }
@@ -931,8 +931,16 @@ function commSign(S,id,kind){
   if(kind==="ind")return indReady(S,id);   // ★突破の3択が出る選手(→docs/14 §14.201)
   if(kind==="meet")return spReady(S,id);
   if(kind==="talk")return g.mot===0||(g.mot<=1&&S.sq.indexOf(id)<11);
-  if(kind==="lounge")return Object.keys(S.g.links).some(k=>{ const p=k.split("|"); return p.includes(id)&&linkSign(S,p[0],p[1]); });
+  if(kind==="lounge")return loungeTop(S).has(id);
   return false;
+}
+/** ラウンジの吹き出しの印を付ける選手(→docs/47 §47.8)。黄金線の兆しか次の段まで loungeSign.k 以上の組を、兆し → 進みの順に上位 pairs 組まで */
+function loungeTop(S){
+  const L=TUNING.grow.loungeSign, sc=[];
+  for(const k of Object.keys(S.g.links)){ const p=k.split("|"); if(!S.g.pl[p[0]]||!S.g.pl[p[1]])continue;
+    const l=linkOf(S,p[0],p[1]), v=l.gold?2:l.lv<2?linkProgress(S,p[0],p[1]):0; if(v>=L.k)sc.push([v,p]); }
+  sc.sort((a,b)=>b[0]-a[0]);
+  return new Set(sc.slice(0,L.pairs).flatMap(x=>x[1]));
 }
 /** 2人の連携が強くなる前兆(黄金線の兆しか、次の段が近い)。ラウンジで1人目を選んだあとの「！」はこれで付ける */
 function linkSign(S,a,b){

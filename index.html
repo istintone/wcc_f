@@ -5834,12 +5834,14 @@ const TUNING={
   //   comm … コミュニケーション。max=1試合の回数 / ind=個人練習の経験 / talk・talkLow=ケアで上がるやる気(落ちている選手は2段)
   //          missRate=この採点より低いと「ミスの場面」の話しかけ / consultMot・consultFat=相談で合う言い方を選んだときの、やる気の上乗せと疲れの抜け(→docs/39)
   grow:{ startOff:0, startKeep:6, spChance:0.12, evTrainK:1.3, trainEvP:0.10,   // イベントのレア訓練: 経験の倍率・試合ごとに出来事が起きる率(→docs/26 §26.4)
-         ind:{ need:[26,48,68,94], awake:40, train:0.4, trainFit:0.4, spTrain:0.4, match:0.3, starUp:0.5, awakeP:0.6, awakeNew:0.5 },
+         ind:{ need:[35,65,92,127], awake:54, train:0.4, trainFit:0.4, spTrain:0.4, match:0.3, starUp:0.5, awakeP:0.6, awakeNew:0.5 },
          // dup … 重なったカード(→docs/08 §8.12)。indK … 重なり1枚ごとの個別指導の経験の上乗せ / max … 数える枚数の上限
          //   awakeP … 覚醒で上がる値 1/2/3 の率(重なりなし)/ awakeStep … 重なり1枚ごとに足す率(1 から引き、2・3 に足す)
          commSignK:0.8,   // コミュニケーションの「！」: 次の★・連携の段まで 80% 以上なら付ける
-         dup:{ indK:0.1, max:5, awakeP:[0.7,0.25,0.05], awakeStep:[-0.08,0.03,0.05] },
-         sp:{ need:[12,18,24,30], awake:30, meet:14, train:1, qOk:0.70, qNg:0.30, qTrust:[0,0.05,0.10,0.15], qAni:[-0.05,0,0.08], qMin:0.10, qMax:0.95, failKeep:0.5, star5P:0.6, buff:0.05,
+         // ラウンジの吹き出しの印(→docs/47 §47.8): 黄金線の兆しか、次の段まで k 以上の組のうち、上位 pairs 組の選手だけに付ける
+         loungeSign:{ k:0.9, pairs:2 },
+         dup:{ indK:0.1, max:5, awakeP:[0.7,0.25,0.05], awakeStep:[-0.08,0.03,0.05], awakeAdd:1 },   // awakeAdd … 覚醒で上がる値に足す(1〜3 → 2〜4。覚醒の価値を上げる。→docs/47 §47.8)
+         sp:{ need:[16,24,32,40], awake:40, meet:14, train:1, qOk:0.70, qNg:0.30, qTrust:[0,0.05,0.10,0.15], qAni:[-0.05,0,0.08], qMin:0.10, qMax:0.95, failKeep:0.5, star5P:0.6, buff:0.05,
               // ミーティングは周りにも効く(→docs/08 §8.3・docs/05)。呼んだ先発の、SQUAD の盤面で近い先発 max 人まで(距離 r 以内)
               //   se … 周りに入る特殊能力の経験(meet に対する割合) / up … ★突破が成功したとき周りのやる気が上がる率 / down … 失敗で下がる率
               near:{ r:0.35, max:3, se:0.35, up:0.5, down:0.3 } },
@@ -9716,7 +9718,7 @@ function upcoming(S,n){
     }
     if(cup.st==="wait"&&(ix===0?entryOk(S,cid):enter.has(cid))){ enter.add(cid);   // 出られる大会は、2戦目からも「勝ち進めば」で見せる
       out.push({ no, comp:cid, label, kind:"cup", opp:null, home:type!=="leg2", note:ix===0?"出場可能(エントリー後に抽選)":"エントリー後に抽選", ifWin:ix>0&&type!=="grp"&&type!=="leg2" }); continue; }
-    if(cup.st==="wait"&&ix===0&&!wrap){ out.push({ no, comp:"FR", label:"", kind:"friendly", opp:null, home:true, note:"出場できれば "+compNm(cid), cup:cid }); continue; }
+    if(cup.st==="wait"&&ix===0&&!wrap){ out.push({ no, comp:"FR", label:"", kind:"friendly", opp:null, home:true, note:"開催予定："+compNm(cid), cup:cid }); continue; }
     out.push({ no, comp:"FR", label:"", kind:"friendly", opp:null, home:true,
       note:cup.st==="wait"?compNm(cid)+"は条件待ち":cup.st==="in"?"":compNm(cid)+(cup.st==="won"?"は優勝済み":cup.st==="quit"?"は棄権":"は敗退")+"の枠" });
   }
@@ -11033,7 +11035,7 @@ const dupOf=(S,id)=>Math.min(TUNING.grow.dup.max,Math.max(0,((S.coll&&S.coll[id]
 /** 覚醒で上がるポイント(1〜3 = 無地 / ＋ / ＋＋)。重なり n 枚が多いほど大きい値が出やすい(相手クラブは n = 0。→docs/31) */
 function awakePts(n,rng){
   const D=TUNING.grow.dup, p=D.awakeP.map((v,i)=>Math.max(0,v+D.awakeStep[i]*n)), t=p.reduce((a,b)=>a+b,0);
-  let r=rng()*t; for(let i=0;i<3;i++){ if(r<p[i])return i+1; r-=p[i]; } return 1;
+  const a=D.awakeAdd||0; let r=rng()*t; for(let i=0;i<3;i++){ if(r<p[i])return i+1+a; r-=p[i]; } return 1+a;
 }
 const awakeGain=(S,id,rng)=>awakePts(dupOf(S,id),rng);
 /** 覚醒のポイントを能力に割り振る(自分の選手と相手クラブで同じ。→docs/14 §14.207・docs/31)。up = いまの上乗せ。返り値は { 能力: 上がる値 } */
@@ -11059,7 +11061,7 @@ function awaken(S,id,rng,out){
   const got=STATS.filter(k=>add[k]).map(k=>{ g.up[k]=(g.up[k]||0)+add[k]; return STAT_LABEL[k]+" +"+add[k]; });
   const sum=STATS.reduce((a,k)=>a+(add[k]||0),0);
   g.is=5; g.q=false; g.ie=0;
-  out.push("⭐ "+nameOf(card)+" が覚醒！("+got.join("・")+")"+GAIN_MARK[sum]); plHist(S,id,"覚醒("+got.join("・")+")");
+  out.push("⭐ "+nameOf(card)+" が覚醒！("+got.join("・")+")"+(GAIN_MARK[sum-(TUNING.grow.dup.awakeAdd||0)]||"")); plHist(S,id,"覚醒("+got.join("・")+")");
   if(S.ts&&S.ts.awake!=null)S.ts.awake++;
   newsOf("awake",[id],out);
 }
@@ -11318,8 +11320,16 @@ function commSign(S,id,kind){
   if(kind==="ind")return indReady(S,id);   // ★突破の3択が出る選手(→docs/14 §14.201)
   if(kind==="meet")return spReady(S,id);
   if(kind==="talk")return g.mot===0||(g.mot<=1&&S.sq.indexOf(id)<11);
-  if(kind==="lounge")return Object.keys(S.g.links).some(k=>{ const p=k.split("|"); return p.includes(id)&&linkSign(S,p[0],p[1]); });
+  if(kind==="lounge")return loungeTop(S).has(id);
   return false;
+}
+/** ラウンジの吹き出しの印を付ける選手(→docs/47 §47.8)。黄金線の兆しか次の段まで loungeSign.k 以上の組を、兆し → 進みの順に上位 pairs 組まで */
+function loungeTop(S){
+  const L=TUNING.grow.loungeSign, sc=[];
+  for(const k of Object.keys(S.g.links)){ const p=k.split("|"); if(!S.g.pl[p[0]]||!S.g.pl[p[1]])continue;
+    const l=linkOf(S,p[0],p[1]), v=l.gold?2:l.lv<2?linkProgress(S,p[0],p[1]):0; if(v>=L.k)sc.push([v,p]); }
+  sc.sort((a,b)=>b[0]-a[0]);
+  return new Set(sc.slice(0,L.pairs).flatMap(x=>x[1]));
 }
 /** 2人の連携が強くなる前兆(黄金線の兆しか、次の段が近い)。ラウンジで1人目を選んだあとの「！」はこれで付ける */
 function linkSign(S,a,b){
@@ -16165,7 +16175,7 @@ function nxFutPanel(r){
 
     '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></div><span class="vs">VS</span>'+
       '<div class="op">'+(t?emblemSvg(Object.assign({ id:r.opp },t),46)+'<b>'+t.short+'</b>':'<i class="ms-q">?</i><b>—</b>')+'</div></div>'+
-    '<p class="nx-opp">'+(t?teamNameOf(t)+' <span>'+"★".repeat(tierOf(r.opp))+'</span>':(r.cup?"出場できれば "+(TROPHY_SHORT[r.cup]||compNm(r.cup)):r.note||'相手は当日に決まる'))+'</p>'+
+    '<p class="nx-opp">'+(t?teamNameOf(t)+' <span>'+"★".repeat(tierOf(r.opp))+'</span>':(r.cup?"開催予定："+(TROPHY_SHORT[r.cup]||compNm(r.cup)):r.note||'相手は当日に決まる'))+'</p>'+
     '<p class="nx-meta">'+(r.comp==="FR"?'FRIENDLY':(r.home?'HOME':'AWAY'))+'</p></section>';
 }
 /** パネルを回す仕組み: 次の試合を真ん中に置き、回すと傾ける。to(i, fn) … i 番目まで回して fn */
@@ -17148,7 +17158,7 @@ function schedRowHtml(r){
   // 進行表: 番号 | 大会と段 | H/A | 相手 | 結果(勝敗の印 + スコア)。行の高さはそろえる(注記は1行で切る)
   const T=r.opp&&TEAMS[r.opp], g=r.comp==="FR"?"":COMPS[r.comp].grade;
   const opp=T?'<span class="sd-opp oppv" data-act="oppview" data-id="'+r.opp+'">'+emblemSvg(Object.assign({ id:r.opp },T),18)+'<b>'+teamNameOf(T)+'</b></span>'
-    :'<span class="sd-opp none">'+(r.cup?"出場できれば "+(TROPHY_SHORT[r.cup]||compNm(r.cup)):r.note||"相手は当日に決まる")+'</span>';   // 注記は短く(→docs/47 A3)
+    :'<span class="sd-opp none">'+(r.cup?"開催予定："+(TROPHY_SHORT[r.cup]||compNm(r.cup)):r.note||"相手は当日に決まる")+'</span>';   // 注記は短く(→docs/47 A3)
   const res=r.res?'<b class="sd-res '+r.res+'">'+r.res+'</b><span class="sd-sc">'+r.sc+'</span>'+(r.pk?'<small class="sd-pk">'+r.pk+'</small>':'')
     :r.next?'<b class="sd-res nx">NEXT</b>':(r.ifWin?'<i class="sd-if">勝ち進めば</i>':'<i class="sd-if">—</i>');
   return '<li class="sd-row'+(r.res?' past':'')+(r.next?' next':'')+(r.comp==="FR"?' fr':'')+'"><i class="sd-no">'+r.no+'</i>'+
