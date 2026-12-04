@@ -13016,6 +13016,8 @@ const STORY_MIS_TXT={ goal:"{n} が得点する", goalAst:"{n} が得点かア�
   slump:"{n} は絶不調。それでも勝つ", comeback:"先に失点し、逆転で勝つ", lgGoal:"伝説のチームに、{n} が得点して勝つ",
   lgGoalAst:"伝説のチームに、{n} が得点かアシストして勝つ", lgCs:"伝説のチームに、無失点で勝つ" };
 /** 架空の言葉の型(実名パックの台本が無いとき)。{n} … 選手名 */
+const STORY_INV=["監督、はじめまして。君のクラブで、もう一度ボールを追いかけてみたいんだ。しばらく、ここに置いてもらえないかな?",
+  "また会えたね。物語の続きを、君のクラブで書かせてほしい。"];
 const STORY_TPL={ label:["デビュー","頭角","試練","頂点への道","伝説"],
   pre:["{n}、いよいよプロの舞台へ。まずは結果で示したい。","代表にも名前が挙がり始めた。監督の求める勝ち方で、評価を確かなものにしたい。",
     "新しい環境で、思うようにいかない日が続く。それでも結果を出さなければならない。","頂点まで、あと少し。先に失点しても、下を向かない。",
@@ -13032,6 +13034,11 @@ const storyStep=(S,id)=>storyOf(S).step[id]||0;
 function storyText(id,k,i){
   const P=typeof PACK!=="undefined"&&PACK.story&&PACK.story[id], s=P&&P.steps&&P.steps[i]&&P.steps[i][k];
   return String(s||STORY_TPL[k][i]).split("{n}").join(nameOf(CARDS[id]));
+}
+/** 招待のときに主役が話す言葉。again … 続きから */
+function storyInvText(id,again){
+  const P=typeof PACK!=="undefined"&&PACK.story&&PACK.story[id], s=P&&(again?P.again:P.invite);
+  return String(s||STORY_INV[again?1:0]).split("{n}").join(nameOf(CARDS[id]));
 }
 const storyMission=(id,i)=>STORY_MISSIONS[storyGroup(CARDS[id])][i];
 const storyMisText=(id,i)=>STORY_MIS_TXT[storyMission(id,i)].split("{n}").join(nameOf(CARDS[id]));
@@ -15447,10 +15454,10 @@ const storyCond=i=>STORY_STEPS[i].comps.map(c=>compNm(c)).join(" か ")+" で優
 /** 招待(秘書から)。受ける・断る */
 function storyInvHtml(){
   const S=CL.S, Z=S.story; if(!Z||!Z.inv||Z.inv.term!==S.term||S.termOver)return "";
+  // 主役が自分で話しかける(選手のチャットと同じ形。→docs/50 §50.3)
   const c=CARDS[Z.inv.id], a=artSrc(c,"stand"), i=storyStep(S,c.id);
-  return '<section class="sec sec-ev story-inv">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag lm">LEGEND</em></b>'+
-    '<p>'+(i?nameOf(c)+' が、もう一度クラブに来たいと言っています。物語の続き(STEP '+(i+1)+')から始められます。':'伝説の '+nameOf(c)+' が、レンタルでうちに来たいと言っています。')+'</p>'+
-    (a?'<div class="st-art"><img src="'+a+'" alt=""></div>':'')+
+  return '<section class="sec sec-ev pvoice story-inv"><i class="sec-av pl-av">'+(a?'<img src="'+a+'" alt="">':'')+'</i>'+
+    '<div><b class="sec-nm">'+nameOf(c)+'<em class="sec-tag lm">LEGEND</em></b><p>「'+storyInvText(c.id,i>0)+'」</p>'+
     '<div class="sec-ch"><button class="btn ch" data-act="storyyes">迎え入れる</button><button class="btn ch" data-act="storyno">今回は見送る</button></div></div></section>';
 }
 /** HOME の札: 主役・STEP の印・いまの条件(挑めるときは課題と「挑む」) */
@@ -18308,7 +18315,8 @@ function applyPack(d){
   if(!d)return 0;
   // レジェンドの軌跡の台本(→docs/50)。STEP ごとの文字だけ受け取る
   for(const id in d.story||{}){ const v=d.story[id]; if(!CARDS[id]||!v||!Array.isArray(v.steps))continue;
-    PACK.story[id]={ steps:v.steps.slice(0,5).map(x=>({ label:String((x&&x.label)||"").slice(0,20), pre:String((x&&x.pre)||"").slice(0,200), post:String((x&&x.post)||"").slice(0,200) })) }; }
+    PACK.story[id]={ invite:String(v.invite||"").slice(0,200), again:String(v.again||"").slice(0,200),
+      steps:v.steps.slice(0,5).map(x=>({ label:String((x&&x.label)||"").slice(0,20), pre:String((x&&x.pre)||"").slice(0,200), post:String((x&&x.post)||"").slice(0,200) })) }; }
   // 実在選手に似せた絵(→docs/41)。data:image の文字だけ受け取る
   for(const id in d.art||{}){ const a=d.art[id]; if(!CARDS[id]||!a||typeof a!=="object")continue; const o={};
     for(const k of ["stand","play","goal"])if(typeof a[k]==="string"&&/^data:image\/(webp|png|jpeg);base64,/.test(a[k]))o[k]=a[k];

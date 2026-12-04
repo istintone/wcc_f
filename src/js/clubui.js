@@ -90,10 +90,10 @@ const storyCond=i=>STORY_STEPS[i].comps.map(c=>compNm(c)).join(" か ")+" で優
 /** 招待(秘書から)。受ける・断る */
 function storyInvHtml(){
   const S=CL.S, Z=S.story; if(!Z||!Z.inv||Z.inv.term!==S.term||S.termOver)return "";
+  // 主役が自分で話しかける(選手のチャットと同じ形。→docs/50 §50.3)
   const c=CARDS[Z.inv.id], a=artSrc(c,"stand"), i=storyStep(S,c.id);
-  return '<section class="sec sec-ev story-inv">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag lm">LEGEND</em></b>'+
-    '<p>'+(i?nameOf(c)+' が、もう一度クラブに来たいと言っています。物語の続き(STEP '+(i+1)+')から始められます。':'伝説の '+nameOf(c)+' が、レンタルでうちに来たいと言っています。')+'</p>'+
-    (a?'<div class="st-art"><img src="'+a+'" alt=""></div>':'')+
+  return '<section class="sec sec-ev pvoice story-inv"><i class="sec-av pl-av">'+(a?'<img src="'+a+'" alt="">':'')+'</i>'+
+    '<div><b class="sec-nm">'+nameOf(c)+'<em class="sec-tag lm">LEGEND</em></b><p>「'+storyInvText(c.id,i>0)+'」</p>'+
     '<div class="sec-ch"><button class="btn ch" data-act="storyyes">迎え入れる</button><button class="btn ch" data-act="storyno">今回は見送る</button></div></div></section>';
 }
 /** HOME の札: 主役・STEP の印・いまの条件(挑めるときは課題と「挑む」) */

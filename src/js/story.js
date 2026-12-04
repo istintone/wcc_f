@@ -31,6 +31,8 @@ const STORY_MIS_TXT={ goal:"{n} が得点する", goalAst:"{n} が得点かア�
   slump:"{n} は絶不調。それでも勝つ", comeback:"先に失点し、逆転で勝つ", lgGoal:"伝説のチームに、{n} が得点して勝つ",
   lgGoalAst:"伝説のチームに、{n} が得点かアシストして勝つ", lgCs:"伝説のチームに、無失点で勝つ" };
 /** 架空の言葉の型(実名パックの台本が無いとき)。{n} … 選手名 */
+const STORY_INV=["監督、はじめまして。君のクラブで、もう一度ボールを追いかけてみたいんだ。しばらく、ここに置いてもらえないかな?",
+  "また会えたね。物語の続きを、君のクラブで書かせてほしい。"];
 const STORY_TPL={ label:["デビュー","頭角","試練","頂点への道","伝説"],
   pre:["{n}、いよいよプロの舞台へ。まずは結果で示したい。","代表にも名前が挙がり始めた。監督の求める勝ち方で、評価を確かなものにしたい。",
     "新しい環境で、思うようにいかない日が続く。それでも結果を出さなければならない。","頂点まで、あと少し。先に失点しても、下を向かない。",
@@ -47,6 +49,11 @@ const storyStep=(S,id)=>storyOf(S).step[id]||0;
 function storyText(id,k,i){
   const P=typeof PACK!=="undefined"&&PACK.story&&PACK.story[id], s=P&&P.steps&&P.steps[i]&&P.steps[i][k];
   return String(s||STORY_TPL[k][i]).split("{n}").join(nameOf(CARDS[id]));
+}
+/** 招待のときに主役が話す言葉。again … 続きから */
+function storyInvText(id,again){
+  const P=typeof PACK!=="undefined"&&PACK.story&&PACK.story[id], s=P&&(again?P.again:P.invite);
+  return String(s||STORY_INV[again?1:0]).split("{n}").join(nameOf(CARDS[id]));
 }
 const storyMission=(id,i)=>STORY_MISSIONS[storyGroup(CARDS[id])][i];
 const storyMisText=(id,i)=>STORY_MIS_TXT[storyMission(id,i)].split("{n}").join(nameOf(CARDS[id]));

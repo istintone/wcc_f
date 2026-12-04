@@ -33,6 +33,9 @@ def main():
         if cur is None:
             sys.exit("%d 行目: 「@カードの id」より前に行がある" % n)
         p = [x.strip() for x in t.split("|")]
+        if p[0] == "招待" and len(p) == 3:   # 招待のときに主役が話す言葉(はじめて | 続きから)
+            story[cur]["invite"], story[cur]["again"] = p[1], p[2]
+            continue
         if len(p) != 3:
             sys.exit("%d 行目: 「名前 | 挑む前 | 越えたあと」の3つに分けて書く" % n)
         story[cur]["steps"].append({"label": p[0], "pre": p[1], "post": p[2]})

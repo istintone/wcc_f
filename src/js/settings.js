@@ -63,7 +63,8 @@ function applyPack(d){
   if(!d)return 0;
   // レジェンドの軌跡の台本(→docs/50)。STEP ごとの文字だけ受け取る
   for(const id in d.story||{}){ const v=d.story[id]; if(!CARDS[id]||!v||!Array.isArray(v.steps))continue;
-    PACK.story[id]={ steps:v.steps.slice(0,5).map(x=>({ label:String((x&&x.label)||"").slice(0,20), pre:String((x&&x.pre)||"").slice(0,200), post:String((x&&x.post)||"").slice(0,200) })) }; }
+    PACK.story[id]={ invite:String(v.invite||"").slice(0,200), again:String(v.again||"").slice(0,200),
+      steps:v.steps.slice(0,5).map(x=>({ label:String((x&&x.label)||"").slice(0,20), pre:String((x&&x.pre)||"").slice(0,200), post:String((x&&x.post)||"").slice(0,200) })) }; }
   // 実在選手に似せた絵(→docs/41)。data:image の文字だけ受け取る
   for(const id in d.art||{}){ const a=d.art[id]; if(!CARDS[id]||!a||typeof a!=="object")continue; const o={};
     for(const k of ["stand","play","goal"])if(typeof a[k]==="string"&&/^data:image\/(webp|png|jpeg);base64,/.test(a[k]))o[k]=a[k];
