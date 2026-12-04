@@ -84,6 +84,53 @@ function rvHtml(){
   if(L.length)h+='<table class="tbl rv-tbl">'+L.map(x=>'<tr><td><i style="background:'+x.color+'"></i>'+embEsc(x.name)+'</td><td>'+x.w+'-'+x.d+'-'+x.l+'</td></tr>').join("")+'</table>';
   return h+'</section>';
 }
+/* ---- レジェンドの軌跡(→docs/50): 画面の側 ---- */
+const storyDots=(id,S)=>'<span class="st-dots">'+STORY_STEPS.map((_,i)=>'<i class="'+(i<storyStep(S,id)?'on':'')+'"></i>').join("")+'</span>';
+const storyCond=i=>STORY_STEPS[i].comps.map(c=>compNm(c)).join(" か ")+" で優勝";
+/** 招待(秘書から)。受ける・断る */
+function storyInvHtml(){
+  const S=CL.S, Z=S.story; if(!Z||!Z.inv||Z.inv.term!==S.term||S.termOver)return "";
+  const c=CARDS[Z.inv.id], a=artSrc(c,"stand"), i=storyStep(S,c.id);
+  return '<section class="sec sec-ev story-inv">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag lm">LEGEND</em></b>'+
+    '<p>'+(i?nameOf(c)+' が、もう一度クラブに来たいと言っています。物語の続き(STEP '+(i+1)+')から始められます。':'伝説の '+nameOf(c)+' が、レンタルでうちに来たいと言っています。')+'</p>'+
+    (a?'<div class="st-art"><img src="'+a+'" alt=""></div>':'')+
+    '<div class="sec-ch"><button class="btn ch" data-act="storyyes">迎え入れる</button><button class="btn ch" data-act="storyno">今回は見送る</button></div></div></section>';
+}
+/** HOME の札: 主役・STEP の印・いまの条件(挑めるときは課題と「挑む」) */
+function storyTileHtml(){
+  const S=CL.S, id=typeof storyHero==="function"?storyHero(S):null; if(!id||S.termOver)return "";
+  const c=CARDS[id], a=artSrc(c,"stand"), i=storyStep(S,id), Z=S.story;
+  if(i>=STORY_STEPS.length)return "";
+  return '<section class="story-tile'+(Z.ready?' ready':'')+'">'+(a?'<i class="st-pl"><img src="'+a+'" alt=""></i>':'')+
+    '<div class="st-b"><div class="st-top"><i class="st-tag">LEGEND STORY</i>'+storyDots(id,S)+'</div>'+
+    '<b>'+nameOf(c)+' <small>STEP '+(i+1)+' ・ '+storyText(id,"label",i)+'</small></b>'+
+    '<p class="st-pre">'+storyText(id,"pre",i)+'</p>'+
+    (Z.ready?'<p class="st-mis"><em>MISSION</em>'+storyMisText(id,i)+'</p><button class="btn btn-main" data-act="storygo">挑む</button>'
+      :'<p class="st-cond"><em>NEXT</em>'+storyCond(i)+'</p>')+'</div></section>';
+}
+/** MANAGER: 主役の一覧(会っていない選手は伏せる) */
+function storyMgrHtml(){
+  const S=CL.S, Z=S.story||{ step:{}, done:{} };
+  return '<section class="card story-mgr"><h3>LEGENDS</h3><div class="st-list">'+STORY_HEROES.map(h=>{ const c=CARDS[h.id]; if(!c)return '';
+    const n=Z.step[h.id]||0, met=n>0||Z.hero===h.id||Z.done[h.id], a=met?artSrc(c,"stand"):null;
+    return '<div class="st-row'+(Z.done[h.id]?' done':'')+'">'+(a?'<i class="st-pl sm"><img src="'+a+'" alt=""></i>':'<i class="st-pl sm unk">?</i>')+
+      '<div><b>'+(met?nameOf(c):'？？？')+'</b><small>'+c.team+' '+(c.season||'')+'</small></div>'+storyDots(h.id,S)+'</div>'; }).join("")+'</div></section>';
+}
+function storyMatchStart(){
+  const S=CL.S, st=storySetup(S); if(!st)return;
+  CL.storyNow=st; sceneHide(); hideClub();
+  newMatch(Object.assign(st.home,{ cpu:false }),st.away,st.seed,{},{ title:"LEGEND STORY", en:{ name:"LEGEND STORY", round:"STEP "+(st.step+1)+" ・ "+storyText(st.id,"label",st.step) }, story:true, career:false });
+  setTimeout(()=>infoBar(["📜 MISSION: "+storyMisText(st.id,st.step)]),600);
+}
+/** イベントマッチが終わった(main.js の FULL TIME から) */
+function storyMatchEnd(M){
+  const S=CL.S, st=CL.storyNow; CL.storyNow=null;
+  const r=st?storyResult(S,M):null; persist(S); CL.tab="home"; CL.flow=null; showClub();
+  if(!r)return;
+  const nm=nameOf(CARDS[r.id]);
+  setTimeout(()=>infoBar(r.ok?["📜 STEP "+(r.step+1)+" クリア: "+storyText(r.id,"post",r.step)].concat(r.frag?["🧩 固有フラグメント「選手 "+nm+"」を手に入れた"]:[])
+    :["📜 MISSION 失敗。もう一度 "+storyCond(r.step)+" で、また挑める"]),300);
+}
 function rvMatchStart(){
   const S=CL.S, R=CL.rvIn; if(!R)return;
   const home=playerDef(S,{ kind:"friendly", opp:null }), away=rvDef(R), seed=(S.seed^hashStr("rv:"+R.code+":"+Date.now()))>>>0;
@@ -665,11 +712,11 @@ function sqDetailHtmlOld(){
 }
 /** ハーフタイムの指示の登録(→docs/10 §10.8)。使える指示から3つまで。同じ特殊練習を2回すると覚える */
 /* ---- フラグメント(→docs/48) ---- */
-const FRAG_NAME={ POS:"POS", AGE:"AGE", KP:"KP", SEASON:"SEASON", NAT:"国籍", CLUB:"所属", ERA:"年代", RARE:"レア" };
+const FRAG_NAME={ NAME:"選手", POS:"POS", AGE:"AGE", KP:"KP", SEASON:"SEASON", NAT:"国籍", CLUB:"所属", ERA:"年代", RARE:"レア" };
 const fragRange=(v,u)=>/^-/.test(v)?"〜"+v.slice(1)+u:/-$/.test(v)?v.slice(0,-1)+u+"〜":v+u;
 function fragLabel(key){
   const i=key.indexOf(":"), a=key.slice(0,i), v=key.slice(i+1);
-  return a==="AGE"?fragRange(v,"歳"):a==="ERA"?fragRange(v,"年"):a==="KP"?(STYLES[v]?STYLES[v].name:v):a==="NAT"?(NAT_NAME[v]||v):
+  return a==="NAME"?(CARDS[v]?nameOf(CARDS[v]):v):a==="AGE"?fragRange(v,"歳"):a==="ERA"?fragRange(v,"年"):a==="KP"?(STYLES[v]?STYLES[v].name:v):a==="NAT"?(NAT_NAME[v]||v):
     a==="CLUB"?(TEAMS[v]?teamNameOf(TEAMS[v]):v):a==="RARE"?(RARITY[v]?RARITY[v].name:v):v;
 }
 const fragChip=(key,n,on,act)=>{ const a=key.slice(0,key.indexOf(":"));
@@ -2250,7 +2297,8 @@ function homeHtml(){
   if(S.biz&&S.biz.offers&&!S.biz.sp&&!S.termOver)return homeHeadHtml()+alertBox+spPickHtml(true);
   // 次の試合が主役。その下に WEEKLY NEWS の1行。秘書・スポンサー・改修は、答えや判断が要るときだけ(→docs/14 第2弾)
   return homeHeadHtml()+(S.termOver?termEndHtml():nextTileHtml()+(typeof tutTileHtml==="function"?tutTileHtml():'')+teamTagsHtml()+newsLineHtml()+mrepLineHtml()+expTileHtml()+   // 並び: TEAM → WEEKLY NEWS → MATCH REPORT → CLUB MISSION → EVENT → CHAT(→docs/14 §14.218)
-    oneAtATime([lmInviteHtml(),scoopRepHtml(),tagEventHtml(),stadOfferHtml()])+scoopNudgeHtml()+(S.biz&&S.biz.offers?(CL.spOpen?spPickHtml(false):spRenewBarHtml()):'')+
+    (typeof storyInvite==="function"&&!S.termOver?(storyInvite(S),''):'')+
+    oneAtATime([storyInvHtml(),lmInviteHtml(),scoopRepHtml(),tagEventHtml(),stadOfferHtml()])+storyTileHtml()+scoopNudgeHtml()+(S.biz&&S.biz.offers?(CL.spOpen?spPickHtml(false):spRenewBarHtml()):'')+
     playerVoiceHtml()+(secNeeded(S)?secHtml():''));
 }
 /** SEASON の賞レース(→docs/37 §37.4): リーグの得点王・アシスト王と、任期のゴールデンシュー。自分の選手とライバルが混ざる */
@@ -2436,7 +2484,7 @@ function managerTabHtml(){
     '<section class="card"><h3>CAREER RECORD</h3>'+
       '<div class="rec"><div><b>'+all.w+'</b><small>勝</small></div><div><b>'+all.d+'</b><small>分</small></div><div><b>'+all.l+'</b><small>敗</small></div>'+
       '<div><b>'+S.titles.length+'</b><small>タイトル</small></div><div><b>'+payTxt(S.pay!=null?S.pay:0)+'</b><small>年俸(億)</small></div></div></section>'+
-    rvHtml()+trophyShelfHtml()+fragMgrHtml()+careerHtml()+noteHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
+    rvHtml()+storyMgrHtml()+trophyShelfHtml()+fragMgrHtml()+careerHtml()+noteHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
 }
 function tabbarHtml(){
   const S=CL.S;
@@ -2637,6 +2685,8 @@ function onClubClick(e){
   else if(act==="ggopen"){ CL.ggOpen=true; showClub(true); }
   else if(act==="ggclose"){ CL.ggOpen=false; showClub(true); }
   else if(act==="kclose"){ CL.sel=null; CL.kSwap=false; CL.kOut=null; showClub(true); }
+  else if(act==="storyyes"||act==="storyno"){ storyAnswer(S,act==="storyyes"); save(); showClub(true); }   // レジェンドの軌跡(→docs/50)
+  else if(act==="storygo"){ storyMatchStart(); }
   else if(act==="rvmake"){ CL.rvCode=rvEncode(S); showClub(true); }   // RIVALS(→docs/49)
   else if(act==="rvcopy"){ const u=rvUrl(CL.rvCode||rvEncode(S)); try{ navigator.clipboard.writeText(u).then(()=>infoBar(["URL をコピーした"]),()=>infoBar(["コピーできなかった"])); }catch(e){ infoBar(["コピーできなかった"]); } }
   else if(act==="rvshare"){ try{ navigator.share({ title:"RIVALS", text:myTeam(S).name+" と対戦しよう", url:rvUrl(CL.rvCode||rvEncode(S)) }).catch(()=>{}); }catch(e){} }

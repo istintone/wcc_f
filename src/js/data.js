@@ -909,7 +909,7 @@ for(const c of Object.values(CARDS))if(c.roles.some(r=>LR_ROLE[r]))c.roles=sided
  * 表示の差し替え層。実名パックや画像はここへ流し込む(→docs/01 §1.4)。
  * 本体には架空名だけを持ち、PACK は端末に読み込んだときだけ埋まる。
  */
-const PACK={ names:{}, teams:{}, images:{}, art:{} };
+const PACK={ names:{}, teams:{}, images:{}, art:{}, story:{} };   // story … レジェンドの軌跡の台本(実際の足跡。手元のパックだけ。→docs/50)
 /** レアリティのクラス名。オールタイムレジェンド(A)はレジェンド(L)の見た目に黒と金を重ねる(→docs/43) */
 const rarCls=r=>r==="A"?"L r-A":(r||"B");
 // ルーキーカード(→docs/43 B)。grow … 経験の入りの倍率 / starIs … ライジングスターのタグが付く個人能力の★

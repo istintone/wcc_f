@@ -120,7 +120,7 @@ function payout(S,salt){
 /* ---------- フラグメント(→docs/48) ----------
    重なったカード1枚を、その選手の属性1つのフラグメントに分解する。任期をまたいで残る(S.frag {キー: 数})。
    準備の SCOUTING で最大3つ(リーグの格で 1/2/3)組み、試合のあとのカードを条件に合う選手から引く。引くたびに1つずつ使う */
-const FRAG_ATTRS=["POS","AGE","KP","SEASON","NAT","CLUB","ERA","RARE"];
+const FRAG_ATTRS=["NAME","POS","AGE","KP","SEASON","NAT","CLUB","ERA","RARE"];   // NAME … 選手の固有フラグメント(レジェンドの軌跡の報酬。→docs/50)
 const fragAge=a=>a<20?"-19":a<25?"20-24":a<30?"25-29":a<35?"30-34":"35-";
 const fragSeason=c=>c.season||TUNING.frag.season;
 const fragEra=c=>{ const y=2000+(+String(fragSeason(c)).slice(0,2))-c.age; return y<1980?"-1979":y<2000?"1980-1999":"2000-"; };
@@ -175,6 +175,9 @@ function fragExchangeAll(S){
 const fragHits=(c,keys)=>{ const v=fragVals(c); return keys.filter(k=>{ const [a,x]=fragSplit(k); return a!=="RARE"&&String(v[a])===x; }).length; };
 /** 組んだ条件で引く。レア度は RARE を組んだときだけ固定(ほかは標準の率)。合う数が多い選手から(全部 → 2つ → 1つ → 空振りで全員)。引いたら1つずつ使う */
 function fragDraw(S){
+  // 選手の固有フラグメント(NAME)を組んでいれば、その選手が確定。使うのはそのフラグメントだけ(→docs/50)
+  const nk=fragFix(S).find(k=>fragSplit(k)[0]==="NAME");
+  if(nk&&CARDS[fragSplit(nk)[1]]){ const F=fragOf(S); F[nk]=Math.max(0,(F[nk]||0)-1); if(!F[nk])delete F[nk]; fragFix(S); return { id:fragSplit(nk)[1], hit:1, of:1 }; }
   const set=fragFix(S).slice(), rk=set.find(k=>fragSplit(k)[0]==="RARE"), keys=set.filter(k=>k!==rk);
   const rng=mulberry32((S.seed^hashStr("fragdraw:"+S.term+":"+S.played))>>>0);
   const rar=rk?fragSplit(rk)[1]:CARDS[drawCard(S)].rar;
@@ -187,6 +190,7 @@ function fragDraw(S){
 }
 /** 組んだ条件に合う選手の数(全部合う)。画面の目安 */
 function fragCount(S,keys){
+  if(keys.some(k=>fragSplit(k)[0]==="NAME"))return { all:1, of:1 };
   const rk=keys.find(k=>fragSplit(k)[0]==="RARE"), ks=keys.filter(k=>k!==rk);
   const L=POOL.filter(id=>!rk||CARDS[id].rar===fragSplit(rk)[1]);
   let all=0; for(const id of L)if(fragHits(CARDS[id],ks)===ks.length)all++;

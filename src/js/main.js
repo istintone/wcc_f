@@ -14,7 +14,7 @@ const SPEEDS=[1,2,4];
  * 何も渡さなければ、その場かぎりの練習試合(検証用の ?quick=1)。
  */
 function newMatch(homeDef,awayDef,seed,opts,meta){
-  if(typeof bgmPlay==="function"&&(!meta||meta.career||meta.tut||meta.lm||meta.rv))bgmPlay("match");   // 試合の BGM(クラブハウスの下に作る見本の試合では鳴らさない)
+  if(typeof bgmPlay==="function"&&(!meta||meta.career||meta.tut||meta.lm||meta.rv||meta.story))bgmPlay("match");   // 試合の BGM(クラブハウスの下に作る見本の試合では鳴らさない)
   G.seed=seed>>>0;
   G.meta=meta||{ title:"KICK OFF", career:false };
   G.M=createMatch(homeDef||makeTeamDef("azr",false),awayDef||makeTeamDef("ros",true),G.seed,opts);
@@ -26,7 +26,7 @@ function newMatch(homeDef,awayDef,seed,opts,meta){
   $("hudH").textContent=M.home.short; $("hudA").textContent=M.away.short;
   $("hudHc").innerHTML=emblemSvg(M.home,22); $("hudAc").innerHTML=emblemSvg(M.away,22);
   // 大会名と回戦は英字で2行(→docs/14 §14.163)
-  const en=(G.meta.career||G.meta.rv)&&G.meta.en?G.meta.en:{ name:"FRIENDLY", round:"" };
+  const en=(G.meta.career||G.meta.rv||G.meta.story)&&G.meta.en?G.meta.en:{ name:"FRIENDLY", round:"" };
   $("hudComp").innerHTML='<b>'+en.name+'</b>'+(en.round?'<i>'+en.round+'</i>':'');
   setHud(0,0,"0'");
   G.tk=[];
@@ -345,9 +345,9 @@ function startEvent(ev){
     setHud(ev.hg,ev.ag,"HT");
     // ハーフタイムの指示(→docs/10 §10.8・docs/14 §14.69): 監督のバストアップが、吹き出しで登録した3つの指示を出す。
     // 「このまま維持しろ」は無くした(選ばずに時間が来れば、何も変えずに後半へ)
-    const set=(CL&&CL.S&&CL.S.ht&&(G.meta.career||G.meta.rv)?CL.S.ht.set:["b1","b2","b3"]).map(htOf).filter(Boolean);
+    const set=(CL&&CL.S&&CL.S.ht&&(G.meta.career||G.meta.rv||G.meta.story)?CL.S.ht.set:["b1","b2","b3"]).map(htOf).filter(Boolean);
     const btns=set.map((h,i)=>'<button class="htb" data-ht="'+h.id+'" style="--i:'+i+'">'+h.name+'<i>'+htAxTxt(h)+'</i></button>').join("");
-    const av=CL&&CL.S&&CL.S.mgr&&(G.meta.career||G.meta.rv)?CL.S.mgr.av:0, bust=typeof mgrArt==="function"?mgrArt(av,"bust"):null;
+    const av=CL&&CL.S&&CL.S.mgr&&(G.meta.career||G.meta.rv||G.meta.story)?CL.S.mgr.av:0, bust=typeof mgrArt==="function"?mgrArt(av,"bust"):null;
     // モニターの中だけに出す(得点はヘッダにあるので出さない)。監督は左下から入り、指示は3つの白い吹き出し(→docs/14 §14.157)
     overlay("HALF TIME",'<div class="ht-st"><div class="ht-stbox"><h5>STATS</h5>'+resStatsHtml(G.M)+'</div></div>'+   // 前半の数字は右に棒で(結果の画面と同じ。→docs/14 §14.178)
       '<div class="ht-row">'+(bust?'<img class="ht-mgr" src="'+bust+'" alt="">':'')+'<div class="ht-opts">'+btns+'</div></div>',TUNING.ht.timer,()=>setPlaying(true));   // 監督の絵の幅は監督ごとに違うので、吹き出しは絵の右に並べる(→docs/14 §14.181)
@@ -362,7 +362,7 @@ function startEvent(ev){
     const d=pso?pso[0]-pso[1]:H.score-A.score;
     // 試合の結果は結果の画面で出すので、ここは短い字幕だけ。数秒で結果へ(練習試合は次の試合へ)
     overlay("FULL TIME",'<span class="sc">'+H.score+' - '+A.score+'</span>'+(pso?'<small>PK '+pso[0]+' - '+pso[1]+'</small>':''),TUNING.play.capEnd,
-      ()=>{ if(G.meta.career)finishFixture(G.M); else if(G.meta.tut)tutMatchEnd(); else if(G.meta.lm)lmMatchEnd(G.M); else if(G.meta.rv)rvMatchEnd(G.M); else newMatch(null,null,G.seed+1); });   // レジェンドマッチ(→docs/44)   // 練習試合はクラブハウスへ(→docs/36)
+      ()=>{ if(G.meta.career)finishFixture(G.M); else if(G.meta.tut)tutMatchEnd(); else if(G.meta.lm)lmMatchEnd(G.M); else if(G.meta.rv)rvMatchEnd(G.M); else if(G.meta.story)storyMatchEnd(G.M); else newMatch(null,null,G.seed+1); });   // レジェンドマッチ(→docs/44)   // 練習試合はクラブハウスへ(→docs/36)
     return;
   }
   if(!ev.from)return;                        // 知らない種類のイベントは読み飛ばす

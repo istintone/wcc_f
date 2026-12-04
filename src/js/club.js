@@ -227,7 +227,7 @@ function newCareer(seed){
     rec:{ w:0, d:0, l:0, gf:0, ga:0 }, titles:[], prev:null, league:null, cups:null,
     layout:{}, form:TEAMS.azr.form, kp:TEAMS.azr.kp, last:null, termOver:false, history:[], g:newGrowth(),
     ts:newTermStats(), tend:null, career:[], salary:0, fac:1,
-    sq:startSquad(), coll:newCollection(), frag:{}, fragSet:[], sec:newSec(), biz:newBiz(), mgr:null, club:null, tset:null, tsetChosen:true, mab:{ set:MAB_DEFAULT.slice(), xp:{} }, ht:{ cnt:{}, set:["b1","b2","b3"] }, htV2:true, mabDef:true, pay:TUNING.term.pay0, paper:[],
+    sq:startSquad(), coll:newCollection(), frag:{}, fragSet:[], story:{ hero:null, term:0, inv:null, asked:0, step:{}, done:{}, ready:false }, sec:newSec(), biz:newBiz(), mgr:null, club:null, tset:null, tsetChosen:true, mab:{ set:MAB_DEFAULT.slice(), xp:{} }, ht:{ cnt:{}, set:["b1","b2","b3"] }, htV2:true, mabDef:true, pay:TUNING.term.pay0, paper:[],
     roles:{ cap:null, pk:null, fk:null, ck:null }, capHist:[], tgoals:{}, tstat:{}, cprof:null, coffers:null, mis:null, tut:{ seen:{}, off:false, match:false }, awards:[], honors:{}, lstat:{}, awAcc:{}, awNext:[], mgrAwards:0 };
   const W=genWorld(S.seed);
   S.league=newLeague(S,W); S.cups=newCups();
@@ -470,7 +470,7 @@ function applyResult(S,W,fx,res){
     out.push("リーグ "+rank+"位("+L.table.me.pts+"点)");
     if(L.done===14){
       got+=prize(C.prize.leagueRank[rank-1]||0);
-      if(rank===1){ S.titles.push({ term:S.term, cyc:S.cyc, comp:"LG", div:S.grade }); out.push("🏆 "+COMPS.LG.name+" 優勝"); }
+      if(rank===1){ S.titles.push({ term:S.term, cyc:S.cyc, comp:"LG", div:S.grade }); out.push("🏆 "+COMPS.LG.name+" 優勝"); if(typeof storyOnTitle==="function")storyOnTitle(S,"LG",out); }   // レジェンドの軌跡(→docs/50)
       // 昇格・降格(次の周から。最終節の結果で知らせる →docs/19)
       const C2=TUNING.club, top=C2.leagueTiers.length;
       if(rank<=C2.promoteRank&&S.grade<top){ S.divMove=1; out.push("⬆ 昇格！ 次の周から "+divName(S.grade+1)); }
@@ -514,6 +514,7 @@ function applyResult(S,W,fx,res){
       S.titles.push({ term:S.term, cyc:S.cyc, comp:fx.comp });
       out.push("🏆 "+comp.name+" 優勝");
       if(typeof lmOnTitle==="function")lmOnTitle(S,fx.comp,out);   // 2大巨頭を獲ったら、伝説からの招待状(→docs/44)
+      if(typeof storyOnTitle==="function")storyOnTitle(S,fx.comp,out);   // レジェンドの軌跡の STEP(→docs/50)
     }
   }else if(win||hg>ag)got+=prize(C.prize.friendly);
   if(got)out.push("賞金 +"+got.toFixed(1)+"億");
@@ -663,6 +664,7 @@ function loadCareer(store){
  */
 function migrate(S){
   if(!S.frag)S.frag={}; if(!S.fragSet)S.fragSet=[];   // フラグメント(→docs/48)
+  if(!S.story)S.story={ hero:null, term:0, inv:null, asked:0, step:{}, done:{}, ready:false };   // レジェンドの軌跡(→docs/50)
   if(!S.tut)S.tut={ seen:{}, off:true, match:true };
   if(!S.awards){ S.awards=[]; S.honors={}; S.lstat={}; S.awAcc={}; S.awNext=[]; S.mgrAwards=0; }   // 長い期間の賞(→docs/37)   // チュートリアル(→docs/36)。遊んでいる人には急に出さない(設定からもう一度見られる)
   if(!S.sq)S.sq=startSquad();

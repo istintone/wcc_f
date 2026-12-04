@@ -1207,5 +1207,35 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   const x=T.rv.rec[E.rvKey(R)];
   check("戦績は相手ごと。勝ったら1日1回だけフラグメント(相手の選手の属性)",!!r1.frag&&!r2.frag&&!r3.frag&&!!r4.frag&&x.w===3&&x.l===1&&Object.values(T.frag).reduce((a,b)=>a+b,0)===2);
 }
+{ // レジェンドの軌跡(→docs/50)
+  console.log("\n■ レジェンドの軌跡");
+  const S=E.newCareer(5001), W=E.worldOf(S); S.club=E.defaultClub(); S.pay=2.5;
+  check("称号を過去に取っていなければ招待は来ない",E.storyInvite(S)===null);
+  S.career=[{ title:"magic" }]; S.story.asked=0;
+  const inv=E.storyInvite(S);
+  check("称号・年俸・未所持を満たせば招待。1任期に1回",!!inv&&inv.id==="acm09"&&E.storyInvite(S)===null);
+  E.storyAnswer(S,true); const out=[];
+  E.storyOnTitle(S,"LG",out); const no=!S.story.ready; E.storyOnTitle(S,"PRE",out);
+  check("STEP の条件のタイトルを取ると挑める(ほかのタイトルでは起きない)",E.storyHero(S)==="acm09"&&no&&S.story.ready&&out.length===1);
+  const st=E.storySetup(S);
+  check("イベントマッチ: 主役が先発に入り、相手は決めた強さの段",st.home.xi.some(s=>s.card.id==="acm09")&&E.tierOf(st.opp)===3&&st.mis==="goalAst");
+  const fail={ home:{ score:0 }, away:{ score:1 }, events:[] }, okM={ home:{ score:1 }, away:{ score:0 }, events:[{ type:"shot", res:"goal", side:"H", by:"x", as:"acm09" }] };
+  const r0=E.storyResult(S,fail);
+  check("失敗すると、もう一度タイトルを取るまで挑めない",!r0.ok&&!S.story.ready&&E.storySetup(S)===null);
+  E.storyOnTitle(S,"PRE",[]); const r1=E.storyResult(S,okM);
+  check("MF はアシストでも課題を満たし、STEP が進む",r1.ok&&S.story.step.acm09===1);
+  check("課題の判定: 先に失点して逆転 / 無失点 / 2点差",E.storyCheck("comeback","x",{ home:{ score:2 }, away:{ score:1 }, events:[{ type:"shot", res:"goal", side:"A" },{ type:"shot", res:"goal", side:"H" }] })&&
+    !E.storyCheck("comeback","x",{ home:{ score:2 }, away:{ score:1 }, events:[{ type:"shot", res:"goal", side:"H" },{ type:"shot", res:"goal", side:"A" }] })&&
+    E.storyCheck("clean","x",{ home:{ score:1 }, away:{ score:0 }, events:[] })&&E.storyCheck("win2","x",{ home:{ score:3 }, away:{ score:1 }, events:[] }));
+  S.story.step.acm09=4; S.story.ready=true; const L=E.storySetup(S);
+  check("STEP 5 の相手は主役の元の伝説のチーム(主役はそこから外す)",L.opp==="ACM"&&!L.away.xi.some(s=>s.card.id==="acm09"));
+  const r5=E.storyResult(S,{ home:{ score:2 }, away:{ score:1 }, events:[{ type:"shot", res:"goal", side:"H", by:"acm09" }] });
+  check("5つ越えると、選手の固有フラグメントを1つ",r5.ok&&r5.done&&S.frag["NAME:acm09"]===1);
+  S.grade=1; E.fragToggle(S,"NAME:acm09"); const pk=E.payout(S);
+  check("固有フラグメントを組むと、その選手が確定で出る(使えば無くなる)",pk.id==="acm09"&&!S.frag["NAME:acm09"]);
+  S.story.asked=0; S.story.hero=null; check("持っている・終えた選手は招待されない",E.storyInvite(S)===null);
+  const T=E.newCareer(5002); E.worldOf(T); T.club=E.defaultClub(); T.career=[{ title:"fighter" }]; T.pay=3; E.storyInvite(T); E.storyAnswer(T,true); T.story.step.ars11=2; T.term++;
+  check("任期が変わるとレンタルは終わり、進んだ STEP は残る",E.storyHero(T)===null&&T.story.step.ars11===2);
+}
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);

@@ -29,7 +29,7 @@ OUT = ROOT / "index.html"
 
 # 結合順。data.js は先頭("use strict" を持つ)、main.js は起動の副作用を持つので最後。
 # DOM に触らない8つ(data / trainings / realcards / engine / club / pool / grow / term)は src/tests/_setup.js の ENGINE_FILES と同じ並びにする。
-JS_FILES = ["combos.js", "uniques.js", "data.js", "trainings.js", "realcards.js", "rarekp.js", "engine.js", "club.js", "splogo.js", "pool.js", "talks.js", "talks2.js", "grow.js", "term.js", "awards.js", "scoop.js", "legend.js", "rivals.js", "emblem-art.js", "emblem.js", "art-players.js", "art-sec.js", "art-mgr.js", "art-stadium.js", "paper.js", "logo-img.js", "logo.js", "cardback.js", "render.js", "board.js", "clubui.js", "tutorial.js", "settings.js", "sound.js", "icons.js", "qr.js", "art-cups.js", "cuplogo.js", "scenes.js", "main.js"]
+JS_FILES = ["combos.js", "uniques.js", "data.js", "trainings.js", "realcards.js", "rarekp.js", "engine.js", "club.js", "splogo.js", "pool.js", "talks.js", "talks2.js", "grow.js", "term.js", "awards.js", "scoop.js", "legend.js", "story.js", "rivals.js", "emblem-art.js", "emblem.js", "art-players.js", "art-sec.js", "art-mgr.js", "art-stadium.js", "paper.js", "logo-img.js", "logo.js", "cardback.js", "render.js", "board.js", "clubui.js", "tutorial.js", "settings.js", "sound.js", "icons.js", "qr.js", "art-cups.js", "cuplogo.js", "scenes.js", "main.js"]
 CSS_FILES = ["base.css", "theme.css", "neon.css", "white.css"]   # neon = ブラック × レッドの作り込み / white = ホワイト × レッドの作り込み
 # 埋め込む書体(英数字だけの latin サブセット。日本語はシステムの書体)。Oswald は SIL Open Font License
 # (ファイル, 書体名, 太さ, 斜体か)。Barlow Condensed は見出し・数字用(本物の斜体を持つ。OFL。→docs/14 §14.18)
@@ -61,10 +61,10 @@ def _font_css():
 
 def merged_pack():
     """packs/*.local.json(実名・絵)を1つにまとめる(後ろのファイルが上書き)。→docs/42 §42.3"""
-    o = {"names": {}, "teams": {}, "births": {}, "art": {}}
+    o = {"names": {}, "teams": {}, "births": {}, "art": {}, "story": {}}
     for f in sorted((ROOT / "packs").glob("*.local.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
-        for k in ("names", "teams", "births"):
+        for k in ("names", "teams", "births", "story"):
             o[k].update(d.get(k, {}))
         for cid, a in d.get("art", {}).items():
             o["art"].setdefault(cid, {}).update(a)
@@ -76,9 +76,9 @@ def _pack_js():
     out = []
     for f in sorted((ROOT / "packs").glob("*.local.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
-        out.append("Object.assign(PACK.names,%s);Object.assign(PACK.teams,%s);Object.assign(PACK.art,%s);" % (
+        out.append("Object.assign(PACK.names,%s);Object.assign(PACK.teams,%s);Object.assign(PACK.art,%s);Object.assign(PACK.story,%s);" % (
             json.dumps(d.get("names", {}), ensure_ascii=False), json.dumps(d.get("teams", {}), ensure_ascii=False),
-            json.dumps(d.get("art", {}), ensure_ascii=False)))   # art … 実在選手に似せた絵(sig.local.json。→docs/41)
+            json.dumps(d.get("art", {}), ensure_ascii=False), json.dumps(d.get("story", {}), ensure_ascii=False)))   # story … レジェンドの軌跡の台本(→docs/50)   # art … 実在選手に似せた絵(sig.local.json。→docs/41)
     out.append("var PACK_EMBED=true;")   # 手元版: 埋め込んだパックを、端末に前に保存したパックより優先する(settings.js の loadStoredPack)
     return "\n".join(out)
 

@@ -1270,3 +1270,29 @@ body.th-wl #club .rv-go{display:grid;grid-template-columns:1fr 2fr;gap:8px;margi
 body.th-wl #club .rv-tbl{margin-top:10px;width:100%}
 body.th-wl #club .rv-tbl td:last-child{text-align:right;font-family:var(--f-num);font-weight:700}
 body.th-wl #club .rv-tbl i{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:1px}
+
+/* ---- レジェンドの軌跡(→docs/50): HOME の札・招待・MANAGER の一覧(黒と金) ---- */
+body.th-wl #club .story-tile{position:relative;display:flex;gap:10px;margin:10px 0;padding:10px 12px 12px;background:linear-gradient(135deg,#16181d,#2a2418);color:#f5efe0;box-shadow:var(--sh-1);border-left:4px solid var(--w-gold)}
+body.th-wl #club .story-tile.ready{box-shadow:0 0 0 2px var(--w-gold),var(--sh-1)}
+body.th-wl #club .st-pl{flex:none;width:64px;height:88px;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(201,151,31,.45),transparent 70%)}
+body.th-wl #club .st-pl img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;image-rendering:pixelated}
+body.th-wl #club .st-pl.sm{width:40px;height:52px}
+body.th-wl #club .st-pl.unk{display:flex;align-items:center;justify-content:center;background:#e9e5dc;color:#a59f92;font-family:var(--f-num);font-weight:900;font-size:20px}
+body.th-wl #club .st-b{flex:1;min-width:0}
+body.th-wl #club .st-top{display:flex;align-items:center;justify-content:space-between}
+body.th-wl #club .st-tag{font-style:italic;font-family:var(--f-num);font-weight:900;font-size:var(--fs-xs);letter-spacing:.14em;color:var(--w-gold)}
+body.th-wl #club .st-dots{display:inline-flex;gap:4px} body.th-wl #club .st-dots i{width:8px;height:8px;transform:rotate(45deg);background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(201,151,31,.6)}
+body.th-wl #club .st-dots i.on{background:var(--w-gold)}
+body.th-wl #club .story-tile b{display:block;margin-top:4px;font-size:var(--fs-l);font-weight:900}
+body.th-wl #club .story-tile b small{font-size:var(--fs-xs);font-weight:700;color:var(--w-gold);margin-left:4px}
+body.th-wl #club .st-pre{margin:4px 0 0;font-size:var(--fs-s);line-height:1.55;color:#ddd5c2}
+body.th-wl #club .st-mis,body.th-wl #club .st-cond{margin:6px 0 0;font-size:var(--fs-s);font-weight:700}
+body.th-wl #club .st-mis em,body.th-wl #club .st-cond em{font-style:italic;font-family:var(--f-num);font-weight:900;font-size:10px;letter-spacing:.12em;margin-right:6px;padding:1px 5px;background:var(--w-gold);color:#1a1200}
+body.th-wl #club .st-cond em{background:rgba(255,255,255,.15);color:#f5efe0}
+body.th-wl #club .story-tile .btn{width:100%;margin-top:8px}
+body.th-wl #club .story-inv .st-art{width:72px;height:96px;margin:6px 0;overflow:hidden} body.th-wl #club .story-inv .st-art img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;image-rendering:pixelated}
+body.th-wl #club .st-list{display:flex;flex-direction:column;gap:6px}
+body.th-wl #club .st-row{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 4px;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2)}
+body.th-wl #club .st-row>div{flex:1;min-width:0} body.th-wl #club .st-row b{display:block;font-size:var(--fs-m);font-weight:800} body.th-wl #club .st-row small{font-family:var(--f-num);font-size:var(--fs-xs);color:var(--w-mute)}
+body.th-wl #club .st-row .st-dots i{background:#e9e5dc;box-shadow:inset 0 0 0 1px var(--w-gold)} body.th-wl #club .st-row .st-dots i.on{background:var(--w-gold)}
+body.th-wl #club .st-row.done{box-shadow:inset 0 0 0 1.5px var(--w-gold)}
