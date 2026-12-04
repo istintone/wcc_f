@@ -98,7 +98,7 @@ function tutAct(k){ if(TUT.on&&TUT.wait===k)setTimeout(tutNext,350); }
 function tutReplay(S){ S.tut={ seen:{}, off:false, match:false }; }
 /** HOME の練習試合の札 */
 function tutTileHtml(){
-  const S=CL.S, T=tutState(S); if(T.off||T.match||S.termOver)return "";
+  const S=CL.S, T=tutState(S); if(T.off||T.match||S.termOver||(S.career&&S.career.length)||S.played>=5)return "";   // 1任期目の初めの5試合だけ(→docs/47 A1)
   return '<section class="tile tut-tile"><div><small>TUTORIAL MATCH</small><b>練習試合で操作を覚える</b></div>'+
     '<button class="btn btn-main" data-act="tutgo">練習試合</button><button class="btn btn-sub" data-act="tutno">今はしない</button></section>';
 }

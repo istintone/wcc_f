@@ -1129,12 +1129,12 @@ function upcoming(S,n){
     }
     if(cup.st==="wait"&&(ix===0?entryOk(S,cid):enter.has(cid))){ enter.add(cid);   // 出られる大会は、2戦目からも「勝ち進めば」で見せる
       out.push({ no, comp:cid, label, kind:"cup", opp:null, home:type!=="leg2", note:ix===0?"出場可能(エントリー後に抽選)":"エントリー後に抽選", ifWin:ix>0&&type!=="grp"&&type!=="leg2" }); continue; }
-    if(cup.st==="wait"&&ix===0&&!wrap){ out.push({ no, comp:"FR", label:"", kind:"friendly", opp:null, home:true, note:compNm(cid)+" に出られればそちら" }); continue; }
+    if(cup.st==="wait"&&ix===0&&!wrap){ out.push({ no, comp:"FR", label:"", kind:"friendly", opp:null, home:true, note:"出場できれば "+compNm(cid), cup:cid }); continue; }
     out.push({ no, comp:"FR", label:"", kind:"friendly", opp:null, home:true,
       note:cup.st==="wait"?compNm(cid)+"は条件待ち":cup.st==="in"?"":compNm(cid)+(cup.st==="won"?"は優勝済み":cup.st==="quit"?"は棄権":"は敗退")+"の枠" });
   }
   // 試合番号は、リーグと出場するカップにだけ振る(飛ばせる枠は試合を使わないかもしれない。→docs/22)。任期の終わりを越える分は出さない
   let c=S.played; const res=[];
-  for(const r of out){ if(r.kind==="friendly"){ r.no="・"; r.note=(r.note?r.note+" ・ ":"")+"休んで節を進められる"; } else{ if(++c>TUNING.club.termLen)break; r.no=c; } res.push(r); }
+  for(const r of out){ if(r.kind==="friendly"){ r.no="・"; r.note=r.note||"休んで節を進められる"; } else{ if(++c>TUNING.club.termLen)break; r.no=c; } res.push(r); }
   return res;
 }

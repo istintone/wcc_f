@@ -279,7 +279,9 @@ function briefShow(){
   el.innerHTML=secAv(S)+'<div><b>'+secOf(S).name+'</b><p>'+b.t+'</p></div>';
   const out=()=>{ if(!el.classList.contains("out")){ el.classList.add("out"); setTimeout(()=>el.remove(),380); } };
   el.addEventListener("pointerdown",out);
-  document.getElementById("club").appendChild(el);
+  // 段の中身の上に差し込み、中身を押し下げる(勧めたボタンを隠さない。→docs/47 A4)。差し込む所が無いときは今までどおり上に重ねる
+  const at=document.querySelector("#club .cl-main.prep");
+  if(at){ el.className="inflow"; at.parentNode.insertBefore(el,at); } else document.getElementById("club").appendChild(el);
   clearTimeout(briefShow.t); briefShow.t=setTimeout(out,4200);
 }
 /** 準備の段に入ったとき(描き終わりから)。同じ試合の準備の中では、1つの段で自動に出すのは1回。練習の段は先に結果の行を知らせの帯で流す */
@@ -384,6 +386,8 @@ function cmLine(S){
   return secSay(S,"cmInd");
 }
 function commStepHtml(){
+  // 段に入ったら、秘書の勧めるタブを初めから開いておく(盤面が空のままにしない。→docs/47 A5)
+  if(!CL.comm&&commLeft(CL.S)){ const r=(briefOf(CL.S)||{}).rec||{}; CL.comm=r.comm||"ind"; CL.pick=[]; }
   const S=CL.S, g=S.g, all=Object.keys(g.pl), left=commLeft(S), U=COMM_UI[CL.comm], BRF=(!S.briefOff&&briefOf(S)||{}).rec||{};
   // 残りは右端に「残り n/最大」。案内は秘書の呼びかけで(説明文にしない。→docs/14 §14.94)
   const max=TUNING.grow.comm.max;
@@ -1211,7 +1215,7 @@ function nxFutPanel(r){
 
     '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></div><span class="vs">VS</span>'+
       '<div class="op">'+(t?emblemSvg(Object.assign({ id:r.opp },t),46)+'<b>'+t.short+'</b>':'<i class="ms-q">?</i><b>—</b>')+'</div></div>'+
-    '<p class="nx-opp">'+(t?teamNameOf(t)+' <span>'+"★".repeat(tierOf(r.opp))+'</span>':(r.note||'相手は当日に決まる'))+'</p>'+
+    '<p class="nx-opp">'+(t?teamNameOf(t)+' <span>'+"★".repeat(tierOf(r.opp))+'</span>':(r.cup?"出場できれば "+(TROPHY_SHORT[r.cup]||compNm(r.cup)):r.note||'相手は当日に決まる'))+'</p>'+
     '<p class="nx-meta">'+(r.comp==="FR"?'FRIENDLY':(r.home?'HOME':'AWAY'))+'</p></section>';
 }
 /** パネルを回す仕組み: 次の試合を真ん中に置き、回すと傾ける。to(i, fn) … i 番目まで回して fn */
@@ -1249,7 +1253,7 @@ function nextTileHtml(){
     '<p class="nx-opp">'+teamNameOf(t)+' <span>'+"★".repeat(tierOf(fx.opp))+'</span></p>'+
     '<p class="nx-meta">KP '+nameOf(kp)+(st?' ・ '+st.name:'')+' ・ '+t.form+
       (fx.kind==="friendly"?"":fx.home?" ・ HOME":" ・ AWAY")+(fx.agg?' ・ 第1試合 '+fx.agg[0]+'-'+fx.agg[1]:fx.ko?' ・ KNOCK OUT':'')+'</p>'+
-    (fx.missed?'<p class="nx-meta dim">'+compNm(fx.missed)+'('+fx.why+')の枠</p>':'')+
+    (fx.missed?'<p class="nx-meta dim">'+(TROPHY_SHORT[fx.missed]||compNm(fx.missed))+' の枠 ・ '+(({ "条件を満たしていない":"条件未達" })[fx.why]||fx.why)+'</p>':'')+
     '</section>';
   // パネルを回す: 過去の試合(最大4)→ 次の試合 → この先(4)。直近の結果は過去のパネルで見せる(「直近」の行はやめた。→docs/45 §45.16)
   const past=(S.history||[]).slice(-4).map(nxPastPanel), fut=upcoming(S,5).slice(1).map(nxFutPanel);
@@ -1309,9 +1313,9 @@ function secNeeded(S){
 /** 秘書の一言 */
 function secHtml(){
   const S=CL.S, se=secOf(S);
-  let h='<section class="sec">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'</b><p>'+secLine(S)+'</p></div></section>';
-  // 監督室の短い会話(親密度のイベント)
-  const ev=S.sec&&S.sec.ev!=null?SEC_EVENTS[S.sec.ev]:null;
+  // 監督室の短い会話(親密度のイベント)。会話があるときは一言の札を出さない(秘書の札は1枚。保存の異常だけは別に出す。→docs/47 A1)
+  const ev=S.sec&&S.sec.ev!=null?SEC_EVENTS[S.sec.ev]:null, talk=!S.termOver&&(ev||CL.secDone);
+  let h=talk&&!CL.alert?'':'<section class="sec">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'</b><p>'+secLine(S)+'</p></div></section>';
   if(ev&&!S.termOver)h+='<section class="sec sec-ev">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'<em class="sec-tag talk">TALK</em></b><p>「'+secEvQ(S,ev)+'」</p>'+
     '<div class="sec-ch">'+ev.ch.map((c,i)=>'<button class="btn ch" data-act="secev" data-i="'+i+'">'+c[0]+'</button>').join("")+'</div></div></section>';
   else if(CL.secDone&&!S.termOver)h+=talkDoneHtml(CL.secDone,secAv(S),se.name,"TALK");
@@ -2194,7 +2198,7 @@ function schedRowHtml(r){
   // 進行表: 番号 | 大会と段 | H/A | 相手 | 結果(勝敗の印 + スコア)。行の高さはそろえる(注記は1行で切る)
   const T=r.opp&&TEAMS[r.opp], g=r.comp==="FR"?"":COMPS[r.comp].grade;
   const opp=T?'<span class="sd-opp oppv" data-act="oppview" data-id="'+r.opp+'">'+emblemSvg(Object.assign({ id:r.opp },T),18)+'<b>'+teamNameOf(T)+'</b></span>'
-    :'<span class="sd-opp none">'+(r.note||"相手は当日に決まる")+'</span>';
+    :'<span class="sd-opp none">'+(r.cup?"出場できれば "+(TROPHY_SHORT[r.cup]||compNm(r.cup)):r.note||"相手は当日に決まる")+'</span>';   // 注記は短く(→docs/47 A3)
   const res=r.res?'<b class="sd-res '+r.res+'">'+r.res+'</b><span class="sd-sc">'+r.sc+'</span>'+(r.pk?'<small class="sd-pk">'+r.pk+'</small>':'')
     :r.next?'<b class="sd-res nx">NEXT</b>':(r.ifWin?'<i class="sd-if">勝ち進めば</i>':'<i class="sd-if">—</i>');
   return '<li class="sd-row'+(r.res?' past':'')+(r.next?' next':'')+(r.comp==="FR"?' fr':'')+'"><i class="sd-no">'+r.no+'</i>'+

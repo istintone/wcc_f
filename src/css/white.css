@@ -1215,3 +1215,9 @@ body.th-wl #club .tile.entry{position:relative;overflow:hidden}
 body.th-wl #club .tile.entry>.en-wm{position:absolute;right:-18px;top:34px;width:170px;height:170px;opacity:.1;pointer-events:none;z-index:0;transform:rotate(-8deg)}
 body.th-wl #club .tile.entry>.en-wm svg{display:block;width:100%;height:100%}
 body.th-wl #club .tile.entry>:not(.en-wm){position:relative;z-index:1}
+
+/* 秘書のブリーフィングを段の中身の上に差し込み、押し下げて出す(勧めたものを隠さない。→docs/47 A4) */
+#secBrief.inflow{position:relative;left:auto;right:auto;top:auto;z-index:2;margin:6px 12px 2px;max-width:none;overflow:hidden;animation:brGrow .36s cubic-bezier(.2,.9,.3,1) both}
+#secBrief.inflow.out{animation:brShrink .38s ease-in forwards}
+@keyframes brGrow{from{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}to{opacity:1;max-height:120px}}
+@keyframes brShrink{from{opacity:1;max-height:120px}to{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}}
