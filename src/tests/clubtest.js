@@ -1154,5 +1154,41 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   let a=0; for(let k=0;k<300;k++){ const Q=E.newCareer(2000+k); Q.term=k+1; for(const g of E.lmPack(Q,"ACM").slice(1))if(E.CARDS[g.id].rar==="A")a++; }
   check("2枚目・3枚目は約30%でオールタイムレジェンド(600枚で 140〜230枚)",a>=140&&a<=230,a+"枚");
 }
+{ // フラグメント(→docs/48)
+  console.log("\n■ フラグメント");
+  const S=E.newCareer(4801), F=E.TUNING.frag;
+  const k=E.POOL.find(id=>E.CARDS[id].rar==="K"), w=E.POOL.find(id=>E.CARDS[id].rar==="W");
+  S.coll[k]=1;
+  check("重なりの無いカードは交換できない",E.fragExchange(S,k)===null&&S.coll[k]===1);
+  S.coll[k]=2001; const cnt={}; for(let i=0;i<2000;i++){ const key=E.fragExchange(S,k); const a=key.split(":")[0]; cnt[a]=(cnt[a]||0)+1; }
+  const v=E.fragVals(E.CARDS[k]), tot=Object.keys(v).reduce((x,a)=>x+F.w[a],0);
+  const off=Object.keys(v).every(a=>Math.abs((cnt[a]||0)/2000-F.w[a]/tot)<0.03);
+  check("交換1回でカードが1枚減り、属性は重みどおりに出る(RARE は 2% ほど)",S.coll[k]===1&&off,JSON.stringify(cnt));
+  check("どのキーも、そのカードの属性の値",Object.keys(S.frag).every(key=>{ const i=key.indexOf(":"); return String(v[key.slice(0,i)])===key.slice(i+1); }));
+  check("白のカードからは RARE が出ない",!("RARE" in E.fragVals(E.CARDS[w])));
+  const T=E.newCareer(4802); T.coll[k]=4; T.coll[w]=3; const got=E.fragExchangeAll(T);
+  check("まとめて交換は、どのカードも1枚残す",got.length===5&&T.coll[k]===1&&T.coll[w]===1);
+  check("組める数はリーグの格で 1 / 2 / 3",[1,2,3].every(g=>{ T.grade=g; return E.fragSlots(T)===F.slots[g-1]; }));
+  const U=E.newCareer(4803); U.grade=3;
+  const cb=E.POOL.filter(id=>E.CARDS[id].roles[0]==="CB"), nat=E.CARDS[cb[0]].nat;
+  U.frag={ "POS:CB":30, ["NAT:"+nat]:30, "POS:GK":5, "RARE:L":10 };
+  check("同じ属性は1つまで(組み直すと入れ替わる)",E.fragToggle(U,"POS:CB")&&E.fragToggle(U,"POS:GK")&&U.fragSet.join()==="POS:GK"&&E.fragToggle(U,"POS:CB")&&E.fragToggle(U,"NAT:"+nat)&&U.fragSet.length===2);
+  const rar={}; let hit2=0, n=0;
+  for(let i=0;i<30;i++){ U.played=i; const r=E.payout(U); n++; const c=E.CARDS[r.id]; rar[c.rar]=(rar[c.rar]||0)+1;
+    if(c.roles[0]==="CB"&&c.nat===nat)hit2++; if(!r.frag||r.frag.of!==2)n=-999; }
+  check("組んだ条件に合う選手から引き、引くたびに1つずつ使う(30回で 30 → 0)",n===30&&!U.frag["POS:CB"]&&U.fragSet.length===0,"全部合う "+hit2+"/30 "+JSON.stringify(rar));
+  const V=E.newCareer(4804); V.grade=3; V.frag={ "RARE:L":5, "POS:CF":5 }; E.fragToggle(V,"RARE:L"); E.fragToggle(V,"POS:CF");
+  let allL=true; for(let i=0;i<5;i++){ V.played=i; const r=E.payout(V); if(E.CARDS[r.id].rar!=="L")allL=false; }
+  check("RARE を組むと、そのレア度から引く",allL&&!V.frag["RARE:L"]);
+  const X=E.newCareer(4805); X.grade=3; X.frag={ "POS:CB":4000 }; E.fragToggle(X,"POS:CB"); const rr={};
+  for(let i=0;i<4000;i++){ X.played=i; X.term=1+Math.floor(i/100); const r=E.payout(X); const c=E.CARDS[r.id]; rr[c.rar]=(rr[c.rar]||0)+1; }
+  check("RARE を組まなければ、レア度は標準の率(白 6割・キラ 1割弱)",Math.abs(rr.W/4000-0.598)<0.04&&Math.abs((rr.K||0)/4000-0.085)<0.02,JSON.stringify(rr));
+  const Y=E.newCareer(4806), WY=E.worldOf(Y); Y.frag={ "POS:CB":3 }; Y.fragSet=["POS:CB"];
+  let g=0; while(!Y.termOver&&g<200){ const fx=E.nextFixture(Y,WY), m=E.fixtureMatch(Y,fx); m.home.cpu=true; const M=E.simulateMatch(m.home,m.away,m.seed,m.opts);
+    E.applyResult(Y,WY,fx,{ hg:M.home.score, ag:M.away.score, pso:M.pso, layout:null, kp:null, played:m.home.xi.map(x=>x.card.id), onPitch:M.home.players.map(p=>p.id), starters:m.home.xi.map(x=>x.card.id), subs:0, kpCh:0, inj:[] }); g++;
+    if(g===1)check("試合のあとの払い出しでも使う(3 → 2)",Y.frag["POS:CB"]===2); if(g===5)Y.frag["NAT:ESP"]=7; }
+  E.startNextTerm(Y,WY);
+  check("フラグメントは任期をまたいで残る",Y.frag["NAT:ESP"]===7);
+}
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);

@@ -382,7 +382,7 @@ function packStep(){
     if(K.r==="L"){ SC.el.classList.add("glow-L"); setTimeout(sndFanfare,350); setTimeout(()=>sndShimmer(true),500); }
     else if(K.r==="K"){ SC.el.classList.add("glow-K"); setTimeout(()=>sndShimmer(false),350); }
     else setTimeout(()=>sndUi("ok"),300);
-    msg.innerHTML='<b class="rar r-'+rarCls(K.c.rar||K.r)+'">'+RAR_TAG[K.c.rar||K.r]+'</b>'+(K.isNew?' <b class="new">NEW</b>':'')+
+    msg.innerHTML='<b class="rar r-'+rarCls(K.c.rar||K.r)+'">'+RAR_TAG[K.c.rar||K.r]+'</b>'+(K.isNew?' <b class="new">NEW</b>':'')+(CL.S&&CL.S.fragLast?' <b class="new frg-hit">SCOUTING '+CL.S.fragLast.hit+'/'+CL.S.fragLast.of+'</b>':'')+   // フラグメントで引いたとき(→docs/48)
       '<br><span>'+nameOf(K.c)+' ・ '+clubOfCard(K.c)+'</span>';
     // 監督室へは、下の「TOUCH HERE」の周りを押したときだけ(カードをつまんで引っ張っても戻らない。→docs/14 §14.118・§14.172)
     const go=document.createElement("button"); go.className="pk-go"; go.dataset.sc="cardgo"; go.innerHTML="<small>TOUCH HERE</small>";

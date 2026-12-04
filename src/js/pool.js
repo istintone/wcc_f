@@ -109,11 +109,83 @@ function drawCard(S,salt){
   const list=POOL.filter(id=>CARDS[id].rar===rar);
   return list[Math.floor(rng()*list.length)];
 }
-/** 払い出し。コレクションに足して、何を引いたかを返す */
+/** 払い出し。コレクションに足して、何を引いたかを返す。フラグメントを組んでいれば、条件に合う選手から引く(→docs/48) */
 function payout(S,salt){
-  const id=drawCard(S,salt), isNew=!S.coll[id];
+  const fr=!salt&&fragActive(S)?fragDraw(S):null;
+  const id=fr?fr.id:drawCard(S,salt), isNew=!S.coll[id];
   S.coll[id]=(S.coll[id]||0)+1;
-  return { id, isNew };
+  return { id, isNew, frag:fr?{ hit:fr.hit, of:fr.of }:null };
+}
+
+/* ---------- フラグメント(→docs/48) ----------
+   重なったカード1枚を、その選手の属性1つのフラグメントに分解する。任期をまたいで残る(S.frag {キー: 数})。
+   準備の SCOUTING で最大3つ(リーグの格で 1/2/3)組み、試合のあとのカードを条件に合う選手から引く。引くたびに1つずつ使う */
+const FRAG_ATTRS=["POS","AGE","KP","SEASON","NAT","CLUB","ERA","RARE"];
+const fragAge=a=>a<20?"-19":a<25?"20-24":a<30?"25-29":a<35?"30-34":"35-";
+const fragSeason=c=>c.season||TUNING.frag.season;
+const fragEra=c=>{ const y=2000+(+String(fragSeason(c)).slice(0,2))-c.age; return y<1980?"-1979":y<2000?"1980-1999":"2000-"; };
+/** カードの属性の値。RARE は白のカードには無い */
+function fragVals(c){
+  const v={ POS:c.roles[0]||c.pos, AGE:fragAge(c.age), KP:(SKILLS[c.skill]||{}).style||null, SEASON:fragSeason(c), NAT:c.nat, CLUB:c.team, ERA:fragEra(c), RARE:c.rar!=="W"?c.rar:null };
+  for(const k in v)if(v[k]==null)delete v[k];
+  return v;
+}
+const fragKey=(a,v)=>a+":"+v;
+const fragSplit=k=>{ const i=k.indexOf(":"); return [k.slice(0,i),k.slice(i+1)]; };
+const fragOf=S=>S.frag||(S.frag={});
+const fragSlots=S=>TUNING.frag.slots[Math.max(1,Math.min(3,S.grade||1))-1];
+/** セットを整える: 数の無いものを外し、組める数まで(後ろから外す) */
+function fragFix(S){
+  const F=fragOf(S); S.fragSet=(S.fragSet||[]).filter((k,i,a)=>F[k]>0&&a.indexOf(k)===i).slice(0,fragSlots(S));
+  return S.fragSet;
+}
+const fragActive=S=>fragFix(S).length>0;
+/** 組む・外す。同じ属性は1つまで(入れ替える) */
+function fragToggle(S,key){
+  fragFix(S); const i=S.fragSet.indexOf(key);
+  if(i>=0){ S.fragSet.splice(i,1); return true; }
+  if(!(fragOf(S)[key]>0))return false;
+  const a=fragSplit(key)[0], j=S.fragSet.findIndex(k=>fragSplit(k)[0]===a);
+  if(j>=0){ S.fragSet[j]=key; return true; }
+  if(S.fragSet.length>=fragSlots(S))return false;
+  S.fragSet.push(key); return true;
+}
+/** 重なったカード1枚をフラグメントに。属性は重みで1つ選ぶ。返り値はキー(交換できなければ null) */
+function fragExchange(S,id){
+  const c=CARDS[id]; if(!c||!(S.coll[id]>=2))return null;
+  S.fragN=(S.fragN||0)+1;
+  const rng=mulberry32((S.seed^hashStr("frag:"+S.fragN+":"+id))>>>0), v=fragVals(c), W=TUNING.frag.w;
+  const ks=Object.keys(v), tot=ks.reduce((s,a)=>s+W[a],0); let r=rng()*tot, a=ks[ks.length-1];
+  for(const k of ks){ if(r<W[k]){ a=k; break; } r-=W[k]; }
+  S.coll[id]--; const key=fragKey(a,v[a]), F=fragOf(S); F[key]=(F[key]||0)+1;
+  return key;
+}
+/** 重なりをまとめて交換(どのカードも1枚は残す)。返り値は出たキーの一覧 */
+function fragExchangeAll(S){
+  const out=[];
+  for(const id of Object.keys(S.coll))while(S.coll[id]>=2){ const k=fragExchange(S,id); if(!k)break; out.push(k); }
+  return out;
+}
+/** 条件に合う数(RARE は数えない) */
+const fragHits=(c,keys)=>{ const v=fragVals(c); return keys.filter(k=>{ const [a,x]=fragSplit(k); return a!=="RARE"&&String(v[a])===x; }).length; };
+/** 組んだ条件で引く。レア度は RARE を組んだときだけ固定(ほかは標準の率)。合う数が多い選手から(全部 → 2つ → 1つ → 空振りで全員)。引いたら1つずつ使う */
+function fragDraw(S){
+  const set=fragFix(S).slice(), rk=set.find(k=>fragSplit(k)[0]==="RARE"), keys=set.filter(k=>k!==rk);
+  const rng=mulberry32((S.seed^hashStr("fragdraw:"+S.term+":"+S.played))>>>0);
+  const rar=rk?fragSplit(rk)[1]:CARDS[drawCard(S)].rar;
+  const list=POOL.filter(id=>CARDS[id].rar===rar), sc=list.map(id=>fragHits(CARDS[id],keys)), mx=Math.max(0,...sc);
+  const pick=list.filter((_,i)=>sc[i]===mx), id=pick[Math.floor(rng()*pick.length)];
+  const F=fragOf(S); for(const k of set)F[k]=Math.max(0,(F[k]||0)-1);
+  for(const k of Object.keys(F))if(!F[k])delete F[k];
+  fragFix(S);
+  return { id, hit:mx+(rk?1:0), of:set.length };
+}
+/** 組んだ条件に合う選手の数(全部合う)。画面の目安 */
+function fragCount(S,keys){
+  const rk=keys.find(k=>fragSplit(k)[0]==="RARE"), ks=keys.filter(k=>k!==rk);
+  const L=POOL.filter(id=>!rk||CARDS[id].rar===fragSplit(rk)[1]);
+  let all=0; for(const id of L)if(fragHits(CARDS[id],ks)===ks.length)all++;
+  return { all, of:L.length };
 }
 
 /**

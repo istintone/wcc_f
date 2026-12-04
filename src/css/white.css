@@ -1221,3 +1221,28 @@ body.th-wl #club .tile.entry>:not(.en-wm){position:relative;z-index:1}
 #secBrief.inflow.out{animation:brShrink .38s ease-in forwards}
 @keyframes brGrow{from{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}to{opacity:1;max-height:120px}}
 @keyframes brShrink{from{opacity:1;max-height:120px}to{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}}
+
+/* ---- フラグメント(→docs/48): SCOUTING の枠・タグ・MANAGER の一覧 ---- */
+body.th-wl #club .frg-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 6px}
+body.th-wl #club .frg-slot{display:flex;align-items:center;justify-content:center;height:46px;border:1px dashed var(--w-line2);color:var(--w-mute);font-family:var(--f-num);font-weight:800;font-size:var(--fs-xs);letter-spacing:.12em}
+body.th-wl #club .frg-slot.lock{background:repeating-linear-gradient(135deg,#f1eee7 0 6px,#e9e5dc 6px 12px);border-style:solid;color:#a59f92}
+body.th-wl #club .frg-slot.lock::before{content:"🔒";margin-right:4px;font-size:10px}
+body.th-wl #club .frg{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:46px;padding:4px 22px 4px 8px;border:0;background:#fff;color:var(--w-ink);
+  box-shadow:inset 0 0 0 1px var(--w-line2);text-align:left;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+body.th-wl #club .frg i{font-style:normal;font-family:var(--f-num);font-weight:800;font-size:9.5px;letter-spacing:.12em;color:var(--w-mute)}
+body.th-wl #club .frg b{font-size:var(--fs-s,12px);font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body.th-wl #club .frg em{position:absolute;right:5px;top:4px;font-style:normal;font-family:var(--f-num);font-weight:800;font-size:10px;color:var(--w-red)}
+body.th-wl #club .frg.on{background:var(--w-red);color:#fff;box-shadow:none}
+body.th-wl #club .frg.on i,body.th-wl #club .frg.on em{color:rgba(255,255,255,.85)}
+/* 出にくい属性(所属・国籍・年代・レア)は金の縁で */
+body.th-wl #club .frg:is(.a-club,.a-nat,.a-era,.a-rare):not(.on){box-shadow:inset 0 0 0 1.5px var(--w-gold)}
+body.th-wl #club .frg-slots .frg{width:100%}
+body.th-wl #club .frg-n{margin:0 0 8px;text-align:right;font-size:var(--fs-xs);color:var(--w-mute)} body.th-wl #club .frg-n b{font-family:var(--f-num);font-size:var(--fs-m);color:var(--w-ink)}
+body.th-wl #club .frg-list,body.th-wl #club .frgmgr{display:flex;flex-direction:column;gap:6px}
+body.th-wl #club .frg-row{display:flex;flex-wrap:wrap;gap:5px}
+body.th-wl #club .frg-row .frg{min-width:0;max-width:48%}
+body.th-wl #club .frgmgr .frg{cursor:default}
+body.th-wl #club .frg-tot{margin:0;font-size:var(--fs-xs);color:var(--w-mute)} body.th-wl #club .frg-tot b{font-family:var(--f-num);font-size:var(--fs-l);color:var(--w-ink);margin-right:2px}
+body.th-wl #club .frg-all,body.th-wl #club .km-frag{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 0}
+body.th-wl #club .frg-all small,body.th-wl #club .km-frag small{font-family:var(--f-num);font-weight:700;opacity:.7}
+.frg-hit{background:#14214d!important;color:#fff!important}

@@ -5526,6 +5526,31 @@ body.th-wl #club .tile.entry>:not(.en-wm){position:relative;z-index:1}
 #secBrief.inflow.out{animation:brShrink .38s ease-in forwards}
 @keyframes brGrow{from{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}to{opacity:1;max-height:120px}}
 @keyframes brShrink{from{opacity:1;max-height:120px}to{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}}
+
+/* ---- フラグメント(→docs/48): SCOUTING の枠・タグ・MANAGER の一覧 ---- */
+body.th-wl #club .frg-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 6px}
+body.th-wl #club .frg-slot{display:flex;align-items:center;justify-content:center;height:46px;border:1px dashed var(--w-line2);color:var(--w-mute);font-family:var(--f-num);font-weight:800;font-size:var(--fs-xs);letter-spacing:.12em}
+body.th-wl #club .frg-slot.lock{background:repeating-linear-gradient(135deg,#f1eee7 0 6px,#e9e5dc 6px 12px);border-style:solid;color:#a59f92}
+body.th-wl #club .frg-slot.lock::before{content:"🔒";margin-right:4px;font-size:10px}
+body.th-wl #club .frg{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:46px;padding:4px 22px 4px 8px;border:0;background:#fff;color:var(--w-ink);
+  box-shadow:inset 0 0 0 1px var(--w-line2);text-align:left;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+body.th-wl #club .frg i{font-style:normal;font-family:var(--f-num);font-weight:800;font-size:9.5px;letter-spacing:.12em;color:var(--w-mute)}
+body.th-wl #club .frg b{font-size:var(--fs-s,12px);font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body.th-wl #club .frg em{position:absolute;right:5px;top:4px;font-style:normal;font-family:var(--f-num);font-weight:800;font-size:10px;color:var(--w-red)}
+body.th-wl #club .frg.on{background:var(--w-red);color:#fff;box-shadow:none}
+body.th-wl #club .frg.on i,body.th-wl #club .frg.on em{color:rgba(255,255,255,.85)}
+/* 出にくい属性(所属・国籍・年代・レア)は金の縁で */
+body.th-wl #club .frg:is(.a-club,.a-nat,.a-era,.a-rare):not(.on){box-shadow:inset 0 0 0 1.5px var(--w-gold)}
+body.th-wl #club .frg-slots .frg{width:100%}
+body.th-wl #club .frg-n{margin:0 0 8px;text-align:right;font-size:var(--fs-xs);color:var(--w-mute)} body.th-wl #club .frg-n b{font-family:var(--f-num);font-size:var(--fs-m);color:var(--w-ink)}
+body.th-wl #club .frg-list,body.th-wl #club .frgmgr{display:flex;flex-direction:column;gap:6px}
+body.th-wl #club .frg-row{display:flex;flex-wrap:wrap;gap:5px}
+body.th-wl #club .frg-row .frg{min-width:0;max-width:48%}
+body.th-wl #club .frgmgr .frg{cursor:default}
+body.th-wl #club .frg-tot{margin:0;font-size:var(--fs-xs);color:var(--w-mute)} body.th-wl #club .frg-tot b{font-family:var(--f-num);font-size:var(--fs-l);color:var(--w-ink);margin-right:2px}
+body.th-wl #club .frg-all,body.th-wl #club .km-frag{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 0}
+body.th-wl #club .frg-all small,body.th-wl #club .km-frag small{font-family:var(--f-num);font-weight:700;opacity:.7}
+.frg-hit{background:#14214d!important;color:#fff!important}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -5888,6 +5913,8 @@ const TUNING={
   //   rate  … 払い出しのレアリティの率(白 / 黒 / キラ / レジェンド)
   //   trait … 特徴(+/−)1つぶんの能力 / lowK … 低い能力(6以下)に格が乗る割合
   //   gradeBase/gradeK … 格を能力のずれに換算する: (格 − base) × K。相手の段(段4 ≒ +0.4 / 段5 ≒ +1.1)に揃える
+  // フラグメント(→docs/48): w … 交換で出る属性の重み(CLUB・NAT・ERA・RARE は出にくく)/ slots … リーグの格(2nd・1st・Premier)ごとに組める数 / season … ふつうのカードのシーズン
+  frag:{ w:{ POS:24, AGE:20, KP:20, SEASON:12, NAT:10, CLUB:8, ERA:4, RARE:2 }, slots:[1,2,3], season:"25-26" },
   pack:{ rate:{ W:0.598, B:0.30, K:0.085, L:0.015, A:0.002 }, oilK:2,   // A … オールタイムレジェンド(→docs/43。500枚に1枚) / oilK … オイルマネー(レアスポンサー)のときの金パック(K・L)の率の倍率(→docs/23)
     trait:1.5, lowK:0.5, gradeBase:1.4, gradeK:0.8,
     // 選手のブラッシュアップ(→docs/32 §32.8): 特徴は + / − 1つで traitU。格は平均 gradeMid を境に gradeK2 で広げ、
@@ -8816,7 +8843,7 @@ function newCareer(seed){
     rec:{ w:0, d:0, l:0, gf:0, ga:0 }, titles:[], prev:null, league:null, cups:null,
     layout:{}, form:TEAMS.azr.form, kp:TEAMS.azr.kp, last:null, termOver:false, history:[], g:newGrowth(),
     ts:newTermStats(), tend:null, career:[], salary:0, fac:1,
-    sq:startSquad(), coll:newCollection(), sec:newSec(), biz:newBiz(), mgr:null, club:null, tset:null, tsetChosen:true, mab:{ set:MAB_DEFAULT.slice(), xp:{} }, ht:{ cnt:{}, set:["b1","b2","b3"] }, htV2:true, mabDef:true, pay:TUNING.term.pay0, paper:[],
+    sq:startSquad(), coll:newCollection(), frag:{}, fragSet:[], sec:newSec(), biz:newBiz(), mgr:null, club:null, tset:null, tsetChosen:true, mab:{ set:MAB_DEFAULT.slice(), xp:{} }, ht:{ cnt:{}, set:["b1","b2","b3"] }, htV2:true, mabDef:true, pay:TUNING.term.pay0, paper:[],
     roles:{ cap:null, pk:null, fk:null, ck:null }, capHist:[], tgoals:{}, tstat:{}, cprof:null, coffers:null, mis:null, tut:{ seen:{}, off:false, match:false }, awards:[], honors:{}, lstat:{}, awAcc:{}, awNext:[], mgrAwards:0 };
   const W=genWorld(S.seed);
   S.league=newLeague(S,W); S.cups=newCups();
@@ -9131,8 +9158,8 @@ function applyResult(S,W,fx,res){
   if(S.mab)for(const k of S.mab.set){ const r0=mabRank(S,k); S.mab.xp[k]=(S.mab.xp[k]||0)+1; const r1=mabRank(S,k);
     if(r1>r0)out.push("🎖 チームスタイル「"+MAB.find(x=>x.id===k).name+"」がランク "+MAB_RANK[r1]+" に"); }
   // カードの払い出し(→pool.js)。試合のたびに1枚
-  const card=payout(S);
-  out.unshift("カード: "+RARITY[CARDS[card.id].rar].name+" "+nameOf(CARDS[card.id])+(card.isNew?"(NEW)":""));
+  const card=payout(S); S.fragLast=card.frag;   // SCOUTING(フラグメント)で引いたら合った数を残す(排出の場面で出す。→docs/48)
+  out.unshift("カード: "+RARITY[CARDS[card.id].rar].name+" "+nameOf(CARDS[card.id])+(card.isNew?"(NEW)":"")+(card.frag?"(SCOUTING "+card.frag.hit+"/"+card.frag.of+")":""));
 
   // 称号の条件に使う記録(→term.js)
   const ts=S.ts;
@@ -9251,6 +9278,7 @@ function loadCareer(store){
  *   g … 育成(3b で追加)。無ければ任期の途中でも育成なしの状態から始める
  */
 function migrate(S){
+  if(!S.frag)S.frag={}; if(!S.fragSet)S.fragSet=[];   // フラグメント(→docs/48)
   if(!S.tut)S.tut={ seen:{}, off:true, match:true };
   if(!S.awards){ S.awards=[]; S.honors={}; S.lstat={}; S.awAcc={}; S.awNext=[]; S.mgrAwards=0; }   // 長い期間の賞(→docs/37)   // チュートリアル(→docs/36)。遊んでいる人には急に出さない(設定からもう一度見られる)
   if(!S.sq)S.sq=startSquad();
@@ -9964,11 +9992,83 @@ function drawCard(S,salt){
   const list=POOL.filter(id=>CARDS[id].rar===rar);
   return list[Math.floor(rng()*list.length)];
 }
-/** 払い出し。コレクションに足して、何を引いたかを返す */
+/** 払い出し。コレクションに足して、何を引いたかを返す。フラグメントを組んでいれば、条件に合う選手から引く(→docs/48) */
 function payout(S,salt){
-  const id=drawCard(S,salt), isNew=!S.coll[id];
+  const fr=!salt&&fragActive(S)?fragDraw(S):null;
+  const id=fr?fr.id:drawCard(S,salt), isNew=!S.coll[id];
   S.coll[id]=(S.coll[id]||0)+1;
-  return { id, isNew };
+  return { id, isNew, frag:fr?{ hit:fr.hit, of:fr.of }:null };
+}
+
+/* ---------- フラグメント(→docs/48) ----------
+   重なったカード1枚を、その選手の属性1つのフラグメントに分解する。任期をまたいで残る(S.frag {キー: 数})。
+   準備の SCOUTING で最大3つ(リーグの格で 1/2/3)組み、試合のあとのカードを条件に合う選手から引く。引くたびに1つずつ使う */
+const FRAG_ATTRS=["POS","AGE","KP","SEASON","NAT","CLUB","ERA","RARE"];
+const fragAge=a=>a<20?"-19":a<25?"20-24":a<30?"25-29":a<35?"30-34":"35-";
+const fragSeason=c=>c.season||TUNING.frag.season;
+const fragEra=c=>{ const y=2000+(+String(fragSeason(c)).slice(0,2))-c.age; return y<1980?"-1979":y<2000?"1980-1999":"2000-"; };
+/** カードの属性の値。RARE は白のカードには無い */
+function fragVals(c){
+  const v={ POS:c.roles[0]||c.pos, AGE:fragAge(c.age), KP:(SKILLS[c.skill]||{}).style||null, SEASON:fragSeason(c), NAT:c.nat, CLUB:c.team, ERA:fragEra(c), RARE:c.rar!=="W"?c.rar:null };
+  for(const k in v)if(v[k]==null)delete v[k];
+  return v;
+}
+const fragKey=(a,v)=>a+":"+v;
+const fragSplit=k=>{ const i=k.indexOf(":"); return [k.slice(0,i),k.slice(i+1)]; };
+const fragOf=S=>S.frag||(S.frag={});
+const fragSlots=S=>TUNING.frag.slots[Math.max(1,Math.min(3,S.grade||1))-1];
+/** セットを整える: 数の無いものを外し、組める数まで(後ろから外す) */
+function fragFix(S){
+  const F=fragOf(S); S.fragSet=(S.fragSet||[]).filter((k,i,a)=>F[k]>0&&a.indexOf(k)===i).slice(0,fragSlots(S));
+  return S.fragSet;
+}
+const fragActive=S=>fragFix(S).length>0;
+/** 組む・外す。同じ属性は1つまで(入れ替える) */
+function fragToggle(S,key){
+  fragFix(S); const i=S.fragSet.indexOf(key);
+  if(i>=0){ S.fragSet.splice(i,1); return true; }
+  if(!(fragOf(S)[key]>0))return false;
+  const a=fragSplit(key)[0], j=S.fragSet.findIndex(k=>fragSplit(k)[0]===a);
+  if(j>=0){ S.fragSet[j]=key; return true; }
+  if(S.fragSet.length>=fragSlots(S))return false;
+  S.fragSet.push(key); return true;
+}
+/** 重なったカード1枚をフラグメントに。属性は重みで1つ選ぶ。返り値はキー(交換できなければ null) */
+function fragExchange(S,id){
+  const c=CARDS[id]; if(!c||!(S.coll[id]>=2))return null;
+  S.fragN=(S.fragN||0)+1;
+  const rng=mulberry32((S.seed^hashStr("frag:"+S.fragN+":"+id))>>>0), v=fragVals(c), W=TUNING.frag.w;
+  const ks=Object.keys(v), tot=ks.reduce((s,a)=>s+W[a],0); let r=rng()*tot, a=ks[ks.length-1];
+  for(const k of ks){ if(r<W[k]){ a=k; break; } r-=W[k]; }
+  S.coll[id]--; const key=fragKey(a,v[a]), F=fragOf(S); F[key]=(F[key]||0)+1;
+  return key;
+}
+/** 重なりをまとめて交換(どのカードも1枚は残す)。返り値は出たキーの一覧 */
+function fragExchangeAll(S){
+  const out=[];
+  for(const id of Object.keys(S.coll))while(S.coll[id]>=2){ const k=fragExchange(S,id); if(!k)break; out.push(k); }
+  return out;
+}
+/** 条件に合う数(RARE は数えない) */
+const fragHits=(c,keys)=>{ const v=fragVals(c); return keys.filter(k=>{ const [a,x]=fragSplit(k); return a!=="RARE"&&String(v[a])===x; }).length; };
+/** 組んだ条件で引く。レア度は RARE を組んだときだけ固定(ほかは標準の率)。合う数が多い選手から(全部 → 2つ → 1つ → 空振りで全員)。引いたら1つずつ使う */
+function fragDraw(S){
+  const set=fragFix(S).slice(), rk=set.find(k=>fragSplit(k)[0]==="RARE"), keys=set.filter(k=>k!==rk);
+  const rng=mulberry32((S.seed^hashStr("fragdraw:"+S.term+":"+S.played))>>>0);
+  const rar=rk?fragSplit(rk)[1]:CARDS[drawCard(S)].rar;
+  const list=POOL.filter(id=>CARDS[id].rar===rar), sc=list.map(id=>fragHits(CARDS[id],keys)), mx=Math.max(0,...sc);
+  const pick=list.filter((_,i)=>sc[i]===mx), id=pick[Math.floor(rng()*pick.length)];
+  const F=fragOf(S); for(const k of set)F[k]=Math.max(0,(F[k]||0)-1);
+  for(const k of Object.keys(F))if(!F[k])delete F[k];
+  fragFix(S);
+  return { id, hit:mx+(rk?1:0), of:set.length };
+}
+/** 組んだ条件に合う選手の数(全部合う)。画面の目安 */
+function fragCount(S,keys){
+  const rk=keys.find(k=>fragSplit(k)[0]==="RARE"), ks=keys.filter(k=>k!==rk);
+  const L=POOL.filter(id=>!rk||CARDS[id].rar===fragSplit(rk)[1]);
+  let all=0; for(const id of L)if(fragHits(CARDS[id],ks)===ks.length)all++;
+  return { all, of:L.length };
 }
 
 /**
@@ -15574,6 +15674,36 @@ function sqDetailHtmlOld(){
     '</div>';   // 選手のコメントは HOME の選手の声へ(→docs/14 §14.81)
 }
 /** ハーフタイムの指示の登録(→docs/10 §10.8)。使える指示から3つまで。同じ特殊練習を2回すると覚える */
+/* ---- フラグメント(→docs/48) ---- */
+const FRAG_NAME={ POS:"POS", AGE:"AGE", KP:"KP", SEASON:"SEASON", NAT:"国籍", CLUB:"所属", ERA:"年代", RARE:"レア" };
+const fragRange=(v,u)=>/^-/.test(v)?"〜"+v.slice(1)+u:/-$/.test(v)?v.slice(0,-1)+u+"〜":v+u;
+function fragLabel(key){
+  const i=key.indexOf(":"), a=key.slice(0,i), v=key.slice(i+1);
+  return a==="AGE"?fragRange(v,"歳"):a==="ERA"?fragRange(v,"年"):a==="KP"?(STYLES[v]?STYLES[v].name:v):a==="NAT"?(NAT_NAME[v]||v):
+    a==="CLUB"?(TEAMS[v]?teamNameOf(TEAMS[v]):v):a==="RARE"?(RARITY[v]?RARITY[v].name:v):v;
+}
+const fragChip=(key,n,on,act)=>{ const a=key.slice(0,key.indexOf(":"));
+  return '<button class="frg a-'+a.toLowerCase()+(on?' on':'')+'" data-act="'+(act||"frag")+'" data-v="'+key+'"><i>'+FRAG_NAME[a]+'</i><b>'+fragLabel(key)+'</b>'+(n!=null?'<em>×'+n+'</em>':'')+'</button>'; };
+/** 持っているフラグメントを属性ごとに並べる */
+function fragListHtml(S,act){
+  const F=S.frag||{}, set=S.fragSet||[];
+  return FRAG_ATTRS.map(a=>{ const ks=Object.keys(F).filter(k=>k.startsWith(a+":")).sort((x,y)=>F[y]-F[x]); return ks.length?'<div class="frg-row">'+ks.map(k=>fragChip(k,F[k],set.includes(k),act)).join("")+'</div>':''; }).join("");
+}
+/** TACTICS の3つ目: SCOUTING。組める枠(リーグの格で 1〜3)と、持っているフラグメント */
+function fragSetHtml(){
+  const S=CL.S, F=S.frag||{}, set=fragFix(S), n=fragSlots(S), has=Object.keys(F).length;
+  const lock=["","1st Div","Premier"];
+  const slots='<div class="frg-slots">'+[0,1,2].map(i=>i<n?(set[i]?fragChip(set[i],F[set[i]],true):'<span class="frg-slot">EMPTY</span>'):'<span class="frg-slot lock">'+lock[i]+'</span>').join("")+'</div>';
+  const c=set.length?fragCount(S,set):null;
+  return '<section class="card frgset"><h3>SCOUTING</h3>'+slots+(c?'<p class="frg-n">全部合う <b>'+c.all+'</b>人</p>':'')+
+    (CL.fragOpen?'<div class="frg-list">'+fragListHtml(S)+'</div>'+foldBtn("fragopen",true)
+      :'<button class="btn btn-sub" data-act="fragopen"'+(has?'':' disabled')+'>フラグメントを選ぶ</button>')+'</section>';
+}
+/** MANAGER: 持っているフラグメント(任期をまたいで残る) */
+function fragMgrHtml(){
+  const S=CL.S, F=S.frag||{}, tot=Object.values(F).reduce((a,b)=>a+b,0);
+  return '<section class="card frgmgr"><h3>FRAGMENTS</h3>'+(tot?'<p class="frg-tot"><b>'+tot+'</b>個</p>'+fragListHtml(S,"none"):'<p class="dim">—</p>')+'</section>';
+}
 function htSetHtml(){
   // 監督能力と同じ形(→docs/14 §14.32): 閉じているときは登録中の指示をタイルで。「選ぶ」で使える指示を全部出す
   const S=CL.S, set=S.ht.set, av=htAvail(S);
@@ -15925,6 +16055,7 @@ function cardModalHtml(id,list){
         '<button class="btn btn-main hold-btn" data-hold="swap" data-id="'+CL.kOut+'"><span>長押しで入れ替える(経験が失われます)</span></button></div>';
     }
   }
+  if(!CL.kSwap&&(S.coll[id]||0)>=2)h+='<button class="btn btn-sub km-frag" data-act="fragx" data-id="'+id+'">フラグメントに交換<small>重なり '+(S.coll[id]-1)+'枚</small></button>';   // →docs/48
   return h+'</div></div>';
 }
 /** 大きなカード(→docs/14 §14.114)。表 = カード、裏 = 情報(cardBackOf)。指でぐりぐり傾き、横にはじくと裏返る */
@@ -16047,7 +16178,8 @@ function collectionHtml(){
     // 絞り込みと並べ替えを1段に。並べ替えは押すたびに切り替わる(→docs/14 第2弾)
     '<div class="cfrow"><div class="tabs t5">'+["ALL","GK","DF","MF","FW"].map(k=>'<button class="tab'+(CL.cf===k?' on':'')+'" data-act="cf" data-v="'+k+'">'+
       (k==="ALL"?"全部":k)+'</button>').join("")+'</div>'+
-    '<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"レア", no:"No.", tot:"合計" })[CL.cs||"rar"]+'</button></div>';
+    '<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"レア", no:"No.", tot:"合計" })[CL.cs||"rar"]+'</button></div>'+
+    (()=>{ const d=ids.reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0); return d?'<button class="btn btn-sub frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':''; })();   // →docs/48
   h+=list.length?'<div class="kgrid">'+list.map(id=>cardHtml(id,"s",(CL.sel===id?" on":"")+(S.sq.includes(id)?" insq":""))).join("")+'</div>'
     :'<p class="dim">このポジションのカードはまだ無い。試合のあとに1枚ずつ出る</p>';
   CL.kList=list;                               // フロート(cardModalHtml)の ‹ › で使う。フロートは監督室の外側に出す(clubHtml)
@@ -16560,7 +16692,7 @@ function oppCardModalHtml(){
 function stratStepHtml(){
   return ''+   // 戻るは見出しの右端(→docs/14 §14.148)
     // 秘書の呼びかけは秘書のブリーフィングへ(→docs/46)
-    mabHtml()+htSetHtml();   // 監督能力は閉じた状態から。ハーフタイムの指示は SQUAD から移した(→docs/14 §14.31)
+    mabHtml()+htSetHtml()+fragSetHtml();   // 3つ目は SCOUTING(フラグメント。→docs/48)。監督能力は閉じた状態から。ハーフタイムの指示は SQUAD から移した(→docs/14 §14.31)
 }
 function mabHtml(){
   const S=CL.S, set=S.mab.set, M=TUNING.mab, rm=CL.flow==="prep"&&!S.briefOff?((briefOf(S)||{}).rec||{}).mab:null;
@@ -17314,7 +17446,7 @@ function managerTabHtml(){
     '<section class="card"><h3>CAREER RECORD</h3>'+
       '<div class="rec"><div><b>'+all.w+'</b><small>勝</small></div><div><b>'+all.d+'</b><small>分</small></div><div><b>'+all.l+'</b><small>敗</small></div>'+
       '<div><b>'+S.titles.length+'</b><small>タイトル</small></div><div><b>'+payTxt(S.pay!=null?S.pay:0)+'</b><small>年俸(億)</small></div></div></section>'+
-    trophyShelfHtml()+careerHtml()+noteHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
+    trophyShelfHtml()+fragMgrHtml()+careerHtml()+noteHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
 }
 function tabbarHtml(){
   const S=CL.S;
@@ -17515,6 +17647,11 @@ function onClubClick(e){
   else if(act==="ggopen"){ CL.ggOpen=true; showClub(true); }
   else if(act==="ggclose"){ CL.ggOpen=false; showClub(true); }
   else if(act==="kclose"){ CL.sel=null; CL.kSwap=false; CL.kOut=null; showClub(true); }
+  else if(act==="fragx"){ const key=fragExchange(S,b.dataset.id); if(key){ save(); infoBar(["🧩 フラグメント「"+FRAG_NAME[key.slice(0,key.indexOf(":"))]+" "+fragLabel(key)+"」を手に入れた"]); } showClub(true); }   // →docs/48
+  else if(act==="fragall"){ const L=fragExchangeAll(S); if(L.length){ save(); const c={}; L.forEach(k=>c[k]=(c[k]||0)+1);
+      infoBar(["🧩 フラグメントを "+L.length+"個 手に入れた"].concat(Object.keys(c).slice(0,4).map(k=>FRAG_NAME[k.slice(0,k.indexOf(":"))]+" "+fragLabel(k)+(c[k]>1?" ×"+c[k]:"")))); } showClub(true); }
+  else if(act==="frag"){ fragToggle(S,b.dataset.v); save(); showClub(true); }
+  else if(act==="fragopen"){ CL.fragOpen=!CL.fragOpen; showClub(true); }
   else if(act==="kswap"){ CL.kSwap=!CL.kSwap; CL.kOut=null; if(CL.kSwap)CL.kTo=".km-swap"; showClub(true); }
   else if(act==="koutnav"){ const q=S.sq, i=q.indexOf(CL.kOut); CL.kOut=q[(i+(+b.dataset.d)+q.length)%q.length]; CL.kFlip2=false; CL.kTo=".km-cmp"; showClub(true); }
   else if(act==="kout"){ CL.kOut=b.dataset.id; CL.kFlip2=false; CL.kTo=".km-cmp"; showClub(true); }
@@ -18724,7 +18861,7 @@ function packStep(){
     if(K.r==="L"){ SC.el.classList.add("glow-L"); setTimeout(sndFanfare,350); setTimeout(()=>sndShimmer(true),500); }
     else if(K.r==="K"){ SC.el.classList.add("glow-K"); setTimeout(()=>sndShimmer(false),350); }
     else setTimeout(()=>sndUi("ok"),300);
-    msg.innerHTML='<b class="rar r-'+rarCls(K.c.rar||K.r)+'">'+RAR_TAG[K.c.rar||K.r]+'</b>'+(K.isNew?' <b class="new">NEW</b>':'')+
+    msg.innerHTML='<b class="rar r-'+rarCls(K.c.rar||K.r)+'">'+RAR_TAG[K.c.rar||K.r]+'</b>'+(K.isNew?' <b class="new">NEW</b>':'')+(CL.S&&CL.S.fragLast?' <b class="new frg-hit">SCOUTING '+CL.S.fragLast.hit+'/'+CL.S.fragLast.of+'</b>':'')+   // フラグメントで引いたとき(→docs/48)
       '<br><span>'+nameOf(K.c)+' ・ '+clubOfCard(K.c)+'</span>';
     // 監督室へは、下の「TOUCH HERE」の周りを押したときだけ(カードをつまんで引っ張っても戻らない。→docs/14 §14.118・§14.172)
     const go=document.createElement("button"); go.className="pk-go"; go.dataset.sc="cardgo"; go.innerHTML="<small>TOUCH HERE</small>";

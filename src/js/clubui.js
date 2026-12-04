@@ -614,6 +614,36 @@ function sqDetailHtmlOld(){
     '</div>';   // 選手のコメントは HOME の選手の声へ(→docs/14 §14.81)
 }
 /** ハーフタイムの指示の登録(→docs/10 §10.8)。使える指示から3つまで。同じ特殊練習を2回すると覚える */
+/* ---- フラグメント(→docs/48) ---- */
+const FRAG_NAME={ POS:"POS", AGE:"AGE", KP:"KP", SEASON:"SEASON", NAT:"国籍", CLUB:"所属", ERA:"年代", RARE:"レア" };
+const fragRange=(v,u)=>/^-/.test(v)?"〜"+v.slice(1)+u:/-$/.test(v)?v.slice(0,-1)+u+"〜":v+u;
+function fragLabel(key){
+  const i=key.indexOf(":"), a=key.slice(0,i), v=key.slice(i+1);
+  return a==="AGE"?fragRange(v,"歳"):a==="ERA"?fragRange(v,"年"):a==="KP"?(STYLES[v]?STYLES[v].name:v):a==="NAT"?(NAT_NAME[v]||v):
+    a==="CLUB"?(TEAMS[v]?teamNameOf(TEAMS[v]):v):a==="RARE"?(RARITY[v]?RARITY[v].name:v):v;
+}
+const fragChip=(key,n,on,act)=>{ const a=key.slice(0,key.indexOf(":"));
+  return '<button class="frg a-'+a.toLowerCase()+(on?' on':'')+'" data-act="'+(act||"frag")+'" data-v="'+key+'"><i>'+FRAG_NAME[a]+'</i><b>'+fragLabel(key)+'</b>'+(n!=null?'<em>×'+n+'</em>':'')+'</button>'; };
+/** 持っているフラグメントを属性ごとに並べる */
+function fragListHtml(S,act){
+  const F=S.frag||{}, set=S.fragSet||[];
+  return FRAG_ATTRS.map(a=>{ const ks=Object.keys(F).filter(k=>k.startsWith(a+":")).sort((x,y)=>F[y]-F[x]); return ks.length?'<div class="frg-row">'+ks.map(k=>fragChip(k,F[k],set.includes(k),act)).join("")+'</div>':''; }).join("");
+}
+/** TACTICS の3つ目: SCOUTING。組める枠(リーグの格で 1〜3)と、持っているフラグメント */
+function fragSetHtml(){
+  const S=CL.S, F=S.frag||{}, set=fragFix(S), n=fragSlots(S), has=Object.keys(F).length;
+  const lock=["","1st Div","Premier"];
+  const slots='<div class="frg-slots">'+[0,1,2].map(i=>i<n?(set[i]?fragChip(set[i],F[set[i]],true):'<span class="frg-slot">EMPTY</span>'):'<span class="frg-slot lock">'+lock[i]+'</span>').join("")+'</div>';
+  const c=set.length?fragCount(S,set):null;
+  return '<section class="card frgset"><h3>SCOUTING</h3>'+slots+(c?'<p class="frg-n">全部合う <b>'+c.all+'</b>人</p>':'')+
+    (CL.fragOpen?'<div class="frg-list">'+fragListHtml(S)+'</div>'+foldBtn("fragopen",true)
+      :'<button class="btn btn-sub" data-act="fragopen"'+(has?'':' disabled')+'>フラグメントを選ぶ</button>')+'</section>';
+}
+/** MANAGER: 持っているフラグメント(任期をまたいで残る) */
+function fragMgrHtml(){
+  const S=CL.S, F=S.frag||{}, tot=Object.values(F).reduce((a,b)=>a+b,0);
+  return '<section class="card frgmgr"><h3>FRAGMENTS</h3>'+(tot?'<p class="frg-tot"><b>'+tot+'</b>個</p>'+fragListHtml(S,"none"):'<p class="dim">—</p>')+'</section>';
+}
 function htSetHtml(){
   // 監督能力と同じ形(→docs/14 §14.32): 閉じているときは登録中の指示をタイルで。「選ぶ」で使える指示を全部出す
   const S=CL.S, set=S.ht.set, av=htAvail(S);
@@ -965,6 +995,7 @@ function cardModalHtml(id,list){
         '<button class="btn btn-main hold-btn" data-hold="swap" data-id="'+CL.kOut+'"><span>長押しで入れ替える(経験が失われます)</span></button></div>';
     }
   }
+  if(!CL.kSwap&&(S.coll[id]||0)>=2)h+='<button class="btn btn-sub km-frag" data-act="fragx" data-id="'+id+'">フラグメントに交換<small>重なり '+(S.coll[id]-1)+'枚</small></button>';   // →docs/48
   return h+'</div></div>';
 }
 /** 大きなカード(→docs/14 §14.114)。表 = カード、裏 = 情報(cardBackOf)。指でぐりぐり傾き、横にはじくと裏返る */
@@ -1087,7 +1118,8 @@ function collectionHtml(){
     // 絞り込みと並べ替えを1段に。並べ替えは押すたびに切り替わる(→docs/14 第2弾)
     '<div class="cfrow"><div class="tabs t5">'+["ALL","GK","DF","MF","FW"].map(k=>'<button class="tab'+(CL.cf===k?' on':'')+'" data-act="cf" data-v="'+k+'">'+
       (k==="ALL"?"全部":k)+'</button>').join("")+'</div>'+
-    '<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"レア", no:"No.", tot:"合計" })[CL.cs||"rar"]+'</button></div>';
+    '<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"レア", no:"No.", tot:"合計" })[CL.cs||"rar"]+'</button></div>'+
+    (()=>{ const d=ids.reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0); return d?'<button class="btn btn-sub frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':''; })();   // →docs/48
   h+=list.length?'<div class="kgrid">'+list.map(id=>cardHtml(id,"s",(CL.sel===id?" on":"")+(S.sq.includes(id)?" insq":""))).join("")+'</div>'
     :'<p class="dim">このポジションのカードはまだ無い。試合のあとに1枚ずつ出る</p>';
   CL.kList=list;                               // フロート(cardModalHtml)の ‹ › で使う。フロートは監督室の外側に出す(clubHtml)
@@ -1600,7 +1632,7 @@ function oppCardModalHtml(){
 function stratStepHtml(){
   return ''+   // 戻るは見出しの右端(→docs/14 §14.148)
     // 秘書の呼びかけは秘書のブリーフィングへ(→docs/46)
-    mabHtml()+htSetHtml();   // 監督能力は閉じた状態から。ハーフタイムの指示は SQUAD から移した(→docs/14 §14.31)
+    mabHtml()+htSetHtml()+fragSetHtml();   // 3つ目は SCOUTING(フラグメント。→docs/48)。監督能力は閉じた状態から。ハーフタイムの指示は SQUAD から移した(→docs/14 §14.31)
 }
 function mabHtml(){
   const S=CL.S, set=S.mab.set, M=TUNING.mab, rm=CL.flow==="prep"&&!S.briefOff?((briefOf(S)||{}).rec||{}).mab:null;
@@ -2354,7 +2386,7 @@ function managerTabHtml(){
     '<section class="card"><h3>CAREER RECORD</h3>'+
       '<div class="rec"><div><b>'+all.w+'</b><small>勝</small></div><div><b>'+all.d+'</b><small>分</small></div><div><b>'+all.l+'</b><small>敗</small></div>'+
       '<div><b>'+S.titles.length+'</b><small>タイトル</small></div><div><b>'+payTxt(S.pay!=null?S.pay:0)+'</b><small>年俸(億)</small></div></div></section>'+
-    trophyShelfHtml()+careerHtml()+noteHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
+    trophyShelfHtml()+fragMgrHtml()+careerHtml()+noteHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
 }
 function tabbarHtml(){
   const S=CL.S;
@@ -2555,6 +2587,11 @@ function onClubClick(e){
   else if(act==="ggopen"){ CL.ggOpen=true; showClub(true); }
   else if(act==="ggclose"){ CL.ggOpen=false; showClub(true); }
   else if(act==="kclose"){ CL.sel=null; CL.kSwap=false; CL.kOut=null; showClub(true); }
+  else if(act==="fragx"){ const key=fragExchange(S,b.dataset.id); if(key){ save(); infoBar(["🧩 フラグメント「"+FRAG_NAME[key.slice(0,key.indexOf(":"))]+" "+fragLabel(key)+"」を手に入れた"]); } showClub(true); }   // →docs/48
+  else if(act==="fragall"){ const L=fragExchangeAll(S); if(L.length){ save(); const c={}; L.forEach(k=>c[k]=(c[k]||0)+1);
+      infoBar(["🧩 フラグメントを "+L.length+"個 手に入れた"].concat(Object.keys(c).slice(0,4).map(k=>FRAG_NAME[k.slice(0,k.indexOf(":"))]+" "+fragLabel(k)+(c[k]>1?" ×"+c[k]:"")))); } showClub(true); }
+  else if(act==="frag"){ fragToggle(S,b.dataset.v); save(); showClub(true); }
+  else if(act==="fragopen"){ CL.fragOpen=!CL.fragOpen; showClub(true); }
   else if(act==="kswap"){ CL.kSwap=!CL.kSwap; CL.kOut=null; if(CL.kSwap)CL.kTo=".km-swap"; showClub(true); }
   else if(act==="koutnav"){ const q=S.sq, i=q.indexOf(CL.kOut); CL.kOut=q[(i+(+b.dataset.d)+q.length)%q.length]; CL.kFlip2=false; CL.kTo=".km-cmp"; showClub(true); }
   else if(act==="kout"){ CL.kOut=b.dataset.id; CL.kFlip2=false; CL.kTo=".km-cmp"; showClub(true); }
