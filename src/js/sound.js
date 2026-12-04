@@ -135,7 +135,7 @@ function sndFlip(){
   if(!sndOk())return;
   noiseBurst(now(),0.25,0.22,"highpass",900,5000,0.8);
 }
-/** キラキラ(キラ・レジェンドのカード、覚醒) */
+/** キラキラ(ワールドクラス・レジェンドのカード、覚醒) */
 function sndShimmer(big){
   if(!sndOk())return;
   const t=now(), base=big?[1568,1976,2349,2637,3136,3951]:[1318,1760,2093,2637];

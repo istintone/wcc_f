@@ -90,7 +90,7 @@ body.th-bk{
 .kc.r-B .k-sil{fill:#e6e6e6;opacity:.55}
 .kc.r-B .k-sk{color:#d8d8d8} .kc.r-B .k-st i,.kc.r-B .k-rar{color:#a8a8a8} .kc.r-B .k-sk em{color:#9a9a9a}
 .kc.r-B .k-band{box-shadow:6px 0 0 rgba(200,200,200,.55),9px 0 0 var(--tc)}
-/* キラ(FOIL): 虹色の箔が流れる */
+/* ワールドクラス(FOIL): 虹色の箔が流れる */
 .kc.r-K{background:#f6f3ff}
 .kc.r-K .k-foil{background:linear-gradient(115deg,transparent 20%,rgba(255,120,200,.28) 32%,rgba(120,220,255,.32) 42%,
   rgba(255,240,120,.30) 52%,rgba(140,255,170,.26) 62%,transparent 75%);background-size:250% 100%;mix-blend-mode:color-dodge;
@@ -2056,7 +2056,7 @@ body.th-wr:not(.th-bk) #scene.sc-vs .touch{color:var(--t-sub);text-shadow:none}
 .pk-pull{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--f-num);font-style:italic;font-weight:800;font-size:24px;letter-spacing:.3em;margin-left:.3em;color:#fff;text-shadow:0 0 12px rgba(255,42,80,.8)}
 .pk-pull i{font-style:normal;font-size:26px;line-height:1;margin-right:.3em;animation:pullDown 1s ease-in-out infinite}
 @keyframes pullDown{0%,100%{transform:translateY(0);opacity:1}60%{transform:translateY(8px);opacity:.55}}
-/* キラ・レジェンドの予兆: パックそのものが金色に(引き出したとき。昇格のときはそこで金色に変わる) */
+/* ワールドクラス・レジェンドの予兆: パックそのものが金色に(引き出したとき。昇格のときはそこで金色に変わる) */
 .om-K .pk-top,.om-L .pk-top{background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 40%,rgba(0,0,0,.15)),
     repeating-linear-gradient(90deg,rgba(90,60,0,.25) 0 1px,rgba(255,255,255,.15) 1px 2px,transparent 2px 4px),
     repeating-linear-gradient(135deg,#c9961e 0 9px,#e6b93a 9px 11px)}
@@ -2595,7 +2595,7 @@ body.th-bk #club .tbl tr.me{background:linear-gradient(90deg,rgba(255,42,80,.24)
 #club .gg-ovr span{display:block;font-family:var(--f-num);font-style:italic;font-weight:700;font-size:var(--fs-m,13px)}
 #club .gg-ovr i{font-style:italic}
 #club .gg-ovrw .gg-leg{position:static!important;display:block;margin-top:8px;text-align:center} #club .gg-ovrw .radar{margin-bottom:4px}
-/* WORLD CLASS(キラ)の縁は LEGENDS と同じ細い二重線に(虹の太い枠は光りすぎ。→docs/14 §14.112) */
+/* WORLD CLASS(ワールドクラス)の縁は LEGENDS と同じ細い二重線に(虹の太い枠は光りすぎ。→docs/14 §14.112) */
 .kc.r-K::after{inset:2px!important;border:3px double #8a5cd6!important;border-image:none!important}
 /* メタリックの輝き(→docs/14 §14.114)。虹色の帯を明るく重ねる(color-dodge)。WORLD CLASS は虹、LEGENDS は金を強く
    一覧ではゆっくり流れ、大きく開いたカードでは指の位置(--mx・--my)に付いてくる */

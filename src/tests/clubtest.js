@@ -959,7 +959,7 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("レアスポンサーは候補にときどき出る(400回で 8〜60回)",n>=8&&n<=60,n+"回");
   const S=E.newCareer(9), cnt=sp=>{ S.biz.sp=sp; const c={ K:0, L:0 }; for(let k=0;k<4000;k++){ S.played=k; const r=E.CARDS[E.drawCard(S)].rar; if(c[r]!=null)c[r]++; } return c.K+c.L; };
   const a=cnt(null), b=cnt({ ind:"oil", rank:5, name:"x", pay:1, ms:[] });
-  check("オイルマネーと契約中は、金パック(キラ・レジェンド)がおよそ2倍出る",b>a*1.6&&b<a*2.6,a+" → "+b);
+  check("オイルマネーと契約中は、金パック(ワールドクラス・レジェンド)がおよそ2倍出る",b>a*1.6&&b<a*2.6,a+" → "+b);
   check("契約中はチームのタグ「オイルマネー」が見える",E.teamTagsView(S).some(t=>t.id==="oil"));
 }
 // COACHING NOTE(→docs/23 §23.10): 付いたタグを手帳に書き、任期をまたいで残す。全部に付き方の文がある
@@ -1182,7 +1182,7 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("RARE を組むと、そのレア度から引く",allL&&!V.frag["RARE:L"]);
   const X=E.newCareer(4805); X.grade=3; X.frag={ "POS:CB":4000 }; E.fragToggle(X,"POS:CB"); const rr={};
   for(let i=0;i<4000;i++){ X.played=i; X.term=1+Math.floor(i/100); const r=E.payout(X); const c=E.CARDS[r.id]; rr[c.rar]=(rr[c.rar]||0)+1; }
-  check("RARE を組まなければ、レア度は標準の率(白 6割・キラ 1割弱)",Math.abs(rr.W/4000-0.598)<0.04&&Math.abs((rr.K||0)/4000-0.085)<0.02,JSON.stringify(rr));
+  check("RARE を組まなければ、レア度は標準の率(白 6割・ワールドクラス 1割弱)",Math.abs(rr.W/4000-0.598)<0.04&&Math.abs((rr.K||0)/4000-0.085)<0.02,JSON.stringify(rr));
   const Y=E.newCareer(4806), WY=E.worldOf(Y); Y.frag={ "POS:CB":3 }; Y.fragSet=["POS:CB"];
   let g=0; while(!Y.termOver&&g<200){ const fx=E.nextFixture(Y,WY), m=E.fixtureMatch(Y,fx); m.home.cpu=true; const M=E.simulateMatch(m.home,m.away,m.seed,m.opts);
     E.applyResult(Y,WY,fx,{ hg:M.home.score, ag:M.away.score, pso:M.pso, layout:null, kp:null, played:m.home.xi.map(x=>x.card.id), onPitch:M.home.players.map(p=>p.id), starters:m.home.xi.map(x=>x.card.id), subs:0, kpCh:0, inj:[] }); g++;

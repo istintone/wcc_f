@@ -299,7 +299,7 @@ const TUNING={
           target:[70,80,95,110,125,140,160], targetSal:4,
           misP:[0.1,0.17,0.24,0.31,0.38,0.45,0.5], misWin:4, misLose:3 },
   // カード(→docs/06)
-  //   rate  … 払い出しのレアリティの率(白 / 黒 / キラ / レジェンド)
+  //   rate  … 払い出しのレアリティの率(白 / 黒 / ワールドクラス / レジェンド)
   //   trait … 特徴(+/−)1つぶんの能力 / lowK … 低い能力(6以下)に格が乗る割合
   //   gradeBase/gradeK … 格を能力のずれに換算する: (格 − base) × K。相手の段(段4 ≒ +0.4 / 段5 ≒ +1.1)に揃える
   // フラグメント(→docs/48): w … 交換で出る属性の重み(CLUB・NAT・ERA・RARE は出にくく)/ slots … リーグの格(2nd・1st・Premier)ごとに組める数 / season … ふつうのカードのシーズン
@@ -947,7 +947,7 @@ const TAGS={
   facTact:  { name:"戦術室施設充実",   scope:"team", kind:"gen", pol:1, derived:true, desc:"スポンサーの報酬" },
   facLounge:{ name:"ラウンジ施設充実", scope:"team", kind:"gen", pol:1, derived:true, desc:"スポンサーの報酬" },
   facMed:   { name:"メディカル施設充実", scope:"team", kind:"gen", pol:1, derived:true, desc:"スポンサーの報酬" },
-  oil:      { name:"オイルマネー",     scope:"team", kind:"gen", pol:1, derived:true, desc:"王族の投資ファンドと契約中。カードの金パック(キラ・レジェンド)が出る率 ×2" }
+  oil:      { name:"オイルマネー",     scope:"team", kind:"gen", pol:1, derived:true, desc:"王族の投資ファンドと契約中。カードの金パック(ワールドクラス・レジェンド)が出る率 ×2" }
 };
 /** スポンサーの報酬の効果 → 施設充実のタグ(オーナーの案: 報酬は施設の名前に寄せる。中身は今の報酬のまま) */
 const SP_FAC_TAG={ indExp:"facTrain", indSec:"facTrain", loungeOk:"facLounge", loungeExp:"facLounge", loungeSec:"facLounge",

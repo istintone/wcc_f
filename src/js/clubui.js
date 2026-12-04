@@ -917,7 +917,7 @@ const artSrc=(c,kind)=>{ const a=c&&typeof PACK!=="undefined"&&PACK.art&&PACK.ar
   const k=artKeyOf(c); return k&&PLAYER_ART[k+"_"+kind]||null; };
 /** カードのクラブ(エンブレムを描くため) */
 const cardTeam=c=>c.team&&TEAMS[c.team]?TEAMS[c.team]:c.id[0]==="h"?TEAMS.azr:c.id[0]==="a"?TEAMS.ros:null;
-// レアリティの呼び方(→docs/08 §8.10): 白 = REGULAR / 黒 = SPECIAL / キラ = WORLD CLASS / レジェンド = LEGENDS
+// レアリティの呼び方(→docs/08 §8.10): 白 = REGULAR / 黒 = SPECIAL / ワールドクラス = WORLD CLASS / レジェンド = LEGENDS
 const RAR_TAG={ W:"REGULAR", B:"SPECIAL", K:"WORLD CLASS", L:"LEGENDS", A:"ALL-TIME LEGENDS" };
 /** カードのシーズン(活躍した年。カテゴリの後ろに付ける。→docs/14 §14.117)。シーズンを足すときはここから */
 const CARD_SEASON="25-26";
@@ -1439,7 +1439,7 @@ function spCardHtml(o){
     '<div class="spo-h"><b>'+o.name+'</b><i>'+ind.name+'</i>'+
     '<small>1試合 '+o.pay.toFixed(2)+'億 ・ ミッションを達成するたびに報酬</small></div>'+
     '<p class="rw"><b>'+spItem(ind,o.rank)+'</b> '+spEffTxt(ind.eff,o.rank)+'(<u>'+spDur(ind,o.rank)+'試合</u>)</p>'+
-    (o.rare?'<p class="rw oil"><b>オイルマネー</b> 契約しているあいだ、カードの金パック(キラ・レジェンド)が出る率 ×'+TUNING.pack.oilK+'</p>':'')+missionsHtml(o.ms);
+    (o.rare?'<p class="rw oil"><b>オイルマネー</b> 契約しているあいだ、カードの金パック(ワールドクラス・レジェンド)が出る率 ×'+TUNING.pack.oilK+'</p>':'')+missionsHtml(o.ms);
 }
 /** 候補から選ぶ。first なら選ばないと始められない(任期の始め)、そうでなければ今の契約を続けられる */
 function spPickHtml(first){

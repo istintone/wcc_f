@@ -377,7 +377,7 @@ function packStep(){
   if(K.stage===1){
     if(SC.promote)SC.promote();                 // 昇格の前に破ったら、先に昇格させる
     K.stage=2; slot.classList.replace("st1","st2");
-    if(K.r==="K"||K.r==="L")slot.classList.add("rip-"+K.r);   // キラ・レジェンドは破れ目に閃光(→docs/14 §14.173)
+    if(K.r==="K"||K.r==="L")slot.classList.add("rip-"+K.r);   // ワールドクラス・レジェンドは破れ目に閃光(→docs/14 §14.173)
     sndTear();
     if(K.r==="L"){ SC.el.classList.add("glow-L"); setTimeout(sndFanfare,350); setTimeout(()=>sndShimmer(true),500); }
     else if(K.r==="K"){ SC.el.classList.add("glow-K"); setTimeout(()=>sndShimmer(false),350); }

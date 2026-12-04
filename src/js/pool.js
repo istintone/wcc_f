@@ -8,11 +8,11 @@
    ・登録選手は S.sq(16枚。先頭11枚が先発で、並びは陣形の枠の順)
    ========================================================================= */
 
-/** レアリティ。W 白 / B 黒 / K キラ / L レジェンド。at=この格以上でその段 */
+/** レアリティ。W 白 / B 黒 / K ワールドクラス / L レジェンド。at=この格以上でその段 */
 const RARITY={
   W:{ name:"白",         at:-9 },
   B:{ name:"黒",         at:1.6 },
-  K:{ name:"キラ",       at:2.2 },
+  K:{ name:"ワールドクラス", at:2.2 },
   L:{ name:"レジェンド", at:2.8 },
   A:{ name:"オールタイムレジェンド", at:99 }   // 格では決まらない。伝説のチームのカードだけ(→docs/43)
 };
@@ -102,7 +102,7 @@ function drawCard(S,salt){
   // salt … 同じ試合で何枚か引くとき(スポンサーの選手パック)に1枚ずつ変える
   const P=TUNING.pack, rng=mulberry32((S.seed^hashStr("pack:"+S.term+":"+S.played+(salt?":"+salt:"")))>>>0);
   let r=rng(), rar="W";
-  // オイルマネー(レアスポンサーと契約中): 金パック(キラ・レジェンド)の率を oilK 倍に。ふえたぶんは白から引く(→docs/23)
+  // オイルマネー(レアスポンサーと契約中): 金パック(ワールドクラス・レジェンド)の率を oilK 倍に。ふえたぶんは白から引く(→docs/23)
   const rate=Object.assign({},P.rate);
   if(typeof oilMoney==="function"&&oilMoney(S)){ const add=(rate.K+rate.L)*(P.oilK-1); rate.K*=P.oilK; rate.L*=P.oilK; rate.W=Math.max(0,rate.W-add); }
   for(const k of RAR_ORDER){ if(r<rate[k]){ rar=k; break; } r-=rate[k]; }
