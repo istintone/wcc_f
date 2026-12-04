@@ -125,7 +125,8 @@ function storyMatchStart(){
 /** イベントマッチが終わった(main.js の FULL TIME から) */
 function storyMatchEnd(M){
   const S=CL.S, st=CL.storyNow; CL.storyNow=null;
-  const r=st?storyResult(S,M):null; persist(S); CL.tab="home"; CL.flow=null; showClub();
+  const r=st?storyResult(S,M):null; if(r&&r.ok)storyArticle(S,r,st,M);   // STEP を越えた号の1面(→docs/50 §50.8)
+  persist(S); CL.tab="home"; CL.flow=null; showClub();
   if(!r)return;
   const nm=nameOf(CARDS[r.id]);
   setTimeout(()=>infoBar(r.ok?["📜 STEP "+(r.step+1)+" クリア: "+storyText(r.id,"post",r.step)].concat(r.frag?["🧩 固有フラグメント「選手 "+nm+"」を手に入れた"]:[])
@@ -1421,7 +1422,7 @@ function newsPick(a){
   return a.head;
 }
 /** 号の見分け(最大30号で古いものから消えるので、数ではなく任期と試合で) */
-const paperKey=a=>a?a.term+":"+a.no:"";
+const paperKey=a=>a?a.term+":"+a.no+(a.ls?":L":""):"";   // ls … レジェンドの軌跡の号(同じ試合数の号と見分ける。→docs/50)
 function newsLineHtml(){
   const S=CL.S, P=S.paper||[], a=P[P.length-1]; if(!a)return "";
   const unread=S.paperSeen!==paperKey(a), more=a.side.length-1;
@@ -2067,7 +2068,7 @@ function paperFront(a,o){
       heroArt+voto+(isM?score:'')+
       (ph?'<p class="pp-cap">'+nameOf(ph)+'</p>':'')+
     '</div>'+
-    (isM?'':'<div class="pp-res"><b>RISULTATO</b><span>'+compNm(a.comp)+(a.label?' '+compEn(a).round:'')+'</span>'+score.replace('pp-score','pp-score sm')+'</div>')+
+    (isM?'':'<div class="pp-res"><b>RISULTATO</b><span>'+(a.compTxt||compNm(a.comp))+(a.label?' '+compEn(a).round:'')+'</span>'+score.replace('pp-score','pp-score sm')+'</div>')+
     '<h1 class="pp-h1">'+a.head+'</h1><p class="pp-sub">'+a.sub+'</p>'+
     '<div class="pp-body"><p class="pp-lead"><b class="pp-drop">'+drop+'</b>'+rest+'</p>'+(a.quote?'<blockquote class="pp-q">'+a.quote+'</blockquote>':'')+'</div>'+
     paperMatchBox(a)+

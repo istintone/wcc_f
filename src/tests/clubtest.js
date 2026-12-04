@@ -1224,6 +1224,8 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("失敗すると、もう一度タイトルを取るまで挑めない",!r0.ok&&!S.story.ready&&E.storySetup(S)===null);
   E.storyOnTitle(S,"PRE",[]); const r1=E.storyResult(S,okM);
   check("MF はアシストでも課題を満たし、STEP が進む",r1.ok&&S.story.step.acm09===1);
+  { const n0=(S.paper||[]).length, art=E.storyArticle(S,r1,{ opp:st.opp },okM);
+    check("STEP を越えた号の1面は主役の話(写真は主役・リードは足跡・同じ試合数の号と見分ける)",(S.paper||[]).length===n0+1&&art.photo==="acm09"&&art.ls&&art.topic==="story"&&art.lead===E.storyText("acm09","post",0)); }
   check("課題の判定: 先に失点して逆転 / 無失点 / 2点差",E.storyCheck("comeback","x",{ home:{ score:2 }, away:{ score:1 }, events:[{ type:"shot", res:"goal", side:"A" },{ type:"shot", res:"goal", side:"H" }] })&&
     !E.storyCheck("comeback","x",{ home:{ score:2 }, away:{ score:1 }, events:[{ type:"shot", res:"goal", side:"H" },{ type:"shot", res:"goal", side:"A" }] })&&
     E.storyCheck("clean","x",{ home:{ score:1 }, away:{ score:0 }, events:[] })&&E.storyCheck("win2","x",{ home:{ score:3 }, away:{ score:1 }, events:[] }));

@@ -109,3 +109,14 @@ function storyResult(S,M){
     if(i+1>=STORY_STEPS.length){ Z.done[id]=true; const F=fragOf(S), key="NAME:"+id; F[key]=(F[key]||0)+1; frag=key; } }
   return { id, step:i, ok, frag, done:!!Z.done[id] };
 }
+/** STEP を越えた号の1面(→docs/50 §50.8)。足跡はリード、選手の思いは引用、写真は主役。試合の号と見分けるため ls を付ける */
+function storyArticle(S,r,st,M){
+  if(!r||!r.ok||typeof addArticle!=="function")return null;
+  const id=r.id, i=r.step, nm=nameOf(CARDS[id]), me=S.club?S.club.name:TEAMS.azr.name, T=TEAMS[st.opp], hg=M.home.score, ag=M.away.score;
+  const a={ no:S.played, ls:true, term:S.term, comp:"FR", compTxt:"LEGEND STORY ・ STEP "+(i+1), label:"", opp:st.opp, hg, ag, pso:null,
+    kind:r.done?"title":hg>ag?"win":hg<ag?"lose":"draw", topic:"story", tag:"LEGEND STORY ・ STEP "+(i+1)+"「"+storyText(id,"label",i)+"」",
+    head:nm+"の軌跡 ―「"+storyText(id,"label",i)+"」", sub:"MISSION クリア: "+storyMisText(id,i)+" ・ "+me+" "+hg+" - "+ag+" "+(T?teamNameOf(T):""),
+    lead:storyText(id,"post",i), quote:nm+"「"+storyText(id,"pre",i)+"」", side:r.done?["【独占】"+nm+"、伝説の軌跡を完走。その名を刻んだフラグメントが監督の手に"]:[], mvp:null, photo:id };
+  addArticle(S,a);
+  return a;
+}
