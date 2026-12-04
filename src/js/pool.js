@@ -154,10 +154,15 @@ function fragToggle(S,key){
 function fragExchange(S,id){
   const c=CARDS[id]; if(!c||!(S.coll[id]>=2))return null;
   S.fragN=(S.fragN||0)+1;
-  const rng=mulberry32((S.seed^hashStr("frag:"+S.fragN+":"+id))>>>0), v=fragVals(c), W=TUNING.frag.w;
+  S.coll[id]--;
+  return fragGrant(S,id,mulberry32((S.seed^hashStr("frag:"+S.fragN+":"+id))>>>0));
+}
+/** その選手の属性から、重みで1つ選んでフラグメントを足す(交換・RIVALS の勝ち。→docs/49) */
+function fragGrant(S,id,rng){
+  const v=fragVals(CARDS[id]), W=TUNING.frag.w;
   const ks=Object.keys(v), tot=ks.reduce((s,a)=>s+W[a],0); let r=rng()*tot, a=ks[ks.length-1];
   for(const k of ks){ if(r<W[k]){ a=k; break; } r-=W[k]; }
-  S.coll[id]--; const key=fragKey(a,v[a]), F=fragOf(S); F[key]=(F[key]||0)+1;
+  const key=fragKey(a,v[a]), F=fragOf(S); F[key]=(F[key]||0)+1;
   return key;
 }
 /** 重なりをまとめて交換(どのカードも1枚は残す)。返り値は出たキーの一覧 */

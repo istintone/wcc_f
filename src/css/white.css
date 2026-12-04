@@ -1246,3 +1246,27 @@ body.th-wl #club .frg-tot{margin:0;font-size:var(--fs-xs);color:var(--w-mute)} b
 body.th-wl #club .frg-all,body.th-wl #club .km-frag{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 0}
 body.th-wl #club .frg-all small,body.th-wl #club .km-frag small{font-family:var(--f-num);font-weight:700;opacity:.7}
 .frg-hit{background:#14214d!important;color:#fff!important}
+
+/* ---- RIVALS(→docs/49 §49.1) ---- */
+body.th-wl #club .rivals .rv-make{width:100%}
+body.th-wl #club .rv-mine{display:flex;gap:12px;align-items:center}
+body.th-wl #club .rv-qr{flex:none;width:132px;height:132px;image-rendering:pixelated;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2)}
+body.th-wl #club .rv-share{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+body.th-wl #club .rv-share b{font-size:var(--fs-m);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.th-wl #club .rv-share .btn{width:100%;min-height:36px}
+body.th-wl #club .rv-in{display:flex;gap:6px;margin-top:10px}
+body.th-wl #club .rv-in input{flex:1;min-width:0;height:38px;padding:0 10px;border:1px solid var(--w-line2);background:#fff;font-size:14px}
+body.th-wl #club .rv-in .btn{flex:none;width:72px;min-height:38px}
+body.th-wl #club .rv-err{margin:6px 0 0;font-size:var(--fs-xs);color:var(--w-red)}
+body.th-wl #club .rv-opp{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2);border-left:4px solid var(--w-red)}
+body.th-wl #club .rv-opp svg{flex:none}
+body.th-wl #club .rv-o{min-width:0}
+body.th-wl #club .rv-o b{display:block;font-size:var(--fs-l);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.th-wl #club .rv-o small{color:var(--w-mute);font-size:var(--fs-xs)}
+body.th-wl #club .rv-o p{margin:4px 0 0;display:flex;gap:10px;align-items:baseline;font-size:var(--fs-s)}
+body.th-wl #club .rv-ovr{font-family:var(--f-num);font-weight:800;font-size:var(--fs-xs);letter-spacing:.08em;color:var(--w-mute)} body.th-wl #club .rv-ovr i{font-style:italic;font-size:var(--fs-l);color:var(--w-red)}
+body.th-wl #club .rv-rec{font-family:var(--f-num);font-weight:700}
+body.th-wl #club .rv-go{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:8px}
+body.th-wl #club .rv-tbl{margin-top:10px;width:100%}
+body.th-wl #club .rv-tbl td:last-child{text-align:right;font-family:var(--f-num);font-weight:700}
+body.th-wl #club .rv-tbl i{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:1px}

@@ -1190,5 +1190,22 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   E.startNextTerm(Y,WY);
   check("フラグメントは任期をまたいで残る",Y.frag["NAT:ESP"]===7);
 }
+{ // RIVALS(→docs/49 §49.1)
+  console.log("\n■ RIVALS");
+  const S=E.newCareer(4901), W=E.worldOf(S);
+  for(let i=0;i<30&&!S.termOver;i++){ const fx=E.nextFixture(S,W), m=E.fixtureMatch(S,fx); m.home.cpu=true; const M=E.simulateMatch(m.home,m.away,m.seed,m.opts);
+    E.applyResult(S,W,fx,{ hg:M.home.score, ag:M.away.score, pso:M.pso, layout:null, kp:null, played:m.home.xi.map(x=>x.card.id), onPitch:M.home.players.map(p=>p.id), starters:m.home.xi.map(x=>x.card.id), subs:0, kpCh:0, inj:[] }); }
+  const code=E.rvEncode(S), R=E.rvDecode("https://example/#rival="+code), me=E.playerDef(S,{ kind:"friendly" }), d=E.rvDef(R);
+  const same=me.xi.every((s,i)=>s.card.id===d.xi[i].card.id&&E.STATS.every(k=>Math.round(s.card[k])===d.xi[i].card[k])&&Math.abs(s.h-d.xi[i].h)<0.006&&Math.abs(s.x-d.xi[i].x)<0.6)&&me.bench.every((c,i)=>c.id===d.bench[i].id);
+  check("コードから、先発11人・控え・能力・位置が元どおりに戻る(URL ごとでも読める)",!R.err&&same,"コード "+code.length+"文字");
+  check("連携・成長グラフ・KP・監督の名前も戻る",JSON.stringify(me.links.map(l=>l[2]).sort())===JSON.stringify(R.links.map(l=>l[2]).sort())&&["O","D","R","C","S","P"].every(a=>Math.abs((me.graph[a]||0)-R.graph[a])<0.51)&&R.kp===me.kp);
+  let gd=0; const N=120; for(let i=0;i<N;i++){ const M=E.simulateMatch(Object.assign(E.playerDef(S,{ kind:"friendly" }),{ cpu:true }),E.rvDef(R),7000+i); gd+=M.home.score-M.away.score; }
+  check("組み直した相手は元のチームと互角(同じチームどうしの得失点差が ±0.35 以内)",Math.abs(gd/N)<0.35,(gd/N).toFixed(2));
+  check("壊れたコード・別の版のコードは読まない",!!E.rvDecode("zzzz").err&&!!E.rvDecode("").err&&!!E.rvDecode(code.slice(0,20)).err);
+  const T=E.newCareer(4902); T.frag={};
+  const r1=E.rvResult(T,R,2,0,null,"2026-12-04"), r2=E.rvResult(T,R,1,0,null,"2026-12-04"), r3=E.rvResult(T,R,0,1,null,"2026-12-04"), r4=E.rvResult(T,R,1,1,[4,3],"2026-12-05");
+  const x=T.rv.rec[E.rvKey(R)];
+  check("戦績は相手ごと。勝ったら1日1回だけフラグメント(相手の選手の属性)",!!r1.frag&&!r2.frag&&!r3.frag&&!!r4.frag&&x.w===3&&x.l===1&&Object.values(T.frag).reduce((a,b)=>a+b,0)===2);
+}
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);

@@ -47,7 +47,56 @@ function initCareer(seed){
   persist(S);
   // iPhone はしばらく開かないとサイトのデータを消すことがある。消さないよう頼む(断られても動く)
   try{ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); }catch(e){}
+  rvHashCheck();
   showClub();
+}
+/* ---- RIVALS(→docs/49 §49.1): 画面の側 ---- */
+/** URL の #rival= で開かれたら、MANAGER の RIVALS に相手を読んでおく */
+function rvHashCheck(){
+  try{ const h=location.hash||""; if(!/rival=/.test(h))return;
+    const R=rvDecode(h); history.replaceState(null,"",location.pathname+location.search);
+    if(!CL.S||!CL.S.mgr)return;
+    CL.tab="mgr"; CL.flow=null; CL.rvIn=R.err?null:R; CL.rvErr=R.err||null; CL.rvTo=true;
+  }catch(e){}
+}
+const rvUrl=code=>location.origin+location.pathname+"#rival="+code;
+const rvToday=()=>{ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+function rvQr(url){
+  try{ const q=qrcode(0,"M"); q.addData(url); q.make(); return '<img class="rv-qr" src="'+q.createDataURL(4,2)+'" alt="QR">'; }catch(e){ return ''; }
+}
+const RV_ERR={ ver:"版が違うコードです。送る側と受ける側で、同じ最新版を開いてください", card:"知らないカードが入っています。同じ最新版を開いてください", bad:"コードを読めませんでした", empty:"コードを入れてください" };
+function rvHtml(){
+  const S=CL.S, Z=S.rv||{ rec:{} }, R=CL.rvIn;
+  let h='<section class="card rivals"><h3>RIVALS</h3>';
+  h+=CL.rvCode?'<div class="rv-mine">'+rvQr(rvUrl(CL.rvCode))+'<div class="rv-share"><b>'+embEsc(myTeam(S).name)+'</b>'+
+      '<button class="btn btn-main" data-act="rvcopy">URL をコピー</button>'+(navigator.share?'<button class="btn btn-sub" data-act="rvshare">送る</button>':'')+
+      '<button class="btn btn-sub" data-act="rvmake">作り直す</button></div></div>'
+    :'<button class="btn btn-main rv-make" data-act="rvmake">自分のチームコードを作る</button>';
+  h+='<div class="rv-in"><input data-f="rvcode" value="'+embEsc((CL.draft&&CL.draft.rvcode)||"")+'" placeholder="相手のコード・URL" autocomplete="off"><button class="btn btn-sub" data-act="rvload">読む</button></div>';
+  if(CL.rvErr)h+='<p class="rv-err">'+RV_ERR[CL.rvErr]+'</p>';
+  if(R){ const kp=R.kp&&CARDS[R.kp], x=Z.rec[rvKey(R)], tt=R.title&&titleOf(R.title);
+    h+='<div class="rv-opp">'+embSvg("rv",R.name,52,{ color:R.color, design:R.emblem, text:R.short })+
+      '<div class="rv-o"><b>'+embEsc(R.name)+'</b><small>'+(R.mgr?embEsc(R.mgr)+' 監督':'')+(tt?' ・ '+tt.name:'')+'</small>'+
+      '<p><span class="rv-ovr">OVR <i>'+rvOvr(R).toFixed(1)+'</i></span>'+(kp?'<span class="rv-kp">KP '+nameOf(kp)+'</span>':'')+'</p>'+
+      (x?'<p class="rv-rec">'+x.w+'勝 '+x.d+'分 '+x.l+'敗</p>':'')+'</div></div>'+
+      '<div class="rv-go"><button class="btn btn-sub" data-act="rvx">やめる</button><button class="btn btn-main" data-act="rvgo">KICK OFF</button></div>'; }
+  const L=Object.values(Z.rec).sort((a,b)=>String(b.last||"").localeCompare(String(a.last||""))).slice(0,8);
+  if(L.length)h+='<table class="tbl rv-tbl">'+L.map(x=>'<tr><td><i style="background:'+x.color+'"></i>'+embEsc(x.name)+'</td><td>'+x.w+'-'+x.d+'-'+x.l+'</td></tr>').join("")+'</table>';
+  return h+'</section>';
+}
+function rvMatchStart(){
+  const S=CL.S, R=CL.rvIn; if(!R)return;
+  const home=playerDef(S,{ kind:"friendly", opp:null }), away=rvDef(R), seed=(S.seed^hashStr("rv:"+R.code+":"+Date.now()))>>>0;
+  CL.rvNow=R; sceneHide(); hideClub();
+  newMatch(home,away,seed,{},{ title:"RIVALS", en:{ name:"RIVALS", round:R.name }, rv:true, career:false });
+}
+/** 試合が終わった(main.js の FULL TIME から)。戦績を残し、勝てば1日1回フラグメント */
+function rvMatchEnd(M){
+  const S=CL.S, R=CL.rvNow; CL.rvNow=null; if(!R){ showClub(); return; }
+  const r=rvResult(S,R,M.home.score,M.away.score,M.pso,rvToday()); persist(S);
+  CL.tab="mgr"; CL.flow=null; CL.rvTo=true; showClub();
+  setTimeout(()=>infoBar([(r.win?"🏆 RIVALS で "+R.name+" に勝利":r.lose?"RIVALS で "+R.name+" に敗戦":"RIVALS で "+R.name+" と引き分け")]
+    .concat(r.frag?["🧩 フラグメント「"+FRAG_NAME[r.frag.slice(0,r.frag.indexOf(":"))]+" "+fragLabel(r.frag)+"」を手に入れた"]:[])),300);
 }
 /** 保存する。失敗したら秘書が知らせる */
 function persist(S){
@@ -67,6 +116,7 @@ function showClub(keepScroll){
   const main=el.querySelector(".cl-main");
   if(main)main.scrollTop=keepScroll?y:0;
   const kb2=el.querySelector(".kmod-box");
+  if(CL.rvTo){ CL.rvTo=false; const t=el.querySelector(".rivals"); if(t)setTimeout(()=>t.scrollIntoView({ block:"start" }),30); }   // RIVALS へ(→docs/49)
   if(kb2){ kb2.scrollTop=keepScroll?ky:0; if(CL.kTo){ const t=kb2.querySelector(CL.kTo); if(t)kb2.scrollTop=t.offsetTop-8; CL.kTo=null; } }
   const pitch=document.getElementById("sqPitch");
   if(pitch)sqBind(pitch);
@@ -2386,7 +2436,7 @@ function managerTabHtml(){
     '<section class="card"><h3>CAREER RECORD</h3>'+
       '<div class="rec"><div><b>'+all.w+'</b><small>勝</small></div><div><b>'+all.d+'</b><small>分</small></div><div><b>'+all.l+'</b><small>敗</small></div>'+
       '<div><b>'+S.titles.length+'</b><small>タイトル</small></div><div><b>'+payTxt(S.pay!=null?S.pay:0)+'</b><small>年俸(億)</small></div></div></section>'+
-    trophyShelfHtml()+fragMgrHtml()+careerHtml()+noteHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
+    rvHtml()+trophyShelfHtml()+fragMgrHtml()+careerHtml()+noteHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
 }
 function tabbarHtml(){
   const S=CL.S;
@@ -2587,6 +2637,12 @@ function onClubClick(e){
   else if(act==="ggopen"){ CL.ggOpen=true; showClub(true); }
   else if(act==="ggclose"){ CL.ggOpen=false; showClub(true); }
   else if(act==="kclose"){ CL.sel=null; CL.kSwap=false; CL.kOut=null; showClub(true); }
+  else if(act==="rvmake"){ CL.rvCode=rvEncode(S); showClub(true); }   // RIVALS(→docs/49)
+  else if(act==="rvcopy"){ const u=rvUrl(CL.rvCode||rvEncode(S)); try{ navigator.clipboard.writeText(u).then(()=>infoBar(["URL をコピーした"]),()=>infoBar(["コピーできなかった"])); }catch(e){ infoBar(["コピーできなかった"]); } }
+  else if(act==="rvshare"){ try{ navigator.share({ title:"RIVALS", text:myTeam(S).name+" と対戦しよう", url:rvUrl(CL.rvCode||rvEncode(S)) }).catch(()=>{}); }catch(e){} }
+  else if(act==="rvload"){ const R=rvDecode((CL.draft&&CL.draft.rvcode)||""); CL.rvIn=R.err?null:R; CL.rvErr=R.err||null; showClub(true); }
+  else if(act==="rvx"){ CL.rvIn=null; CL.rvErr=null; if(CL.draft)CL.draft.rvcode=""; showClub(true); }
+  else if(act==="rvgo"){ rvMatchStart(); }
   else if(act==="fragx"){ const key=fragExchange(S,b.dataset.id); if(key){ save(); infoBar(["🧩 フラグメント「"+FRAG_NAME[key.slice(0,key.indexOf(":"))]+" "+fragLabel(key)+"」を手に入れた"]); } showClub(true); }   // →docs/48
   else if(act==="fragall"){ const L=fragExchangeAll(S); if(L.length){ save(); const c={}; L.forEach(k=>c[k]=(c[k]||0)+1);
       infoBar(["🧩 フラグメントを "+L.length+"個 手に入れた"].concat(Object.keys(c).slice(0,4).map(k=>FRAG_NAME[k.slice(0,k.indexOf(":"))]+" "+fragLabel(k)+(c[k]>1?" ×"+c[k]:"")))); } showClub(true); }
