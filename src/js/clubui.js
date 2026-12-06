@@ -111,10 +111,13 @@ function storyTileHtml(){
 /** MANAGER: 主役の一覧(会っていない選手は伏せる) */
 function storyMgrHtml(){
   const S=CL.S, Z=S.story||{ step:{}, done:{} };
-  return '<section class="card story-mgr"><h3>LEGACY</h3><div class="st-list">'+STORY_HEROES.map(h=>{ const c=CARDS[h.id]; if(!c)return '';
-    const n=Z.step[h.id]||0, met=n>0||Z.hero===h.id||Z.done[h.id], a=met?artSrc(c,"stand"):null;
+  // 会った主役は行で、会っていない主役は小さな升目にまとめる(→docs/51 A1)
+  const hs=STORY_HEROES.filter(h=>CARDS[h.id]), met=h=>(Z.step[h.id]||0)>0||Z.hero===h.id||Z.done[h.id];
+  const rows=hs.filter(met).map(h=>{ const c=CARDS[h.id], a=artSrc(c,"stand");
     return '<div class="st-row'+(Z.done[h.id]?' done':'')+'">'+(a?'<i class="st-pl sm"><img src="'+a+'" alt=""></i>':'<i class="st-pl sm unk">?</i>')+
-      '<div><b>'+(met?nameOf(c):'？？？')+'</b><small>'+c.team+' '+(c.season||'')+'</small></div>'+storyDots(h.id,S)+'</div>'; }).join("")+'</div></section>';
+      '<div><b>'+nameOf(c)+'</b><small>'+c.team+' '+(c.season||'')+'</small></div>'+storyDots(h.id,S)+'</div>'; }).join("");
+  const unk=hs.filter(h=>!met(h)).map(h=>{ const c=CARDS[h.id]; return '<div class="st-unk"><i>?</i><small>'+c.team+' '+(c.season||'')+'</small></div>'; }).join("");
+  return '<section class="card story-mgr"><h3>LEGACY</h3>'+(rows?'<div class="st-list">'+rows+'</div>':'')+(unk?'<div class="st-grid">'+unk+'</div>':'')+'</section>';
 }
 function storyMatchStart(){
   const S=CL.S, st=storySetup(S); if(!st)return;
@@ -735,12 +738,17 @@ function fragSetHtml(){
   const c=set.length?fragCount(S,set):null;
   return '<section class="card frgset"><h3>SCOUTING</h3>'+slots+(c?'<p class="frg-n">全部合う <b>'+c.all+'</b>人</p>':'')+
     (CL.fragOpen?'<div class="frg-list">'+fragListHtml(S)+'</div>'+foldBtn("fragopen",true)
-      :'<button class="btn btn-sub" data-act="fragopen"'+(has?'':' disabled')+'>フラグメントを選ぶ</button>')+'</section>';
+      :has?'<button class="btn btn-sub" data-act="fragopen">フラグメントを選ぶ</button>':(fragAllBtn(S)||'<button class="btn btn-sub" disabled>フラグメントを選ぶ</button>'))+'</section>';
+}
+/** 重なりをまとめて交換するボタン(重なりがあるときだけ。→docs/48・docs/51 A2) */
+function fragAllBtn(S){
+  const d=Object.keys(S.coll||{}).reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0);
+  return d?'<button class="btn btn-sub frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':'';
 }
 /** MANAGER: 持っているフラグメント(任期をまたいで残る) */
 function fragMgrHtml(){
   const S=CL.S, F=S.frag||{}, tot=Object.values(F).reduce((a,b)=>a+b,0);
-  return '<section class="card frgmgr"><h3>FRAGMENTS</h3>'+(tot?'<p class="frg-tot"><b>'+tot+'</b>個</p>'+fragListHtml(S,"none"):'<p class="dim">—</p>')+'</section>';
+  return '<section class="card frgmgr"><h3>FRAGMENTS</h3>'+(tot?'<p class="frg-tot"><b>'+tot+'</b>個</p>'+fragListHtml(S,"none"):(fragAllBtn(S)||'<p class="dim">—</p>'))+'</section>';
 }
 function htSetHtml(){
   // 監督能力と同じ形(→docs/14 §14.32): 閉じているときは登録中の指示をタイルで。「選ぶ」で使える指示を全部出す
@@ -1345,7 +1353,7 @@ function nxFutPanel(r){
 
     '<div class="nx-vs"><div class="me">'+emblemSvg(myTeam(CL.S),46)+'<b>'+myTeam(CL.S).short+'</b></div><span class="vs">VS</span>'+
       '<div class="op">'+(t?emblemSvg(Object.assign({ id:r.opp },t),46)+'<b>'+t.short+'</b>':'<i class="ms-q">?</i><b>—</b>')+'</div></div>'+
-    '<p class="nx-opp">'+(t?teamNameOf(t)+' <span>'+"★".repeat(tierOf(r.opp))+'</span>':(r.cup?"開催予定："+(TROPHY_SHORT[r.cup]||compNm(r.cup)):r.note||'相手は当日に決まる'))+'</p>'+
+    '<p class="nx-opp">'+(t?teamNameOf(t)+' <span>'+"★".repeat(tierOf(r.opp))+'</span>':(r.cup?"開催予定："+(TROPHY_SHORT[r.cup]||compNm(r.cup)):(r.slot?(TROPHY_SHORT[r.slot]||compNm(r.slot))+" の枠":r.note)||'相手は当日に決まる'))+'</p>'+
     '<p class="nx-meta">'+(r.comp==="FR"?'FRIENDLY':(r.home?'HOME':'AWAY'))+'</p></section>';
 }
 /** パネルを回す仕組み: 次の試合を真ん中に置き、回すと傾ける。to(i, fn) … i 番目まで回して fn */
@@ -2329,7 +2337,7 @@ function schedRowHtml(r){
   // 進行表: 番号 | 大会と段 | H/A | 相手 | 結果(勝敗の印 + スコア)。行の高さはそろえる(注記は1行で切る)
   const T=r.opp&&TEAMS[r.opp], g=r.comp==="FR"?"":COMPS[r.comp].grade;
   const opp=T?'<span class="sd-opp oppv" data-act="oppview" data-id="'+r.opp+'">'+emblemSvg(Object.assign({ id:r.opp },T),18)+'<b>'+teamNameOf(T)+'</b></span>'
-    :'<span class="sd-opp none">'+(r.cup?"開催予定："+(TROPHY_SHORT[r.cup]||compNm(r.cup)):r.note||"相手は当日に決まる")+'</span>';   // 注記は短く(→docs/47 A3)
+    :'<span class="sd-opp none">'+(r.cup?"開催予定："+(TROPHY_SHORT[r.cup]||compNm(r.cup)):(r.slot?(TROPHY_SHORT[r.slot]||compNm(r.slot))+" の枠":r.note)||"相手は当日に決まる")+'</span>';   // 注記は短く(→docs/47 A3)
   const res=r.res?'<b class="sd-res '+r.res+'">'+r.res+'</b><span class="sd-sc">'+r.sc+'</span>'+(r.pk?'<small class="sd-pk">'+r.pk+'</small>':'')
     :r.next?'<b class="sd-res nx">NEXT</b>':(r.ifWin?'<i class="sd-if">勝ち進めば</i>':'<i class="sd-if">—</i>');
   return '<li class="sd-row'+(r.res?' past':'')+(r.next?' next':'')+(r.comp==="FR"?' fr':'')+'"><i class="sd-no">'+r.no+'</i>'+
