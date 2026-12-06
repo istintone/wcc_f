@@ -642,7 +642,7 @@ function sqDetailHtml(){
   // 能力の行(→docs/14 §14.206): 土台はカードの値、伸びは育成と覚醒で上がった分(g.up)。知らせの「+2」とそろう
   const upOf=k=>g?Math.min(g.up[k]||0,STAT_MAX-c[k]):0;
   const stRow=k=>{ const b=c[k], d=upOf(k);
-    return '<tr><th>'+STAT_LABEL[k]+'</th><td class="bar"><u style="width:'+(b/STAT_MAX*100).toFixed(0)+'%"></u>'+(d>0.05?'<u class="gr" style="left:'+(b/STAT_MAX*100).toFixed(1)+'%;width:'+(d/STAT_MAX*100).toFixed(1)+'%"></u>':'')+'</td>'+
+    return '<tr><th>'+STAT_LABEL[k]+'</th><td class="bar"><u style="width:'+(b/STAT_MAX*100).toFixed(0)+'%"></u>'+(d>0.05?'<u class="upb" style="left:'+(b/STAT_MAX*100).toFixed(1)+'%;width:'+(d/STAT_MAX*100).toFixed(1)+'%"></u>':'')+'</td>'+
       '<td class="v">'+b.toFixed(1)+(d>0.05?'<em>+'+d.toFixed(1)+'</em>':'')+'</td></tr>'; };
   const ps=S.persSeen&&S.persSeen[id], an=S.aniSeen&&S.aniSeen[id]&&aniTxt(c);
   return '<article class="srep pr">'+
