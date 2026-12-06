@@ -3258,9 +3258,9 @@ body[class] #club .pr-box .km-head{background:#1a1a1a!important;color:#fff!impor
 #club .srep.pr .pr-team .st5{color:#b8892c;letter-spacing:.04em}
 #club .srep.pr .pr-team .sgn{font-size:var(--fs-xs,10.5px);font-weight:900;color:#c8102e}
 #club .srep.pr .pr-act{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:10px}
-#club .srep.pr .pr-card{grid-template-columns:64px 70px 1fr!important;gap:8px!important}
-#club .srep.pr .pr-front .kc{width:64px}
-#club .srep.pr .pr-map svg{max-width:70px}
+#club .srep.pr .pr-card{grid-template-columns:96px 96px 1fr!important;gap:8px!important;align-items:center!important}   /* カードと適性の図は表の高さいっぱいに、表は右に詰める */
+#club .srep.pr .pr-front .kc{width:96px}
+#club .srep.pr .pr-map svg{max-width:96px}
 #club .srep.pr .pr-map small{font-size:var(--fs-xs,10.5px);text-align:center}
 #club .srep.pr .pr-st{margin:0;font-size:var(--fs-xs,10.5px)}
 #club .srep.pr .pr-st th{width:28px;font-size:var(--fs-xs,10.5px)}
