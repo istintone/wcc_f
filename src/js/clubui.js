@@ -719,12 +719,12 @@ function sqDetailHtmlOld(){
 const FRAG_NAME={ NAME:"選手", POS:"POS", AGE:"AGE", KP:"KP", SEASON:"SEASON", NAT:"国籍", CLUB:"所属", ERA:"年代", RARE:"レア" };
 const fragRange=(v,u)=>/^-/.test(v)?"〜"+v.slice(1)+u:/-$/.test(v)?v.slice(0,-1)+u+"〜":v+u;
 function fragLabel(key){
-  const i=key.indexOf(":"), a=key.slice(0,i), v=key.slice(i+1);
+  const [a,v]=fragSplit(key);
   return a==="NAME"?(CARDS[v]?nameOf(CARDS[v]):v):a==="AGE"?fragRange(v,"歳"):a==="ERA"?fragRange(v,"年"):a==="KP"?(STYLES[v]?STYLES[v].name:v):a==="NAT"?(NAT_NAME[v]||v):
     a==="CLUB"?(TEAMS[v]?teamNameOf(TEAMS[v]):v):a==="RARE"?(RARITY[v]?RARITY[v].name:v):v;
 }
-const fragChip=(key,n,on,act)=>{ const a=key.slice(0,key.indexOf(":"));
-  return '<button class="frg a-'+a.toLowerCase()+(on?' on':'')+'" data-act="'+(act||"frag")+'" data-v="'+key+'"><i>'+FRAG_NAME[a]+'</i><b>'+fragLabel(key)+'</b>'+(n!=null?'<em>×'+n+'</em>':'')+'</button>'; };
+const fragChip=(key,n,on,act)=>{ const [a,,g]=fragSplit(key);   // グレードは札の色(→docs/51 §51.8)
+  return '<button class="frg a-'+a.toLowerCase()+(a!=="RARE"&&a!=="NAME"&&g!=="W"?' g-'+g:'')+(on?' on':'')+'" data-act="'+(act||"frag")+'" data-v="'+key+'"><i>'+FRAG_NAME[a]+'</i><b>'+fragLabel(key)+'</b>'+(n!=null?'<em>×'+n+'</em>':'')+'</button>'; };
 /** 持っているフラグメントを属性ごとに並べる */
 function fragListHtml(S,act){
   const F=S.frag||{}, set=S.fragSet||[];

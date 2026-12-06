@@ -1161,10 +1161,12 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   S.coll[k]=1;
   check("重なりの無いカードは交換できない",E.fragExchange(S,k)===null&&S.coll[k]===1);
   S.coll[k]=2001; const cnt={}; for(let i=0;i<2000;i++){ const key=E.fragExchange(S,k); const a=key.split(":")[0]; cnt[a]=(cnt[a]||0)+1; }
-  const v=E.fragVals(E.CARDS[k]), tot=Object.keys(v).reduce((x,a)=>x+F.w[a],0);
-  const off=Object.keys(v).every(a=>Math.abs((cnt[a]||0)/2000-F.w[a]/tot)<0.03);
-  check("交換1回でカードが1枚減り、属性は重みどおりに出る(RARE は 2% ほど)",S.coll[k]===1&&off,JSON.stringify(cnt));
-  check("どのキーも、そのカードの属性の値",Object.keys(S.frag).every(key=>{ const i=key.indexOf(":"); return String(v[key.slice(0,i)])===key.slice(i+1); }));
+  const v=E.fragVals(E.CARDS[k]), FW=Object.assign({},F.w,{ RARE:F.rareW.K }), tot=Object.keys(v).reduce((x,a)=>x+FW[a],0);
+  const off=Object.keys(v).every(a=>Math.abs((cnt[a]||0)/2000-FW[a]/tot)<0.03);
+  check("交換1回でカードが1枚減り、属性は重みどおりに出る(ワールドクラスの RARE は 6% ほど)",S.coll[k]===1&&off,JSON.stringify(cnt));
+  check("どのキーも、そのカードの属性の値。グレードはそのカードのレア度(→docs/51 §51.8)",Object.keys(S.frag).every(key=>{ const [a,x,g]=E.fragSplit(key); return String(v[a])===x&&g==="K"&&(a==="RARE"||/@K$/.test(key)); }));
+  const S2=E.newCareer(4807); S2.coll[w]=2; const kw=E.fragExchange(S2,w);
+  check("白のカードのフラグメントはグレードの印が付かない(古いセーブのキーと同じ形)",!/@/.test(kw)&&E.fragSplit(kw)[2]==="W");
   check("白のカードからは RARE が出ない",!("RARE" in E.fragVals(E.CARDS[w])));
   const T=E.newCareer(4802); T.coll[k]=4; T.coll[w]=3; const got=E.fragExchangeAll(T);
   check("まとめて交換は、どのカードも1枚残す",got.length===5&&T.coll[k]===1&&T.coll[w]===1);
@@ -1189,6 +1191,10 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
     if(g===1)check("試合のあとの払い出しでも使う(3 → 2)",Y.frag["POS:CB"]===2); if(g===5)Y.frag["NAT:ESP"]=7; }
   E.startNextTerm(Y,WY);
   check("フラグメントは任期をまたいで残る",Y.frag["NAT:ESP"]===7);
+  check("グレードの倍率: 白 ×1・ワールドクラス3つ ×2.5・RARE は数えない",E.fragGradeK(["POS:CB"])===1&&Math.abs(E.fragGradeK(["POS:CB@K","AGE:20-24@K","KP:x@K"])-2.5)<1e-9&&E.fragGradeK(["RARE:L","POS:CB@B"])===1.15);
+  const Z=E.newCareer(4808); Z.grade=3; Z.frag={ "POS:CB@K":3000, "AGE:20-24@K":3000, "ERA:2000-@K":3000 }; ["POS:CB@K","AGE:20-24@K","ERA:2000-@K"].forEach(x=>E.fragToggle(Z,x)); const rz={};
+  for(let i=0;i<3000;i++){ Z.played=i; Z.term=1+Math.floor(i/100); const r=E.payout(Z); const c=E.CARDS[r.id]; rz[c.rar]=(rz[c.rar]||0)+1; }
+  check("ワールドクラスのグレードを3つ組むと、ワールドクラス以上の率が 2.5倍(白から引く)",Math.abs((rz.K||0)/3000-0.085*2.5)<0.025&&Math.abs((rz.B||0)/3000-0.30)<0.03,JSON.stringify(rz));
 }
 { // RIVALS(→docs/49 §49.1)
   console.log("\n■ RIVALS");

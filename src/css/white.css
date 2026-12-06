@@ -1237,6 +1237,13 @@ body.th-wl #club .frg.on i,body.th-wl #club .frg.on em{color:rgba(255,255,255,.8
 /* 出にくい属性(所属・国籍・年代・レア)は金の縁で */
 body.th-wl #club .frg:is(.a-club,.a-nat,.a-era,.a-rare):not(.on){box-shadow:inset 0 0 0 1.5px var(--w-gold)}
 body.th-wl #club .frg-slots .frg{width:100%}
+/* グレード(交換したカードのレア度。→docs/51 §51.8): 黒・ワールドクラス・レジェンド・オールタイムレジェンドの地。組んだ(赤)ときは左の帯 */
+body.th-wl #club .frg.g-B:not(.on){background:#16171b;color:#fff} body.th-wl #club .frg.g-B:not(.on) i{color:#9a9ca3}
+body.th-wl #club .frg.g-K:not(.on){background:linear-gradient(120deg,#f6dc8c,#d4a52c);color:#1a1200} body.th-wl #club .frg.g-K:not(.on) i{color:#6b4e0c}
+body.th-wl #club .frg.g-L:not(.on){background:repeating-linear-gradient(135deg,#f3dc95 0 2px,#e2bf62 2px 4px),#e2bf62;color:#2a1d02} body.th-wl #club .frg.g-L:not(.on) i{color:#7d5a14}
+body.th-wl #club .frg.g-A:not(.on){background:#121212;color:#f3dc95;box-shadow:inset 0 0 0 1.5px var(--w-gold)} body.th-wl #club .frg.g-A:not(.on) i{color:#c9971f}
+body.th-wl #club .frg.on.g-B{box-shadow:inset 5px 0 0 #16171b} body.th-wl #club .frg.on.g-K{box-shadow:inset 5px 0 0 #f0cf75}
+body.th-wl #club .frg.on.g-L{box-shadow:inset 5px 0 0 #e2bf62} body.th-wl #club .frg.on.g-A{box-shadow:inset 5px 0 0 #121212}
 body.th-wl #club .frg-n{margin:0 0 8px;text-align:right;font-size:var(--fs-xs);color:var(--w-mute)} body.th-wl #club .frg-n b{font-family:var(--f-num);font-size:var(--fs-m);color:var(--w-ink)}
 body.th-wl #club .frg-list,body.th-wl #club .frgmgr{display:flex;flex-direction:column;gap:6px}
 body.th-wl #club .frg-row{display:flex;flex-wrap:wrap;gap:5px}

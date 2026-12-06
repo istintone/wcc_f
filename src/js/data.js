@@ -284,7 +284,7 @@ const TUNING={
   //   mis … クラブの目標(CLUB MISSION)は評価ではなく年俸に直接: 達成で × (1 + up0 ÷ (1 + (pay / upS)^e))、未達で × (1 − dn0 × (1 + (pay / dnS)^e))。own … オーナーの指令1つはその割合の何倍か(→docs/28 §28.10)
   //   rankAt … 監督ランク(1〜5)に要る今の年俸(億)
   term:{ follow:3, bondMin:6, pay0:0.3, payMin:0.3, req:[0.12,0.28,8], up:[1.1,14,1.15], dn:[0.35,90,2.2], bump:1.0,
-    w:{ title:0.25, win:0.12, winRef:0.65 }, mis:{ up0:0.12, upS:25, dn0:0.10, dnS:90, e:1.5, own:0.4 }, cup:{ E:0.02, D:0.03, C:0.05, B:0.07, A:0.10, S:0.14 }, lg:[0,0.04,0.07,0.12], cupMax:0.35,
+    w:{ title:0.10, win:0.12, winRef:0.65 }, mis:{ up0:0.12, upS:25, dn0:0.10, dnS:90, e:1.5, own:0.4 }, cup:{ E:0.02, D:0.03, C:0.05, B:0.07, A:0.10, S:0.14 }, lg:[0,0.04,0.07,0.12], cupMax:0.35,
     rankAt:[5,15,35,70] },
   // クラブオファー(→docs/16)。size … 規模ごとの1部での幅(fans・money は部で divK 倍)・成長グラフの初めの幅・スタジアムの段・施設の段
   //   lean … 地域の得意な軸に足す / spread … 監督の格からの差が 0・±1 になる率(残りが ±2)
@@ -296,17 +296,17 @@ const TUNING={
                  big: { fans:[18000,26000], money:[30,60],  graph:[20,35], stad:2, fac:1 },
                  mega:{ fans:[32000,45000], money:[60,100], graph:[35,50], stad:3, fac:1 } },
           divK:[1,0.7,0.5], lean:15, spread:[0.6,0.32], rareP:0.05, rareSal:0.003, rareMax:0.25, oilMoney:100,
-          target:[49,56,67,77,88,98,112], targetSal:4,
+          target:[35,40,48,55,63,70,80], targetSal:4,
           misP:[0.1,0.17,0.24,0.31,0.38,0.45,0.5], misWin:4, misLose:3 },
   // カード(→docs/06)
   //   rate  … 払い出しのレアリティの率(白 / 黒 / ワールドクラス / レジェンド)
   //   trait … 特徴(+/−)1つぶんの能力 / lowK … 低い能力(6以下)に格が乗る割合
   //   gradeBase/gradeK … 格を能力のずれに換算する: (格 − base) × K。相手の段(段4 ≒ +0.4 / 段5 ≒ +1.1)に揃える
-  // フラグメント(→docs/48): w … 交換で出る属性の重み(CLUB・NAT・ERA・RARE は出にくく)/ slots … リーグの格(2nd・1st・Premier)ごとに組める数 / season … ふつうのカードのシーズン
+  // フラグメント(→docs/48): w … 交換で出る属性の重み(CLUB・NAT・ERA は出にくく)/ rareW … RARE の重み(交換したカードのレア度ごと)/ gradeK … グレードごとのレアの率の上乗せ(→docs/51 §51.8)/ slots … リーグの格(2nd・1st・Premier)ごとに組める数 / season … ふつうのカードのシーズン
   // RIVALS(→docs/49 §49.1): pers … 相手の監督の称号ごとの、試合で操作する監督の性格(→docs/13)
   rivals:{ pers:{ legend:"steady", emperor:"stubborn", master:"careful", magic:"quick", heir:"steady", assassin:"attack", factory:"steady",
     tactician:"careful", fickle:"quick", fighter:"attack", native:"steady", wander:"quick", rookie:"steady" } },
-  frag:{ w:{ POS:24, AGE:20, KP:20, SEASON:12, NAT:10, CLUB:8, ERA:4, RARE:2 }, slots:[1,2,3], season:"25-26" },
+  frag:{ w:{ POS:24, AGE:20, KP:20, SEASON:12, NAT:10, CLUB:8, ERA:4 }, rareW:{ W:0, B:2, K:6, L:10, A:14 }, gradeK:{ W:0, B:0.15, K:0.5, L:1, A:1.5 }, slots:[1,2,3], season:"25-26" },
   pack:{ rate:{ W:0.598, B:0.30, K:0.085, L:0.015, A:0.002 }, oilK:2,   // A … オールタイムレジェンド(→docs/43。500枚に1枚) / oilK … オイルマネー(レアスポンサー)のときの金パック(K・L)の率の倍率(→docs/23)
     trait:1.5, lowK:0.5, gradeBase:1.4, gradeK:0.8,
     // 選手のブラッシュアップ(→docs/32 §32.8): 特徴は + / − 1つで traitU。格は平均 gradeMid を境に gradeK2 で広げ、
@@ -329,8 +329,8 @@ const TUNING={
   //   fansStadK … スタジアムの段ごとに勝ったときの増え方が増す割合 / fansTitle・fansPromo・fansStad … 優勝・昇格・改修で増えるファン
   //   stad … スタジアムの段(cap 収容人数 / cost 改修の費用)/ chanceK … 優勝・昇格のときの改修費の割引 / cool … 見送ったあと知らせない試合数
   //   facCost … 施設の段ごとの費用 / facK … 練習場・戦術室・ラウンジの効き目(経験の倍率)/ medFat … 疲労の残り方 / medHeal … ケガの治りやすさ
-  // incomeK … 入る資金(賞金・入場料・スポンサー・賞)にまとめて掛ける。施設を全部は育てられない程度に絞る(→docs/47 §47.9)
-  biz:{ incomeK:0.7, fans0:6000, fansMin:2000, fill:0.9, price:0.00006, cupK:1.25, finalK:1.6, friendlyK:0.6,
+  // incomeK … 入る資金(賞金・入場料・スポンサー・賞)にまとめて掛ける。施設を全部は育てられない程度に絞る(→docs/47 §47.9。0.7 → 0.5 は docs/51 §51.10)
+  biz:{ incomeK:0.5, fans0:6000, fansMin:2000, fill:0.9, price:0.00006, cupK:1.25, finalK:1.6, friendlyK:0.6,
         fansWin:260, fansDraw:60, fansLose:-120, fansStadK:0.15, fansTitle:2500, fansPromo:4000, fansStad:3000,
         stad:[ { cap:8000,  cost:0,   name:"地方の小さなスタジアム" }, { cap:15000, cost:20,  name:"スタンドを広げたスタジアム" },
                { cap:25000, cost:40,  name:"照明塔の立つスタジアム" }, { cap:40000, cost:80,  name:"大きなスタジアム" },
