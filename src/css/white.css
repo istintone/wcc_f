@@ -1284,6 +1284,7 @@ body.th-wl #club .story-tile.ready{box-shadow:0 0 0 2px var(--w-gold),var(--sh-1
 body.th-wl #club .st-pl{flex:none;width:64px;height:88px;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(201,151,31,.45),transparent 70%)}
 body.th-wl #club .st-pl img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;image-rendering:pixelated}
 body.th-wl #club .st-pl.sm{width:40px;height:52px}
+body.th-wl #club .st-pl.play img{object-fit:contain;object-position:50% 60%}   /* 試合中の絵は全身を収める */
 body.th-wl #club .st-pl.unk{display:flex;align-items:center;justify-content:center;background:#e9e5dc;color:#a59f92;font-family:var(--f-num);font-weight:900;font-size:20px}
 body.th-wl #club .st-b{flex:1;min-width:0}
 body.th-wl #club .st-top{display:flex;align-items:center;justify-content:space-between}

@@ -99,9 +99,9 @@ function storyInvHtml(){
 /** HOME の札: 主役・STEP の印・いまの条件(挑めるときは課題と「挑む」) */
 function storyTileHtml(){
   const S=CL.S, id=typeof storyHero==="function"?storyHero(S):null; if(!id||S.termOver)return "";
-  const c=CARDS[id], a=artSrc(c,"stand"), i=storyStep(S,id), Z=S.story;
+  const c=CARDS[id], a=artSrc(c,"play")||artSrc(c,"stand"), i=storyStep(S,id), Z=S.story;   // 試合中の絵(棒立ちにしない)
   if(i>=STORY_STEPS.length)return "";
-  return '<section class="story-tile'+(Z.ready?' ready':'')+'">'+(a?'<i class="st-pl"><img src="'+a+'" alt=""></i>':'')+
+  return '<section class="story-tile'+(Z.ready?' ready':'')+'">'+(a?'<i class="st-pl play"><img src="'+a+'" alt=""></i>':'')+
     '<div class="st-b"><div class="st-top"><i class="st-tag">LEGEND STORY</i>'+storyDots(id,S)+'</div>'+
     '<b>'+nameOf(c)+' <small>STEP '+(i+1)+' ・ '+storyText(id,"label",i)+'</small></b>'+
     '<p class="st-pre">'+storyText(id,"pre",i)+'</p>'+
@@ -113,8 +113,8 @@ function storyMgrHtml(){
   const S=CL.S, Z=S.story||{ step:{}, done:{} };
   // 会った主役は行で、会っていない主役は小さな升目にまとめる(→docs/51 A1)
   const hs=STORY_HEROES.filter(h=>CARDS[h.id]), met=h=>(Z.step[h.id]||0)>0||Z.hero===h.id||Z.done[h.id];
-  const rows=hs.filter(met).map(h=>{ const c=CARDS[h.id], a=artSrc(c,"stand");
-    return '<div class="st-row'+(Z.done[h.id]?' done':'')+'">'+(a?'<i class="st-pl sm"><img src="'+a+'" alt=""></i>':'<i class="st-pl sm unk">?</i>')+
+  const rows=hs.filter(met).map(h=>{ const c=CARDS[h.id], a=artSrc(c,"play")||artSrc(c,"stand");
+    return '<div class="st-row'+(Z.done[h.id]?' done':'')+'">'+(a?'<i class="st-pl sm play"><img src="'+a+'" alt=""></i>':'<i class="st-pl sm unk">?</i>')+
       '<div><b>'+nameOf(c)+'</b><small>'+c.team+' '+(c.season||'')+'</small></div>'+storyDots(h.id,S)+'</div>'; }).join("");
   const unk=hs.filter(h=>!met(h)).map(h=>{ const c=CARDS[h.id]; return '<div class="st-unk"><i>?</i><small>'+c.team+' '+(c.season||'')+'</small></div>'; }).join("");
   return '<section class="card story-mgr"><h3>LEGACY</h3>'+(rows?'<div class="st-list">'+rows+'</div>':'')+(unk?'<div class="st-grid">'+unk+'</div>':'')+'</section>';
