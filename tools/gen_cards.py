@@ -30,6 +30,7 @@ SRC_LEG = ROOT / "tools" / "legends.local.txt"   # オールタイムレジェ�
 SRC_RC = ROOT / "tools" / "rookies.local.txt"    # ルーキーカード(→docs/43 B)
 OUT_JS = ROOT / "src" / "js" / "realcards.js"
 OUT_PACK = ROOT / "packs" / "real.local.json"
+SRC_EMB = ROOT / "tools" / "emblems.local.txt"   # 実在クラブに寄せたエンブレム(→docs/27 §27.13)。パックを書き直しても消えないよう、ここから毎回入れる
 
 ANI_N = 12                                   # 動物の数(data.js の ANIMALS)
 EPOCH = datetime.date(1900, 1, 1)
@@ -222,6 +223,11 @@ def main():
     js.append(",\n".join(rrows))
     js.append("];")
     OUT_JS.write_text("\n".join(js) + "\n", encoding="utf-8", newline="\n")
+    if SRC_EMB.exists():
+        emb = json.loads("".join(l for l in SRC_EMB.read_text(encoding="utf-8").splitlines(True) if not l.startswith("#")))
+        for k, v in emb.items():
+            if k in teams:
+                teams[k]["emblem"] = dict(v, v=2)
     OUT_PACK.parent.mkdir(exist_ok=True)
     OUT_PACK.write_text(json.dumps({"names": names, "teams": teams, "births": births}, ensure_ascii=False, indent=1) + "\n",
                         encoding="utf-8", newline="\n")
