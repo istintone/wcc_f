@@ -626,23 +626,28 @@ body.th-bk{
 #scene.sc-trophy .ts-hd i{display:block;margin-top:6px;font-style:normal;font-size:11px;letter-spacing:.06em;color:#a59f92}
 #scene.sc-trophy .ts-stage{position:relative;display:flex;justify-content:center;margin-top:10px}
 #scene.sc-trophy .ts-stage::before{content:"";position:absolute;top:-60px;left:50%;margin-left:-150px;width:300px;height:320px;background:radial-gradient(ellipse at 50% 0%,rgba(255,236,170,.35),transparent 65%);
-  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);animation:fadeIn .6s .3s both}
-#scene.sc-trophy .ts-cup{position:relative;width:128px;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5));animation:cupUp .8s .3s cubic-bezier(.2,1.4,.4,1) both}
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);animation:tsLight .7s 1s both}
+#scene.sc-trophy .ts-cup{position:relative;width:128px;height:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5));animation:cupUp .8s .3s cubic-bezier(.2,1.4,.4,1) both,tsCupLit .6s 1.05s both}
 @keyframes cupUp{from{transform:translateY(60px) scale(.6);opacity:0}to{transform:none;opacity:1}}
-#scene.sc-trophy .tr-photo{position:relative;z-index:3;margin-top:-34px;animation:fadeIn .5s .9s both}
+#scene.sc-trophy .tr-photo{position:relative;z-index:3;margin-top:-34px;animation:fadeIn .5s .5s both}
 #scene.sc-trophy .tr-photo .row{display:flex;justify-content:center}
-#scene.sc-trophy .tr-photo .row img{height:88px;margin:0 -16px;image-rendering:pixelated;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+#scene.sc-trophy .tr-photo .row img{height:88px;margin:0 -16px;image-rendering:pixelated;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));animation:tsSil .7s 1.2s ease-out both}
 #scene.sc-trophy .tr-photo .row img.fl{transform:scaleX(-1)}
 #scene.sc-trophy .tr-photo .row.r1{margin-top:-40px} #scene.sc-trophy .tr-photo .row.r1 img{height:104px;margin:0 -12px}
 #scene.sc-trophy .ts-club{position:relative;z-index:4;width:100%;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 10px;
-  background:#c8102e;color:#fff;box-shadow:inset 0 -3px 0 #8c0920;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);animation:tsBand .45s 1.1s cubic-bezier(.2,1,.3,1) both}
+  background:#c8102e;color:#fff;box-shadow:inset 0 -3px 0 #8c0920;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);animation:tsBand .45s 2.05s cubic-bezier(.2,1,.3,1) both}
 @keyframes tsBand{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
 #scene.sc-trophy .ts-club small{display:block;font-family:var(--f-num);font-weight:800;letter-spacing:.3em;font-size:11px}
 #scene.sc-trophy .ts-club b{font-size:20px;font-weight:900;font-style:italic}
 #scene.sc-trophy .ts-hi{position:relative;z-index:4;list-style:none;width:100%;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-#scene.sc-trophy .ts-hi li{padding:7px 12px;font-weight:800;font-size:13px;border-left:4px solid #c9971f;background:rgba(255,255,255,.06);color:#f0cf75;animation:fadeIn .35s 1.4s both}
+#scene.sc-trophy .ts-hi li{padding:7px 12px;font-weight:800;font-size:13px;border-left:4px solid #c9971f;background:rgba(255,255,255,.06);color:#f0cf75;animation:fadeIn .35s 2.35s both}
 #scene.sc-trophy .touch{color:#f0cf75}
-.sc-trophy .flash{position:absolute;inset:0;z-index:8;background:#fff;opacity:0;pointer-events:none;animation:flash2 1.4s .6s both}
+.sc-trophy .flash{position:absolute;inset:0;z-index:8;background:#fff;opacity:0;pointer-events:none;animation:flash2 1.4s 1.8s both}
+/* 演出(→docs/14 §14.221): 暗い舞台 → 照明が点く → トロフィーが光る → 選手がシルエットから姿を現す → フラッシュ → WINNER */
+@keyframes tsLight{0%{opacity:0}25%{opacity:.9}35%{opacity:.15}55%{opacity:1}65%{opacity:.5}100%{opacity:1}}
+@keyframes tsCupLit{from{filter:brightness(.18) drop-shadow(0 8px 12px rgba(0,0,0,.5))}to{filter:brightness(1) drop-shadow(0 8px 12px rgba(0,0,0,.5))}}
+@keyframes tsSil{0%{filter:brightness(0) drop-shadow(0 0 1.5px rgba(255,226,150,.85))}55%{filter:brightness(0) drop-shadow(0 0 1.5px rgba(255,226,150,.85))}100%{filter:brightness(1) drop-shadow(0 3px 3px rgba(0,0,0,.45))}}
+@media (prefers-reduced-motion:reduce){#scene.sc-trophy *{animation-duration:.01s!important;animation-delay:0s!important}}
 @keyframes flash2{0%,100%{opacity:0}6%{opacity:.95}20%{opacity:0}38%{opacity:0}44%{opacity:.9}58%{opacity:0}}
 /* 文字色: .th-wr #scene(濃い文字)より強く指定する。暗い背景の場面は白 */
 .th-wr #scene.sc-res.r-win,.th-wr #scene.sc-res.r-lose{color:#fff}
@@ -3348,3 +3353,16 @@ body :is(#club,#scene) .k3d small{font-size:11.5px}
 #club .sqc.opp .mtg{right:2px;bottom:2px}
 #club .srep .sr-mab{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
 #club .srep .sr-mab small{font-family:var(--f-num);font-weight:800;color:#b8892c}
+
+/* TOP の演出(→docs/14 §14.221): 赤い帯が左から、黒い帯が右から差し込む → 帯を光が走る → ロゴ → クラブ → TOUCH */
+body.th-wr #scene.sc-title .slab.s1{overflow:hidden;animation:tlSlabL .55s .05s cubic-bezier(.2,.9,.25,1) both}
+body.th-wr #scene.sc-title .slab.s2{animation:tlSlabR .5s .3s cubic-bezier(.2,.9,.25,1) both}
+body.th-wr #scene.sc-title .slab.s1::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%) skewX(-20deg);animation:tlSheen .7s 1s ease-in-out both}
+@keyframes tlSlabL{from{transform:translateX(-110%) skewY(-9deg)}to{transform:translateX(0) skewY(-9deg)}}
+@keyframes tlSlabR{from{transform:translateX(110%) skewY(-9deg)}to{transform:translateX(0) skewY(-9deg)}}
+@keyframes tlSheen{from{transform:translateX(-120%) skewX(-20deg)}to{transform:translateX(560%) skewX(-20deg)}}
+body.th-wr #scene.sc-title .logo{animation-delay:.45s} body.th-wr #scene.sc-title .logo .lg-img{animation-delay:.4s}
+body.th-wr #scene.sc-title .club{animation:tlRise .5s .95s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tlRise{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+body.th-wr #scene.sc-title .touch{animation:fadeIn .4s 1.3s both,blink 1.1s 1.7s infinite}
+@media (prefers-reduced-motion:reduce){body.th-wr #scene.sc-title *{animation-duration:.01s!important;animation-delay:0s!important}}

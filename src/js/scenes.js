@@ -279,13 +279,13 @@ function sceneTrophy(M,last,go){
     '<div class="ts-stage">'+trophyIconSvg(key,true).replace('class="tro-ic"','class="ts-cup"')+'</div>'+
     // 集合写真: 後ろの列(6人)と前の列(5人)。トロフィーを囲む。右半分は左右反転して中央を向く
     '<div class="tr-photo">'+[pl.slice(5),pl.slice(0,5)].map((row,ri)=>'<div class="row r'+ri+'">'+row.map((p,k)=>{ const a=artSrc(p.c,"play");
-      return a?'<img'+(k>=row.length/2?' class="fl"':'')+' src="'+a+'" alt="">':''; }).join("")+'</div>').join("")+'</div>'+
+      return a?'<img'+(k>=row.length/2?' class="fl"':'')+' style="animation-delay:'+((ri?1.45:1.2)+Math.abs(k-(row.length-1)/2)*0.08).toFixed(2)+'s" src="'+a+'" alt="">':''; }).join("")+'</div>').join("")+'</div>'+
     '<div class="ts-club">'+emblemSvg(H,38)+'<div><small>WINNER</small><b>'+H.name+'</b></div></div>'+
     (hi.length?'<ul class="ts-hi">'+hi.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+'</div>'+
     '<div class="flash"></div><div class="touch sm">TOUCH</div>',
-    { next:go, lock:1600 });
+    { next:go, lock:2600 });
   setTimeout(sndFanfare,200);
-  [700,1150].forEach(t=>setTimeout(sndShutter,t));
+  [1880,2420].forEach(t=>setTimeout(sndShutter,t));
 }
 function sndShutter(){ if(sndOk())noiseBurst(now(),0.08,0.35,"highpass",2500,4000,0.5); }
 
