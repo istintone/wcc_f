@@ -265,22 +265,23 @@ function sceneLocker(M,last,RT,go){
 }
 
 /* ---- 優勝のウイニングショット(→docs/08 §8.11)。大会の優勝すべてで、ロッカールームの代わりに出す ---- */
-const TROPHY_SVG='<svg class="tr-cup" viewBox="0 0 120 150"><defs><linearGradient id="trg" x1="0" x2="1">'+
-  '<stop offset="0" stop-color="#8a6414"/><stop offset=".35" stop-color="#ffe9a3"/><stop offset=".6" stop-color="#e2b84a"/><stop offset="1" stop-color="#7a5510"/></linearGradient></defs>'+
-  '<path fill="url(#trg)" d="M28 10h64v8c0 26-12 44-26 50v18h10l6 14H38l6-14h10V68C40 62 28 44 28 18z"/>'+
-  '<path fill="none" stroke="url(#trg)" stroke-width="7" d="M30 22H12c0 18 8 28 20 30M90 22h18c0 18-8 28-20 30"/>'+
-  '<rect x="30" y="112" width="60" height="28" rx="2" fill="#1a1a1a"/><rect x="36" y="118" width="48" height="5" fill="url(#trg)"/></svg>';
 function sceneTrophy(M,last,go){
-  const titles=(last&&last.lines||[]).filter(x=>/^🏆 /.test(x)).map(x=>x.replace(/^🏆 | 優勝$/g,""));
+  // 黒と金の夜(→docs/14 §14.220): 大会のロゴと名前 → CHAMPIONS → その大会のトロフィー(棚と同じ絵)→ 集合写真 → WINNER の帯
+  const S=CL.S, titles=(last&&last.lines||[]).filter(x=>/^🏆 /.test(x)).map(x=>x.replace(/^🏆 | 優勝$/g,""));
   const H=M.home, gl=last&&last.gl||[], hi=gl.filter(x=>/覚醒|黄金|★5/.test(x));
+  const t=S&&S.titles.filter(z=>z.term===S.term&&z.comp===last.comp).pop(), key=t?trophyKey(t):last.comp==="LG"?LG_KEY[S&&S.grade||1]:last.comp;
+  const logo=s=>typeof cupLogoSvg==="function"?cupLogoSvg(key,s):'';
+  const pl=H.players.slice(0,11);
   sceneShow("sc-trophy",
-    '<div class="tr-head"><small>'+titles.join(" ・ ")+'</small><b>CHAMPIONS</b></div>'+
-    '<div class="tr-stage">'+TROPHY_SVG+'<div class="tr-team">'+H.players.map(p=>'<span>'+nameOf(p.c)+'</span>').join("")+'</div></div>'+
-    // 集合写真: 後ろの列(6人)と前の列(5人)。トロフィーを囲む(→docs/14 第3弾)
-    '<div class="tr-photo">'+[H.players.slice(5),H.players.slice(0,5)].map((row,ri)=>'<div class="row r'+ri+'">'+row.map((p,k)=>{ const a=artSrc(p.c,"play");   // 動きのある絵で並べる(→docs/14)
-      return a?'<img'+(k>=row.length/2?' class="fl"':'')+' src="'+a+'" alt="">':''; }).join("")+'</div>').join("")+'</div>'+   // 右半分は左右反転して中央を向く
-    '<div class="tr-club">'+emblemSvg(H,30)+'<b>'+H.name+'</b></div>'+
-    (hi.length?'<ul class="lk-grow">'+hi.map(x=>'<li class="hi">'+x+'</li>').join("")+'</ul>':'')+
+    '<i class="ts-wm">'+logo(400)+'</i>'+
+    '<div class="ts-in"><div class="ts-hd"><span class="ts-lg">'+logo(46)+'</span><small>'+titles.join(" ・ ")+'</small><b>CHAMPIONS</b>'+
+      (S?'<i>第'+S.term+'任期 ・ GAME '+(last.no!=null?last.no:S.played)+'</i>':'')+'</div>'+
+    '<div class="ts-stage">'+trophyIconSvg(key,true).replace('class="tro-ic"','class="ts-cup"')+'</div>'+
+    // 集合写真: 後ろの列(6人)と前の列(5人)。トロフィーを囲む。右半分は左右反転して中央を向く
+    '<div class="tr-photo">'+[pl.slice(5),pl.slice(0,5)].map((row,ri)=>'<div class="row r'+ri+'">'+row.map((p,k)=>{ const a=artSrc(p.c,"play");
+      return a?'<img'+(k>=row.length/2?' class="fl"':'')+' src="'+a+'" alt="">':''; }).join("")+'</div>').join("")+'</div>'+
+    '<div class="ts-club">'+emblemSvg(H,38)+'<div><small>WINNER</small><b>'+H.name+'</b></div></div>'+
+    (hi.length?'<ul class="ts-hi">'+hi.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+'</div>'+
     '<div class="flash"></div><div class="touch sm">TOUCH</div>',
     { next:go, lock:1600 });
   setTimeout(sndFanfare,200);

@@ -216,8 +216,6 @@ body.th-wl #scene .lk-head small{font-family:var(--f-num);font-weight:700;font-s
 body.th-wl .lk-sec{border-radius:0}
 body.th-wl .lk-say{border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 body.th-wl .lk-say::before{display:none}
-body.th-wl #scene .tr-head b{font-size:58px;letter-spacing:.02em}
-body.th-wl .tr-team span{background:#fff;color:var(--w-ink);border-left:3px solid var(--w-red)}
 body.th-wl #scene .pk-head b{font-size:44px;letter-spacing:.24em;color:#fff;text-shadow:3px 3px 0 var(--w-red)}
 body.th-wl #scene .pk-msg .new{background:var(--w-red);font-family:var(--f-num);font-style:italic;letter-spacing:.08em}
 

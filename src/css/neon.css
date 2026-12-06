@@ -201,7 +201,6 @@ body.th-bk .lk-say{background:linear-gradient(180deg,rgba(20,24,40,.92),rgba(10,
 body.th-bk .lk-say::before{display:none}
 body.th-bk .lk-say b{color:var(--n-red2)} body.th-bk .lk-say em{color:var(--n-mute)} body.th-bk .lk-say em.hi{color:var(--n-gold)}
 /* 優勝: 選手名の札を暗く */
-body.th-bk .tr-team span{background:rgba(5,6,11,.7);color:#fff;border:1px solid rgba(255,209,102,.45)}
 
 /* =========================================================================
    第2段(→docs/14 §14.19): 書体を全場面でそろえる・場面の地・角丸の残り・試合の操作台・大会の札・地の透かし
@@ -237,7 +236,6 @@ body.th-bk #flash b,body.th-bk #cap b,body.th-bk #replay b{font-family:var(--f-n
 body.th-bk #scene .touch{color:#fff;text-shadow:0 0 12px rgba(255,42,80,.85);letter-spacing:.42em}
 body.th-bk #scene .lk-head b{font-size:34px;letter-spacing:.12em;color:#fff;text-shadow:0 0 16px rgba(255,209,102,.55)}
 body.th-bk #scene .lk-head small{font-family:var(--f-num);font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--n-ink2)}
-body.th-bk #scene .tr-head b{font-size:58px;letter-spacing:.02em}
 body.th-bk #scene .pk-head b{font-size:44px;letter-spacing:.24em;color:#fff;text-shadow:0 0 18px rgba(255,42,80,.7)}
 body.th-bk #scene .pk-head small{color:var(--n-ink2);letter-spacing:.1em}
 body.th-bk #scene .pk-msg small{color:var(--n-gold)}
