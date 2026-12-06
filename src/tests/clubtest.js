@@ -1196,6 +1196,27 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   for(let i=0;i<3000;i++){ Z.played=i; Z.term=1+Math.floor(i/100); const r=E.payout(Z); const c=E.CARDS[r.id]; rz[c.rar]=(rz[c.rar]||0)+1; }
   check("ワールドクラスのグレードを3つ組むと、ワールドクラス以上の率が 2.5倍(白から引く)",Math.abs((rz.K||0)/3000-0.085*2.5)<0.025&&Math.abs((rz.B||0)/3000-0.30)<0.03,JSON.stringify(rz));
 }
+{ // カードのキャリア(→docs/51 §51.12)
+  console.log("\n■ カードのキャリア");
+  const S=E.newCareer(5101), C=E.TUNING.car;
+  const fw=E.POOL.find(id=>E.CARDS[id].pos==="FW"&&E.CARDS[id].rar==="W"), df=E.POOL.find(id=>E.CARDS[id].pos==="DF"&&E.CARDS[id].rar==="W"), at=E.POOL.find(id=>E.CARDS[id].rar==="A");
+  check("はじめは段0。オールタイムレジェンドは初めから至高の輝き",E.carLv(S,fw)===0&&E.carLv(S,at)===3);
+  let ups=[];
+  for(let i=0;i<C.ap[1];i++)ups=ups.concat(E.carAfterMatch(S,{ played:[fw,df], goals:i%3===0?{ [fw]:1 }:{}, assists:{}, mvp:null },i%2,0));
+  check("出場 60 で片鱗・160 で開花(段が上がった試合を返す)",E.carLv(S,fw)===2&&ups.filter(u=>u.id===fw).map(u=>u.lv).join()==="1,2"&&E.carOf(S,fw).ap===C.ap[1],JSON.stringify(E.carOf(S,fw)));
+  const c=E.CARDS[fw], b=E.carBonus(S,c), ord=E.STATS.slice().sort((x,y)=>c[y]-c[x]||E.STATS.indexOf(x)-E.STATS.indexOf(y));
+  check("開花: いちばん高い能力と2番目が +1",b[ord[0]]===1&&b[ord[1]]===1&&Object.keys(b).length===2);
+  for(let i=C.ap[1];i<C.ap[2];i++)E.carAfterMatch(S,{ played:[fw,df], goals:{}, assists:{}, mvp:null },i%2,0);
+  check("出場 300 でも、その選手らしい記録が無ければ至高の輝きにならない(FW は 100得点)",E.carLv(S,fw)===2&&E.carOf(S,fw).gl<C.cond.gl);
+  E.carOf(S,fw).gl=C.cond.gl-1; const up=E.carAfterMatch(S,{ played:[fw], goals:{ [fw]:1 }, assists:{}, mvp:null },1,0);
+  check("100得点目で至高の輝き: 全部 +1(高い2つは +2)",E.carLv(S,fw)===3&&up.some(u=>u.id===fw&&u.lv===3)&&E.carBonus(S,c)[ord[0]]===2&&E.carBonus(S,c)[ord[5]]===1);
+  check("DF・GK は無失点の試合を数える",E.carOf(S,df).cs===C.ap[2]/2);
+  const T=E.newCareer(5102), W=E.worldOf(T); T.car[T.sq[0]]={ ap:C.ap[1], gl:0, as:0, mvp:0, cs:0, tt:0 };
+  const g0=E.CARDS[T.sq[0]], gc=E.growCard(T,g0), base=E.newCareer(5102), gb=E.growCard(base,g0);
+  check("輝きは試合で使う能力に乗る(growCard)",E.STATS.reduce((a,k)=>a+gc[k]-gb[k],0)===2);
+  E.startNextTerm(T,W);
+  check("キャリアは任期をまたいで残る",T.car[T.sq[0]]&&T.car[T.sq[0]].ap===C.ap[1]);
+}
 { // RIVALS(→docs/49 §49.1)
   console.log("\n■ RIVALS");
   const S=E.newCareer(4901), W=E.worldOf(S);

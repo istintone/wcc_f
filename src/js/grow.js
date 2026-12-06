@@ -110,7 +110,48 @@ function growCard(S,card){
   c.injK=pTagOn(S,card.id,"noInj")?0:playerTagK(S,card.id,"inj");   // ケガに強い・ケガがち・MVP
   c.ss=g.ss; c.is=g.is;
   c.fat0=g.fat;                              // 練習の疲れを残したまま試合を始める
+  // カードのキャリア(→docs/51 §51.12): 輝きの段で能力を足す。至高の輝きは KP の効き目も
+  const cb=carBonus(S,card); for(const k in cb)c[k]=clamp(c[k]+cb[k],1,STAT_MAX);
+  if(carLv(S,card.id)>=3)c.buffK*=TUNING.car.skK;
   return c;
+}
+
+/* ---------- カードのキャリア(→docs/51 §51.12) ----------
+   S.car = { カード id: { ap 出場, gl 得点, as アシスト, mvp, cs 無失点(DF・GK), tt タイトル } }。コレクションと同じく任期をまたいで残る */
+const CAR_LV=["","片鱗","開花","至高の輝き"];
+const carOf=(S,id)=>(S.car||{})[id]||null;
+/** 至高の輝きに要る、その選手らしい記録を満たしたか */
+function carCond(c,r){
+  const C=TUNING.car.cond, g=c.pos;
+  return (r.mvp||0)>=C.mvp||(g==="FW"&&(r.gl||0)>=C.gl)||(g==="MF"&&(r.as||0)>=C.as)||((g==="DF"||g==="GK")&&(r.cs||0)>=C.cs);
+}
+/** 輝きの段(0〜3)。オールタイムレジェンドは初めから至高の輝き(全盛期をみんなが知っている) */
+function carLv(S,id){
+  const c=CARDS[id]; if(!c)return 0; if(c.rar==="A")return 3;
+  const r=carOf(S,id); if(!r)return 0; const A=TUNING.car.ap;
+  return r.ap>=A[2]&&carCond(c,r)?3:r.ap>=A[1]?2:r.ap>=A[0]?1:0;
+}
+/** 段ごとに足す能力: 片鱗 = いちばん高い能力 +1 / 開花 = 2番目 +1 / 至高の輝き = 全部 +1 */
+function carBonus(S,card){
+  const lv=carLv(S,card.id), o={}; if(!lv)return o;
+  const ord=STATS.slice().sort((a,b)=>card[b]-card[a]||STATS.indexOf(a)-STATS.indexOf(b));
+  if(lv>=3)for(const k of STATS)o[k]=1;
+  o[ord[0]]=(o[ord[0]]||0)+1; if(lv>=2)o[ord[1]]=(o[ord[1]]||0)+1;
+  return o;
+}
+/** 試合のあとに通算の記録を積む。段が上がったカードを返す [{ id, lv }] */
+function carAfterMatch(S,res,ag,titles){
+  const Z=S.car||(S.car={}), up=[], ids=res.played||[];
+  const lv0={}; for(const id of ids)lv0[id]=carLv(S,id);
+  const r=id=>Z[id]||(Z[id]={ ap:0, gl:0, as:0, mvp:0, cs:0, tt:0 });
+  for(const id of ids){ if(!CARDS[id])continue; const x=r(id); x.ap++;
+    if(ag===0&&(CARDS[id].pos==="DF"||CARDS[id].pos==="GK"))x.cs++;
+    if(titles)x.tt+=titles; }
+  for(const id in res.goals||{})if(CARDS[id]&&ids.includes(id))r(id).gl+=res.goals[id];
+  for(const id in res.assists||{})if(CARDS[id]&&ids.includes(id))r(id).as+=res.assists[id];
+  if(res.mvp&&CARDS[res.mvp]&&ids.includes(res.mvp))r(res.mvp).mvp++;
+  for(const id of ids){ const l=carLv(S,id); if(l>lv0[id])up.push({ id, lv:l }); }
+  return up;
 }
 /** 連携の線を、試合に渡す形 [a, b, 段] にする */
 function growLinks(S){
@@ -780,6 +821,7 @@ const SEC_LINES={
     comm:"練習は済みました。コミュニケーションがあと {n} 回使えます。",
     tired:"選手が疲れています。今日の練習は軽めにしてはいかがでしょう。",
     sign:"「！」の付いた選手が {n} 人います。話を聞いてあげてください。",
+    shine:"監督……{n}選手の、本当の輝きを見ました。長く信じて使い続けた監督だからこそ、です。",
     omen:"フレンドリーマッチです。兆しのある選手を出して勝てば、開花します。",
     final:"{c}の決勝です。ここで勝てばタイトルです。",
     hurt:"{n} がケガをしています。SQUAD で控えと入れ替えるか、メディカルで手当てしましょう。",
@@ -795,6 +837,7 @@ const SEC_LINES={
     comm:"練習おわりました！ コミュニケーションはあと {n} 回できますよ！",
     tired:"みんなヘトヘトみたいです……。今日は軽めにしませんか？",
     sign:"「！」の付いた選手が {n} 人いますよ！ 話を聞いてあげてください！",
+    shine:"監督、見ました!? {n}さん、すっごく輝いてました！ ずっと使い続けてきたからですよ！",
     omen:"フレンドリーマッチです！ 兆しのある選手を出して勝てば、きっと開花します！",
     final:"{c}の決勝ですよ！ 勝てばタイトルです、ドキドキしますね！",
     hurt:"{n} がケガしちゃってます！ 控えと入れ替えるか、メディカルで手当てしてあげてください！",
@@ -810,6 +853,7 @@ const SEC_LINES={
     comm:"練習は完了。コミュニケーションの残りは {n} 回です。",
     tired:"チームの疲労が溜まっています。今日の練習は軽めが合理的です。",
     sign:"「！」の付いた選手が {n} 人。対応を推奨します。",
+    shine:"{n}、通算の記録が規定値を超えました。……数字では測れない輝きです。正直、見とれました。",
     omen:"フレンドリーマッチです。兆しのある選手を出して勝てば、開花の確率があります。",
     final:"{c}の決勝です。勝てばタイトル。",
     hurt:"{n} が負傷中。控えとの入れ替えか、メディカルでの処置を推奨します。",
@@ -825,6 +869,7 @@ const SEC_LINES={
     comm:"練習はおしまい。コミュニケーションはあと {n} 回できるわよ。",
     tired:"みんな少しお疲れみたい。今日は軽めにしてあげたら？",
     sign:"「！」の付いた子が {n} 人いるわ。お話、聞いてあげて。",
+    shine:"{n}くん、とうとう本当の輝きを見せてくれたわね。あなたが長く信じてきたからよ。",
     omen:"フレンドリーマッチね。兆しのある子を出して勝てば、花が開くかも。",
     final:"{c}の決勝ね。勝てばタイトルよ。",
     hurt:"{n} がケガをしてるの。控えと替えるか、メディカルで手当てしてあげてね。",

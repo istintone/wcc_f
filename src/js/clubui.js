@@ -682,7 +682,12 @@ function dossierHtml(S,id,c,no){
   const hist=(g.hist||[]).length?'<ul class="pr-tl">'+g.hist.slice().reverse().map(h=>'<li><b>#'+h[0]+'</b>'+h[1]+'</li>').join("")+'</ul>':'<p class="dim">まだ記録はない</p>';
   const part=Object.keys(S.g.links).map(k=>{ const p=k.split("|"), l=S.g.links[k]; return p.includes(id)&&l.lv>=2?{ o:p[0]===id?p[1]:p[0], lv:l.lv }:null; }).filter(x=>x&&CARDS[x.o]).sort((a,b)=>b.lv-a.lv).slice(0,3);
   const partners=part.length?'<div class="pr-part">'+part.map(x=>'<div class="'+(x.lv>=3?'gold':'')+'">'+cardHtml(x.o,"s")+'<b>'+nameOf(CARDS[x.o])+'</b><small>'+REL_LABEL[x.lv]+'</small></div>').join("")+'</div>':'<p class="dim">まだいない</p>';
-  return no(["SCOUT","NOTE"])+'<p class="pr-note">'+note+'</p>'+no(["THIS","TERM"])+term+no(["GROWTH","HISTORY"])+hist+no(["LINK","PARTNERS"])+partners;
+  // 通算(カードのキャリア。→docs/51 §51.12): 出場・得点・アシスト・MVP と、輝きの段・次の段まで
+  const cr=carOf(S,id)||{ ap:0, gl:0, as:0, mvp:0 }, lv=carLv(S,id), A=TUNING.car.ap;
+  const nx=lv>=3?'':lv===2?(cr.ap<A[2]?'次の輝きまで '+(A[2]-cr.ap)+'試合':'？？？'):'次の輝きまで '+(A[lv]-cr.ap)+'試合';
+  const career='<div class="pr-nums"><div><b>'+cr.ap+'</b><span>出場</span></div><div><b>'+cr.gl+'</b><span>得点</span></div><div><b>'+cr.as+'</b><span>アシスト</span></div><div><b>'+(cr.mvp||0)+'</b><span>MVP</span></div></div>'+
+    '<p class="pr-shine">'+(lv?'<b>'+"◆".repeat(lv)+'</b>'+CAR_LV[lv]:'')+(nx?'<small>'+nx+'</small>':'')+'</p>';
+  return no(["SCOUT","NOTE"])+'<p class="pr-note">'+note+'</p>'+no(["THIS","TERM"])+term+no(["CAREER","RECORD"])+career+no(["GROWTH","HISTORY"])+hist+no(["LINK","PARTNERS"])+partners;
 }
 /** 型ごとの人物評の書き出し(→docs/34 §34.4) */
 const PTYPE_NOTE={ gk_stop:"ゴール前で両手を広げる守護神。シュートへの反応は確かだ。", gk_sweep:"前に出て裏のボールを処理する、守備範囲の広いキーパー。", gk_feed:"足元の技術とキックで攻撃の起点になるキーパー。",
@@ -1043,7 +1048,8 @@ function cardHtml(id,size,extra){
   return '<div class="kc r-'+rarCls(r)+' kc-'+size+(extra||"")+'" data-act="card" data-id="'+id+'" style="--tc:'+cardColor(c)+'">'+
     '<i class="k-band"></i>'+(EMB_PRE[r]?'<i class="k-emb2" data-t="'+EMB_PRE[r]+' '+(EMB_POS[c.pos]||c.pos)+'">'+EMB_PRE[r]+' '+(EMB_POS[c.pos]||c.pos)+'</i>':'')+'<div class="k-art">'+(artSrc(c,"play")?'<img class="k-img" src="'+artSrc(c,"play")+'" alt="">':poseSvg(c))+'</div>'+
     (cardTeam(c)?'<i class="k-emb">'+emblemSvg(cardTeam(c),size==="m"?22:13)+'</i>':'')+
-    '<div class="k-top"><b class="k-no">'+statTotal(c)+'</b><i class="k-pos '+c.pos.toLowerCase()+'">'+c.pos+'</i></div>'+
+    '<div class="k-top"><b class="k-no">'+statTotal(c)+'</b><i class="k-pos '+c.pos.toLowerCase()+'">'+c.pos+'</i>'+
+      (()=>{ const lv=CL.S?carLv(CL.S,id):0; return lv?'<i class="k-shine'+(lv>=3?' top':'')+'" aria-label="'+CAR_LV[lv]+'">'+"◆".repeat(lv)+'</i>':''; })()+'</div>'+   // 輝きの段(→docs/51 §51.12)
     '<div class="k-rar">'+RAR_TAG[r]+' '+(c.season||CARD_SEASON)+'</div>'+(c.rc?'<i class="k-rc">RC</i>':'')+   // ルーキーカード(→docs/43 B)
     '<div class="k-name"><b>'+nameOf(c)+'</b><small>'+clubOfCard(c)+'<em class="k-num">'+c.no+'</em></small></div>'+
     '<i class="k-cno">'+cardNoOf(c)+'</i>'+
@@ -1291,6 +1297,7 @@ function secLine(S){
   const sign=Object.keys(g.pl).filter(id=>hasSign(S,id)).length;
   const omen=pl.filter(p=>p.q||p.sq).length+Object.values(g.links).filter(l=>l.gold).length;
   // ケガをした先発がいれば、入れ替えかケアを勧める(→docs/08 §8.8)
+  if(S.shineNew&&CARDS[S.shineNew])return secSay(S,"shine",{ n:nameOf(CARDS[S.shineNew]) });   // 至高の輝き(→docs/51 §51.12)。次の試合まで
   const hurt=S.sq.slice(0,11).filter(id=>g.pl[id]&&g.pl[id].mot===0);
   if(hurt.length&&g.step!=="ready")return secSay(S,"hurt",{ n:hurt.map(cname).join("・") });
   const rh=secRepHint(S); if(rh)return rh;      // ごくまれに、視察レポートの出来(親密度)をほのめかす(→docs/14 §14.170)
@@ -1426,6 +1433,7 @@ function formHtml(S){
 const NEWS_ORDER=["【速報】","【独占】","【話題】","【分析】","【スポンサー】","【クラブ】","【うわさ】"];
 function newsPick(a){
   if(!a)return null;
+  if(a.topic==="shine"||a.topic==="story")return a.head;   // 至高の輝き・レジェンドの軌跡は一面の見出しを
   for(const t of NEWS_ORDER){ const x=a.side.find(y=>y.indexOf(t)===0); if(x)return x; }
   return a.head;
 }
@@ -1441,6 +1449,7 @@ function newsLineHtml(){
 function secNeeded(S){
   if(CL.alert||CL.secDone)return true;
   if(S.sec&&S.sec.ev!=null)return true;
+  if(S.shineNew)return true;                      // 至高の輝き(→docs/51 §51.12)
   const g=S.g, fx=CL.fx;
   if(S.sq.slice(0,11).some(id=>g.pl[id]&&g.pl[id].mot===0)&&g.step!=="ready")return true;   // ケガ
   if(fx&&fx.kind==="friendly"&&(Object.values(g.pl).some(p=>p.q||p.sq)||Object.values(g.links).some(l=>l.gold)))return true;   // 兆し
@@ -1453,7 +1462,7 @@ function secHtml(){
   const S=CL.S, se=secOf(S);
   // 監督室の短い会話(親密度のイベント)。会話があるときは一言の札を出さない(秘書の札は1枚。保存の異常だけは別に出す。→docs/47 A1)
   const ev=S.sec&&S.sec.ev!=null?SEC_EVENTS[S.sec.ev]:null, talk=!S.termOver&&(ev||CL.secDone);
-  let h=talk&&!CL.alert?'':'<section class="sec">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'</b><p>'+secLine(S)+'</p></div></section>';
+  let h=talk&&!CL.alert&&!S.shineNew?'':'<section class="sec">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'</b><p>'+secLine(S)+'</p></div></section>';
   if(ev&&!S.termOver)h+='<section class="sec sec-ev">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'<em class="sec-tag talk">TALK</em></b><p>「'+secEvQ(S,ev)+'」</p>'+
     '<div class="sec-ch">'+ev.ch.map((c,i)=>'<button class="btn ch" data-act="secev" data-i="'+i+'">'+c[0]+'</button>').join("")+'</div></div></section>';
   else if(CL.secDone&&!S.termOver)h+=talkDoneHtml(CL.secDone,secAv(S),se.name,"TALK");

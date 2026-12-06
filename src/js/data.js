@@ -306,6 +306,9 @@ const TUNING={
   // RIVALS(→docs/49 §49.1): pers … 相手の監督の称号ごとの、試合で操作する監督の性格(→docs/13)
   rivals:{ pers:{ legend:"steady", emperor:"stubborn", master:"careful", magic:"quick", heir:"steady", assassin:"attack", factory:"steady",
     tactician:"careful", fickle:"quick", fighter:"attack", native:"steady", wander:"quick", rookie:"steady" } },
+  // カードのキャリア(→docs/51 §51.12): ap … 輝きの段(片鱗・開花・至高の輝き)に要る通算の出場 / cond … 至高の輝きに要る、その選手らしい記録(FW 得点・MF アシスト・DF と GK 無失点、どれでも MVP)
+  //   skK … 至高の輝きの KP(スキル)の効き目の倍率。オールタイムレジェンドは初めから至高の輝き
+  car:{ ap:[60,160,300], cond:{ gl:100, as:100, cs:100, mvp:20 }, skK:1.15 },
   frag:{ w:{ POS:24, AGE:20, KP:20, SEASON:12, NAT:10, CLUB:8, ERA:4 }, rareW:{ W:0, B:2, K:6, L:10, A:14 }, gradeK:{ W:0, B:0.15, K:0.5, L:1, A:1.5 }, slots:[1,2,3], season:"25-26" },
   pack:{ rate:{ W:0.598, B:0.30, K:0.085, L:0.015, A:0.002 }, oilK:2,   // A … オールタイムレジェンド(→docs/43。500枚に1枚) / oilK … オイルマネー(レアスポンサー)のときの金パック(K・L)の率の倍率(→docs/23)
     trait:1.5, lowK:0.5, gradeBase:1.4, gradeK:0.8,

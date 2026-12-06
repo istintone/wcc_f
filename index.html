@@ -5613,6 +5613,12 @@ body.th-wl #club .st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6
 body.th-wl #club .st-unk{display:flex;align-items:center;gap:6px;padding:4px;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2)}
 body.th-wl #club .st-unk i{flex:none;width:26px;height:34px;display:flex;align-items:center;justify-content:center;background:#e9e5dc;color:#a59f92;font-family:var(--f-num);font-weight:900;font-style:normal;font-size:15px}
 body.th-wl #club .st-unk small{font-family:var(--f-num);font-size:var(--fs-xs);color:var(--w-mute);line-height:1.2}
+/* カードのキャリアの輝き(→docs/51 §51.12): 番号とポジションの下に ◆。至高の輝きは金 */
+.kc .k-shine{margin-top:2px;font-style:normal;font-size:8px;letter-spacing:-.5px;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.8),0 0 1px #000}
+.kc .k-shine.top{color:#f0cf75;text-shadow:0 0 3px rgba(120,80,0,.9),0 0 1px #000}
+.kc-m .k-shine{font-size:11px} .kc-s .k-shine{font-size:6.5px}
+body.th-wl #club .pr-shine{display:flex;align-items:baseline;gap:8px;margin:4px 0 0;font-weight:800;font-size:var(--fs-s,12px)}
+body.th-wl #club .pr-shine b{color:var(--w-gold);letter-spacing:-.5px} body.th-wl #club .pr-shine small{margin-left:auto;font-weight:600;color:var(--w-mute);font-size:var(--fs-xs)}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -5979,6 +5985,9 @@ const TUNING={
   // RIVALS(→docs/49 §49.1): pers … 相手の監督の称号ごとの、試合で操作する監督の性格(→docs/13)
   rivals:{ pers:{ legend:"steady", emperor:"stubborn", master:"careful", magic:"quick", heir:"steady", assassin:"attack", factory:"steady",
     tactician:"careful", fickle:"quick", fighter:"attack", native:"steady", wander:"quick", rookie:"steady" } },
+  // カードのキャリア(→docs/51 §51.12): ap … 輝きの段(片鱗・開花・至高の輝き)に要る通算の出場 / cond … 至高の輝きに要る、その選手らしい記録(FW 得点・MF アシスト・DF と GK 無失点、どれでも MVP)
+  //   skK … 至高の輝きの KP(スキル)の効き目の倍率。オールタイムレジェンドは初めから至高の輝き
+  car:{ ap:[60,160,300], cond:{ gl:100, as:100, cs:100, mvp:20 }, skK:1.15 },
   frag:{ w:{ POS:24, AGE:20, KP:20, SEASON:12, NAT:10, CLUB:8, ERA:4 }, rareW:{ W:0, B:2, K:6, L:10, A:14 }, gradeK:{ W:0, B:0.15, K:0.5, L:1, A:1.5 }, slots:[1,2,3], season:"25-26" },
   pack:{ rate:{ W:0.598, B:0.30, K:0.085, L:0.015, A:0.002 }, oilK:2,   // A … オールタイムレジェンド(→docs/43。500枚に1枚) / oilK … オイルマネー(レアスポンサー)のときの金パック(K・L)の率の倍率(→docs/23)
     trait:1.5, lowK:0.5, gradeBase:1.4, gradeK:0.8,
@@ -8910,7 +8919,7 @@ function newCareer(seed){
     layout:{}, form:TEAMS.azr.form, kp:TEAMS.azr.kp, last:null, termOver:false, history:[], g:newGrowth(),
     ts:newTermStats(), tend:null, career:[], salary:0, fac:1,
     sq:startSquad(), coll:newCollection(), frag:{}, fragSet:[], story:{ hero:null, term:0, inv:null, asked:0, step:{}, done:{}, ready:false }, sec:newSec(), biz:newBiz(), mgr:null, club:null, tset:null, tsetChosen:true, mab:{ set:MAB_DEFAULT.slice(), xp:{} }, ht:{ cnt:{}, set:["b1","b2","b3"] }, htV2:true, mabDef:true, pay:TUNING.term.pay0, paper:[],
-    roles:{ cap:null, pk:null, fk:null, ck:null }, capHist:[], tgoals:{}, tstat:{}, cprof:null, coffers:null, mis:null, tut:{ seen:{}, off:false, match:false }, awards:[], honors:{}, lstat:{}, awAcc:{}, awNext:[], mgrAwards:0 };
+    roles:{ cap:null, pk:null, fk:null, ck:null }, capHist:[], tgoals:{}, tstat:{}, cprof:null, coffers:null, mis:null, tut:{ seen:{}, off:false, match:false }, car:{}, shineNew:null, awards:[], honors:{}, lstat:{}, awAcc:{}, awNext:[], mgrAwards:0 };
   const W=genWorld(S.seed);
   S.league=newLeague(S,W); S.cups=newCups();
   spRenew(S);                                  // 最初のスポンサーの候補
@@ -9125,7 +9134,7 @@ function fixtureMatch(S,fx){
  * 返り値は「何が起きたか」の行(画面に出す)。
  */
 function applyResult(S,W,fx,res){
-  const C=TUNING.club, out=[], hg=res.hg, ag=res.ag;
+  const C=TUNING.club, out=[], hg=res.hg, ag=res.ag, t0=S.titles.length;
   const win=hg>ag||(hg===ag&&res.pso&&res.pso[0]>res.pso[1]);
   S.rec.gf+=hg; S.rec.ga+=ag;
   if(hg>ag)S.rec.w++; else if(hg<ag)S.rec.l++; else S.rec.d++;
@@ -9228,6 +9237,10 @@ function applyResult(S,W,fx,res){
   const card=payout(S); S.fragLast=card.frag;   // SCOUTING(フラグメント)で引いたら合った数を残す(排出の場面で出す。→docs/48)
   out.unshift("カード: "+RARITY[CARDS[card.id].rar].name+" "+nameOf(CARDS[card.id])+(card.isNew?"(NEW)":"")+(card.frag?"(SCOUTING "+card.frag.hit+"/"+card.frag.of+")":""));
 
+  // カードのキャリア(→docs/51 §51.12): 通算の記録と輝きの段。至高の輝きは新聞と秘書が知らせる
+  const shine=carAfterMatch(S,res,ag,S.titles.length-t0);
+  for(const u of shine)out.push("◆ "+nameOf(CARDS[u.id])+" の輝き「"+CAR_LV[u.lv]+"」");
+  const top=shine.find(u=>u.lv>=3); S.shineNew=top?top.id:null;
   // 称号の条件に使う記録(→term.js)
   const ts=S.ts;
   ts.kpCh+=res.kpCh||0; ts.subs+=res.subs||0;
@@ -9387,6 +9400,8 @@ function migrate(S){
   if(!S.capHist)S.capHist=[];
   if(!S.tgoals)S.tgoals={};
   if(!S.tstat)S.tstat={};
+  if(!S.car)S.car={};   // カードのキャリア(→docs/51 §51.12)
+  if(S.shineNew===undefined)S.shineNew=null;
   if(!S.paper)S.paper=[];
   if(S.mgr===undefined)S.mgr=null;                 // 監督ライセンスは次に開いたときに登録する
   if(S.club===undefined)S.club=S.played>0||S.term>1?defaultClub():null;   // 途中の任期は今までのクラブのまま
@@ -10685,7 +10700,48 @@ function growCard(S,card){
   c.injK=pTagOn(S,card.id,"noInj")?0:playerTagK(S,card.id,"inj");   // ケガに強い・ケガがち・MVP
   c.ss=g.ss; c.is=g.is;
   c.fat0=g.fat;                              // 練習の疲れを残したまま試合を始める
+  // カードのキャリア(→docs/51 §51.12): 輝きの段で能力を足す。至高の輝きは KP の効き目も
+  const cb=carBonus(S,card); for(const k in cb)c[k]=clamp(c[k]+cb[k],1,STAT_MAX);
+  if(carLv(S,card.id)>=3)c.buffK*=TUNING.car.skK;
   return c;
+}
+
+/* ---------- カードのキャリア(→docs/51 §51.12) ----------
+   S.car = { カード id: { ap 出場, gl 得点, as アシスト, mvp, cs 無失点(DF・GK), tt タイトル } }。コレクションと同じく任期をまたいで残る */
+const CAR_LV=["","片鱗","開花","至高の輝き"];
+const carOf=(S,id)=>(S.car||{})[id]||null;
+/** 至高の輝きに要る、その選手らしい記録を満たしたか */
+function carCond(c,r){
+  const C=TUNING.car.cond, g=c.pos;
+  return (r.mvp||0)>=C.mvp||(g==="FW"&&(r.gl||0)>=C.gl)||(g==="MF"&&(r.as||0)>=C.as)||((g==="DF"||g==="GK")&&(r.cs||0)>=C.cs);
+}
+/** 輝きの段(0〜3)。オールタイムレジェンドは初めから至高の輝き(全盛期をみんなが知っている) */
+function carLv(S,id){
+  const c=CARDS[id]; if(!c)return 0; if(c.rar==="A")return 3;
+  const r=carOf(S,id); if(!r)return 0; const A=TUNING.car.ap;
+  return r.ap>=A[2]&&carCond(c,r)?3:r.ap>=A[1]?2:r.ap>=A[0]?1:0;
+}
+/** 段ごとに足す能力: 片鱗 = いちばん高い能力 +1 / 開花 = 2番目 +1 / 至高の輝き = 全部 +1 */
+function carBonus(S,card){
+  const lv=carLv(S,card.id), o={}; if(!lv)return o;
+  const ord=STATS.slice().sort((a,b)=>card[b]-card[a]||STATS.indexOf(a)-STATS.indexOf(b));
+  if(lv>=3)for(const k of STATS)o[k]=1;
+  o[ord[0]]=(o[ord[0]]||0)+1; if(lv>=2)o[ord[1]]=(o[ord[1]]||0)+1;
+  return o;
+}
+/** 試合のあとに通算の記録を積む。段が上がったカードを返す [{ id, lv }] */
+function carAfterMatch(S,res,ag,titles){
+  const Z=S.car||(S.car={}), up=[], ids=res.played||[];
+  const lv0={}; for(const id of ids)lv0[id]=carLv(S,id);
+  const r=id=>Z[id]||(Z[id]={ ap:0, gl:0, as:0, mvp:0, cs:0, tt:0 });
+  for(const id of ids){ if(!CARDS[id])continue; const x=r(id); x.ap++;
+    if(ag===0&&(CARDS[id].pos==="DF"||CARDS[id].pos==="GK"))x.cs++;
+    if(titles)x.tt+=titles; }
+  for(const id in res.goals||{})if(CARDS[id]&&ids.includes(id))r(id).gl+=res.goals[id];
+  for(const id in res.assists||{})if(CARDS[id]&&ids.includes(id))r(id).as+=res.assists[id];
+  if(res.mvp&&CARDS[res.mvp]&&ids.includes(res.mvp))r(res.mvp).mvp++;
+  for(const id of ids){ const l=carLv(S,id); if(l>lv0[id])up.push({ id, lv:l }); }
+  return up;
 }
 /** 連携の線を、試合に渡す形 [a, b, 段] にする */
 function growLinks(S){
@@ -11355,6 +11411,7 @@ const SEC_LINES={
     comm:"練習は済みました。コミュニケーションがあと {n} 回使えます。",
     tired:"選手が疲れています。今日の練習は軽めにしてはいかがでしょう。",
     sign:"「！」の付いた選手が {n} 人います。話を聞いてあげてください。",
+    shine:"監督……{n}選手の、本当の輝きを見ました。長く信じて使い続けた監督だからこそ、です。",
     omen:"フレンドリーマッチです。兆しのある選手を出して勝てば、開花します。",
     final:"{c}の決勝です。ここで勝てばタイトルです。",
     hurt:"{n} がケガをしています。SQUAD で控えと入れ替えるか、メディカルで手当てしましょう。",
@@ -11370,6 +11427,7 @@ const SEC_LINES={
     comm:"練習おわりました！ コミュニケーションはあと {n} 回できますよ！",
     tired:"みんなヘトヘトみたいです……。今日は軽めにしませんか？",
     sign:"「！」の付いた選手が {n} 人いますよ！ 話を聞いてあげてください！",
+    shine:"監督、見ました!? {n}さん、すっごく輝いてました！ ずっと使い続けてきたからですよ！",
     omen:"フレンドリーマッチです！ 兆しのある選手を出して勝てば、きっと開花します！",
     final:"{c}の決勝ですよ！ 勝てばタイトルです、ドキドキしますね！",
     hurt:"{n} がケガしちゃってます！ 控えと入れ替えるか、メディカルで手当てしてあげてください！",
@@ -11385,6 +11443,7 @@ const SEC_LINES={
     comm:"練習は完了。コミュニケーションの残りは {n} 回です。",
     tired:"チームの疲労が溜まっています。今日の練習は軽めが合理的です。",
     sign:"「！」の付いた選手が {n} 人。対応を推奨します。",
+    shine:"{n}、通算の記録が規定値を超えました。……数字では測れない輝きです。正直、見とれました。",
     omen:"フレンドリーマッチです。兆しのある選手を出して勝てば、開花の確率があります。",
     final:"{c}の決勝です。勝てばタイトル。",
     hurt:"{n} が負傷中。控えとの入れ替えか、メディカルでの処置を推奨します。",
@@ -11400,6 +11459,7 @@ const SEC_LINES={
     comm:"練習はおしまい。コミュニケーションはあと {n} 回できるわよ。",
     tired:"みんな少しお疲れみたい。今日は軽めにしてあげたら？",
     sign:"「！」の付いた子が {n} 人いるわ。お話、聞いてあげて。",
+    shine:"{n}くん、とうとう本当の輝きを見せてくれたわね。あなたが長く信じてきたからよ。",
     omen:"フレンドリーマッチね。兆しのある子を出して勝てば、花が開くかも。",
     final:"{c}の決勝ね。勝てばタイトルよ。",
     hurt:"{n} がケガをしてるの。控えと替えるか、メディカルで手当てしてあげてね。",
@@ -14171,6 +14231,11 @@ const PAPER_RUMOR=["{p}に国外のビッグクラブが関心か? 関係者は�
  * 優先: 優勝 > 覚醒 > 昇格 > 新加入 > スタジアム > 施設拡充 > スター誕生 > カップ戦突破 > (ときどき)次の相手の分析 > 試合の結果
  * 新加入・スタジアム・施設は試合の外で起きるので、起きたときに S.pnews に積んでおき、次の号で使う */
 const PAPER_TOPIC={
+  // カードのキャリアの至高の輝き(→docs/51 §51.12)。覚醒より先に一面へ
+  shine:{ tag:"LEGGENDA", head:["{p}、至高の輝き","通算{ap}試合 {p}がたどり着いた場所","{p}の真価 ― 長い旅路の果てに"],
+    sub:["通算{ap}試合・{gl}得点・{as}アシスト。{mgr}監督が信じ続けた男が、本当の姿を見せた","積み重ねた日々が、一夜で花開いた"],
+    lead:["{me}で積み重ねた通算{ap}試合。{pos}の{p}が、この夜ついに本当の輝きを見せた。{mgr}監督は「彼のこの顔を、ずっと待っていた」と目を細めた。",
+          "派手な補強の陰で、{p}は黙々とピッチに立ち続けてきた。通算{ap}試合、{gl}得点、{as}アシスト。その歩みが、{town}の夜に結実した。"] },
   awaken:{ tag:"ESCLUSIVA", head:["覚醒！ {p}、別次元へ","{p}が覚醒 ― 指揮官も「想像以上だ」","もう誰にも止められない {p}、ついに目覚める"],
     sub:["練習場で異次元の動き。{me}に新たな切り札が生まれた","チームメイトも驚く変貌ぶり。次の試合で真価が問われる"],
     lead:["{pos}の{p}({age}歳)がついに覚醒した。関係者によれば、ここ数週間の練習から「何かが違う」と噂になっていたという。{mgr}監督は多くを語らないが、起用法に変化があるかもしれない。",
@@ -14296,7 +14361,8 @@ function paperTopic(S,L,art,v,pick,rng){
   const news=S.pnews||[]; S.pnews=[];
   let t=null, x={}, photo=art.photo;
   let m;
-  if((m=find(/^⭐ (.+?) が覚醒/))){ const id=S.sq.find(i=>nameOf(CARDS[i])===m[1]); if(id){ t="awaken"; x=pc(id); photo=id; } }
+  if(S.shineNew&&CARDS[S.shineNew]&&find(/^◆ .+「至高の輝き」/)){ const id=S.shineNew, r=(S.car||{})[id]||{}; t="shine"; x=Object.assign(pc(id),{ ap:r.ap||0, gl:r.gl||0, as:r.as||0 }); photo=id; }
+  if(!t&&(m=find(/^⭐ (.+?) が覚醒/))){ const id=S.sq.find(i=>nameOf(CARDS[i])===m[1]); if(id){ t="awaken"; x=pc(id); photo=id; } }
   if(!t&&find(/^⬆ 昇格/)&&typeof divName==="function"){ t="promo"; x={ div:divName(S.grade+1) }; }
   if(!t){ const j=news.filter(n=>n.t==="join"&&CARDS[n.id]).pop(); if(j){ t="join"; x=pc(j.id); photo=j.id; } }
   if(!t){ const n=news.filter(n=>n.t==="stad").pop(); if(n&&typeof TUNING!=="undefined"){ const sd=TUNING.biz.stad[n.lv-1]; t="stad"; x={ st:sd.name, cap:(sd.cap/10000).toFixed(1), lv:n.lv }; photo=null; art.stadLv=n.lv; } }
@@ -16067,7 +16133,12 @@ function dossierHtml(S,id,c,no){
   const hist=(g.hist||[]).length?'<ul class="pr-tl">'+g.hist.slice().reverse().map(h=>'<li><b>#'+h[0]+'</b>'+h[1]+'</li>').join("")+'</ul>':'<p class="dim">まだ記録はない</p>';
   const part=Object.keys(S.g.links).map(k=>{ const p=k.split("|"), l=S.g.links[k]; return p.includes(id)&&l.lv>=2?{ o:p[0]===id?p[1]:p[0], lv:l.lv }:null; }).filter(x=>x&&CARDS[x.o]).sort((a,b)=>b.lv-a.lv).slice(0,3);
   const partners=part.length?'<div class="pr-part">'+part.map(x=>'<div class="'+(x.lv>=3?'gold':'')+'">'+cardHtml(x.o,"s")+'<b>'+nameOf(CARDS[x.o])+'</b><small>'+REL_LABEL[x.lv]+'</small></div>').join("")+'</div>':'<p class="dim">まだいない</p>';
-  return no(["SCOUT","NOTE"])+'<p class="pr-note">'+note+'</p>'+no(["THIS","TERM"])+term+no(["GROWTH","HISTORY"])+hist+no(["LINK","PARTNERS"])+partners;
+  // 通算(カードのキャリア。→docs/51 §51.12): 出場・得点・アシスト・MVP と、輝きの段・次の段まで
+  const cr=carOf(S,id)||{ ap:0, gl:0, as:0, mvp:0 }, lv=carLv(S,id), A=TUNING.car.ap;
+  const nx=lv>=3?'':lv===2?(cr.ap<A[2]?'次の輝きまで '+(A[2]-cr.ap)+'試合':'？？？'):'次の輝きまで '+(A[lv]-cr.ap)+'試合';
+  const career='<div class="pr-nums"><div><b>'+cr.ap+'</b><span>出場</span></div><div><b>'+cr.gl+'</b><span>得点</span></div><div><b>'+cr.as+'</b><span>アシスト</span></div><div><b>'+(cr.mvp||0)+'</b><span>MVP</span></div></div>'+
+    '<p class="pr-shine">'+(lv?'<b>'+"◆".repeat(lv)+'</b>'+CAR_LV[lv]:'')+(nx?'<small>'+nx+'</small>':'')+'</p>';
+  return no(["SCOUT","NOTE"])+'<p class="pr-note">'+note+'</p>'+no(["THIS","TERM"])+term+no(["CAREER","RECORD"])+career+no(["GROWTH","HISTORY"])+hist+no(["LINK","PARTNERS"])+partners;
 }
 /** 型ごとの人物評の書き出し(→docs/34 §34.4) */
 const PTYPE_NOTE={ gk_stop:"ゴール前で両手を広げる守護神。シュートへの反応は確かだ。", gk_sweep:"前に出て裏のボールを処理する、守備範囲の広いキーパー。", gk_feed:"足元の技術とキックで攻撃の起点になるキーパー。",
@@ -16428,7 +16499,8 @@ function cardHtml(id,size,extra){
   return '<div class="kc r-'+rarCls(r)+' kc-'+size+(extra||"")+'" data-act="card" data-id="'+id+'" style="--tc:'+cardColor(c)+'">'+
     '<i class="k-band"></i>'+(EMB_PRE[r]?'<i class="k-emb2" data-t="'+EMB_PRE[r]+' '+(EMB_POS[c.pos]||c.pos)+'">'+EMB_PRE[r]+' '+(EMB_POS[c.pos]||c.pos)+'</i>':'')+'<div class="k-art">'+(artSrc(c,"play")?'<img class="k-img" src="'+artSrc(c,"play")+'" alt="">':poseSvg(c))+'</div>'+
     (cardTeam(c)?'<i class="k-emb">'+emblemSvg(cardTeam(c),size==="m"?22:13)+'</i>':'')+
-    '<div class="k-top"><b class="k-no">'+statTotal(c)+'</b><i class="k-pos '+c.pos.toLowerCase()+'">'+c.pos+'</i></div>'+
+    '<div class="k-top"><b class="k-no">'+statTotal(c)+'</b><i class="k-pos '+c.pos.toLowerCase()+'">'+c.pos+'</i>'+
+      (()=>{ const lv=CL.S?carLv(CL.S,id):0; return lv?'<i class="k-shine'+(lv>=3?' top':'')+'" aria-label="'+CAR_LV[lv]+'">'+"◆".repeat(lv)+'</i>':''; })()+'</div>'+   // 輝きの段(→docs/51 §51.12)
     '<div class="k-rar">'+RAR_TAG[r]+' '+(c.season||CARD_SEASON)+'</div>'+(c.rc?'<i class="k-rc">RC</i>':'')+   // ルーキーカード(→docs/43 B)
     '<div class="k-name"><b>'+nameOf(c)+'</b><small>'+clubOfCard(c)+'<em class="k-num">'+c.no+'</em></small></div>'+
     '<i class="k-cno">'+cardNoOf(c)+'</i>'+
@@ -16676,6 +16748,7 @@ function secLine(S){
   const sign=Object.keys(g.pl).filter(id=>hasSign(S,id)).length;
   const omen=pl.filter(p=>p.q||p.sq).length+Object.values(g.links).filter(l=>l.gold).length;
   // ケガをした先発がいれば、入れ替えかケアを勧める(→docs/08 §8.8)
+  if(S.shineNew&&CARDS[S.shineNew])return secSay(S,"shine",{ n:nameOf(CARDS[S.shineNew]) });   // 至高の輝き(→docs/51 §51.12)。次の試合まで
   const hurt=S.sq.slice(0,11).filter(id=>g.pl[id]&&g.pl[id].mot===0);
   if(hurt.length&&g.step!=="ready")return secSay(S,"hurt",{ n:hurt.map(cname).join("・") });
   const rh=secRepHint(S); if(rh)return rh;      // ごくまれに、視察レポートの出来(親密度)をほのめかす(→docs/14 §14.170)
@@ -16811,6 +16884,7 @@ function formHtml(S){
 const NEWS_ORDER=["【速報】","【独占】","【話題】","【分析】","【スポンサー】","【クラブ】","【うわさ】"];
 function newsPick(a){
   if(!a)return null;
+  if(a.topic==="shine"||a.topic==="story")return a.head;   // 至高の輝き・レジェンドの軌跡は一面の見出しを
   for(const t of NEWS_ORDER){ const x=a.side.find(y=>y.indexOf(t)===0); if(x)return x; }
   return a.head;
 }
@@ -16826,6 +16900,7 @@ function newsLineHtml(){
 function secNeeded(S){
   if(CL.alert||CL.secDone)return true;
   if(S.sec&&S.sec.ev!=null)return true;
+  if(S.shineNew)return true;                      // 至高の輝き(→docs/51 §51.12)
   const g=S.g, fx=CL.fx;
   if(S.sq.slice(0,11).some(id=>g.pl[id]&&g.pl[id].mot===0)&&g.step!=="ready")return true;   // ケガ
   if(fx&&fx.kind==="friendly"&&(Object.values(g.pl).some(p=>p.q||p.sq)||Object.values(g.links).some(l=>l.gold)))return true;   // 兆し
@@ -16838,7 +16913,7 @@ function secHtml(){
   const S=CL.S, se=secOf(S);
   // 監督室の短い会話(親密度のイベント)。会話があるときは一言の札を出さない(秘書の札は1枚。保存の異常だけは別に出す。→docs/47 A1)
   const ev=S.sec&&S.sec.ev!=null?SEC_EVENTS[S.sec.ev]:null, talk=!S.termOver&&(ev||CL.secDone);
-  let h=talk&&!CL.alert?'':'<section class="sec">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'</b><p>'+secLine(S)+'</p></div></section>';
+  let h=talk&&!CL.alert&&!S.shineNew?'':'<section class="sec">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'</b><p>'+secLine(S)+'</p></div></section>';
   if(ev&&!S.termOver)h+='<section class="sec sec-ev">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'<em class="sec-tag talk">TALK</em></b><p>「'+secEvQ(S,ev)+'」</p>'+
     '<div class="sec-ch">'+ev.ch.map((c,i)=>'<button class="btn ch" data-act="secev" data-i="'+i+'">'+c[0]+'</button>').join("")+'</div></div></section>';
   else if(CL.secDone&&!S.termOver)h+=talkDoneHtml(CL.secDone,secAv(S),se.name,"TALK");

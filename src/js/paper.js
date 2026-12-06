@@ -29,6 +29,11 @@ const PAPER_RUMOR=["{p}に国外のビッグクラブが関心か? 関係者は�
  * 優先: 優勝 > 覚醒 > 昇格 > 新加入 > スタジアム > 施設拡充 > スター誕生 > カップ戦突破 > (ときどき)次の相手の分析 > 試合の結果
  * 新加入・スタジアム・施設は試合の外で起きるので、起きたときに S.pnews に積んでおき、次の号で使う */
 const PAPER_TOPIC={
+  // カードのキャリアの至高の輝き(→docs/51 §51.12)。覚醒より先に一面へ
+  shine:{ tag:"LEGGENDA", head:["{p}、至高の輝き","通算{ap}試合 {p}がたどり着いた場所","{p}の真価 ― 長い旅路の果てに"],
+    sub:["通算{ap}試合・{gl}得点・{as}アシスト。{mgr}監督が信じ続けた男が、本当の姿を見せた","積み重ねた日々が、一夜で花開いた"],
+    lead:["{me}で積み重ねた通算{ap}試合。{pos}の{p}が、この夜ついに本当の輝きを見せた。{mgr}監督は「彼のこの顔を、ずっと待っていた」と目を細めた。",
+          "派手な補強の陰で、{p}は黙々とピッチに立ち続けてきた。通算{ap}試合、{gl}得点、{as}アシスト。その歩みが、{town}の夜に結実した。"] },
   awaken:{ tag:"ESCLUSIVA", head:["覚醒！ {p}、別次元へ","{p}が覚醒 ― 指揮官も「想像以上だ」","もう誰にも止められない {p}、ついに目覚める"],
     sub:["練習場で異次元の動き。{me}に新たな切り札が生まれた","チームメイトも驚く変貌ぶり。次の試合で真価が問われる"],
     lead:["{pos}の{p}({age}歳)がついに覚醒した。関係者によれば、ここ数週間の練習から「何かが違う」と噂になっていたという。{mgr}監督は多くを語らないが、起用法に変化があるかもしれない。",
@@ -154,7 +159,8 @@ function paperTopic(S,L,art,v,pick,rng){
   const news=S.pnews||[]; S.pnews=[];
   let t=null, x={}, photo=art.photo;
   let m;
-  if((m=find(/^⭐ (.+?) が覚醒/))){ const id=S.sq.find(i=>nameOf(CARDS[i])===m[1]); if(id){ t="awaken"; x=pc(id); photo=id; } }
+  if(S.shineNew&&CARDS[S.shineNew]&&find(/^◆ .+「至高の輝き」/)){ const id=S.shineNew, r=(S.car||{})[id]||{}; t="shine"; x=Object.assign(pc(id),{ ap:r.ap||0, gl:r.gl||0, as:r.as||0 }); photo=id; }
+  if(!t&&(m=find(/^⭐ (.+?) が覚醒/))){ const id=S.sq.find(i=>nameOf(CARDS[i])===m[1]); if(id){ t="awaken"; x=pc(id); photo=id; } }
   if(!t&&find(/^⬆ 昇格/)&&typeof divName==="function"){ t="promo"; x={ div:divName(S.grade+1) }; }
   if(!t){ const j=news.filter(n=>n.t==="join"&&CARDS[n.id]).pop(); if(j){ t="join"; x=pc(j.id); photo=j.id; } }
   if(!t){ const n=news.filter(n=>n.t==="stad").pop(); if(n&&typeof TUNING!=="undefined"){ const sd=TUNING.biz.stad[n.lv-1]; t="stad"; x={ st:sd.name, cap:(sd.cap/10000).toFixed(1), lv:n.lv }; photo=null; art.stadLv=n.lv; } }
