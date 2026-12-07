@@ -15115,10 +15115,12 @@ function drawFrame(G,dt){
     holderId=M.ball.holder.id;
     pin.set(holderId,RV.ball);
   }
-else{
+else if(RV.ko){   // キックオフの並び: ボールはセンター
     const k=1-Math.exp(-dt/200);
     RV.ball=[lerp(RV.ball[0],0.5,k),lerp(RV.ball[1],0.5,k)];
   }
+  // それ以外(ゴールのあとの帯・リプレイの合間など、誰も持っていない間)はボールをその場に止める。
+  // 前はセンターへ寄せていたので、リプレイの前に転がっていた(2026-12-07 オーナーの指摘)
   // 速いボールの残像
   RV.trail=RV.trail||[];
   if(trail){ RV.trail.push([RV.ball[0],RV.ball[1],lift]); if(RV.trail.length>6)RV.trail.shift(); } else RV.trail.length=0;
