@@ -538,19 +538,18 @@ function advance(dt){
   const ev=G.queue.shift();
   if(ev)startEvent(ev);
 }
-/** 得点のあとの幕(→docs/29): 幕が横に流れ、覆った瞬間に全員をキックオフの並びに置き直す。明けたら一拍おいて笛。
- *  幕の色は、こちらの得点なら赤・失点なら黒。後半の始めは幕を出さない(並んだまま笛) */
+/** 得点のあとのキックオフ(→docs/29): ハーフタイムの字幕と同じ「テレビがプツンと切れる」動き。
+ *  直前の映像の写しが縦に潰れて光の線になり消える。その下では、もう全員がキックオフの並びに立っている。後半の始めは字幕が閉じるので何もしない */
 function koPrep(ev){
-  const K=TUNING.view.ko, ms=K.wipeMs;
-  G.ko=ev;
-  if(G.koHalf){ G.koHalf=false; RV.ko={ side:ev.side, by:ev.by }; return; }
-  G.hold=(ms+K.beat)*G.speed;   // 幕は実時間で流れる。待ち時間は試合の時間なので倍速の分を掛ける
-  const wrap=$("viewWrap"), old=wrap.querySelector(".ko-clip"); if(old)old.remove();
-  const w=document.createElement("div");
-  w.className="ko-clip"; w.style.setProperty("--ms",ms+"ms"); w.style.setProperty("--tc",ev.side==="A"?K.mine:K.opp);   // 蹴る側の相手が決めた
-  w.innerHTML='<div class="ko-wipe"></div>';
-  wrap.appendChild(w);
-  setTimeout(()=>{ if(G.ko!==ev)return; viewKickoff(); RV.ko={ side:ev.side, by:ev.by }; },ms*0.5);   // 覆っている間に置き直す
+  const K=TUNING.view.ko, ms=TUNING.play.capOff;
+  G.ko=ev; RV.ko={ side:ev.side, by:ev.by };
+  if(G.koHalf){ G.koHalf=false; return; }
+  G.hold=(ms+K.beat)*G.speed;   // 動きは実時間。待ち時間は試合の時間なので倍速の分を掛ける
+  const wrap=$("viewWrap"), cv=$("view"), old=wrap.querySelector(".ko-tv"); if(old)old.remove();
+  const w=document.createElement("div"); w.className="ko-tv";
+  const shot=document.createElement("canvas"); shot.width=cv.width; shot.height=cv.height; shot.getContext("2d").drawImage(cv,0,0);   // 直前の映像の写し
+  w.appendChild(shot); wrap.appendChild(w);
+  viewKickoff(); RV.ko={ side:ev.side, by:ev.by };   // 写しの下で置き直す
   setTimeout(()=>w.remove(),ms+40);
 }
 /* ---- ゴールのリプレイ(→docs/07 §7.12)。記録したイベントを遅く描き直すだけで、試合は進めない ---- */

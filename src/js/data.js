@@ -438,8 +438,8 @@ const TUNING={
     fx:{ dustMs:520, dustCd:650, skidMs:1600, netMs:1400, netAmp:0.02 },
     // セットプレー(→docs/29 §29.6): pre … 蹴る前に帯を出して並びを見せる時間(ms)/ zoom … そのときのカメラの寄りの上乗せ / wallM … 壁までの距離(m)/ wallN … 壁の人数
     sp:{ pre:900, zoom:0.08, wallM:9.15, wallN:4 },
-    // キックオフの前(→docs/29): wipeMs … 得点のあとの幕 / beat … 幕が明けてから笛まで(実時間の ms)/ mine・opp … 幕の色(こちらの得点・失点)/ h0・squeeze … 隊列の h0 より前を縮めて自陣に収める / ownH … いちばん前 / circH・circX … 相手がセンターサークルの外に立つ
-    ko:{ wipeMs:620, beat:280, mine:"#d0102f", opp:"#121318", h0:0.3, squeeze:0.4, ownH:0.46, circH:0.40, circX:15 } },
+    // キックオフの前(→docs/29): beat … 映像が切れて(プツン)から笛まで(実時間の ms)/ h0・squeeze … 隊列の h0 より前を縮めて自陣に収める / ownH … いちばん前 / circH・circX … 相手がセンターサークルの外に立つ
+    ko:{ beat:280, h0:0.3, squeeze:0.4, ownH:0.46, circH:0.40, circX:15 } },
   // 再生(見た目だけ。結果には触れない)
   //   replayN … リプレイで流し直す、得点までのボールの動きの数 / replaySlow … リプレイの速さ(1 = 通常)/ replayEnd … 終わりの間
   play:{ stepMs:620, shotMs:520, kickMs:450, goalHold:1900, shotHold:420, foulHold:800, cardHold:1500, psoHold:650,

@@ -53,14 +53,10 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:h
 
 /* ---- 試合映像 ---- */
 #viewWrap{position:relative;flex:0 0 auto;width:100%;height:clamp(110px,19dvh,160px);background:var(--pitch1)}
-/* キックオフの前の幕(→docs/29): 斜めの帯が左から右へ横切る。覆っている間に並びを置き直す */
-#viewWrap .ko-clip{position:absolute;inset:0;overflow:hidden;z-index:6;pointer-events:none}
-#viewWrap .ko-wipe{position:absolute;top:-20%;bottom:-20%;left:-25%;width:150%;z-index:6;pointer-events:none;display:flex;align-items:center;justify-content:center;
-  transform:skewX(-14deg) translateX(-120%);animation:koWipe var(--ms,620ms) cubic-bezier(.65,0,.35,1) both;
-  background:radial-gradient(circle,rgba(255,255,255,.18) 1px,transparent 1.4px) 0 0/6px 6px,
-    linear-gradient(90deg,color-mix(in srgb,var(--tc,#d0102f) 55%,#000),var(--tc,#d0102f) 50%,color-mix(in srgb,var(--tc,#d0102f) 55%,#000));
-  box-shadow:-6px 0 0 #f0cf75,6px 0 0 #f0cf75}
-@keyframes koWipe{0%{transform:skewX(-14deg) translateX(-120%)}40%,60%{transform:skewX(-14deg) translateX(0)}100%{transform:skewX(-14deg) translateX(120%)}}
+/* 得点のあとのキックオフ(→docs/29): 直前の映像の写しが、字幕の閉じ方(theme.css の capOffHt)と同じく縦に潰れて光の線になって消える */
+#viewWrap .ko-tv{position:absolute;inset:0;z-index:6;pointer-events:none;animation:capOffHt .3s cubic-bezier(.6,0,.4,1) forwards}
+#viewWrap .ko-tv canvas{display:block;width:100%;height:100%}
+#viewWrap .ko-tv::after{content:"";position:absolute;inset:0;background:#fff;box-shadow:0 0 12px #fff;animation:capFlash .3s forwards}
 #view{position:absolute;inset:0;width:100%;height:100%;display:block}
 #flash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),rgba(0,0,0,.65));transition:opacity .18s}
@@ -6156,8 +6152,8 @@ const TUNING={
     fx:{ dustMs:520, dustCd:650, skidMs:1600, netMs:1400, netAmp:0.02 },
     // セットプレー(→docs/29 §29.6): pre … 蹴る前に帯を出して並びを見せる時間(ms)/ zoom … そのときのカメラの寄りの上乗せ / wallM … 壁までの距離(m)/ wallN … 壁の人数
     sp:{ pre:900, zoom:0.08, wallM:9.15, wallN:4 },
-    // キックオフの前(→docs/29): wipeMs … 得点のあとの幕 / beat … 幕が明けてから笛まで(実時間の ms)/ mine・opp … 幕の色(こちらの得点・失点)/ h0・squeeze … 隊列の h0 より前を縮めて自陣に収める / ownH … いちばん前 / circH・circX … 相手がセンターサークルの外に立つ
-    ko:{ wipeMs:620, beat:280, mine:"#d0102f", opp:"#121318", h0:0.3, squeeze:0.4, ownH:0.46, circH:0.40, circX:15 } },
+    // キックオフの前(→docs/29): beat … 映像が切れて(プツン)から笛まで(実時間の ms)/ h0・squeeze … 隊列の h0 より前を縮めて自陣に収める / ownH … いちばん前 / circH・circX … 相手がセンターサークルの外に立つ
+    ko:{ beat:280, h0:0.3, squeeze:0.4, ownH:0.46, circH:0.40, circX:15 } },
   // 再生(見た目だけ。結果には触れない)
   //   replayN … リプレイで流し直す、得点までのボールの動きの数 / replaySlow … リプレイの速さ(1 = 通常)/ replayEnd … 終わりの間
   play:{ stepMs:620, shotMs:520, kickMs:450, goalHold:1900, shotHold:420, foulHold:800, cardHold:1500, psoHold:650,
@@ -22640,19 +22636,18 @@ function advance(dt){
   const ev=G.queue.shift();
   if(ev)startEvent(ev);
 }
-/** 得点のあとの幕(→docs/29): 幕が横に流れ、覆った瞬間に全員をキックオフの並びに置き直す。明けたら一拍おいて笛。
- *  幕の色は、こちらの得点なら赤・失点なら黒。後半の始めは幕を出さない(並んだまま笛) */
+/** 得点のあとのキックオフ(→docs/29): ハーフタイムの字幕と同じ「テレビがプツンと切れる」動き。
+ *  直前の映像の写しが縦に潰れて光の線になり消える。その下では、もう全員がキックオフの並びに立っている。後半の始めは字幕が閉じるので何もしない */
 function koPrep(ev){
-  const K=TUNING.view.ko, ms=K.wipeMs;
-  G.ko=ev;
-  if(G.koHalf){ G.koHalf=false; RV.ko={ side:ev.side, by:ev.by }; return; }
-  G.hold=(ms+K.beat)*G.speed;   // 幕は実時間で流れる。待ち時間は試合の時間なので倍速の分を掛ける
-  const wrap=$("viewWrap"), old=wrap.querySelector(".ko-clip"); if(old)old.remove();
-  const w=document.createElement("div");
-  w.className="ko-clip"; w.style.setProperty("--ms",ms+"ms"); w.style.setProperty("--tc",ev.side==="A"?K.mine:K.opp);   // 蹴る側の相手が決めた
-  w.innerHTML='<div class="ko-wipe"></div>';
-  wrap.appendChild(w);
-  setTimeout(()=>{ if(G.ko!==ev)return; viewKickoff(); RV.ko={ side:ev.side, by:ev.by }; },ms*0.5);   // 覆っている間に置き直す
+  const K=TUNING.view.ko, ms=TUNING.play.capOff;
+  G.ko=ev; RV.ko={ side:ev.side, by:ev.by };
+  if(G.koHalf){ G.koHalf=false; return; }
+  G.hold=(ms+K.beat)*G.speed;   // 動きは実時間。待ち時間は試合の時間なので倍速の分を掛ける
+  const wrap=$("viewWrap"), cv=$("view"), old=wrap.querySelector(".ko-tv"); if(old)old.remove();
+  const w=document.createElement("div"); w.className="ko-tv";
+  const shot=document.createElement("canvas"); shot.width=cv.width; shot.height=cv.height; shot.getContext("2d").drawImage(cv,0,0);   // 直前の映像の写し
+  w.appendChild(shot); wrap.appendChild(w);
+  viewKickoff(); RV.ko={ side:ev.side, by:ev.by };   // 写しの下で置き直す
   setTimeout(()=>w.remove(),ms+40);
 }
 /* ---- ゴールのリプレイ(→docs/07 §7.12)。記録したイベントを遅く描き直すだけで、試合は進めない ---- */
