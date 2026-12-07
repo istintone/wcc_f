@@ -520,7 +520,7 @@ function applyResult(S,W,fx,res){
   misAfterMatch(S,fx,out);                       // オーナーの指令(→docs/16 §16.3)
   // 育成(→grow.js)。フレンドリーマッチの勝利で、覚醒・★5・黄金線が開花する
   const gr={ played:res.played, onPitch:res.onPitch||res.played, win:hg>ag, lose:hg<ag, inj:res.inj||[], starters:res.starters||[],
-    goals:res.goals, rate:res.rate, mvp:res.mvp, kpEnd:res.kpEnd,   // 選手のタグの判定に(→docs/23)
+    goals:res.goals, rate:res.rate, mvp:res.mvp, kpEnd:res.kpEnd, oppSp:res.oppSp||[],   // 選手のタグの判定に(→docs/23)
     fame:{ giant:(hg>ag||win)&&!!fx.opp&&!!TEAMS[fx.opp]&&tierOf(fx.opp)>=S.grade+2, titles:out.filter(x=>/^🏆 /.test(x)).length, promo:out.some(x=>/^⬆ 昇格/.test(x)) } };   // スター選手(→docs/23 §23.11)
   const gl=res.played?afterMatchGrowth(S,fx,gr):[];
   gl.forEach(x=>out.push(x));

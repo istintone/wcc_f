@@ -1812,7 +1812,7 @@ function noteHtml(){
       return '<button class="nt-cat'+(CL.noteCat===k?' on':'')+'" data-act="notecat" data-v="'+k+'">'+l+'<small>'+n+'/'+all[k].length+'</small></button>'; }).join("")+'</div>';
   if(CL.noteCat&&all[CL.noteCat]){
     const L=all[CL.noteCat], got2=L.filter(id=>N[id]), un=L.length-got2.length;
-    h+='<ul class="nt-list">'+got2.map(id=>'<li><span class="tg '+cls(id)+'"><b>'+nameOfId(id)+'</b></span><small class="nt-at">第'+N[id].term+'任期で発見 ・ '+N[id].n+'回</small>'+
+    h+='<ul class="nt-list">'+got2.map(id=>'<li><span class="tg '+cls(id)+'"><b>'+nameOfId(id)+'</b></span><small class="nt-at">第'+N[id].term+'任期で発見'+(N[id].opp?'(相手)':'')+' ・ '+N[id].n+'回</small>'+
         '<p><i>付き方</i>'+noteHow(id)+'</p><p><i>効き目</i>'+noEnd(descOf(id))+'</p>'+(noteEnd(id)?'<p><i>消え方</i>'+noteEnd(id)+'</p>':'')+'</li>').join("")+'</ul>'+
       (un?'<div class="nt-un"><small>まだ見つけていない '+un+'</small>'+'<span class="tg"><b>???</b></span>'.repeat(un)+'</div>':'<p class="dim">この区分はすべて見つけた</p>');
   }
@@ -2539,7 +2539,8 @@ function startFixture(){
   sceneMatchup(fx,()=>{
     sceneHide(); hideClub();
     newMatch(m.home,m.away,m.seed,m.opts,{ title:comp.name+(fx.label?" "+fx.label:""), en:compEn(fx), career:true,
-      starters:m.home.xi.map(x=>x.card.id) });
+      starters:m.home.xi.map(x=>x.card.id),
+      oppSp:(m.away.combos||[]).filter(c=>COMBOS[c.id]&&COMBOS[c.id].special&&c.ids.every(x=>m.away.xi.some(s=>s.card.id===x))) });   // 相手の特別なコンビ(手帳に。→docs/23 §23.13 E)
   });
 }
 /** 試合が終わったら呼ぶ。結果を反映して保存し、クラブハウスへ戻る */
@@ -2561,7 +2562,7 @@ function finishFixture(M){
     if(RT0.mvp&&played.includes(RT0.mvp)){ st(RT0.mvp).mvp++; plHist(CL.S,RT0.mvp,"MVP(採点 "+(rate[RT0.mvp]||0).toFixed(1)+")"); } }
   const assists={}; for(const e of M.events)if(e.type==="shot"&&e.res==="goal"&&e.side==="H"&&e.as)assists[e.as]=(assists[e.as]||0)+1;   // 賞のアシスト王(→docs/37)
   applyResult(CL.S,CL.W,CL.fx,{ hg:M.home.score, ag:M.away.score, pso:M.pso, layout:null, kp:null, played, onPitch, inj,
-    starters:G.meta.starters||[], subs:M.home.subs, goals, assists, rate, mvp:RT0.mvp, kpEnd:M.home.kp,
+    starters:G.meta.starters||[], oppSp:G.meta.oppSp||[], subs:M.home.subs, goals, assists, rate, mvp:RT0.mvp, kpEnd:M.home.kp,
     kpCh:M.events.filter(e=>e.type==="kp"&&e.side==="H").length });
   const L=CL.S.last;
   if(L)addArticle(CL.S,makeArticle(CL.S,M,L,matchRatings(M)));   // クラブ新聞の記事(→docs/07 §7.13)

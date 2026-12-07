@@ -1007,6 +1007,12 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("任期をまたいでも手帳は残る(タグそのものはクリア)",!!(S.note.momentum&&S.note.ace)&&!(S.g.tags||[]).some(t=>t.id==="momentum"),"第"+S.term+"任期");
   const A=E.noteAll(), miss=[]; for(const k in A)for(const id of A[k])if(!E.noteHow(id))miss.push(id);
   check("手帳に載るタグ・コンビのすべてに付き方の文がある",!miss.length,miss.join(","));
+  // 相手の特別なコンビも手帳に(→docs/23 §23.13 E)
+  const S2=E.newCareer(4343), o2=[], sp=Object.values(E.COMBOS).find(C=>C.special);
+  E.comboCheck(S2,o2,[{ id:sp.id, ids:sp.ids.slice() },{ id:"k_quick", ids:[] }]);
+  check("相手の特別なコンビは手帳に書く(相手の印つき)。型のコンビは書かない",!!(S2.note["cb:"+sp.id]&&S2.note["cb:"+sp.id].opp)&&!S2.note["cb:k_quick"]&&o2.some(x=>/相手の/.test(x)),o2.join(" / "));
+  o2.length=0; E.comboCheck(S2,o2,[{ id:sp.id, ids:sp.ids.slice() }]);
+  check("2回目は知らせず、回数だけ数える",S2.note["cb:"+sp.id].n===2&&!o2.length);
 }
 // 話題のタグ(→docs/23 §23.11): スターは入場料とスポンサー収入に掛け算(年俸の稼ぎには数えない)・ゴシップ2回で問題児
 {

@@ -1190,7 +1190,7 @@ function tagsAfterMatch(S,fx,res,out){
   else if(S.g.streak===-TUNING.tag.streak)addTeamTag(S,"slump",out);
   if(fx&&fx.kind==="league"&&S.league&&S.league.done===14&&S.divMove)addTeamTag(S,S.divMove>0?"promo":"releg",out);
   nationTitleCheck(S,res,out);                  // 国の称号(→docs/23 §23.3)
-  comboCheck(S,out);                            // コンビ(→docs/23 §23.3b)
+  comboCheck(S,out,res.oppSp);                  // コンビ(→docs/23 §23.3b)。相手の特別なコンビも手帳に(§23.13 E)
   autoTeamTags(S,fx,res,out);                   // 優勝の余韻・過密日程・サポーターの熱狂
   comboTagCheck(S,out);                         // 組み合わせで変わるタグ(→docs/23 §23.12 ②)
   uniqueCheck(S,out);                           // 条件で付く固有
@@ -1505,10 +1505,13 @@ function activeCombos(S){
   const role=xiRoles(S), xi=S.sq.slice(0,11).filter(id=>S.g.pl[id]);
   return findCombos(xi,role,id=>trOf(S,id,role[id]));
 }
-/** 試合のあと: 発動したコンビを手帳に(回数を数える)。初めてのときは知らせる */
-function comboCheck(S,out){
+/** 試合のあと: 発動したコンビを手帳に(回数を数える)。初めてのときは知らせる。opp … 相手の先発でそろった特別なコンビ(→docs/23 §23.13 E) */
+function comboCheck(S,out,opp){
   for(const c of activeCombos(S)){ const k="cb:"+c.id, first=!(S.note&&S.note[k]); noteTag(S,k);
     if(first)out.push("🏷 "+c.ids.map(x=>nameOf(CARDS[x])).join("・")+" のコンビ「"+COMBOS[c.id].name+"」が発動した"); }
+  for(const c of opp||[]){ const C=COMBOS[c.id]; if(!C||!C.special)continue;
+    const k="cb:"+c.id, first=!(S.note&&S.note[k]); noteTag(S,k);
+    if(first){ S.note[k].opp=true; out.push("🏷 相手の "+C.ids.map(x=>nameOf(CARDS[x])).join("・")+" のコンビ「"+C.name+"」を見た"); } }
 }
 /** 相手のコンビ: 特別なコンビはカードがそろえば。強い相手(段4以上)は型のコンビを1〜2つ持つとみなす(ポジションが合うもの) */
 function oppCombos(def,tier){
