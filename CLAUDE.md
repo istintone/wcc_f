@@ -88,6 +88,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | テーマ(色)を足す・変える | `src/css/theme.css` の先頭のトークン(`--t-*`)の組。名前は `settings.js` の `THEMES`。**既定は暗い地の `th-bk`**(th-wr の形 + 暗い色の組。白を直に書いた部品は theme.css の末尾で直す)。設計の正本は docs/07 §7.8 |
 | カードの見た目を変える | `clubui.js` の `cardHtml`(構成)と `theme.css` の「カード」(意匠) |
 | 音を変える | `src/js/sound.js`(Web Audio で合成。音声ファイルは持たない)。BGM は末尾の `BGM_TRACKS`(曲)と `bgmPlay`(どこで鳴らすかは `showClub` / `newMatch` / `sceneResult` / タイトル)。正本は docs/14 §14.9 |
+| データの一覧を見る(手元だけ。実名入り) | タグとコンビは `node tools/gen_tag_list.js` → `tools/tag_list.local.html`、相手チームと試合の外の出来事は `node tools/gen_world_lists.js [たね]` → `tools/team_list.local.html` / `tools/event_list.local.html`(どれも `.csv` も出る。公開しない) |
 | 公開用を作る | `python build.py --dist` → `dist/`(index.html・manifest・sw.js・アイコン)。実名は入らない |
 | 公開する(外に出る操作。決めたときだけ) | `python tools/publish.py` → https://istintone.github.io/wcc_f/ |
 | 長い期間の賞(得点王・アシスト王・ベストイレブン・年間最優秀選手・ゴールデンシュー・最優秀GK・最優秀若手・最優秀監督)を変える | 仕組みは `awards.js`(`awCycleEnd` / `awTermEnd` / `awRace` / ライバルの成績 `awRivalLeague`)、数値は `TUNING.award`、画面は `clubui.js` の `awardsHtml` と `scenes.js` の `sceneAwards` → `clubtest.js` の「長い期間の賞」。正本は docs/37 |
