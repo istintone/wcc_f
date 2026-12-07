@@ -1804,6 +1804,8 @@ function noteHtml(){
   const ttl=id=>TITLES.find(x=>x.id===id.slice(3))||{};
   const nameOfId=id=>/^sc:/.test(id)?SCOOPS[id.slice(3)].name:/^cb:/.test(id)?(COMBOS[id.slice(3)]||{}).name:/^mt:/.test(id)?ttl(id).name:TAGS[id].name;
   const descOf=id=>/^sc:/.test(id)?'2択: '+SCOOPS[id.slice(3)].ch.map(c=>c[0]).join(' / '):/^cb:/.test(id)?comboDesc(COMBOS[id.slice(3)]):/^mt:/.test(id)?(TITLE_FX[id.slice(3)]?'セットすると: '+TITLE_FX[id.slice(3)].desc+' ・ ':'')+'年俸 +'+ttl(id).bonus+'億 ・ 監督の格 '+ttl(id).grade:TAGS[id].desc;
+  // 効き目の文から消え方の話を外す(消え方は3行目に。→docs/23 §23.10)
+  const noEnd=t=>String(t).replace(/[(（][^()（）]*(消える|まで)[)）]/g,"").split("。").filter(x=>!/消える$|に戻る$|に変わる$|」に$/.test(x.trim())).join("。").replace(/。$/,"");
   const cls=id=>/^sc:/.test(id)?'up':/^cb:/.test(id)?'cmb':/^mt:/.test(id)?'up ttl':TAGS[id].kind==="title"?'ttl':TAGS[id].kind==="unique"?'unq':TAGS[id].kind==="fame"?'fm':TAGS[id].pol<0?'dn':'up';
   let h='<section class="card note"><h3>COACHING NOTE</h3>'+
     '<div class="nt-cats">'+NOTE_CAT.map(([k,l])=>{ const n=all[k].filter(id=>N[id]).length;
@@ -1811,7 +1813,7 @@ function noteHtml(){
   if(CL.noteCat&&all[CL.noteCat]){
     const L=all[CL.noteCat], got2=L.filter(id=>N[id]), un=L.length-got2.length;
     h+='<ul class="nt-list">'+got2.map(id=>'<li><span class="tg '+cls(id)+'"><b>'+nameOfId(id)+'</b></span><small class="nt-at">第'+N[id].term+'任期で発見 ・ '+N[id].n+'回</small>'+
-        '<p><i>付き方</i>'+noteHow(id)+'</p><p><i>効き目</i>'+descOf(id)+'</p>'+(noteEnd(id)?'<p><i>消え方</i>'+noteEnd(id)+'</p>':'')+'</li>').join("")+'</ul>'+
+        '<p><i>付き方</i>'+noteHow(id)+'</p><p><i>効き目</i>'+noEnd(descOf(id))+'</p>'+(noteEnd(id)?'<p><i>消え方</i>'+noteEnd(id)+'</p>':'')+'</li>').join("")+'</ul>'+
       (un?'<div class="nt-un"><small>まだ見つけていない '+un+'</small>'+'<span class="tg"><b>???</b></span>'.repeat(un)+'</div>':'<p class="dim">この区分はすべて見つけた</p>');
   }
   return h+'</section>';
