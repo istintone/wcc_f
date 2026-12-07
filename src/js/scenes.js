@@ -444,6 +444,28 @@ function sceneAct(act,b){
 }
 
 /**
+ * 特別なコンビのカットイン(→docs/52 §52.2)。レアKP と同じ帯に、メンバー2〜3人の絵を並べる。試合ごとに1回。タッチで飛ばせる
+ *   D … COMBOS の特別なコンビ / side … "A" なら相手
+ */
+function mateCutIn(D,side,ms,fn){
+  const old=document.querySelector(".cutin"); if(old)old.remove();
+  const cs=D.ids.map(id=>CARDS[id]).filter(Boolean);
+  const el=document.createElement("div");
+  el.className="cutin mate"+(side==="A"?" opp":"");
+  { const inMatch=typeof G!=="undefined"&&G.M&&typeof bandColor==="function";
+    el.style.setProperty("--tc",inMatch?bandColor(side):"#d0102f"); }
+  el.innerHTML='<div class="ci-band"><i class="ci-line"></i><div class="ci-mates n'+cs.length+'">'+
+    cs.map((c,i)=>{ const img=typeof artSrc==="function"?artSrc(c,"play"):null; return img?'<img src="'+img+'" alt="" style="animation-delay:'+(0.1+i*0.12).toFixed(2)+'s">':''; }).join("")+'</div>'+
+    '<div class="ci-tx"><small>'+(side==="A"?"相手の ":"")+'SPECIAL COMBO</small><b>'+D.name+'</b>'+
+    '<i>'+cs.map(nameOf).join(' ・ ')+'</i></div></div>';
+  let done=false;
+  const end=()=>{ if(done)return; done=true; el.classList.add("out"); setTimeout(()=>{ el.remove(); if(fn)fn(); },260); };
+  el.addEventListener("pointerdown",end);
+  document.body.appendChild(el);
+  if(typeof sndShimmer==="function")sndShimmer(false);
+  setTimeout(end,ms||TUNING.calls.mateMs);
+}
+/**
  * レアKP のカットイン(→docs/11 §11.6)。斜めの帯が横切り、選手の絵・固有名・技を見せる。タッチで飛ばせる。
  *   c … カード / side … "A" なら相手(帯が逆から来る) / ms … 長さ / fn … 終わったら
  */

@@ -1015,6 +1015,13 @@ body.th-bk{
 .cutin .ci-tx i{font-style:normal;font-size:11.5px;font-weight:700;margin-top:3px}
 .cutin .ci-tx em{font-style:normal;font-size:10.5px;font-weight:900;margin-top:4px;padding:1px 8px;background:#fff;color:#3b1d7a;border-radius:3px}
 .cutin.r-L .ci-tx em{color:#6b4a0c}
+/* 特別なコンビ(→docs/52): メンバー2〜3人の絵を重ねて並べる */
+.cutin.mate .ci-mates{position:relative;display:flex;align-items:flex-end;transform:rotate(8deg)}
+.cutin.mate .ci-mates img{height:150px;margin:0 -26px -20px 0;transform:none} .cutin.mate.opp .ci-mates img{transform:scaleX(-1)}
+.cutin.mate .ci-mates.n3 img{height:118px;margin-right:-34px} .cutin.mate .ci-mates.n3{margin-left:-20px}
+.cutin.mate .ci-tx{max-width:140px;margin-left:30px}
+.cutin.mate .ci-tx b{font-size:24px}
+.cutin.mate .ci-tx i{font-size:10.5px}
 #flash.mv b{font-size:36px;color:#e9d4ff}
 .th-wr #flash.mv b{font-size:38px}
 #flash.mv small{color:#d6b8ff}

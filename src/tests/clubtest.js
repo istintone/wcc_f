@@ -897,6 +897,20 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
     S4.coll[y.id]=1; E.swapSquad(S4,S4.sq[15],y.id);
     check("若手が加わると「ROOKIE」(絶好調で始まる)",(S4.g.pl[y.id].tags||[]).some(t=>t.id==="rookie")&&S4.g.pl[y.id].mot===4); }
 }
+// 実況の言葉(→docs/52): 特性・コンビ・特別なコンビ・スキル・スタイルのすべてに文がある
+{
+  console.log("\n■ 実況の言葉");
+  const C=E.CALLS, miss=[], bad=[];
+  const ok=rows=>Array.isArray(rows)&&rows.length>0;
+  for(const k in E.TAGS)if(E.TAGS[k].kind==="trait"&&!ok(C.trait[k.slice(2)]))miss.push(k);
+  for(const k in E.COMBOS){ const D=E.COMBOS[k]; if(!ok(D.special?C.mate[D.name]:C.combo[k]))miss.push(k); }
+  for(const k in E.SKILLS)if(!ok(C.skill[k]))miss.push(k);
+  for(const k in E.STYLES)if(E.STYLES[k].scope==="solo"&&!ok(C.style[k]))miss.push(k);
+  const all=[].concat(...["trait","combo","mate","skill","style"].map(g=>Object.values(C[g]).flat()),C.rare);
+  for(const [t,x] of all)if(/\{(?!a\}|b\}|m\}|n\})/.test(x)||!t||/GOAL|★/.test(x))bad.push(x);
+  check("特性・コンビ・特別なコンビ・スキル・スタイルのすべてに文がある",!miss.length,miss.join(","));
+  check("文の差し込みは {a} {b} {m} {n} だけ・★と GOAL を書かない",!bad.length,bad.join(" / "));
+}
 // コンビ(→docs/23 §23.13): 特性の組み合わせ(型)・仲間のタグの組(特別)。試合の中の動きの倍率
 {
   console.log("\n■ コンビ");

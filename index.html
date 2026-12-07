@@ -1620,6 +1620,13 @@ body.th-bk{
 .cutin .ci-tx i{font-style:normal;font-size:11.5px;font-weight:700;margin-top:3px}
 .cutin .ci-tx em{font-style:normal;font-size:10.5px;font-weight:900;margin-top:4px;padding:1px 8px;background:#fff;color:#3b1d7a;border-radius:3px}
 .cutin.r-L .ci-tx em{color:#6b4a0c}
+/* 特別なコンビ(→docs/52): メンバー2〜3人の絵を重ねて並べる */
+.cutin.mate .ci-mates{position:relative;display:flex;align-items:flex-end;transform:rotate(8deg)}
+.cutin.mate .ci-mates img{height:150px;margin:0 -26px -20px 0;transform:none} .cutin.mate.opp .ci-mates img{transform:scaleX(-1)}
+.cutin.mate .ci-mates.n3 img{height:118px;margin-right:-34px} .cutin.mate .ci-mates.n3{margin-left:-20px}
+.cutin.mate .ci-tx{max-width:140px;margin-left:30px}
+.cutin.mate .ci-tx b{font-size:24px}
+.cutin.mate .ci-tx i{font-size:10.5px}
 #flash.mv b{font-size:36px;color:#e9d4ff}
 .th-wr #flash.mv b{font-size:38px}
 #flash.mv small{color:#d6b8ff}
@@ -5193,6 +5200,7 @@ body.th-wl .cutin .ci-band{transform:rotate(-12deg);background:radial-gradient(c
   linear-gradient(90deg,color-mix(in srgb,var(--tc,#d0102f) 55%,#000),var(--tc,#d0102f) 45%,color-mix(in srgb,var(--tc,#d0102f) 70%,#fff))!important;
   box-shadow:0 0 0 3px #fff,0 0 0 6px var(--w-gold),0 20px 40px rgba(0,0,0,.6)!important}
 body.th-wl .cutin.opp .ci-band{filter:none}
+body.th-wl .cutin.mate .ci-mates{transform:rotate(12deg)} body.th-wl .cutin.mate .ci-mates img{transform:none} body.th-wl .cutin.mate.opp .ci-mates img{transform:scaleX(-1)}
 body.th-wl .cutin img,body.th-wl .cutin .ci-tx{transform:rotate(12deg)} body.th-wl .cutin.opp img{transform:rotate(12deg) scaleX(-1)}
 body.th-wl .cutin .ci-tx b{font-family:var(--f-num),var(--f-jp);font-style:italic;text-shadow:3px 3px 0 color-mix(in srgb,var(--tc,#d0102f) 40%,#000)}
 body.th-wl .cutin .ci-tx small{color:var(--w-gold2)} body.th-wl .cutin .ci-tx em{border-radius:0;color:var(--w-ink)}
@@ -5864,6 +5872,7 @@ const TUNING={
   //   up … 任命したとき本人のやる気が上がる率(任期に1回まで)/ down … 任命したとき重荷で下がる率 / drop … 外された前のキャプテンのやる気が下がる率
   cap:{ sta:[0,0.02,0.04,0.06], back:[0,0.01,0.02,0.03], up:[0,0,0.45,0.7], down:[0.4,0,0,0], drop:0.5 },
   rare:{ buffK:2.0, oppTier:5, mvW:1.6, mvHold:650, cutMs:1300 },
+  calls:{ cd:5, cdCombo:10, lateMin:70, deepH:0.78, deepGain:0.2, mateMs:1700 },   // 実況の言葉(→docs/52): 同じ元は cd 分に1回(コンビ・特別なコンビは cdCombo。スキル・スタイル・レアKP は同じ選手で1つの元)。deep … 裏へのパス(届いた深さ・前進)。mateMs … 特別なコンビのカットイン
   // スタイルのランク B / A / S / G(→docs/15 §15.5)。**チームの成長グラフだけで決まる**(選手の能力・連携・★は効かない)
   //   th … 必要な軸(2つなら低いほう)が A / S になる値。G は必要な軸がすべて金色 / k … 「得るもの」に掛かる倍率(失うものには掛からない)
   //   none … 成長グラフを持たないチーム(1試合だけのモード)のランク
@@ -21856,6 +21865,28 @@ function sceneAct(act,b){
 }
 
 /**
+ * 特別なコンビのカットイン(→docs/52 §52.2)。レアKP と同じ帯に、メンバー2〜3人の絵を並べる。試合ごとに1回。タッチで飛ばせる
+ *   D … COMBOS の特別なコンビ / side … "A" なら相手
+ */
+function mateCutIn(D,side,ms,fn){
+  const old=document.querySelector(".cutin"); if(old)old.remove();
+  const cs=D.ids.map(id=>CARDS[id]).filter(Boolean);
+  const el=document.createElement("div");
+  el.className="cutin mate"+(side==="A"?" opp":"");
+  { const inMatch=typeof G!=="undefined"&&G.M&&typeof bandColor==="function";
+    el.style.setProperty("--tc",inMatch?bandColor(side):"#d0102f"); }
+  el.innerHTML='<div class="ci-band"><i class="ci-line"></i><div class="ci-mates n'+cs.length+'">'+
+    cs.map((c,i)=>{ const img=typeof artSrc==="function"?artSrc(c,"play"):null; return img?'<img src="'+img+'" alt="" style="animation-delay:'+(0.1+i*0.12).toFixed(2)+'s">':''; }).join("")+'</div>'+
+    '<div class="ci-tx"><small>'+(side==="A"?"相手の ":"")+'SPECIAL COMBO</small><b>'+D.name+'</b>'+
+    '<i>'+cs.map(nameOf).join(' ・ ')+'</i></div></div>';
+  let done=false;
+  const end=()=>{ if(done)return; done=true; el.classList.add("out"); setTimeout(()=>{ el.remove(); if(fn)fn(); },260); };
+  el.addEventListener("pointerdown",end);
+  document.body.appendChild(el);
+  if(typeof sndShimmer==="function")sndShimmer(false);
+  setTimeout(end,ms||TUNING.calls.mateMs);
+}
+/**
  * レアKP のカットイン(→docs/11 §11.6)。斜めの帯が横切り、選手の絵・固有名・技を見せる。タッチで飛ばせる。
  *   c … カード / side … "A" なら相手(帯が逆から来る) / ms … 長さ / fn … 終わったら
  */
@@ -21878,6 +21909,175 @@ function cutIn(c,side,ms,fn){
   setTimeout(end,ms||TUNING.rare.cutMs);
 }
 
+/* 実況の言葉(→docs/52)。★スキル名の代わりに、効いたプレーを言葉で描く。DOM に触らない
+ * 1行 = [プレー(空白区切り), 文]。{a} 主役 / {b} 相手役 / {m} コンビのメンバー / {n} レアKP の固有名
+ * プレー: pass 味方へ通す / gkpass GK のパス / deep 裏へのパス(出し手と受け手) / cross クロス / recv 受ける / aerial クロスに競り勝つ
+ *   ctr 奪った直後のパス / carry 持ち運び / cut パスカット / gkcut GK がパスを切る / win 奪う / winLate 奪う(70分以降)
+ *   clear クロスを跳ね返す / goal ゴール / fkgoal FK のゴール / pkgoal PK のゴール / save セーブ / pksave PK を止める / block ブロック
+ *   offside オフサイドを取る / any どれでも
+ * ゴールの文は「⚽ GOAL!」を付けずに書く(出すときに付ける) */
+const CALLS={
+  trait:{
+    gkGuard:  [["save","{a}が立ちはだかる！ 至近距離を弾き出した"]],
+    gkSweep:  [["gkcut","{a}が飛び出して、裏へのボールを先に処理する"]],
+    gkWall:   [["save","{a}は動じない。正面でがっちり受け止める"]],
+    kicker:   [["gkpass","{a}のロングキックが、一気に前線の{b}へ"]],
+    libero:   [["carry","最後尾から{a}が持ち上がる。そのまま前へ"]],
+    sweeper:  [["cut","{a}がカバーに入って、通ったはずのボールを拾う"]],
+    stopper:  [["win","{a}が激しく寄せて、ボールを刈り取る"]],
+    airguard: [["clear","{a}が空中戦を制して、大きく跳ね返す"]],
+    builder:  [["pass","{a}が後ろから組み立てる。縦パスが{b}の足元へ"]],
+    wingback: [["carry","{a}がサイドを一気に駆け上がる"]],
+    crosser:  [["cross","{a}のピンポイントクロス、{b}が合わせる！"]],
+    fakesb:   [["pass","{a}が中へ絞って、中盤から{b}へつなぐ"]],
+    watchdog: [["win","{a}が食らいついて離さない。ボールを奪い取る"]],
+    anchor:   [["cut","{a}が中盤の底で読み切って、パスをカット"]],
+    regista:  [["pass","{a}が低い位置から縦へ。一本で局面を変える"]],
+    b2b:      [["carry","{a}が自陣から相手ゴール前まで走り切る"]],
+    worker:   [["win","{a}が戻って奪い返す。運動量が落ちない"]],
+    maker:    [["pass","{a}のラストパス、{b}がフリーで受ける"]],
+    fanta:    [["pass","{a}のひらめき！ 意表を突くパスが{b}へ"]],
+    no10:     [["pass","10番の仕事。{a}から{b}へ、決定的なパス"]],
+    shadow:   [["goal","2列目から飛び込んだ{a}が決めた！"]],
+    no95:     [["pass","{a}が下りて受け、前を向いて{b}へ"]],
+    target:   [["recv","{b}が体を張って収める。前線に起点ができた"]],
+    poacher:  [["goal","ゴール前に潜んでいた{a}、ワンタッチで押し込んだ！"]],
+    false9:   [["pass","{a}が中盤へ下りて相手を引き出し、空いたところへ{b}"]],
+    dribbler: [["carry","{a}が縦に仕掛けて、ひとりかわす！"]],
+    inside:   [["goal","{a}が中へ切り込んで、利き足で巻いた！"]]
+  },
+  combo:{
+    k_twin:    [["recv aerial","ツインタワー！ {b}が高さで競り勝つ"]],
+    k_hunter:  [["goal","ゴールハンターの連係！ {a}が仕留めた"]],
+    k_f9:      [["deep","偽9番とシャドー！ 引きつけて、{b}が裏へ抜ける"]],
+    k_aun:     [["pass","阿吽のパスルート。{a}から{b}へ、目も合わせずに通る"]],
+    k_dream:   [["carry","ドリームライン！ 翼の{a}が仕掛けて抜き去る"]],
+    k_cutin:   [["carry goal","カットイン！ {a}が中へ、外は偽サイドバックが空けている"]],
+    k_wing:    [["cross","サイドの翼が羽ばたく。{a}のクロス！"]],
+    k_shihai:  [["pass","支配のトライアングル。三角形で回して、{b}へ"]],
+    k_build:   [["pass","後ろからの組み立て。{a}から{b}へ、プレスをいなす"]],
+    k_engine:  [["winLate","エンジンルームは止まらない。終盤でも{a}が奪い返す"]],
+    k_delta:   [["win","デルタプレス！ 三人で囲んで、{a}が奪う"]],
+    k_kekkai:  [["cut","結界のトライアングル。パスコースを消して{a}がカット"]],
+    k_curtain: [["block","鉄のカーテン！ {a}がシュートを体で止める"]],
+    k_kyougeki:[["win","{m}の挟撃！ ふたりがかりで奪い取る"]],
+    k_airfort: [["clear","空の要塞。{a}がセットプレーを跳ね返す"]],
+    k_sanju:   [["save block","ゴール前の三銃士！ {a}が最後の砦になる"]],
+    k_linekeep:[["offside","ラインの番人。ラインを押し上げて、{b}をオフサイドに"]],
+    k_quick:   [["ctr","速攻の起点！ {a}から一気に前線の{b}へ"]]
+  },
+  // 特別なコンビ(仲間のタグ)。名前で引く(tools/combo_source.txt の名前)
+  mate:{
+    "コンダクター":   [["pass","コンダクターがタクトを振る。{m}のパスワークで中盤を支配！"]],
+    "スピードスター": [["carry goal","スピードスター！ {a}が一瞬で置き去りにする"]],
+    "ガーディアン":   [["block","ガーディアンの壁！ {a}がゴール前でシュートを跳ね返す"]],
+    "ツインロック":   [["win","ツインロック。{m}が鍵をかけ、{b}を封じ込める"]],
+    "サイクロン":     [["pass win","サイクロンが吹き荒れる。{m}が奪っては回し、回しては奪う"]],
+    "エアマスター":   [["aerial clear","エアマスター！ 空の戦いはすべて{a}のもの"]],
+    "トライデント":   [["goal","トライデントの三叉の矛、{a}が突き刺した！"]],
+    "アイアンマン":   [["win","アイアンマンの鉄の中盤。{a}が潰して奪い取る"]],
+    "ライトニング":   [["deep","ライトニング！ 稲妻のように{b}が裏へ抜け出す"]],
+    "フォートレス":   [["cut block","フォートレスは崩れない。{a}が要塞の門を閉じる"]],
+    "インベイダー":   [["recv","インベイダーが侵入！ {b}がゴール前で受ける"]],
+    "メトロノーム":   [["pass","メトロノームが時を刻む。{m}が乱れぬリズムで回す"]],
+    "マジシャン":     [["carry pass","マジシャンの魔法。{a}が狭い隙間をすり抜けて{b}へ"]],
+    "ショットガン":   [["goal","ショットガンが火を噴いた！ {a}の一撃"]]
+  },
+  skill:{
+    hunter:   [["goal","{a}が冷静に流し込む。点を取る男だ"]],
+    middle:   [["goal","{a}の豪快なミドル！"]],
+    runner:   [["carry","{a}がラインの裏へ抜け出した！"]],
+    drib:     [["carry","{a}のドリブル、するすると前へ"]],
+    wing:     [["carry","{a}がサイドから縦へ突破する"]],
+    cross:    [["cross","{a}の高精度クロス、{b}の頭へ"]],
+    chance:   [["pass","{a}が決定機を作る。{b}へ絶妙のパス"]],
+    fanta:    [["pass carry","{a}の魔法のようなタッチ"]],
+    post:     [["pass","{a}が背負って収め、{b}へ落とす"]],
+    target:   [["recv","{b}が高い位置でしっかり収める"]],
+    tower:    [["aerial","{b}が頭ひとつ抜け出す！"]],
+    maker:    [["pass","{a}が試合を組み立てる。{b}へ展開"]],
+    passer:   [["pass","{a}の正確なパス、{b}の足元へぴたり"]],
+    thru:     [["pass","{a}のスルーパス！ {b}が抜け出す"]],
+    longp:    [["pass","{a}が深い位置から長いボールを{b}へ"]],
+    sprint:   [["carry","{a}がスピードで振り切る！"]],
+    combo:    [["pass","{a}と{b}、息の合ったワンツー"]],
+    allout:   [["carry pass","{a}が攻撃の先頭に立つ"]],
+    over:     [["carry","{a}が外を回って追い越していく"]],
+    area:     [["goal","エリアの中は{a}の庭だ！"]],
+    kicker:   [["fkgoal","{a}のフリーキックが壁を越えて突き刺さる！"]],
+    god:      [["goal","{a}、さすがの一言！"]],
+    hunt:     [["win","{a}が狙いすましてボールを奪う"]],
+    chase:    [["win","{a}が前線から追い回して奪う"]],
+    mark:     [["win","{a}がぴったり付いて自由にさせない"]],
+    manmark:  [["win","{a}が{b}を完全に封じる"]],
+    cover:    [["cut","{a}が絶妙なカバーでカット"]],
+    libero:   [["carry pass","{a}が最後尾から攻撃に加わる"]],
+    leader:   [["block","{a}が声を出しながら、体を投げ出してブロック"]],
+    line:     [["offside","{a}がラインを操り、{b}をオフサイドにはめる"]],
+    captain:  [["win","{a}が鼓舞する。チームはまだ諦めない"]],
+    dynamo:   [["win","{a}の運動量は終盤でも衰えない"]],
+    stopper:  [["save","{a}のビッグセーブ！"]],
+    pkstop:   [["pksave","{a}がPKを止めた！"]],
+    sweeper:  [["gkcut","{a}が大きく飛び出してクリア"]],
+    feeder:   [["gkpass","{a}の正確なフィード、{b}へ"]],
+    cutin:    [["goal","{a}が中へ持ち込んで、巻いたシュート！"]],
+    false9:   [["pass","{a}が下りてきて、空いたスペースへ{b}"]],
+    jackal:   [["goal","こぼれ球に{a}が誰より早く反応した！"]],
+    gegen:    [["win","奪われた瞬間、{a}がすぐに奪い返す！"]],
+    bigmatch: [["goal","大舞台で{a}が輝く！"]],
+    pkace:    [["pkgoal","{a}、落ち着いてPKを沈めた"]],
+    oneone:   [["save","{a}が1対1を制した！"]],
+    touch:    [["carry","{a}の柔らかいトラップ、ひとつで前を向く"]],
+    intercept:[["cut","{a}がパスを読み切ってインターセプト"]],
+    block:    [["block","{a}が体を張ってシュートブロック"]],
+    aerial:   [["clear","{a}が空中戦を制する"]],
+    clutch:   [["goal","土壇場で{a}が決めた！"]],
+    innerlap: [["carry","{a}が内側を駆け上がる"]],
+    carrier:  [["carry","{a}がボールを運んで、陣地を押し上げる"]],
+    inswing:  [["cross","{a}の逆足のクロス、ゴールへ向かう軌道！"]]
+  },
+  style:{
+    K01:[["any","{a}が降臨した。ピッチの空気が変わる"]],
+    K02:[["pass carry","{a}のファンタジーア！ 誰も予想しないプレー"]],
+    K03:[["carry","{a}が最終ラインを破った！"]],
+    K04:[["carry","{a}がドリブルでなぎ倒していく！"]],
+    K05:[["carry","{a}がサイドを切り裂く！"]],
+    K06:[["cross","{a}のクロスが、またも精度高く入る"]],
+    K07:[["pass","{a}がまた決定機を演出する"]],
+    K08:[["goal","ゴールを狩る{a}、また決めた！"]],
+    K09:[["goal","{a}の遠い距離からの一撃！"]],
+    K10:[["pass","{a}がボールを失わない。時間を作って{b}へ"]],
+    K11:[["pass","{a}が試合を手のひらで転がす"]],
+    K12:[["carry","{a}がまたも駆け上がる。止まらない"]],
+    K13:[["goal","エリアを支配する{a}！"]],
+    K14:[["cross","{a}のキックが、またもチャンスを生む"],["fkgoal pkgoal","{a}のキックが、またもネットを揺らす！"]],
+    K15:[["win","{a}のマークは外れない"]],
+    K16:[["cut","{a}がどこにでも現れる"]],
+    K17:[["win","{a}がどこまでも追いかけて奪う"]],
+    K18:[["carry pass","{a}が後ろから試合を動かす"]],
+    K19:[["win","{a}は90分走り続ける"]],
+    K20:[["pass","{a}がチームのために走る。{b}へつなぐ"]],
+    K21:[["save","{a}がまたも止めた！ 壁のようだ"]],
+    K22:[["pksave","{a}がPKを読み切った！"]],
+    K23:[["gkcut","{a}がペナルティエリアの外まで出て処理する"]],
+    K24:[["gkpass","{a}のフィードが攻撃のスタートになる"]]
+  },
+  // レアKP: 当てはまる中から順番に
+  rare:[
+    ["any","{n}が魅せる！ {a}だ！"],
+    ["any","これが{n}！ {a}の真骨頂"],
+    ["any","{a}、{n}の輝き！"],
+    ["any","出た、{n}！ スタジアムが沸く"],
+    ["any","{n}、{a}の独壇場！"],
+    ["pass carry","{n}の{a}が持った！ 何かが起きる"],
+    ["pass carry","{a}が{n}の本領を見せる。{b}へ！"],
+    ["goal fkgoal pkgoal","{n}が決めた！ {a}だ！"],
+    ["goal fkgoal pkgoal","これぞ{n}！ {a}の一撃！"],
+    ["cut win block save pksave clear","{n}の壁！ {a}が封じ込める"],
+    ["cut win block save pksave clear","{a}、{n}の守りは破れない！"]
+  ]
+};
+
 /* =========================================================================
    wcc_f — 進行。エンジンを1ステップずつ解き、解けたイベントを順に再生する。
    再生速度を変えても、止めても、結果は変わらない(描画は読むだけ)。
@@ -21899,7 +22099,7 @@ function newMatch(homeDef,awayDef,seed,opts,meta){
   G.meta=meta||{ title:"KICK OFF", career:false };
   G.M=createMatch(homeDef||makeTeamDef("azr",false),awayDef||makeTeamDef("ros",true),G.seed,opts);
   G.queue=[]; G.cur=null; G.hold=0; G.playing=false; G.rec=[]; endReplay();
-  G.ins={}; G.kpMode=false; G.cutDone=false;
+  G.ins={}; G.kpMode=false; G.cutDone=false; G.calls={ cd:{}, rn:0, cut:false };
   viewKickoff();                                // 並び・ボール・カメラ・演出をキックオフのときに(→docs/29 §29.6)
   BD.pendingIn.clear(); BD.kp=null;
   const M=G.M;
@@ -22107,30 +22307,114 @@ function hideInfo(){ $("info").classList.remove("on"); G.info=null; }
 
 const nm=id=>{ const c=CARDS[id]; return c?nameOf(c):""; };
 const tag=ev=>"["+teamOf(G.M,ev.side).short+"] ";
-const skt=s=>s?" ★"+s:"";
+/* ---- 実況の言葉(→docs/52): 効いたプレーは、表(calls.js)の文で描く ----
+ * そのプレーの役(誰が何をしたか)を拾い、仲間のタグ → 型のコンビ → レアKP → 特性 → スタイル → スキル の順に、当てはまる文を探す。
+ * 特性・コンビはそのプレーが成功しただけで、スキル・スタイル・レアKP は試合のエンジンが「効いた」と印を付けたときだけ */
+function callRoles(ev){
+  const C=TUNING.calls, o=[], R=(tag,id)=>{ if(id)o.push([tag,id]); };
+  const deep=ev.ok&&ev.dest&&ev.from&&ev.dest[0]>=C.deepH&&ev.dest[0]-ev.from[0]>=C.deepGain;
+  const gkOf=(side,id)=>{ const p=playerOf(teamOf(G.M,side),id); return !!(p&&p.gk); };
+  const opp=ev.side==="H"?"A":"H";
+  if(ev.type==="pass"&&ev.ok){
+    const cr=/Cross|Early/.test(ev.ch||"");
+    R(gkOf(ev.side,ev.by)?"gkpass":"pass",ev.by); R("recv",ev.to);
+    if(cr){ R("cross",ev.by); R("aerial",ev.to); }
+    if(deep){ R("deep",ev.by); R("deep",ev.to); }
+    if(G.rec.length===1)R("ctr",ev.by);
+  }else if(ev.type==="pass"&&!ev.foul&&ev.vs)R(gkOf(opp,ev.vs)?"gkcut":"cut",ev.vs);
+  else if(ev.type==="carry"&&ev.ok)R("carry",ev.by);
+  else if(ev.type==="carry"&&!ev.foul&&ev.vs){ R("win",ev.vs); if(ev.min>=C.lateMin)R("winLate",ev.vs); }
+  else if(ev.type==="cross"&&ev.ok){ R("cross",ev.by); R("aerial",ev.to); R("recv",ev.to); }
+  else if(ev.type==="cross"&&ev.vs)R("clear",ev.vs);
+  else if(ev.type==="shot"&&ev.res==="goal")R(ev.sp==="pk"?"pkgoal":ev.sp==="fk"?"fkgoal":"goal",ev.by);
+  else if(ev.type==="shot"&&ev.res==="save")R(ev.sp==="pk"?"pksave":"save",ev.gk);
+  else if(ev.type==="shot"&&ev.res==="block"&&!ev.wall&&!ev.foul)R("block",ev.vs);
+  else if(ev.type==="offside")for(const p of teamOf(G.M,opp).players)R("offside",p.id);   // ラインを上げた側の誰か
+  return o;
+}
+/** 主役(a)と相手役(b)。守る側のプレーは、守った選手が主役で、攻めた選手が相手役 */
+function callAB(ev,tag,id){
+  if(tag==="recv"||tag==="aerial")return { a:ev.by, b:ev.to };
+  if(tag==="deep")return { a:ev.by, b:ev.to };
+  if(tag==="offside")return { a:id, b:ev.to };
+  if(ev.type==="shot")return ev.res==="goal"?{ a:ev.by, b:null }:{ a:id, b:ev.by };
+  if(/^(cut|gkcut|win|winLate|clear)$/.test(tag))return { a:id, b:ev.by };
+  return { a:ev.by, b:ev.to||ev.vs };
+}
+function pickCall(ev){
+  const roles=callRoles(ev); if(!roles.length)return null;
+  const C=TUNING.calls, K=G.calls||(G.calls={ cd:{}, rn:0, cut:false }), goal=ev.type==="shot"&&ev.res==="goal";
+  // エンジンが「効いた」と印を付けた選手
+  const flag=new Set();
+  if(ev.sk)flag.add(ev.ask||ev.by);
+  if(ev.dsk)flag.add(ev.type==="shot"?(ev.res==="save"?ev.gk:ev.vs):ev.vs);
+  const cands=[];   // [順位, 元の鍵, 文の行, 役, 選手, 付け足し]
+  for(const [tag,id] of roles){
+    const side=/^(cut|gkcut|win|winLate|clear|save|pksave|block|offside)$/.test(tag)?(ev.side==="H"?"A":"H"):ev.side;
+    const T=teamOf(G.M,side), p=playerOf(T,id); if(!p)continue;
+    const on=new Set(T.players.map(q=>q.id)), add=(rank,key,rows,x)=>{ if(rows)for(const r of rows)
+      if(r[0].split(" ").some(t=>t===tag||t==="any"))cands.push({ rank, key, text:r[1], tag, id, x:x||{} }); };
+    for(const cb of p.c.cmb||[]){ if(!cb.ids.every(q=>on.has(q)))continue;
+      const D=COMBOS[cb.id]; if(!D)continue;
+      if(D.special)add(0,"m:"+side+cb.id,CALLS.mate[D.name],{ m:cb.ids, sp:D });
+      else add(1,"k:"+side+cb.id,CALLS.combo[cb.id],{ m:cb.ids }); }
+    const fl=flag.has(id), st=p.kp?styleOfCard(p.c):null;
+    if(fl&&p.kp&&T.rare)add(2,"p:"+id,CALLS.rare,{ n:T.rare.name, rare:true });
+    if(p.c.trait)add(3,"t:"+id,CALLS.trait[p.c.trait]);
+    if(fl&&st&&st.scope==="solo")add(4,"p:"+id,CALLS.style[Object.keys(STYLES).find(k=>STYLES[k]===st)]);
+    if(fl&&p.c.skill)add(5,"p:"+id,CALLS.skill[p.c.skill]);
+  }
+  cands.sort((a,b)=>a.rank-b.rank);
+  for(const c of cands){
+    const last=K.cd[c.key], cd=c.rank<=1?C.cdCombo:C.cd;
+    if(!goal&&last!=null&&ev.min-last<cd)continue;
+    const ab=callAB(ev,c.tag,c.id);
+    let text=c.text;
+    if(c.x.rare){   // レアKP は当てはまる文を順番に
+      const rows=CALLS.rare.filter(r=>r[0].split(" ").some(t=>t===c.tag||t==="any")&&(ab.b||!/\{b\}/.test(r[1])));
+      if(!rows.length)continue; text=rows[K.rn++%rows.length][1];
+    }
+    if(/\{b\}/.test(text)&&!ab.b)continue;
+    text=text.split("{a}").join(nm(ab.a)).split("{b}").join(nm(ab.b)).split("{n}").join(c.x.n||"")
+      .split("{m}").join((c.x.m||[]).map(nm).join("と"));
+    K.cd[c.key]=ev.min;
+    return { text, sp:c.x.sp||null, side:c.tag&&/^(cut|gkcut|win|winLate|clear|save|pksave|block|offside)$/.test(c.tag)?(ev.side==="H"?"A":"H"):ev.side };
+  }
+  return null;
+}
+/** 言葉を出す。特別なコンビは、試合で初めて出たときにカットイン(試合ごとに1回) */
+function sayCall(ev,call,goal,tail){
+  say((goal?"⚽ GOAL! ":"")+"["+teamOf(G.M,call.side).short+"] "+call.text+(tail||""),goal);
+  if(call.sp&&!G.calls.cut&&!G.replay){ G.calls.cut=true; G.hold=Math.max(G.hold||0,TUNING.calls.mateMs); mateCutIn(call.sp,call.side); }
+}
 function sayStart(ev){
   if(ev.type==="kickoff")return say(tag(ev)+"キックオフ");
   if(ev.type==="shot")
     return say(tag(ev)+(ev.nk?"指名キッカーの":"")+nm(ev.by)+(ev.sp==="pk"?"のPK！":ev.sp==="fk"?"が直接狙う！":ev.sp==="hdr"?"のヘディング！":"のシュート！"));
-  if(ev.type==="offside")return say(tag(ev)+nm(ev.by)+"の"+ev.label+" → "+nm(ev.to)+"はオフサイド");
+  const call=pickCall(ev);
+  if(ev.type==="offside")return call?sayCall(ev,call):say(tag(ev)+nm(ev.by)+"の"+ev.label+" → "+nm(ev.to)+"はオフサイド");
+  const tail=ev.foul?"(反則)":ev.ck?"、コーナーへ":ev.out?"、タッチを割る":"";
+  if(call)return sayCall(ev,call,false,ev.ok?"":tail);
   if(ev.type==="cross")
     return say(tag(ev)+nm(ev.by)+"の"+ev.label+(ev.ok?" → "+nm(ev.to)+"が競り勝つ":"は"+nm(ev.vs)+"がはね返す"));
-  const tail=ev.foul?"(反則)":ev.ck?"、コーナーへ":ev.out?"、タッチを割る":"";
   if(ev.type==="pass")
-    return say(tag(ev)+(ev.ok?nm(ev.by)+" "+ev.label+" → "+nm(ev.to)+skt(ev.sk)
-      :nm(ev.by)+"の"+ev.label+"を"+nm(ev.vs)+"がカット"+skt(ev.dsk)+tail));
+    return say(tag(ev)+(ev.ok?nm(ev.by)+" "+ev.label+" → "+nm(ev.to)
+      :nm(ev.by)+"の"+ev.label+"を"+nm(ev.vs)+"がカット"+tail));
   if(ev.type==="carry")
-    return say(tag(ev)+(ev.ok?nm(ev.by)+"の"+ev.label+skt(ev.sk)
-      :nm(ev.vs)+"が"+nm(ev.by)+"を止める"+skt(ev.dsk)+tail));
+    return say(tag(ev)+(ev.ok?nm(ev.by)+"の"+ev.label
+      :nm(ev.vs)+"が"+nm(ev.by)+"を止める"+tail));
 }
 function sayShotEnd(ev){
-  if(ev.res==="goal")return say("⚽ GOAL! "+tag(ev)+nm(ev.by)+skt(ev.sk),true);
-  if(ev.res==="save")
-    return say(tag(ev)+nm(ev.by)+"のシュートは"+nm(ev.gk)+"がセーブ"+skt(ev.dsk)+(ev.ck?"、コーナーへ":ev.reb?"、こぼれ球！":""));
+  const call=ev.res==="goal"||ev.res==="save"||ev.res==="block"?pickCall(ev):null;
+  if(ev.res==="goal")return call?sayCall(ev,call,true):say("⚽ GOAL! "+tag(ev)+nm(ev.by),true);
+  if(ev.res==="save"){ const tl=ev.ck?"、コーナーへ":ev.reb?"、こぼれ球！":"";
+    return call?sayCall(ev,call,false,tl):say(tag(ev)+nm(ev.by)+"のシュートは"+nm(ev.gk)+"がセーブ"+tl); }
   if(ev.res==="miss")return say(tag(ev)+nm(ev.by)+"のシュートは枠の外");
-  if(ev.res==="block")
-    return say(tag(ev)+nm(ev.by)+"のシュートは"+(ev.wall?"壁に当たる":nm(ev.vs)+"がブロック"+skt(ev.dsk))+
+  if(ev.res==="block"){
+    if(call)return sayCall(ev,call,false,ev.ck?"、コーナーへ":"");
+    return say(tag(ev)+nm(ev.by)+"のシュートは"+(ev.wall?"壁に当たる":nm(ev.vs)+"がブロック")+
       (ev.foul?"…反則！":ev.ck?"、コーナーへ":""));
+  }
 }
 function sayFoul(ev){
   const card=ev.card==="r"?" 🟥一発退場":ev.card==="yr"?" 🟨🟥2枚目で退場":ev.card==="y"?" 🟨警告":"";
@@ -22167,7 +22451,7 @@ function startEvent(ev){
   }
   if(ev.type==="kp"){
     const st=styleOfCard(CARDS[ev.id]);
-    say(tag(ev)+"KP "+nm(ev.id)+(ev.rare?" ▶ ★"+ev.rare:st?" ▶ "+st.name:""),true);
+    say(tag(ev)+"KP "+nm(ev.id)+(ev.rare?" ▶ "+ev.rare:st?" ▶ "+st.name:""),true);
     syncBoard(G.M); updateStyleBar(); G.hold=ev.side==="H"?500:900;
     if(ev.rare){ const p=playerOf(teamOf(G.M,ev.side),ev.id); G.hold=TUNING.rare.cutMs; cutIn(p?p.c:CARDS[ev.id],ev.side); }   // レアKP(→docs/11)
     return;
