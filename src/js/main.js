@@ -469,6 +469,7 @@ function startEvent(ev){
   const lr=G.rec[G.rec.length-1];
   if(ev.type==="kickoff"||(lr&&lr.side!==ev.side))G.rec=[];
   G.rec.push(ev); if(G.rec.length>P.replayN)G.rec.shift();
+  (G.snaps||(G.snaps=new WeakMap())).set(ev,viewSnap());   // リプレイを始める位置(この出来事が始まったときの描画)
   G.cur=ev; G.curT=0;
   $("hudClock").textContent=ev.min+(ev.at?"+":"'");
   sayStart(ev);
@@ -546,18 +547,30 @@ function koPrep(ev){
   if(!goal){ RV.ko={ side:ev.side, by:ev.by }; return; }
   RV.koWait=true;   // 幕が覆うまでは、ボールも選手も次のキックオフへ先に動かさない
   G.hold=(ms+K.beat)*G.speed;   // 幕は実時間で流れる。待ち時間は試合の時間なので倍速の分を掛ける
+  koWipe(ev.side==="A",()=>{ RV.koWait=false; if(G.ko!==ev)return; viewKickoff(); RV.ko={ side:ev.side, by:ev.by }; });   // 蹴る側の相手が決めた
+}
+/** 幕を流す(→docs/29)。mine … こちらの得点(赤)/ 失点(黒)。覆った瞬間に fn(置き直し) */
+function koWipe(mine,fn){
+  const K=TUNING.view.ko, ms=K.wipeMs;
   const wrap=$("viewWrap"), old=wrap.querySelector(".ko-clip"); if(old)old.remove();
   const w=document.createElement("div");
-  w.className="ko-clip"; w.style.setProperty("--ms",ms+"ms"); w.style.setProperty("--tc",ev.side==="A"?K.mine:K.opp);   // 蹴る側の相手が決めた
+  w.className="ko-clip"; w.style.setProperty("--ms",ms+"ms"); w.style.setProperty("--tc",mine?K.mine:K.opp);
   w.innerHTML='<div class="ko-wipe"></div>';
   wrap.appendChild(w);
-  setTimeout(()=>{ RV.koWait=false; if(G.ko!==ev)return; viewKickoff(); RV.ko={ side:ev.side, by:ev.by }; },ms*0.5);   // 覆っている間に置き直す
+  setTimeout(fn,ms*0.5);
   setTimeout(()=>w.remove(),ms+40);
 }
 /* ---- ゴールのリプレイ(→docs/07 §7.12)。記録したイベントを遅く描き直すだけで、試合は進めない ---- */
 function stepReplay(dt){
   const R=G.replay, P=TUNING.play;
-  if(!R.on){ R.on=true; $("replay").classList.add("on"); G.cur=null; }
+  // 入る前に幕(→docs/29): 覆っている間に、リプレイの1手目が始まったときの選手とボールの位置へ置き直す。明けたらそこから流す
+  if(!R.on){
+    if(!R.wipe){ const K=TUNING.view.ko, ev0=R.list[0], gl=R.list[R.list.length-1];
+      R.wipe=true; G.cur=null; RV.koWait=true; G.hold=(K.wipeMs+K.beat)*G.speed;
+      koWipe(gl.side==="H",()=>{ RV.koWait=false; if(G.replay!==R)return; viewRestore(G.snaps&&G.snaps.get(ev0)); R.on=true; $("replay").classList.add("on"); });
+      return; }
+    return;   // 幕が覆うまで待つ
+  }
   if(G.cur){
     G.curT+=dt*P.replaySlow;
     if(G.curT>=G.cur.dur)G.cur=null;

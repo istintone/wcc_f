@@ -188,6 +188,19 @@ function viewKickoff(){
   RV.ko=null; RV.vis.clear(); RV.ball=[0.5,0.5]; RV.sb=null; RV.hist=[]; RV_MV.clear();
   RV.celeb=null; RV.trail=[]; RV.fx=[]; RV.net=null; RV.cam=null; RV.kick=null;
 }
+/** 描画の位置の写し(リプレイを始める位置。→docs/29) */
+function viewSnap(){
+  const v=[]; for(const [id,st] of RV.vis)if(st&&!Array.isArray(st))v.push([id,st.x,st.y,st.face||1]);
+  return { v, ball:RV.ball.slice(), cam:RV.cam?Object.assign({},RV.cam):null };
+}
+/** 写しの位置へ置き直す(動きの途中の勢いは消す) */
+function viewRestore(sn){
+  if(!sn)return;
+  RV.ko=null; RV.koWait=false; RV.vis.clear(); RV_MV.forEach(m=>{ m.run=null; });
+  for(const [id,x,y,face] of sn.v)RV.vis.set(id,{ x, y, vx:0, vy:0, ph:Math.random()*6, face });
+  RV.ball=sn.ball.slice(); RV.cam=sn.cam?Object.assign({},sn.cam):null;
+  RV.celeb=null; RV.trail=[]; RV.net=null; RV.kw=null; RV.sb=null; RV.hist=[]; RV.lastEv=null;
+}
 function camUpdate(dt){
   const K=TUNING.view.cam, W=RV.w, H=RV.h, C=RV.cam||(RV.cam={ z:K.z0, tx:(W-W*K.z0)/2, ty:(H-H*K.z0)/2 });
   const bu=RV.ball[0], near=Math.max(0,(Math.abs(bu-0.5)-(0.5-K.zoneU))/K.zoneU);
