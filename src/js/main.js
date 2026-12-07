@@ -424,8 +424,8 @@ function startEvent(ev){
   }
   if(ev.type==="halftime"){
     sndWhistle(2,true);
-    if(typeof viewKickoff==="function")viewKickoff();   // 後半はキックオフと同じ並びから(→docs/29 §29.6)
-    RV.ko={ side:null, by:null }; G.koHalf=true;          // 画面の裏で自陣の並びに立つ。閉じたら SECOND HALF の帯(→docs/29)
+    if(typeof viewKickoff==="function")viewKickoff();   // 後半は試合の始めと同じ: 画面の裏でキックオフの並びに立ち、閉じたら笛(→docs/29)
+    RV.ko={ side:null, by:null }; G.koHalf=true;
     setPlaying(false);
     setHud(ev.hg,ev.ag,"HT");
     // ハーフタイムの指示(→docs/10 §10.8・docs/14 §14.69): 監督のバストアップが、吹き出しで登録した3つの指示を出す。
@@ -538,12 +538,20 @@ function advance(dt){
   const ev=G.queue.shift();
   if(ev)startEvent(ev);
 }
+/** 得点のあとの幕(→docs/29): 幕が横に流れ、覆った瞬間に全員をキックオフの並びに置き直す。明けたら一拍おいて笛。
+ *  幕の色は、こちらの得点なら赤・失点なら黒。後半の始めは幕を出さない(並んだまま笛) */
 function koPrep(ev){
-  const K=TUNING.view.ko;
-  G.ko=ev; RV.ko={ side:ev.side, by:ev.by }; RV.celeb=null; RV_MV.forEach(m=>{ m.run=null; });
-  if(G.koHalf){ G.koHalf=false;
-    const f=$("flash"); f.innerHTML='<b>SECOND HALF</b>'; f.className="on sp"+(ev.side==="H"?" mine":""); G.flash=true; G.hold=K.half; }
-  else G.hold=K.back;
+  const K=TUNING.view.ko, ms=K.wipeMs;
+  G.ko=ev;
+  if(G.koHalf){ G.koHalf=false; RV.ko={ side:ev.side, by:ev.by }; return; }
+  G.hold=(ms+K.beat)*G.speed;   // 幕は実時間で流れる。待ち時間は試合の時間なので倍速の分を掛ける
+  const wrap=$("viewWrap"), old=wrap.querySelector(".ko-clip"); if(old)old.remove();
+  const w=document.createElement("div");
+  w.className="ko-clip"; w.style.setProperty("--ms",ms+"ms"); w.style.setProperty("--tc",ev.side==="A"?K.mine:K.opp);   // 蹴る側の相手が決めた
+  w.innerHTML='<div class="ko-wipe"></div>';
+  wrap.appendChild(w);
+  setTimeout(()=>{ if(G.ko!==ev)return; viewKickoff(); RV.ko={ side:ev.side, by:ev.by }; },ms*0.5);   // 覆っている間に置き直す
+  setTimeout(()=>w.remove(),ms+40);
 }
 /* ---- ゴールのリプレイ(→docs/07 §7.12)。記録したイベントを遅く描き直すだけで、試合は進めない ---- */
 function stepReplay(dt){
