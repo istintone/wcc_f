@@ -1077,46 +1077,99 @@ const TRAITS={
   no10:     ["No.10",                 ["ST","OMF"],            ["MF","FW"], [{ st:["off"], k:"m" }]],
   no95:     ["No.9.5",                ["ST","CF"],             ["FW"], [{ st:["def","sta"], k:"s" }]],
   target:   ["ターゲットマン",        ["CF"],                  ["FW"], [{ st:["pow"], k:"m" }]],
-  dribbler: ["ドリブラー",            ["LWG","RWG"],           ["FW"], [{ st:["spd","tec"], k:"s" }]]
+  dribbler: ["ドリブラー",            ["LWG","RWG"],           ["FW"], [{ st:["spd","tec"], k:"s" }]],
+  // 2026-12-07 に足した11(コンビの部品。→docs/23 §23.13 A)
+  kicker:   ["キックの名手",          ["GK"],                  ["GK"], [{ st:["tec","pow"], k:"s" }]],
+  airguard: ["空中戦の番人",          ["CB"],                  ["DF"], [{ st:["pow","def"], k:"s" }]],
+  builder:  ["ビルドアッパー",        ["CB"],                  ["DF"], [{ st:["tec"], k:"m" }]],
+  fakesb:   ["偽サイドバック",        ["LSB","RSB"],           ["DF"], [{ st:["tec","sta"], k:"s" }]],
+  regista:  ["レジスタ",              ["DMF","CMF"],           ["MF"], [{ st:["tec","off"], k:"s" }]],
+  worker:   ["ハードワーカー",        ["CMF","LMF","RMF"],     ["MF"], [{ st:["sta"], k:"m" }]],
+  maker:    ["チャンスメーカー",      ["LMF","RMF","OMF"],     ["MF"], [{ st:["tec"], k:"m" }]],
+  poacher:  ["ポーチャー",            ["CF","ST"],             ["FW"], [{ st:["off"], k:"m" }]],
+  false9:   ["偽9番",                 ["CF"],                  ["FW"], [{ st:["tec"], k:"m" }]],
+  inside:   ["インサイドフォワード",  ["LWG","RWG"],           ["FW"], [{ st:["off","tec"], k:"s" }]],
+  shadow:   ["シャドーストライカー",  ["OMF","ST"],            ["MF","FW"], [{ st:["off","spd"], k:"s" }]]
 };
+/** カードの型 → いちばん合う特性(→docs/23 §23.13 B)。当たらないとき・そのポジションで効かないときは能力の近さで選ぶ */
+const PT_TRAIT={ gk_stop:"gkGuard", gk_sweep:"gkSweep", gk_feed:"kicker", cb_stop:"stopper", cb_build:"builder", cb_air:"airguard", cb_cover:"sweeper",
+  sb_atk:"wingback", sb_in:"fakesb", dm_anchor:"anchor", dm_destroy:"watchdog", dm_regista:"regista", cm_b2b:"b2b", cm_maker:"regista", cm_runner:"worker",
+  om_10:"no10", om_shadow:"shadow", om_creator:"fanta", w_drib:"dribbler", w_cutin:"inside", w_cross:"crosser", w_play:"maker",
+  cf_poach:"poacher", cf_target:"target", cf_false9:"false9", cf_all:"no95" };
 for(const k in TRAITS){ const [name,pos,grp,stat]=TRAITS[k];
   TAGS["t_"+k]={ name, scope:"player", kind:"trait", pol:1, dur:null, pos, grp, stat,
     desc:"特性("+pos.join("・")+" で出たとき): "+stat.map(x=>x.st.length===6?"能力すべて":x.st.map(s=>STAT_LABEL[s]).join("・")).join("、")+" +"+TUNING.tag.stat[stat[0].k] }; }
 
-/* ---- コンビ(→docs/23 §23.3b)----
- * 条件: メンバーの全員のあいだが黄金線 + 全員の信頼度が combo.trust 以上 + その軸が成長グラフで金色 + ポジションの型が合う(特別なコンビは決められたカードの組)
- * 効き目: メンバーが**全員先発**のとき、メンバーの能力が上がる(型 = 中、特別 = 大)。1人が入れるコンビは1つ、チームに combo.max まで。付いたら任期の終わりまで */
-TUNING.tag.combo={ trust:2, max:2 };
-// 型の枠: 細かいポジションの集まり
-const COMBO_SLOT={ MF:["DMF","CMF","OMF","LMF","RMF"], DM:["DMF","CMF"], DMF:["DMF"], CMF:["CMF"], OS:["OMF","ST"], CB:["CB"], DF:["CB","LSB","RSB"],
-  FW:["CF","ST"], ATK:["LWG","RWG","OMF","ST","CF"], MA:["DMF","CMF","OMF","LMF","RMF","LWG","RWG","ST","CF"], GK:["GK"] };
-// [id, 名前, 枠(人数ぶん), 軸(どれか1つが金色), 能力]。上から順に探す(人数の多いもの・決めの細かいものが先)
+/* ---- コンビ(→docs/23 §23.13)----
+ * 型のコンビ: 先発の11人に、決まったポジションで決まった特性を持つ選手がそろうと発動。特別なコンビ: 仲間のタグ(カードが持つ)の組が全員先発で発動
+ * 効き目: メンバーだけ、試合中のその動きの成功率が上がる(能力は上げない)。メンバーが1人でも下がると止まる。数の上限なし */
+TUNING.tag.combo={ k:[0,0,0.2,0.3], sp:[0,0,0.4,0.5], opp:{ tier:4, n:[1,2] },
+  // 動きごとの重み: 同じ k でも試合への効きがそろうように(200〜300試合で測った。→docs/23 §23.13 H)。倍率の上乗せは max まで
+  w:{ pas:1.5, shot:0.4, blk:2.5, tkl:0.55, chase:1.3, gegen:1.3, recv:0.8, aerial:0.8, recvDeep:2.5, assist:0.6, sta:2.5, cut:0.5, aerD:1.1, gk:0.3,
+      sweep:2.5, offL:2.5, ctr:2.5, crs:2.5, brk:2.5, angle:1 }, max:1.0 };   // k / sp … 人数(2・3)ごとの上乗せ(型 / 特別)。opp … 段4以上の相手は型のコンビを n 個(段4 = 1・段5 = 2)持つとみなす
+// 上がる動き: 試合のエンジンの倍率(FX0 のキー)。数は重みの倍数(ウイングは触る回数が少ないので突破の後のシュートを強く)。負は小さいほど良いもの(消耗)
+const COMBO_FX={
+  pass:   ["パスが通る",                   { pas:1 }],
+  post:   ["ポストプレー・競り合い",       { recv:1, aerial:1 }],
+  shot:   ["シュートの決定力",             { shot:1 }],
+  deep:   ["裏へ飛び出して受ける",         { recvDeep:1, pas:1 }],
+  thru:   ["裏へのスルーパス",             { assist:1, pas:1 }],
+  brk:    ["突破",                         { brk:1, shot:3 }],
+  cutin:  ["中への突破・シュート",         { brk:1, shot:3 }],
+  cross:  ["サイドからのクロス",           { crs:1 }],
+  stam:   ["終盤まで消耗しにくい",         { sta:-1 }],
+  press:  ["寄せて奪う",                   { chase:1, gegen:1 }],
+  cut:    ["パスカット",                   { cut:1 }],
+  block:  ["シュートブロック",             { blk:1 }],
+  duel:   ["1対1の寄せ",                   { tkl:1 }],
+  airD:   ["セットプレーの守り",           { aerD:1 }],
+  save:   ["セーブ・ブロック",             { gk:1, blk:1 }],
+  line:   ["裏の処理",                     { sweep:1, offL:1 }],
+  ctr:    ["奪った直後の攻め",             { ctr:1 }],
+  air:    ["空中戦",                       { aerial:1, aerD:1 }],
+  invade: ["ゴール前へ入り込んで受ける",   { recv:1, recvDeep:1 }],
+  magic:  ["狭いところの突破とラストパス", { brk:1, assist:1 }],
+  tempo:  ["パスが通る・消耗しにくい",     { pas:1, sta:-1 }],
+  cyclone:["パスが通る・寄せて奪う",       { pas:1, chase:1 }],
+  fort:   ["パスカット・シュートブロック", { cut:1, blk:1 }]
+};
+// 型のコンビ: [id, 名前, メンバー(特性の id の並び。ポジションを絞るときは [[特性…], [ポジション…]]), 上がる動き, 決まり("side" … 同じサイド)]
 const COMBO_TYPES=[
-  ["soukan",  "創造の艦隊",           ["MA","MA","MA","MA","MA"], ["R"],     [{ st:["tec","off"], k:"m" }]],
-  ["aun",     "阿吽のパスルート",     ["DMF","CMF","OS"],         ["R"],     [{ st:["off","tec"], k:"s" }]],
-  ["shihai",  "支配のトライアングル", ["MF","MF","MF"],           ["R"],     [{ st:["tec"], k:"m" }]],
-  ["koushu",  "攻守連動の絆",         ["DM","DM","DM"],           ["D"],     [{ st:["def","sta"], k:"s" }]],
-  ["delta",   "デルタプレス",         ["MF","MF","MF"],           ["D"],     [{ st:["def"], k:"m" }]],
-  ["kekkai",  "結界のトライアングル", ["DMF","CB","CB"],          ["D"],     [{ st:["def"], k:"m" }]],
-  ["sanju",   "ゴール前の三銃士",     ["GK","CB","CB"],           ["D"],     [{ st:["def","pow"], k:"s" }]],
-  ["curtain", "鉄のカーテン",         ["DF","DF","DF"],           ["D"],     [{ st:["def"], k:"m" }]],
-  ["makai",   "魔の三角地帯",         ["DF","DF","DF"],           ["C"],     [{ st:["sta","def"], k:"s" }]],
-  ["akuma",   "悪魔の三重奏",         ["ATK","ATK","ATK"],        ["R"],     [{ st:["off","tec"], k:"s" }]],
-  ["kyougeki","挟撃",                 ["CB","CB"],                ["D"],     [{ st:["def"], k:"m" }]],
-  ["dlock",   "ダブルロック",         ["CB","CB"],                ["O","P"], [{ st:["def","pow"], k:"s" }]],
-  ["tagp",    "タッグパートナー",     ["DF","DF"],                ["P"],     [{ st:["pow"], k:"m" }]],
-  ["twin",    "ツインタワー",         ["FW","FW"],                ["O","P"], [{ st:["pow","off"], k:"s" }]],
-  ["dimpact", "ダブルインパクト",     ["FW","FW"],                ["O"],     [{ st:["off"], k:"m" }]],
-  ["dream",   "ドリームライン",       ["ATK","ATK"],              ["R"],     [{ st:["tec","spd"], k:"s" }]],
-  ["ishin",   "以心伝心の絆",         ["MF","FW"],                ["R"],     [{ st:["tec","off"], k:"s" }]]
+  ["twin",    "ツインタワー",         [["target"],["target","no95"]],                                   "post"],
+  ["hunter",  "ゴールハンター",       [["poacher"],["target"]],                                         "shot"],
+  ["f9",      "偽9番とシャドー",      [["false9"],["shadow"]],                                          "deep"],
+  ["aun",     "阿吽のパスルート",     [["fanta","no10"],["no95"]],                                      "thru"],
+  ["dream",   "ドリームライン",       [[["dribbler"],["LWG"]],[["dribbler"],["RWG"]]],                  "brk"],
+  ["cutin",   "カットイン",           [["inside"],["fakesb"]],                                          "cutin", "side"],
+  ["wing",    "サイドの翼",           [["wingback"],["crosser","maker"]],                               "cross", "side"],
+  ["shihai",  "支配のトライアングル", [["anchor"],["b2b"],["fanta"]],                                   "pass"],
+  ["build",   "後ろからの組み立て",   [["builder"],["regista"]],                                        "pass"],
+  ["engine",  "エンジンルーム",       [["worker"],["worker"],["b2b"]],                                  "stam"],
+  ["delta",   "デルタプレス",         [["watchdog","b2b"],["watchdog","b2b"],["watchdog","b2b"]],       "press"],
+  ["kekkai",  "結界のトライアングル", [["watchdog","anchor"],["stopper"],["stopper"]],                  "cut"],
+  ["curtain", "鉄のカーテン",         [["stopper"],["stopper"],["sweeper"]],                            "block"],
+  ["kyougeki","挟撃",                 [["stopper"],["libero"]],                                         "duel"],
+  ["airfort", "空の要塞",             [["airguard"],["airguard"]],                                      "airD"],
+  ["sanju",   "ゴール前の三銃士",     [["gkGuard","gkWall"],["stopper"],["stopper"]],                   "save"],
+  ["linekeep","ラインの番人",         [["gkSweep"],["libero"]],                                         "line"],
+  ["quick",   "速攻の起点",           [["kicker"],["dribbler","poacher"]],                              "ctr"]
 ];
-const AX_STAT={ O:"off", D:"def", S:"spd", P:"pow", R:"tec", C:"sta" };
-/** コンビの定義(型と特別)を1つの形に: { id, name, n, slots | ids, axes, stat, special } */
 const COMBOS={};
-for(const [id,name,slots,axes,stat] of COMBO_TYPES)COMBOS["k_"+id]={ id:"k_"+id, name, n:slots.length, slots, axes, stat };
-if(typeof SPECIAL_COMBOS!=="undefined")for(const c of SPECIAL_COMBOS)
-  COMBOS[c.id]={ id:c.id, name:c.name, n:c.ids.length, ids:c.ids, axes:[c.ax], stat:[{ st:[AX_STAT[c.ax]], k:"l" }], special:true };
-const comboDesc=C=>(C.special?"特別なコンビ":"コンビ")+"(全員が先発のとき): "+C.stat.map(x=>x.st.map(s=>STAT_LABEL[s]).join("・")+" +"+TUNING.tag.stat[x.k]).join("、");
+for(const [id,name,mem,eff,rule] of COMBO_TYPES)
+  COMBOS["k_"+id]={ id:"k_"+id, name, n:mem.length, eff, side:rule==="side",
+    mem:mem.map(m=>Array.isArray(m[0])?{ tr:m[0], pos:m[1] }:{ tr:m, pos:null }) };
+// 特別なコンビ: カードが初めから持つ仲間のタグ(m_ + カードの id)。組の全員が先発でそろうと発動(→docs/23 §23.13 D)
+if(typeof SPECIAL_COMBOS!=="undefined")for(const c of SPECIAL_COMBOS){
+  COMBOS[c.id]={ id:c.id, name:c.name, n:c.ids.length, ids:c.ids, eff:c.eff, special:true };
+  for(const id of c.ids)TAGS["m_"+id]={ name:c.name, scope:"player", kind:"mate", card:true, pol:1, dur:null, combo:c.id,
+    desc:"仲間のタグ。同じタグの仲間 "+c.ids.length+"人が全員先発すると、コンビ「"+c.name+"」("+COMBO_FX[c.eff][0]+")" };
+}
+/** コンビの上乗せ(人数と、型か特別かで) */
+const comboK=C=>(C.special?TUNING.tag.combo.sp:TUNING.tag.combo.k)[Math.min(C.n,3)];
+/** コンビの試合の中の倍率({ FX0 のキー: 倍率 }) */
+function comboFx(C){ const T=TUNING.tag.combo, k=comboK(C), o={}, E=Object.entries(COMBO_FX[C.eff][1]), sq=Math.sqrt(E.length);   // 動きが2つのコンビは1つずつ控えめに
+  for(const [key,d] of E){ const u=Math.min(T.max,k*(T.w[key]||1)*Math.abs(d)/sq); o[key]=d<0?1/(1+u):1+u; } return o; }
+const comboDesc=C=>(C.special?"特別なコンビ":"コンビ")+": "+COMBO_FX[C.eff][0]+" ×"+(1+comboK(C)).toFixed(1);
 
 /* ---- 第5段(→docs/23): 固有・出来事・自動で付くチームのタグ ---- */
 Object.assign(TUNING.tag,{

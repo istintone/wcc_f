@@ -5694,8 +5694,8 @@ body:not(.th-wl)>*{opacity:0!important}
 window.addEventListener("error",e=>{ document.documentElement.dataset.boot="err: "+(e.message||"?"); });
 </script>
 <script>
-/* 生成物。手で編集しない。 python tools/gen_combos.py が tools/combo_source.txt から書き出す(→docs/23 §23.3b)。 */
-const SPECIAL_COMBOS=[{"id": "sp01", "name": "若き指揮者たち", "ids": ["cat06", "cat07", "cat08"], "ax": "R"}, {"id": "sp02", "name": "閃光の三叉槍", "ids": ["cat09", "cat10", "cat11"], "ax": "O"}, {"id": "sp03", "name": "若き防壁", "ids": ["cat03", "cat04"], "ax": "D"}, {"id": "sp04", "name": "双璧", "ids": ["nld03", "nld04"], "ax": "D"}, {"id": "sp05", "name": "北風の三角錐", "ids": ["nld06", "nld07", "nld08"], "ax": "R"}, {"id": "sp06", "name": "巨塔の壁", "ids": ["msd03", "msd04"], "ax": "P"}, {"id": "sp07", "name": "三槍の舞", "ids": ["msd08", "msd09", "msd11"], "ax": "O"}, {"id": "sp08", "name": "鉄の中盤", "ids": ["mdb06", "mdb07", "mdb08"], "ax": "D"}, {"id": "sp09", "name": "疾風の三騎", "ids": ["mdb09", "mdb10", "mdb11"], "ax": "S"}, {"id": "sp10", "name": "三重の城壁", "ids": ["mib02", "mib03", "mib04"], "ax": "D"}, {"id": "sp11", "name": "双頭の竜", "ids": ["mib10", "mib11"], "ax": "O"}, {"id": "sp12", "name": "調律の三角形", "ids": ["par06", "par07", "par08"], "ax": "R"}, {"id": "sp13", "name": "王の矛", "ids": ["mur08", "mur09", "mur11"], "ax": "O"}, {"id": "sp14", "name": "鋼と閃き", "ids": ["mcb08", "mcb10"], "ax": "O"}];
+/* 生成物。手で編集しない。 python tools/gen_combos.py が tools/combo_source.txt から書き出す(→docs/23 §23.13 D)。 */
+const SPECIAL_COMBOS=[{"id": "sp01", "name": "コンダクター", "ids": ["cat06", "cat07", "cat08"], "eff": "pass"}, {"id": "sp02", "name": "スピードスター", "ids": ["cat09", "cat10", "cat11"], "eff": "brk"}, {"id": "sp03", "name": "ガーディアン", "ids": ["cat03", "cat04"], "eff": "block"}, {"id": "sp04", "name": "ツインロック", "ids": ["nld03", "nld04"], "eff": "duel"}, {"id": "sp05", "name": "サイクロン", "ids": ["nld06", "nld07", "nld08"], "eff": "cyclone"}, {"id": "sp06", "name": "エアマスター", "ids": ["msd03", "msd04"], "eff": "air"}, {"id": "sp07", "name": "トライデント", "ids": ["msd08", "msd09", "msd11"], "eff": "shot"}, {"id": "sp08", "name": "アイアンマン", "ids": ["mdb06", "mdb07", "mdb08"], "eff": "press"}, {"id": "sp09", "name": "ライトニング", "ids": ["mdb09", "mdb10", "mdb11"], "eff": "deep"}, {"id": "sp10", "name": "フォートレス", "ids": ["mib02", "mib03", "mib04"], "eff": "fort"}, {"id": "sp11", "name": "インベイダー", "ids": ["mib10", "mib11"], "eff": "invade"}, {"id": "sp12", "name": "メトロノーム", "ids": ["par06", "par07", "par08"], "eff": "tempo"}, {"id": "sp13", "name": "マジシャン", "ids": ["mur08", "mur09", "mur11"], "eff": "magic"}, {"id": "sp14", "name": "ショットガン", "ids": ["mcb08", "mcb10"], "eff": "shot"}];
 
 /* 生成物。手で編集しない。 python tools/gen_uniques.py が tools/unique_source.txt から書き出す(→docs/23 §23.4)。 */
 const UNIQUE_CARDS={"mcb10": {"name": "北の巨神", "kind": "striker"}, "mdb10": {"name": "疾風の王", "kind": "speedster"}, "mdb11": {"name": "左の稲妻", "kind": "speedster"}, "cat09": {"name": "至高の神童", "kind": "magic"}, "cat07": {"name": "中盤の魔術師", "kind": "maestro"}, "mur11": {"name": "万能の大砲", "kind": "striker"}, "par10": {"name": "両足の芸術家", "kind": "flair"}, "par02": {"name": "縦の機関車", "kind": "runner"}, "msd08": {"name": "右翼の王", "kind": "flair"}, "msd03": {"name": "大陸の壁", "kind": "wall"}, "nld09": {"name": "右翼の星", "kind": "speedster"}, "nld03": {"name": "若き鉄壁", "kind": "wall"}, "ldb09": {"name": "天才肌の十番", "kind": "flair"}, "mib10": {"name": "不屈の点取り屋", "kind": "striker"}, "mcb01": {"name": "巨大な盾", "kind": "keeper"}, "mdr01": {"name": "鉄の守護者", "kind": "keeper"}};
@@ -6779,46 +6779,99 @@ const TRAITS={
   no10:     ["No.10",                 ["ST","OMF"],            ["MF","FW"], [{ st:["off"], k:"m" }]],
   no95:     ["No.9.5",                ["ST","CF"],             ["FW"], [{ st:["def","sta"], k:"s" }]],
   target:   ["ターゲットマン",        ["CF"],                  ["FW"], [{ st:["pow"], k:"m" }]],
-  dribbler: ["ドリブラー",            ["LWG","RWG"],           ["FW"], [{ st:["spd","tec"], k:"s" }]]
+  dribbler: ["ドリブラー",            ["LWG","RWG"],           ["FW"], [{ st:["spd","tec"], k:"s" }]],
+  // 2026-12-07 に足した11(コンビの部品。→docs/23 §23.13 A)
+  kicker:   ["キックの名手",          ["GK"],                  ["GK"], [{ st:["tec","pow"], k:"s" }]],
+  airguard: ["空中戦の番人",          ["CB"],                  ["DF"], [{ st:["pow","def"], k:"s" }]],
+  builder:  ["ビルドアッパー",        ["CB"],                  ["DF"], [{ st:["tec"], k:"m" }]],
+  fakesb:   ["偽サイドバック",        ["LSB","RSB"],           ["DF"], [{ st:["tec","sta"], k:"s" }]],
+  regista:  ["レジスタ",              ["DMF","CMF"],           ["MF"], [{ st:["tec","off"], k:"s" }]],
+  worker:   ["ハードワーカー",        ["CMF","LMF","RMF"],     ["MF"], [{ st:["sta"], k:"m" }]],
+  maker:    ["チャンスメーカー",      ["LMF","RMF","OMF"],     ["MF"], [{ st:["tec"], k:"m" }]],
+  poacher:  ["ポーチャー",            ["CF","ST"],             ["FW"], [{ st:["off"], k:"m" }]],
+  false9:   ["偽9番",                 ["CF"],                  ["FW"], [{ st:["tec"], k:"m" }]],
+  inside:   ["インサイドフォワード",  ["LWG","RWG"],           ["FW"], [{ st:["off","tec"], k:"s" }]],
+  shadow:   ["シャドーストライカー",  ["OMF","ST"],            ["MF","FW"], [{ st:["off","spd"], k:"s" }]]
 };
+/** カードの型 → いちばん合う特性(→docs/23 §23.13 B)。当たらないとき・そのポジションで効かないときは能力の近さで選ぶ */
+const PT_TRAIT={ gk_stop:"gkGuard", gk_sweep:"gkSweep", gk_feed:"kicker", cb_stop:"stopper", cb_build:"builder", cb_air:"airguard", cb_cover:"sweeper",
+  sb_atk:"wingback", sb_in:"fakesb", dm_anchor:"anchor", dm_destroy:"watchdog", dm_regista:"regista", cm_b2b:"b2b", cm_maker:"regista", cm_runner:"worker",
+  om_10:"no10", om_shadow:"shadow", om_creator:"fanta", w_drib:"dribbler", w_cutin:"inside", w_cross:"crosser", w_play:"maker",
+  cf_poach:"poacher", cf_target:"target", cf_false9:"false9", cf_all:"no95" };
 for(const k in TRAITS){ const [name,pos,grp,stat]=TRAITS[k];
   TAGS["t_"+k]={ name, scope:"player", kind:"trait", pol:1, dur:null, pos, grp, stat,
     desc:"特性("+pos.join("・")+" で出たとき): "+stat.map(x=>x.st.length===6?"能力すべて":x.st.map(s=>STAT_LABEL[s]).join("・")).join("、")+" +"+TUNING.tag.stat[stat[0].k] }; }
 
-/* ---- コンビ(→docs/23 §23.3b)----
- * 条件: メンバーの全員のあいだが黄金線 + 全員の信頼度が combo.trust 以上 + その軸が成長グラフで金色 + ポジションの型が合う(特別なコンビは決められたカードの組)
- * 効き目: メンバーが**全員先発**のとき、メンバーの能力が上がる(型 = 中、特別 = 大)。1人が入れるコンビは1つ、チームに combo.max まで。付いたら任期の終わりまで */
-TUNING.tag.combo={ trust:2, max:2 };
-// 型の枠: 細かいポジションの集まり
-const COMBO_SLOT={ MF:["DMF","CMF","OMF","LMF","RMF"], DM:["DMF","CMF"], DMF:["DMF"], CMF:["CMF"], OS:["OMF","ST"], CB:["CB"], DF:["CB","LSB","RSB"],
-  FW:["CF","ST"], ATK:["LWG","RWG","OMF","ST","CF"], MA:["DMF","CMF","OMF","LMF","RMF","LWG","RWG","ST","CF"], GK:["GK"] };
-// [id, 名前, 枠(人数ぶん), 軸(どれか1つが金色), 能力]。上から順に探す(人数の多いもの・決めの細かいものが先)
+/* ---- コンビ(→docs/23 §23.13)----
+ * 型のコンビ: 先発の11人に、決まったポジションで決まった特性を持つ選手がそろうと発動。特別なコンビ: 仲間のタグ(カードが持つ)の組が全員先発で発動
+ * 効き目: メンバーだけ、試合中のその動きの成功率が上がる(能力は上げない)。メンバーが1人でも下がると止まる。数の上限なし */
+TUNING.tag.combo={ k:[0,0,0.2,0.3], sp:[0,0,0.4,0.5], opp:{ tier:4, n:[1,2] },
+  // 動きごとの重み: 同じ k でも試合への効きがそろうように(200〜300試合で測った。→docs/23 §23.13 H)。倍率の上乗せは max まで
+  w:{ pas:1.5, shot:0.4, blk:2.5, tkl:0.55, chase:1.3, gegen:1.3, recv:0.8, aerial:0.8, recvDeep:2.5, assist:0.6, sta:2.5, cut:0.5, aerD:1.1, gk:0.3,
+      sweep:2.5, offL:2.5, ctr:2.5, crs:2.5, brk:2.5, angle:1 }, max:1.0 };   // k / sp … 人数(2・3)ごとの上乗せ(型 / 特別)。opp … 段4以上の相手は型のコンビを n 個(段4 = 1・段5 = 2)持つとみなす
+// 上がる動き: 試合のエンジンの倍率(FX0 のキー)。数は重みの倍数(ウイングは触る回数が少ないので突破の後のシュートを強く)。負は小さいほど良いもの(消耗)
+const COMBO_FX={
+  pass:   ["パスが通る",                   { pas:1 }],
+  post:   ["ポストプレー・競り合い",       { recv:1, aerial:1 }],
+  shot:   ["シュートの決定力",             { shot:1 }],
+  deep:   ["裏へ飛び出して受ける",         { recvDeep:1, pas:1 }],
+  thru:   ["裏へのスルーパス",             { assist:1, pas:1 }],
+  brk:    ["突破",                         { brk:1, shot:3 }],
+  cutin:  ["中への突破・シュート",         { brk:1, shot:3 }],
+  cross:  ["サイドからのクロス",           { crs:1 }],
+  stam:   ["終盤まで消耗しにくい",         { sta:-1 }],
+  press:  ["寄せて奪う",                   { chase:1, gegen:1 }],
+  cut:    ["パスカット",                   { cut:1 }],
+  block:  ["シュートブロック",             { blk:1 }],
+  duel:   ["1対1の寄せ",                   { tkl:1 }],
+  airD:   ["セットプレーの守り",           { aerD:1 }],
+  save:   ["セーブ・ブロック",             { gk:1, blk:1 }],
+  line:   ["裏の処理",                     { sweep:1, offL:1 }],
+  ctr:    ["奪った直後の攻め",             { ctr:1 }],
+  air:    ["空中戦",                       { aerial:1, aerD:1 }],
+  invade: ["ゴール前へ入り込んで受ける",   { recv:1, recvDeep:1 }],
+  magic:  ["狭いところの突破とラストパス", { brk:1, assist:1 }],
+  tempo:  ["パスが通る・消耗しにくい",     { pas:1, sta:-1 }],
+  cyclone:["パスが通る・寄せて奪う",       { pas:1, chase:1 }],
+  fort:   ["パスカット・シュートブロック", { cut:1, blk:1 }]
+};
+// 型のコンビ: [id, 名前, メンバー(特性の id の並び。ポジションを絞るときは [[特性…], [ポジション…]]), 上がる動き, 決まり("side" … 同じサイド)]
 const COMBO_TYPES=[
-  ["soukan",  "創造の艦隊",           ["MA","MA","MA","MA","MA"], ["R"],     [{ st:["tec","off"], k:"m" }]],
-  ["aun",     "阿吽のパスルート",     ["DMF","CMF","OS"],         ["R"],     [{ st:["off","tec"], k:"s" }]],
-  ["shihai",  "支配のトライアングル", ["MF","MF","MF"],           ["R"],     [{ st:["tec"], k:"m" }]],
-  ["koushu",  "攻守連動の絆",         ["DM","DM","DM"],           ["D"],     [{ st:["def","sta"], k:"s" }]],
-  ["delta",   "デルタプレス",         ["MF","MF","MF"],           ["D"],     [{ st:["def"], k:"m" }]],
-  ["kekkai",  "結界のトライアングル", ["DMF","CB","CB"],          ["D"],     [{ st:["def"], k:"m" }]],
-  ["sanju",   "ゴール前の三銃士",     ["GK","CB","CB"],           ["D"],     [{ st:["def","pow"], k:"s" }]],
-  ["curtain", "鉄のカーテン",         ["DF","DF","DF"],           ["D"],     [{ st:["def"], k:"m" }]],
-  ["makai",   "魔の三角地帯",         ["DF","DF","DF"],           ["C"],     [{ st:["sta","def"], k:"s" }]],
-  ["akuma",   "悪魔の三重奏",         ["ATK","ATK","ATK"],        ["R"],     [{ st:["off","tec"], k:"s" }]],
-  ["kyougeki","挟撃",                 ["CB","CB"],                ["D"],     [{ st:["def"], k:"m" }]],
-  ["dlock",   "ダブルロック",         ["CB","CB"],                ["O","P"], [{ st:["def","pow"], k:"s" }]],
-  ["tagp",    "タッグパートナー",     ["DF","DF"],                ["P"],     [{ st:["pow"], k:"m" }]],
-  ["twin",    "ツインタワー",         ["FW","FW"],                ["O","P"], [{ st:["pow","off"], k:"s" }]],
-  ["dimpact", "ダブルインパクト",     ["FW","FW"],                ["O"],     [{ st:["off"], k:"m" }]],
-  ["dream",   "ドリームライン",       ["ATK","ATK"],              ["R"],     [{ st:["tec","spd"], k:"s" }]],
-  ["ishin",   "以心伝心の絆",         ["MF","FW"],                ["R"],     [{ st:["tec","off"], k:"s" }]]
+  ["twin",    "ツインタワー",         [["target"],["target","no95"]],                                   "post"],
+  ["hunter",  "ゴールハンター",       [["poacher"],["target"]],                                         "shot"],
+  ["f9",      "偽9番とシャドー",      [["false9"],["shadow"]],                                          "deep"],
+  ["aun",     "阿吽のパスルート",     [["fanta","no10"],["no95"]],                                      "thru"],
+  ["dream",   "ドリームライン",       [[["dribbler"],["LWG"]],[["dribbler"],["RWG"]]],                  "brk"],
+  ["cutin",   "カットイン",           [["inside"],["fakesb"]],                                          "cutin", "side"],
+  ["wing",    "サイドの翼",           [["wingback"],["crosser","maker"]],                               "cross", "side"],
+  ["shihai",  "支配のトライアングル", [["anchor"],["b2b"],["fanta"]],                                   "pass"],
+  ["build",   "後ろからの組み立て",   [["builder"],["regista"]],                                        "pass"],
+  ["engine",  "エンジンルーム",       [["worker"],["worker"],["b2b"]],                                  "stam"],
+  ["delta",   "デルタプレス",         [["watchdog","b2b"],["watchdog","b2b"],["watchdog","b2b"]],       "press"],
+  ["kekkai",  "結界のトライアングル", [["watchdog","anchor"],["stopper"],["stopper"]],                  "cut"],
+  ["curtain", "鉄のカーテン",         [["stopper"],["stopper"],["sweeper"]],                            "block"],
+  ["kyougeki","挟撃",                 [["stopper"],["libero"]],                                         "duel"],
+  ["airfort", "空の要塞",             [["airguard"],["airguard"]],                                      "airD"],
+  ["sanju",   "ゴール前の三銃士",     [["gkGuard","gkWall"],["stopper"],["stopper"]],                   "save"],
+  ["linekeep","ラインの番人",         [["gkSweep"],["libero"]],                                         "line"],
+  ["quick",   "速攻の起点",           [["kicker"],["dribbler","poacher"]],                              "ctr"]
 ];
-const AX_STAT={ O:"off", D:"def", S:"spd", P:"pow", R:"tec", C:"sta" };
-/** コンビの定義(型と特別)を1つの形に: { id, name, n, slots | ids, axes, stat, special } */
 const COMBOS={};
-for(const [id,name,slots,axes,stat] of COMBO_TYPES)COMBOS["k_"+id]={ id:"k_"+id, name, n:slots.length, slots, axes, stat };
-if(typeof SPECIAL_COMBOS!=="undefined")for(const c of SPECIAL_COMBOS)
-  COMBOS[c.id]={ id:c.id, name:c.name, n:c.ids.length, ids:c.ids, axes:[c.ax], stat:[{ st:[AX_STAT[c.ax]], k:"l" }], special:true };
-const comboDesc=C=>(C.special?"特別なコンビ":"コンビ")+"(全員が先発のとき): "+C.stat.map(x=>x.st.map(s=>STAT_LABEL[s]).join("・")+" +"+TUNING.tag.stat[x.k]).join("、");
+for(const [id,name,mem,eff,rule] of COMBO_TYPES)
+  COMBOS["k_"+id]={ id:"k_"+id, name, n:mem.length, eff, side:rule==="side",
+    mem:mem.map(m=>Array.isArray(m[0])?{ tr:m[0], pos:m[1] }:{ tr:m, pos:null }) };
+// 特別なコンビ: カードが初めから持つ仲間のタグ(m_ + カードの id)。組の全員が先発でそろうと発動(→docs/23 §23.13 D)
+if(typeof SPECIAL_COMBOS!=="undefined")for(const c of SPECIAL_COMBOS){
+  COMBOS[c.id]={ id:c.id, name:c.name, n:c.ids.length, ids:c.ids, eff:c.eff, special:true };
+  for(const id of c.ids)TAGS["m_"+id]={ name:c.name, scope:"player", kind:"mate", card:true, pol:1, dur:null, combo:c.id,
+    desc:"仲間のタグ。同じタグの仲間 "+c.ids.length+"人が全員先発すると、コンビ「"+c.name+"」("+COMBO_FX[c.eff][0]+")" };
+}
+/** コンビの上乗せ(人数と、型か特別かで) */
+const comboK=C=>(C.special?TUNING.tag.combo.sp:TUNING.tag.combo.k)[Math.min(C.n,3)];
+/** コンビの試合の中の倍率({ FX0 のキー: 倍率 }) */
+function comboFx(C){ const T=TUNING.tag.combo, k=comboK(C), o={}, E=Object.entries(COMBO_FX[C.eff][1]), sq=Math.sqrt(E.length);   // 動きが2つのコンビは1つずつ控えめに
+  for(const [key,d] of E){ const u=Math.min(T.max,k*(T.w[key]||1)*Math.abs(d)/sq); o[key]=d<0?1/(1+u):1+u; } return o; }
+const comboDesc=C=>(C.special?"特別なコンビ":"コンビ")+": "+COMBO_FX[C.eff][0]+" ×"+(1+comboK(C)).toFixed(1);
 
 /* ---- 第5段(→docs/23): 固有・出来事・自動で付くチームのタグ ---- */
 Object.assign(TUNING.tag,{
@@ -7625,6 +7678,7 @@ const FX0=()=>({ chs:[], defs:[], shot:1, mid:1, aerial:1, fk:1, ck:1, pkK:1, bl
   sweep:1, lob:1, sta:1, all:1, recv:1, recvDeep:1, zone:1, chase:1, assist:1, urge:1, vsKp:1,
   angle:1, reb:1, gegen:1, big:1, gkNear:1, clutch:1,   // 新しいスキル(→docs/32 §32.8 E)
   spirit:1, offL:1, aerD:1,   // 闘将・ラインコントローラー・空中戦の守護者(→docs/32 §32.12)
+  pas:1, brk:1, crs:1, ctr:1, cut:1, tkl:1,   // コンビの動き(→docs/23 §23.13): パス・持ち運び・サイド・奪った直後の攻め / パスカット・寄せ
   cov:0, range:0 });
 function mkPlayer(card,h,x,gk){
   // fat0 = 練習の疲れ。試合をそのぶん消耗した状態で始める(→docs/05 §5.3)
@@ -7797,6 +7851,7 @@ function refreshFx(M,min){
     const solo=st&&st.scope==="solo";
     const kp=T.players.find(p=>p.kp)||null;
     const cp=rolePlayer(T,"cap"), ca=cp?capApt(cp.c):0, CP=TUNING.cap, behind=T.score<D.score;   // キャプテン(→docs/12)
+    const onP=new Set(T.players.map(p=>p.id));
     for(const p of T.players){
       const fx=FX0(), sk=skOf(p);
       const rare=p.kp?T.rare:null, mv=rare&&rare.mv?RARE_MOVES[rare.mv]:null;
@@ -7805,6 +7860,7 @@ function refreshFx(M,min){
       if(T.big&&fx.big!==1)fx.all*=fx.big;   // ビッグマッチ(→docs/32 §32.8 E)
       if(fx.spirit!==1&&(min>=Y.lateMin||T.score<D.score))fx.all*=fx.spirit;   // 闘将: 終盤と、負けているとき
       if(p.bh)for(const k in p.bh.fx)fx[k]*=p.bh.fx[k];   // 型の小さな上乗せ(→docs/32 §32.8 B)
+      if(p.c.cmb)for(const cb of p.c.cmb)if(cb.ids.every(id=>onP.has(id)))for(const k in cb.fx)fx[k]*=cb.fx[k];   // コンビ: メンバーがそろってピッチにいるあいだ(→docs/23 §23.13)
       p.mv=mv?rare.mv:null;
       if(T.setplay){ fx.fk*=1+T.setplay; fx.ck*=1+T.setplay; fx.pkK*=1+T.setplay; }
       if(p.kp){ fx.recv*=TUNING.kp.recv; if(solo)addFx(fx,st.fx,T.rk); }
@@ -8349,6 +8405,9 @@ function stepMatch(M){
     if(A.chS&&A.chW&&A.chW[ch.id])tA*=A.chS;
     if(c.kp)tA*=(A.kpS||1)*(Dt.antiDuel!=null?Dt.antiDuel:1);
     if(strayOf(c,h,x)<Y.zoneNear)tA*=c.fx.zone;
+    tA*=ch.kind==="pass"?c.fx.pas:c.fx.brk;    // コンビ(→docs/23 §23.13)
+    if(Math.abs(x-50)>I.flankX)tA*=c.fx.crs;
+    if(M.poss.n<=1)tA*=c.fx.ctr;
     if(!high)tA*=1+T.lineOff*I.lineAtk;         // ラインが高いほど敵陣に人数が掛かる
     if(ctr)tA*=I.counterK*(1+(T.mab.counter||0));   // カウンター: 守備が整う前に攻め切る(監督能力で上積み)
     if(T.ins.side&&(x-50)*T.ins.side>I.flankX){     // サイド攻撃: そのサイドの相手の守備が薄いほど通る(→docs/02 §2.15)
@@ -8368,6 +8427,7 @@ function stepMatch(M){
     if(c.kp)tD*=m.fx.vsKp; else if(Dt.others)tD*=Dt.others;
     if(m.fx.gegen!==1&&M.poss.n<=1)tD*=m.fx.gegen;   // ゲーゲンプレス: 奪われた直後(相手が奪って1手目まで。→docs/32)
     if(mk.prox>0.5)tD*=m.fx.zone;
+    tD*=m.fx.tkl*(ch.kind==="pass"?m.fx.cut:1);   // コンビ: 1対1の寄せ・パスカット(→docs/23 §23.13)
     if(!high)tD*=1-D.lineOff*I.lineDef;         // ラインが低いほど自陣が堅い
     const aSc=(eff(c,"off")*U.atkW+eff(c,ch.stat)*(1-U.atkW))*ch.risk*(rc?rc.q:1)*tA*rr(rng);
     const dSc=(eff(m,"def")*U.defW+eff(m,ch.stat)*(1-U.defW))
@@ -8921,9 +8981,8 @@ function oppDefOf(S,fx){
   // 相手の称号(→docs/23 §23.7 の 4): 段4・5のクラブと Premier Div の相手はクラブの称号、先発が同じ国籍なら国の称号も
   const strong=tierOf(fx.opp)>=4||d.rareOpp;
   d.titles=oppTitleIds(d,strong);
-  // 相手のコンビ(→docs/23 §23.7 の 4): 特別なコンビはカードがそろえば、型は強い相手だけ(強い側の軸を金色とみなす)
-  const ct=d.titles.find(t=>/^c_/.test(t)), gold={}; if(ct)for(const a of ct.slice(2))gold[a]=true;
-  d.combos=oppCombos(d,strong,gold);
+  // 相手のコンビ(→docs/23 §23.13 E): 特別なコンビはカードがそろえば、型は段4以上の相手が1〜2つ持つとみなす
+  d.combos=oppCombos(d,d.rareOpp?5:tierOf(fx.opp));
   const d2=applyTagStats(d,d.titles,null,fx,d.combos);
   return typeof scoopOppDef==="function"?scoopOppDef(S,fx,d2):d2;   // 調べた弱み(エースの負傷・布陣の変更。→docs/38)
 }
@@ -11153,7 +11212,7 @@ function doIndTrain(S,id,choice){
   g.bond++;
   // 選手からの提案(→docs/23 §23.2 の 5): 信頼の深い選手が、まれに育成の方針を3択で出す。1人につき任期に1回
   const TP=TUNING.tag.player;
-  if(trustLv(g)>=TP.propTrust&&!g.propDone&&mulberry32((S.seed^hashStr("pp:"+S.term+":"+S.played+":"+S.g.cn+":"+id))>>>0)()<TP.propP){
+  if(trustLv(g)>=TP.propTrust&&!g.propDone&&!S.g.prop&&mulberry32((S.seed^hashStr("pp:"+S.term+":"+S.played+":"+S.g.cn+":"+id))>>>0)()<TP.propP){
     const opts=traitOptions(S,id);
     if(opts.length){ g.propDone=true; S.g.prop={ id, opts }; out.push("💡 "+nameOf(CARDS[id])+" から、育成の方針の提案があった"); }
   }
@@ -11832,16 +11891,17 @@ function teamTagsView(S){
   for(const id in fac)v.push({ id, left:fac[id].n+"試合", desc:"スポンサーの報酬: "+fac[id].eff.join("・") });
   if(typeof oilMoney==="function"&&oilMoney(S))v.unshift({ id:"oil", left:"契約中" });   // レアスポンサー(→docs/23)
   const out=v.map(x=>Object.assign({ name:TAGS[x.id].name, pol:TAGS[x.id].pol, desc:TAGS[x.id].desc },x));
-  for(const c of g.combos||[]){ const C=COMBOS[c.id]; if(C)out.splice(out.filter(x=>x.title).length,0,{ id:"cb:"+c.id, name:C.name, pol:1, combo:true, left:"任期中",
+  for(const c of activeCombos(S)){ const C=COMBOS[c.id]; if(C)out.splice(out.filter(x=>x.title).length,0,{ id:"cb:"+c.id, name:C.name, pol:1, combo:true, left:"",
     desc:c.ids.map(x=>nameOf(CARDS[x])).join("・")+" の"+comboDesc(C) }); }
   return out;
 }
 /** 選手のタグ(見せる用)。第3段から付く */
 function playerTagsView(S,id){
   const g=S.g&&S.g.pl[id]; if(!g)return [];
-  const cb=((S.g&&S.g.combos)||[]).filter(c=>c.ids.includes(id)&&COMBOS[c.id]).map(c=>({ id:"cb:"+c.id, name:COMBOS[c.id].name, pol:1, combo:true,
+  const cb=activeCombos(S).filter(c=>c.ids.includes(id)&&COMBOS[c.id]).map(c=>({ id:"cb:"+c.id, name:COMBOS[c.id].name, pol:1, combo:true,
     desc:c.ids.map(x=>nameOf(CARDS[x])).join("・")+" の"+comboDesc(COMBOS[c.id]), left:"" }));
   const U=TAGS["u_"+id], uq=U?[{ id:"u_"+id, name:U.name, pol:1, unique:true, desc:U.desc, left:"" }]:[];
+  const Mt=TAGS["m_"+id]; if(Mt)uq.push({ id:"m_"+id, name:Mt.name, pol:1, mate:true, desc:Mt.desc, left:"" });   // 仲間のタグ(→docs/23 §23.13 D)
   // 覚醒の兆しはタグにしない。5つめの★の点滅で見せる(どちらの兆しか分かるように。→docs/14 §14.202)
   return uq.concat(cb,(g.tags||[]).filter(t=>TAGS[t.id]).map(t=>({ id:t.id, name:TAGS[t.id].name, pol:TAGS[t.id].pol, unique:TAGS[t.id].kind==="unique", desc:TAGS[t.id].desc, left:t.n!=null?t.n+"試合":"", fame:TAGS[t.id].kind==="fame", bad:!!TAGS[t.id].bad })));
 }
@@ -12005,9 +12065,9 @@ function playerTagsAfterMatch(S,fx,res,out,st0){
     c.rateRun=st&&r!=null&&r>=P.rateMin?c.rateRun+1:st?0:c.rateRun;
     if(c.rateRun>=P.rateN&&!pTags(S,id).some(t=>TAGS[t.id].kind==="trait")){
       const i=S.sq.indexOf(id), f=(FORMS[S.form]||[])[i], l=(S.layout&&S.layout[id])||f, role=i===0?"GK":l?posAt(l[0],l[1]):null;   // 盤面の位置(無ければ陣形の枠)
-      const cand=Object.keys(TAGS).filter(k=>TAGS[k].kind==="trait"&&role&&TAGS[k].pos.includes(role));
-      if(cand.length){ const k=cand[hashStr("tr:"+S.term+":"+S.played+":"+id)%cand.length];
-        out.push("🏷 "+nameOf(CARDS[id])+" の "+role+" での動きが評判に"); addPlayerTag(S,id,k,out); c.rateRun=0; }
+      // 勝手に付けず、HOME で4択(いちばん合う特性・ほかの2つ・付けない。→docs/23 §23.13 B)。答えるまで次は出ない
+      const opts=role&&!S.g.prop?traitOptions(S,id,role):[];
+      if(opts.length){ S.g.prop={ id, opts, src:"rate", role }; out.push("🏷 "+nameOf(CARDS[id])+" の "+role+" での動きが評判に"); c.rateRun=0; }
     }
     if(pTagOn(S,id,"motLock")&&g.mot>0)g.mot=4;
   }
@@ -12031,20 +12091,27 @@ function joinTags(S,id,out){
   if(c.age<=P.rookieAge)addPlayerTag(S,id,"rookie",out);
   else if(c.age>=P.vetAge)addPlayerTag(S,id,"veteran",out);
 }
-/** 選手からの提案の候補(特性を3つ): その選手のポジション → 同じグループの順 */
-function traitOptions(S,id){
-  const c=CARDS[id], roles=c.roles||[c.pos], have=pTags(S,id).map(t=>t.id);
-  const ks=Object.keys(TAGS).filter(k=>TAGS[k].kind==="trait"&&!have.includes(k));
+/** その選手にいちばん合う特性(role … いまのポジション。無ければカードのポジション)。カードの型 → 当たらなければ能力の近さ(→docs/23 §23.13 B) */
+function bestTrait(S,id,role){
+  const c=CARDS[id], roles=role?[role]:(c.roles||[c.pos]), ok=k=>TAGS[k]&&TAGS[k].kind==="trait"&&TAGS[k].pos.some(p=>roles.includes(p));
+  const pt=c.ptype&&PT_TRAIT[c.ptype]?"t_"+PT_TRAIT[c.ptype]:null; if(pt&&ok(pt))return pt;
+  const g=growCard(S,c), sc=k=>TAGS[k].stat.reduce((a,x)=>a+x.st.reduce((b,st)=>b+(g[st]||0),0)/x.st.length,0);
+  const ks=Object.keys(TAGS).filter(ok); return ks.sort((a,b)=>sc(b)-sc(a))[0]||null;
+}
+/** 特性の候補3つ: いちばん合う特性 + ほかの2つ(そのポジション → 同じグループ)。今の特性は出さない */
+function traitOptions(S,id,role){
+  const c=CARDS[id], roles=role?[role]:(c.roles||[c.pos]), have=pTags(S,id).map(t=>t.id), best=bestTrait(S,id,role);
+  const ks=Object.keys(TAGS).filter(k=>TAGS[k].kind==="trait"&&!have.includes(k)&&k!==best);
   const own=ks.filter(k=>TAGS[k].pos.some(p=>roles.includes(p))), grp=ks.filter(k=>!own.includes(k)&&TAGS[k].grp.includes(c.pos));
-  const rng=mulberry32((S.seed^hashStr("prop:"+S.term+":"+id))>>>0), sh=a=>a.map(x=>[rng(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-  return sh(own).concat(sh(grp)).slice(0,3);
+  const rng=mulberry32((S.seed^hashStr("prop:"+S.term+":"+S.played+":"+id))>>>0), sh=a=>a.map(x=>[rng(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  return (best&&!have.includes(best)?[best]:[]).concat(sh(own),sh(grp)).slice(0,3);
 }
 /** 選手からの提案に答える(i … 候補の番号。null なら見送る) */
 function answerProposal(S,i){
   const P=S.g.prop; if(!P)return [];
   const out=[]; S.g.prop=null;
   if(i!=null&&P.opts[i])addPlayerTag(S,P.id,P.opts[i],out);
-  else out.push(nameOf(CARDS[P.id])+" の提案は見送った");
+  else out.push(nameOf(CARDS[P.id])+(P.src==="rate"?" の特性は付けなかった":" の提案は見送った"));
   return out;
 }
 /**
@@ -12053,8 +12120,8 @@ function answerProposal(S,i){
  */
 function applyTagStats(def,tagIds,S,fx,combos){
   const T=TUNING.tag, xiIds=def.xi.map(s=>s.card.id), nat=nationOf(xiIds), fin=isFinal(fx);
-  // コンビ: メンバーが全員先発のとき、メンバーに(→docs/23 §23.3b)
-  const cmb={}; for(const c of combos||(S&&S.g.combos)||[])if(COMBOS[c.id]&&c.ids.every(x=>xiIds.includes(x)))c.ids.forEach(x=>{ (cmb[x]=cmb[x]||[]).push(COMBOS[c.id]); });
+  // コンビ: メンバーが全員先発のとき、メンバーに試合の中の倍率を渡す(メンバーがそろってピッチにいるあいだだけ効く。→docs/23 §23.13)
+  const cmb={}; for(const c of combos||(S?activeCombos(S):[]))if(COMBOS[c.id]&&c.ids.every(x=>xiIds.includes(x)))c.ids.forEach(x=>{ (cmb[x]=cmb[x]||[]).push({ id:c.id, ids:c.ids, fx:comboFx(COMBOS[c.id]) }); });
   const team=tagIds.map(id=>TAGS[id]).filter(t=>t&&t.stat&&(t.sub!=="nation"||t.nat===nat));
   const hit=(who,pos)=>!who||who==="all"||who===pos||(who==="FM"&&(pos==="FW"||pos==="MF"))||(who==="DM"&&(pos==="DF"||pos==="MF"));
   const boost=(c,start,role)=>{ const add={}; let cap=T.statCap;
@@ -12062,7 +12129,6 @@ function applyTagStats(def,tagIds,S,fx,combos){
     // カードが持つ固有(どの任期でも・相手のときも)は裏のパラメータ: 能力の数字は変えず、試合の中の効きに掛ける(→docs/32 §32.10)
     const U=TAGS["u_"+c.id], ufx={}; if(U&&U.ufx)for(const x of U.ufx)for(const k of x.st)ufx[k]=(ufx[k]||1)+T.stat[x.k]*T.uniqK;
     for(const t of team)for(const x of t.stat)if(hit(x.who,c.pos))put(x);
-    if(start)for(const C of cmb[c.id]||[])for(const x of C.stat)put(x);
     if(S)for(const tg of pTags(S,c.id)){ const P=TAGS[tg.id]; if(!P||!P.stat)continue;
       if(P.kind==="trait"&&!(start&&role&&P.pos.includes(role)))continue;
       if(P.capX)cap=T.statCapX;
@@ -12072,74 +12138,67 @@ function applyTagStats(def,tagIds,S,fx,combos){
     if(S&&start){ const pf=TUNING.pers.fx[persIdOf(c.id)]; if(pf&&pf.big&&(fin||(fx&&fx.opp&&TEAMS[fx.opp]&&tierOf(fx.opp)>=S.grade+2)))put({ st:ALL6, k:pf.big }); }
     // 効いている特性の印(試合の処理と映像が、特性に合った動きをする。→docs/30)
     const tr=S&&start&&role?pTags(S,c.id).map(tg=>TAGS[tg.id]).find(P=>P&&P.kind==="trait"&&P.pos.includes(role)):null;
-    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length)return c;
+    const cb=start&&cmb[c.id]||null;
+    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length&&!cb)return c;
     const o=Object.assign({},c); for(const k in add)o[k]=clamp(o[k]+Math.max(-cap,Math.min(cap,add[k])),1,STAT_MAX);
     if(Object.keys(ufx).length)o.ufx=ufx;
     if(tr)o.trait=Object.keys(TAGS).find(k=>TAGS[k]===tr).slice(2);
+    if(cb)o.cmb=cb;
     return o; };
   def.xi.forEach((s,i)=>{ s.card=boost(s.card,true,i===0?"GK":posAt(s.h,s.x)); });
   def.bench=def.bench.map(c=>boost(c,false,null));
   return def;
 }
 
-/* ---- コンビ(→docs/23 §23.3b) ---- */
+/* ---- コンビ(→docs/23 §23.13) ---- */
 /** 先発のポジション(盤面の位置。無ければ陣形の枠) */
 function xiRoles(S){
   const f=FORMS[S.form]||[], r={};
   S.sq.slice(0,11).forEach((id,i)=>{ const l=(S.layout&&S.layout[id])||f[i]; r[id]=i===0?"GK":l?posAt(l[0],l[1]):null; });
   return r;
 }
-/** ids の並びを、型の枠に1人ずつ当てられるか(人数は5人まで。順列で試す) */
-function fitSlots(ids,slots,role){
-  const go=(k,used)=>{ if(k===slots.length)return true;
-    for(let i=0;i<ids.length;i++)if(!used[i]&&role[ids[i]]&&COMBO_SLOT[slots[k]].includes(role[ids[i]])){ used[i]=true; if(go(k+1,used))return true; used[i]=false; }
-    return false; };
-  return go(0,[]);
-}
+/** 選手の特性(t_ を除いた id)。そのポジションで効いているときだけ */
+function trOf(S,id,role){ const t=pTags(S,id).map(x=>x.id).find(k=>TAGS[k]&&TAGS[k].kind==="trait"); return t&&role&&TAGS[t].pos.includes(role)?t.slice(2):null; }
+const sideOf=r=>r&&/^[LR]/.test(r)?r[0]:null;
 /**
- * コンビを探す。xi … 先発の id、role … id → ポジション、linked(a,b) … 2人がつながっているか、axOk(axes) … 軸が金色か、have … すでにあるコンビ
- * 特別なコンビ → 型のコンビ(人数の多い順)。1人は1つのコンビまで、全部で max まで
+ * コンビを探す。xi … 先発の id、role … id → ポジション、tr(id) … その選手の効いている特性(null は無し。"*" はどの特性にも当たる = 相手)
+ * 特別なコンビ(組の全員が先発)と型のコンビ(特性とポジション)。数の上限なし、1つのコンビは1組
  */
-function findCombos(xi,role,linked,axOk,have,max){
-  const res=(have||[]).slice(), used=new Set(res.flatMap(c=>c.ids));
-  const clique=ids=>ids.every((a,i)=>ids.slice(i+1).every(b=>linked(a,b)));
-  const free=()=>xi.filter(id=>!used.has(id));
-  const take=(C,ids)=>{ res.push({ id:C.id, ids }); ids.forEach(x=>used.add(x)); };
-  for(const C of Object.values(COMBOS).filter(c=>c.special)){
-    if(res.length>=max)break; if(res.some(r=>r.id===C.id))continue;
-    if(C.ids.every(x=>xi.includes(x)&&!used.has(x))&&clique(C.ids)&&axOk(C.axes))take(C,C.ids.slice());
-  }
-  const kinds=Object.values(COMBOS).filter(c=>!c.special).sort((a,b)=>b.n-a.n);
-  const pick=(pool,n,from,cur,C)=>{ if(cur.length===n)return clique(cur)&&fitSlots(cur,C.slots,role)?cur.slice():null;
-    for(let i=from;i<pool.length;i++){ if(cur.length&&!cur.every(a=>linked(a,pool[i])))continue; cur.push(pool[i]); const r=pick(pool,n,i+1,cur,C); if(r)return r; cur.pop(); }
-    return null; };
-  for(const C of kinds){
-    if(res.length>=max)break; if(res.some(r=>r.id===C.id)||!axOk(C.axes))continue;
-    const pool=free().filter(id=>role[id]&&C.slots.some(s=>COMBO_SLOT[s].includes(role[id])));
-    if(pool.length<C.n)continue;
-    const got=pick(pool,C.n,0,[],C); if(got)take(C,got);
+function findCombos(xi,role,tr,onlySp){
+  const res=[];
+  for(const C of Object.values(COMBOS)){
+    if(C.special){ if(C.ids.every(x=>xi.includes(x)))res.push({ id:C.id, ids:C.ids.slice() }); continue; }
+    if(onlySp)continue;
+    const ok=(m,id)=>{ const r=role[id], t=tr(id); if(!r||(m.pos&&!m.pos.includes(r)))return false;
+      return t==="*"?m.tr.some(k=>TAGS["t_"+k].pos.includes(r)):!!t&&m.tr.includes(t)&&TAGS["t_"+t].pos.includes(r); };
+    const go=(k,cur)=>{
+      if(k===C.mem.length){ if(C.side){ const sd=sideOf(role[cur[0]]); if(!sd||cur.some(id=>sideOf(role[id])!==sd))return null; } return cur.slice(); }
+      for(const id of xi)if(!cur.includes(id)&&ok(C.mem[k],id)){ cur.push(id); const r=go(k+1,cur); if(r)return r; cur.pop(); }
+      return null; };
+    const got=go(0,[]); if(got)res.push({ id:C.id, ids:got });
   }
   return res;
 }
-/** 試合のあとにコンビができたか見る(自チーム)。黄金線 + 信頼 + 軸の金色 + 型 */
-function comboCheck(S,out){
-  const T=TUNING.tag.combo, xi=S.sq.slice(0,11), have=S.g.combos||(S.g.combos=[]);
-  if(have.length>=T.max)return;
-  const trust=id=>S.g.pl[id]&&trustLv(S.g.pl[id])>=T.trust;
-  const linked=(a,b)=>trust(a)&&trust(b)&&linkOf(S,a,b).lv>=3;
-  const res=findCombos(xi,xiRoles(S),linked,ax=>ax.some(a=>S.g.gold[a]),have,T.max);
-  for(const c of res.slice(have.length)){
-    const C=COMBOS[c.id]; have.push(c); noteTag(S,"cb:"+c.id);
-    out.push("🏷 "+c.ids.map(x=>nameOf(CARDS[x])).join("・")+" のコンビ「"+C.name+"」が生まれた");
-  }
+/** 自チームのいまの先発で発動するコンビ */
+function activeCombos(S){
+  if(!S||!S.g)return [];
+  const role=xiRoles(S), xi=S.sq.slice(0,11).filter(id=>S.g.pl[id]);
+  return findCombos(xi,role,id=>trOf(S,id,role[id]));
 }
-/** 相手のコンビ: 特別なコンビはカードがそろえば。型のコンビは段4以上・Premier の相手が、黄金線と金色(強い側の軸)を持つとみなして */
-function oppCombos(def,strong,gold){
+/** 試合のあと: 発動したコンビを手帳に(回数を数える)。初めてのときは知らせる */
+function comboCheck(S,out){
+  for(const c of activeCombos(S)){ const k="cb:"+c.id, first=!(S.note&&S.note[k]); noteTag(S,k);
+    if(first)out.push("🏷 "+c.ids.map(x=>nameOf(CARDS[x])).join("・")+" のコンビ「"+COMBOS[c.id].name+"」が発動した"); }
+}
+/** 相手のコンビ: 特別なコンビはカードがそろえば。強い相手(段4以上)は型のコンビを1〜2つ持つとみなす(ポジションが合うもの) */
+function oppCombos(def,tier){
   const xi=def.xi.map(s=>s.card.id), role={};
   def.xi.forEach((s,i)=>{ role[s.card.id]=i===0?"GK":posAt(s.h,s.x); });
-  const sp=findCombos(xi,role,()=>true,()=>true,[],TUNING.tag.combo.max).filter(c=>COMBOS[c.id].special);
-  if(!strong)return sp;
-  return findCombos(xi,role,()=>true,ax=>ax.some(a=>gold[a]),sp,TUNING.tag.combo.max);
+  const O=TUNING.tag.combo.opp, sp=findCombos(xi,role,()=>null,true);
+  if(!(tier>=O.tier))return sp;
+  const kinds=findCombos(xi,role,()=>"*").filter(c=>!COMBOS[c.id].special), n=O.n[Math.min(O.n.length-1,tier-O.tier)];
+  const rng=mulberry32(hashStr("oc:"+(def.id||"")+":"+xi.join(","))>>>0);
+  return sp.concat(kinds.map(c=>[rng(),c]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]));
 }
 
 /* ---- 固有タグ(→docs/23 §23.4)---- */
@@ -12352,18 +12411,19 @@ function noteTag(S,id){
 }
 /** 手帳の区分 */
 function noteCat(id){
-  if(/^cb:/.test(id))return "combo";
+  if(/^cb:/.test(id))return COMBOS[id.slice(3)]?"combo":null;   // 作り直しで無くなったコンビ(→docs/23 §23.13)は数えない
   if(/^mt:/.test(id))return typeof TITLES!=="undefined"&&TITLES.some(t=>t.id===id.slice(3))?"mgr":null;   // 監督称号(→docs/14 §14.147)
   if(/^sc:/.test(id))return typeof SCOOPS!=="undefined"&&SCOOPS[id.slice(3)]?"scoop":null;   // スクープ(→docs/38)
   const T=TAGS[id]; if(!T)return null;
+  if(T.kind==="mate")return null;               // 仲間のタグはコンビの欄で見せる(→docs/23 §23.13 D)
   return T.kind==="title"?"title":T.kind==="trait"?"trait":T.kind==="unique"?"unique":T.scope==="team"?"team":"player";
 }
 /** 付き方の文 */
 function noteHow(id){
   if(/^cb:/.test(id)){ const C=COMBOS[id.slice(3)]; if(!C)return "";
-    const ax=C.axes.map(a=>AXIS_ABBR[a]).join(" か ");
-    return C.special?"決められた選手の組("+C.ids.map(x=>nameOf(CARDS[x])).join("・")+")が全員先発で黄金線・信頼でつながり、"+ax+" が金色"
-      :C.slots.length+"人("+C.slots.map(s=>COMBO_SLOT[s].join("/")).join(" + ")+")が黄金線・信頼でつながり、"+ax+" が金色"; }
+    if(C.special)return "仲間のタグ「"+C.name+"」の "+C.n+"人("+C.ids.map(x=>nameOf(CARDS[x])).join("・")+")を全員先発させる";
+    const trn=k=>TAGS["t_"+k].name, m=C.mem.map(x=>(x.pos||[...new Set(x.tr.flatMap(k=>TAGS["t_"+k].pos))]).join("/")+" の "+x.tr.map(trn).join(" か "));
+    return m.join(" + ")+(C.side?"(同じサイド)":"")+" を先発させる"; }
   if(/^mt:/.test(id)){ const t=TITLES.find(x=>x.id===id.slice(3)); return t?"任期の終わりに: "+t.need:""; }
   if(/^sc:/.test(id)){ const k=id.slice(3), X=typeof SCOOPS!=="undefined"&&SCOOPS[k]; return X?"新聞のうわさ「"+X.rumor.replace(/\{(opp|a|p|q|sp|town)\}/g,"◯◯")+"」を秘書に調べてもらう":""; }
   const T=TAGS[id]; if(!T)return "";
@@ -12377,9 +12437,10 @@ function noteHow(id){
 /** 消え方の文(→docs/23 §23.10)。監督称号・スクープは無し("") */
 function noteEnd(id){
   if(/^(sc|mt):/.test(id))return "";
-  if(/^cb:/.test(id))return "任期の終わりまで";
+  if(/^cb:/.test(id))return "メンバーが1人でも下がると止まる";
   const T=TAGS[id]; if(!T)return "";
   if(T.card)return "消えない";
+  if(T.kind==="mate")return "消えない";
   if(T.derived)return NOTE_END[id]||"スポンサーの報酬の期間が終わると消える";
   const p=[], nm=k=>"「"+TAGS[k].name+"」", d=tagDur(T);
   if(T.kind==="trait")p.push("ほかの特性に付け替える");
@@ -15933,8 +15994,8 @@ function commChatHtml(){
       K.lines.map(chatNote).join("")+(K.react?chatPl(K.who[0],K.react,true):"")+
       (PR?chatPl(PR.id,"「監督、自分はこんな選手になりたいんです。どの道がいいと思いますか？」",true)+
         chatSec(secSay(S,"chProp",{ n:cname(PR.id) }),true):'')+
-      '</div><div class="ch-acts">'+(PR?PR.opts.map((k,i)=>'<button class="cr prop" data-act="propick" data-i="'+i+'"><b>'+TAGS[k].name+'</b><small>'+TAGS[k].desc.replace(/^特性/,"")+'</small></button>').join("")+
-          '<button class="cr" data-act="propick" data-i="-1">今は見送る</button>'
+      '</div><div class="ch-acts">'+(PR?PR.opts.map((k,i)=>'<button class="cr prop" data-act="propick" data-i="'+i+'"><b>'+(i===0?'◎ ':'')+TAGS[k].name+'</b><small>'+TAGS[k].desc.replace(/^特性/,"")+'</small></button>').join("")+
+          '<button class="cr" data-act="propick" data-i="-1">付けない</button>'
       :commLeft(S)?'<button class="cr ok" data-act="chatok">OK</button>'
         :'<button class="cr ok ko" data-act="chatgo">視察へ</button>')+'</div></div>';
   }
@@ -17360,10 +17421,18 @@ function tagEventHtml(){
     '<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">EVENT</em></b><p>'+tagEventText(S,ev)+'</p>'+
     '<div class="sec-ch">'+ev.ch.map((c,i)=>'<button class="btn ch" data-act="tagev" data-i="'+i+'">'+c[0]+'</button>').join("")+'</div></div></section>';
 }
+/** 好採点が続いた選手の特性を選ぶ(→docs/23 §23.13 B): いちばん合う特性(◎)・ほかの2つ・付けない */
+function traitPropHtml(){
+  const S=CL.S, P=S.g&&S.g.prop; if(!P||P.src!=="rate"||S.termOver)return "";
+  return '<section class="sec sec-ev tag-ev">'+secAv(S)+
+    '<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">TRAIT</em></b><p>'+nameOf(CARDS[P.id])+' の '+(P.role||CARDS[P.id].pos)+' での動きが評判です。どの特性を伸ばしますか？</p>'+
+    '<div class="sec-ch">'+P.opts.map((k,i)=>'<button class="btn ch" data-act="propick" data-i="'+i+'">'+(i===0?'◎ ':'')+TAGS[k].name+'</button>').join("")+
+    '<button class="btn ch" data-act="propick" data-i="-1">付けない</button></div></div></section>';
+}
 /** 選手のタグの札(選手の窓)。第3段から付く */
 function playerTagsHtml(id){
   const v=playerTagsView(CL.S,id); if(!v.length)return "";
-  return '<div class="pt-row tt-row">'+v.map(t=>tagChip({ name:t.name, cls:(t.fame?'fm':t.pol<0?'dn':'up')+(t.combo?' cmb':'')+(t.unique?' unq':''), desc:t.desc, left:t.left })).join("")+'</div>';
+  return '<div class="pt-row tt-row">'+v.map(t=>tagChip({ name:t.name, cls:(t.fame?'fm':t.pol<0?'dn':'up')+(t.combo||t.mate?' cmb':'')+(t.unique?' unq':''), desc:t.desc, left:t.left })).join("")+'</div>';
 }
 function expTileHtml(){
   const S=CL.S, cp=S.cprof; if(!cp||cp.legacy||S.termOver)return "";
@@ -17822,7 +17891,7 @@ function homeHtml(){
   // 次の試合が主役。その下に WEEKLY NEWS の1行。秘書・スポンサー・改修は、答えや判断が要るときだけ(→docs/14 第2弾)
   return homeHeadHtml()+(S.termOver?termEndHtml():nextTileHtml()+(typeof tutTileHtml==="function"?tutTileHtml():'')+teamTagsHtml()+newsLineHtml()+mrepLineHtml()+expTileHtml()+   // 並び: TEAM → WEEKLY NEWS → MATCH REPORT → CLUB MISSION → EVENT → CHAT(→docs/14 §14.218)
     (typeof storyInvite==="function"&&!S.termOver?(storyInvite(S),''):'')+
-    oneAtATime([storyInvHtml(),lmInviteHtml(),scoopRepHtml(),tagEventHtml(),stadOfferHtml()])+storyTileHtml()+scoopNudgeHtml()+(S.biz&&S.biz.offers?(CL.spOpen?spPickHtml(false):spRenewBarHtml()):'')+
+    oneAtATime([storyInvHtml(),lmInviteHtml(),scoopRepHtml(),tagEventHtml(),traitPropHtml(),stadOfferHtml()])+storyTileHtml()+scoopNudgeHtml()+(S.biz&&S.biz.offers?(CL.spOpen?spPickHtml(false):spRenewBarHtml()):'')+
     playerVoiceHtml()+(secNeeded(S)?secHtml():''));
 }
 /** SEASON の賞レース(→docs/37 §37.4): リーグの得点王・アシスト王と、任期のゴールデンシュー。自分の選手とライバルが混ざる */

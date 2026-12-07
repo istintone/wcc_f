@@ -199,9 +199,8 @@ function oppDefOf(S,fx){
   // 相手の称号(→docs/23 §23.7 の 4): 段4・5のクラブと Premier Div の相手はクラブの称号、先発が同じ国籍なら国の称号も
   const strong=tierOf(fx.opp)>=4||d.rareOpp;
   d.titles=oppTitleIds(d,strong);
-  // 相手のコンビ(→docs/23 §23.7 の 4): 特別なコンビはカードがそろえば、型は強い相手だけ(強い側の軸を金色とみなす)
-  const ct=d.titles.find(t=>/^c_/.test(t)), gold={}; if(ct)for(const a of ct.slice(2))gold[a]=true;
-  d.combos=oppCombos(d,strong,gold);
+  // 相手のコンビ(→docs/23 §23.13 E): 特別なコンビはカードがそろえば、型は段4以上の相手が1〜2つ持つとみなす
+  d.combos=oppCombos(d,d.rareOpp?5:tierOf(fx.opp));
   const d2=applyTagStats(d,d.titles,null,fx,d.combos);
   return typeof scoopOppDef==="function"?scoopOppDef(S,fx,d2):d2;   // 調べた弱み(エースの負傷・布陣の変更。→docs/38)
 }

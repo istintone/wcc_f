@@ -149,6 +149,7 @@ function playOne(S,W,decline,opt){
   const lines=E.applyResult(S,W,fx,{ hg:M.home.score, ag:M.away.score, pso:M.pso, layout, kp:M.home.kp,
     played, onPitch, starters, subs:M.home.subs, kpCh:M.events.filter(e=>e.type==="kp"&&e.side==="H").length,
     inj:M.events.filter(e=>e.type==="injury"&&e.side==="H").map(e=>e.by) });
+  if(S.g.prop&&S.g.prop.src==="rate")E.answerProposal(S,0);   // 好採点の特性の4択は、いちばん合う特性を選ぶ(→docs/23 §23.13 B)
   return { fx, M, lines };
 }
 {
@@ -659,7 +660,7 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
   const fo=FOCUS.slice(0,3).map(id=>S.g.pl[id]), never=Object.keys(S.g.pl).filter(id=>!FOCUS.includes(id)&&!xi.includes(id)).map(id=>S.g.pl[id]);
   const nevAvg=never.reduce((s,g)=>s+g.is,0)/(never.length||1);
   check("集中して育てた3人は、個人・特殊とも★5(または★5の兆し)に届く",fo.every(g=>(g.is===5||g.q)&&(g.ss===5||g.sq)),fo.map(g=>"★"+g.is+(g.q?"兆":"")+"/"+g.ss+(g.sq?"兆":"")).join(" "));
-  check("覚醒は狙った選手が中心で、全員ではない(3〜8人)",awake>=3&&awake<=8,awake+"人");
+  check("覚醒は狙った選手が中心で、全員ではない(2〜8人。コンビの作り直しで、黄金線と金色だけで付く能力の上乗せが無くなった。→docs/23 §23.13 H)",awake>=2&&awake<=8,awake+"人");
   check("関わらなかった選手は★2以下にとどまる",nevAvg<=2,"控えの★平均 "+f2(nevAvg));
   check("特殊能力は KP に絞れば ★4 以上まで届く",spMax>=4,"★"+spMax);
   check("連携が育ち、黄金線も生まれる",lv[2]>=5&&lv[3]>=1,"太線 "+lv[2]+" / 黄金線 "+lv[3]);
@@ -867,8 +868,13 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("エースの上乗せは先発のときだけ(控えのカードには乗らない)",!bc||!has(bc.id,"ace")||bc.off===E.growCard(S,E.CARDS[bc.id]).off);
   const S2=E.newCareer(77), o2=[], g=S2.sq[4];
   for(let n=0;n<P.rateN;n++){ S2.played++; E.playerTagsAfterMatch(S2,{ kind:"friendly" },{ played:S2.sq.slice(0,11), starters:S2.sq.slice(0,11), goals:{}, rate:{ [g]:7.5 }, win:true, inj:[] },o2,null); }
-  const tr=(S2.g.pl[g].tags||[]).find(t=>E.TAGS[t.id].kind==="trait");
-  check("そのポジションで採点 "+P.rateMin+" 以上が "+P.rateN+" 試合続くと、ポジションに合う特性",!!tr&&E.TAGS[tr.id].pos.length>0,tr&&E.TAGS[tr.id].name);
+  const pr=S2.g.prop, none=!(S2.g.pl[g].tags||[]).some(t=>E.TAGS[t.id].kind==="trait");
+  check("そのポジションで採点 "+P.rateMin+" 以上が "+P.rateN+" 試合続くと、特性の4択(勝手には付かない。1つめはいちばん合う特性)",
+    !!pr&&pr.src==="rate"&&pr.id===g&&pr.opts.length===3&&pr.opts[0]===E.bestTrait(S2,g,pr.role)&&none,pr&&pr.opts.map(k=>E.TAGS[k].name).join(","));
+  E.answerProposal(S2,1);
+  check("選んだ特性が付く(付けないも選べる)",(S2.g.pl[g].tags||[]).some(t=>t.id===pr.opts[1])&&!S2.g.prop);
+  { const pc=Object.values(E.CARDS).find(c=>c.ptype==="cf_false9");
+    check("いちばん合う特性はカードの型から(偽9番の型の CF → 偽9番)",!!pc&&E.bestTrait(S2,pc.id,"CF")==="t_false9",pc&&pc.id); }
   const b=S.sq[14]; S.g.pl[b].bench=P.wait; after({});
   const w=has(b,"waiting"); S.g.pl[b].bench=0; after({ played:xi.concat([b]) });
   check("出場なしが "+P.wait+" 試合で「出番待ち」、出ると「やる気爆発」(絶好調)",w&&!has(b,"waiting")&&has(b,"burst")&&S.g.pl[b].mot===4);
@@ -891,32 +897,46 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
     S4.coll[y.id]=1; E.swapSquad(S4,S4.sq[15],y.id);
     check("若手が加わると「ROOKIE」(絶好調で始まる)",(S4.g.pl[y.id].tags||[]).some(t=>t.id==="rookie")&&S4.g.pl[y.id].mot===4); }
 }
-// コンビ(→docs/23 §23.3b): 黄金線 + 信頼 + 軸の金色 + ポジションの型 / 特別なカードの組
+// コンビ(→docs/23 §23.13): 特性の組み合わせ(型)・仲間のタグの組(特別)。試合の中の動きの倍率
 {
   console.log("\n■ コンビ");
   const mk=()=>{ const S=E.newCareer(4242); E.fillLayout(S); return S; };
-  const link=(S,ids)=>{ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)S.g.links[[ids[i],ids[j]].sort().join("|")]={ lv:3, exp:0, gold:false }; };
-  { const S=mk(), xi=S.sq.slice(0,11), role=E.xiRoles(S), mf=xi.filter(id=>/MF/.test(role[id])), o=[];
-    mf.forEach(id=>{ S.g.pl[id].bond=99; }); link(S,mf); S.g.gold={ R:true }; E.comboCheck(S,o);
-    const c=S.g.combos[0], d=E.playerDef(S,{ kind:"friendly" });
-    check("MF 3人が黄金線・信頼・TEC の金色でコンビになる(全員先発のとき能力が上がる)",!!c&&c.ids.length===3&&d.xi.find(s=>s.card.id===mf[0]).card.tec>E.growCard(S,E.CARDS[mf[0]]).tec,c&&E.COMBOS[c.id].name);
-    S.sq=[S.sq[0]].concat(S.sq.slice(1).filter(x=>x!==mf[0]),[mf[0]]); const d2=E.playerDef(S,{ kind:"friendly" }), m2=d2.xi.find(s=>s.card.id===mf[1]);
-    check("メンバーが1人でも先発にいなければ、コンビの能力は乗らない",!m2||m2.card.tec===E.growCard(S,E.CARDS[mf[1]]).tec); }
-  { const S=mk(), xi=S.sq.slice(0,11), role=E.xiRoles(S), mf=xi.filter(id=>/MF/.test(role[id])), o=[];
-    mf.forEach(id=>{ S.g.pl[id].bond=99; }); link(S,mf); S.g.gold={ O:true }; E.comboCheck(S,o);
-    check("軸が金色でなければ(TEC の代わりに OFE)、MF の支配系のコンビは付かない",!(S.g.combos||[]).some(c=>/^k_(aun|shihai|soukan)/.test(c.id))); }
-  { const S=mk(), xi=S.sq.slice(0,11), role=E.xiRoles(S), mf=xi.filter(id=>/MF/.test(role[id])), o=[];
-    link(S,mf); S.g.gold={ R:true }; E.comboCheck(S,o);
-    check("信頼度が足りなければ付かない",!(S.g.combos||[]).length); }
-  { const S=E.newCareer(1), sp=E.SPECIAL_COMBOS[0], o=[];
+  const give=(S,id,t)=>{ const g=S.g.pl[id]; g.tags=(g.tags||[]).filter(x=>E.TAGS[x.id].kind!=="trait"); g.tags.push({ id:"t_"+t, n:null }); };
+  { const S=mk(), role=E.xiRoles(S), cb=S.sq.slice(0,11).filter(id=>role[id]==="CB");
+    give(S,cb[0],"stopper"); give(S,cb[1],"libero");
+    const a=E.activeCombos(S).find(c=>c.id==="k_kyougeki"), d=E.playerDef(S,{ kind:"friendly" }), c0=d.xi.find(s=>s.card.id===cb[0]).card, base=E.growCard(S,E.CARDS[cb[0]]);
+    check("CB のストッパー + リベロで「挟撃」(先発のカードに試合の中の倍率。能力は上げない)",!!a&&!!c0.cmb&&c0.cmb[0].fx.tkl>1&&c0.def===d.xi.find(s=>s.card.id===cb[0]).card.def,a&&a.ids.join(","));
+    const o=[]; E.comboCheck(S,o);
+    check("初めて発動したら手帳に載り、知らせる",!!S.note["cb:k_kyougeki"]&&o.some(x=>/挟撃/.test(x)));
+    const o2=[]; E.comboCheck(S,o2);
+    check("2回目からは知らせない(回数は数える)",!o2.some(x=>/挟撃/.test(x))&&S.note["cb:k_kyougeki"].n===2);
+    S.sq=[S.sq[0]].concat(S.sq.slice(1).filter(x=>x!==cb[1]),[cb[1]]);
+    check("メンバーが先発にいなければ発動しない",!E.activeCombos(S).some(c=>c.id==="k_kyougeki")); }
+  { const S=mk(), role=E.xiRoles(S), cb=S.sq.slice(0,11).filter(id=>role[id]==="CB"), fw=S.sq.slice(0,11).find(id=>/CF|ST|WG/.test(role[id]||""));
+    give(S,cb[0],"stopper"); give(S,fw,"libero");
+    check("特性がそのポジションで効かなければ数えない(FW にリベロ)",!E.activeCombos(S).some(c=>c.id==="k_kyougeki")); }
+  { const S=mk(), role=E.xiRoles(S), xi=S.sq.slice(0,11), w=xi.find(id=>/^(L|R)WG$/.test(role[id]||"")), sb=xi.find(id=>/^(L|R)SB$/.test(role[id]||"")&&role[id][0]===(w?role[w][0]:"")),
+      sb2=xi.find(id=>/^(L|R)SB$/.test(role[id]||"")&&w&&role[id][0]!==role[w][0]);
+    if(w&&sb&&sb2){ give(S,w,"inside"); give(S,sb2,"fakesb");
+      const no=!E.activeCombos(S).some(c=>c.id==="k_cutin"); give(S,sb,"fakesb");
+      check("「カットイン」は同じサイドのインサイドフォワード + 偽サイドバック",no&&E.activeCombos(S).some(c=>c.id==="k_cutin")); } }
+  { const S=E.newCareer(1), sp=E.SPECIAL_COMBOS[0];
     S.sq=[S.sq[0]].concat(sp.ids,S.sq.slice(1).filter(x=>!sp.ids.includes(x))).slice(0,16); sp.ids.forEach(id=>{ S.coll[id]=1; });
-    S.layout={}; E.fillLayout(S); S.g=E.newGrowth(S.sq); sp.ids.forEach(id=>{ S.g.pl[id].bond=99; }); link(S,sp.ids); S.g.gold={ [sp.ax]:true };
-    E.comboCheck(S,o);
-    check("特別なコンビ: 決められたカードの組がそろうと、型より強いコンビ(+3)",(S.g.combos||[]).some(c=>c.id===sp.id)&&E.COMBOS[sp.id].stat[0].k==="l",sp.name); }
+    S.layout={}; E.fillLayout(S); S.g=E.newGrowth(S.sq);
+    const C=E.COMBOS[sp.id];
+    check("特別なコンビ: 仲間のタグ「"+sp.name+"」の組が全員先発で発動。型より強い",E.activeCombos(S).some(c=>c.id===sp.id)&&E.TAGS["m_"+sp.ids[0]].combo===sp.id&&
+      E.comboFx(C)[Object.keys(E.COMBO_FX[C.eff][1])[0]]>E.comboFx(E.COMBOS.k_shihai).pas,sp.ids.join(","));
+    const names=E.SPECIAL_COMBOS.map(c=>c.name);
+    check("仲間のタグの名前は組ごとに別(被りなし)",new Set(names).size===names.length); }
   { const S=E.newCareer(2), od=E.oppDefOf(S,{ opp:"CAT", kind:"cup" });
-    check("相手: 特別なコンビのカードがそろっていれば、そのコンビが効く",(od.combos||[]).some(c=>E.COMBOS[c.id].special),(od.combos||[]).map(c=>E.COMBOS[c.id].name).join(",")); }
-  { const S=mk(); S.g.combos=[{ id:"k_kyougeki", ids:[S.sq[2],S.sq[3]] }];
-    check("コンビは任期の終わりで消える(新しい育成は空)",!(E.newGrowth(S.sq).combos||[]).length); }
+    check("相手: 特別なコンビのカードがそろっていれば、そのコンビが効く",(od.combos||[]).some(c=>E.COMBOS[c.id].special),(od.combos||[]).map(c=>E.COMBOS[c.id].name).join(","));
+    const n=(od.combos||[]).filter(c=>!E.COMBOS[c.id].special).length;
+    check("相手: 段4以上は型のコンビを1〜2つ持つとみなす",E.tierOf("CAT")<4||(n>=1&&n<=2),n); }
+  { const S=mk(), role=E.xiRoles(S), cb=S.sq.slice(0,11).filter(id=>role[id]==="CB");
+    give(S,cb[0],"stopper"); give(S,cb[1],"libero");
+    const h=E.playerDef(S,{ kind:"friendly" }), a=E.oppDefOf(S,{ opp:Object.keys(E.TEAMS)[0], kind:"friendly" }), M=E.createMatch(h,a,7);
+    const p=M.home.players.find(q=>q.id===cb[0]);
+    check("試合の中: メンバーがそろってピッチにいると、その動きの倍率が上がる",!!p&&p.fx.tkl>1,p&&p.fx.tkl); }
 }
 // B案(→docs/32 §32.12): スキルの効き目は格が高いほど控えめ。それでも「格が高いほど強い」は崩れない
 {

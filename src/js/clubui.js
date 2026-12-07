@@ -429,8 +429,8 @@ function commChatHtml(){
       K.lines.map(chatNote).join("")+(K.react?chatPl(K.who[0],K.react,true):"")+
       (PR?chatPl(PR.id,"「監督、自分はこんな選手になりたいんです。どの道がいいと思いますか？」",true)+
         chatSec(secSay(S,"chProp",{ n:cname(PR.id) }),true):'')+
-      '</div><div class="ch-acts">'+(PR?PR.opts.map((k,i)=>'<button class="cr prop" data-act="propick" data-i="'+i+'"><b>'+TAGS[k].name+'</b><small>'+TAGS[k].desc.replace(/^特性/,"")+'</small></button>').join("")+
-          '<button class="cr" data-act="propick" data-i="-1">今は見送る</button>'
+      '</div><div class="ch-acts">'+(PR?PR.opts.map((k,i)=>'<button class="cr prop" data-act="propick" data-i="'+i+'"><b>'+(i===0?'◎ ':'')+TAGS[k].name+'</b><small>'+TAGS[k].desc.replace(/^特性/,"")+'</small></button>').join("")+
+          '<button class="cr" data-act="propick" data-i="-1">付けない</button>'
       :commLeft(S)?'<button class="cr ok" data-act="chatok">OK</button>'
         :'<button class="cr ok ko" data-act="chatgo">視察へ</button>')+'</div></div>';
   }
@@ -1856,10 +1856,18 @@ function tagEventHtml(){
     '<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">EVENT</em></b><p>'+tagEventText(S,ev)+'</p>'+
     '<div class="sec-ch">'+ev.ch.map((c,i)=>'<button class="btn ch" data-act="tagev" data-i="'+i+'">'+c[0]+'</button>').join("")+'</div></div></section>';
 }
+/** 好採点が続いた選手の特性を選ぶ(→docs/23 §23.13 B): いちばん合う特性(◎)・ほかの2つ・付けない */
+function traitPropHtml(){
+  const S=CL.S, P=S.g&&S.g.prop; if(!P||P.src!=="rate"||S.termOver)return "";
+  return '<section class="sec sec-ev tag-ev">'+secAv(S)+
+    '<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">TRAIT</em></b><p>'+nameOf(CARDS[P.id])+' の '+(P.role||CARDS[P.id].pos)+' での動きが評判です。どの特性を伸ばしますか？</p>'+
+    '<div class="sec-ch">'+P.opts.map((k,i)=>'<button class="btn ch" data-act="propick" data-i="'+i+'">'+(i===0?'◎ ':'')+TAGS[k].name+'</button>').join("")+
+    '<button class="btn ch" data-act="propick" data-i="-1">付けない</button></div></div></section>';
+}
 /** 選手のタグの札(選手の窓)。第3段から付く */
 function playerTagsHtml(id){
   const v=playerTagsView(CL.S,id); if(!v.length)return "";
-  return '<div class="pt-row tt-row">'+v.map(t=>tagChip({ name:t.name, cls:(t.fame?'fm':t.pol<0?'dn':'up')+(t.combo?' cmb':'')+(t.unique?' unq':''), desc:t.desc, left:t.left })).join("")+'</div>';
+  return '<div class="pt-row tt-row">'+v.map(t=>tagChip({ name:t.name, cls:(t.fame?'fm':t.pol<0?'dn':'up')+(t.combo||t.mate?' cmb':'')+(t.unique?' unq':''), desc:t.desc, left:t.left })).join("")+'</div>';
 }
 function expTileHtml(){
   const S=CL.S, cp=S.cprof; if(!cp||cp.legacy||S.termOver)return "";
@@ -2318,7 +2326,7 @@ function homeHtml(){
   // 次の試合が主役。その下に WEEKLY NEWS の1行。秘書・スポンサー・改修は、答えや判断が要るときだけ(→docs/14 第2弾)
   return homeHeadHtml()+(S.termOver?termEndHtml():nextTileHtml()+(typeof tutTileHtml==="function"?tutTileHtml():'')+teamTagsHtml()+newsLineHtml()+mrepLineHtml()+expTileHtml()+   // 並び: TEAM → WEEKLY NEWS → MATCH REPORT → CLUB MISSION → EVENT → CHAT(→docs/14 §14.218)
     (typeof storyInvite==="function"&&!S.termOver?(storyInvite(S),''):'')+
-    oneAtATime([storyInvHtml(),lmInviteHtml(),scoopRepHtml(),tagEventHtml(),stadOfferHtml()])+storyTileHtml()+scoopNudgeHtml()+(S.biz&&S.biz.offers?(CL.spOpen?spPickHtml(false):spRenewBarHtml()):'')+
+    oneAtATime([storyInvHtml(),lmInviteHtml(),scoopRepHtml(),tagEventHtml(),traitPropHtml(),stadOfferHtml()])+storyTileHtml()+scoopNudgeHtml()+(S.biz&&S.biz.offers?(CL.spOpen?spPickHtml(false):spRenewBarHtml()):'')+
     playerVoiceHtml()+(secNeeded(S)?secHtml():''));
 }
 /** SEASON の賞レース(→docs/37 §37.4): リーグの得点王・アシスト王と、任期のゴールデンシュー。自分の選手とライバルが混ざる */

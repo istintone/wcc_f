@@ -121,6 +121,7 @@ const FX0=()=>({ chs:[], defs:[], shot:1, mid:1, aerial:1, fk:1, ck:1, pkK:1, bl
   sweep:1, lob:1, sta:1, all:1, recv:1, recvDeep:1, zone:1, chase:1, assist:1, urge:1, vsKp:1,
   angle:1, reb:1, gegen:1, big:1, gkNear:1, clutch:1,   // 新しいスキル(→docs/32 §32.8 E)
   spirit:1, offL:1, aerD:1,   // 闘将・ラインコントローラー・空中戦の守護者(→docs/32 §32.12)
+  pas:1, brk:1, crs:1, ctr:1, cut:1, tkl:1,   // コンビの動き(→docs/23 §23.13): パス・持ち運び・サイド・奪った直後の攻め / パスカット・寄せ
   cov:0, range:0 });
 function mkPlayer(card,h,x,gk){
   // fat0 = 練習の疲れ。試合をそのぶん消耗した状態で始める(→docs/05 §5.3)
@@ -293,6 +294,7 @@ function refreshFx(M,min){
     const solo=st&&st.scope==="solo";
     const kp=T.players.find(p=>p.kp)||null;
     const cp=rolePlayer(T,"cap"), ca=cp?capApt(cp.c):0, CP=TUNING.cap, behind=T.score<D.score;   // キャプテン(→docs/12)
+    const onP=new Set(T.players.map(p=>p.id));
     for(const p of T.players){
       const fx=FX0(), sk=skOf(p);
       const rare=p.kp?T.rare:null, mv=rare&&rare.mv?RARE_MOVES[rare.mv]:null;
@@ -301,6 +303,7 @@ function refreshFx(M,min){
       if(T.big&&fx.big!==1)fx.all*=fx.big;   // ビッグマッチ(→docs/32 §32.8 E)
       if(fx.spirit!==1&&(min>=Y.lateMin||T.score<D.score))fx.all*=fx.spirit;   // 闘将: 終盤と、負けているとき
       if(p.bh)for(const k in p.bh.fx)fx[k]*=p.bh.fx[k];   // 型の小さな上乗せ(→docs/32 §32.8 B)
+      if(p.c.cmb)for(const cb of p.c.cmb)if(cb.ids.every(id=>onP.has(id)))for(const k in cb.fx)fx[k]*=cb.fx[k];   // コンビ: メンバーがそろってピッチにいるあいだ(→docs/23 §23.13)
       p.mv=mv?rare.mv:null;
       if(T.setplay){ fx.fk*=1+T.setplay; fx.ck*=1+T.setplay; fx.pkK*=1+T.setplay; }
       if(p.kp){ fx.recv*=TUNING.kp.recv; if(solo)addFx(fx,st.fx,T.rk); }
@@ -845,6 +848,9 @@ function stepMatch(M){
     if(A.chS&&A.chW&&A.chW[ch.id])tA*=A.chS;
     if(c.kp)tA*=(A.kpS||1)*(Dt.antiDuel!=null?Dt.antiDuel:1);
     if(strayOf(c,h,x)<Y.zoneNear)tA*=c.fx.zone;
+    tA*=ch.kind==="pass"?c.fx.pas:c.fx.brk;    // コンビ(→docs/23 §23.13)
+    if(Math.abs(x-50)>I.flankX)tA*=c.fx.crs;
+    if(M.poss.n<=1)tA*=c.fx.ctr;
     if(!high)tA*=1+T.lineOff*I.lineAtk;         // ラインが高いほど敵陣に人数が掛かる
     if(ctr)tA*=I.counterK*(1+(T.mab.counter||0));   // カウンター: 守備が整う前に攻め切る(監督能力で上積み)
     if(T.ins.side&&(x-50)*T.ins.side>I.flankX){     // サイド攻撃: そのサイドの相手の守備が薄いほど通る(→docs/02 §2.15)
@@ -864,6 +870,7 @@ function stepMatch(M){
     if(c.kp)tD*=m.fx.vsKp; else if(Dt.others)tD*=Dt.others;
     if(m.fx.gegen!==1&&M.poss.n<=1)tD*=m.fx.gegen;   // ゲーゲンプレス: 奪われた直後(相手が奪って1手目まで。→docs/32)
     if(mk.prox>0.5)tD*=m.fx.zone;
+    tD*=m.fx.tkl*(ch.kind==="pass"?m.fx.cut:1);   // コンビ: 1対1の寄せ・パスカット(→docs/23 §23.13)
     if(!high)tD*=1-D.lineOff*I.lineDef;         // ラインが低いほど自陣が堅い
     const aSc=(eff(c,"off")*U.atkW+eff(c,ch.stat)*(1-U.atkW))*ch.risk*(rc?rc.q:1)*tA*rr(rng);
     const dSc=(eff(m,"def")*U.defW+eff(m,ch.stat)*(1-U.defW))

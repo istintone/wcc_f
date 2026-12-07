@@ -532,7 +532,7 @@ function doIndTrain(S,id,choice){
   g.bond++;
   // 選手からの提案(→docs/23 §23.2 の 5): 信頼の深い選手が、まれに育成の方針を3択で出す。1人につき任期に1回
   const TP=TUNING.tag.player;
-  if(trustLv(g)>=TP.propTrust&&!g.propDone&&mulberry32((S.seed^hashStr("pp:"+S.term+":"+S.played+":"+S.g.cn+":"+id))>>>0)()<TP.propP){
+  if(trustLv(g)>=TP.propTrust&&!g.propDone&&!S.g.prop&&mulberry32((S.seed^hashStr("pp:"+S.term+":"+S.played+":"+S.g.cn+":"+id))>>>0)()<TP.propP){
     const opts=traitOptions(S,id);
     if(opts.length){ g.propDone=true; S.g.prop={ id, opts }; out.push("💡 "+nameOf(CARDS[id])+" から、育成の方針の提案があった"); }
   }
@@ -1211,16 +1211,17 @@ function teamTagsView(S){
   for(const id in fac)v.push({ id, left:fac[id].n+"試合", desc:"スポンサーの報酬: "+fac[id].eff.join("・") });
   if(typeof oilMoney==="function"&&oilMoney(S))v.unshift({ id:"oil", left:"契約中" });   // レアスポンサー(→docs/23)
   const out=v.map(x=>Object.assign({ name:TAGS[x.id].name, pol:TAGS[x.id].pol, desc:TAGS[x.id].desc },x));
-  for(const c of g.combos||[]){ const C=COMBOS[c.id]; if(C)out.splice(out.filter(x=>x.title).length,0,{ id:"cb:"+c.id, name:C.name, pol:1, combo:true, left:"任期中",
+  for(const c of activeCombos(S)){ const C=COMBOS[c.id]; if(C)out.splice(out.filter(x=>x.title).length,0,{ id:"cb:"+c.id, name:C.name, pol:1, combo:true, left:"",
     desc:c.ids.map(x=>nameOf(CARDS[x])).join("・")+" の"+comboDesc(C) }); }
   return out;
 }
 /** 選手のタグ(見せる用)。第3段から付く */
 function playerTagsView(S,id){
   const g=S.g&&S.g.pl[id]; if(!g)return [];
-  const cb=((S.g&&S.g.combos)||[]).filter(c=>c.ids.includes(id)&&COMBOS[c.id]).map(c=>({ id:"cb:"+c.id, name:COMBOS[c.id].name, pol:1, combo:true,
+  const cb=activeCombos(S).filter(c=>c.ids.includes(id)&&COMBOS[c.id]).map(c=>({ id:"cb:"+c.id, name:COMBOS[c.id].name, pol:1, combo:true,
     desc:c.ids.map(x=>nameOf(CARDS[x])).join("・")+" の"+comboDesc(COMBOS[c.id]), left:"" }));
   const U=TAGS["u_"+id], uq=U?[{ id:"u_"+id, name:U.name, pol:1, unique:true, desc:U.desc, left:"" }]:[];
+  const Mt=TAGS["m_"+id]; if(Mt)uq.push({ id:"m_"+id, name:Mt.name, pol:1, mate:true, desc:Mt.desc, left:"" });   // 仲間のタグ(→docs/23 §23.13 D)
   // 覚醒の兆しはタグにしない。5つめの★の点滅で見せる(どちらの兆しか分かるように。→docs/14 §14.202)
   return uq.concat(cb,(g.tags||[]).filter(t=>TAGS[t.id]).map(t=>({ id:t.id, name:TAGS[t.id].name, pol:TAGS[t.id].pol, unique:TAGS[t.id].kind==="unique", desc:TAGS[t.id].desc, left:t.n!=null?t.n+"試合":"", fame:TAGS[t.id].kind==="fame", bad:!!TAGS[t.id].bad })));
 }
@@ -1384,9 +1385,9 @@ function playerTagsAfterMatch(S,fx,res,out,st0){
     c.rateRun=st&&r!=null&&r>=P.rateMin?c.rateRun+1:st?0:c.rateRun;
     if(c.rateRun>=P.rateN&&!pTags(S,id).some(t=>TAGS[t.id].kind==="trait")){
       const i=S.sq.indexOf(id), f=(FORMS[S.form]||[])[i], l=(S.layout&&S.layout[id])||f, role=i===0?"GK":l?posAt(l[0],l[1]):null;   // 盤面の位置(無ければ陣形の枠)
-      const cand=Object.keys(TAGS).filter(k=>TAGS[k].kind==="trait"&&role&&TAGS[k].pos.includes(role));
-      if(cand.length){ const k=cand[hashStr("tr:"+S.term+":"+S.played+":"+id)%cand.length];
-        out.push("🏷 "+nameOf(CARDS[id])+" の "+role+" での動きが評判に"); addPlayerTag(S,id,k,out); c.rateRun=0; }
+      // 勝手に付けず、HOME で4択(いちばん合う特性・ほかの2つ・付けない。→docs/23 §23.13 B)。答えるまで次は出ない
+      const opts=role&&!S.g.prop?traitOptions(S,id,role):[];
+      if(opts.length){ S.g.prop={ id, opts, src:"rate", role }; out.push("🏷 "+nameOf(CARDS[id])+" の "+role+" での動きが評判に"); c.rateRun=0; }
     }
     if(pTagOn(S,id,"motLock")&&g.mot>0)g.mot=4;
   }
@@ -1410,20 +1411,27 @@ function joinTags(S,id,out){
   if(c.age<=P.rookieAge)addPlayerTag(S,id,"rookie",out);
   else if(c.age>=P.vetAge)addPlayerTag(S,id,"veteran",out);
 }
-/** 選手からの提案の候補(特性を3つ): その選手のポジション → 同じグループの順 */
-function traitOptions(S,id){
-  const c=CARDS[id], roles=c.roles||[c.pos], have=pTags(S,id).map(t=>t.id);
-  const ks=Object.keys(TAGS).filter(k=>TAGS[k].kind==="trait"&&!have.includes(k));
+/** その選手にいちばん合う特性(role … いまのポジション。無ければカードのポジション)。カードの型 → 当たらなければ能力の近さ(→docs/23 §23.13 B) */
+function bestTrait(S,id,role){
+  const c=CARDS[id], roles=role?[role]:(c.roles||[c.pos]), ok=k=>TAGS[k]&&TAGS[k].kind==="trait"&&TAGS[k].pos.some(p=>roles.includes(p));
+  const pt=c.ptype&&PT_TRAIT[c.ptype]?"t_"+PT_TRAIT[c.ptype]:null; if(pt&&ok(pt))return pt;
+  const g=growCard(S,c), sc=k=>TAGS[k].stat.reduce((a,x)=>a+x.st.reduce((b,st)=>b+(g[st]||0),0)/x.st.length,0);
+  const ks=Object.keys(TAGS).filter(ok); return ks.sort((a,b)=>sc(b)-sc(a))[0]||null;
+}
+/** 特性の候補3つ: いちばん合う特性 + ほかの2つ(そのポジション → 同じグループ)。今の特性は出さない */
+function traitOptions(S,id,role){
+  const c=CARDS[id], roles=role?[role]:(c.roles||[c.pos]), have=pTags(S,id).map(t=>t.id), best=bestTrait(S,id,role);
+  const ks=Object.keys(TAGS).filter(k=>TAGS[k].kind==="trait"&&!have.includes(k)&&k!==best);
   const own=ks.filter(k=>TAGS[k].pos.some(p=>roles.includes(p))), grp=ks.filter(k=>!own.includes(k)&&TAGS[k].grp.includes(c.pos));
-  const rng=mulberry32((S.seed^hashStr("prop:"+S.term+":"+id))>>>0), sh=a=>a.map(x=>[rng(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-  return sh(own).concat(sh(grp)).slice(0,3);
+  const rng=mulberry32((S.seed^hashStr("prop:"+S.term+":"+S.played+":"+id))>>>0), sh=a=>a.map(x=>[rng(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  return (best&&!have.includes(best)?[best]:[]).concat(sh(own),sh(grp)).slice(0,3);
 }
 /** 選手からの提案に答える(i … 候補の番号。null なら見送る) */
 function answerProposal(S,i){
   const P=S.g.prop; if(!P)return [];
   const out=[]; S.g.prop=null;
   if(i!=null&&P.opts[i])addPlayerTag(S,P.id,P.opts[i],out);
-  else out.push(nameOf(CARDS[P.id])+" の提案は見送った");
+  else out.push(nameOf(CARDS[P.id])+(P.src==="rate"?" の特性は付けなかった":" の提案は見送った"));
   return out;
 }
 /**
@@ -1432,8 +1440,8 @@ function answerProposal(S,i){
  */
 function applyTagStats(def,tagIds,S,fx,combos){
   const T=TUNING.tag, xiIds=def.xi.map(s=>s.card.id), nat=nationOf(xiIds), fin=isFinal(fx);
-  // コンビ: メンバーが全員先発のとき、メンバーに(→docs/23 §23.3b)
-  const cmb={}; for(const c of combos||(S&&S.g.combos)||[])if(COMBOS[c.id]&&c.ids.every(x=>xiIds.includes(x)))c.ids.forEach(x=>{ (cmb[x]=cmb[x]||[]).push(COMBOS[c.id]); });
+  // コンビ: メンバーが全員先発のとき、メンバーに試合の中の倍率を渡す(メンバーがそろってピッチにいるあいだだけ効く。→docs/23 §23.13)
+  const cmb={}; for(const c of combos||(S?activeCombos(S):[]))if(COMBOS[c.id]&&c.ids.every(x=>xiIds.includes(x)))c.ids.forEach(x=>{ (cmb[x]=cmb[x]||[]).push({ id:c.id, ids:c.ids, fx:comboFx(COMBOS[c.id]) }); });
   const team=tagIds.map(id=>TAGS[id]).filter(t=>t&&t.stat&&(t.sub!=="nation"||t.nat===nat));
   const hit=(who,pos)=>!who||who==="all"||who===pos||(who==="FM"&&(pos==="FW"||pos==="MF"))||(who==="DM"&&(pos==="DF"||pos==="MF"));
   const boost=(c,start,role)=>{ const add={}; let cap=T.statCap;
@@ -1441,7 +1449,6 @@ function applyTagStats(def,tagIds,S,fx,combos){
     // カードが持つ固有(どの任期でも・相手のときも)は裏のパラメータ: 能力の数字は変えず、試合の中の効きに掛ける(→docs/32 §32.10)
     const U=TAGS["u_"+c.id], ufx={}; if(U&&U.ufx)for(const x of U.ufx)for(const k of x.st)ufx[k]=(ufx[k]||1)+T.stat[x.k]*T.uniqK;
     for(const t of team)for(const x of t.stat)if(hit(x.who,c.pos))put(x);
-    if(start)for(const C of cmb[c.id]||[])for(const x of C.stat)put(x);
     if(S)for(const tg of pTags(S,c.id)){ const P=TAGS[tg.id]; if(!P||!P.stat)continue;
       if(P.kind==="trait"&&!(start&&role&&P.pos.includes(role)))continue;
       if(P.capX)cap=T.statCapX;
@@ -1451,74 +1458,67 @@ function applyTagStats(def,tagIds,S,fx,combos){
     if(S&&start){ const pf=TUNING.pers.fx[persIdOf(c.id)]; if(pf&&pf.big&&(fin||(fx&&fx.opp&&TEAMS[fx.opp]&&tierOf(fx.opp)>=S.grade+2)))put({ st:ALL6, k:pf.big }); }
     // 効いている特性の印(試合の処理と映像が、特性に合った動きをする。→docs/30)
     const tr=S&&start&&role?pTags(S,c.id).map(tg=>TAGS[tg.id]).find(P=>P&&P.kind==="trait"&&P.pos.includes(role)):null;
-    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length)return c;
+    const cb=start&&cmb[c.id]||null;
+    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length&&!cb)return c;
     const o=Object.assign({},c); for(const k in add)o[k]=clamp(o[k]+Math.max(-cap,Math.min(cap,add[k])),1,STAT_MAX);
     if(Object.keys(ufx).length)o.ufx=ufx;
     if(tr)o.trait=Object.keys(TAGS).find(k=>TAGS[k]===tr).slice(2);
+    if(cb)o.cmb=cb;
     return o; };
   def.xi.forEach((s,i)=>{ s.card=boost(s.card,true,i===0?"GK":posAt(s.h,s.x)); });
   def.bench=def.bench.map(c=>boost(c,false,null));
   return def;
 }
 
-/* ---- コンビ(→docs/23 §23.3b) ---- */
+/* ---- コンビ(→docs/23 §23.13) ---- */
 /** 先発のポジション(盤面の位置。無ければ陣形の枠) */
 function xiRoles(S){
   const f=FORMS[S.form]||[], r={};
   S.sq.slice(0,11).forEach((id,i)=>{ const l=(S.layout&&S.layout[id])||f[i]; r[id]=i===0?"GK":l?posAt(l[0],l[1]):null; });
   return r;
 }
-/** ids の並びを、型の枠に1人ずつ当てられるか(人数は5人まで。順列で試す) */
-function fitSlots(ids,slots,role){
-  const go=(k,used)=>{ if(k===slots.length)return true;
-    for(let i=0;i<ids.length;i++)if(!used[i]&&role[ids[i]]&&COMBO_SLOT[slots[k]].includes(role[ids[i]])){ used[i]=true; if(go(k+1,used))return true; used[i]=false; }
-    return false; };
-  return go(0,[]);
-}
+/** 選手の特性(t_ を除いた id)。そのポジションで効いているときだけ */
+function trOf(S,id,role){ const t=pTags(S,id).map(x=>x.id).find(k=>TAGS[k]&&TAGS[k].kind==="trait"); return t&&role&&TAGS[t].pos.includes(role)?t.slice(2):null; }
+const sideOf=r=>r&&/^[LR]/.test(r)?r[0]:null;
 /**
- * コンビを探す。xi … 先発の id、role … id → ポジション、linked(a,b) … 2人がつながっているか、axOk(axes) … 軸が金色か、have … すでにあるコンビ
- * 特別なコンビ → 型のコンビ(人数の多い順)。1人は1つのコンビまで、全部で max まで
+ * コンビを探す。xi … 先発の id、role … id → ポジション、tr(id) … その選手の効いている特性(null は無し。"*" はどの特性にも当たる = 相手)
+ * 特別なコンビ(組の全員が先発)と型のコンビ(特性とポジション)。数の上限なし、1つのコンビは1組
  */
-function findCombos(xi,role,linked,axOk,have,max){
-  const res=(have||[]).slice(), used=new Set(res.flatMap(c=>c.ids));
-  const clique=ids=>ids.every((a,i)=>ids.slice(i+1).every(b=>linked(a,b)));
-  const free=()=>xi.filter(id=>!used.has(id));
-  const take=(C,ids)=>{ res.push({ id:C.id, ids }); ids.forEach(x=>used.add(x)); };
-  for(const C of Object.values(COMBOS).filter(c=>c.special)){
-    if(res.length>=max)break; if(res.some(r=>r.id===C.id))continue;
-    if(C.ids.every(x=>xi.includes(x)&&!used.has(x))&&clique(C.ids)&&axOk(C.axes))take(C,C.ids.slice());
-  }
-  const kinds=Object.values(COMBOS).filter(c=>!c.special).sort((a,b)=>b.n-a.n);
-  const pick=(pool,n,from,cur,C)=>{ if(cur.length===n)return clique(cur)&&fitSlots(cur,C.slots,role)?cur.slice():null;
-    for(let i=from;i<pool.length;i++){ if(cur.length&&!cur.every(a=>linked(a,pool[i])))continue; cur.push(pool[i]); const r=pick(pool,n,i+1,cur,C); if(r)return r; cur.pop(); }
-    return null; };
-  for(const C of kinds){
-    if(res.length>=max)break; if(res.some(r=>r.id===C.id)||!axOk(C.axes))continue;
-    const pool=free().filter(id=>role[id]&&C.slots.some(s=>COMBO_SLOT[s].includes(role[id])));
-    if(pool.length<C.n)continue;
-    const got=pick(pool,C.n,0,[],C); if(got)take(C,got);
+function findCombos(xi,role,tr,onlySp){
+  const res=[];
+  for(const C of Object.values(COMBOS)){
+    if(C.special){ if(C.ids.every(x=>xi.includes(x)))res.push({ id:C.id, ids:C.ids.slice() }); continue; }
+    if(onlySp)continue;
+    const ok=(m,id)=>{ const r=role[id], t=tr(id); if(!r||(m.pos&&!m.pos.includes(r)))return false;
+      return t==="*"?m.tr.some(k=>TAGS["t_"+k].pos.includes(r)):!!t&&m.tr.includes(t)&&TAGS["t_"+t].pos.includes(r); };
+    const go=(k,cur)=>{
+      if(k===C.mem.length){ if(C.side){ const sd=sideOf(role[cur[0]]); if(!sd||cur.some(id=>sideOf(role[id])!==sd))return null; } return cur.slice(); }
+      for(const id of xi)if(!cur.includes(id)&&ok(C.mem[k],id)){ cur.push(id); const r=go(k+1,cur); if(r)return r; cur.pop(); }
+      return null; };
+    const got=go(0,[]); if(got)res.push({ id:C.id, ids:got });
   }
   return res;
 }
-/** 試合のあとにコンビができたか見る(自チーム)。黄金線 + 信頼 + 軸の金色 + 型 */
-function comboCheck(S,out){
-  const T=TUNING.tag.combo, xi=S.sq.slice(0,11), have=S.g.combos||(S.g.combos=[]);
-  if(have.length>=T.max)return;
-  const trust=id=>S.g.pl[id]&&trustLv(S.g.pl[id])>=T.trust;
-  const linked=(a,b)=>trust(a)&&trust(b)&&linkOf(S,a,b).lv>=3;
-  const res=findCombos(xi,xiRoles(S),linked,ax=>ax.some(a=>S.g.gold[a]),have,T.max);
-  for(const c of res.slice(have.length)){
-    const C=COMBOS[c.id]; have.push(c); noteTag(S,"cb:"+c.id);
-    out.push("🏷 "+c.ids.map(x=>nameOf(CARDS[x])).join("・")+" のコンビ「"+C.name+"」が生まれた");
-  }
+/** 自チームのいまの先発で発動するコンビ */
+function activeCombos(S){
+  if(!S||!S.g)return [];
+  const role=xiRoles(S), xi=S.sq.slice(0,11).filter(id=>S.g.pl[id]);
+  return findCombos(xi,role,id=>trOf(S,id,role[id]));
 }
-/** 相手のコンビ: 特別なコンビはカードがそろえば。型のコンビは段4以上・Premier の相手が、黄金線と金色(強い側の軸)を持つとみなして */
-function oppCombos(def,strong,gold){
+/** 試合のあと: 発動したコンビを手帳に(回数を数える)。初めてのときは知らせる */
+function comboCheck(S,out){
+  for(const c of activeCombos(S)){ const k="cb:"+c.id, first=!(S.note&&S.note[k]); noteTag(S,k);
+    if(first)out.push("🏷 "+c.ids.map(x=>nameOf(CARDS[x])).join("・")+" のコンビ「"+COMBOS[c.id].name+"」が発動した"); }
+}
+/** 相手のコンビ: 特別なコンビはカードがそろえば。強い相手(段4以上)は型のコンビを1〜2つ持つとみなす(ポジションが合うもの) */
+function oppCombos(def,tier){
   const xi=def.xi.map(s=>s.card.id), role={};
   def.xi.forEach((s,i)=>{ role[s.card.id]=i===0?"GK":posAt(s.h,s.x); });
-  const sp=findCombos(xi,role,()=>true,()=>true,[],TUNING.tag.combo.max).filter(c=>COMBOS[c.id].special);
-  if(!strong)return sp;
-  return findCombos(xi,role,()=>true,ax=>ax.some(a=>gold[a]),sp,TUNING.tag.combo.max);
+  const O=TUNING.tag.combo.opp, sp=findCombos(xi,role,()=>null,true);
+  if(!(tier>=O.tier))return sp;
+  const kinds=findCombos(xi,role,()=>"*").filter(c=>!COMBOS[c.id].special), n=O.n[Math.min(O.n.length-1,tier-O.tier)];
+  const rng=mulberry32(hashStr("oc:"+(def.id||"")+":"+xi.join(","))>>>0);
+  return sp.concat(kinds.map(c=>[rng(),c]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]));
 }
 
 /* ---- 固有タグ(→docs/23 §23.4)---- */
@@ -1731,18 +1731,19 @@ function noteTag(S,id){
 }
 /** 手帳の区分 */
 function noteCat(id){
-  if(/^cb:/.test(id))return "combo";
+  if(/^cb:/.test(id))return COMBOS[id.slice(3)]?"combo":null;   // 作り直しで無くなったコンビ(→docs/23 §23.13)は数えない
   if(/^mt:/.test(id))return typeof TITLES!=="undefined"&&TITLES.some(t=>t.id===id.slice(3))?"mgr":null;   // 監督称号(→docs/14 §14.147)
   if(/^sc:/.test(id))return typeof SCOOPS!=="undefined"&&SCOOPS[id.slice(3)]?"scoop":null;   // スクープ(→docs/38)
   const T=TAGS[id]; if(!T)return null;
+  if(T.kind==="mate")return null;               // 仲間のタグはコンビの欄で見せる(→docs/23 §23.13 D)
   return T.kind==="title"?"title":T.kind==="trait"?"trait":T.kind==="unique"?"unique":T.scope==="team"?"team":"player";
 }
 /** 付き方の文 */
 function noteHow(id){
   if(/^cb:/.test(id)){ const C=COMBOS[id.slice(3)]; if(!C)return "";
-    const ax=C.axes.map(a=>AXIS_ABBR[a]).join(" か ");
-    return C.special?"決められた選手の組("+C.ids.map(x=>nameOf(CARDS[x])).join("・")+")が全員先発で黄金線・信頼でつながり、"+ax+" が金色"
-      :C.slots.length+"人("+C.slots.map(s=>COMBO_SLOT[s].join("/")).join(" + ")+")が黄金線・信頼でつながり、"+ax+" が金色"; }
+    if(C.special)return "仲間のタグ「"+C.name+"」の "+C.n+"人("+C.ids.map(x=>nameOf(CARDS[x])).join("・")+")を全員先発させる";
+    const trn=k=>TAGS["t_"+k].name, m=C.mem.map(x=>(x.pos||[...new Set(x.tr.flatMap(k=>TAGS["t_"+k].pos))]).join("/")+" の "+x.tr.map(trn).join(" か "));
+    return m.join(" + ")+(C.side?"(同じサイド)":"")+" を先発させる"; }
   if(/^mt:/.test(id)){ const t=TITLES.find(x=>x.id===id.slice(3)); return t?"任期の終わりに: "+t.need:""; }
   if(/^sc:/.test(id)){ const k=id.slice(3), X=typeof SCOOPS!=="undefined"&&SCOOPS[k]; return X?"新聞のうわさ「"+X.rumor.replace(/\{(opp|a|p|q|sp|town)\}/g,"◯◯")+"」を秘書に調べてもらう":""; }
   const T=TAGS[id]; if(!T)return "";
@@ -1756,9 +1757,10 @@ function noteHow(id){
 /** 消え方の文(→docs/23 §23.10)。監督称号・スクープは無し("") */
 function noteEnd(id){
   if(/^(sc|mt):/.test(id))return "";
-  if(/^cb:/.test(id))return "任期の終わりまで";
+  if(/^cb:/.test(id))return "メンバーが1人でも下がると止まる";
   const T=TAGS[id]; if(!T)return "";
   if(T.card)return "消えない";
+  if(T.kind==="mate")return "消えない";
   if(T.derived)return NOTE_END[id]||"スポンサーの報酬の期間が終わると消える";
   const p=[], nm=k=>"「"+TAGS[k].name+"」", d=tagDur(T);
   if(T.kind==="trait")p.push("ほかの特性に付け替える");
