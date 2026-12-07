@@ -19,7 +19,7 @@ function newMatch(homeDef,awayDef,seed,opts,meta){
   G.meta=meta||{ title:"KICK OFF", career:false };
   G.M=createMatch(homeDef||makeTeamDef("azr",false),awayDef||makeTeamDef("ros",true),G.seed,opts);
   G.queue=[]; G.cur=null; G.hold=0; G.playing=false; G.rec=[]; endReplay();
-  G.ins={}; G.kpMode=false; G.cutDone=false; G.ko=null; G.koHalf=false; G.calls={ cd:{}, rn:0, cut:false };
+  G.ins={}; G.kpMode=false; G.cutDone=false; G.ko=null; G.koHalf=false; G.koGoal=false; RV.koWait=false; G.calls={ cd:{}, rn:0, cut:false };
   viewKickoff();                                // 並び・ボール・カメラ・演出をキックオフのときに(→docs/29 §29.6)
   BD.pendingIn.clear(); BD.kp=null;
   const M=G.M;
@@ -490,7 +490,7 @@ function endEvent(ev){
       '<b>GOAL!</b><i>'+nm(ev.by)+'</i><small>'+teamOf(G.M,ev.side).short+' ・ '+ev.min+(ev.at?"+":"'")+(nth?' ・ '+nth:'')+(ev.as?' ・ アシスト '+nm(ev.as):'')+'</small>';
     f.className="on gl"+(ev.side==="H"?" mine":""); G.flash=true;
     sndGoal(ev.side==="H");
-    G.hold=P.goalHold;
+    G.hold=P.goalHold; G.koGoal=true;   // 次のキックオフの前は幕(→docs/29)
     if(G.speed===1&&G.rec.length)G.replay={ list:G.rec.slice(), i:0 };   // 倍速のときは流さない
     G.rec=[];
   }else{ G.hold=P.shotHold; if(ev.res==="save"||ev.res==="miss")sndAww(); }
@@ -538,18 +538,20 @@ function advance(dt){
   const ev=G.queue.shift();
   if(ev)startEvent(ev);
 }
-/** 得点のあとのキックオフ(→docs/29): ハーフタイムの字幕と同じ「テレビがプツンと切れる」動き。
- *  直前の映像の写しが縦に潰れて光の線になり消える。その下では、もう全員がキックオフの並びに立っている。後半の始めは字幕が閉じるので何もしない */
+/** キックオフの前(→docs/29)。得点のあとだけ幕: 斜めの幕が横切り、覆った瞬間に全員をキックオフの並びに置き直す。明けたら一拍おいて笛。
+ *  幕の色はこちらの得点なら赤・失点なら黒。後半の始め(とそれ以外)は幕なし: 字幕がプツンと閉じると並んでいる */
 function koPrep(ev){
-  const K=TUNING.view.ko, ms=TUNING.play.capOff;
-  G.ko=ev; RV.ko={ side:ev.side, by:ev.by };
-  if(G.koHalf){ G.koHalf=false; return; }
-  G.hold=(ms+K.beat)*G.speed;   // 動きは実時間。待ち時間は試合の時間なので倍速の分を掛ける
-  const wrap=$("viewWrap"), cv=$("view"), old=wrap.querySelector(".ko-tv"); if(old)old.remove();
-  const w=document.createElement("div"); w.className="ko-tv";
-  const shot=document.createElement("canvas"); shot.width=cv.width; shot.height=cv.height; shot.getContext("2d").drawImage(cv,0,0);   // 直前の映像の写し
-  w.appendChild(shot); wrap.appendChild(w);
-  viewKickoff(); RV.ko={ side:ev.side, by:ev.by };   // 写しの下で置き直す
+  const K=TUNING.view.ko, ms=K.wipeMs, goal=G.koGoal;
+  G.ko=ev; G.koGoal=false; G.koHalf=false;
+  if(!goal){ RV.ko={ side:ev.side, by:ev.by }; return; }
+  RV.koWait=true;   // 幕が覆うまでは、ボールも選手も次のキックオフへ先に動かさない
+  G.hold=(ms+K.beat)*G.speed;   // 幕は実時間で流れる。待ち時間は試合の時間なので倍速の分を掛ける
+  const wrap=$("viewWrap"), old=wrap.querySelector(".ko-clip"); if(old)old.remove();
+  const w=document.createElement("div");
+  w.className="ko-clip"; w.style.setProperty("--ms",ms+"ms"); w.style.setProperty("--tc",ev.side==="A"?K.mine:K.opp);   // 蹴る側の相手が決めた
+  w.innerHTML='<div class="ko-wipe"></div>';
+  wrap.appendChild(w);
+  setTimeout(()=>{ RV.koWait=false; if(G.ko!==ev)return; viewKickoff(); RV.ko={ side:ev.side, by:ev.by }; },ms*0.5);   // 覆っている間に置き直す
   setTimeout(()=>w.remove(),ms+40);
 }
 /* ---- ゴールのリプレイ(→docs/07 §7.12)。記録したイベントを遅く描き直すだけで、試合は進めない ---- */

@@ -32,10 +32,14 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:h
 
 /* ---- 試合映像 ---- */
 #viewWrap{position:relative;flex:0 0 auto;width:100%;height:clamp(110px,19dvh,160px);background:var(--pitch1)}
-/* 得点のあとのキックオフ(→docs/29): 直前の映像の写しが、字幕の閉じ方(theme.css の capOffHt)と同じく縦に潰れて光の線になって消える */
-#viewWrap .ko-tv{position:absolute;inset:0;z-index:6;pointer-events:none;animation:capOffHt .3s cubic-bezier(.6,0,.4,1) forwards}
-#viewWrap .ko-tv canvas{display:block;width:100%;height:100%}
-#viewWrap .ko-tv::after{content:"";position:absolute;inset:0;background:#fff;box-shadow:0 0 12px #fff;animation:capFlash .3s forwards}
+/* 得点のあとの幕(→docs/29): 斜めの帯が左から右へ横切る。覆っている間に並びを置き直す。こちらの得点は赤・失点は黒 */
+#viewWrap .ko-clip{position:absolute;inset:0;overflow:hidden;z-index:6;pointer-events:none}
+#viewWrap .ko-wipe{position:absolute;top:-20%;bottom:-20%;left:-25%;width:150%;z-index:6;pointer-events:none;display:flex;align-items:center;justify-content:center;
+  transform:skewX(-14deg) translateX(-120%);animation:koWipe var(--ms,620ms) cubic-bezier(.65,0,.35,1) both;
+  background:radial-gradient(circle,rgba(255,255,255,.18) 1px,transparent 1.4px) 0 0/6px 6px,
+    linear-gradient(90deg,color-mix(in srgb,var(--tc,#d0102f) 55%,#000),var(--tc,#d0102f) 50%,color-mix(in srgb,var(--tc,#d0102f) 55%,#000));
+  box-shadow:-6px 0 0 #f0cf75,6px 0 0 #f0cf75}
+@keyframes koWipe{0%{transform:skewX(-14deg) translateX(-120%)}40%,60%{transform:skewX(-14deg) translateX(0)}100%{transform:skewX(-14deg) translateX(120%)}}
 #view{position:absolute;inset:0;width:100%;height:100%;display:block}
 #flash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
   pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.25),rgba(0,0,0,.65));transition:opacity .18s}

@@ -399,7 +399,7 @@ function drawFrame(G,dt){
       const cpt=ev.type==="pass"||ev.type==="cross"?b:a;
       pin.set(ev.vs,[lerp(cpt[0],target[0],0.3)+(ev.side==="H"?0.022:-0.022),cpt[1]]);
     }
-  }else if(M.ball&&!RV.ko){
+  }else if(M.ball&&!RV.ko&&!RV.koWait){
     RV.kw=null;
     RV.spZoom=false; RV.spot=null;
     target=scrOf(M.ball.side,M.ball.h,M.ball.x);
