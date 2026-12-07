@@ -185,7 +185,7 @@ function drawPitch(){
  */
 /** 並びをキックオフのときに戻す(試合の始めと、ハーフタイムのあと。→docs/29 §29.6) */
 function viewKickoff(){
-  RV.vis.clear(); RV.ball=[0.5,0.5]; RV.sb=null; RV.hist=[]; RV_MV.clear();
+  RV.ko=null; RV.vis.clear(); RV.ball=[0.5,0.5]; RV.sb=null; RV.hist=[]; RV_MV.clear();
   RV.celeb=null; RV.trail=[]; RV.fx=[]; RV.net=null; RV.cam=null; RV.kick=null;
 }
 function camUpdate(dt){
@@ -399,7 +399,7 @@ function drawFrame(G,dt){
       const cpt=ev.type==="pass"||ev.type==="cross"?b:a;
       pin.set(ev.vs,[lerp(cpt[0],target[0],0.3)+(ev.side==="H"?0.022:-0.022),cpt[1]]);
     }
-  }else if(M.ball){
+  }else if(M.ball&&!RV.ko){
     RV.kw=null;
     RV.spZoom=false; RV.spot=null;
     target=scrOf(M.ball.side,M.ball.h,M.ball.x);
@@ -450,7 +450,8 @@ else{
         const q=offBallGoal(p,dh,dx,att,pr.has(p.id)?[bh,bx]:null,now,dt*RV.spd); goal=scrOf(T.side,q[0],q[1]); }
       goals.set(p.id,goal.slice());
     }
-    roleMoves(T,goals,pin,att,pr,ev,holderId,now);
+    if(RV.ko&&!ev)for(const p of T.players)goals.set(p.id,koGoal(T,p,now));   // キックオフの前: 自陣の並びへ戻る(→docs/29)
+    else roleMoves(T,goals,pin,att,pr,ev,holderId,now);
     for(const p of T.players){
       seen.add(p.id);
       const goal=goals.get(p.id);
@@ -485,6 +486,15 @@ else{
   items.push({ v:0.5, draw:()=>{ drawGoal(c,0); drawGoal(c,1); } });
   items.sort((a,b)=>a.v-b.v).forEach(o=>o.draw());
   c.setTransform(dpr,0,0,dpr,0,0);
+}
+/** キックオフの並び(→docs/29): ボールがセンターにあるときの隊列を自陣に収める。蹴る側の1人はセンタースポット、相手はサークルの外 */
+function koGoal(T,p,now){
+  const K=TUNING.view.ko, kick=RV.ko.side===T.side;
+  if(kick&&p.id===RV.ko.by)return scrOf(T.side,0.495,50);
+  const q=offBallGoal(p,0.5,50,false,null,now,0);
+  let h=Math.min(q[0]<K.h0?q[0]:K.h0+(q[0]-K.h0)*K.squeeze,K.ownH);   // 前の選手ほど縮めて、センターラインに固まらないように
+  if(!kick&&Math.abs(q[1]-50)<K.circX)h=Math.min(h,K.circH);
+  return scrOf(T.side,h,q[1]);
 }
 /**
  * 役割の動き(→docs/29 §29.4)。goals(画面の [u, v])を直す。ボールに絡む人(pin)は動かさない。

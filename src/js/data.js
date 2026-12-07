@@ -437,7 +437,9 @@ const TUNING={
     cam:{ z0:1.08, z1:1.22, zoneU:0.28, yFollow:0.4, tau:700 },
     fx:{ dustMs:520, dustCd:650, skidMs:1600, netMs:1400, netAmp:0.02 },
     // セットプレー(→docs/29 §29.6): pre … 蹴る前に帯を出して並びを見せる時間(ms)/ zoom … そのときのカメラの寄りの上乗せ / wallM … 壁までの距離(m)/ wallN … 壁の人数
-    sp:{ pre:900, zoom:0.08, wallM:9.15, wallN:4 } },
+    sp:{ pre:900, zoom:0.08, wallM:9.15, wallN:4 },
+    // キックオフの前(→docs/29): back … 得点のあと自陣へ戻る間 / half … 後半の始めに並んで見せる間(試合の時間の ms)/ h0・squeeze … 隊列の h0 より前を縮めて自陣に収める / ownH … いちばん前 / circH・circX … 相手がセンターサークルの外に立つ
+    ko:{ back:2200, half:1500, h0:0.3, squeeze:0.4, ownH:0.46, circH:0.40, circX:15 } },
   // 再生(見た目だけ。結果には触れない)
   //   replayN … リプレイで流し直す、得点までのボールの動きの数 / replaySlow … リプレイの速さ(1 = 通常)/ replayEnd … 終わりの間
   play:{ stepMs:620, shotMs:520, kickMs:450, goalHold:1900, shotHold:420, foulHold:800, cardHold:1500, psoHold:650,

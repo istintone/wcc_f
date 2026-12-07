@@ -19,7 +19,7 @@ function newMatch(homeDef,awayDef,seed,opts,meta){
   G.meta=meta||{ title:"KICK OFF", career:false };
   G.M=createMatch(homeDef||makeTeamDef("azr",false),awayDef||makeTeamDef("ros",true),G.seed,opts);
   G.queue=[]; G.cur=null; G.hold=0; G.playing=false; G.rec=[]; endReplay();
-  G.ins={}; G.kpMode=false; G.cutDone=false; G.calls={ cd:{}, rn:0, cut:false };
+  G.ins={}; G.kpMode=false; G.cutDone=false; G.ko=null; G.koHalf=false; G.calls={ cd:{}, rn:0, cut:false };
   viewKickoff();                                // 並び・ボール・カメラ・演出をキックオフのときに(→docs/29 §29.6)
   BD.pendingIn.clear(); BD.kp=null;
   const M=G.M;
@@ -425,6 +425,7 @@ function startEvent(ev){
   if(ev.type==="halftime"){
     sndWhistle(2,true);
     if(typeof viewKickoff==="function")viewKickoff();   // 後半はキックオフと同じ並びから(→docs/29 §29.6)
+    RV.ko={ side:null, by:null }; G.koHalf=true;          // 画面の裏で自陣の並びに立つ。閉じたら SECOND HALF の帯(→docs/29)
     setPlaying(false);
     setHud(ev.hg,ev.ag,"HT");
     // ハーフタイムの指示(→docs/10 §10.8・docs/14 §14.69): 監督のバストアップが、吹き出しで登録した3つの指示を出す。
@@ -450,7 +451,7 @@ function startEvent(ev){
     return;
   }
   if(!ev.from)return;                        // 知らない種類のイベントは読み飛ばす
-  if(ev.type==="kickoff")sndWhistle(1);
+  if(ev.type==="kickoff"){ sndWhistle(1); RV.ko=null; }
   // 試合の初めのキックオフ: レアKP が発動しているチームはカットイン(→docs/11 §11.6)
   if(ev.type==="kickoff"&&ev.min===0&&!G.cutDone){
     G.cutDone=true;
@@ -531,8 +532,18 @@ function advance(dt){
     updateStyleBar();
     syncBoard(G.M);
   }
+  // 得点のあと・後半の始めは、キックオフの前に並ぶ間を取る(→docs/29。描画と待ち時間だけ)
+  const nx=G.queue[0];
+  if(nx&&nx.type==="kickoff"&&nx.min>0&&G.ko!==nx){ koPrep(nx); return; }
   const ev=G.queue.shift();
   if(ev)startEvent(ev);
+}
+function koPrep(ev){
+  const K=TUNING.view.ko;
+  G.ko=ev; RV.ko={ side:ev.side, by:ev.by }; RV.celeb=null; RV_MV.forEach(m=>{ m.run=null; });
+  if(G.koHalf){ G.koHalf=false;
+    const f=$("flash"); f.innerHTML='<b>SECOND HALF</b>'; f.className="on sp"+(ev.side==="H"?" mine":""); G.flash=true; G.hold=K.half; }
+  else G.hold=K.back;
 }
 /* ---- ゴールのリプレイ(→docs/07 §7.12)。記録したイベントを遅く描き直すだけで、試合は進めない ---- */
 function stepReplay(dt){
