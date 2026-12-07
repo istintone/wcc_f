@@ -1753,6 +1753,28 @@ function noteHow(id){
   if(T.card)return "このカードを手に入れる(初めから持っている)";
   return "";
 }
+/** 消え方の文(→docs/23 §23.10)。監督称号・スクープは無し("") */
+function noteEnd(id){
+  if(/^(sc|mt):/.test(id))return "";
+  if(/^cb:/.test(id))return "任期の終わりまで";
+  const T=TAGS[id]; if(!T)return "";
+  if(T.card)return "消えない";
+  if(T.derived)return NOTE_END[id]||"スポンサーの報酬の期間が終わると消える";
+  const p=[], nm=k=>"「"+TAGS[k].name+"」", d=tagDur(T);
+  if(T.kind==="trait")p.push("ほかの特性に付け替える");
+  const E={ win:"勝つと消える", lose:"負けると消える", rested:"疲れが抜けると消える", nocup:"カップ以外の試合で消える" };
+  if(E[T.endOn])p.push(E[T.endOn]);
+  if(T.step)p.push((T.stepOn==="win"?"勝つと":"負けると")+nm(T.step)+"に戻る");
+  if(typeof d==="number")p.push(d+"試合で消える");
+  if(T.opp)p.push(nm(T.opp)+"が付くと消える");
+  if(T.fam){ const fs=Object.keys(TAGS).filter(k=>TAGS[k].fam===T.fam), i=fs.indexOf(id);
+    if(i<fs.length-1)p.push(nm(fs[i+1])+"に変わる");
+    if(!T.endOn&&!T.step&&TAG_FAM_OPP[T.fam]){ const o=Object.keys(TAGS).filter(k=>TAGS[k].fam===TAG_FAM_OPP[T.fam]); if(o.length)p.push(o.map(nm).join("")+"が付くと消える"); } }
+  if(NOTE_CONSULT.includes(id))p.push("相談で合う言い方を選ぶと消える");
+  if(NOTE_END[id])p.push(NOTE_END[id]);
+  if(d==null&&!T.endOn)p.push("任期の終わりまで");
+  return p.join(" / ");
+}
 /** 手帳に載る全部の id(区分ごと) */
 function noteAll(){
   const out={}; for(const [k] of NOTE_CAT)out[k]=[];

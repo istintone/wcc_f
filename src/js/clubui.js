@@ -1811,7 +1811,7 @@ function noteHtml(){
   if(CL.noteCat&&all[CL.noteCat]){
     const L=all[CL.noteCat], got2=L.filter(id=>N[id]), un=L.length-got2.length;
     h+='<ul class="nt-list">'+got2.map(id=>'<li><span class="tg '+cls(id)+'"><b>'+nameOfId(id)+'</b></span><small class="nt-at">第'+N[id].term+'任期で発見 ・ '+N[id].n+'回</small>'+
-        '<p><i>付き方</i>'+noteHow(id)+'</p><p><i>効き目</i>'+descOf(id)+'</p></li>').join("")+'</ul>'+
+        '<p><i>付き方</i>'+noteHow(id)+'</p><p><i>効き目</i>'+descOf(id)+'</p>'+(noteEnd(id)?'<p><i>消え方</i>'+noteEnd(id)+'</p>':'')+'</li>').join("")+'</ul>'+
       (un?'<div class="nt-un"><small>まだ見つけていない '+un+'</small>'+'<span class="tg"><b>???</b></span>'.repeat(un)+'</div>':'<p class="dim">この区分はすべて見つけた</p>');
   }
   return h+'</section>';

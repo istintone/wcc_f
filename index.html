@@ -6953,6 +6953,14 @@ const NOTE_HOW={
   kami:"20歳以下で能力の合計がチームの頂点の選手が、10試合以上出場する", prince:"TEC がチームでいちばん高い攻撃の選手が、50試合以上出場する",
   crybaby:"高いレアリティの選手に、反抗期・ゴシップ・出番待ちが2回付く", academy:"21歳以下の選手が覚醒する"
 };
+/** 消え方(→docs/23 §23.10)。期限・勝ち負け・反対のタグ・段・任期の終わりは決まりから文を作る(noteEnd)。ここは決まりの外の消え方・変わり方だけ */
+const NOTE_END={
+  waiting:"試合に出ると「やる気爆発」に変わる", bigstage:"「スター選手」と重なると「千両役者」に変わる",
+  growth:"点を取ると「覚醒の予感」に変わる", rebel:"「ゴシップ」と重なると「騒動」に変わる", gossip:"「反抗期」と重なると「騒動」に変わる",
+  oil:"王族の投資ファンドとの契約が終わると消える"
+};
+/** 相談で性格に合う言い方を選ぶと消えるタグ(grow.js の doConsult) */
+const NOTE_CONSULT=["turmoil","doubt","dud","dud2","tire1","tire2","waiting"];
 const NOTE_CAT=[ ["team","チーム"], ["title","称号"], ["player","選手"], ["trait","特性"], ["combo","コンビ"], ["unique","固有"], ["mgr","監督"], ["scoop","スクープ"] ];   // スクープ(→docs/38)   // 監督 = 監督称号(→docs/14 §14.147)
 
 /* ---- 選手の声(→docs/14 §14.79)----
@@ -12366,6 +12374,28 @@ function noteHow(id){
   if(T.card)return "このカードを手に入れる(初めから持っている)";
   return "";
 }
+/** 消え方の文(→docs/23 §23.10)。監督称号・スクープは無し("") */
+function noteEnd(id){
+  if(/^(sc|mt):/.test(id))return "";
+  if(/^cb:/.test(id))return "任期の終わりまで";
+  const T=TAGS[id]; if(!T)return "";
+  if(T.card)return "消えない";
+  if(T.derived)return NOTE_END[id]||"スポンサーの報酬の期間が終わると消える";
+  const p=[], nm=k=>"「"+TAGS[k].name+"」", d=tagDur(T);
+  if(T.kind==="trait")p.push("ほかの特性に付け替える");
+  const E={ win:"勝つと消える", lose:"負けると消える", rested:"疲れが抜けると消える", nocup:"カップ以外の試合で消える" };
+  if(E[T.endOn])p.push(E[T.endOn]);
+  if(T.step)p.push((T.stepOn==="win"?"勝つと":"負けると")+nm(T.step)+"に戻る");
+  if(typeof d==="number")p.push(d+"試合で消える");
+  if(T.opp)p.push(nm(T.opp)+"が付くと消える");
+  if(T.fam){ const fs=Object.keys(TAGS).filter(k=>TAGS[k].fam===T.fam), i=fs.indexOf(id);
+    if(i<fs.length-1)p.push(nm(fs[i+1])+"に変わる");
+    if(!T.endOn&&!T.step&&TAG_FAM_OPP[T.fam]){ const o=Object.keys(TAGS).filter(k=>TAGS[k].fam===TAG_FAM_OPP[T.fam]); if(o.length)p.push(o.map(nm).join("")+"が付くと消える"); } }
+  if(NOTE_CONSULT.includes(id))p.push("相談で合う言い方を選ぶと消える");
+  if(NOTE_END[id])p.push(NOTE_END[id]);
+  if(d==null&&!T.endOn)p.push("任期の終わりまで");
+  return p.join(" / ");
+}
 /** 手帳に載る全部の id(区分ごと) */
 function noteAll(){
   const out={}; for(const [k] of NOTE_CAT)out[k]=[];
@@ -17285,7 +17315,7 @@ function noteHtml(){
   if(CL.noteCat&&all[CL.noteCat]){
     const L=all[CL.noteCat], got2=L.filter(id=>N[id]), un=L.length-got2.length;
     h+='<ul class="nt-list">'+got2.map(id=>'<li><span class="tg '+cls(id)+'"><b>'+nameOfId(id)+'</b></span><small class="nt-at">第'+N[id].term+'任期で発見 ・ '+N[id].n+'回</small>'+
-        '<p><i>付き方</i>'+noteHow(id)+'</p><p><i>効き目</i>'+descOf(id)+'</p></li>').join("")+'</ul>'+
+        '<p><i>付き方</i>'+noteHow(id)+'</p><p><i>効き目</i>'+descOf(id)+'</p>'+(noteEnd(id)?'<p><i>消え方</i>'+noteEnd(id)+'</p>':'')+'</li>').join("")+'</ul>'+
       (un?'<div class="nt-un"><small>まだ見つけていない '+un+'</small>'+'<span class="tg"><b>???</b></span>'.repeat(un)+'</div>':'<p class="dim">この区分はすべて見つけた</p>');
   }
   return h+'</section>';
