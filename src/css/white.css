@@ -988,19 +988,19 @@ body.th-wl #club .prep-vs .br-ctl .br-face{position:static;margin:0}
 body.th-wl #club .prep-vs{flex-shrink:0!important;min-height:34px;box-sizing:border-box}   /* 視察の段で中身が長いと縮んでいた(→docs/46) */
 body.th-wl #scene .vs-mid .vs-radar:last-child{transform:translateX(8px)}   /* VS は斜体で右に影があり、見た目が右へ寄るので、右のレーダーを左と同じ離れ具合まで離す */
 /* SQUAD のチームの情報の中のタグも HOME の TEAM のタグと同じ形と色(斜めの札。ふつうの良いタグ = 赤・悪い = 黒。称号・固有・コンビ・話題は種類の色)(→docs/45 §45.2) */
-body.th-wl #club .ti-tags .tg{border:0!important;border-radius:0!important;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)!important;box-shadow:none!important;
+body.th-wl #club .ti-tags .tg,body.th-wl #club .nt-list .tg{border:0!important;border-radius:0!important;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)!important;box-shadow:none!important;
   background:var(--w-red)!important;color:#fff!important}
-body.th-wl #club .ti-tags .tg b,body.th-wl #club .ti-tags .tg i{color:#fff!important;font-weight:800;letter-spacing:.06em}
-body.th-wl #club .ti-tags .tg.dn{background:var(--w-ink)!important}
-body.th-wl #club .ti-tags .tg.ttl{background:linear-gradient(100deg,#8a6414,#e2b84a 40%,#fff1b8 52%,#d9a520 70%,#8a6414)!important}
-body.th-wl #club .ti-tags .tg.ttl b,body.th-wl #club .ti-tags .tg.ttl i{color:#2a1a00!important}
-body.th-wl #club .ti-tags .tg.unq{background:var(--w-ink)!important;box-shadow:inset 0 0 0 1.5px var(--w-gold)!important}
-body.th-wl #club .ti-tags .tg.unq b{color:var(--w-gold2)!important}
-body.th-wl #club .ti-tags .tg.cmb{background:linear-gradient(100deg,#7d8794,#dfe4ea 45%,#f9fbfd 55%,#aab3bf 80%)!important}
-body.th-wl #club .ti-tags .tg.cmb b,body.th-wl #club .ti-tags .tg.cmb i{color:var(--w-ink)!important}
+body.th-wl #club .ti-tags .tg b,body.th-wl #club .ti-tags .tg i,body.th-wl #club .nt-list .tg b,body.th-wl #club .nt-list .tg i{color:#fff!important;font-weight:800;letter-spacing:.06em}
+body.th-wl #club .ti-tags .tg.dn,body.th-wl #club .nt-list .tg.dn{background:var(--w-ink)!important}
+body.th-wl #club .ti-tags .tg.ttl,body.th-wl #club .nt-list .tg.ttl{background:linear-gradient(100deg,#8a6414,#e2b84a 40%,#fff1b8 52%,#d9a520 70%,#8a6414)!important}
+body.th-wl #club .ti-tags .tg.ttl b,body.th-wl #club .ti-tags .tg.ttl i,body.th-wl #club .nt-list .tg.ttl b,body.th-wl #club .nt-list .tg.ttl i{color:#2a1a00!important}
+body.th-wl #club .ti-tags .tg.unq,body.th-wl #club .nt-list .tg.unq{background:var(--w-ink)!important;box-shadow:inset 0 0 0 1.5px var(--w-gold)!important}
+body.th-wl #club .ti-tags .tg.unq b,body.th-wl #club .nt-list .tg.unq b{color:var(--w-gold2)!important}
+body.th-wl #club .ti-tags .tg.cmb,body.th-wl #club .nt-list .tg.cmb{background:linear-gradient(100deg,#7d8794,#dfe4ea 45%,#f9fbfd 55%,#aab3bf 80%)!important}
+body.th-wl #club .ti-tags .tg.cmb b,body.th-wl #club .ti-tags .tg.cmb i,body.th-wl #club .nt-list .tg.cmb b,body.th-wl #club .nt-list .tg.cmb i{color:var(--w-ink)!important}
 body.th-wl #club .tt-row .tg{clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)!important}   /* HOME も斜めの札に(theme.css の clip-path:none!important に負けていた) */
 /* 話題のタグ(白に黒の線)も斜めの札(→docs/45 §45.2): 黒の斜めの札の 1px 内側に白の斜めの札を重ねて縁にする(枠線を斜めに切ると斜めの辺の線が消えるため) */
-body.th-wl #club .tt-row .tg.fm,body.th-wl #club .tg.fm,body.th-wl #club .ti-tags .tg.fm{position:relative;isolation:isolate;background:var(--w-ink)!important;box-shadow:none!important;
+body.th-wl #club .tt-row .tg.fm,body.th-wl #club .tg.fm,body.th-wl #club .ti-tags .tg.fm,body.th-wl #club .nt-list .tg.fm{position:relative;isolation:isolate;background:var(--w-ink)!important;box-shadow:none!important;
   clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)!important}
 body.th-wl #club .tg.fm::before{content:"";position:absolute;inset:1.2px;z-index:-1;background:#fff;clip-path:polygon(4.6px 0,100% 0,calc(100% - 4.6px) 100%,0 100%)}
 body.th-wl #club .tg.fm b,body.th-wl #club .tg.fm i{color:var(--w-ink)!important}
