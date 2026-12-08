@@ -1508,6 +1508,16 @@ function findCombos(xi,role,tr,onlySp){
   return res;
 }
 /** 自チームのいまの先発で発動するコンビ */
+/** あと1人でそろう特別なコンビ(SQUAD のタグの一覧。→docs/23 §23.15)。先発に1人だけ足りない組と、その1人 */
+function nearCombos(S){
+  if(!S||!S.g)return [];
+  const xi=new Set(S.sq.slice(0,11)), act=new Set(activeCombos(S).map(c=>c.id)), out=[];
+  for(const k in COMBOS){ const C=COMBOS[k]; if(!C.special||act.has(k))continue;
+    const miss=C.ids.filter(id=>!xi.has(id)); if(miss.length===1)out.push({ id:k, miss:miss[0] }); }
+  return out;
+}
+/** そのコンビを見たことがあるか(自分で発動した・相手で見た。COACHING NOTE と同じ記録) */
+const comboSeen=(S,k)=>!!(S&&S.note&&S.note["cb:"+k]);
 function activeCombos(S){
   if(!S||!S.g)return [];
   const role=xiRoles(S), xi=S.sq.slice(0,11).filter(id=>S.g.pl[id]);

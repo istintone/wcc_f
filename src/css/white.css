@@ -1038,11 +1038,11 @@ body.th-wl #club .tinfo .ti-act .sq-mb[data-act="kpopen"]{background:linear-grad
 body.th-wl #club .tinfo .ti-act>*{height:30px!important;min-height:30px;box-sizing:border-box;margin:0!important}   /* 陣形・KP 設定・最適配置の高さをそろえる */
 
 /* 黒い窓(KP 設定・OVR の内訳・トーナメント表)を視察のレポートと同じ紙の窓に。見出しは書類の題(→docs/45 §45.14) */
-body.th-wl #club :is(.kp-box,.gg-box,.br-box){background:#fbf9f3!important;color:var(--w-ink)!important;box-shadow:0 -6px 24px rgba(0,0,0,.25)!important;border-top:4px solid var(--w-red)!important}
-body.th-wl #club :is(.kp-box,.gg-box,.br-box) .km-head{background:transparent!important;color:var(--w-ink)!important;border-bottom:1px solid var(--w-line2)!important;box-shadow:none!important}
-body.th-wl #club :is(.kp-box,.gg-box,.br-box) .km-head b{font-family:var(--f-num),var(--f-jp);font-style:italic;font-weight:900;font-size:var(--fs-l);letter-spacing:.04em;color:var(--w-ink)!important}
-body.th-wl #club :is(.kp-box,.gg-box,.br-box) .km-head small{color:var(--w-mute)!important}
-body.th-wl #club :is(.kp-box,.gg-box,.br-box) .km-x{background:var(--w-red)!important;color:#fff!important}
+body.th-wl #club :is(.kp-box,.gg-box,.br-box,.tgm-box){background:#fbf9f3!important;color:var(--w-ink)!important;box-shadow:0 -6px 24px rgba(0,0,0,.25)!important;border-top:4px solid var(--w-red)!important}
+body.th-wl #club :is(.kp-box,.gg-box,.br-box,.tgm-box) .km-head{background:transparent!important;color:var(--w-ink)!important;border-bottom:1px solid var(--w-line2)!important;box-shadow:none!important}
+body.th-wl #club :is(.kp-box,.gg-box,.br-box,.tgm-box) .km-head b{font-family:var(--f-num),var(--f-jp);font-style:italic;font-weight:900;font-size:var(--fs-l);letter-spacing:.04em;color:var(--w-ink)!important}
+body.th-wl #club :is(.kp-box,.gg-box,.br-box,.tgm-box) .km-head small{color:var(--w-mute)!important}
+body.th-wl #club :is(.kp-box,.gg-box,.br-box,.tgm-box) .km-x{background:var(--w-red)!important;color:#fff!important}
 /* KP の行 */
 body.th-wl #club .kp-row{background:#fff!important;color:var(--w-ink)!important;border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 1px var(--w-line2)!important}
 body.th-wl #club .kp-row .no{color:var(--w-ink)}
@@ -1325,18 +1325,52 @@ body.th-wl #club .pr-shine b{color:var(--w-gold);letter-spacing:-.5px} body.th-w
 /* ---- 盤面の画面の中段(2026-12-08。→docs/14 §14.223) ----
    盤面は下に固定のまま。空きがあれば mb1: レーダーを 132→152、mb2: 自分のチームのタグを中段に折り返して全部並べる(上段のタグの列は隠す)。
    中段は上段と盤面のまんなかに置く */
-body.th-wl #club .mid-band{display:none}
-body.th-wl #club .cl-main.mb2>.mid-band{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 4px;margin:auto 0!important;padding:0 4px}
-body.th-wl #club .cl-main.mb2>.mid-band~.sq-3col,body.th-wl #club .cl-main.mb2>.mid-band~.tr-fx,body.th-wl #club .cl-main.mb2>.mid-band~.cm-board{margin-top:0!important}
-body.th-wl #club .cl-main.mb2 .sq-top .ti-tags{display:none}
 body.th-wl #club .cl-main.mb1 .sq-top,body.th-wl #club .cl-main.mb1 .tr-top.tr-top2{grid-template-columns:152px minmax(0,1fr)!important}
 body.th-wl #club .cl-main.mb1 .tr-top .tf-g,body.th-wl #club .cl-main.mb1 .sq-top .sq-gbtn{width:152px!important;height:152px!important;min-height:152px}
 body.th-wl #club .cl-main.mb1 .tr-top .tf-radar,body.th-wl #club .cl-main.mb1 .sq-top .tf-radar{width:146px!important;height:146px!important}
-body.th-wl #club .mid-band .tg{padding:3px 9px 3px 8px!important;font-size:inherit!important}
-body.th-wl #club .mid-band .tg b{font-size:var(--fs-s,12px);font-weight:900} body.th-wl #club .mid-band .tg.ttl b{font-size:var(--fs-m,13px)}
 /* ---- 黄金の軸を光らせる(2026-12-08。→docs/14 §14.224): 項目名と中心からの線に金の光。ゆっくり明滅 ---- */
 body.th-wl .radar .rd-lb.gd{filter:drop-shadow(0 0 2px #fff3b0) drop-shadow(0 0 4px #f5b800) drop-shadow(0 0 7px rgba(245,184,0,.7));animation:rdGlow 2.4s ease-in-out infinite}
 body.th-wl .radar .rd-lb.gd text{fill:#c99410}
 body.th-wl .radar .rd-gl{filter:drop-shadow(0 0 2px #fff3b0) drop-shadow(0 0 4px #f5b800);animation:rdGlow 2.4s ease-in-out infinite}
 @keyframes rdGlow{0%,100%{opacity:1}50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){body.th-wl .radar .rd-lb.gd,body.th-wl .radar .rd-gl{animation:none}}
+
+/* ---- タグの札(2026-12-08。→docs/23 §23.15): 値札の形(左がとがり、穴が1つ)。色は種類で: 状態 赤・悪い状態 黒・称号 金・コンビ 紺(そろっていないのは薄い紺)・固有 黒に金 ---- */
+body.th-wl #club .tg,body.th-wl #club .tt-row .tg,body.th-wl #club .ti-tags .tg,body.th-wl #club .nt-list .tg{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:0 10px 0 17px!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%)!important;white-space:nowrap;line-height:1.1;background:var(--w-red)!important;color:#fff!important}
+body.th-wl #club .tg::after{content:"";position:absolute;left:8px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#f2f0eb;box-shadow:inset 0 1px 1px rgba(0,0,0,.35)}
+body.th-wl #club .tg b,body.th-wl #club .tg i,body.th-wl #club .tt-row .tg b,body.th-wl #club .tt-row .tg i,body.th-wl #club .ti-tags .tg b,body.th-wl #club .ti-tags .tg i,body.th-wl #club .nt-list .tg b,body.th-wl #club .nt-list .tg i{color:inherit!important;font-weight:800;letter-spacing:.04em}
+body.th-wl #club .tg i,body.th-wl #club .tt-row .tg i,body.th-wl #club .ti-tags .tg i,body.th-wl #club .nt-list .tg i{font-style:normal;font-size:var(--fs-xs,10.5px);font-weight:700;opacity:.85}
+body.th-wl #club .tg.dn,body.th-wl #club .tt-row .tg.dn,body.th-wl #club .ti-tags .tg.dn,body.th-wl #club .nt-list .tg.dn{background:var(--w-ink)!important;color:#fff!important}
+body.th-wl #club .tg.ttl,body.th-wl #club .tt-row .tg.ttl,body.th-wl #club .ti-tags .tg.ttl,body.th-wl #club .nt-list .tg.ttl{background:linear-gradient(100deg,#8a6414,#e2b84a 40%,#fff1b8 52%,#d9a520 70%,#8a6414)!important;color:#2a1a00!important}
+body.th-wl #club .tg.cmb,body.th-wl #club .tt-row .tg.cmb,body.th-wl #club .ti-tags .tg.cmb,body.th-wl #club .nt-list .tg.cmb{background:#1f2f4d!important;color:#fff!important}
+body.th-wl #club .tg.cmb.near,body.th-wl #club .tt-row .tg.cmb.near,body.th-wl #club .ti-tags .tg.cmb.near,body.th-wl #club .nt-list .tg.cmb.near{background:#d9dee7!important;color:#1f2f4d!important}
+body.th-wl #club .tg.unq,body.th-wl #club .tt-row .tg.unq,body.th-wl #club .ti-tags .tg.unq,body.th-wl #club .nt-list .tg.unq{background:#151515!important;color:#e8c766!important}
+body.th-wl #club .tg.fm,body.th-wl #club .tt-row .tg.fm,body.th-wl #club .ti-tags .tg.fm,body.th-wl #club .nt-list .tg.fm{isolation:isolate;background:var(--w-ink)!important;color:var(--w-ink)!important}
+body.th-wl #club .tg.fm::before{content:"";position:absolute;inset:1.2px;z-index:-1;background:#fff;clip-path:polygon(8.4px 0,100% 0,100% 100%,8.4px 100%,0 50%)}
+body.th-wl #club .tg.fm::after{background:var(--w-ink)}
+/* 種類ごとの文字の色は札の色に合わせる(古い札の b の色より強く) */
+body.th-wl #club .tg.dn b,body.th-wl #club .tg.dn i,body.th-wl #club .tg.ttl b,body.th-wl #club .tg.ttl i,body.th-wl #club .tg.cmb b,body.th-wl #club .tg.cmb i,body.th-wl #club .tg.cmb.near b,body.th-wl #club .tg.cmb.near i,body.th-wl #club .tg.unq b,body.th-wl #club .tg.unq i,body.th-wl #club .tg.fm b,body.th-wl #club .tg.fm i,body.th-wl #club .tg.up b,body.th-wl #club .tg.up i,body.th-wl #club .tt-row .tg.dn b,body.th-wl #club .tt-row .tg.dn i,body.th-wl #club .tt-row .tg.ttl b,body.th-wl #club .tt-row .tg.ttl i,body.th-wl #club .tt-row .tg.cmb b,body.th-wl #club .tt-row .tg.cmb i,body.th-wl #club .tt-row .tg.cmb.near b,body.th-wl #club .tt-row .tg.cmb.near i,body.th-wl #club .tt-row .tg.unq b,body.th-wl #club .tt-row .tg.unq i,body.th-wl #club .tt-row .tg.fm b,body.th-wl #club .tt-row .tg.fm i,body.th-wl #club .tt-row .tg.up b,body.th-wl #club .tt-row .tg.up i,body.th-wl #club .ti-tags .tg.dn b,body.th-wl #club .ti-tags .tg.dn i,body.th-wl #club .ti-tags .tg.ttl b,body.th-wl #club .ti-tags .tg.ttl i,body.th-wl #club .ti-tags .tg.cmb b,body.th-wl #club .ti-tags .tg.cmb i,body.th-wl #club .ti-tags .tg.cmb.near b,body.th-wl #club .ti-tags .tg.cmb.near i,body.th-wl #club .ti-tags .tg.unq b,body.th-wl #club .ti-tags .tg.unq i,body.th-wl #club .ti-tags .tg.fm b,body.th-wl #club .ti-tags .tg.fm i,body.th-wl #club .ti-tags .tg.up b,body.th-wl #club .ti-tags .tg.up i,body.th-wl #club .nt-list .tg.dn b,body.th-wl #club .nt-list .tg.dn i,body.th-wl #club .nt-list .tg.ttl b,body.th-wl #club .nt-list .tg.ttl i,body.th-wl #club .nt-list .tg.cmb b,body.th-wl #club .nt-list .tg.cmb i,body.th-wl #club .nt-list .tg.cmb.near b,body.th-wl #club .nt-list .tg.cmb.near i,body.th-wl #club .nt-list .tg.unq b,body.th-wl #club .nt-list .tg.unq i,body.th-wl #club .nt-list .tg.fm b,body.th-wl #club .nt-list .tg.fm i,body.th-wl #club .nt-list .tg.up b,body.th-wl #club .nt-list .tg.up i{color:inherit!important}
+/* SQUAD の盤面の上の1行: 左に TAGS、札、右に ›(→docs/23 §23.15) */
+body.th-wl #club .sq-tagln{display:flex;align-items:center;gap:8px;width:auto;margin:auto 8px 8px;padding:6px 10px;border:0;background:#fff;box-shadow:var(--sh-1);font:inherit;text-align:left;cursor:pointer}
+body.th-wl #club .sq-tagln>small{flex:none;font-family:var(--f-num);font-weight:900;font-style:italic;font-size:var(--fs-s,12px);letter-spacing:.08em;color:var(--w-ink)}
+body.th-wl #club .sq-tagln .tl-c{flex:1;min-width:0;display:flex;gap:5px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+body.th-wl #club .sq-tagln .tg{flex:none}
+body.th-wl #club .sq-tagln .tl-go{flex:none;font-size:20px;line-height:1;font-weight:400;color:var(--w-red)}
+body.th-wl #club .cl-main.tab-squad>.sq-tagln+.sq-3col{margin-top:0!important}
+/* タグの一覧(中央のフロート) */
+body.th-wl #club .tgm{padding:4px 14px 14px;max-height:62vh;overflow:auto}
+body.th-wl #club .tgm h4{margin:12px 0 4px;font-family:var(--f-num);font-style:italic;font-weight:900;font-size:var(--fs-s,12px);letter-spacing:.1em;color:var(--w-mute)}
+body.th-wl #club .tgm-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--w-line,#eee)}
+body.th-wl #club .tgm-row .tg{flex:none}
+body.th-wl #club .tgm-row p{margin:3px 0 0;font-size:var(--fs-s,12px);line-height:1.45;color:var(--w-ink)}
+body.th-wl #club .tgm-row small{display:block;margin-top:2px;font-size:var(--fs-xs,10.5px);color:var(--w-mute)}
+/* CARDS の COMBO */
+#club .tabs.t6 .tab{height:32px;font-size:11px;padding:0 2px}
+body.th-wl #club .cbview{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+body.th-wl #club .cbx{background:#fff;padding:8px;box-shadow:var(--sh-1)}
+body.th-wl #club .cbx header{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+body.th-wl #club .cbx header small{font-size:var(--fs-xs,10.5px);color:var(--w-mute)}
+body.th-wl #club .cbm{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
+body.th-wl #club .cbm>.kc,body.th-wl #club .cbm>.cb-unk{width:calc((100% - 18px)/4);flex:none}
+body.th-wl #club .cbm>.kc.unown{opacity:.45;filter:grayscale(.6)}
+body.th-wl #club .cb-unk{min-height:80px;display:flex;align-items:center;justify-content:center;background:#e9e5dc;color:#a59f92;font-family:var(--f-num);font-weight:900;font-size:26px}

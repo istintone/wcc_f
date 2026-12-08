@@ -199,8 +199,6 @@ function fitMid(){
   for(const c of ["mb1","mb2"]){ m.classList.add(c); if(over()){ m.classList.remove(c); break; } }
 }
 window.addEventListener("resize",()=>fitMid());
-/** 中段のタグ(自分のチームだけ。→docs/14 §14.223) */
-const midBandHtml=S=>{ const t=myTagChips(S); return t.length?'<div class="mid-band ti-tags">'+t.map(tagChip).join("")+'</div>':''; };
 function hideClub(){ document.getElementById("club").classList.remove("on"); CL._vk=null; }   // 試合から戻ったときは向きの動きを付けない
 
 const clubName=id=>id==="me"?myTeam(CL.S).name:teamNameOf(TEAMS[id]);
@@ -803,11 +801,38 @@ function mgrTitleChip(S){
   const id=set?S.tset:last; if(!id||!titleOf(id))return "";
   return tagChip({ name:titleOf(id).name, cls:'up ttl mgr'+(set?'':' off'), desc:set?'監督称号(この任期に効く): '+TITLE_FX[id].desc:'前の任期の監督称号(効き目は任期の始めにセットしたときだけ)' });
 }
-/** 自分のチームのタグ(称号・コンビ・固有)を、チーム情報の3段目の形で */
-function myTagChips(S){
-  const v=teamTagsView(S).filter(t=>t.title||t.combo||(TAGS[t.id]&&TAGS[t.id].pol>0)).map(t=>({ name:t.name, cls:'up'+(t.title?' ttl':t.combo?' cmb':''), desc:t.desc, left:t.left }));
-  for(const id of S.sq.slice(0,11))if(TAGS["u_"+id])v.push({ name:TAGS["u_"+id].name, cls:'up unq', desc:nameOf(CARDS[id])+" ― "+TAGS["u_"+id].desc });
+/** タグの札(押せない形。SQUAD のタグの行・一覧の中) */
+const tagSpan=t=>'<span class="tg '+(t.cls||'up')+'"><b>'+t.name+'</b>'+(t.left?'<i>'+t.left+'</i>':'')+'</span>';
+/** SQUAD のタグ: 監督称号・チームの称号・いま効いているコンビ(→docs/23 §23.15)。チームの状態は HOME で見る */
+function sqTagList(S){
+  const v=[], m=S.tset&&titleOf(S.tset)&&TITLE_FX[S.tset];
+  if(m)v.push({ name:titleOf(S.tset).name, cls:'up ttl', desc:TITLE_FX[S.tset].desc, who:'監督称号' });
+  for(const t of teamTagsView(S))if(t.title)v.push({ name:t.name, cls:'up ttl', desc:t.desc, who:t.left });
+  for(const c of activeCombos(S)){ const C=COMBOS[c.id]; if(C)v.push({ name:C.name, cls:'up cmb', desc:comboDesc(C).replace(/^[^:]*: /,""), who:c.ids.map(x=>nameOf(CARDS[x])).join("・") }); }
   return v;
+}
+/** SQUAD の盤面の上の1行: 左に TAGS、札、右に ›。押すとタグの一覧(中央のフロート) */
+function sqTagLineHtml(S){
+  const v=sqTagList(S), xi=S.sq.slice(0,11);
+  if(!v.length&&!nearCombos(S).length&&!xi.some(id=>TAGS["u_"+id]))return "";
+  return '<button class="sq-tagln" data-act="tagsopen"><small>TAGS</small><span class="tl-c">'+v.map(tagSpan).join("")+'</span><b class="tl-go">›</b></button>';
+}
+/** タグの一覧(SQUAD)。称号・コンビ(あと1人の組も)・先発の固有。持っていない・見たことのない相手は「?」 */
+function tagsModalHtml(){
+  const S=CL.S, v=sqTagList(S), xi=S.sq.slice(0,11);
+  const row=(t,d,w)=>'<div class="tgm-row">'+tagSpan(t)+'<div><p>'+d+'</p>'+(w?'<small>'+w+'</small>':'')+'</div></div>';
+  const ttl=v.filter(t=>/ttl/.test(t.cls)), cmb=v.filter(t=>/cmb/.test(t.cls));
+  const near=nearCombos(S).map(n=>{ const C=COMBOS[n.id], known=S.coll[n.miss]||comboSeen(S,n.id);
+    const w=C.ids.map(id=>id!==n.miss?nameOf(CARDS[id]):known?nameOf(CARDS[id])+(S.sq.includes(id)?'(控え)':''):'?').join("・");
+    return row({ name:C.name, cls:'up cmb near', left:'あと1人' },comboDesc(C).replace(/^[^:]*: /,""),w); });
+  const unq=xi.filter(id=>TAGS["u_"+id]).map(id=>row({ name:TAGS["u_"+id].name, cls:'up unq' },TAGS["u_"+id].desc.replace(/^[^:]*: /,""),CARDS[id].no+' '+nameOf(CARDS[id])));
+  let h='';
+  if(ttl.length)h+='<h4>TITLE</h4>'+ttl.map(t=>row(t,t.desc,t.who)).join("");
+  if(cmb.length||near.length)h+='<h4>COMBO</h4>'+cmb.map(t=>row(t,t.desc,t.who)).join("")+near.join("");
+  if(unq.length)h+='<h4>UNIQUE</h4>'+unq.join("");
+  return '<div class="kmodal mid" data-act="tagsclose"><div class="kmod-box tgm-box" data-act="none">'+
+    '<header class="km-head"><span></span><b>TAGS</b><small></small><span></span><button class="km-x" data-act="tagsclose" aria-label="閉じる">×</button></header>'+
+    '<div class="tgm">'+h+'</div></div></div>';
 }
 function squadHtml(){
   const S=CL.S, G0=TUNING.grow;
@@ -821,11 +846,11 @@ function squadHtml(){
   let h=homeHeadHtml()+'<section class="sq-top"><button class="tf-g sq-gbtn" data-act="ggopen" aria-label="OVR の内訳を開く">'+
       radarSvg([{ v:pv, color:"#cfd3da", fill:"#cfd3da", op:0.25 },{ v:gv, color:allG?'#e8b11c':teamColor(myTeam(S)), op:allG?0.55:0.35 }],{ gold:S.g.gold, cls:"tf-radar"+(allG?' gold':'') })+
       '</button>'+   // 育成・選手の見方は出さない(→docs/45 §45.13)
-    teamInfoHtml({ team:myTeam(S), name:myTeam(S).name, sub:S.form+' ・ 監督 '+(S.mgr?S.mgr.name:''), ovr:teamOvr(S), kc, st:kst, rk:krk, tags:myTagChips(S), noHead:true,
+    teamInfoHtml({ team:myTeam(S), name:myTeam(S).name, sub:S.form+' ・ 監督 '+(S.mgr?S.mgr.name:''), ovr:teamOvr(S), kc, st:kst, rk:krk, tags:[], noHead:true,   // タグは盤面の上の1行へ(→docs/23 §23.15)
       // KP の設定と最適配置は上段のチームの情報の下に(盤面の下の端を準備の画面とそろえるため、控えの列の下から移した。→docs/45 §45.12)
       act:'<div class="ti-act"><select class="sq-formsel ti-form" data-chg="sqform" aria-label="フォーメーション">'+SQ_FORMS.map(f=>'<option value="'+f+'"'+(S.form===f?' selected':'')+'>'+f+'</option>').join("")+'</select><button class="sq-mb" data-act="kpopen">KP 設定</button><button class="sq-mb" data-act="sqauto">最適配置</button></div>' })+'</section>';
   // 2列: 左にピッチ、右に控え(SUB)とその下に任命(ORDER)。ピッチはチーム練習・個別指導の盤面と同じ大きさ(→docs/14 §14.89)
-  h+=midBandHtml(S)+'<div class="sq-3col sq-2col">'+
+  h+=sqTagLineHtml(S)+'<div class="sq-3col sq-2col">'+
     '<div class="sq-pitch" id="sqPitch">'+
     // 陣形の選択は上段の「KP 設定・最適配置」と同じ段へ(→docs/45 §45.12)
     '<i class="pm half"></i><i class="pm circ"></i><i class="pm pa top"></i><i class="pm pa bot"></i>'+
@@ -1238,22 +1263,38 @@ function k3dBindOne(st){
 }
 /** コレクション(持っているカード全部。登録中のカードには印) */
 function collectionHtml(){
-  const S=CL.S, ids=Object.keys(S.coll), n=ids.reduce((s,id)=>s+S.coll[id],0);
+  const S=CL.S, ids=Object.keys(S.coll);
   const ord=r=>RAR_ORDER.indexOf(r), posOrd={ GK:0, DF:1, MF:2, FW:3 };
   const by={ rar:(a,b)=>ord(CARDS[b].rar)-ord(CARDS[a].rar)||posOrd[CARDS[a].pos]-posOrd[CARDS[b].pos]||cnoCmp(a,b),
     no:cnoCmp, tot:(a,b)=>statTotal(CARDS[b])-statTotal(CARDS[a])||cnoCmp(a,b) };
+  let h='<section class="card coll"><h3>CARDS</h3>'+
+    // 絞り込みと並べ替えを1段に。並べ替えは押すたびに切り替わる(→docs/14 第2弾)。COMBO は特別なコンビごとの並び(→docs/23 §23.15)
+    '<div class="cfrow"><div class="tabs t6">'+["ALL","GK","DF","MF","FW","COMBO"].map(k=>'<button class="tab'+(CL.cf===k?' on':'')+'" data-act="cf" data-v="'+k+'">'+
+      (k==="ALL"?"全部":k)+'</button>').join("")+'</div>'+
+    (CL.cf==="COMBO"?'':'<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"レア", no:"No.", tot:"合計" })[CL.cs||"rar"]+'</button>')+'</div>'+
+    (()=>{ const d=ids.reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0); return d?'<button class="btn btn-sub frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':''; })();   // →docs/48
+  if(CL.cf==="COMBO")return h+comboViewHtml(S)+'</section>';
   // 登録中のカードも並べて「登録中」の印を付ける(コレクションとして全部見えるように)
   const list=ids.filter(id=>CL.cf==="ALL"||CARDS[id].pos===CL.cf).sort(by[CL.cs]||by.rar);
-  let h='<section class="card coll"><h3>CARDS</h3>'+
-    // 絞り込みと並べ替えを1段に。並べ替えは押すたびに切り替わる(→docs/14 第2弾)
-    '<div class="cfrow"><div class="tabs t5">'+["ALL","GK","DF","MF","FW"].map(k=>'<button class="tab'+(CL.cf===k?' on':'')+'" data-act="cf" data-v="'+k+'">'+
-      (k==="ALL"?"全部":k)+'</button>').join("")+'</div>'+
-    '<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"レア", no:"No.", tot:"合計" })[CL.cs||"rar"]+'</button></div>'+
-    (()=>{ const d=ids.reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0); return d?'<button class="btn btn-sub frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':''; })();   // →docs/48
   h+=list.length?'<div class="kgrid">'+list.map(id=>cardHtml(id,"s",(CL.sel===id?" on":"")+(S.sq.includes(id)?" insq":""))).join("")+'</div>'
     :'<p class="dim">このポジションのカードはまだ無い。試合のあとに1枚ずつ出る</p>';
   CL.kList=list;                               // フロート(cardModalHtml)の ‹ › で使う。フロートは監督室の外側に出す(clubHtml)
   return h+'</section>';
+}
+/**
+ * CARDS の COMBO: メンバーを1人でも持っている特別なコンビを、メンバーのカードを横に並べて(→docs/23 §23.15)。
+ * 持っていない相手は「?」。そのコンビを見たことがあれば(自分で発動・相手で見た)、薄いカードで見せる。持っている人数の多い組から
+ */
+function comboViewHtml(S){
+  const L=Object.keys(COMBOS).filter(k=>COMBOS[k].special&&COMBOS[k].ids.some(id=>S.coll[id]))
+    .sort((a,b)=>COMBOS[b].ids.filter(id=>S.coll[id]).length/COMBOS[b].ids.length-COMBOS[a].ids.filter(id=>S.coll[id]).length/COMBOS[a].ids.length);
+  const own=[];
+  const h=L.map(k=>{ const C=COMBOS[k], seen=comboSeen(S,k), miss=C.ids.filter(id=>!S.coll[id]).length;
+    return '<div class="cbx"><header>'+tagSpan({ name:C.name, cls:'up cmb'+(miss?' near':''), left:miss?'あと'+miss+'人':'' })+'<small>'+comboDesc(C).replace(/^[^:]*: /,"")+'</small></header><div class="cbm">'+
+      C.ids.map(id=>{ if(S.coll[id]){ own.push(id); return cardHtml(id,"s",(CL.sel===id?" on":"")+(S.sq.includes(id)?" insq":"")); }
+        return seen?cardHtml(id,"s"," unown").replace('data-act="card"','data-act="none"'):'<div class="cb-unk">?</div>'; }).join("")+'</div></div>'; }).join("");
+  CL.kList=[...new Set(own)];
+  return h?'<div class="cbview">'+h+'</div>':'<p class="dim">コンビの選手はまだ無い</p>';
 }
 
 /** 年俸の表示(10億未満は小数1桁。0.3 → 0.3) */
@@ -1840,8 +1881,8 @@ function noteHtml(){
 function goldenLineHtml(S){ const t=(S.g.tags||[]).find(x=>x.id==="golden"); return t?'<p class="gr-golden">👑 黄金期 ・ あと '+t.n+' 試合 全員が絶好調</p>':''; }
 /** HOME のチームのタグ(→docs/23 §23.6)。押すと説明がインフォバーで出る */
 function teamTagsHtml(){
-  const v=teamTagsView(CL.S); if(!v.length||CL.S.termOver)return "";
-  return '<section class="tt-row"><small>TEAM</small>'+v.map(t=>tagChip({ name:t.name, cls:(t.pol<0?'dn':'up')+(t.title?' ttl':'')+(t.combo?' cmb':''), desc:t.desc, left:t.left })).join("")+'</section>';
+  const v=teamTagsView(CL.S).filter(t=>!t.title&&!t.combo); if(!v.length||CL.S.termOver)return "";   // チームの状態だけ。称号・コンビは SQUAD(→docs/23 §23.15)
+  return '<section class="tt-row"><small>TEAM</small>'+v.map(t=>tagChip({ name:t.name, cls:(t.pol<0?'dn':'up'), desc:t.desc, left:t.left })).join("")+'</section>';
 }
 /** 選手の声(→docs/14 §14.79)。試合のあとに、ときどき選手が自分のことを伝えてくる(次の試合まで) */
 function playerVoiceHtml(){
@@ -2545,7 +2586,7 @@ function clubHtml(){
   const body=CL.tab==="squad"?squadHtml():CL.tab==="cards"?homeHeadHtml()+collectionHtml():CL.tab==="season"?homeHeadHtml()+seasonHtml()
     :CL.tab==="club"?homeHeadHtml()+clubTabHtml():CL.tab==="mgr"?homeHeadHtml()+managerTabHtml():homeHtml();
   return '<div class="cl-main tab-'+CL.tab+'">'+body+'</div>'+tabbarHtml()+
-    (CL.tab==="cards"&&CL.sel&&CARDS[CL.sel]?cardModalHtml(CL.sel,CL.kList||[]):'')+(CL.tab==="squad"&&CL.ggOpen?ggModalHtml():'')+(CL.tab==="squad"&&CL.kpOpen?kpModalHtml():'')+(CL.tab==="season"?(CL.brView?bracketModalHtml():'')+(CL.oppView?oppViewModalHtml()+(CL.oppSel?oppCardModalHtml():''):''):'')+(CL.tab==="squad"&&CL.sqSel&&!CL.kpOpen&&!CL.ggOpen?sqModalHtml():'')+(CL.mrepOpen&&CL.S.mrep?mrepModalHtml():'')+(CL.trepOpen&&CL.S.tend?trepModalHtml():'')+(CL.confirm?confirmHtml():'');
+    (CL.tab==="cards"&&CL.sel&&CARDS[CL.sel]?cardModalHtml(CL.sel,CL.kList||[]):'')+(CL.tab==="squad"&&CL.ggOpen?ggModalHtml():'')+(CL.tab==="squad"&&CL.kpOpen?kpModalHtml():'')+(CL.tab==="season"?(CL.brView?bracketModalHtml():'')+(CL.oppView?oppViewModalHtml()+(CL.oppSel?oppCardModalHtml():''):''):'')+(CL.tab==="squad"&&CL.tagsOpen?tagsModalHtml():'')+(CL.tab==="squad"&&CL.sqSel&&!CL.kpOpen&&!CL.ggOpen&&!CL.tagsOpen?sqModalHtml():'')+(CL.mrepOpen&&CL.S.mrep?mrepModalHtml():'')+(CL.trepOpen&&CL.S.tend?trepModalHtml():'')+(CL.confirm?confirmHtml():'');
 }
 
 /** 試合を始める。配置は前の試合の最後のまま */
@@ -2731,6 +2772,8 @@ function onClubClick(e){
   else if(act==="kppick"){ const id=b.dataset.id; S.kp=id; CL.kpOpen=false; save(); showClub(true); if(rareOn(S,id))cutIn(CARDS[id],"H"); }
   else if(act==="sttoggle"){ CL.noStars=!CL.noStars; showClub(true); }
   else if(act==="lktoggle"){ CL.noLinks=!CL.noLinks; showClub(true); }
+  else if(act==="tagsopen"){ CL.tagsOpen=true; showClub(true); }
+  else if(act==="tagsclose"){ CL.tagsOpen=false; showClub(true); }
   else if(act==="ggopen"){ CL.ggOpen=true; showClub(true); }
   else if(act==="ggclose"){ CL.ggOpen=false; showClub(true); }
   else if(act==="kclose"){ CL.sel=null; CL.kSwap=false; CL.kOut=null; showClub(true); }
