@@ -993,13 +993,13 @@ const TITLE_NATION={
 // 金色の3軸(OFE/DEF・SPE/POW・TEC/STA の順に1文字ずつ)→ クラブの称号
 const TITLE_CLUB={
   OSR:["銀河系軍団",       [{ who:"all", st:["off","tec"], k:"s" },{ who:"FW", st:["off"], k:"m" }]],
-  OSC:["疾風軍団",         [{ who:"all", st:["spd","sta"], k:"s" }]],
-  OPR:["王朝",             [{ who:"FM", st:["off","pow"], k:"s" }], { motDown:"-s" }],
-  OPC:["鉄血軍団",         [{ who:"FM", st:["pow","sta"], k:"s" }]],
-  DSR:["堅守速攻",         [{ who:"DM", st:["spd"], k:"s" },{ who:"FW", st:["off"], k:"s" }]],
-  DSC:["鉄壁のハイライン", [{ who:"DF", st:["spd","sta"], k:"m" }]],
-  DPR:["王者の風格",       [{ who:"DF", st:["def","tec"], k:"s" }], { motDown:"-m" }],
-  DPC:["不沈艦",           [{ who:"DF", st:["def","pow"], k:"m" }]]
+  OSC:["ヘヴィメタル・フットボール",         [{ who:"all", st:["spd","sta"], k:"s" }]],
+  OPR:["ドリームチーム",             [{ who:"FM", st:["off","pow"], k:"s" }], { motDown:"-s" }],
+  OPC:["クレイジー・ギャング",         [{ who:"FM", st:["pow","sta"], k:"s" }]],
+  DSR:["パーク・ザ・バス",         [{ who:"DM", st:["spd"], k:"s" },{ who:"FW", st:["off"], k:"s" }]],
+  DSC:["ゾーンプレス", [{ who:"DF", st:["spd","sta"], k:"m" }]],
+  DPR:["老貴婦人",       [{ who:"DF", st:["def","tec"], k:"s" }], { motDown:"-m" }],
+  DPC:["インヴィンシブルズ",           [{ who:"DF", st:["def","pow"], k:"m" }]]
 };
 const TAG_WHO={ all:"全員", DF:"DF", MF:"MF", FW:"FW", FM:"FW・MF", DM:"DF・MF" };
 const tagStatTxt=L=>L.map(x=>TAG_WHO[x.who]+"の "+x.st.map(k=>STAT_LABEL[k]).join("・")+" +"+TUNING.tag.stat[x.k]).join("、");
