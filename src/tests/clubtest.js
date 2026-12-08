@@ -554,7 +554,7 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
         if(r.res===2){ n++; if(r.lines.some(x=>/秘書のフォロー/.test(x)))hit++; } }
       return hit/n; };
     const lo=rate(0), hi=rate(99);
-    check("フォローは親密度が高いほど起きやすい(他人行儀 15% → 相棒 50% 前後)",lo>0.07&&lo<0.25&&hi>0.4&&hi<0.6,pc(lo)+" → "+pc(hi));
+    check("フォローは親密度が高いほど起きやすい(他人行儀 15% → 右腕 50% 前後)",lo>0.07&&lo<0.25&&hi>0.4&&hi<0.6,pc(lo)+" → "+pc(hi));
     const M=E.migrate(JSON.parse(JSON.stringify(Object.assign({},T,{ sec:undefined }))));
     check("古いセーブは秘書を補い、途中なら選び直しを求めない",M.sec&&M.sec.chosen===true);
   }

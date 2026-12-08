@@ -368,12 +368,12 @@ const TUNING={
   ht:{ unlock:3, budget:1.2, stamMul:1.25, posMul:1.6, kMax:2, stamK:1.5, max:3, timer:8000, pickMs:700, allK:0.012, otherK:0.05, downR:0.6, basicK:0.5, graph:8 },
   // クラブ新聞(→docs/07 §7.13)。max … 残す記事の数 / recent … HOME に出す直近の試合の数
   paper:{ max:30, recent:5 },
-  // 秘書(→docs/08 §8.7)。lv … 親密度の段の境目(他人行儀 → 打ち解けた → 信頼 → 相棒)/ follow … 段ごとのフォローの率
+  // 秘書(→docs/08 §8.7)。lv … 親密度の段の境目(他人行儀 → 打ち解けた → 信頼 → 右腕 → 相棒 → 最良のパートナー。右腕から上は 2026-12-09。→docs/53 §53.3)/ follow … 段ごとのフォローの率
   //   match … 試合のたびの親密度 / title … 大会の優勝1つの親密度 / eventP … 試合のあとに監督室の会話が起きる率
-  sec:{ lv:[5,20,45], follow:[0.15,0.25,0.35,0.5], match:1, title:3, eventP:0.15,
+  sec:{ lv:[5,20,45,150,300], follow:[0.15,0.25,0.35,0.5,0.55,0.6], match:1, title:3, eventP:0.15,
     // 視察レポートで読める量(親密度の段 0〜3。→docs/14 §14.167)。notes … 所見の数 / key … 要注意人物(kp・atk 攻めの柱・dfn 守りの柱・sub スーパーサブ)
     repHint:0.12,   // HOME で秘書が視察レポートの出来(親密度)をほのめかす率(試合ごと。→docs/14 §14.170)
-    rep:{ notes:[1,3,5,99], key:[["kp"],["kp","atk"],["kp","atk","dfn"],["kp","atk","dfn","sub"]] } },
+    rep:{ notes:[1,3,5,99,99,99], key:[["kp"],["kp","atk"],["kp","atk","dfn"],["kp","atk","dfn","sub"],["kp","atk","dfn","sub"],["kp","atk","dfn","sub"]] } },
   // ケガ(→docs/08 §8.8)。判定は試合の中、別の乱数で行う(ほかの判定の並びを変えない)
   //   duel … 競り合いで止められた持ち手 / foul … 反則を受けた選手 の起きる率。疲れているほど (1 + fatK × 消耗) 倍
   //   k … ケガをした試合の残りで能力に掛かる倍率(出続ける) / heal … 試合のあとに治る率(続いても maxN 試合で治る) / healTo … 治ったあとの調子
@@ -1108,7 +1108,7 @@ for(const k in TRAITS){ const [name,pos,grp,stat]=TRAITS[k];
  * 効き目: メンバーだけ、試合中のその動きの成功率が上がる(能力は上げない)。メンバーが1人でも下がると止まる。数の上限なし */
 TUNING.tag.combo={ k:[0,0,0.2,0.3], sp:[0,0,0.4,0.5], opp:{ tier:4, n:[1,2] },
   // 動きごとの重み: 同じ k でも試合への効きがそろうように(200〜300試合で測った。→docs/23 §23.13 H)。倍率の上乗せは max まで
-  w:{ pas:1.5, shot:0.4, blk:2.5, tkl:0.55, chase:1.3, gegen:1.3, recv:0.8, aerial:0.8, recvDeep:2.5, assist:0.6, sta:2.5, cut:0.5, aerD:1.1, gk:0.3,
+  w:{ pas:1.5, shot:0.4, blk:1.0, tkl:0.55, chase:1.3, gegen:1.3, recv:0.8, aerial:0.8, recvDeep:2.5, assist:0.6, sta:2.5, cut:0.5, aerD:1.1, gk:0.3,
       sweep:2.5, offL:2.5, ctr:2.5, crs:2.5, brk:2.5, angle:1 }, max:1.0 };   // k / sp … 人数(2・3)ごとの上乗せ(型 / 特別)。opp … 段4以上の相手は型のコンビを n 個(段4 = 1・段5 = 2)持つとみなす
 // 上がる動き: 試合のエンジンの倍率(FX0 のキー)。数は重みの倍数(ウイングは触る回数が少ないので突破の後のシュートを強く)。負は小さいほど良いもの(消耗)
 const COMBO_FX={
@@ -1253,7 +1253,7 @@ function uniqNames(){
  */
 // ゴシップの秘密の情報(→docs/38)。p … 新聞の号が手がかりを持つ率 / life … 調べられる試合数 / truth … 本当の秘密にたどり着く率(秘書の親密度の段)/ w … 種類の出やすさ /
 //   weakK … 突いた相手のエースの OFE・SPE・TEC の下げ / cheatP・cheatFans … 突いたときに「卑怯」と書かれる率とファンの減り / fairFans / linkExp / spCost(億)
-TUNING.scoop={ p:0.3, life:5, truth:[0.4,0.55,0.7,0.85], w:{ ace:2, transfer:2, night:2, pair:2, sponsor:1, plan:2, ob:1 },
+TUNING.scoop={ p:0.3, life:5, truth:[0.4,0.55,0.7,0.85,0.9,0.95], w:{ ace:2, transfer:2, night:2, pair:2, sponsor:1, plan:2, ob:1 },
   weakK:2, cheatP:0.4, cheatFans:1500, fairFans:800, linkExp:40, spCost:0.3 };
 /*
  * 選手の性格(→docs/40)。並びは grow.js の PERS_LABEL と同じ。実在選手風のカードは tools/squads.local.txt の「性格」の列で決まり、無ければ id から計算
