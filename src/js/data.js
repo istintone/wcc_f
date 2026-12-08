@@ -1054,14 +1054,14 @@ Object.assign(TAGS,{
   tire2:   { name:"オーバーワーク", scope:"player", kind:"gen", pol:-1, dur:null, endOn:"rested", fam:"tire", fx:{ fat:"+m", inj:"+m" }, desc:"重い疲れが5試合続いた。疲労がたまりやすく、ケガをしやすい。このままケガをすると「ケガがち」に" },
   zone:    { name:"ゾーン",       scope:"player", kind:"gen", pol:1,  dur:3, stat:[{ st:ALL6, k:"s" }], desc:"絶好調が3試合続いた。能力すべて +1" },
   // 組み合わせ・出来事で付く選手のタグ(→docs/23 §23.12 ②③)
-  showman: { name:"千両役者",     scope:"player", kind:"gen", pol:1,  dur:null, stat:[{ when:"final", st:ALL6, k:"l" }], desc:"スター選手が大舞台に強い。決勝で能力すべて +3" },
+  showman: { name:"スーパースター", scope:"player", kind:"gen", pol:1,  dur:null, stat:[{ when:"final", st:ALL6, k:"m" }], desc:"スター選手が大舞台に強い。決勝で能力すべて +2" },
   awaken:  { name:"覚醒の予感",   scope:"player", kind:"gen", pol:1,  dur:5, fx:{ exp:"+l" }, desc:"成長期に点を取り始めた。経験 ×1.5" },
   turmoil: { name:"騒動",         scope:"player", kind:"gen", pol:-1, dur:3, fx:{ motUp:"+m", motDown:"+l", comm:"-m" }, desc:"反抗期にゴシップが重なった。調子が乱れやすく、コミュニケーションが失敗しやすい" },
   doubt:   { name:"迷い",         scope:"player", kind:"gen", pol:-1, dur:5, fx:{ motDown:"+m" }, desc:"移籍の話で迷っている。調子が落ちやすい" },
   rising:  { name:"ライジングスター", scope:"player", kind:"gen", pol:1, dur:null, stat:[{ st:ALL6, k:"s" }], desc:"ルーキーカードの選手が育った(個人能力 ★4)。能力すべて +1(任期の終わりまで)" },
   laureate:{ name:"受賞者",       scope:"player", kind:"gen", pol:1,  dur:null, fx:{ motDown:"-m" }, desc:"前の任期の賞を受けた。調子が落ちにくく、SQUAD にいると入場料 ×1.3(任期の終わりまで)" },
   callup:  { name:"代表帰り",     scope:"player", kind:"gen", pol:1,  dur:3, fx:{ exp:"+m", motUp:"+s" }, desc:"代表で刺激を受けてきた。経験 ×1.3、調子が上がりやすい" },
-  bigstage:{ name:"大舞台に強い", scope:"player", kind:"gen", pol:1,  dur:null, stat:[{ when:"final", st:ALL6, k:"m" }], desc:"決勝で能力すべて +2" }
+  bigstage:{ name:"大舞台に強い", scope:"player", kind:"gen", pol:1,  dur:null, stat:[{ when:"final", st:ALL6, k:"s" }], desc:"決勝で能力すべて +1" }
 });
 // 特性(ポジション)。pos のポジションで出たときだけ効く。grp … 選手からの提案で、そのグループ(GK・DF・MF・FW)の選手にも候補に出す
 const TRAITS={
@@ -1309,7 +1309,7 @@ const NOTE_HOW={
 };
 /** 消え方(→docs/23 §23.10)。期限・勝ち負け・反対のタグ・段・任期の終わりは決まりから文を作る(noteEnd)。ここは決まりの外の消え方・変わり方だけ */
 const NOTE_END={
-  waiting:"試合に出ると「やる気爆発」に変わる", bigstage:"「スター選手」と重なると「千両役者」に変わる",
+  waiting:"試合に出ると「やる気爆発」に変わる", bigstage:"「スター選手」と重なると「スーパースター」に変わる",
   growth:"点を取ると「覚醒の予感」に変わる", tire2:"このままケガをすると「ケガがち」に変わる", rebel:"「ゴシップ」と重なると「騒動」に変わる", gossip:"「反抗期」と重なると「騒動」に変わる",
   oil:"王族の投資ファンドとの契約が終わると消える"
 };

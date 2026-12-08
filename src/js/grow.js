@@ -1394,7 +1394,7 @@ function playerTagsAfterMatch(S,fx,res,out,st0){
 }
 /**
  * 組み合わせで変わるタグ(→docs/23 §23.12 ②)。チーム: ムードメーカー + 流れの上 → 一体感。
- * 選手: スター + 大舞台に強い → 千両役者 / 成長期 + 得点の上 → 覚醒の予感 / 反抗期 + ゴシップ → 騒動(元の2つはまとまる)
+ * 選手: スター + 大舞台に強い → スーパースター / 成長期 + 得点の上 → 覚醒の予感 / 反抗期 + ゴシップ → 騒動(元の2つはまとまる)
  */
 function comboTagCheck(S,out){
   const L=S.g.tags||[], up=L.some(t=>TAGS[t.id]&&TAGS[t.id].fam==="flowUp");
