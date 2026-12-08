@@ -208,6 +208,16 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:h
 #club .tbl .nm2{text-align:left;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #club .tbl tr.me td{color:var(--accent);font-weight:700}
 #club .cups td:first-child{text-align:left;width:26px}
+/* COMPETITIONS の流れ(→docs/14 §14.222): 縦の線でつなぎ、終わった大会は点・いま次は ▶・その先は白丸 */
+#club .tbl.cups td.cp-fl{position:relative;width:14px;min-width:14px;padding:0!important}
+#club .tbl.cups td.cp-fl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#d9d6d0}
+#club .tbl.cups tr:first-child td.cp-fl::before{top:50%} #club .tbl.cups tr:last-child td.cp-fl::before{bottom:50%}
+#club .tbl.cups tr.fl-done td.cp-fl::before,#club .tbl.cups tr.fl-now td.cp-fl::before{background:#9a978f}
+#club .tbl.cups tr.fl-now td.cp-fl::before{background:linear-gradient(#9a978f 50%,#d9d6d0 50%)}
+#club .tbl.cups td.cp-fl i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;box-sizing:border-box;background:#fff;border:2px solid #c9c5bd}
+#club .tbl.cups tr.fl-done td.cp-fl i{background:#9a978f;border-color:#9a978f}
+#club .tbl.cups tr.fl-now td.cp-fl i{width:0;height:0;margin:-7px 0 0 -4px;border-radius:0;background:none;border:7px solid transparent;border-left:11px solid var(--w-red,#d0102f);border-right:0}
+#club .tbl.cups tr.fl-now .nm2{font-weight:800}
 #club .cups tr.st-won td{color:var(--accent)} #club .cups tr.st-out td,#club .cups tr.st-quit td{color:var(--dim)}
 #club .cups tr.st-in td{color:var(--good)}
 .gr{display:inline-block;min-width:16px;padding:0 4px;margin-right:4px;border-radius:3px;text-align:center;
