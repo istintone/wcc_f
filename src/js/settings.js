@@ -34,8 +34,8 @@ function checkPack(d){
 }
 /** パックを足し合わせる(後ろのものが上書き)。名前・クラブ・生年月日・絵をセットで持つ(→docs/42 §42.3) */
 function mergePack(a,b){
-  const o={ names:Object.assign({},a&&a.names), teams:Object.assign({},a&&a.teams), births:Object.assign({},a&&a.births), art:Object.assign({},a&&a.art) };
-  if(b){ Object.assign(o.names,b.names||{}); Object.assign(o.teams,b.teams||{}); Object.assign(o.births,b.births||{});
+  const o={ names:Object.assign({},a&&a.names), teams:Object.assign({},a&&a.teams), births:Object.assign({},a&&a.births), art:Object.assign({},a&&a.art), story:Object.assign({},a&&a.story), uniques:Object.assign({},a&&a.uniques) };
+  if(b){ Object.assign(o.names,b.names||{}); Object.assign(o.teams,b.teams||{}); Object.assign(o.births,b.births||{}); Object.assign(o.story,b.story||{}); Object.assign(o.uniques,b.uniques||{});
     for(const id in b.art||{})o.art[id]=Object.assign({},o.art[id],b.art[id]); }
   return o;
 }
@@ -60,7 +60,11 @@ function applyPack(d){
   for(const k of Object.keys(PACK.teams))delete PACK.teams[k];
   for(const k of Object.keys(PACK.art))delete PACK.art[k];
   for(const k of Object.keys(PACK.story||{}))delete PACK.story[k];
-  if(!d)return 0;
+  for(const k of Object.keys(PACK.uniques||{}))delete PACK.uniques[k];
+  if(!d){ uniqNames(); return 0; }
+  // 固有タグの実在の呼び名(→docs/23 §23.14)。文字だけ受け取る
+  for(const id in d.uniques||{})if(CARDS[id]&&TAGS["u_"+id]&&typeof d.uniques[id]==="string")PACK.uniques[id]=d.uniques[id].slice(0,30);
+  uniqNames();
   // レジェンドの軌跡の台本(→docs/50)。STEP ごとの文字だけ受け取る
   for(const id in d.story||{}){ const v=d.story[id]; if(!CARDS[id]||!v||!Array.isArray(v.steps))continue;
     PACK.story[id]={ invite:String(v.invite||"").slice(0,200), again:String(v.again||"").slice(0,200),

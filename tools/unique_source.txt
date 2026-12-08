@@ -1,21 +1,166 @@
-# カードが初めから持つ固有タグ(→docs/23 §23.4 の固有)。python tools/gen_uniques.py で src/js/uniques.js に書き出す。
-# 1行1枚: カードの id | 固有タグの名前 | 型
-#   型: striker(OFE・POW +3)/ speedster(SPE・OFE +3)/ magic(TEC・SPE +3)/ flair(OFE・TEC +3)/
-#       maestro(TEC +3、SQUAD にいるとチームの調子が落ちにくい)/ wall(DEF・POW +3)/ keeper(DEF・POW・TEC +2)/ runner(SPE・STA +3)
-# 名前は架空。**実在の選手のあだ名そのものは使わない**。どの任期でも初めから持つ(カード自身の性質)。相手のときも効く
-mcb10 | 北の巨神 | striker
-mdb10 | 疾風の王 | speedster
-mdb11 | 左の稲妻 | speedster
-cat09 | 至高の神童 | magic
-cat07 | 中盤の魔術師 | maestro
-mur11 | 万能の大砲 | striker
-par10 | 両足の芸術家 | flair
-par02 | 縦の機関車 | runner
-msd08 | 右翼の王 | flair
-msd03 | 大陸の壁 | wall
-nld09 | 右翼の星 | speedster
-nld03 | 若き鉄壁 | wall
-ldb09 | 天才肌の十番 | flair
-mib10 | 不屈の点取り屋 | striker
-mcb01 | 巨大な盾 | keeper
-mdr01 | 鉄の守護者 | keeper
+# カードが初めから持つ固有タグ(→docs/23 §23.4・§23.14)。python tools/gen_uniques.py で src/js/uniques.js に書き出す。
+# 1行1枚: カードの id | 固有タグの名前(公開版) | 型 | 強さ | 持ち味
+#   型(効く能力): striker OFE・POW / speedster SPE・OFE / magic TEC・SPE / flair OFE・TEC / maestro TEC(+チームの調子)/ wall DEF・POW /
+#       keeper DEF・POW・TEC(3つなので一段弱い)/ runner SPE・STA / cover DEF・SPE / builder DEF・TEC / anchor DEF・STA / engine STA・OFE
+#   強さ: m 中(+10%。WC)/ l 大(+15%。LE・ATLE)。試合の中の効き(能力の数字は変えない)
+#   持ち味(ATLE だけ): trait:特性の id(特性の上位互換。型に合う特性が無い守備型 SB は fakesb、スピード型 CF は poacher)/ captain / final / mood / sub / link / kami・crybaby・prince(条件で付いた固有の効き目を引き継ぐ)
+# 名前は二つ名。**選手の名前の一部が入るものは、ここには架空の名前を書き、実在の呼び名は実名パック(packs/real.local.json の uniques)に置く**
+# 名前は、ほかのタグ・コンビ・特性・選手の型と重ねない。下書きと相談表は tools/unique_plan.local.txt・tools/gen_unique_plan.js(手元だけ)
+mcb01 | ジャイアント | keeper | m | 
+mcb03 | 闘将 | wall | m | 
+mcb04 | 鋼鉄の若武者 | builder | m | 
+mcb06 | 不敗神話 | anchor | m | 
+mcb08 | ホームグロウン | flair | m | 
+mcb10 | サイボーグ | striker | l | 
+mcr09 | ホップステップ | flair | m | 
+nld01 | ゴールデングラブ | keeper | m | 
+nld03 | ポーカーフェイス | cover | m | 
+nld04 | ヘディングマシン | wall | m | 
+nld06 | ピボーテ | anchor | m | 
+nld07 | ハイエナジー | engine | m | 
+nld08 | 左足のタクト | flair | m | 
+nld09 | スターボーイ | flair | l | 
+nld10 | マスクマン | striker | m | 
+msd01 | 最後の砦 | keeper | m | 
+msd03 | 大黒柱 | wall | m | 
+msd06 | ロングレッグ | anchor | m | 
+msd07 | ザ・リンク | maestro | m | 
+msd08 | エジプシャン・キング | flair | l | 
+msd09 | ヴンダーキント | flair | m | 
+msd11 | ロング・ストライド | striker | m | 
+msd14 | キャノン | engine | m | 
+ldb06 | ボールハンター | anchor | m | 
+ldb07 | 若き指揮者 | maestro | m | 
+ldb09 | コールドブラッド | flair | m | 
+cat02 | スタイリスト | cover | m | 
+cat06 | 運び屋 | maestro | m | 
+cat07 | カナリアの魔法使い | maestro | l | 
+cat09 | 神童 | flair | l | 
+cat10 | ゴールマシーン | striker | m | 
+cat11 | カウンターの矢 | flair | l | 
+mdb01 | ザ・タワー | keeper | m | 
+mdb06 | フィルター | anchor | m | 
+mdb07 | パハリート | engine | m | 
+mdb08 | スタンドの歌 | speedster | l | 
+mdb10 | ドナテロ | speedster | l | 
+mdb11 | ダンサー | magic | l | 
+mdr01 | ザ・キャッスル | keeper | m | 
+mdr10 | ラ・アラーニャ | striker | m | 
+mdr11 | 汗かく司令塔 | flair | m | 
+mir01 | マジックハンド | keeper | m | 
+mir10 | キャプテン・アメリカ | striker | m | 
+mir11 | 笑う刺客 | speedster | m | 
+mib04 | レフティ | builder | m | 
+mib05 | フリーキッカー | maestro | m | 
+mib06 | ファイター | engine | m | 
+mib09 | 精密クロス | magic | m | 
+mib10 | エル・トロ | striker | m | 
+toz10 | 流れ星 | striker | m | 
+par02 | スプリンター | runner | l | 
+par05 | ブースター | runner | m | 
+par06 | ハートビート | maestro | l | 
+par07 | マタドール | engine | m | 
+par09 | ビッグゲーム | magic | m | 
+par10 | 両刀使い | flair | l | 
+par11 | ドリブル王 | flair | l | 
+mur06 | 精密機械 | maestro | m | 
+mur08 | インサイドカッター | flair | l | 
+mur09 | バンビ | flair | l | 
+mur10 | サイドワインダー | magic | m | 
+mur11 | ハリケーン | striker | l | 
+dog01 | 黄色い壁 | keeper | m | 
+dog10 | ザ・フィニッシャー | striker | m | 
+acm01 | 黒豹 | keeper | l | trait:gkGuard
+acm02 | 特急列車 | runner | l | trait:wingback
+acm03 | 防波堤 | cover | l | trait:sweeper
+acm04 | ロボ・コップ | wall | l | trait:stopper
+acm05 | イル・カピターノ | cover | l | captain
+acm06 | アーキテクト | maestro | l | link
+acm07 | リンギオ | anchor | l | trait:watchdog
+acm08 | プレジデンテ | engine | l | trait:b2b
+acm09 | ジェットストリーム | speedster | l | trait:shadow
+acm10 | ウクライナの矢 | striker | l | trait:poacher
+acm11 | ゴールエリアの鷲 | striker | l | trait:poacher
+acm12 | ライン際の幽霊 | striker | l | final
+acm13 | 堅実のレジスタ | runner | l | trait:worker
+acm14 | イル・マエストロ | flair | l | trait:no10
+acm15 | エリアの衛兵 | wall | l | trait:stopper
+acm16 | 守備職人 | cover | l | trait:sweeper
+ars01 | マッドキーパー | keeper | l | trait:gkSweep
+ars02 | 堅実なバランサー | cover | l | trait:fakesb
+ars05 | ロコモーティブ | runner | l | trait:wingback
+ars06 | オフザボールの魔法 | flair | l | trait:maker
+ars07 | ロケットエンジン | engine | l | trait:b2b
+ars08 | インヴィジブルウォール | anchor | l | trait:anchor
+ars09 | ムービングフットボール | flair | l | trait:inside
+ars10 | アイスマン | flair | l | trait:false9
+ars11 | キングオブクール | speedster | l | trait:poacher
+ars12 | ザ・ラッシュ | wall | l | trait:stopper
+ars13 | 左の後継者 | runner | l | trait:wingback
+ars14 | 天秤の一撃 | maestro | l | trait:regista
+ars15 | 無欠の建築家 | maestro | l | link
+ars16 | ラ・ペルラ | magic | l | trait:dribbler
+rma01 | 聖人 | keeper | l | trait:gkGuard
+rma02 | イル・ドゥエ | cover | l | trait:fakesb
+rma03 | 要の闘志 | builder | l | trait:builder
+rma04 | エル・マリスカル | builder | l | captain
+rma05 | 悪魔の左足 | runner | l | trait:wingback
+rma06 | アナコンダ | anchor | l | trait:watchdog
+rma07 | 左足の魔法 | maestro | l | trait:regista
+rma08 | 白豹 | magic | l | trait:dribbler
+rma09 | スペインの至宝 | speedster | l | trait:shadow
+rma10 | 将軍 | flair | l | captain
+rma11 | 超常現象 | striker | l | final
+rma12 | 対空砲火 | cover | l | trait:sweeper
+rma13 | 戦術眼 | anchor | l | trait:anchor
+rma14 | 虹の弾道 | magic | l | trait:crosser
+rma15 | ブーメラン | magic | l | trait:crosser
+rma16 | バイタルエリアの支配者 | striker | l | trait:target
+mun01 | 無失点の番人 | keeper | l | trait:kicker
+mun02 | マルチロール | cover | l | trait:fakesb
+mun03 | エレガンテ | cover | l | trait:sweeper
+mun04 | ザ・ターミネーター | wall | l | trait:stopper
+mun05 | レフトガーディアン | runner | l | trait:wingback
+mun06 | ダイナモ | runner | l | trait:worker
+mun07 | ジンジャー・プリンス | maestro | l | trait:regista
+mun08 | 静寂のパサー | maestro | l | trait:regista
+mun09 | クライベイビー | flair | l | crybaby
+mun10 | ワンダーボーイ | striker | l | trait:no95
+mun11 | アパッチ | speedster | l | trait:poacher
+mun12 | ウェールズの魔術師 | magic | l | trait:crosser
+mun13 | サイレントガード | wall | l | trait:stopper
+mun14 | アクロバット | magic | l | trait:dribbler
+mun15 | ジョーカー | cover | l | sub
+mun16 | 無尽蔵 | runner | l | trait:worker
+int01 | シュートストッパー | keeper | l | trait:gkGuard
+int02 | イル・コロッソ | runner | l | trait:wingback
+int03 | 暴れ馬 | wall | l | trait:stopper
+int04 | イル・ムーロ | wall | l | trait:stopper
+int05 | ヘッドギア | cover | l | trait:fakesb
+int06 | エル・トラクトル | anchor | l | captain
+int07 | クチュ | anchor | l | trait:anchor
+int08 | 黄金の右足 | flair | l | trait:fanta
+int09 | 不屈の獅子 | flair | l | trait:maker
+int10 | イル・プリンチペ | striker | l | prince
+int11 | 仕事人 | flair | l | sub
+int12 | PKキラー | keeper | l | trait:gkGuard
+int13 | 挑発者 | wall | l | trait:airguard
+int14 | 小さな巨人 | wall | l | trait:stopper
+int15 | ロングレンジ | engine | l | trait:b2b
+int16 | 悪童 | striker | l | mood
+bar01 | 11人目のフィールダー | keeper | l | trait:kicker
+bar02 | オーバーラップ | runner | l | trait:wingback
+bar03 | ターザン | wall | l | captain
+bar04 | 若き皇帝 | builder | l | trait:builder
+bar05 | 不死鳥 | cover | l | trait:fakesb
+bar06 | 影の指揮官 | anchor | l | trait:anchor
+bar07 | エル・セレブロ | maestro | l | link
+bar08 | エル・イルシオニスタ | maestro | l | trait:regista
+bar09 | 韋駄天 | flair | l | trait:maker
+bar10 | 神の子 | flair | l | kami
+bar11 | エル・グアヘ | flair | l | trait:inside
+bar12 | エル・ヘフェシート | anchor | l | trait:watchdog
+bar13 | 弾丸ミドル | runner | l | trait:wingback
+bar14 | 黒子 | engine | l | trait:b2b
+bar15 | ラ・マシアの宝石 | maestro | l | trait:regista
+bar16 | ワンダーキッド | speedster | l | sub

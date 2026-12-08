@@ -915,7 +915,7 @@ for(const c of Object.values(CARDS))if(c.roles.some(r=>LR_ROLE[r]))c.roles=sided
  * 表示の差し替え層。実名パックや画像はここへ流し込む(→docs/01 §1.4)。
  * 本体には架空名だけを持ち、PACK は端末に読み込んだときだけ埋まる。
  */
-const PACK={ names:{}, teams:{}, images:{}, art:{}, story:{} };   // story … レジェンドの軌跡の台本(実際の足跡。手元のパックだけ。→docs/50)
+const PACK={ names:{}, teams:{}, images:{}, art:{}, story:{}, uniques:{} };   // uniques … 固有タグの実在の呼び名(公開版は架空。→docs/23 §23.14)   // story … レジェンドの軌跡の台本(実際の足跡。手元のパックだけ。→docs/50)
 /** レアリティのクラス名。オールタイムレジェンド(A)はレジェンド(L)の見た目に黒と金を重ねる(→docs/43) */
 const rarCls=r=>r==="A"?"L r-A":(r||"B");
 // ルーキーカード(→docs/43 B)。grow … 経験の入りの倍率 / starIs … ライジングスターのタグが付く個人能力の★
@@ -1164,7 +1164,7 @@ for(const [id,name,mem,eff,rule] of COMBO_TYPES)
 // 特別なコンビ: カードが初めから持つ仲間のタグ(m_ + カードの id)。組の全員が先発でそろうと発動(→docs/23 §23.13 D)
 if(typeof SPECIAL_COMBOS!=="undefined")for(const c of SPECIAL_COMBOS){
   COMBOS[c.id]={ id:c.id, name:c.name, n:c.ids.length, ids:c.ids, eff:c.eff, special:true };
-  for(const id of c.ids)TAGS["m_"+id]={ name:c.name, scope:"player", kind:"mate", card:true, pol:1, dur:null, combo:c.id,
+  for(const id of c.ids)TAGS[TAGS["m_"+id]?"m_"+id+"~"+c.id:"m_"+id]={ name:c.name, scope:"player", kind:"mate", card:true, pol:1, dur:null, combo:c.id,
     desc:"仲間のタグ。同じタグの仲間 "+c.ids.length+"人が全員先発すると、コンビ「"+c.name+"」("+COMBO_FX[c.eff][0]+")" };
 }
 /** コンビの上乗せ(人数と、型か特別かで) */
@@ -1183,23 +1183,22 @@ Object.assign(TUNING.tag,{
 });
 // カードが持つ固有の型(tools/unique_source.txt の「型」)
 const UNIQUE_KIND={
-  striker:  { stat:[{ st:["off","pow"], k:"l" }] },
-  speedster:{ stat:[{ st:["spd","off"], k:"l" }] },
-  magic:    { stat:[{ st:["tec","spd"], k:"l" }] },
-  flair:    { stat:[{ st:["off","tec"], k:"l" }] },
-  maestro:  { stat:[{ st:["tec"], k:"l" }], teamFx:{ motDown:"-s" } },
-  wall:     { stat:[{ st:["def","pow"], k:"l" }] },
-  keeper:   { stat:[{ st:["def","pow","tec"], k:"m" }] },
-  runner:   { stat:[{ st:["spd","sta"], k:"l" }] }
+  striker:  { st:["off","pow"] },
+  speedster:{ st:["spd","off"] },
+  magic:    { st:["tec","spd"] },
+  flair:    { st:["off","tec"] },
+  maestro:  { st:["tec"], teamFx:{ motDown:"-s" } },
+  wall:     { st:["def","pow"] },
+  keeper:   { st:["def","pow","tec"], down:true },   // 3つ効くので一段弱い
+  runner:   { st:["spd","sta"] },
+  cover:    { st:["def","spd"] },                   // ここから 2026-12-08 に足した4つ(→docs/23 §23.14)
+  builder:  { st:["def","tec"] },
+  anchor:   { st:["def","sta"] },
+  engine:   { st:["sta","off"] }
 };
 const statTxt=L=>L.map(x=>(x.st.length===6?"能力すべて":x.st.map(s=>STAT_LABEL[s]).join("・"))+" "+(x.neg?"−":"+")+TUNING.tag.stat[x.k]).join("、");
-// カードが持つ固有はタグ u_カードの id(どの任期でも初めから持つ。保存しない)
-if(typeof UNIQUE_CARDS!=="undefined")for(const id in UNIQUE_CARDS){ const u=UNIQUE_CARDS[id], K=UNIQUE_KIND[u.kind];
-  // 効き目は裏のパラメータ(ufx): カードの能力の数字は変えず、試合の中でその能力が効く強さに掛かる。上限 20 の能力にも効く(→docs/32 §32.10)
-  TAGS["u_"+id]={ name:u.name, scope:"player", kind:"unique", card:true, pol:1, dur:null, ufx:K.stat, teamFx:K.teamFx,
-    desc:"固有(このカードだけ): 試合で "+K.stat.map(x=>x.st.map(s=>STAT_LABEL[s]).join("・")).join("・")+" の力をいっそう発揮する"+(K.teamFx?"。SQUAD にいるとチームの調子が落ちにくい":"") }; }
 Object.assign(TAGS,{
-  // 条件で付く固有(チームに1人ずつ。任期の終わりでクリア)
+  // 条件で付く固有(チームに1人ずつ。任期の終わりでクリア)。神の子・イル・プリンチペ・クライベイビーは 2026-12-08 からカードの固有に移し、条件では付かない(前の保存に残るぶんのため残す。→docs/23 §23.14)
   kami:    { name:"神の子",           scope:"player", kind:"unique", pol:1, dur:null, stat:[{ st:ALL6, k:"m" },{ when:"final", st:ALL6, k:"s" }], desc:"固有: 20歳以下で能力の合計がチームの頂点。能力すべて +2、決勝ではさらに +1" },
   prince:  { name:"イル・プリンチペ", scope:"player", kind:"unique", pol:1, dur:null, stat:[{ st:["tec","off"], k:"l" }], teamFx:{ motDown:"-s" }, desc:"固有: 長く出続ける TEC 最上位の攻撃の選手。TEC・OFE +3、チームの調子が落ちにくい" },
   crybaby: { name:"クライベイビー",   scope:"player", kind:"unique", pol:1, dur:null, stat:[{ when:"hot", st:ALL6, k:"l" },{ when:"cold", st:ALL6, k:"s", neg:true }], desc:"固有: 気分屋のスター。絶好調のとき能力すべて +3、不調以下では −1" },
@@ -1219,6 +1218,35 @@ Object.assign(TAGS,{
   trouble: { name:"問題児",           scope:"player", kind:"fame", pol:0, bad:true, dur:null, desc:"スポンサーが嫌がる。SQUAD にいると、スポンサー収入 ×0.85(何人でも掛け算)" },
   birthday:{ name:"誕生日",           scope:"player", kind:"gen", pol:1,  dur:1, onAdd:"mot4", fx:{ motLock:"on" }, desc:"仲間に祝ってもらった。次の試合は絶好調" }
 });
+// カードが持つ固有はタグ u_カードの id(どの任期でも初めから持つ。保存しない。→docs/23 §23.4・§23.14)
+// 効き目は裏のパラメータ(ufx): カードの能力の数字は変えず、試合の中でその能力が効く強さに掛かる。上限 20 の能力にも効く(→docs/32 §32.10)
+// 強さ k は WC が中(m)、LE・ATLE が大(l)。ATLE は持ち味(ex)を1つ。持ち味はどれも試合中に効く
+const UQ_DOWN={ l:"m", m:"s", s:"s" };
+const UQ_EX={
+  captain:{ teamFx:{ motDown:"-s" }, txt:"主将: SQUAD にいるとチームの調子が落ちにくい" },
+  final:  { ustat:[{ when:"final", st:ALL6, k:"m" }], txt:"大舞台: 決勝で能力すべて +2" },
+  mood:   { ustat:[{ when:"hot", st:ALL6, k:"l" },{ when:"cold", st:ALL6, k:"s", neg:true }], txt:"気分屋: 絶好調で能力すべて +3、不調以下で −1" },
+  sub:    { ustat:[{ when:"sub", st:ALL6, k:"m" }], txt:"切り札: 途中から出ると能力すべて +2" },
+  link:   { linkUp:true, txt:"つなぎ役: 試合中、この選手が関わる連携は1段上として効く" },
+  // 条件で付いていた固有の効き目を引き継ぐ
+  kami:   { ustat:[{ st:ALL6, k:"m" },{ when:"final", st:ALL6, k:"s" }], txt:"能力すべて +2、決勝ではさらに +1" },
+  prince: { ustat:[{ st:["tec","off"], k:"l" }], teamFx:{ motDown:"-s" }, txt:"TEC・OFE +3、チームの調子が落ちにくい" },
+  crybaby:{ ustat:[{ when:"hot", st:ALL6, k:"l" },{ when:"cold", st:ALL6, k:"s", neg:true }], txt:"絶好調のとき能力すべて +3、不調以下では −1" }
+};
+if(typeof UNIQUE_CARDS!=="undefined")for(const id in UNIQUE_CARDS){
+  const u=UNIQUE_CARDS[id], K=UNIQUE_KIND[u.kind], k=K.down?UQ_DOWN[u.k||"l"]:u.k||"l", ufx=[{ st:K.st, k }];
+  const ex=u.ex||"", tr=ex.startsWith("trait:")?ex.slice(6):null, X=tr?null:UQ_EX[ex]||null, T=tr&&TAGS["t_"+tr];
+  const teamFx=Object.assign({},K.teamFx||{},X&&X.teamFx||{});
+  TAGS["u_"+id]={ name:u.name, scope:"player", kind:"unique", card:true, pol:1, dur:null, ufx, teamFx:Object.keys(teamFx).length?teamFx:undefined,
+    ustat:X&&X.ustat||null, linkUp:!!(X&&X.linkUp), traitUp:T?tr:null,
+    desc:"固有(このカードだけ): 試合で "+K.st.map(s=>STAT_LABEL[s]).join("・")+" の力を"+(k==="l"?"大きく":k==="m"?"いっそう":"少し")+"発揮する"+
+      (K.teamFx?"。SQUAD にいるとチームの調子が落ちにくい":"")+(X?"。"+X.txt:"")+(T?"。特性の上位互換:「"+T.name+"」がいつも効き、上乗せが一段大きい":"") };
+}
+/** 実名パックの呼び名(PACK.uniques)を固有タグの名前に。無ければ公開版の名前に戻す(→docs/23 §23.14) */
+function uniqNames(){
+  if(typeof UNIQUE_CARDS==="undefined")return;
+  for(const id in UNIQUE_CARDS){ const T=TAGS["u_"+id]; if(!T)continue; if(T.name0==null)T.name0=T.name; T.name=(PACK.uniques&&PACK.uniques[id])||T.name0; }
+}
 /*
  * ランダムに起きる出来事(→docs/23 §23.2 の 2)。秘書が知らせ、2択で答える。p: 選手の出来事なら {n} に名前
  *   ch: [ 答え, 結果 ]。結果: team:タグ / player:タグ / bet:[率, 当たり, 外れ](選手のタグ)/ fat:疲労の増減

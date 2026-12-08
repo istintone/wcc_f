@@ -221,8 +221,9 @@ const chS=(p,ch)=>{ let v=1; for(const e of p.fx.chs)if(e.ids.includes(ch.id))v*
 const defK=(p,kind)=>{ let v=1; for(const e of p.fx.defs)if(e.on===kind)v*=e.k; return v; };
 
 function linkLv(T,a,b){
-  for(const l of T.links)if((l[0]===a&&l[1]===b)||(l[0]===b&&l[1]===a))return l[2];
-  return 0;
+  let lv=0; for(const l of T.links)if((l[0]===a&&l[1]===b)||(l[0]===b&&l[1]===a)){ lv=l[2]; break; }
+  if(T.lkUp&&(T.lkUp.has(a)||T.lkUp.has(b)))lv=Math.min(3,lv+1);   // つなぎ役: 関わる連携は1段上(線がなくても段1。→docs/23 §23.14)
+  return lv;
 }
 /** 戦力の6軸に使う能力(レーダーの表示用。ランクには使わない) */
 const AXIS_STAT={ O:c=>c.off, D:c=>c.def, R:c=>c.tec, S:c=>c.spd, P:c=>c.pow,
@@ -274,6 +275,7 @@ function refreshFx(M,min){
   for(const T of teams){
     const on=new Set(T.players.map(p=>p.id));
     T.linkSum=T.links.reduce((s,l)=>s+(on.has(l[0])&&on.has(l[1])?l[2]:0),0);
+    T.lkUp=new Set(T.players.filter(p=>p.c.linkUp).map(p=>p.id));
     const kp=T.players.find(p=>p.kp)||null, st=kp?styleOfCard(kp.c):null;
     if(!kp)T.kp=null;
     T.style=st?(kp.c.kp&&STYLES[kp.c.kp]?kp.c.kp:SKILLS[kp.c.skill].style):null;   // KP の型はカードの kp(なければスキルから。→docs/32)

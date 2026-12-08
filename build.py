@@ -61,10 +61,10 @@ def _font_css():
 
 def merged_pack():
     """packs/*.local.json(実名・絵)を1つにまとめる(後ろのファイルが上書き)。→docs/42 §42.3"""
-    o = {"names": {}, "teams": {}, "births": {}, "art": {}, "story": {}}
+    o = {"names": {}, "teams": {}, "births": {}, "art": {}, "story": {}, "uniques": {}}
     for f in sorted((ROOT / "packs").glob("*.local.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
-        for k in ("names", "teams", "births", "story"):
+        for k in ("names", "teams", "births", "story", "uniques"):
             o[k].update(d.get(k, {}))
         for cid, a in d.get("art", {}).items():
             o["art"].setdefault(cid, {}).update(a)
@@ -79,6 +79,8 @@ def _pack_js():
         out.append("Object.assign(PACK.names,%s);Object.assign(PACK.teams,%s);Object.assign(PACK.art,%s);Object.assign(PACK.story,%s);" % (
             json.dumps(d.get("names", {}), ensure_ascii=False), json.dumps(d.get("teams", {}), ensure_ascii=False),
             json.dumps(d.get("art", {}), ensure_ascii=False), json.dumps(d.get("story", {}), ensure_ascii=False)))   # story … レジェンドの軌跡の台本(→docs/50)   # art … 実在選手に似せた絵(sig.local.json。→docs/41)
+        out.append("Object.assign(PACK.uniques,%s);" % json.dumps(d.get("uniques", {}), ensure_ascii=False))   # 固有タグの実在の呼び名(→docs/23 §23.14)
+    out.append("uniqNames();")   # 固有タグの名前に呼び名を入れる
     out.append("var PACK_EMBED=true;")   # 手元版: 埋め込んだパックを、端末に前に保存したパックより優先する(settings.js の loadStoredPack)
     return "\n".join(out)
 

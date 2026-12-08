@@ -1,6 +1,6 @@
 # 特別なコンビ(→docs/23 §23.13 D)。python tools/gen_combos.py で src/js/combos.js に書き出す。
 # 1行1組: カードの id(空白区切り。2〜5枚) | 仲間のタグの名前(= コンビの名前) | 上がる動き(data.js の COMBO_FX のキー)
-# 名前は架空。**実在の選手・クラブ・代表を指す名前は使わない**。組ごとに別の名前(被りなし)。
+# 名前は架空。**実在の選手・クラブ・代表を指す名前は使わない**。組ごとに別の名前(被りなし)。1人が2つの組に入ってもよい
 # メンバーのカードは仲間のタグを初めから持つ。組の全員が先発でそろうと発動(型のコンビより一段強い)。
 cat06 cat07 cat08 | コンダクター | pass
 cat09 cat10 cat11 | スピードスター | brk
@@ -16,3 +16,12 @@ mib10 mib11 | インベイダー | invade
 par06 par07 par08 | メトロノーム | tempo
 mur08 mur09 mur11 | マジシャン | magic
 mcb08 mcb10 | ショットガン | shot
+# ATLE(2026-12-08。→docs/23 §23.14)
+ars03 ars04 | 最終防壁 | block
+acm03 acm05 | 黄金の守備ライン | line
+acm06 acm07 acm08 acm09 | 黄金のカルテット | cyclone
+acm09 acm10 | 流星の矢 | deep
+rma09 rma16 | 流動する至宝 | invade
+mun03 mun04 | シルク＆スティール | duel
+int03 int04 | 要塞 | fort
+bar06 bar07 bar08 | ティキタカ | tempo

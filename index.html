@@ -5743,10 +5743,10 @@ window.addEventListener("error",e=>{ document.documentElement.dataset.boot="err:
 </script>
 <script>
 /* 生成物。手で編集しない。 python tools/gen_combos.py が tools/combo_source.txt から書き出す(→docs/23 §23.13 D)。 */
-const SPECIAL_COMBOS=[{"id": "sp01", "name": "コンダクター", "ids": ["cat06", "cat07", "cat08"], "eff": "pass"}, {"id": "sp02", "name": "スピードスター", "ids": ["cat09", "cat10", "cat11"], "eff": "brk"}, {"id": "sp03", "name": "ガーディアン", "ids": ["cat03", "cat04"], "eff": "block"}, {"id": "sp04", "name": "ツインロック", "ids": ["nld03", "nld04"], "eff": "duel"}, {"id": "sp05", "name": "サイクロン", "ids": ["nld06", "nld07", "nld08"], "eff": "cyclone"}, {"id": "sp06", "name": "エアマスター", "ids": ["msd03", "msd04"], "eff": "air"}, {"id": "sp07", "name": "トライデント", "ids": ["msd08", "msd09", "msd11"], "eff": "shot"}, {"id": "sp08", "name": "アイアンマン", "ids": ["mdb06", "mdb07", "mdb08"], "eff": "press"}, {"id": "sp09", "name": "ライトニング", "ids": ["mdb09", "mdb10", "mdb11"], "eff": "deep"}, {"id": "sp10", "name": "フォートレス", "ids": ["mib02", "mib03", "mib04"], "eff": "fort"}, {"id": "sp11", "name": "インベイダー", "ids": ["mib10", "mib11"], "eff": "invade"}, {"id": "sp12", "name": "メトロノーム", "ids": ["par06", "par07", "par08"], "eff": "tempo"}, {"id": "sp13", "name": "マジシャン", "ids": ["mur08", "mur09", "mur11"], "eff": "magic"}, {"id": "sp14", "name": "ショットガン", "ids": ["mcb08", "mcb10"], "eff": "shot"}];
+const SPECIAL_COMBOS=[{"id": "sp01", "name": "コンダクター", "ids": ["cat06", "cat07", "cat08"], "eff": "pass"}, {"id": "sp02", "name": "スピードスター", "ids": ["cat09", "cat10", "cat11"], "eff": "brk"}, {"id": "sp03", "name": "ガーディアン", "ids": ["cat03", "cat04"], "eff": "block"}, {"id": "sp04", "name": "ツインロック", "ids": ["nld03", "nld04"], "eff": "duel"}, {"id": "sp05", "name": "サイクロン", "ids": ["nld06", "nld07", "nld08"], "eff": "cyclone"}, {"id": "sp06", "name": "エアマスター", "ids": ["msd03", "msd04"], "eff": "air"}, {"id": "sp07", "name": "トライデント", "ids": ["msd08", "msd09", "msd11"], "eff": "shot"}, {"id": "sp08", "name": "アイアンマン", "ids": ["mdb06", "mdb07", "mdb08"], "eff": "press"}, {"id": "sp09", "name": "ライトニング", "ids": ["mdb09", "mdb10", "mdb11"], "eff": "deep"}, {"id": "sp10", "name": "フォートレス", "ids": ["mib02", "mib03", "mib04"], "eff": "fort"}, {"id": "sp11", "name": "インベイダー", "ids": ["mib10", "mib11"], "eff": "invade"}, {"id": "sp12", "name": "メトロノーム", "ids": ["par06", "par07", "par08"], "eff": "tempo"}, {"id": "sp13", "name": "マジシャン", "ids": ["mur08", "mur09", "mur11"], "eff": "magic"}, {"id": "sp14", "name": "ショットガン", "ids": ["mcb08", "mcb10"], "eff": "shot"}, {"id": "sp15", "name": "最終防壁", "ids": ["ars03", "ars04"], "eff": "block"}, {"id": "sp16", "name": "黄金の守備ライン", "ids": ["acm03", "acm05"], "eff": "line"}, {"id": "sp17", "name": "黄金のカルテット", "ids": ["acm06", "acm07", "acm08", "acm09"], "eff": "cyclone"}, {"id": "sp18", "name": "流星の矢", "ids": ["acm09", "acm10"], "eff": "deep"}, {"id": "sp19", "name": "流動する至宝", "ids": ["rma09", "rma16"], "eff": "invade"}, {"id": "sp20", "name": "シルク＆スティール", "ids": ["mun03", "mun04"], "eff": "duel"}, {"id": "sp21", "name": "要塞", "ids": ["int03", "int04"], "eff": "fort"}, {"id": "sp22", "name": "ティキタカ", "ids": ["bar06", "bar07", "bar08"], "eff": "tempo"}];
 
-/* 生成物。手で編集しない。 python tools/gen_uniques.py が tools/unique_source.txt から書き出す(→docs/23 §23.4)。 */
-const UNIQUE_CARDS={"mcb10": {"name": "北の巨神", "kind": "striker"}, "mdb10": {"name": "疾風の王", "kind": "speedster"}, "mdb11": {"name": "左の稲妻", "kind": "speedster"}, "cat09": {"name": "至高の神童", "kind": "magic"}, "cat07": {"name": "中盤の魔術師", "kind": "maestro"}, "mur11": {"name": "万能の大砲", "kind": "striker"}, "par10": {"name": "両足の芸術家", "kind": "flair"}, "par02": {"name": "縦の機関車", "kind": "runner"}, "msd08": {"name": "右翼の王", "kind": "flair"}, "msd03": {"name": "大陸の壁", "kind": "wall"}, "nld09": {"name": "右翼の星", "kind": "speedster"}, "nld03": {"name": "若き鉄壁", "kind": "wall"}, "ldb09": {"name": "天才肌の十番", "kind": "flair"}, "mib10": {"name": "不屈の点取り屋", "kind": "striker"}, "mcb01": {"name": "巨大な盾", "kind": "keeper"}, "mdr01": {"name": "鉄の守護者", "kind": "keeper"}};
+/* 生成物。手で編集しない。 python tools/gen_uniques.py が tools/unique_source.txt から書き出す(→docs/23 §23.4・§23.14)。 */
+const UNIQUE_CARDS={"mcb01": {"name": "ジャイアント", "kind": "keeper", "k": "m"}, "mcb03": {"name": "闘将", "kind": "wall", "k": "m"}, "mcb04": {"name": "鋼鉄の若武者", "kind": "builder", "k": "m"}, "mcb06": {"name": "不敗神話", "kind": "anchor", "k": "m"}, "mcb08": {"name": "ホームグロウン", "kind": "flair", "k": "m"}, "mcb10": {"name": "サイボーグ", "kind": "striker", "k": "l"}, "mcr09": {"name": "ホップステップ", "kind": "flair", "k": "m"}, "nld01": {"name": "ゴールデングラブ", "kind": "keeper", "k": "m"}, "nld03": {"name": "ポーカーフェイス", "kind": "cover", "k": "m"}, "nld04": {"name": "ヘディングマシン", "kind": "wall", "k": "m"}, "nld06": {"name": "ピボーテ", "kind": "anchor", "k": "m"}, "nld07": {"name": "ハイエナジー", "kind": "engine", "k": "m"}, "nld08": {"name": "左足のタクト", "kind": "flair", "k": "m"}, "nld09": {"name": "スターボーイ", "kind": "flair", "k": "l"}, "nld10": {"name": "マスクマン", "kind": "striker", "k": "m"}, "msd01": {"name": "最後の砦", "kind": "keeper", "k": "m"}, "msd03": {"name": "大黒柱", "kind": "wall", "k": "m"}, "msd06": {"name": "ロングレッグ", "kind": "anchor", "k": "m"}, "msd07": {"name": "ザ・リンク", "kind": "maestro", "k": "m"}, "msd08": {"name": "エジプシャン・キング", "kind": "flair", "k": "l"}, "msd09": {"name": "ヴンダーキント", "kind": "flair", "k": "m"}, "msd11": {"name": "ロング・ストライド", "kind": "striker", "k": "m"}, "msd14": {"name": "キャノン", "kind": "engine", "k": "m"}, "ldb06": {"name": "ボールハンター", "kind": "anchor", "k": "m"}, "ldb07": {"name": "若き指揮者", "kind": "maestro", "k": "m"}, "ldb09": {"name": "コールドブラッド", "kind": "flair", "k": "m"}, "cat02": {"name": "スタイリスト", "kind": "cover", "k": "m"}, "cat06": {"name": "運び屋", "kind": "maestro", "k": "m"}, "cat07": {"name": "カナリアの魔法使い", "kind": "maestro", "k": "l"}, "cat09": {"name": "神童", "kind": "flair", "k": "l"}, "cat10": {"name": "ゴールマシーン", "kind": "striker", "k": "m"}, "cat11": {"name": "カウンターの矢", "kind": "flair", "k": "l"}, "mdb01": {"name": "ザ・タワー", "kind": "keeper", "k": "m"}, "mdb06": {"name": "フィルター", "kind": "anchor", "k": "m"}, "mdb07": {"name": "パハリート", "kind": "engine", "k": "m"}, "mdb08": {"name": "スタンドの歌", "kind": "speedster", "k": "l"}, "mdb10": {"name": "ドナテロ", "kind": "speedster", "k": "l"}, "mdb11": {"name": "ダンサー", "kind": "magic", "k": "l"}, "mdr01": {"name": "ザ・キャッスル", "kind": "keeper", "k": "m"}, "mdr10": {"name": "ラ・アラーニャ", "kind": "striker", "k": "m"}, "mdr11": {"name": "汗かく司令塔", "kind": "flair", "k": "m"}, "mir01": {"name": "マジックハンド", "kind": "keeper", "k": "m"}, "mir10": {"name": "キャプテン・アメリカ", "kind": "striker", "k": "m"}, "mir11": {"name": "笑う刺客", "kind": "speedster", "k": "m"}, "mib04": {"name": "レフティ", "kind": "builder", "k": "m"}, "mib05": {"name": "フリーキッカー", "kind": "maestro", "k": "m"}, "mib06": {"name": "ファイター", "kind": "engine", "k": "m"}, "mib09": {"name": "精密クロス", "kind": "magic", "k": "m"}, "mib10": {"name": "エル・トロ", "kind": "striker", "k": "m"}, "toz10": {"name": "流れ星", "kind": "striker", "k": "m"}, "par02": {"name": "スプリンター", "kind": "runner", "k": "l"}, "par05": {"name": "ブースター", "kind": "runner", "k": "m"}, "par06": {"name": "ハートビート", "kind": "maestro", "k": "l"}, "par07": {"name": "マタドール", "kind": "engine", "k": "m"}, "par09": {"name": "ビッグゲーム", "kind": "magic", "k": "m"}, "par10": {"name": "両刀使い", "kind": "flair", "k": "l"}, "par11": {"name": "ドリブル王", "kind": "flair", "k": "l"}, "mur06": {"name": "精密機械", "kind": "maestro", "k": "m"}, "mur08": {"name": "インサイドカッター", "kind": "flair", "k": "l"}, "mur09": {"name": "バンビ", "kind": "flair", "k": "l"}, "mur10": {"name": "サイドワインダー", "kind": "magic", "k": "m"}, "mur11": {"name": "ハリケーン", "kind": "striker", "k": "l"}, "dog01": {"name": "黄色い壁", "kind": "keeper", "k": "m"}, "dog10": {"name": "ザ・フィニッシャー", "kind": "striker", "k": "m"}, "acm01": {"name": "黒豹", "kind": "keeper", "k": "l", "ex": "trait:gkGuard"}, "acm02": {"name": "特急列車", "kind": "runner", "k": "l", "ex": "trait:wingback"}, "acm03": {"name": "防波堤", "kind": "cover", "k": "l", "ex": "trait:sweeper"}, "acm04": {"name": "ロボ・コップ", "kind": "wall", "k": "l", "ex": "trait:stopper"}, "acm05": {"name": "イル・カピターノ", "kind": "cover", "k": "l", "ex": "captain"}, "acm06": {"name": "アーキテクト", "kind": "maestro", "k": "l", "ex": "link"}, "acm07": {"name": "リンギオ", "kind": "anchor", "k": "l", "ex": "trait:watchdog"}, "acm08": {"name": "プレジデンテ", "kind": "engine", "k": "l", "ex": "trait:b2b"}, "acm09": {"name": "ジェットストリーム", "kind": "speedster", "k": "l", "ex": "trait:shadow"}, "acm10": {"name": "ウクライナの矢", "kind": "striker", "k": "l", "ex": "trait:poacher"}, "acm11": {"name": "ゴールエリアの鷲", "kind": "striker", "k": "l", "ex": "trait:poacher"}, "acm12": {"name": "ライン際の幽霊", "kind": "striker", "k": "l", "ex": "final"}, "acm13": {"name": "堅実のレジスタ", "kind": "runner", "k": "l", "ex": "trait:worker"}, "acm14": {"name": "イル・マエストロ", "kind": "flair", "k": "l", "ex": "trait:no10"}, "acm15": {"name": "エリアの衛兵", "kind": "wall", "k": "l", "ex": "trait:stopper"}, "acm16": {"name": "守備職人", "kind": "cover", "k": "l", "ex": "trait:sweeper"}, "ars01": {"name": "マッドキーパー", "kind": "keeper", "k": "l", "ex": "trait:gkSweep"}, "ars02": {"name": "堅実なバランサー", "kind": "cover", "k": "l", "ex": "trait:fakesb"}, "ars05": {"name": "ロコモーティブ", "kind": "runner", "k": "l", "ex": "trait:wingback"}, "ars06": {"name": "オフザボールの魔法", "kind": "flair", "k": "l", "ex": "trait:maker"}, "ars07": {"name": "ロケットエンジン", "kind": "engine", "k": "l", "ex": "trait:b2b"}, "ars08": {"name": "インヴィジブルウォール", "kind": "anchor", "k": "l", "ex": "trait:anchor"}, "ars09": {"name": "ムービングフットボール", "kind": "flair", "k": "l", "ex": "trait:inside"}, "ars10": {"name": "アイスマン", "kind": "flair", "k": "l", "ex": "trait:false9"}, "ars11": {"name": "キングオブクール", "kind": "speedster", "k": "l", "ex": "trait:poacher"}, "ars12": {"name": "ザ・ラッシュ", "kind": "wall", "k": "l", "ex": "trait:stopper"}, "ars13": {"name": "左の後継者", "kind": "runner", "k": "l", "ex": "trait:wingback"}, "ars14": {"name": "天秤の一撃", "kind": "maestro", "k": "l", "ex": "trait:regista"}, "ars15": {"name": "無欠の建築家", "kind": "maestro", "k": "l", "ex": "link"}, "ars16": {"name": "ラ・ペルラ", "kind": "magic", "k": "l", "ex": "trait:dribbler"}, "rma01": {"name": "聖人", "kind": "keeper", "k": "l", "ex": "trait:gkGuard"}, "rma02": {"name": "イル・ドゥエ", "kind": "cover", "k": "l", "ex": "trait:fakesb"}, "rma03": {"name": "要の闘志", "kind": "builder", "k": "l", "ex": "trait:builder"}, "rma04": {"name": "エル・マリスカル", "kind": "builder", "k": "l", "ex": "captain"}, "rma05": {"name": "悪魔の左足", "kind": "runner", "k": "l", "ex": "trait:wingback"}, "rma06": {"name": "アナコンダ", "kind": "anchor", "k": "l", "ex": "trait:watchdog"}, "rma07": {"name": "左足の魔法", "kind": "maestro", "k": "l", "ex": "trait:regista"}, "rma08": {"name": "白豹", "kind": "magic", "k": "l", "ex": "trait:dribbler"}, "rma09": {"name": "スペインの至宝", "kind": "speedster", "k": "l", "ex": "trait:shadow"}, "rma10": {"name": "将軍", "kind": "flair", "k": "l", "ex": "captain"}, "rma11": {"name": "超常現象", "kind": "striker", "k": "l", "ex": "final"}, "rma12": {"name": "対空砲火", "kind": "cover", "k": "l", "ex": "trait:sweeper"}, "rma13": {"name": "戦術眼", "kind": "anchor", "k": "l", "ex": "trait:anchor"}, "rma14": {"name": "虹の弾道", "kind": "magic", "k": "l", "ex": "trait:crosser"}, "rma15": {"name": "ブーメラン", "kind": "magic", "k": "l", "ex": "trait:crosser"}, "rma16": {"name": "バイタルエリアの支配者", "kind": "striker", "k": "l", "ex": "trait:target"}, "mun01": {"name": "無失点の番人", "kind": "keeper", "k": "l", "ex": "trait:kicker"}, "mun02": {"name": "マルチロール", "kind": "cover", "k": "l", "ex": "trait:fakesb"}, "mun03": {"name": "エレガンテ", "kind": "cover", "k": "l", "ex": "trait:sweeper"}, "mun04": {"name": "ザ・ターミネーター", "kind": "wall", "k": "l", "ex": "trait:stopper"}, "mun05": {"name": "レフトガーディアン", "kind": "runner", "k": "l", "ex": "trait:wingback"}, "mun06": {"name": "ダイナモ", "kind": "runner", "k": "l", "ex": "trait:worker"}, "mun07": {"name": "ジンジャー・プリンス", "kind": "maestro", "k": "l", "ex": "trait:regista"}, "mun08": {"name": "静寂のパサー", "kind": "maestro", "k": "l", "ex": "trait:regista"}, "mun09": {"name": "クライベイビー", "kind": "flair", "k": "l", "ex": "crybaby"}, "mun10": {"name": "ワンダーボーイ", "kind": "striker", "k": "l", "ex": "trait:no95"}, "mun11": {"name": "アパッチ", "kind": "speedster", "k": "l", "ex": "trait:poacher"}, "mun12": {"name": "ウェールズの魔術師", "kind": "magic", "k": "l", "ex": "trait:crosser"}, "mun13": {"name": "サイレントガード", "kind": "wall", "k": "l", "ex": "trait:stopper"}, "mun14": {"name": "アクロバット", "kind": "magic", "k": "l", "ex": "trait:dribbler"}, "mun15": {"name": "ジョーカー", "kind": "cover", "k": "l", "ex": "sub"}, "mun16": {"name": "無尽蔵", "kind": "runner", "k": "l", "ex": "trait:worker"}, "int01": {"name": "シュートストッパー", "kind": "keeper", "k": "l", "ex": "trait:gkGuard"}, "int02": {"name": "イル・コロッソ", "kind": "runner", "k": "l", "ex": "trait:wingback"}, "int03": {"name": "暴れ馬", "kind": "wall", "k": "l", "ex": "trait:stopper"}, "int04": {"name": "イル・ムーロ", "kind": "wall", "k": "l", "ex": "trait:stopper"}, "int05": {"name": "ヘッドギア", "kind": "cover", "k": "l", "ex": "trait:fakesb"}, "int06": {"name": "エル・トラクトル", "kind": "anchor", "k": "l", "ex": "captain"}, "int07": {"name": "クチュ", "kind": "anchor", "k": "l", "ex": "trait:anchor"}, "int08": {"name": "黄金の右足", "kind": "flair", "k": "l", "ex": "trait:fanta"}, "int09": {"name": "不屈の獅子", "kind": "flair", "k": "l", "ex": "trait:maker"}, "int10": {"name": "イル・プリンチペ", "kind": "striker", "k": "l", "ex": "prince"}, "int11": {"name": "仕事人", "kind": "flair", "k": "l", "ex": "sub"}, "int12": {"name": "PKキラー", "kind": "keeper", "k": "l", "ex": "trait:gkGuard"}, "int13": {"name": "挑発者", "kind": "wall", "k": "l", "ex": "trait:airguard"}, "int14": {"name": "小さな巨人", "kind": "wall", "k": "l", "ex": "trait:stopper"}, "int15": {"name": "ロングレンジ", "kind": "engine", "k": "l", "ex": "trait:b2b"}, "int16": {"name": "悪童", "kind": "striker", "k": "l", "ex": "mood"}, "bar01": {"name": "11人目のフィールダー", "kind": "keeper", "k": "l", "ex": "trait:kicker"}, "bar02": {"name": "オーバーラップ", "kind": "runner", "k": "l", "ex": "trait:wingback"}, "bar03": {"name": "ターザン", "kind": "wall", "k": "l", "ex": "captain"}, "bar04": {"name": "若き皇帝", "kind": "builder", "k": "l", "ex": "trait:builder"}, "bar05": {"name": "不死鳥", "kind": "cover", "k": "l", "ex": "trait:fakesb"}, "bar06": {"name": "影の指揮官", "kind": "anchor", "k": "l", "ex": "trait:anchor"}, "bar07": {"name": "エル・セレブロ", "kind": "maestro", "k": "l", "ex": "link"}, "bar08": {"name": "エル・イルシオニスタ", "kind": "maestro", "k": "l", "ex": "trait:regista"}, "bar09": {"name": "韋駄天", "kind": "flair", "k": "l", "ex": "trait:maker"}, "bar10": {"name": "神の子", "kind": "flair", "k": "l", "ex": "kami"}, "bar11": {"name": "エル・グアヘ", "kind": "flair", "k": "l", "ex": "trait:inside"}, "bar12": {"name": "エル・ヘフェシート", "kind": "anchor", "k": "l", "ex": "trait:watchdog"}, "bar13": {"name": "弾丸ミドル", "kind": "runner", "k": "l", "ex": "trait:wingback"}, "bar14": {"name": "黒子", "kind": "engine", "k": "l", "ex": "trait:b2b"}, "bar15": {"name": "ラ・マシアの宝石", "kind": "maestro", "k": "l", "ex": "trait:regista"}, "bar16": {"name": "ワンダーキッド", "kind": "speedster", "k": "l", "ex": "sub"}};
 
 "use strict";
 /* =========================================================================
@@ -6665,7 +6665,7 @@ for(const c of Object.values(CARDS))if(c.roles.some(r=>LR_ROLE[r]))c.roles=sided
  * 表示の差し替え層。実名パックや画像はここへ流し込む(→docs/01 §1.4)。
  * 本体には架空名だけを持ち、PACK は端末に読み込んだときだけ埋まる。
  */
-const PACK={ names:{}, teams:{}, images:{}, art:{}, story:{} };   // story … レジェンドの軌跡の台本(実際の足跡。手元のパックだけ。→docs/50)
+const PACK={ names:{}, teams:{}, images:{}, art:{}, story:{}, uniques:{} };   // uniques … 固有タグの実在の呼び名(公開版は架空。→docs/23 §23.14)   // story … レジェンドの軌跡の台本(実際の足跡。手元のパックだけ。→docs/50)
 /** レアリティのクラス名。オールタイムレジェンド(A)はレジェンド(L)の見た目に黒と金を重ねる(→docs/43) */
 const rarCls=r=>r==="A"?"L r-A":(r||"B");
 // ルーキーカード(→docs/43 B)。grow … 経験の入りの倍率 / starIs … ライジングスターのタグが付く個人能力の★
@@ -6914,7 +6914,7 @@ for(const [id,name,mem,eff,rule] of COMBO_TYPES)
 // 特別なコンビ: カードが初めから持つ仲間のタグ(m_ + カードの id)。組の全員が先発でそろうと発動(→docs/23 §23.13 D)
 if(typeof SPECIAL_COMBOS!=="undefined")for(const c of SPECIAL_COMBOS){
   COMBOS[c.id]={ id:c.id, name:c.name, n:c.ids.length, ids:c.ids, eff:c.eff, special:true };
-  for(const id of c.ids)TAGS["m_"+id]={ name:c.name, scope:"player", kind:"mate", card:true, pol:1, dur:null, combo:c.id,
+  for(const id of c.ids)TAGS[TAGS["m_"+id]?"m_"+id+"~"+c.id:"m_"+id]={ name:c.name, scope:"player", kind:"mate", card:true, pol:1, dur:null, combo:c.id,
     desc:"仲間のタグ。同じタグの仲間 "+c.ids.length+"人が全員先発すると、コンビ「"+c.name+"」("+COMBO_FX[c.eff][0]+")" };
 }
 /** コンビの上乗せ(人数と、型か特別かで) */
@@ -6933,23 +6933,22 @@ Object.assign(TUNING.tag,{
 });
 // カードが持つ固有の型(tools/unique_source.txt の「型」)
 const UNIQUE_KIND={
-  striker:  { stat:[{ st:["off","pow"], k:"l" }] },
-  speedster:{ stat:[{ st:["spd","off"], k:"l" }] },
-  magic:    { stat:[{ st:["tec","spd"], k:"l" }] },
-  flair:    { stat:[{ st:["off","tec"], k:"l" }] },
-  maestro:  { stat:[{ st:["tec"], k:"l" }], teamFx:{ motDown:"-s" } },
-  wall:     { stat:[{ st:["def","pow"], k:"l" }] },
-  keeper:   { stat:[{ st:["def","pow","tec"], k:"m" }] },
-  runner:   { stat:[{ st:["spd","sta"], k:"l" }] }
+  striker:  { st:["off","pow"] },
+  speedster:{ st:["spd","off"] },
+  magic:    { st:["tec","spd"] },
+  flair:    { st:["off","tec"] },
+  maestro:  { st:["tec"], teamFx:{ motDown:"-s" } },
+  wall:     { st:["def","pow"] },
+  keeper:   { st:["def","pow","tec"], down:true },   // 3つ効くので一段弱い
+  runner:   { st:["spd","sta"] },
+  cover:    { st:["def","spd"] },                   // ここから 2026-12-08 に足した4つ(→docs/23 §23.14)
+  builder:  { st:["def","tec"] },
+  anchor:   { st:["def","sta"] },
+  engine:   { st:["sta","off"] }
 };
 const statTxt=L=>L.map(x=>(x.st.length===6?"能力すべて":x.st.map(s=>STAT_LABEL[s]).join("・"))+" "+(x.neg?"−":"+")+TUNING.tag.stat[x.k]).join("、");
-// カードが持つ固有はタグ u_カードの id(どの任期でも初めから持つ。保存しない)
-if(typeof UNIQUE_CARDS!=="undefined")for(const id in UNIQUE_CARDS){ const u=UNIQUE_CARDS[id], K=UNIQUE_KIND[u.kind];
-  // 効き目は裏のパラメータ(ufx): カードの能力の数字は変えず、試合の中でその能力が効く強さに掛かる。上限 20 の能力にも効く(→docs/32 §32.10)
-  TAGS["u_"+id]={ name:u.name, scope:"player", kind:"unique", card:true, pol:1, dur:null, ufx:K.stat, teamFx:K.teamFx,
-    desc:"固有(このカードだけ): 試合で "+K.stat.map(x=>x.st.map(s=>STAT_LABEL[s]).join("・")).join("・")+" の力をいっそう発揮する"+(K.teamFx?"。SQUAD にいるとチームの調子が落ちにくい":"") }; }
 Object.assign(TAGS,{
-  // 条件で付く固有(チームに1人ずつ。任期の終わりでクリア)
+  // 条件で付く固有(チームに1人ずつ。任期の終わりでクリア)。神の子・イル・プリンチペ・クライベイビーは 2026-12-08 からカードの固有に移し、条件では付かない(前の保存に残るぶんのため残す。→docs/23 §23.14)
   kami:    { name:"神の子",           scope:"player", kind:"unique", pol:1, dur:null, stat:[{ st:ALL6, k:"m" },{ when:"final", st:ALL6, k:"s" }], desc:"固有: 20歳以下で能力の合計がチームの頂点。能力すべて +2、決勝ではさらに +1" },
   prince:  { name:"イル・プリンチペ", scope:"player", kind:"unique", pol:1, dur:null, stat:[{ st:["tec","off"], k:"l" }], teamFx:{ motDown:"-s" }, desc:"固有: 長く出続ける TEC 最上位の攻撃の選手。TEC・OFE +3、チームの調子が落ちにくい" },
   crybaby: { name:"クライベイビー",   scope:"player", kind:"unique", pol:1, dur:null, stat:[{ when:"hot", st:ALL6, k:"l" },{ when:"cold", st:ALL6, k:"s", neg:true }], desc:"固有: 気分屋のスター。絶好調のとき能力すべて +3、不調以下では −1" },
@@ -6969,6 +6968,35 @@ Object.assign(TAGS,{
   trouble: { name:"問題児",           scope:"player", kind:"fame", pol:0, bad:true, dur:null, desc:"スポンサーが嫌がる。SQUAD にいると、スポンサー収入 ×0.85(何人でも掛け算)" },
   birthday:{ name:"誕生日",           scope:"player", kind:"gen", pol:1,  dur:1, onAdd:"mot4", fx:{ motLock:"on" }, desc:"仲間に祝ってもらった。次の試合は絶好調" }
 });
+// カードが持つ固有はタグ u_カードの id(どの任期でも初めから持つ。保存しない。→docs/23 §23.4・§23.14)
+// 効き目は裏のパラメータ(ufx): カードの能力の数字は変えず、試合の中でその能力が効く強さに掛かる。上限 20 の能力にも効く(→docs/32 §32.10)
+// 強さ k は WC が中(m)、LE・ATLE が大(l)。ATLE は持ち味(ex)を1つ。持ち味はどれも試合中に効く
+const UQ_DOWN={ l:"m", m:"s", s:"s" };
+const UQ_EX={
+  captain:{ teamFx:{ motDown:"-s" }, txt:"主将: SQUAD にいるとチームの調子が落ちにくい" },
+  final:  { ustat:[{ when:"final", st:ALL6, k:"m" }], txt:"大舞台: 決勝で能力すべて +2" },
+  mood:   { ustat:[{ when:"hot", st:ALL6, k:"l" },{ when:"cold", st:ALL6, k:"s", neg:true }], txt:"気分屋: 絶好調で能力すべて +3、不調以下で −1" },
+  sub:    { ustat:[{ when:"sub", st:ALL6, k:"m" }], txt:"切り札: 途中から出ると能力すべて +2" },
+  link:   { linkUp:true, txt:"つなぎ役: 試合中、この選手が関わる連携は1段上として効く" },
+  // 条件で付いていた固有の効き目を引き継ぐ
+  kami:   { ustat:[{ st:ALL6, k:"m" },{ when:"final", st:ALL6, k:"s" }], txt:"能力すべて +2、決勝ではさらに +1" },
+  prince: { ustat:[{ st:["tec","off"], k:"l" }], teamFx:{ motDown:"-s" }, txt:"TEC・OFE +3、チームの調子が落ちにくい" },
+  crybaby:{ ustat:[{ when:"hot", st:ALL6, k:"l" },{ when:"cold", st:ALL6, k:"s", neg:true }], txt:"絶好調のとき能力すべて +3、不調以下では −1" }
+};
+if(typeof UNIQUE_CARDS!=="undefined")for(const id in UNIQUE_CARDS){
+  const u=UNIQUE_CARDS[id], K=UNIQUE_KIND[u.kind], k=K.down?UQ_DOWN[u.k||"l"]:u.k||"l", ufx=[{ st:K.st, k }];
+  const ex=u.ex||"", tr=ex.startsWith("trait:")?ex.slice(6):null, X=tr?null:UQ_EX[ex]||null, T=tr&&TAGS["t_"+tr];
+  const teamFx=Object.assign({},K.teamFx||{},X&&X.teamFx||{});
+  TAGS["u_"+id]={ name:u.name, scope:"player", kind:"unique", card:true, pol:1, dur:null, ufx, teamFx:Object.keys(teamFx).length?teamFx:undefined,
+    ustat:X&&X.ustat||null, linkUp:!!(X&&X.linkUp), traitUp:T?tr:null,
+    desc:"固有(このカードだけ): 試合で "+K.st.map(s=>STAT_LABEL[s]).join("・")+" の力を"+(k==="l"?"大きく":k==="m"?"いっそう":"少し")+"発揮する"+
+      (K.teamFx?"。SQUAD にいるとチームの調子が落ちにくい":"")+(X?"。"+X.txt:"")+(T?"。特性の上位互換:「"+T.name+"」がいつも効き、上乗せが一段大きい":"") };
+}
+/** 実名パックの呼び名(PACK.uniques)を固有タグの名前に。無ければ公開版の名前に戻す(→docs/23 §23.14) */
+function uniqNames(){
+  if(typeof UNIQUE_CARDS==="undefined")return;
+  for(const id in UNIQUE_CARDS){ const T=TAGS["u_"+id]; if(!T)continue; if(T.name0==null)T.name0=T.name; T.name=(PACK.uniques&&PACK.uniques[id])||T.name0; }
+}
 /*
  * ランダムに起きる出来事(→docs/23 §23.2 の 2)。秘書が知らせ、2択で答える。p: 選手の出来事なら {n} に名前
  *   ch: [ 答え, 結果 ]。結果: team:タグ / player:タグ / bet:[率, 当たり, 外れ](選手のタグ)/ fat:疲労の増減
@@ -7829,8 +7857,9 @@ const chS=(p,ch)=>{ let v=1; for(const e of p.fx.chs)if(e.ids.includes(ch.id))v*
 const defK=(p,kind)=>{ let v=1; for(const e of p.fx.defs)if(e.on===kind)v*=e.k; return v; };
 
 function linkLv(T,a,b){
-  for(const l of T.links)if((l[0]===a&&l[1]===b)||(l[0]===b&&l[1]===a))return l[2];
-  return 0;
+  let lv=0; for(const l of T.links)if((l[0]===a&&l[1]===b)||(l[0]===b&&l[1]===a)){ lv=l[2]; break; }
+  if(T.lkUp&&(T.lkUp.has(a)||T.lkUp.has(b)))lv=Math.min(3,lv+1);   // つなぎ役: 関わる連携は1段上(線がなくても段1。→docs/23 §23.14)
+  return lv;
 }
 /** 戦力の6軸に使う能力(レーダーの表示用。ランクには使わない) */
 const AXIS_STAT={ O:c=>c.off, D:c=>c.def, R:c=>c.tec, S:c=>c.spd, P:c=>c.pow,
@@ -7882,6 +7911,7 @@ function refreshFx(M,min){
   for(const T of teams){
     const on=new Set(T.players.map(p=>p.id));
     T.linkSum=T.links.reduce((s,l)=>s+(on.has(l[0])&&on.has(l[1])?l[2]:0),0);
+    T.lkUp=new Set(T.players.filter(p=>p.c.linkUp).map(p=>p.id));
     const kp=T.players.find(p=>p.kp)||null, st=kp?styleOfCard(kp.c):null;
     if(!kp)T.kp=null;
     T.style=st?(kp.c.kp&&STYLES[kp.c.kp]?kp.c.kp:SKILLS[kp.c.skill].style):null;   // KP の型はカードの kp(なければスキルから。→docs/32)
@@ -11952,7 +11982,8 @@ function playerTagsView(S,id){
   const cb=activeCombos(S).filter(c=>c.ids.includes(id)&&COMBOS[c.id]).map(c=>({ id:"cb:"+c.id, name:COMBOS[c.id].name, pol:1, combo:true,
     desc:c.ids.map(x=>nameOf(CARDS[x])).join("・")+" の"+comboDesc(COMBOS[c.id]), left:"" }));
   const U=TAGS["u_"+id], uq=U?[{ id:"u_"+id, name:U.name, pol:1, unique:true, desc:U.desc, left:"" }]:[];
-  const Mt=TAGS["m_"+id]; if(Mt)uq.push({ id:"m_"+id, name:Mt.name, pol:1, mate:true, desc:Mt.desc, left:"" });   // 仲間のタグ(→docs/23 §23.13 D)
+  for(const c of Object.values(COMBOS))if(c.special&&c.ids.includes(id)){ const k=TAGS["m_"+id]&&TAGS["m_"+id].combo===c.id?"m_"+id:"m_"+id+"~"+c.id, Mt=TAGS[k];
+    if(Mt)uq.push({ id:k, name:Mt.name, pol:1, mate:true, desc:Mt.desc, left:"" }); }   // 仲間のタグ(→docs/23 §23.13 D)
   // 覚醒の兆しはタグにしない。5つめの★の点滅で見せる(どちらの兆しか分かるように。→docs/14 §14.202)
   return uq.concat(cb,(g.tags||[]).filter(t=>TAGS[t.id]).map(t=>({ id:t.id, name:TAGS[t.id].name, pol:TAGS[t.id].pol, unique:TAGS[t.id].kind==="unique", desc:TAGS[t.id].desc, left:t.n!=null?t.n+"試合":"", fame:TAGS[t.id].kind==="fame", bad:!!TAGS[t.id].bad })));
 }
@@ -12179,22 +12210,29 @@ function applyTagStats(def,tagIds,S,fx,combos){
     const put=x=>{ for(const k of x.st)add[k]=(add[k]||0)+(x.neg?-1:1)*T.stat[x.k]; };
     // カードが持つ固有(どの任期でも・相手のときも)は裏のパラメータ: 能力の数字は変えず、試合の中の効きに掛ける(→docs/32 §32.10)
     const U=TAGS["u_"+c.id], ufx={}; if(U&&U.ufx)for(const x of U.ufx)for(const k of x.st)ufx[k]=(ufx[k]||1)+T.stat[x.k]*T.uniqK;
+    const when=x=>!(x.when==="start"&&!start)&&!(x.when==="sub"&&start)&&!(x.when==="final"&&!fin)&&!(x.when==="hot"&&c.gm!==4)&&!(x.when==="cold"&&!(c.gm<=2));
+    // 固有の持ち味(ATLE。→docs/23 §23.14): 能力の上乗せ(決勝・途中出場・好不調)と、特性の上位互換(型の特性がいつも効き、上乗せが一段大きい)
+    if(U&&U.ustat)for(const x of U.ustat)if(when(x))put(x);
+    const TU=U&&U.traitUp?TAGS["t_"+U.traitUp]:null, tuOn=!!(TU&&start&&role&&TU.pos.includes(role));
+    if(tuOn)for(const x of TU.stat)put(Object.assign({},x,{ k:x.k==="s"?"m":"l" }));
     for(const t of team)for(const x of t.stat)if(hit(x.who,c.pos))put(x);
     if(S)for(const tg of pTags(S,c.id)){ const P=TAGS[tg.id]; if(!P||!P.stat)continue;
       if(P.kind==="trait"&&!(start&&role&&P.pos.includes(role)))continue;
+      if(tuOn&&P===TU)continue;   // 上位互換が効いているときは、同じ特性を二重に足さない
       if(P.capX)cap=T.statCapX;
-      for(const x of P.stat){ if(x.when==="start"&&!start)continue; if(x.when==="sub"&&start)continue; if(x.when==="final"&&!fin)continue;
-        if(x.when==="hot"&&c.gm!==4)continue; if(x.when==="cold"&&!(c.gm<=2))continue; put(x); } }
+      for(const x of P.stat)if(when(x))put(x); }
     // 野心家: 決勝と格上の相手で能力すべて +(→docs/40)
     if(S&&start){ const pf=TUNING.pers.fx[persIdOf(c.id)]; if(pf&&pf.big&&(fin||(fx&&fx.opp&&TEAMS[fx.opp]&&tierOf(fx.opp)>=S.grade+2)))put({ st:ALL6, k:pf.big }); }
     // 効いている特性の印(試合の処理と映像が、特性に合った動きをする。→docs/30)
-    const tr=S&&start&&role?pTags(S,c.id).map(tg=>TAGS[tg.id]).find(P=>P&&P.kind==="trait"&&P.pos.includes(role)):null;
+    const tr=tuOn?TU:S&&start&&role?pTags(S,c.id).map(tg=>TAGS[tg.id]).find(P=>P&&P.kind==="trait"&&P.pos.includes(role)):null;
     const cb=start&&cmb[c.id]||null;
-    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length&&!cb)return c;
+    const lk=!!(U&&U.linkUp);
+    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length&&!cb&&!lk)return c;
     const o=Object.assign({},c); for(const k in add)o[k]=clamp(o[k]+Math.max(-cap,Math.min(cap,add[k])),1,STAT_MAX);
     if(Object.keys(ufx).length)o.ufx=ufx;
     if(tr)o.trait=Object.keys(TAGS).find(k=>TAGS[k]===tr).slice(2);
     if(cb)o.cmb=cb;
+    if(lk)o.linkUp=true;   // つなぎ役(試合の linkLv で1段上に。→docs/23 §23.14)
     return o; };
   def.xi.forEach((s,i)=>{ s.card=boost(s.card,true,i===0?"GK":posAt(s.h,s.x)); });
   def.bench=def.bench.map(c=>boost(c,false,null));
@@ -12263,14 +12301,8 @@ function uniqueCheck(S,out){
   const U=TUNING.tag.unique, sq=S.sq.filter(id=>S.g.pl[id]), got=S.g.uq||(S.g.uq={});
   const has=id=>cardUnique(id)||pTags(S,id).some(t=>TAGS[t.id].kind==="unique");
   const give=(tid,id)=>{ if(got[tid]||!id||has(id))return; got[tid]=id; addPlayerTag(S,id,tid,out); };
-  const gc=id=>growCard(S,CARDS[id]), tot=id=>{ const c=gc(id); return STATS.reduce((a,k)=>a+c[k],0); };
-  const app=id=>pCnt(S.g.pl[id]).app;
-  const top=sq.slice().sort((a,b)=>tot(b)-tot(a))[0];
-  if(top&&CARDS[top].age<=U.kamiAge&&app(top)>=U.kamiApp)give("kami",top);
-  const atk=sq.filter(id=>CARDS[id].pos==="FW"||CARDS[id].pos==="MF").sort((a,b)=>gc(b).tec-gc(a).tec)[0];
-  if(atk&&app(atk)>=U.princeApp)give("prince",atk);
-  for(const id of sq){ const c=pCnt(S.g.pl[id]);
-    if((c.bad||0)>=U.crybadN&&/^[KL]$/.test(CARDS[id].rar||""))give("crybaby",id);
+  // 神の子・イル・プリンチペ・クライベイビーは 2026-12-08 からカードの固有(→docs/23 §23.14)。条件で付くのは下部組織の至宝だけ
+  for(const id of sq){
     if(CARDS[id].age<=U.academyAge&&S.g.pl[id].is>=5)give("academy",id); }
 }
 /* ---- 自動で付くチームのタグ・出来事(→docs/23 §23.2) ---- */
@@ -18613,8 +18645,8 @@ function checkPack(d){
 }
 /** パックを足し合わせる(後ろのものが上書き)。名前・クラブ・生年月日・絵をセットで持つ(→docs/42 §42.3) */
 function mergePack(a,b){
-  const o={ names:Object.assign({},a&&a.names), teams:Object.assign({},a&&a.teams), births:Object.assign({},a&&a.births), art:Object.assign({},a&&a.art) };
-  if(b){ Object.assign(o.names,b.names||{}); Object.assign(o.teams,b.teams||{}); Object.assign(o.births,b.births||{});
+  const o={ names:Object.assign({},a&&a.names), teams:Object.assign({},a&&a.teams), births:Object.assign({},a&&a.births), art:Object.assign({},a&&a.art), story:Object.assign({},a&&a.story), uniques:Object.assign({},a&&a.uniques) };
+  if(b){ Object.assign(o.names,b.names||{}); Object.assign(o.teams,b.teams||{}); Object.assign(o.births,b.births||{}); Object.assign(o.story,b.story||{}); Object.assign(o.uniques,b.uniques||{});
     for(const id in b.art||{})o.art[id]=Object.assign({},o.art[id],b.art[id]); }
   return o;
 }
@@ -18639,7 +18671,11 @@ function applyPack(d){
   for(const k of Object.keys(PACK.teams))delete PACK.teams[k];
   for(const k of Object.keys(PACK.art))delete PACK.art[k];
   for(const k of Object.keys(PACK.story||{}))delete PACK.story[k];
-  if(!d)return 0;
+  for(const k of Object.keys(PACK.uniques||{}))delete PACK.uniques[k];
+  if(!d){ uniqNames(); return 0; }
+  // 固有タグの実在の呼び名(→docs/23 §23.14)。文字だけ受け取る
+  for(const id in d.uniques||{})if(CARDS[id]&&TAGS["u_"+id]&&typeof d.uniques[id]==="string")PACK.uniques[id]=d.uniques[id].slice(0,30);
+  uniqNames();
   // レジェンドの軌跡の台本(→docs/50)。STEP ごとの文字だけ受け取る
   for(const id in d.story||{}){ const v=d.story[id]; if(!CARDS[id]||!v||!Array.isArray(v.steps))continue;
     PACK.story[id]={ invite:String(v.invite||"").slice(0,200), again:String(v.again||"").slice(0,200),
@@ -22071,7 +22107,15 @@ const CALLS={
     "インベイダー":   [["recv","インベイダーが侵入！ {b}がゴール前で受ける"]],
     "メトロノーム":   [["pass","メトロノームが時を刻む。{m}が乱れぬリズムで回す"]],
     "マジシャン":     [["carry pass","マジシャンの魔法。{a}が狭い隙間をすり抜けて{b}へ"]],
-    "ショットガン":   [["goal","ショットガンが火を噴いた！ {a}の一撃"]]
+    "ショットガン":   [["goal","ショットガンが火を噴いた！ {a}の一撃"]],
+    "最終防壁":       [["block","最終防壁！ {a}が身を投げ出してシュートを止める"]],
+    "黄金の守備ライン":[["offside","黄金の守備ライン。{m}がそろってラインを上げ、{b}をオフサイドに"]],
+    "黄金のカルテット":[["pass win","黄金のカルテットが中盤を支配。{m}が奪って、つないで、崩す"]],
+    "流星の矢":       [["deep goal","流星の矢！ {a}の一本に{b}が抜け出した"]],
+    "流動する至宝":   [["recv goal","流動する至宝。{m}が入れ替わりながらゴール前へ"]],
+    "シルク＆スティール":[["win clear","シルク＆スティール。{m}の絹と鋼が前を閉ざす"]],
+    "要塞":           [["cut block","要塞は落ちない。{a}が門を閉じる"]],
+    "ティキタカ":     [["pass","ティキタカ！ {m}が細かくつないで相手を走らせる"]]
   },
   skill:{
     hunter:   [["goal","{a}が冷静に流し込む。点を取る男だ"]],

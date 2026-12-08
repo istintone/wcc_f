@@ -972,6 +972,30 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
     check("カードが持つ固有: 初めから効く(能力の数字は変えず、試合の中の効きに掛かる)",c.tec===base.tec&&c.ufx&&c.ufx.tec>1&&E.playerTagsView(S,"mcb01").some(t=>t.unique),"TEC "+c.tec+" × "+(c.ufx&&c.ufx.tec)); }
   { const S=E.newCareer(3), od=E.oppDefOf(S,{ opp:"MCB", kind:"cup" }), h=od.xi.find(s=>s.card.id==="mcb01");
     check("相手のカードの固有も効く(上限 20 の能力にも)",!!h&&h.card.ufx&&h.card.ufx.def>1&&h.card.def>=20,"DEF "+(h&&h.card.def)+" × "+(h&&h.card.ufx&&h.card.ufx.def)); }
+  // 固有を WC・LE・ATLE の全員に(→docs/23 §23.14)
+  { const all=Object.values(E.CARDS).filter(c=>/^[KLA]$/.test(c.rar)), miss=all.filter(c=>!E.TAGS["u_"+c.id]&&!E.TAGS["m_"+c.id]).map(c=>c.id);
+    const bad=all.filter(c=>{ const U=E.TAGS["u_"+c.id]; return U&&U.ufx[0].k!==(c.rar==="K"?(U.ufx[0].st.length===3?"s":"m"):(U.ufx[0].st.length===3?"m":"l")); }).map(c=>c.id);
+    const nm={}, dup=[]; for(const k in E.TAGS){ const n=E.TAGS[k].name; if(/^m_/.test(k))continue; if(nm[n]&&!(/^(kami|prince|crybaby)$/.test(nm[n])||/^(kami|prince|crybaby)$/.test(k)))dup.push(n); nm[n]=k; }
+    check("WC・LE・ATLE の全員が固有(か特別なコンビ)を持つ。強さは WC 中・LE と ATLE 大",!miss.length&&!bad.length,"なし "+miss.join(",")+" / 強さ違い "+bad.join(","));
+    check("固有の名前はほかのタグと重ならない",!dup.length,dup.join(",")); }
+  { const A=Object.values(E.CARDS).filter(c=>c.rar==="A"), ex=A.filter(c=>{ const U=E.TAGS["u_"+c.id]; return U&&(U.traitUp||U.ustat||U.linkUp||(U.teamFx&&U.teamFx.motDown)); });
+    check("ATLE は持ち味を1つ持つ(特性の上位互換・主将・大舞台・気分屋・切り札・つなぎ役)",ex.length===A.filter(c=>E.TAGS["u_"+c.id]).length,ex.length+"/"+A.filter(c=>E.TAGS["u_"+c.id]).length); }
+  { const id="rma09", U=E.TAGS["u_"+id], T=E.TAGS["t_"+U.traitUp];
+    let at=null; for(let h=0.3;h<=0.95&&!at;h+=0.05)for(let x=20;x<=80&&!at;x+=5)if(T.pos.includes(E.posAt(h,x)))at=[h,x];
+    const st=E.CARDS[id], k0=T.stat[0].st.find(k=>st[k]<=17)||T.stat[0].st[0];
+    const d=E.applyTagStats({ xi:[{ card:E.CARDS.mcb01, h:0, x:50 },{ card:st, h:at[0], x:at[1] }], bench:[] },[],null,{ kind:"friendly" }), c=d.xi[1].card, up=c[k0]-st[k0];
+    const d2=E.applyTagStats({ xi:[{ card:E.CARDS.mcb01, h:0, x:50 },{ card:st, h:0.05, x:50 }], bench:[] },[],null,{ kind:"friendly" });
+    check("特性の上位互換: 型の特性がいつも効き、上乗せが一段大きい(相手のときも。ほかのポジションでは効かない)",c.trait===U.traitUp&&up===Math.min(E.TUNING.tag.stat[T.stat[0].k==="s"?"m":"l"],20-st[k0])&&!d2.xi[1].card.trait,
+      U.name+" "+T.name+" "+E.posAt(at[0],at[1])+" "+k0+" +"+up); }
+  { const T={ links:[["a","b",1]], lkUp:new Set(["a"]) };
+    check("つなぎ役: 関わる連携は1段上(線がなくても段1。最大3)",E.linkLv(T,"a","b")===2&&E.linkLv(T,"a","c")===1&&E.linkLv(T,"b","c")===0&&E.linkLv({ links:[["a","b",3]], lkUp:new Set(["a"]) },"a","b")===3); }
+  { const S=E.newCareer(10); S.g.pl.acm09=S.g.pl.acm09||{ tags:[] }; const v=E.playerTagsView(S,"acm09").filter(t=>t.mate).map(t=>t.name);
+    check("1人が2つの特別なコンビの仲間のタグを持てる",v.length===2,v.join("・")); }
+  { const id=Object.keys(E.UNIQUE_CARDS)[0], n0=E.TAGS["u_"+id].name; E.PACK.uniques[id]="テストの呼び名"; E.uniqNames(); const n1=E.TAGS["u_"+id].name;
+    delete E.PACK.uniques[id]; E.uniqNames();
+    check("実名パックの呼び名が固有の名前になる(無ければ公開版の名前)",n1==="テストの呼び名"&&E.TAGS["u_"+id].name===n0,n0+" → "+n1); }
+  { const S=E.newCareer(11), o=[]; for(const id of S.sq)if(S.g.pl[id])S.g.pl[id].c=Object.assign(S.g.pl[id].c||{},{ app:99, bad:9 }); E.uniqueCheck(S,o);
+    check("神の子・イル・プリンチペ・クライベイビーは条件では付かない(カードの固有に移した)",!S.sq.some(id=>(S.g.pl[id]&&S.g.pl[id].tags||[]).some(t=>/^(kami|prince|crybaby)$/.test(t.id)))); }
   { const S=E.newCareer(5), o=[]; const y=S.sq.find(id=>E.CARDS[id].age<=21)||S.sq[3]; S.g.pl[y].is=5;
     E.uniqueCheck(S,o); const yes=E.CARDS[y].age<=21;
     check("条件で付く固有: 21歳以下で覚醒すると「下部組織の至宝」(チームに1人)",!yes||(S.g.pl[y].tags||[]).some(t=>t.id==="academy"),yes?E.CARDS[y].age+"歳":"若手なし"); }

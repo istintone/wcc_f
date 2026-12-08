@@ -25,6 +25,7 @@ const { TAGS, COMBOS, COMBO_FX, CARDS, TUNING } = E;
 // ---- 実名(あれば) ----
 let REAL = { names: {}, teams: {} };
 try { REAL = JSON.parse(fs.readFileSync(path.join(ROOT, "packs", "real.local.json"), "utf8")); } catch (e) { /* 無ければ偽名 */ }
+for (const id in REAL.uniques || {}) if (TAGS["u_" + id]) TAGS["u_" + id].name = REAL.uniques[id];   // 固有の実在の呼び名(→docs/23 §23.14)
 const cardName = id => (REAL.names && REAL.names[id]) || (CARDS[id] && CARDS[id].name) || id;
 const clubOf = id => { const c = CARDS[id]; if (!c) return ""; return (REAL.teams && REAL.teams[c.team] && REAL.teams[c.team].name) || c.club || ""; };
 

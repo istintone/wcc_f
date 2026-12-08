@@ -1221,7 +1221,8 @@ function playerTagsView(S,id){
   const cb=activeCombos(S).filter(c=>c.ids.includes(id)&&COMBOS[c.id]).map(c=>({ id:"cb:"+c.id, name:COMBOS[c.id].name, pol:1, combo:true,
     desc:c.ids.map(x=>nameOf(CARDS[x])).join("・")+" の"+comboDesc(COMBOS[c.id]), left:"" }));
   const U=TAGS["u_"+id], uq=U?[{ id:"u_"+id, name:U.name, pol:1, unique:true, desc:U.desc, left:"" }]:[];
-  const Mt=TAGS["m_"+id]; if(Mt)uq.push({ id:"m_"+id, name:Mt.name, pol:1, mate:true, desc:Mt.desc, left:"" });   // 仲間のタグ(→docs/23 §23.13 D)
+  for(const c of Object.values(COMBOS))if(c.special&&c.ids.includes(id)){ const k=TAGS["m_"+id]&&TAGS["m_"+id].combo===c.id?"m_"+id:"m_"+id+"~"+c.id, Mt=TAGS[k];
+    if(Mt)uq.push({ id:k, name:Mt.name, pol:1, mate:true, desc:Mt.desc, left:"" }); }   // 仲間のタグ(→docs/23 §23.13 D)
   // 覚醒の兆しはタグにしない。5つめの★の点滅で見せる(どちらの兆しか分かるように。→docs/14 §14.202)
   return uq.concat(cb,(g.tags||[]).filter(t=>TAGS[t.id]).map(t=>({ id:t.id, name:TAGS[t.id].name, pol:TAGS[t.id].pol, unique:TAGS[t.id].kind==="unique", desc:TAGS[t.id].desc, left:t.n!=null?t.n+"試合":"", fame:TAGS[t.id].kind==="fame", bad:!!TAGS[t.id].bad })));
 }
@@ -1448,22 +1449,29 @@ function applyTagStats(def,tagIds,S,fx,combos){
     const put=x=>{ for(const k of x.st)add[k]=(add[k]||0)+(x.neg?-1:1)*T.stat[x.k]; };
     // カードが持つ固有(どの任期でも・相手のときも)は裏のパラメータ: 能力の数字は変えず、試合の中の効きに掛ける(→docs/32 §32.10)
     const U=TAGS["u_"+c.id], ufx={}; if(U&&U.ufx)for(const x of U.ufx)for(const k of x.st)ufx[k]=(ufx[k]||1)+T.stat[x.k]*T.uniqK;
+    const when=x=>!(x.when==="start"&&!start)&&!(x.when==="sub"&&start)&&!(x.when==="final"&&!fin)&&!(x.when==="hot"&&c.gm!==4)&&!(x.when==="cold"&&!(c.gm<=2));
+    // 固有の持ち味(ATLE。→docs/23 §23.14): 能力の上乗せ(決勝・途中出場・好不調)と、特性の上位互換(型の特性がいつも効き、上乗せが一段大きい)
+    if(U&&U.ustat)for(const x of U.ustat)if(when(x))put(x);
+    const TU=U&&U.traitUp?TAGS["t_"+U.traitUp]:null, tuOn=!!(TU&&start&&role&&TU.pos.includes(role));
+    if(tuOn)for(const x of TU.stat)put(Object.assign({},x,{ k:x.k==="s"?"m":"l" }));
     for(const t of team)for(const x of t.stat)if(hit(x.who,c.pos))put(x);
     if(S)for(const tg of pTags(S,c.id)){ const P=TAGS[tg.id]; if(!P||!P.stat)continue;
       if(P.kind==="trait"&&!(start&&role&&P.pos.includes(role)))continue;
+      if(tuOn&&P===TU)continue;   // 上位互換が効いているときは、同じ特性を二重に足さない
       if(P.capX)cap=T.statCapX;
-      for(const x of P.stat){ if(x.when==="start"&&!start)continue; if(x.when==="sub"&&start)continue; if(x.when==="final"&&!fin)continue;
-        if(x.when==="hot"&&c.gm!==4)continue; if(x.when==="cold"&&!(c.gm<=2))continue; put(x); } }
+      for(const x of P.stat)if(when(x))put(x); }
     // 野心家: 決勝と格上の相手で能力すべて +(→docs/40)
     if(S&&start){ const pf=TUNING.pers.fx[persIdOf(c.id)]; if(pf&&pf.big&&(fin||(fx&&fx.opp&&TEAMS[fx.opp]&&tierOf(fx.opp)>=S.grade+2)))put({ st:ALL6, k:pf.big }); }
     // 効いている特性の印(試合の処理と映像が、特性に合った動きをする。→docs/30)
-    const tr=S&&start&&role?pTags(S,c.id).map(tg=>TAGS[tg.id]).find(P=>P&&P.kind==="trait"&&P.pos.includes(role)):null;
+    const tr=tuOn?TU:S&&start&&role?pTags(S,c.id).map(tg=>TAGS[tg.id]).find(P=>P&&P.kind==="trait"&&P.pos.includes(role)):null;
     const cb=start&&cmb[c.id]||null;
-    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length&&!cb)return c;
+    const lk=!!(U&&U.linkUp);
+    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length&&!cb&&!lk)return c;
     const o=Object.assign({},c); for(const k in add)o[k]=clamp(o[k]+Math.max(-cap,Math.min(cap,add[k])),1,STAT_MAX);
     if(Object.keys(ufx).length)o.ufx=ufx;
     if(tr)o.trait=Object.keys(TAGS).find(k=>TAGS[k]===tr).slice(2);
     if(cb)o.cmb=cb;
+    if(lk)o.linkUp=true;   // つなぎ役(試合の linkLv で1段上に。→docs/23 §23.14)
     return o; };
   def.xi.forEach((s,i)=>{ s.card=boost(s.card,true,i===0?"GK":posAt(s.h,s.x)); });
   def.bench=def.bench.map(c=>boost(c,false,null));
@@ -1532,14 +1540,8 @@ function uniqueCheck(S,out){
   const U=TUNING.tag.unique, sq=S.sq.filter(id=>S.g.pl[id]), got=S.g.uq||(S.g.uq={});
   const has=id=>cardUnique(id)||pTags(S,id).some(t=>TAGS[t.id].kind==="unique");
   const give=(tid,id)=>{ if(got[tid]||!id||has(id))return; got[tid]=id; addPlayerTag(S,id,tid,out); };
-  const gc=id=>growCard(S,CARDS[id]), tot=id=>{ const c=gc(id); return STATS.reduce((a,k)=>a+c[k],0); };
-  const app=id=>pCnt(S.g.pl[id]).app;
-  const top=sq.slice().sort((a,b)=>tot(b)-tot(a))[0];
-  if(top&&CARDS[top].age<=U.kamiAge&&app(top)>=U.kamiApp)give("kami",top);
-  const atk=sq.filter(id=>CARDS[id].pos==="FW"||CARDS[id].pos==="MF").sort((a,b)=>gc(b).tec-gc(a).tec)[0];
-  if(atk&&app(atk)>=U.princeApp)give("prince",atk);
-  for(const id of sq){ const c=pCnt(S.g.pl[id]);
-    if((c.bad||0)>=U.crybadN&&/^[KL]$/.test(CARDS[id].rar||""))give("crybaby",id);
+  // 神の子・イル・プリンチペ・クライベイビーは 2026-12-08 からカードの固有(→docs/23 §23.14)。条件で付くのは下部組織の至宝だけ
+  for(const id of sq){
     if(CARDS[id].age<=U.academyAge&&S.g.pl[id].is>=5)give("academy",id); }
 }
 /* ---- 自動で付くチームのタグ・出来事(→docs/23 §23.2) ---- */
