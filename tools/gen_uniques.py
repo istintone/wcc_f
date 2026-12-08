@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).parent.parent
 SRC = ROOT / "tools" / "unique_source.txt"
 OUT = ROOT / "src" / "js" / "uniques.js"
 KINDS = {"striker", "speedster", "magic", "flair", "maestro", "wall", "keeper", "runner", "cover", "builder", "anchor", "engine"}
-POWS = {"m", "l", "xl"}
+POWS = {"m", "l"}
 EXTRAS = {"", "captain", "final", "mood", "sub", "link", "kami", "crybaby", "prince"}   # と trait:特性の id
 
 

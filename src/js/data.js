@@ -968,7 +968,7 @@ const SP_FAC_TAG={ indExp:"facTrain", indSec:"facTrain", loungeOk:"facLounge", l
  * クラブの称号: 黄金期(金色が3つ)に届いたとき、金色の3軸の組み合わせで付く。いつでも効く
  * 能力の上乗せ: stat:[{ who:"all"|"DF"|"MF"|"FW"|"FM"(FW と MF)|"DM"(DF と MF), st:[能力], k:"s"|"m"|"l" }]。量は TUNING.tag.stat、1つの能力の合計は statCap まで */
 Object.assign(TUNING.tag,{
-  stat:{ s:1, m:2, l:3, xl:4 },           // xl … 固有の特大(ATLE のrma・mun・ars。→docs/23 §23.14)
+  stat:{ s:1, m:2, l:3 },
   statCap:3,
   uniqK:0.05,                             // 固有の裏のパラメータ: stat の量 1 につき、試合の中の能力の効きを +5%(l = 3 で +15%。→docs/32 §32.10)
   nation:{ from:5, step:0.03, max:0.30, winK:1.5 }   // その国の11人で戦った試合が from 試合目から判定。率 = step ×(試合数 − from + 1)、上限 max、勝てば ×winK
@@ -1221,7 +1221,7 @@ Object.assign(TAGS,{
 // カードが持つ固有はタグ u_カードの id(どの任期でも初めから持つ。保存しない。→docs/23 §23.4・§23.14)
 // 効き目は裏のパラメータ(ufx): カードの能力の数字は変えず、試合の中でその能力が効く強さに掛かる。上限 20 の能力にも効く(→docs/32 §32.10)
 // 強さ k は WC が中(m)、LE・ATLE が大(l)。ATLE は持ち味(ex)を1つ。持ち味はどれも試合中に効く
-const UQ_DOWN={ xl:"l", l:"m", m:"s", s:"s" };
+const UQ_DOWN={ l:"m", m:"s", s:"s" };
 const UQ_EX={
   captain:{ teamFx:{ motDown:"-s" }, txt:"主将: SQUAD にいるとチームの調子が落ちにくい" },
   final:  { ustat:[{ when:"final", st:ALL6, k:"m" }], txt:"大舞台: 決勝で能力すべて +2" },
@@ -1239,7 +1239,7 @@ if(typeof UNIQUE_CARDS!=="undefined")for(const id in UNIQUE_CARDS){
   const teamFx=Object.assign({},K.teamFx||{},X&&X.teamFx||{});
   TAGS["u_"+id]={ name:u.name, scope:"player", kind:"unique", card:true, pol:1, dur:null, ufx, teamFx:Object.keys(teamFx).length?teamFx:undefined,
     ustat:X&&X.ustat||null, linkUp:!!(X&&X.linkUp), traitUp:T?tr:null,
-    desc:"固有(このカードだけ): 試合で "+K.st.map(s=>STAT_LABEL[s]).join("・")+" の力を"+(k==="xl"?"とても大きく":k==="l"?"大きく":k==="m"?"いっそう":"少し")+"発揮する"+
+    desc:"固有(このカードだけ): 試合で "+K.st.map(s=>STAT_LABEL[s]).join("・")+" の力を"+(k==="l"?"大きく":k==="m"?"いっそう":"少し")+"発揮する"+
       (K.teamFx?"。SQUAD にいるとチームの調子が落ちにくい":"")+(X?"。"+X.txt:"")+(T?"。特性の上位互換:「"+T.name+"」がいつも効き、上乗せが一段大きい":"") };
 }
 /** 実名パックの呼び名(PACK.uniques)を固有タグの名前に。無ければ公開版の名前に戻す(→docs/23 §23.14) */

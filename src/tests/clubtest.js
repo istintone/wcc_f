@@ -974,9 +974,9 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
     check("相手のカードの固有も効く(上限 20 の能力にも)",!!h&&h.card.ufx&&h.card.ufx.def>1&&h.card.def>=20,"DEF "+(h&&h.card.def)+" × "+(h&&h.card.ufx&&h.card.ufx.def)); }
   // 固有を WC・LE・ATLE の全員に(→docs/23 §23.14)
   { const all=Object.values(E.CARDS).filter(c=>/^[KLA]$/.test(c.rar)), miss=all.filter(c=>!E.TAGS["u_"+c.id]&&!E.TAGS["m_"+c.id]).map(c=>c.id);
-    const bad=all.filter(c=>{ const U=E.TAGS["u_"+c.id]; const big=c.rar==="A"&&/^(ars|rma|mun)/.test(c.id), want=c.rar==="K"?"m":big?"xl":"l", D={ xl:"l", l:"m", m:"s" }; return U&&U.ufx[0].k!==(U.ufx[0].st.length===3?D[want]:want); }).map(c=>c.id);
+    const bad=all.filter(c=>{ const U=E.TAGS["u_"+c.id]; return U&&U.ufx[0].k!==(c.rar==="K"?(U.ufx[0].st.length===3?"s":"m"):(U.ufx[0].st.length===3?"m":"l")); }).map(c=>c.id);
     const nm={}, dup=[]; for(const k in E.TAGS){ const n=E.TAGS[k].name; if(/^m_/.test(k))continue; if(nm[n]&&!(/^(kami|prince|crybaby)$/.test(nm[n])||/^(kami|prince|crybaby)$/.test(k)))dup.push(n); nm[n]=k; }
-    check("WC・LE・ATLE の全員が固有(か特別なコンビ)を持つ。強さは WC 中・LE と ATLE 大(rma・mun・arsは特大)",!miss.length&&!bad.length,"なし "+miss.join(",")+" / 強さ違い "+bad.join(","));
+    check("WC・LE・ATLE の全員が固有(か特別なコンビ)を持つ。強さは WC 中・LE と ATLE 大",!miss.length&&!bad.length,"なし "+miss.join(",")+" / 強さ違い "+bad.join(","));
     check("固有の名前はほかのタグと重ならない",!dup.length,dup.join(",")); }
   { const A=Object.values(E.CARDS).filter(c=>c.rar==="A"), ex=A.filter(c=>{ const U=E.TAGS["u_"+c.id]; return U&&(U.traitUp||U.ustat||U.linkUp||(U.teamFx&&U.teamFx.motDown)); });
     check("ATLE は持ち味を1つ持つ(特性の上位互換・主将・大舞台・気分屋・切り札・つなぎ役)",ex.length===A.filter(c=>E.TAGS["u_"+c.id]).length,ex.length+"/"+A.filter(c=>E.TAGS["u_"+c.id]).length); }
