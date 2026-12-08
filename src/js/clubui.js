@@ -388,7 +388,14 @@ function briefOf(S){
   const m=MAB.find(x=>x.id===BR_MAB[top]);
   return { t:"相手の強みは"+BR_AX[top]+"です。チームスタイルは「"+m.name+"」が合いそうです。", rec:{ mab:m.id } };
 }
-/** 吹き出しを出す(4秒ほどで消える。触るとすぐ消える) */
+/** 秘書のアドバイスを段の上に常に置く(浮いて消える吹き出しはやめた。→docs/14 §14.226)。段に入った最初の描画だけ伸びて出る */
+function briefDockHtml(S){
+  const b=!S.briefOff&&briefOf(S); if(!b)return "";
+  const key=S.term+":"+S.played+":"+briefStep(S); CL.briefSeen=CL.briefSeen||{};
+  const first=!CL.briefSeen[key]; CL.briefSeen[key]=true;
+  return '<div id="secBrief" class="inflow dock'+(first?'':' still')+'">'+secAv(S)+'<div><b>'+secOf(S).name+'</b><p>'+b.t+'</p></div></div>';
+}
+/** 吹き出しを出す(4秒ほどで消える。触るとすぐ消える)。いまは使わない(段の上に常に置く) */
 function briefShow(){
   const S=CL.S, b=briefOf(S); if(!b)return;
   const old=document.getElementById("secBrief"); if(old)old.remove();
@@ -405,12 +412,8 @@ function briefShow(){
 function briefCheck(){
   const S=CL.S;
   if(CL.flow!=="prep"||!S||S.termOver){ const e=document.getElementById("secBrief"); if(e)e.remove(); return; }
-  const st=briefStep(S), key=S.term+":"+S.played+":"+st;
-  CL.briefSeen=CL.briefSeen||{}; if(CL.briefSeen[key])return; CL.briefSeen[key]=true;
-  let d=350;
-  if(st===1&&CL.msg&&CL.msg.length){ const L=CL.msg.slice(); CL.msg=[]; infoBar(L); d=4300+(L.length-1)*450; }   // 知らせの帯が消えてから
-  if(S.briefOff)return;   // アドバイスを切っているときは自動で出さない(顔を押せば出る)
-  setTimeout(()=>{ if(CL.flow==="prep"&&CL.S&&briefStep(CL.S)===st&&!CL.S.briefOff)briefShow(); },d);
+  const st=briefStep(S);
+  if(st===1&&CL.msg&&CL.msg.length){ const L=CL.msg.slice(); CL.msg=[]; infoBar(L); }   // 練習の段は前の試合の結果の行を知らせの帯で流す(アドバイスは段の上に常にある)
 }
 /** ① チーム練習 */
 function trainStepHtml(){
@@ -421,10 +424,10 @@ function trainStepHtml(){
     '<div class="ints i4"><button class="tab rest'+(CL.int===-1?' on':'')+(BRF.rest?' br-rec':'')+'" data-act="int" data-i="-1">休養</button>'+
       INT_LABEL.map((t,i)=>'<button class="tab'+(CL.int===i?' on':'')+'" data-act="int" data-i="'+i+'">'+t+'</button>').join("")+'</div>'+
     (CL.int===-1
-      ?'<div class="trs"><button class="tr rest" data-act="rest"><b>休養する</b></button></div></div></div>'+midBandHtml(S)+restEffectHtml()
+      ?'<div class="trs"><button class="tr rest" data-act="rest"><b>休養する</b></button></div></div></div>'+restEffectHtml()
       :'<div class="trs two">'+trainOptions(S).map((o,i)=>{ const st=htStars(S,o.sp);   // 称号のレア訓練は金の札に指示の ★、イベントは銀の札(→docs/26 §26.8)
         return '<button class="tr'+(o.sp>=0?' sp':'')+(o.ev?' ev':'')+(CL.trSel===i?' on':'')+(BRF.train===i?' br-rec':'')+'" data-act="train" data-i="'+i+'">'+
-        '<b>'+trainLabel(o)+'</b>'+(!o.ev&&st?'<small class="trh">'+st+'</small>':'')+'</button>'; }).join("")+'</div></div></div>'+midBandHtml(S)+trainEffectHtml());
+        '<b>'+trainLabel(o)+'</b>'+(!o.ev&&st?'<small class="trh">'+st+'</small>':'')+'</button>'; }).join("")+'</div></div></div>'+trainEffectHtml());   // 中段のタグは出さない(→docs/14 §14.226)
 }
 /** ② コミュニケーション */
 /* ---- コミュニケーションのチャット(→docs/07 §7.14)。画面の下に重なる層で、選手(左)・秘書(紫)・監督(右・金)が話す ---- */
@@ -513,7 +516,7 @@ function commStepHtml(){
       (left?'':' disabled')+'>'+COMM_LABEL[k]+(Object.keys(S.g.pl).some(id=>commSign(S,id,k))?'<b class="tsg">'+BUB+'</b>':'')+'<small>'+commFacHtml(S,k)+'</small></button>').join("")+'</div>';   // 2段目は施設のレベルだけ(→docs/14 §14.93)
   if(!left)return h+commChatHtml();   // 「個別指導は終了です」の言葉は出さない(→docs/46)   // 最後の1回の結果はここで見せる
   if(!U)return h;
-  h+=midBandHtml(S)+(CL.pick&&CL.pick.length?cmSayHtml(cmLine(S)):'')+commBoardHtml(all,CL.pick,U.info);   // 段の初めの言葉は秘書のブリーフィングへ(選手を選んだあとの案内だけ残す。→docs/46)
+  h+=(CL.pick&&CL.pick.length?cmSayHtml(cmLine(S)):'')+commBoardHtml(all,CL.pick,U.info);   // 中段のタグは出さない(→docs/14 §14.226)   // 段の初めの言葉は秘書のブリーフィングへ(選手を選んだあとの案内だけ残す。→docs/46)
   h+=commChatHtml();
   return h;
 }
@@ -526,14 +529,13 @@ function prepHtml(){
   // 準備は4段: チーム練習 → コミュニケーション → 視察(相手の SQUAD。→docs/18)→ 戦略方針 → キックオフ(→docs/14)
   const no=st==="train"?1:CL.strat?4:CL.scout?3:2;
   let h='<header class="prep-top"><button class="x" data-act="home">×</button>'+
-    '<div class="steps s4">'+["TRAINING","COACHING","SCOUT","TACTICS"].map((t,i)=>
-      '<span class="'+(i+1<no?'done':i+1===no?'now':'')+'"><i>'+(i+1)+'</i>'+t+'</span>').join("")+'</div></header>'+
+    // 済んだ段のうち COACHING・SCOUT は押すと戻れる(下の戻るボタンはやめた。→docs/14 §14.227)
+    '<div class="steps s4">'+["TRAINING","COACHING","SCOUT","TACTICS"].map((t,i)=>{ const back=i+1<no&&i>=1, c=(i+1<no?'done':i+1===no?'now':'');
+      return back?'<button class="'+c+' back" data-act="stepto" data-v="'+(i+1)+'"><i>'+(i+1)+'</i>'+t+'</button>':'<span class="'+c+'"><i>'+(i+1)+'</i>'+t+'</span>'; }).join("")+'</div></header>'+
     '<div class="prep-vs">'+gradeTag(comp.grade)+'<b>'+compNm(fx.comp)+'</b> '+compEn(fx).round+
-      ' <span>vs '+teamNameOf(TEAMS[fx.opp])+'</span><span class="br-ctl"><button class="lk-tg'+(S.briefOff?' off':'')+'" data-act="brieftg" aria-label="秘書のアドバイスの表示"><i></i></button><button class="br-face" data-act="brief" aria-label="秘書の話をもう一度">'+secAv(S)+'</button></span></div>'+
-    '<div class="cl-main prep">'+(st==="train"?trainStepHtml():CL.strat?stratStepHtml():CL.scout?scoutStepHtml():commStepHtml())+'</div>'+
-    '<footer class="prep-bot'+(CL.scout||CL.strat?' has-back':'')+'">'+
-      // 戻る: 視察 → 個別指導、戦略方針 → 視察(チーム練習は済ませたら戻れない。→docs/33 §33.10)
-      (CL.strat?'<button class="btn pb-back" data-act="stratback">‹ SCOUT</button>':CL.scout?'<button class="btn pb-back" data-act="scoutback">‹ COACHING</button>':'')+
+      ' <span>vs '+teamNameOf(TEAMS[fx.opp])+'</span><span class="br-ctl"><button class="lk-tg'+(S.briefOff?' off':'')+'" data-act="brieftg" aria-label="秘書のアドバイスの表示"><i></i></button></span></div>'+
+    briefDockHtml(S)+'<div class="cl-main prep">'+(st==="train"?trainStepHtml():CL.strat?stratStepHtml():CL.scout?scoutStepHtml():commStepHtml())+'</div>'+
+    '<footer class="prep-bot">'+   // 戻るは上の段のタブで(チーム練習は済ませたら戻れない。→docs/33 §33.10・docs/14 §14.227)
       (st==="train"?(CL.trSel!=null&&CL.int!==-1&&trainOptions(S)[CL.trSel]
           ?'<button class="btn btn-main" data-act="trgo">この練習で決定 <small>'+trainLabel(trainOptions(S)[CL.trSel])+' ・ '+INT_LABEL[CL.int]+'</small></button>'
           :'<button class="btn btn-main" disabled>この練習で決定</button>')   // 説明文の代わりに押せないボタン(→docs/24 U2)
@@ -751,13 +753,13 @@ function fragListHtml(S,act){
   const F=S.frag||{}, set=S.fragSet||[];
   return FRAG_ATTRS.map(a=>{ const ks=Object.keys(F).filter(k=>k.startsWith(a+":")).sort((x,y)=>F[y]-F[x]); return ks.length?'<div class="frg-row">'+ks.map(k=>fragChip(k,F[k],set.includes(k),act)).join("")+'</div>':''; }).join("");
 }
-/** TACTICS の3つ目: SCOUTING。組める枠(リーグの格で 1〜3)と、持っているフラグメント */
+/** TACTICS の3つ目: RECRUIT(2026-12-08 に SCOUTING から改名。→docs/48)。組める枠(リーグの格で 1〜3)と、持っているフラグメント */
 function fragSetHtml(){
   const S=CL.S, F=S.frag||{}, set=fragFix(S), n=fragSlots(S), has=Object.keys(F).length;
   const lock=["","1st Div","Premier"];
   const slots='<div class="frg-slots">'+[0,1,2].map(i=>i<n?(set[i]?fragChip(set[i],F[set[i]],true):'<span class="frg-slot">EMPTY</span>'):'<span class="frg-slot lock">'+lock[i]+'</span>').join("")+'</div>';
   const c=set.length?fragCount(S,set):null;
-  return '<section class="card frgset"><h3>SCOUTING</h3>'+slots+(c?'<p class="frg-n">全部合う <b>'+c.all+'</b>人</p>':'')+
+  return '<section class="card frgset"><h3>RECRUIT</h3>'+slots+(c?'<p class="frg-n">全部合う <b>'+c.all+'</b>人</p>':'')+
     (CL.fragOpen?'<div class="frg-list">'+fragListHtml(S)+'</div>'+foldBtn("fragopen",true)
       :has?'<button class="btn btn-sub" data-act="fragopen">フラグメントを選ぶ</button>':(fragAllBtn(S)||'<button class="btn btn-sub" disabled>フラグメントを選ぶ</button>'))+'</section>';
 }
@@ -1763,7 +1765,7 @@ function oppCardModalHtml(){
 function stratStepHtml(){
   return ''+   // 戻るは見出しの右端(→docs/14 §14.148)
     // 秘書の呼びかけは秘書のブリーフィングへ(→docs/46)
-    mabHtml()+htSetHtml()+fragSetHtml();   // 3つ目は SCOUTING(フラグメント。→docs/48)。監督能力は閉じた状態から。ハーフタイムの指示は SQUAD から移した(→docs/14 §14.31)
+    mabHtml()+htSetHtml()+fragSetHtml();   // 3つ目は RECRUIT(フラグメント。→docs/48)。監督能力は閉じた状態から。ハーフタイムの指示は SQUAD から移した(→docs/14 §14.31)
 }
 function mabHtml(){
   const S=CL.S, set=S.mab.set, M=TUNING.mab, rm=CL.flow==="prep"&&!S.briefOff?((briefOf(S)||{}).rec||{}).mab:null;
@@ -2704,6 +2706,7 @@ function onClubClick(e){
   if(act==="oppclose"){ CL.oppSel=null; showClub(true); return; }
   if(act==="screp"){ CL.scoutRep=true; showClub(true); return; }
   if(act==="screpclose"){ CL.scoutRep=false; showClub(true); return; }
+  if(act==="stepto"){ const v=+b.dataset.v; CL.scoutRep=false; CL.oppSel=null; CL.mabOpen=false; CL.htOpen=false; CL.strat=false; CL.scout=v===3; showClub(); return; }   // 段のタブで戻る(→docs/14 §14.227)
   if(act==="stratback"){ CL.strat=false; CL.scout=true; CL.mabOpen=false; CL.htOpen=false; showClub(); return; }
   if(act==="play"){ CL.strat=false; CL.scout=false; CL.mabOpen=false; CL.htOpen=false; startFixture(); }
   else if(act==="decline"){ const nm=COMPS[CL.fx.comp].name; declineCup(S,CL.fx.comp); save(); showClub(true); infoBar([nm+" は棄権した。この大会の枠はフレンドリーマッチになる"]); }

@@ -542,8 +542,8 @@ function applyResult(S,W,fx,res){
   if(S.mab)for(const k of S.mab.set){ const r0=mabRank(S,k); S.mab.xp[k]=(S.mab.xp[k]||0)+1; const r1=mabRank(S,k);
     if(r1>r0)out.push("🎖 チームスタイル「"+MAB.find(x=>x.id===k).name+"」がランク "+MAB_RANK[r1]+" に"); }
   // カードの払い出し(→pool.js)。試合のたびに1枚
-  const card=payout(S); S.fragLast=card.frag;   // SCOUTING(フラグメント)で引いたら合った数を残す(排出の場面で出す。→docs/48)
-  out.unshift("カード: "+RARITY[CARDS[card.id].rar].name+" "+nameOf(CARDS[card.id])+(card.isNew?"(NEW)":"")+(card.frag?"(SCOUTING "+card.frag.hit+"/"+card.frag.of+")":""));
+  const card=payout(S); S.fragLast=card.frag;   // RECRUIT(フラグメント)で引いたら合った数を残す(排出の場面で出す。→docs/48)
+  out.unshift("カード: "+RARITY[CARDS[card.id].rar].name+" "+nameOf(CARDS[card.id])+(card.isNew?"(NEW)":"")+(card.frag?"(RECRUIT "+card.frag.hit+"/"+card.frag.of+")":""));
 
   // カードのキャリア(→docs/51 §51.12): 通算の記録と輝きの段。至高の輝きは新聞と秘書が知らせる
   const shine=carAfterMatch(S,res,ag,S.titles.length-t0);

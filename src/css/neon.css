@@ -128,10 +128,10 @@ body.th-bk #club .sec .sec-nm{color:var(--n-gold)}
 /* ---- 準備の手順 ---- */
 body.th-bk #club .prep-top{background:linear-gradient(180deg,#0a0d17,#070910);border-bottom:1px solid rgba(255,42,80,.4)}
 body.th-bk #club .prep-top .x{border-radius:0;background:rgba(255,255,255,.05);border:1px solid var(--n-line2);color:#fff;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
-body.th-bk #club .steps span{font-weight:800;color:var(--n-mute);background:rgba(255,255,255,.04)}
-body.th-bk #club .steps span.now{color:#fff;background:linear-gradient(100deg,var(--n-red3),var(--n-red));box-shadow:var(--n-glow)}
-body.th-bk #club .steps span.done{color:var(--n-ink2);background:rgba(255,42,80,.12)}
-body.th-bk #club .steps span i{font-family:var(--f-disp);font-style:italic;font-weight:800}
+body.th-bk #club .steps>*{font-weight:800;color:var(--n-mute);background:rgba(255,255,255,.04)}
+body.th-bk #club .steps>*.now{color:#fff;background:linear-gradient(100deg,var(--n-red3),var(--n-red));box-shadow:var(--n-glow)}
+body.th-bk #club .steps>*.done{color:var(--n-ink2);background:rgba(255,42,80,.12)}
+body.th-bk #club .steps>* i{font-family:var(--f-disp);font-style:italic;font-weight:800}
 body.th-bk #club .prep-vs{background:rgba(255,255,255,.03);border-bottom:1px solid var(--n-line)}
 body.th-bk #club .step-h b{font-size:var(--fs-xl);font-weight:900}
 body.th-bk #club .step-h small{color:var(--n-mute)}

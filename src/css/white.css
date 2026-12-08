@@ -115,10 +115,10 @@ body.th-wl #club .sec .sec-nm{color:var(--w-red)}
 /* ---- 準備の手順 ---- */
 body.th-wl #club .prep-top{background:#fff;border-bottom:3px solid var(--w-red);box-shadow:0 2px 0 var(--w-black)}
 body.th-wl #club .prep-top .x{border-radius:0;background:var(--w-black);border:0;color:#fff;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
-body.th-wl #club .steps span{font-weight:800;color:var(--w-mute);background:#efede9}
-body.th-wl #club .steps span.now{color:#fff;background:linear-gradient(100deg,var(--w-red3),var(--w-red))}
-body.th-wl #club .steps span.done{color:var(--w-ink2);background:#f6dfe3}
-body.th-wl #club .steps span i{font-family:var(--f-num);font-style:italic;font-weight:800}
+body.th-wl #club .steps>*{font-weight:800;color:var(--w-mute);background:#efede9}
+body.th-wl #club .steps>*.now{color:#fff;background:linear-gradient(100deg,var(--w-red3),var(--w-red))}
+body.th-wl #club .steps>*.done{color:var(--w-ink2);background:#f6dfe3}
+body.th-wl #club .steps>* i{font-family:var(--f-num);font-style:italic;font-weight:800}
 body.th-wl #club .prep-vs{background:#fbfaf8;border-bottom:1px solid var(--w-line)}
 body.th-wl #club .step-h b{font-size:var(--fs-xl);font-weight:900}
 body.th-wl #club .step-h small{color:var(--w-mute)}
@@ -280,7 +280,7 @@ body.th-wl #club .nx-band{background:linear-gradient(100deg,var(--w-red3),var(--
 body.th-wl #club .nx-band b{color:#fff}
 body.th-wl #club .nx-band i{color:rgba(255,255,255,.85)}
 /* 準備のパンくずの英字 */
-body.th-wl #club .prep-top .steps span{font-family:var(--f-num);font-weight:800;letter-spacing:.06em}
+body.th-wl #club .prep-top .steps>*{font-family:var(--f-num);font-weight:800;letter-spacing:.06em}
 /* 出来事の残りの数(1 / N) */
 body.th-wl #club .ev-count{margin:6px 2px -4px;text-align:right;font-family:var(--f-num);font-weight:700;letter-spacing:.12em;font-size:var(--fs-s,12px);color:var(--w-mute)}
 body.th-wl #club .step-h.cm-h,body.th-wl #club .step-h.sc-h{justify-content:flex-end}
@@ -289,9 +289,6 @@ body.th-wl #club .step-h.cm-h,body.th-wl #club .step-h.sc-h{justify-content:flex
    デザインのブラッシュアップ第2段(→docs/33 §33.10)。画面の骨組み・モーダルを下から出るシートに・画面の切り替えの向き
    ========================================================================= */
 /* 準備の下の帯: 左に戻る・右に次へ(いつも同じ場所) */
-body.th-wl #club .prep-bot.has-back{flex-direction:row;align-items:center}
-body.th-wl #club .prep-bot.has-back .btn-main{flex:1;min-width:0}
-body.th-wl #club .prep-bot .pb-back{flex:none;height:50px;padding:0 10px;background:none;border:0;color:var(--w-ink2);font-family:var(--f-num);font-weight:800;font-size:var(--fs-m,13px);letter-spacing:.06em;cursor:pointer}
 /* 画面の切り替え: 右から入る / 左から入る */
 body.th-wl #club .cl-main.sl-r{animation:clSlR .24s cubic-bezier(.2,.8,.2,1)}
 body.th-wl #club .cl-main.sl-l{animation:clSlL .24s cubic-bezier(.2,.8,.2,1)}
@@ -1222,6 +1219,13 @@ body.th-wl #club .tile.entry>:not(.en-wm){position:relative;z-index:1}
 /* 秘書のブリーフィングを段の中身の上に差し込み、押し下げて出す(勧めたものを隠さない。→docs/47 A4) */
 #secBrief.inflow{position:relative;left:auto;right:auto;top:auto;z-index:2;margin:6px 12px 2px;max-width:none;overflow:hidden;animation:brGrow .36s cubic-bezier(.2,.9,.3,1) both}
 #secBrief.inflow.out{animation:brShrink .38s ease-in forwards}
+/* アドバイスは段の上に常に置く(2026-12-08。→docs/14 §14.226)。段に入った最初の描画だけ伸びて出る */
+#secBrief.dock{flex:none;margin:8px 12px 2px}
+#secBrief.dock.still{animation:none}
+@media (max-height:760px){#secBrief.dock{margin:6px 12px 0;padding:5px 10px 5px 8px}#secBrief.dock b{display:none}#secBrief.dock .sec-av{width:28px;height:28px}#secBrief.dock p{font-size:var(--fs-s,12px);line-height:1.4}}   /* 低い画面は1〜2行に詰める */
+/* 段のタブで戻る(→docs/14 §14.227) */
+#club .steps>button{border:0;font:inherit;cursor:pointer;margin:0;text-align:left}
+#club .steps>button.back:active{filter:brightness(.92)}
 @keyframes brGrow{from{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}to{opacity:1;max-height:120px}}
 @keyframes brShrink{from{opacity:1;max-height:120px}to{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:0;margin-bottom:0}}
 

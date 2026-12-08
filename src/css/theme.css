@@ -375,9 +375,9 @@ body.th-bk{
   background:var(--t-black);color:#fff}
 #club .prep-top .x{flex:0 0 34px;height:34px;border:1px solid #444;background:none;color:#fff;font-size:var(--fs-xl,19px);border-radius:2px}
 #club .steps{flex:1;display:flex;gap:4px}
-#club .steps span{flex:1;display:flex;align-items:center;gap:4px;padding:5px 6px;font-size:var(--fs-xs,10.5px);font-weight:700;color:#888;
+#club .steps>*{flex:1;display:flex;align-items:center;gap:4px;padding:5px 6px;font-size:var(--fs-xs,10.5px);font-weight:700;color:#888;
   background:#222;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,8% 50%)}
-#club .steps span:first-child{clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
+#club .steps>*:first-child{clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%)}
 #club .steps i{font-style:normal;font-family:var(--f-num);font-size:var(--fs-s,12px)}
 #club .steps .now{background:var(--t-sub);color:#fff}
 #club .steps .done{background:#3a3a3a;color:#cfcfcf}
@@ -1891,7 +1891,7 @@ body.th-bk #club .sq-gbtn .gg-leg2,.th-navy #club .sq-gbtn .gg-leg2{color:#dfe3e
 #club .sqc:has(.rtags){z-index:3} #club .sqc.drag{z-index:7}
 .rtags .t{font-size:9.5px;line-height:13px;padding:0 4px} .rtags{left:-8px;top:-8px}
 /* ---- 視察(scoutStepHtml。→docs/18) ---- */
-#club .steps.s4 span{font-size:var(--fs-xs,10.5px);padding:5px 4px;gap:3px;letter-spacing:-.02em}
+#club .steps.s4>*{font-size:var(--fs-xs,10.5px);padding:5px 4px;gap:3px;letter-spacing:-.02em}
 #club .scout-sec{margin:4px 0 8px}
 #club .scout-sec ul{margin:4px 0 0;padding:0 0 0 14px;font-size:var(--fs-s,12px);line-height:1.55}
 #club .scout-sec li{margin:1px 0}
@@ -2149,8 +2149,8 @@ body.th-wr:not(.th-bk) #scene.sc-vs .touch{color:var(--t-sub);text-shadow:none}
 #club .secpick .sp{align-items:flex-end}
 #club .secpick .sp .sp-tx{padding-bottom:10px}
 /* 準備の手順の札: 左の切り欠き(前の札の「>」の形)に番号が重ならないよう、文字を右へずらす。右の矢じりにもかからないように(→docs/14 §14.74) */
-#club .steps span,#club .steps.s4 span{padding-left:12px;padding-right:7px;white-space:nowrap}   /* % は列全体の幅に対してなので px で。切り欠きは札の幅の 8%(約 6px) */
-#club .steps span:first-child,#club .steps.s4 span:first-child{padding-left:7px}
+#club .steps>*,#club .steps.s4>*{padding-left:12px;padding-right:7px;white-space:nowrap}   /* % は列全体の幅に対してなので px で。切り欠きは札の幅の 8%(約 6px) */
+#club .steps>*:first-child,#club .steps.s4>*:first-child{padding-left:7px}
 /* HOME などの見出しの数字の欄(→docs/14 §14.75): 名前(上の段)は左寄せ、名前と数字のあいだを詰める */
 #club .chd .num small{display:block;text-align:left;line-height:1;margin:0 0 1px}
 #club .chd .num b{display:block;line-height:1.05}
@@ -3132,7 +3132,7 @@ body[class] #club .srep-box .sr-x{position:absolute;top:8px;right:8px;z-index:2;
 /* 判子を英字に(LEAD / BEHIND / EVEN)・見えない項目に UNKNOWN の判子(→docs/14 §14.168) */
 #club .srep .sr-verdict{margin-top:-15px;padding:3px 9px;font-family:var(--f-num),sans-serif;font-style:italic;font-size:var(--fs-l,15px);letter-spacing:.12em;border-radius:6px;box-shadow:inset 0 0 0 1.5px #fbf9f3,inset 0 0 0 3px currentColor;border-width:2px}
 #club .srep .sr-sec{position:relative}
-#club .srep .sr-unk{position:absolute;right:8%;top:50%;z-index:1;margin-top:-16px;padding:2px 10px;font-style:normal;font-family:var(--f-num),sans-serif;font-size:var(--fs-xl,19px);font-weight:900;letter-spacing:.16em;
+#club .srep .sr-unk{position:absolute;left:24%;top:50%;z-index:1;margin-top:-16px;padding:2px 10px;font-style:normal;font-family:var(--f-num),sans-serif;font-size:var(--fs-xl,19px);font-weight:900;letter-spacing:.16em;
   color:#c8102e;border:3px double #c8102e;border-radius:5px;background:rgba(251,249,243,.82);transform:rotate(-9deg);opacity:.95;pointer-events:none;z-index:5}   /* 黒塗りより上に(乗算だと黒に沈む。→docs/14 §14.169) */
 /* ---- カードの排出の作り直し(→docs/14 §14.172) ---- */
 /* 見出し: CALL UP THE PLAYER(説明の「試合のあとに1枚」は外した) */
