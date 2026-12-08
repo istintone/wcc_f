@@ -73,6 +73,8 @@ function radarSvg(sets,opts){
     const lt=lightColor(s.color);   // 白など明るいチームの色は、白い地で見えないので濃い灰色に(→docs/14 §14.164)
     g+='<polygon points="'+pts+'" fill="'+(lt?"#8b919a":(s.fill||s.color))+'" fill-opacity="'+(s.op!=null?s.op:0.35)+'" stroke="'+(lt?"#3c4048":s.color)+'" stroke-width="1.4"/>';
   }
+  // 金の軸は、中心から頂点への線を金で光らせる(多角形の上に。→docs/14 §14.224)
+  if(opts.gold)g+=RADAR_AX.map((a,i)=>{ if(!opts.gold[a])return ""; const p=pt(i,R); return '<line class="rd-gl" x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#e8b11c" stroke-width="1.6" stroke-linecap="round"/>'; }).join("");
   // 項目名(→docs/45 §45.13): 英字の斜体で濃い灰。金の軸 = 金の字・練習で伸びる軸 = 赤の字・下がる軸 = 薄い灰の字
   const lab=(x,y,t,fill,size,cls)=>'<text'+(cls?' class="'+cls+'"':'')+' x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" font-weight="800" font-style="italic" fill="'+fill+'">'+t+'</text>';
   if(opts.labels!==false)g+=RADAR_AX.map((a,i)=>{ const p=pt(i,R+8.5), x=p[0].toFixed(1), cls=opts.hl&&opts.hl[a]?'h'+opts.hl[a]:opts.gold&&opts.gold[a]?'gd':'';

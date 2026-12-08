@@ -1314,3 +1314,21 @@ body.th-wl #club .st-unk small{font-family:var(--f-num);font-size:var(--fs-xs);c
 .kc-m .k-shine{font-size:11px} .kc-s .k-shine{font-size:6.5px}
 body.th-wl #club .pr-shine{display:flex;align-items:baseline;gap:8px;margin:4px 0 0;font-weight:800;font-size:var(--fs-s,12px)}
 body.th-wl #club .pr-shine b{color:var(--w-gold);letter-spacing:-.5px} body.th-wl #club .pr-shine small{margin-left:auto;font-weight:600;color:var(--w-mute);font-size:var(--fs-xs)}
+/* ---- 盤面の画面の中段(2026-12-08。→docs/14 §14.223) ----
+   盤面は下に固定のまま。空きがあれば mb1: レーダーを 132→152、mb2: 自分のチームのタグを中段に折り返して全部並べる(上段のタグの列は隠す)。
+   中段は上段と盤面のまんなかに置く */
+body.th-wl #club .mid-band{display:none}
+body.th-wl #club .cl-main.mb2>.mid-band{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 4px;margin:auto 0!important;padding:0 4px}
+body.th-wl #club .cl-main.mb2>.mid-band~.sq-3col,body.th-wl #club .cl-main.mb2>.mid-band~.tr-fx,body.th-wl #club .cl-main.mb2>.mid-band~.cm-board{margin-top:0!important}
+body.th-wl #club .cl-main.mb2 .sq-top .ti-tags{display:none}
+body.th-wl #club .cl-main.mb1 .sq-top,body.th-wl #club .cl-main.mb1 .tr-top.tr-top2{grid-template-columns:152px minmax(0,1fr)!important}
+body.th-wl #club .cl-main.mb1 .tr-top .tf-g,body.th-wl #club .cl-main.mb1 .sq-top .sq-gbtn{width:152px!important;height:152px!important;min-height:152px}
+body.th-wl #club .cl-main.mb1 .tr-top .tf-radar,body.th-wl #club .cl-main.mb1 .sq-top .tf-radar{width:146px!important;height:146px!important}
+body.th-wl #club .mid-band .tg{padding:3px 9px 3px 8px!important;font-size:inherit!important}
+body.th-wl #club .mid-band .tg b{font-size:var(--fs-s,12px);font-weight:900} body.th-wl #club .mid-band .tg.ttl b{font-size:var(--fs-m,13px)}
+/* ---- 黄金の軸を光らせる(2026-12-08。→docs/14 §14.224): 項目名と中心からの線に金の光。ゆっくり明滅 ---- */
+body.th-wl .radar .rd-lb.gd{filter:drop-shadow(0 0 2px #fff3b0) drop-shadow(0 0 4px #f5b800) drop-shadow(0 0 7px rgba(245,184,0,.7));animation:rdGlow 2.4s ease-in-out infinite}
+body.th-wl .radar .rd-lb.gd text{fill:#c99410}
+body.th-wl .radar .rd-gl{filter:drop-shadow(0 0 2px #fff3b0) drop-shadow(0 0 4px #f5b800);animation:rdGlow 2.4s ease-in-out infinite}
+@keyframes rdGlow{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){body.th-wl .radar .rd-lb.gd,body.th-wl .radar .rd-gl{animation:none}}

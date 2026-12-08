@@ -5668,6 +5668,24 @@ body.th-wl #club .st-unk small{font-family:var(--f-num);font-size:var(--fs-xs);c
 .kc-m .k-shine{font-size:11px} .kc-s .k-shine{font-size:6.5px}
 body.th-wl #club .pr-shine{display:flex;align-items:baseline;gap:8px;margin:4px 0 0;font-weight:800;font-size:var(--fs-s,12px)}
 body.th-wl #club .pr-shine b{color:var(--w-gold);letter-spacing:-.5px} body.th-wl #club .pr-shine small{margin-left:auto;font-weight:600;color:var(--w-mute);font-size:var(--fs-xs)}
+/* ---- 盤面の画面の中段(2026-12-08。→docs/14 §14.223) ----
+   盤面は下に固定のまま。空きがあれば mb1: レーダーを 132→152、mb2: 自分のチームのタグを中段に折り返して全部並べる(上段のタグの列は隠す)。
+   中段は上段と盤面のまんなかに置く */
+body.th-wl #club .mid-band{display:none}
+body.th-wl #club .cl-main.mb2>.mid-band{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 4px;margin:auto 0!important;padding:0 4px}
+body.th-wl #club .cl-main.mb2>.mid-band~.sq-3col,body.th-wl #club .cl-main.mb2>.mid-band~.tr-fx,body.th-wl #club .cl-main.mb2>.mid-band~.cm-board{margin-top:0!important}
+body.th-wl #club .cl-main.mb2 .sq-top .ti-tags{display:none}
+body.th-wl #club .cl-main.mb1 .sq-top,body.th-wl #club .cl-main.mb1 .tr-top.tr-top2{grid-template-columns:152px minmax(0,1fr)!important}
+body.th-wl #club .cl-main.mb1 .tr-top .tf-g,body.th-wl #club .cl-main.mb1 .sq-top .sq-gbtn{width:152px!important;height:152px!important;min-height:152px}
+body.th-wl #club .cl-main.mb1 .tr-top .tf-radar,body.th-wl #club .cl-main.mb1 .sq-top .tf-radar{width:146px!important;height:146px!important}
+body.th-wl #club .mid-band .tg{padding:3px 9px 3px 8px!important;font-size:inherit!important}
+body.th-wl #club .mid-band .tg b{font-size:var(--fs-s,12px);font-weight:900} body.th-wl #club .mid-band .tg.ttl b{font-size:var(--fs-m,13px)}
+/* ---- 黄金の軸を光らせる(2026-12-08。→docs/14 §14.224): 項目名と中心からの線に金の光。ゆっくり明滅 ---- */
+body.th-wl .radar .rd-lb.gd{filter:drop-shadow(0 0 2px #fff3b0) drop-shadow(0 0 4px #f5b800) drop-shadow(0 0 7px rgba(245,184,0,.7));animation:rdGlow 2.4s ease-in-out infinite}
+body.th-wl .radar .rd-lb.gd text{fill:#c99410}
+body.th-wl .radar .rd-gl{filter:drop-shadow(0 0 2px #fff3b0) drop-shadow(0 0 4px #f5b800);animation:rdGlow 2.4s ease-in-out infinite}
+@keyframes rdGlow{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){body.th-wl .radar .rd-lb.gd,body.th-wl .radar .rd-gl{animation:none}}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -14674,6 +14692,8 @@ function radarSvg(sets,opts){
     const lt=lightColor(s.color);   // 白など明るいチームの色は、白い地で見えないので濃い灰色に(→docs/14 §14.164)
     g+='<polygon points="'+pts+'" fill="'+(lt?"#8b919a":(s.fill||s.color))+'" fill-opacity="'+(s.op!=null?s.op:0.35)+'" stroke="'+(lt?"#3c4048":s.color)+'" stroke-width="1.4"/>';
   }
+  // 金の軸は、中心から頂点への線を金で光らせる(多角形の上に。→docs/14 §14.224)
+  if(opts.gold)g+=RADAR_AX.map((a,i)=>{ if(!opts.gold[a])return ""; const p=pt(i,R); return '<line class="rd-gl" x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#e8b11c" stroke-width="1.6" stroke-linecap="round"/>'; }).join("");
   // 項目名(→docs/45 §45.13): 英字の斜体で濃い灰。金の軸 = 金の字・練習で伸びる軸 = 赤の字・下がる軸 = 薄い灰の字
   const lab=(x,y,t,fill,size,cls)=>'<text'+(cls?' class="'+cls+'"':'')+' x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" font-weight="800" font-style="italic" fill="'+fill+'">'+t+'</text>';
   if(opts.labels!==false)g+=RADAR_AX.map((a,i)=>{ const p=pt(i,R+8.5), x=p[0].toFixed(1), cls=opts.hl&&opts.hl[a]?'h'+opts.hl[a]:opts.gold&&opts.gold[a]?'gd':'';
@@ -15806,7 +15826,18 @@ function showClub(keepScroll){
   if(typeof tutCheck==="function")tutCheck();   // 初めての場面なら秘書が案内する(→docs/36)
   briefCheck();   // 準備の段に入ったら秘書のブリーフィング(→docs/46)
   msBind();       // HOME の試合の帯(→docs/45 §45.16)
+  fitMid();
 }
+/** 盤面の画面の中段(→docs/14 §14.223)。上段と盤面のあいだが空くほど、レーダーを大きく(mb1)・タグを中段に並べる(mb2)。はみ出す段はつけない */
+function fitMid(){
+  const m=document.querySelector("#club .cl-main.tab-squad,#club .cl-main.prep"); if(!m)return;
+  m.classList.remove("mb1","mb2"); const over=()=>m.scrollHeight>m.clientHeight+1;
+  if(over())return;
+  for(const c of ["mb1","mb2"]){ m.classList.add(c); if(over()){ m.classList.remove(c); break; } }
+}
+window.addEventListener("resize",()=>fitMid());
+/** 中段のタグ(自分のチームだけ。→docs/14 §14.223) */
+const midBandHtml=S=>{ const t=myTagChips(S); return t.length?'<div class="mid-band ti-tags">'+t.map(tagChip).join("")+'</div>':''; };
 function hideClub(){ document.getElementById("club").classList.remove("on"); CL._vk=null; }   // 試合から戻ったときは向きの動きを付けない
 
 const clubName=id=>id==="me"?myTeam(CL.S).name:teamNameOf(TEAMS[id]);
@@ -16027,10 +16058,10 @@ function trainStepHtml(){
     '<div class="ints i4"><button class="tab rest'+(CL.int===-1?' on':'')+(BRF.rest?' br-rec':'')+'" data-act="int" data-i="-1">休養</button>'+
       INT_LABEL.map((t,i)=>'<button class="tab'+(CL.int===i?' on':'')+'" data-act="int" data-i="'+i+'">'+t+'</button>').join("")+'</div>'+
     (CL.int===-1
-      ?'<div class="trs"><button class="tr rest" data-act="rest"><b>休養する</b></button></div></div></div>'+restEffectHtml()
+      ?'<div class="trs"><button class="tr rest" data-act="rest"><b>休養する</b></button></div></div></div>'+midBandHtml(S)+restEffectHtml()
       :'<div class="trs two">'+trainOptions(S).map((o,i)=>{ const st=htStars(S,o.sp);   // 称号のレア訓練は金の札に指示の ★、イベントは銀の札(→docs/26 §26.8)
         return '<button class="tr'+(o.sp>=0?' sp':'')+(o.ev?' ev':'')+(CL.trSel===i?' on':'')+(BRF.train===i?' br-rec':'')+'" data-act="train" data-i="'+i+'">'+
-        '<b>'+trainLabel(o)+'</b>'+(!o.ev&&st?'<small class="trh">'+st+'</small>':'')+'</button>'; }).join("")+'</div></div></div>'+trainEffectHtml());
+        '<b>'+trainLabel(o)+'</b>'+(!o.ev&&st?'<small class="trh">'+st+'</small>':'')+'</button>'; }).join("")+'</div></div></div>'+midBandHtml(S)+trainEffectHtml());
 }
 /** ② コミュニケーション */
 /* ---- コミュニケーションのチャット(→docs/07 §7.14)。画面の下に重なる層で、選手(左)・秘書(紫)・監督(右・金)が話す ---- */
@@ -16119,7 +16150,7 @@ function commStepHtml(){
       (left?'':' disabled')+'>'+COMM_LABEL[k]+(Object.keys(S.g.pl).some(id=>commSign(S,id,k))?'<b class="tsg">'+BUB+'</b>':'')+'<small>'+commFacHtml(S,k)+'</small></button>').join("")+'</div>';   // 2段目は施設のレベルだけ(→docs/14 §14.93)
   if(!left)return h+commChatHtml();   // 「個別指導は終了です」の言葉は出さない(→docs/46)   // 最後の1回の結果はここで見せる
   if(!U)return h;
-  h+=(CL.pick&&CL.pick.length?cmSayHtml(cmLine(S)):'')+commBoardHtml(all,CL.pick,U.info);   // 段の初めの言葉は秘書のブリーフィングへ(選手を選んだあとの案内だけ残す。→docs/46)
+  h+=midBandHtml(S)+(CL.pick&&CL.pick.length?cmSayHtml(cmLine(S)):'')+commBoardHtml(all,CL.pick,U.info);   // 段の初めの言葉は秘書のブリーフィングへ(選手を選んだあとの案内だけ残す。→docs/46)
   h+=commChatHtml();
   return h;
 }
@@ -16429,7 +16460,7 @@ function squadHtml(){
       // KP の設定と最適配置は上段のチームの情報の下に(盤面の下の端を準備の画面とそろえるため、控えの列の下から移した。→docs/45 §45.12)
       act:'<div class="ti-act"><select class="sq-formsel ti-form" data-chg="sqform" aria-label="フォーメーション">'+SQ_FORMS.map(f=>'<option value="'+f+'"'+(S.form===f?' selected':'')+'>'+f+'</option>').join("")+'</select><button class="sq-mb" data-act="kpopen">KP 設定</button><button class="sq-mb" data-act="sqauto">最適配置</button></div>' })+'</section>';
   // 2列: 左にピッチ、右に控え(SUB)とその下に任命(ORDER)。ピッチはチーム練習・個別指導の盤面と同じ大きさ(→docs/14 §14.89)
-  h+='<div class="sq-3col sq-2col">'+
+  h+=midBandHtml(S)+'<div class="sq-3col sq-2col">'+
     '<div class="sq-pitch" id="sqPitch">'+
     // 陣形の選択は上段の「KP 設定・最適配置」と同じ段へ(→docs/45 §45.12)
     '<i class="pm half"></i><i class="pm circ"></i><i class="pm pa top"></i><i class="pm pa bot"></i>'+
