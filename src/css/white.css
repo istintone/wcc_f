@@ -305,6 +305,10 @@ body.th-wl #club .kmodal.enter{animation:kmFade .18s ease}
 body.th-wl #club .kmodal.enter .kmod-box{animation:kmUp .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes kmFade{from{background:rgba(8,10,16,0)}}
 @keyframes kmUp{from{transform:translateY(70px);opacity:.3}to{transform:none;opacity:1}}
+body.th-wl #club .kmodal.leave{pointer-events:none;animation:kmFadeOut .2s ease forwards}   /* 閉じるときは下へ(→docs/14 §14.225) */
+body.th-wl #club .kmodal.leave .kmod-box{animation:kmDown .22s cubic-bezier(.4,0,.8,.4) forwards}
+@keyframes kmFadeOut{to{background:rgba(8,10,16,0)}}
+@keyframes kmDown{to{transform:translateY(70px);opacity:0}}
 body.th-wl #club .km-x,body.th-wl #club .sr-x{width:36px!important;height:36px!important;background:var(--w-ink)!important;color:#fff!important;font-size:var(--fs-xl,19px)!important;border-radius:0!important}
 @media (prefers-reduced-motion:reduce){body.th-wl #club .cl-main.sl-r,body.th-wl #club .cl-main.sl-l,body.th-wl #club .kmodal.enter,body.th-wl #club .kmodal.enter .kmod-box{animation:none}}
 

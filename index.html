@@ -4659,6 +4659,10 @@ body.th-wl #club .kmodal.enter{animation:kmFade .18s ease}
 body.th-wl #club .kmodal.enter .kmod-box{animation:kmUp .26s cubic-bezier(.2,.8,.2,1)}
 @keyframes kmFade{from{background:rgba(8,10,16,0)}}
 @keyframes kmUp{from{transform:translateY(70px);opacity:.3}to{transform:none;opacity:1}}
+body.th-wl #club .kmodal.leave{pointer-events:none;animation:kmFadeOut .2s ease forwards}   /* 閉じるときは下へ(→docs/14 §14.225) */
+body.th-wl #club .kmodal.leave .kmod-box{animation:kmDown .22s cubic-bezier(.4,0,.8,.4) forwards}
+@keyframes kmFadeOut{to{background:rgba(8,10,16,0)}}
+@keyframes kmDown{to{transform:translateY(70px);opacity:0}}
 body.th-wl #club .km-x,body.th-wl #club .sr-x{width:36px!important;height:36px!important;background:var(--w-ink)!important;color:#fff!important;font-size:var(--fs-xl,19px)!important;border-radius:0!important}
 @media (prefers-reduced-motion:reduce){body.th-wl #club .cl-main.sl-r,body.th-wl #club .cl-main.sl-l,body.th-wl #club .kmodal.enter,body.th-wl #club .kmodal.enter .kmod-box{animation:none}}
 
@@ -15801,7 +15805,7 @@ function showClub(keepScroll){
   if(typeof eeBindDrag==="function")eeBindDrag();
   if(typeof bgmPlay==="function")bgmPlay("club");   // 監督室の BGM(→docs/14 第4弾)
   const el=document.getElementById("club"), old=el.querySelector(".cl-main"), y=old?old.scrollTop:0;
-  const kb=el.querySelector(".kmod-box"), ky=kb?kb.scrollTop:0;
+  const kb=el.querySelector(".kmod-box"), ky=kb?kb.scrollTop:0, oldM=kb?kb.closest(".kmodal"):null;
   CL.fx=nextFixture(CL.S,CL.W);
   if(CL.S&&CL.S.htNotice){ delete CL.S.htNotice; setTimeout(()=>infoBar(["💬 "+secOf(CL.S).name+"「ハーフタイムの指示は、これからは任期ごとにチーム練習で身につけるそうです。前に覚えた指示はいったんリセットですね。」"]),0); }   // →docs/26 §26.5
   el.innerHTML=clubHtml();
@@ -15823,6 +15827,11 @@ function showClub(keepScroll){
   // モーダルは開いたときだけ下から出る(中を操作して描き直すたびには動かさない)
   if(kb2&&!CL._modal)kb2.closest(".kmodal").classList.add("enter");
   CL._modal=!!kb2;
+  // 閉じるときは下へ抜ける(開くときの逆。→docs/14 §14.225)。描き直しで消えた古いフロートを一瞬だけ残して動かす
+  if(oldM&&!kb2&&document.body.classList.contains("th-wl")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    oldM.classList.remove("enter"); oldM.classList.add("leave"); el.appendChild(oldM);
+    const done=()=>oldM.remove(); oldM.querySelector(".kmod-box").addEventListener("animationend",done,{ once:true }); setTimeout(done,320);
+  }
   if(typeof tutCheck==="function")tutCheck();   // 初めての場面なら秘書が案内する(→docs/36)
   briefCheck();   // 準備の段に入ったら秘書のブリーフィング(→docs/46)
   msBind();       // HOME の試合の帯(→docs/45 §45.16)

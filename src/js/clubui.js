@@ -159,7 +159,7 @@ function showClub(keepScroll){
   if(typeof eeBindDrag==="function")eeBindDrag();
   if(typeof bgmPlay==="function")bgmPlay("club");   // 監督室の BGM(→docs/14 第4弾)
   const el=document.getElementById("club"), old=el.querySelector(".cl-main"), y=old?old.scrollTop:0;
-  const kb=el.querySelector(".kmod-box"), ky=kb?kb.scrollTop:0;
+  const kb=el.querySelector(".kmod-box"), ky=kb?kb.scrollTop:0, oldM=kb?kb.closest(".kmodal"):null;
   CL.fx=nextFixture(CL.S,CL.W);
   if(CL.S&&CL.S.htNotice){ delete CL.S.htNotice; setTimeout(()=>infoBar(["💬 "+secOf(CL.S).name+"「ハーフタイムの指示は、これからは任期ごとにチーム練習で身につけるそうです。前に覚えた指示はいったんリセットですね。」"]),0); }   // →docs/26 §26.5
   el.innerHTML=clubHtml();
@@ -181,6 +181,11 @@ function showClub(keepScroll){
   // モーダルは開いたときだけ下から出る(中を操作して描き直すたびには動かさない)
   if(kb2&&!CL._modal)kb2.closest(".kmodal").classList.add("enter");
   CL._modal=!!kb2;
+  // 閉じるときは下へ抜ける(開くときの逆。→docs/14 §14.225)。描き直しで消えた古いフロートを一瞬だけ残して動かす
+  if(oldM&&!kb2&&document.body.classList.contains("th-wl")&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    oldM.classList.remove("enter"); oldM.classList.add("leave"); el.appendChild(oldM);
+    const done=()=>oldM.remove(); oldM.querySelector(".kmod-box").addEventListener("animationend",done,{ once:true }); setTimeout(done,320);
+  }
   if(typeof tutCheck==="function")tutCheck();   // 初めての場面なら秘書が案内する(→docs/36)
   briefCheck();   // 準備の段に入ったら秘書のブリーフィング(→docs/46)
   msBind();       // HOME の試合の帯(→docs/45 §45.16)
