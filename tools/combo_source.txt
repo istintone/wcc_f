@@ -8,7 +8,7 @@ cat03 cat04 | ガーディアン | block
 nld03 nld04 | ツインロック | duel
 nld06 nld07 nld08 | サイクロン | cyclone
 msd03 msd04 | エアマスター | air
-msd08 msd09 msd11 | トライデント | shot
+msd08 msd09 msd11 | トリプルアタック | shot
 mdb06 mdb07 mdb08 | アイアンマン | press
 mdb09 mdb10 mdb11 | ライトニング | deep
 mib02 mib03 mib04 | フォートレス | fort
@@ -25,3 +25,14 @@ rma09 rma16 | 流動する至宝 | invade
 mun03 mun04 | シルク＆スティール | duel
 int03 int04 | 要塞 | fort
 bar06 bar07 bar08 | ティキタカ | tempo
+# ATLE の2組目から(2026-12-08。オーナー命名。rma06 の組は実名を避けた名前)
+ars10 ars11 | アンバウンド | thru
+ars09 ars11 ars05 | デンジャーゾーン | magic
+ars07 ars08 ars09 ars06 | パーフェクトボックス | tempo
+rma10 rma08 rma11 rma09 | ガラクティコス | magic
+rma05 rma10 | 左の黄金律 | cross
+rma06 rma04 rma03 | ホールディング・ロール | cut
+mun09 mun10 mun11 | トライデント | ctr
+mun07 mun08 | オーケストレータ | tempo
+mun12 mun07 | クラス・オブ・92 | pass
+mun01 mun03 mun04 | 鉄壁のトライアングル | airD
