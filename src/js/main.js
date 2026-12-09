@@ -242,7 +242,8 @@ function htDraw(h){
     '<marker id="htAhD" markerWidth="6" markerHeight="6" refX="3.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="'+wh+'"/></marker></defs>'+g.join("")+'</svg>'+
     '<div class="ht-band"><b>HALF TIME</b><span>TACTICS</span></div>');
 }
-/** ハーフタイムが終わった(字幕が閉じた)。選んだ指示をエンジンへ。付箋ははがれ、選んだ1枚だけ札の横に残ってから消える */
+/** ハーフタイムが終わった(字幕が閉じた)。選んだ指示をエンジンへ。付箋ははがれ、選んだ1枚だけ札の横に残ってから消える。
+ *  盤面がキックオフのときと同じ姿に戻ってから後半を始める(効果を残したまま後半に入らない。→docs/14 §14.229) */
 function htFinish(){
   const h=HTB.sel!=null?HTB.set[HTB.sel]:null, K=TUNING.ht, lay=HTB.lay;
   if(h){ orderMatch(G.M,"H",{ type:"htPlan", up:h.up, down:h.down, k:h.k, stam:h.stam, pos:h.pos, name:h.name }); say("監督「"+h.name+"！」",false,"boss"); }
@@ -251,8 +252,7 @@ function htFinish(){
     const band=$("board").querySelector(".ht-band"), br=band?band.getBoundingClientRect():null;
     lay.querySelectorAll(".hn").forEach(n=>{ if(n.classList.contains("on")&&br){ n.classList.add("keep"); n.style.left=Math.round(br.right+4)+"px"; n.style.top=Math.round(br.top-2)+"px"; } else n.classList.add("peel"); }); }
   HTB.t.push(setTimeout(()=>{ if(HTB.lay)HTB.lay.classList.add("fade"); $("board").classList.add("ht-fade"); },K.keepMs));
-  HTB.t.push(setTimeout(htBoardClear,K.keepMs+400));
-  setPlaying(true);
+  HTB.t.push(setTimeout(()=>{ htBoardClear(); setPlaying(true); },K.keepMs+400));
 }
 /** 層・付箋・光を片づける */
 function htBoardClear(){

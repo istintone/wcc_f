@@ -3455,3 +3455,18 @@ body.ht-board #pad .mid{opacity:0;pointer-events:none}
 body.ht-board #deck,body.ht-board #pad{background:linear-gradient(rgba(16,20,27,.42),rgba(16,20,27,.42)),repeating-linear-gradient(120deg,rgba(0,0,0,.03) 0 1px,transparent 1px 22px),linear-gradient(180deg,#e9e5de,#dcd7ce)!important;box-shadow:none!important}
 body.ht-board #pad{border-top-color:rgba(16,20,27,.35)!important}
 body.ht-board #bench{filter:brightness(.62) saturate(.75);transition:filter .3s}
+/* オールタイムレジェンド: 金のパックが、少しして黒い金に染まる(→docs/14 §14.231) */
+.om-A .pk-top{background:linear-gradient(180deg,rgba(255,230,160,.22),transparent 40%,rgba(0,0,0,.3)),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 1px,rgba(255,220,140,.08) 1px 2px,transparent 2px 4px),
+    repeating-linear-gradient(135deg,#271d07 0 9px,#4a3712 9px 11px)!important}
+.om-A .pk-body{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 13%,rgba(0,0,0,0) 85%,rgba(0,0,0,.55)),
+    linear-gradient(100deg,transparent 14%,rgba(255,226,140,.38) 21%,rgba(255,226,140,.08) 27%,transparent 33%),
+    radial-gradient(ellipse 70% 55% at 50% 46%,rgba(255,210,110,.22),transparent 70%),
+    repeating-linear-gradient(135deg,#271d07 0 9px,#3b2d0f 9px 11px)!important}
+.om-A .pk-body::before{border-color:rgba(212,175,55,.75)!important}
+.om-A .pk-logo{filter:brightness(.8) sepia(1) saturate(2.1) hue-rotate(-8deg) drop-shadow(2px 3px 0 rgba(0,0,0,.6))!important}
+.om-A .pk-body i{background:linear-gradient(115deg,transparent 25%,rgba(255,214,110,.8) 45%,transparent 65%)!important}
+.om-A .pk-wrap{filter:drop-shadow(0 0 16px rgba(212,160,40,.95)) drop-shadow(0 14px 18px rgba(0,0,0,.6))!important}
+.pk-slot.om-A .pk-aura{display:block!important;opacity:0;inset:-40px;filter:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,244,200,1) 0,rgba(255,200,80,.8) 30%,rgba(120,80,10,0) 70%);animation:atleIn .7s ease-out 1}
+@keyframes atleIn{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}

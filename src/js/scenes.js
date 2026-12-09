@@ -330,13 +330,17 @@ function sceneCard(id,isNew,go){
       '</div></div>'+
     '<div class="pk-msg"><b class="pk-pull">PULL<i>↓</i></b></div>',   // パックを下へ引き出す(→docs/14 §14.62)
     { lock:500 });
-  SC.card={ r, shown, promo, isNew, c, go, stage:0 };
+  SC.card={ r, shown, promo, isNew, c, go, stage:0, atle:c.rar==="A" };
+  // オールタイムレジェンドは金のあと、もう一段「黒い金」に染まる(→docs/14 §14.231)
+  SC.toA=c.rar==="A"?()=>{ clearTimeout(SC.atleT); SC.toA=null; const sl=SC.el.querySelector(".pk-slot"); if(sl)sl.classList.add("om-A"); sndShimmer(true); }:null;
+  SC.armA=()=>{ if(SC.toA)SC.atleT=setTimeout(()=>SC.toA&&SC.toA(),P.atleMs); };
   SC.promote=()=>{
     clearTimeout(SC.promoT); SC.promote=null;
     const slot=SC.el.querySelector(".pk-slot");
     if(!slot||slot.classList.contains("om-"+r))return;
     slot.classList.remove("om-"+shown); slot.classList.add("om-"+r,"promo");
     sndShimmer(r==="L");
+    SC.armA();
   };
   // 引く・破るは、なぞっても押しても進む(なぞる向き: 引く = 下、破る = 横)
   const pack=SC.el.querySelector(".pk-pack"); let p0=null;
@@ -371,12 +375,13 @@ function packStep(){
     msg.innerHTML='<b class="pk-pull rip">RIP A PACK!<i>↗</i></b>';   // PULL と同じ表し方(→docs/14 §14.172)
     sndPull(); if(K.shown!=="W")setTimeout(()=>sndShimmer(K.shown==="L"),420);
     SC.promoT=K.promo?setTimeout(()=>SC.promote&&SC.promote(),TUNING.pack.promoMs):0;
-    if(!K.promo)SC.promote=null;
+    if(!K.promo){ SC.promote=null; SC.armA(); }
     SC.busy=true; setTimeout(()=>{ SC.busy=false; },550);
     return;
   }
   if(K.stage===1){
     if(SC.promote)SC.promote();                 // 昇格の前に破ったら、先に昇格させる
+    if(SC.toA)SC.toA();
     K.stage=2; slot.classList.replace("st1","st2");
     if(K.r==="K"||K.r==="L")slot.classList.add("rip-"+K.r);   // ワールドクラス・レジェンドは破れ目に閃光(→docs/14 §14.173)
     sndTear();

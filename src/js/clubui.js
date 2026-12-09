@@ -839,7 +839,10 @@ function sqTagList(S){
 function sqTagLineHtml(S){
   const v=sqTagList(S), xi=S.sq.slice(0,11);
   if(!v.length&&!nearCombos(S).length&&!xi.some(id=>TAGS["u_"+id]))return "";
-  return '<button class="sq-tagln" data-act="tagsopen"><small>TAGS</small><span class="tl-c">'+v.map(tagSpan).join("")+'</span><b class="tl-go">›</b></button>';
+  // 札は一覧(tagsModalHtml)と同じ顔ぶれ: 称号・コンビ・先発の固有・あと1人のコンビ(行だけ出て中身が空にならないように)
+  const unq=xi.filter(id=>TAGS["u_"+id]).map(id=>({ name:TAGS["u_"+id].name, cls:'up unq' }));
+  const near=nearCombos(S).map(n=>({ name:COMBOS[n.id].name, cls:'up cmb near', left:'あと1人' }));
+  return '<button class="sq-tagln" data-act="tagsopen"><small>TAGS</small><span class="tl-c">'+v.concat(unq,near).map(tagSpan).join("")+'</span><b class="tl-go">›</b></button>';
 }
 /** タグの一覧(SQUAD)。称号・コンビ(あと1人の組も)・先発の固有。持っていない・見たことのない相手は「?」 */
 function tagsModalHtml(){

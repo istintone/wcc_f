@@ -318,7 +318,8 @@ const TUNING={
     //   tplK … 型のひな形の山と谷を、平均へ寄せる割合(1 = そのまま)。平均の合計と 20 の数で合わせた(→docs/32 §32.9)
     traitU:0.7, gradeMid:1.7, gradeK2:1.8, gradeW:[1.6,1.3,1.0,0.7,0.5,0.4], tplK:0.75,
     // めくる前の予兆(→docs/07 §7.12)。裏の光り方はレア度どおり。promo の割合で、一段下の光り方から途中で本来の光り方へ上がる
-    promo:{ B:0.15, K:0.35, L:0.5 }, promoMs:1300 },
+    promo:{ B:0.15, K:0.35, L:0.5 }, promoMs:1300,
+    atleMs:1500 },   // atleMs … オールタイムレジェンドは金になってから、この長さのあとで黒い金に染まる(→docs/14 §14.231)
   // 試合の採点(→docs/07 §7.12)。base 点から足し引きして 0.5 刻み・min〜max に収める。記録(イベント)だけから数える
   //   goal/assist … 得点・最後のパス / onT/miss … 枠内・枠外 / passOk … 通したパス・運び(合計は passMax まで)
   //   lost … 奪われた / won … 奪った / save・block … 止めた / concede … 失点(GK) / concedeDf … 失点(DF 1人あたり)
@@ -365,7 +366,7 @@ const TUNING={
   //   allK … 上がる軸がオフェンス・ディフェンスのときの力の倍率 / otherK … ほかの軸(受ける・追う・防ぐ・スタミナ・空中戦)の倍率
   //   downR … 下がる軸の効き(上がる軸に対する割合)/ basicK … 初めから使える指示の効き / graph … 後半のあいだ成長グラフに足す量(ランクが上がることがある。金色は変わらない)
   // unlock … 称号のレア訓練を何回で指示を身につけるか(任期の中だけ。→docs/26 §26.5)/ budget・stamMul・posMul・kMax … 指示の強さをそろえる物差し / stamK … 消耗の指示のスタミナの減り
-  ht:{ unlock:3, budget:1.2, stamMul:1.25, posMul:1.6, kMax:2, stamK:1.5, max:3, timer:15000, stickMs:160, keepMs:2600, allK:0.012, otherK:0.05, downR:0.6, basicK:0.5, graph:8 },
+  ht:{ unlock:3, budget:1.2, stamMul:1.25, posMul:1.6, kMax:2, stamK:1.5, max:3, timer:15000, stickMs:160, keepMs:1400, allK:0.012, otherK:0.05, downR:0.6, basicK:0.5, graph:8 },
   // クラブ新聞(→docs/07 §7.13)。max … 残す記事の数 / recent … HOME に出す直近の試合の数
   paper:{ max:30, recent:5 },
   // 秘書(→docs/08 §8.7)。lv … 親密度の段の境目(他人行儀 → 打ち解けた → 信頼 → 右腕 → 相棒 → 最良のパートナー。右腕から上は 2026-12-09。→docs/53 §53.3)/ follow … 段ごとのフォローの率

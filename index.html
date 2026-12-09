@@ -4078,6 +4078,21 @@ body.ht-board #pad .mid{opacity:0;pointer-events:none}
 body.ht-board #deck,body.ht-board #pad{background:linear-gradient(rgba(16,20,27,.42),rgba(16,20,27,.42)),repeating-linear-gradient(120deg,rgba(0,0,0,.03) 0 1px,transparent 1px 22px),linear-gradient(180deg,#e9e5de,#dcd7ce)!important;box-shadow:none!important}
 body.ht-board #pad{border-top-color:rgba(16,20,27,.35)!important}
 body.ht-board #bench{filter:brightness(.62) saturate(.75);transition:filter .3s}
+/* オールタイムレジェンド: 金のパックが、少しして黒い金に染まる(→docs/14 §14.231) */
+.om-A .pk-top{background:linear-gradient(180deg,rgba(255,230,160,.22),transparent 40%,rgba(0,0,0,.3)),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 1px,rgba(255,220,140,.08) 1px 2px,transparent 2px 4px),
+    repeating-linear-gradient(135deg,#271d07 0 9px,#4a3712 9px 11px)!important}
+.om-A .pk-body{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 13%,rgba(0,0,0,0) 85%,rgba(0,0,0,.55)),
+    linear-gradient(100deg,transparent 14%,rgba(255,226,140,.38) 21%,rgba(255,226,140,.08) 27%,transparent 33%),
+    radial-gradient(ellipse 70% 55% at 50% 46%,rgba(255,210,110,.22),transparent 70%),
+    repeating-linear-gradient(135deg,#271d07 0 9px,#3b2d0f 9px 11px)!important}
+.om-A .pk-body::before{border-color:rgba(212,175,55,.75)!important}
+.om-A .pk-logo{filter:brightness(.8) sepia(1) saturate(2.1) hue-rotate(-8deg) drop-shadow(2px 3px 0 rgba(0,0,0,.6))!important}
+.om-A .pk-body i{background:linear-gradient(115deg,transparent 25%,rgba(255,214,110,.8) 45%,transparent 65%)!important}
+.om-A .pk-wrap{filter:drop-shadow(0 0 16px rgba(212,160,40,.95)) drop-shadow(0 14px 18px rgba(0,0,0,.6))!important}
+.pk-slot.om-A .pk-aura{display:block!important;opacity:0;inset:-40px;filter:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,244,200,1) 0,rgba(255,200,80,.8) 30%,rgba(120,80,10,0) 70%);animation:atleIn .7s ease-out 1}
+@keyframes atleIn{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
 
 /* =========================================================================
    wcc_f — ネオンのデザインシステム(→docs/14 §14.18)。既定のテーマ(th-bk。ブラック × レッド)にだけ掛かる。
@@ -6208,7 +6223,8 @@ const TUNING={
     //   tplK … 型のひな形の山と谷を、平均へ寄せる割合(1 = そのまま)。平均の合計と 20 の数で合わせた(→docs/32 §32.9)
     traitU:0.7, gradeMid:1.7, gradeK2:1.8, gradeW:[1.6,1.3,1.0,0.7,0.5,0.4], tplK:0.75,
     // めくる前の予兆(→docs/07 §7.12)。裏の光り方はレア度どおり。promo の割合で、一段下の光り方から途中で本来の光り方へ上がる
-    promo:{ B:0.15, K:0.35, L:0.5 }, promoMs:1300 },
+    promo:{ B:0.15, K:0.35, L:0.5 }, promoMs:1300,
+    atleMs:1500 },   // atleMs … オールタイムレジェンドは金になってから、この長さのあとで黒い金に染まる(→docs/14 §14.231)
   // 試合の採点(→docs/07 §7.12)。base 点から足し引きして 0.5 刻み・min〜max に収める。記録(イベント)だけから数える
   //   goal/assist … 得点・最後のパス / onT/miss … 枠内・枠外 / passOk … 通したパス・運び(合計は passMax まで)
   //   lost … 奪われた / won … 奪った / save・block … 止めた / concede … 失点(GK) / concedeDf … 失点(DF 1人あたり)
@@ -6255,7 +6271,7 @@ const TUNING={
   //   allK … 上がる軸がオフェンス・ディフェンスのときの力の倍率 / otherK … ほかの軸(受ける・追う・防ぐ・スタミナ・空中戦)の倍率
   //   downR … 下がる軸の効き(上がる軸に対する割合)/ basicK … 初めから使える指示の効き / graph … 後半のあいだ成長グラフに足す量(ランクが上がることがある。金色は変わらない)
   // unlock … 称号のレア訓練を何回で指示を身につけるか(任期の中だけ。→docs/26 §26.5)/ budget・stamMul・posMul・kMax … 指示の強さをそろえる物差し / stamK … 消耗の指示のスタミナの減り
-  ht:{ unlock:3, budget:1.2, stamMul:1.25, posMul:1.6, kMax:2, stamK:1.5, max:3, timer:15000, stickMs:160, keepMs:2600, allK:0.012, otherK:0.05, downR:0.6, basicK:0.5, graph:8 },
+  ht:{ unlock:3, budget:1.2, stamMul:1.25, posMul:1.6, kMax:2, stamK:1.5, max:3, timer:15000, stickMs:160, keepMs:1400, allK:0.012, otherK:0.05, downR:0.6, basicK:0.5, graph:8 },
   // クラブ新聞(→docs/07 §7.13)。max … 残す記事の数 / recent … HOME に出す直近の試合の数
   paper:{ max:30, recent:5 },
   // 秘書(→docs/08 §8.7)。lv … 親密度の段の境目(他人行儀 → 打ち解けた → 信頼 → 右腕 → 相棒 → 最良のパートナー。右腕から上は 2026-12-09。→docs/53 §53.3)/ follow … 段ごとのフォローの率
@@ -16849,7 +16865,10 @@ function sqTagList(S){
 function sqTagLineHtml(S){
   const v=sqTagList(S), xi=S.sq.slice(0,11);
   if(!v.length&&!nearCombos(S).length&&!xi.some(id=>TAGS["u_"+id]))return "";
-  return '<button class="sq-tagln" data-act="tagsopen"><small>TAGS</small><span class="tl-c">'+v.map(tagSpan).join("")+'</span><b class="tl-go">›</b></button>';
+  // 札は一覧(tagsModalHtml)と同じ顔ぶれ: 称号・コンビ・先発の固有・あと1人のコンビ(行だけ出て中身が空にならないように)
+  const unq=xi.filter(id=>TAGS["u_"+id]).map(id=>({ name:TAGS["u_"+id].name, cls:'up unq' }));
+  const near=nearCombos(S).map(n=>({ name:COMBOS[n.id].name, cls:'up cmb near', left:'あと1人' }));
+  return '<button class="sq-tagln" data-act="tagsopen"><small>TAGS</small><span class="tl-c">'+v.concat(unq,near).map(tagSpan).join("")+'</span><b class="tl-go">›</b></button>';
 }
 /** タグの一覧(SQUAD)。称号・コンビ(あと1人の組も)・先発の固有。持っていない・見たことのない相手は「?」 */
 function tagsModalHtml(){
@@ -22280,13 +22299,17 @@ function sceneCard(id,isNew,go){
       '</div></div>'+
     '<div class="pk-msg"><b class="pk-pull">PULL<i>↓</i></b></div>',   // パックを下へ引き出す(→docs/14 §14.62)
     { lock:500 });
-  SC.card={ r, shown, promo, isNew, c, go, stage:0 };
+  SC.card={ r, shown, promo, isNew, c, go, stage:0, atle:c.rar==="A" };
+  // オールタイムレジェンドは金のあと、もう一段「黒い金」に染まる(→docs/14 §14.231)
+  SC.toA=c.rar==="A"?()=>{ clearTimeout(SC.atleT); SC.toA=null; const sl=SC.el.querySelector(".pk-slot"); if(sl)sl.classList.add("om-A"); sndShimmer(true); }:null;
+  SC.armA=()=>{ if(SC.toA)SC.atleT=setTimeout(()=>SC.toA&&SC.toA(),P.atleMs); };
   SC.promote=()=>{
     clearTimeout(SC.promoT); SC.promote=null;
     const slot=SC.el.querySelector(".pk-slot");
     if(!slot||slot.classList.contains("om-"+r))return;
     slot.classList.remove("om-"+shown); slot.classList.add("om-"+r,"promo");
     sndShimmer(r==="L");
+    SC.armA();
   };
   // 引く・破るは、なぞっても押しても進む(なぞる向き: 引く = 下、破る = 横)
   const pack=SC.el.querySelector(".pk-pack"); let p0=null;
@@ -22321,12 +22344,13 @@ function packStep(){
     msg.innerHTML='<b class="pk-pull rip">RIP A PACK!<i>↗</i></b>';   // PULL と同じ表し方(→docs/14 §14.172)
     sndPull(); if(K.shown!=="W")setTimeout(()=>sndShimmer(K.shown==="L"),420);
     SC.promoT=K.promo?setTimeout(()=>SC.promote&&SC.promote(),TUNING.pack.promoMs):0;
-    if(!K.promo)SC.promote=null;
+    if(!K.promo){ SC.promote=null; SC.armA(); }
     SC.busy=true; setTimeout(()=>{ SC.busy=false; },550);
     return;
   }
   if(K.stage===1){
     if(SC.promote)SC.promote();                 // 昇格の前に破ったら、先に昇格させる
+    if(SC.toA)SC.toA();
     K.stage=2; slot.classList.replace("st1","st2");
     if(K.r==="K"||K.r==="L")slot.classList.add("rip-"+K.r);   // ワールドクラス・レジェンドは破れ目に閃光(→docs/14 §14.173)
     sndTear();
@@ -22869,7 +22893,8 @@ function htDraw(h){
     '<marker id="htAhD" markerWidth="6" markerHeight="6" refX="3.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="'+wh+'"/></marker></defs>'+g.join("")+'</svg>'+
     '<div class="ht-band"><b>HALF TIME</b><span>TACTICS</span></div>');
 }
-/** ハーフタイムが終わった(字幕が閉じた)。選んだ指示をエンジンへ。付箋ははがれ、選んだ1枚だけ札の横に残ってから消える */
+/** ハーフタイムが終わった(字幕が閉じた)。選んだ指示をエンジンへ。付箋ははがれ、選んだ1枚だけ札の横に残ってから消える。
+ *  盤面がキックオフのときと同じ姿に戻ってから後半を始める(効果を残したまま後半に入らない。→docs/14 §14.229) */
 function htFinish(){
   const h=HTB.sel!=null?HTB.set[HTB.sel]:null, K=TUNING.ht, lay=HTB.lay;
   if(h){ orderMatch(G.M,"H",{ type:"htPlan", up:h.up, down:h.down, k:h.k, stam:h.stam, pos:h.pos, name:h.name }); say("監督「"+h.name+"！」",false,"boss"); }
@@ -22878,8 +22903,7 @@ function htFinish(){
     const band=$("board").querySelector(".ht-band"), br=band?band.getBoundingClientRect():null;
     lay.querySelectorAll(".hn").forEach(n=>{ if(n.classList.contains("on")&&br){ n.classList.add("keep"); n.style.left=Math.round(br.right+4)+"px"; n.style.top=Math.round(br.top-2)+"px"; } else n.classList.add("peel"); }); }
   HTB.t.push(setTimeout(()=>{ if(HTB.lay)HTB.lay.classList.add("fade"); $("board").classList.add("ht-fade"); },K.keepMs));
-  HTB.t.push(setTimeout(htBoardClear,K.keepMs+400));
-  setPlaying(true);
+  HTB.t.push(setTimeout(()=>{ htBoardClear(); setPlaying(true); },K.keepMs+400));
 }
 /** 層・付箋・光を片づける */
 function htBoardClear(){
