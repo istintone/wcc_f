@@ -185,14 +185,14 @@ function htStatsHtml(M){
     '<div class="hs-ev"><ul>'+col("H")+'</ul><ul class="a">'+col("A")+'</ul></div></div>'+tm("hudAc","hudA")+'</div></div></div>';
 }
 const htAbbr=t=>t.split("").map(a=>AXIS_ABBR[a]).join(" ");
-const htNoteFx=h=>(h.up?'<i class="up">'+(h.pos?h.pos.join("/")+" ":"")+htAbbr(h.up)+" ↑</i>":"")+(h.down?'<i class="dn">'+htAbbr(h.down)+" ↓</i>":"")+(h.stam?'<i class="dn">STAMINA ↓</i>':"");
+const htNoteFx=h=>(h.up?'<i class="up">'+(h.pos?h.pos.join("/")+" ":"")+htAbbr(h.up)+" ↑</i>":"")+(h.down?'<i class="dn">'+htAbbr(h.down)+" ↓</i>":"")+(h.stam?'<i class="dn">EXHAUST ↑</i>':"");
 /** 付箋を貼る(1枚ずつ、ペタ・ペタ・ペタ) */
 function htNotesOpen(set){
   htBoardClear(); HTB.set=set; HTB.sel=null;
   // 下半分は戦術ボードになりきる: 操作の台は左右へ退き、付箋は右下の「後半へ」の上に3枚重ねて貼る(上の実況には載せない)。
   // 位置はアプリの列(#deck)の右端から測る(PC の広い画面でも列からはみ出さない)
   const K=TUNING.ht, dk=$("deck").getBoundingClientRect(), pd=$("pad").getBoundingClientRect(), rt=Math.max(0,innerWidth-dk.right)+10;
-  const bot=Math.min(innerHeight,Math.max(pd.bottom,dk.bottom)), goT=bot-48, step=50, n=set.length;
+  const bot=Math.min(innerHeight,Math.max(pd.bottom,dk.bottom)), goT=bot-42, step=42, n=set.length;
   const P=set.map((_,i)=>({ rt:rt+(i%2?14:2), t:goT-step*(n-i)-4, r:[-3,2,-2,3][i%4] }));
   const at=(o,d)=>'style="right:'+o.rt+'px;top:'+Math.round(o.t)+'px;--r:'+o.r+'deg;--d:'+d+'ms"';
   const lay=document.createElement("div"); lay.id="htNotes";
@@ -235,7 +235,7 @@ function htDraw(h){
     for(const a of h.down||""){ const L=field.filter(q=>inG(q,HT_AX_GRP[a]));
       if(a==="D"&&L.length){ const y=Math.min(...L.map(q=>q.y))-8; g.push('<line x1="12" y1="'+y+'" x2="'+(W-12)+'" y2="'+y+'" class="ln dn"/>'+'<text x="'+(W/2)+'" y="'+(y-6)+'" class="lt">DEF ↓</text>'); }
       else { const c=cen(L); g.push(chip(c.x,c.y+8,AXIS_ABBR[a]+"↓",true)); } } }
-  if(all){ const c=cen(field); g.push(chip(c.x-22,c.y,"ALL↑")); if(h.stam)g.push('<g class="chip dn wide"><rect x="'+(c.x+2)+'" y="'+(c.y-10)+'" width="72" height="18" rx="2"/><text x="'+(c.x+38)+'" y="'+(c.y+4)+'">STAMINA↓</text></g>'); }
+  if(all){ const c=cen(field); g.push(chip(c.x-22,c.y,"ALL↑")); if(h.stam)g.push('<g class="chip dn wide"><rect x="'+(c.x+2)+'" y="'+(c.y-10)+'" width="72" height="18" rx="2"/><text x="'+(c.x+38)+'" y="'+(c.y+4)+'">EXHAUST↑</text></g>'); }
   for(const q of pl)if(q.p.st&&q.p.st.goals)g.push('<g class="gl"><circle cx="'+(q.l+q.w-2)+'" cy="'+(q.y+2)+'" r="7"/><text x="'+(q.l+q.w-2)+'" y="'+(q.y+5.5)+'">⚽</text></g>');
   board.insertAdjacentHTML("beforeend",'<svg class="ht-ly" width="'+W+'" height="'+R.height+'"><defs>'+
     '<marker id="htAh" markerWidth="6" markerHeight="6" refX="3.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="'+red+'"/></marker>'+
