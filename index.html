@@ -7063,7 +7063,7 @@ TUNING.pers={ meet:[0,1,2,1,2,0,2,0,1,2], consult:[0,1,2,0,2,0,1,0,1,2],
        sens:{ motUp:"+m", motDown:"+m" }, ambit:{ big:"s" }, leader:{ teamMotDown:"-s", cap:1 } } };
 const persIdOf=id=>(typeof CARDS!=="undefined"&&CARDS[id]&&CARDS[id].pers&&PERS_IDS.includes(CARDS[id].pers))?CARDS[id].pers:PERS_IDS[hashStr("pers:"+id)%PERS_IDS.length];
 // 隠しイベント: レジェンドマッチ(→docs/44)。comps … 招待状が届く大会(2大巨頭)/ rareP … OB に会っていないときに届く率 / packA … レジェンドパックの2枚目・3枚目がオールタイムレジェンドになる率
-TUNING.lm={ comps:["CT","ICC"], rareP:0.15, packA:0.3 };
+TUNING.lm={ comps:["CT","ICC"], rareP:0.15, packA:0.3, secLv:5, offP:0.3 };
 TUNING.award={ share:[0.28,0.40], asShare:[0.12,0.22], minAp:5, xiRate:6.8, youngAge:23,
   poyW:{ gl:3, as:2, mvp:4, rate:10, title:2 }, mgrTitle:8,
   prize:{ poy:5, shoe:3, gk:3, young:2, mgr:3 }, fans:{ poy:3000, shoe:2000, gk:1500, young:1500, mgr:2000 } };   // 長い期間の賞(→docs/37)
@@ -13335,7 +13335,12 @@ function scoopOppDef(S,fx,d){
  * 試合: 記録に残らない一戦(練習試合と同じ)。勝てばレジェンドパック3枚
  * 前半(lmState / lmOnTitle / lmTeamOf / lmPack)は DOM に触らない。後半(lm…Html / lmMatchStart / lmMatchEnd)は画面
  */
-const lmState=S=>S.lm||(S.lm={ inv:null, done:0, won:{} });
+const lmState=S=>{ const Z=S.lm||(S.lm={ inv:null, done:0, won:{} }); if(!Z.off)Z.off={}; return Z; };
+/** 正規の道(→docs/53 §53.3): 解放したレガシー(レジェンドの軌跡を終えた主役)の、元の伝説のチーム */
+function lmLegacyTeams(S){
+  const D=S.story&&S.story.done||{}, L=typeof LEGEND_CLUBS!=="undefined"?LEGEND_CLUBS.map(c=>c[0]):[];
+  return Object.keys(D).filter(id=>D[id]).map(id=>({ hero:id, team:id.slice(0,3).toUpperCase() })).filter(x=>L.includes(x.team)&&TEAMS[x.team]);
+}
 /** 挑む伝説のチーム(まだ勝っていないチームから。全部勝っていれば最初のチーム) */
 function lmTeamOf(S){
   const L=typeof LEGEND_CLUBS!=="undefined"?LEGEND_CLUBS.map(c=>c[0]).filter(id=>TEAMS[id]):[]; if(!L.length)return null;
@@ -13344,7 +13349,15 @@ function lmTeamOf(S){
 /** 大会を獲ったとき(applyResult から)。CT・ICC なら招待状を立てる */
 function lmOnTitle(S,comp,out){
   const K=TUNING.lm, Z=lmState(S);
-  if(!K.comps.includes(comp)||Z.done===S.term||Z.inv||S.termOver)return;
+  if(Z.inv||S.termOver)return;
+  // 正規の道: 秘書が最良のパートナーなら、解放したレガシーのチームごとに抽選(1チームにつき任期に1度)
+  if(typeof secLv==="function"&&secLv(S)>=K.secLv){
+    const rng=mulberry32((S.seed^hashStr("lmo:"+S.term+":"+S.played+":"+comp))>>>0);
+    for(const x of lmLegacyTeams(S)){
+      if(Z.off[x.team]===S.term)continue;
+      if(rng()<K.offP){ Z.off[x.team]=S.term; Z.inv={ team:x.team, term:S.term, hero:x.hero };
+        out.push("✉ "+secOf(S).name+" が、伝説の一戦の話を持ってきた"); return; } } }
+  if(!K.comps.includes(comp)||Z.done===S.term)return;
   const rare=mulberry32((S.seed^hashStr("lm:"+S.term+":"+S.played))>>>0)()<K.rareP;
   if(!S.obSeed&&!rare)return;
   const team=lmTeamOf(S); if(!team)return;
@@ -13365,7 +13378,7 @@ function lmInviteHtml(){
   const S=CL.S, Z=lmState(S); if(!Z.inv||S.termOver)return "";
   const T=TEAMS[Z.inv.team];
   return '<section class="sec sec-ev lm-inv">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag lm">LEGEND</em></b>'+
-    '<p>'+(Z.inv.ob?'あの伝説の OB から、招待状が届きました。「約束どおり、わたしの昔の仲間たちと一戦、どうだろう」とのことです。':'差出人のない招待状が届きました。「頂点に立ったクラブへ。伝説と一戦、交えてみないか」……。')+'</p>'+
+    '<p>'+(Z.inv.hero?'監督、'+nameOf(CARDS[Z.inv.hero])+'さんの昔の仲間たちが、一戦を望んでいるそうです。わたしから、ぜひにとお願いしておきました。':Z.inv.ob?'あの伝説の OB から、招待状が届きました。「約束どおり、わたしの昔の仲間たちと一戦、どうだろう」とのことです。':'差出人のない招待状が届きました。「頂点に立ったクラブへ。伝説と一戦、交えてみないか」……。')+'</p>'+
     '<p class="lm-vs"><b>LEGEND MATCH</b> '+teamNameOf(T)+' <small>'+(T.season||"")+'</small></p>'+
     '<div class="sec-ch"><button class="btn ch" data-act="lmgo">挑む</button></div></div></section>';
 }
@@ -13385,7 +13398,7 @@ function lmMatchStart(){
 /** 試合が終わった(main.js の FULL TIME から)。勝てばレジェンドパック。勝っても負けても、任期に1回 */
 function lmMatchEnd(M){
   const S=CL.S, Z=lmState(S), team=G.meta.team, win=M.home.score>M.away.score||(M.pso&&M.pso[0]>M.pso[1]);
-  Z.inv=null; Z.done=S.term;
+  const off=!!(Z.inv&&Z.inv.hero); Z.inv=null; if(!off)Z.done=S.term;   // 正規の道は「任期に1回」に数えない
   if(!win){ persist(S); showClub(); setTimeout(()=>infoBar(["✉ 伝説の OB「いい試合だった。また挑みに来てくれ」"]),300); return; }
   Z.won[team]=true;
   const got=lmPack(S,team); persist(S);

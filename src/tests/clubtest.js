@@ -1237,6 +1237,23 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   const P=E.newCareer(82), got=E.lmPack(P,"ACM"), own=E.TEAMS.ACM.xi.concat(E.TEAMS.ACM.bench);
   check("レジェンドパックは3枚。1枚目は勝った伝説のチームから(ALL-TIME LEGENDS)",got.length===3&&own.includes(got[0].id)&&got.every(g=>P.coll[g.id]>=1));
   let a=0; for(let k=0;k<300;k++){ const Q=E.newCareer(2000+k); Q.term=k+1; for(const g of E.lmPack(Q,"ACM").slice(1))if(E.CARDS[g.id].rar==="A")a++; }
+  // 正規の道(→docs/53 §53.3)
+  { const T=E.newCareer(83), Z=E.lmState(T), LK=E.TUNING.lm, op=LK.offP; LK.offP=1; const o=[];
+    E.lmOnTitle(T,"PRE",o);
+    check("レガシーを解放していなければ、正規の招待は来ない",!Z.inv);
+    T.story=T.story||{}; T.story.done={ ars11:true, rma10:true };
+    E.lmOnTitle(T,"PRE",o);
+    check("秘書が最良のパートナーでなければ、正規の招待は来ない",!Z.inv);
+    T.sec.bond[E.secOf(T).id]=E.TUNING.sec.lv[4]; E.lmOnTitle(T,"PRE",o);
+    check("最良のパートナーなら、カップを獲ると解放したレガシーのチームから招待",!!Z.inv&&Z.inv.hero==="ars11"&&Z.inv.team==="ARS",o.join(" / "));
+    Z.inv=null; E.lmOnTitle(T,"PRE",o);
+    check("次は、まだ当たっていないレガシーのチーム",!!Z.inv&&Z.inv.team==="RMA");
+    Z.inv=null; E.lmOnTitle(T,"PRE",o);
+    check("1チームにつき任期に1度まで",!Z.inv);
+    T.term++; E.lmOnTitle(T,"PRE",o);
+    check("次の任期にはまた抽選がある",!!Z.inv);
+    check("解放したレガシーは最大6チーム",E.lmLegacyTeams({ story:{ done:{ acm09:1, ars11:1, rma10:1, mun09:1, int08:1, bar10:1 } } }).length===6);
+    LK.offP=op; }
   check("2枚目・3枚目は約30%でオールタイムレジェンド(600枚で 140〜230枚)",a>=140&&a<=230,a+"枚");
 }
 { // フラグメント(→docs/48)
