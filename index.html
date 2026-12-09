@@ -22809,13 +22809,15 @@ const htNoteFx=h=>(h.up?'<i class="up">'+(h.pos?h.pos.join("/")+" ":"")+htAbbr(h
 /** 付箋を貼る(1枚ずつ、ペタ・ペタ・ペタ) */
 function htNotesOpen(set){
   htBoardClear(); HTB.set=set; HTB.sel=null;
-  // 下半分は戦術ボードになりきる: 操作の台は左右へ退き、そのあとに付箋を散らす(上の実況には載せない)
-  const K=TUNING.ht, bd=$("board").getBoundingClientRect(), H=innerHeight, r1=Math.min(bd.bottom-14,H-100), r2=H-48;   // 1段目は盤面の下の角(GK の左右)、2段目は画面の下
-  const P=[{ l:10, t:r1, r:-4 },{ rt:12, t:r1-4, r:3 },{ l:34, t:r2, r:2 }];
-  const at=(o,d)=>'style="'+(o.rt!=null?'right:'+o.rt:'left:'+o.l)+'px;top:'+Math.round(o.t)+'px;--r:'+o.r+'deg;--d:'+d+'ms"';
+  // 下半分は戦術ボードになりきる: 操作の台は左右へ退き、付箋は右下の「後半へ」の上に3枚重ねて貼る(上の実況には載せない)。
+  // 位置はアプリの列(#deck)の右端から測る(PC の広い画面でも列からはみ出さない)
+  const K=TUNING.ht, dk=$("deck").getBoundingClientRect(), pd=$("pad").getBoundingClientRect(), rt=Math.max(0,innerWidth-dk.right)+10;
+  const bot=Math.min(innerHeight,Math.max(pd.bottom,dk.bottom)), goT=bot-48, step=50, n=set.length;
+  const P=set.map((_,i)=>({ rt:rt+(i%2?14:2), t:goT-step*(n-i)-4, r:[-3,2,-2,3][i%4] }));
+  const at=(o,d)=>'style="right:'+o.rt+'px;top:'+Math.round(o.t)+'px;--r:'+o.r+'deg;--d:'+d+'ms"';
   const lay=document.createElement("div"); lay.id="htNotes";
-  lay.innerHTML=set.map((x,i)=>'<button class="hn" data-hn="'+i+'" '+at(P[i%P.length],i*K.stickMs)+'><b>'+x.name+'</b><span>'+htNoteFx(x)+'</span></button>').join("")+
-    '<button class="hn go" data-hn="go" '+at({ rt:16, t:r2+6, r:-2 },set.length*K.stickMs)+'><b>後半へ ▶</b></button>';
+  lay.innerHTML=set.map((x,i)=>'<button class="hn" data-hn="'+i+'" '+at(P[i],i*K.stickMs)+'><b>'+x.name+'</b><span>'+htNoteFx(x)+'</span></button>').join("")+
+    '<button class="hn go" data-hn="go" '+at({ rt:rt+4, t:goT, r:-2 },set.length*K.stickMs)+'><b>後半へ ▶</b></button>';
   document.body.appendChild(lay); HTB.lay=lay; $("board").classList.add("ht-open"); document.body.classList.add("ht-board");   // ハーフタイムの間は下半分を沈めて、付箋を浮かせる
   set.concat([0]).forEach((_,i)=>HTB.t.push(setTimeout(()=>sndUi("tap"),i*K.stickMs+120)));
   lay.addEventListener("click",e=>{
