@@ -4022,9 +4022,11 @@ body.th-wr #scene.sc-title .touch{animation:fadeIn .4s 1.3s both,blink 1.1s 1.7s
 #cap.ht .hs-ev .yc,#cap.ht .hs-ev .rc{display:inline-block;width:7px;height:10px;background:#f5c400}
 #cap.ht .hs-ev .rc{background:#e0202f}
 /* 盤面の層: 少し暗くし、効く選手を赤く光らせ、ほかは沈める */
-#board.ht-on::after{content:"";position:absolute;inset:0;background:rgba(10,14,20,.28);pointer-events:none;z-index:1;transition:opacity .4s}
+#board.ht-open::after,#board.ht-on::after{content:"";position:absolute;inset:0;background:rgba(6,9,14,.46);pointer-events:none;z-index:1;transition:opacity .4s}
+#board.ht-open #cards{z-index:2} #board.ht-open .cd{filter:brightness(.82) saturate(.8)}
+#board.ht-on .cd.ht-hot{filter:none}
 #board.ht-on #cards{z-index:2}
-#board.ht-on .cd.ht-dim{filter:saturate(.5) brightness(.85)}
+#board.ht-on .cd.ht-dim{filter:saturate(.45) brightness(.68)}
 #board.ht-on .cd.ht-hot{box-shadow:0 0 0 2.5px #ff2e4d,0 0 14px rgba(255,46,77,.7)}
 #board .ht-ly{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible;transition:opacity .4s}
 #board .ht-ly .ar{fill:none;stroke:#ff2e4d;stroke-width:4;stroke-linecap:round}
@@ -4047,8 +4049,8 @@ body.th-wr #scene.sc-title .touch{animation:fadeIn .4s 1.3s both,blink 1.1s 1.7s
 #board.ht-fade::after,#board.ht-fade .ht-ly,#board.ht-fade .ht-band{opacity:0;transition:opacity .4s}
 /* 付箋(画面のいちばん上。盤面の縁や SUB の枠にも乗る) */
 #htNotes{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
-#htNotes .hn{position:absolute;pointer-events:auto;width:112px;min-height:62px;margin:0;text-align:left;border:0;border-radius:0;padding:8px 8px 7px;display:flex;flex-direction:column;justify-content:space-between;
-  background:#fff36b;color:#222;box-shadow:0 4px 8px rgba(0,0,0,.35);transform:rotate(var(--r));transform-origin:30% 0;
+#htNotes .hn{position:absolute;pointer-events:auto;width:106px;min-height:62px;margin:0;text-align:left;border:0;border-radius:0;padding:8px 8px 7px;display:flex;flex-direction:column;justify-content:space-between;
+  background:#ffef3a;color:#222;box-shadow:0 5px 12px rgba(0,0,0,.5);transform:rotate(var(--r));transform-origin:30% 0;
   transition:transform .18s,box-shadow .18s,background .18s,left .35s,top .35s;animation:hnStick .3s var(--d,0ms) cubic-bezier(.2,1.4,.4,1) backwards}
 #htNotes .hn::after{content:"";position:absolute;right:0;bottom:0;border-width:0 0 12px 12px;border-style:solid;border-color:transparent transparent #e2d24a transparent}
 #htNotes .hn b{font-size:12.5px;font-weight:900;color:#222;line-height:1.25}
@@ -22800,12 +22802,13 @@ const htNoteFx=h=>'<i class="up">'+(h.pos?h.pos.join("・")+"の ":"")+(h.up?h.u
 function htNotesOpen(set){
   htBoardClear(); HTB.set=set; HTB.sel=null;
   const bd=$("board").getBoundingClientRect(), bn=BD.bench.getBoundingClientRect(), h=bd.height, K=TUNING.ht;
-  const P=[[bd.left-8,bd.top+h*.15,-6],[bn.left-70,bd.top+h*.40,5],[bd.left-4,bd.top+h*.64,-3]];
+  // 盤面の外側(上の実況・SUB の列・下の操作の台)にかけて貼り、ピッチを見えるように残す
+  const P=[[8,bd.top-58,-5],[bn.left-40,bd.top+h*.34,5],[8,bd.bottom-40,-3]];
   const at=(x,y,r,d)=>'style="left:'+Math.round(x)+'px;top:'+Math.round(y)+'px;--r:'+r+'deg;--d:'+d+'ms"';
   const lay=document.createElement("div"); lay.id="htNotes";
   lay.innerHTML=set.map((x,i)=>{ const p=P[i%P.length]; return '<button class="hn" data-hn="'+i+'" '+at(p[0],p[1]+(i>=P.length?24:0),p[2],i*K.stickMs)+'><b>'+x.name+'</b><span>'+htNoteFx(x)+'</span></button>'; }).join("")+
-    '<button class="hn go" data-hn="go" '+at(bd.left+bd.width/2-60,bd.bottom-28,1,set.length*K.stickMs)+'><b>後半へ ▶</b></button>';
-  document.body.appendChild(lay); HTB.lay=lay;
+    '<button class="hn go" data-hn="go" '+at(bn.left-64,bd.bottom-22,-2,set.length*K.stickMs)+'><b>後半へ ▶</b></button>';
+  document.body.appendChild(lay); HTB.lay=lay; $("board").classList.add("ht-open");   // ハーフタイムの間は盤面を沈めて、付箋を浮かせる
   set.concat([0]).forEach((_,i)=>HTB.t.push(setTimeout(()=>sndUi("tap"),i*K.stickMs+120)));
   lay.addEventListener("click",e=>{
     const b=e.target.closest("[data-hn]"); if(!b||lay.classList.contains("done"))return;
@@ -22864,7 +22867,7 @@ function htFinish(){
 function htBoardClear(){
   HTB.t.forEach(clearTimeout); HTB.t=[];
   if(HTB.lay){ HTB.lay.remove(); HTB.lay=null; }
-  const b=$("board"); if(!b)return; b.classList.remove("ht-on","ht-fade"); b.querySelectorAll(".ht-ly,.ht-band").forEach(e=>e.remove());
+  const b=$("board"); if(!b)return; b.classList.remove("ht-on","ht-open","ht-fade"); b.querySelectorAll(".ht-ly,.ht-band").forEach(e=>e.remove());
   b.querySelectorAll(".cd.ht-hot,.cd.ht-dim").forEach(e=>e.classList.remove("ht-hot","ht-dim"));
 }
 

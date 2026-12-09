@@ -190,12 +190,13 @@ const htNoteFx=h=>'<i class="up">'+(h.pos?h.pos.join("・")+"の ":"")+(h.up?h.u
 function htNotesOpen(set){
   htBoardClear(); HTB.set=set; HTB.sel=null;
   const bd=$("board").getBoundingClientRect(), bn=BD.bench.getBoundingClientRect(), h=bd.height, K=TUNING.ht;
-  const P=[[bd.left-8,bd.top+h*.15,-6],[bn.left-70,bd.top+h*.40,5],[bd.left-4,bd.top+h*.64,-3]];
+  // 盤面の外側(上の実況・SUB の列・下の操作の台)にかけて貼り、ピッチを見えるように残す
+  const P=[[8,bd.top-58,-5],[bn.left-40,bd.top+h*.34,5],[8,bd.bottom-40,-3]];
   const at=(x,y,r,d)=>'style="left:'+Math.round(x)+'px;top:'+Math.round(y)+'px;--r:'+r+'deg;--d:'+d+'ms"';
   const lay=document.createElement("div"); lay.id="htNotes";
   lay.innerHTML=set.map((x,i)=>{ const p=P[i%P.length]; return '<button class="hn" data-hn="'+i+'" '+at(p[0],p[1]+(i>=P.length?24:0),p[2],i*K.stickMs)+'><b>'+x.name+'</b><span>'+htNoteFx(x)+'</span></button>'; }).join("")+
-    '<button class="hn go" data-hn="go" '+at(bd.left+bd.width/2-60,bd.bottom-28,1,set.length*K.stickMs)+'><b>後半へ ▶</b></button>';
-  document.body.appendChild(lay); HTB.lay=lay;
+    '<button class="hn go" data-hn="go" '+at(bn.left-64,bd.bottom-22,-2,set.length*K.stickMs)+'><b>後半へ ▶</b></button>';
+  document.body.appendChild(lay); HTB.lay=lay; $("board").classList.add("ht-open");   // ハーフタイムの間は盤面を沈めて、付箋を浮かせる
   set.concat([0]).forEach((_,i)=>HTB.t.push(setTimeout(()=>sndUi("tap"),i*K.stickMs+120)));
   lay.addEventListener("click",e=>{
     const b=e.target.closest("[data-hn]"); if(!b||lay.classList.contains("done"))return;
@@ -254,7 +255,7 @@ function htFinish(){
 function htBoardClear(){
   HTB.t.forEach(clearTimeout); HTB.t=[];
   if(HTB.lay){ HTB.lay.remove(); HTB.lay=null; }
-  const b=$("board"); if(!b)return; b.classList.remove("ht-on","ht-fade"); b.querySelectorAll(".ht-ly,.ht-band").forEach(e=>e.remove());
+  const b=$("board"); if(!b)return; b.classList.remove("ht-on","ht-open","ht-fade"); b.querySelectorAll(".ht-ly,.ht-band").forEach(e=>e.remove());
   b.querySelectorAll(".cd.ht-hot,.cd.ht-dim").forEach(e=>e.classList.remove("ht-hot","ht-dim"));
 }
 
