@@ -184,19 +184,19 @@ function htStatsHtml(M){
   return '<div class="ht-st wide"><div class="ht-stbox"><div class="hs-w">'+tm("hudHc","hudH")+'<div class="hs-c"><h5>STATS</h5>'+resStatsHtml(M)+
     '<div class="hs-ev"><ul>'+col("H")+'</ul><ul class="a">'+col("A")+'</ul></div></div>'+tm("hudAc","hudA")+'</div></div></div>';
 }
-const htNoteFx=h=>'<i class="up">'+(h.pos?h.pos.join("・")+"の ":"")+(h.up?h.up.split("").map(a=>HT_AX[a]).join("")+"↑":"")+'</i>'+
-  (h.down?'<i class="dn">'+h.down.split("").map(a=>HT_AX[a]).join("")+"↓</i>":"")+(h.stam?'<i class="dn">スタミナ消耗</i>':"");
+const htAbbr=t=>t.split("").map(a=>AXIS_ABBR[a]).join(" ");
+const htNoteFx=h=>(h.up?'<i class="up">'+(h.pos?h.pos.join("/")+" ":"")+htAbbr(h.up)+" ↑</i>":"")+(h.down?'<i class="dn">'+htAbbr(h.down)+" ↓</i>":"")+(h.stam?'<i class="dn">STAMINA ↓</i>':"");
 /** 付箋を貼る(1枚ずつ、ペタ・ペタ・ペタ) */
 function htNotesOpen(set){
   htBoardClear(); HTB.set=set; HTB.sel=null;
-  const bd=$("board").getBoundingClientRect(), bn=BD.bench.getBoundingClientRect(), h=bd.height, K=TUNING.ht;
-  // 盤面の外側(上の実況・SUB の列・下の操作の台)にかけて貼り、ピッチを見えるように残す
-  const P=[[8,bd.top-58,-5],[bn.left-40,bd.top+h*.34,5],[8,bd.bottom-40,-3]];
-  const at=(x,y,r,d)=>'style="left:'+Math.round(x)+'px;top:'+Math.round(y)+'px;--r:'+r+'deg;--d:'+d+'ms"';
+  // 下半分は戦術ボードになりきる: 操作の台は左右へ退き、そのあとに付箋を散らす(上の実況には載せない)
+  const K=TUNING.ht, bd=$("board").getBoundingClientRect(), H=innerHeight, r1=Math.min(bd.bottom-14,H-100), r2=H-48;   // 1段目は盤面の下の角(GK の左右)、2段目は画面の下
+  const P=[{ l:10, t:r1, r:-4 },{ rt:12, t:r1-4, r:3 },{ l:34, t:r2, r:2 }];
+  const at=(o,d)=>'style="'+(o.rt!=null?'right:'+o.rt:'left:'+o.l)+'px;top:'+Math.round(o.t)+'px;--r:'+o.r+'deg;--d:'+d+'ms"';
   const lay=document.createElement("div"); lay.id="htNotes";
-  lay.innerHTML=set.map((x,i)=>{ const p=P[i%P.length]; return '<button class="hn" data-hn="'+i+'" '+at(p[0],p[1]+(i>=P.length?24:0),p[2],i*K.stickMs)+'><b>'+x.name+'</b><span>'+htNoteFx(x)+'</span></button>'; }).join("")+
-    '<button class="hn go" data-hn="go" '+at(bn.left-64,bd.bottom-22,-2,set.length*K.stickMs)+'><b>後半へ ▶</b></button>';
-  document.body.appendChild(lay); HTB.lay=lay; $("board").classList.add("ht-open");   // ハーフタイムの間は盤面を沈めて、付箋を浮かせる
+  lay.innerHTML=set.map((x,i)=>'<button class="hn" data-hn="'+i+'" '+at(P[i%P.length],i*K.stickMs)+'><b>'+x.name+'</b><span>'+htNoteFx(x)+'</span></button>').join("")+
+    '<button class="hn go" data-hn="go" '+at({ rt:16, t:r2+6, r:-2 },set.length*K.stickMs)+'><b>後半へ ▶</b></button>';
+  document.body.appendChild(lay); HTB.lay=lay; $("board").classList.add("ht-open"); document.body.classList.add("ht-board");   // ハーフタイムの間は下半分を沈めて、付箋を浮かせる
   set.concat([0]).forEach((_,i)=>HTB.t.push(setTimeout(()=>sndUi("tap"),i*K.stickMs+120)));
   lay.addEventListener("click",e=>{
     const b=e.target.closest("[data-hn]"); if(!b||lay.classList.contains("done"))return;
@@ -225,15 +225,15 @@ function htDraw(h){
   if(h&&!all){
     for(const a of h.up||""){ const L=pos.filter(q=>inG(q,HT_AX_GRP[a]));
       if(a==="O")L.forEach(q=>g.push(arrow(q.x,q.y-4,1)));
-      else if(a==="D"&&L.length){ const y=Math.min(...L.map(q=>q.y))-8; g.push('<line x1="12" y1="'+y+'" x2="'+(W-12)+'" y2="'+y+'" class="ln"/>'+'<text x="'+(W/2)+'" y="'+(y-6)+'" class="lt">守 ↑</text>'); }
+      else if(a==="D"&&L.length){ const y=Math.min(...L.map(q=>q.y))-8; g.push('<line x1="12" y1="'+y+'" x2="'+(W-12)+'" y2="'+y+'" class="ln"/>'+'<text x="'+(W/2)+'" y="'+(y-6)+'" class="lt">DEF ↑</text>'); }
       else if(a==="R"&&L.length>1){ const s=L.slice().sort((p,q)=>p.x-q.x); g.push('<polygon points="'+s.map(q=>q.x+","+(q.y+q.b)/2).join(" ")+'" class="tri"/>'); }
       else if(a==="C")L.forEach(q=>g.push('<ellipse cx="'+q.x+'" cy="'+(q.y+q.b)/2+'" rx="'+(q.w*.72)+'" ry="'+((q.b-q.y)*.66)+'" class="ring"/>'));
       else if(a==="S")L.forEach(q=>g.push('<path d="M'+(q.l-5)+' '+(q.b-6)+' l0 -20 M'+(q.l-10)+' '+(q.b-2)+' l0 -14" class="spd"/>'));
-      else { const c=cen(L); g.push(chip(c.x,c.y-14,HT_AX[a]+"↑")); } }
+      else { const c=cen(L); g.push(chip(c.x,c.y-14,AXIS_ABBR[a]+"↑")); } }
     for(const a of h.down||""){ const L=field.filter(q=>inG(q,HT_AX_GRP[a]));
-      if(a==="D"&&L.length){ const y=Math.min(...L.map(q=>q.y))-8; g.push('<line x1="12" y1="'+y+'" x2="'+(W-12)+'" y2="'+y+'" class="ln dn"/>'+'<text x="'+(W/2)+'" y="'+(y-6)+'" class="lt">守 ↓</text>'); }
-      else { const c=cen(L); g.push(chip(c.x,c.y+8,HT_AX[a]+"↓",true)); } } }
-  if(all){ const c=cen(field); g.push(chip(c.x-22,c.y,"全員↑")); if(h.stam)g.push('<g class="chip dn wide"><rect x="'+(c.x+2)+'" y="'+(c.y-10)+'" width="72" height="18" rx="2"/><text x="'+(c.x+38)+'" y="'+(c.y+4)+'">スタミナ消耗</text></g>'); }
+      if(a==="D"&&L.length){ const y=Math.min(...L.map(q=>q.y))-8; g.push('<line x1="12" y1="'+y+'" x2="'+(W-12)+'" y2="'+y+'" class="ln dn"/>'+'<text x="'+(W/2)+'" y="'+(y-6)+'" class="lt">DEF ↓</text>'); }
+      else { const c=cen(L); g.push(chip(c.x,c.y+8,AXIS_ABBR[a]+"↓",true)); } } }
+  if(all){ const c=cen(field); g.push(chip(c.x-22,c.y,"ALL↑")); if(h.stam)g.push('<g class="chip dn wide"><rect x="'+(c.x+2)+'" y="'+(c.y-10)+'" width="72" height="18" rx="2"/><text x="'+(c.x+38)+'" y="'+(c.y+4)+'">STAMINA↓</text></g>'); }
   for(const q of pl)if(q.p.st&&q.p.st.goals)g.push('<g class="gl"><circle cx="'+(q.l+q.w-2)+'" cy="'+(q.y+2)+'" r="7"/><text x="'+(q.l+q.w-2)+'" y="'+(q.y+5.5)+'">⚽</text></g>');
   board.insertAdjacentHTML("beforeend",'<svg class="ht-ly" width="'+W+'" height="'+R.height+'"><defs>'+
     '<marker id="htAh" markerWidth="6" markerHeight="6" refX="3.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="'+red+'"/></marker>'+
@@ -244,6 +244,7 @@ function htDraw(h){
 function htFinish(){
   const h=HTB.sel!=null?HTB.set[HTB.sel]:null, K=TUNING.ht, lay=HTB.lay;
   if(h){ orderMatch(G.M,"H",{ type:"htPlan", up:h.up, down:h.down, k:h.k, stam:h.stam, pos:h.pos, name:h.name }); say("監督「"+h.name+"！」",false,"boss"); }
+  document.body.classList.remove("ht-board");   // 操作の台が左右から戻る
   if(lay){ lay.classList.add("done");
     const band=$("board").querySelector(".ht-band"), br=band?band.getBoundingClientRect():null;
     lay.querySelectorAll(".hn").forEach(n=>{ if(n.classList.contains("on")&&br){ n.classList.add("keep"); n.style.left=Math.round(br.right+4)+"px"; n.style.top=Math.round(br.top-2)+"px"; } else n.classList.add("peel"); }); }
@@ -254,7 +255,7 @@ function htFinish(){
 /** 層・付箋・光を片づける */
 function htBoardClear(){
   HTB.t.forEach(clearTimeout); HTB.t=[];
-  if(HTB.lay){ HTB.lay.remove(); HTB.lay=null; }
+  if(HTB.lay){ HTB.lay.remove(); HTB.lay=null; } document.body.classList.remove("ht-board");
   const b=$("board"); if(!b)return; b.classList.remove("ht-on","ht-open","ht-fade"); b.querySelectorAll(".ht-ly,.ht-band").forEach(e=>e.remove());
   b.querySelectorAll(".cd.ht-hot,.cd.ht-dim").forEach(e=>e.classList.remove("ht-hot","ht-dim"));
 }
