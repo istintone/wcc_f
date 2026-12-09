@@ -15,6 +15,7 @@ const SPEEDS=[1,2,4];
  */
 function newMatch(homeDef,awayDef,seed,opts,meta){
   if(typeof bgmPlay==="function"&&(!meta||meta.career||meta.tut||meta.lm||meta.rv||meta.story))bgmPlay("match");   // 試合の BGM(クラブハウスの下に作る見本の試合では鳴らさない)
+  if(typeof htBoardClear==="function")htBoardClear();   // 前の試合のハーフタイムの層が残らないように
   G.seed=seed>>>0;
   G.meta=meta||{ title:"KICK OFF", career:false };
   G.M=createMatch(homeDef||makeTeamDef("azr",false),awayDef||makeTeamDef("ros",true),G.seed,opts);
@@ -167,6 +168,96 @@ function htAxHtml(h){
   return '<span class="hx"><span class="hx-up">'+(h.up?ax(h.up)+' <b>'+"↑".repeat(htArrows(h.k))+'</b>':'—')+'</span>'+
     '<span class="hx-dn">'+(h.down?ax(h.down)+' <b>'+"↓".repeat(htArrows(h.k*X.downR))+'</b>':h.stam?'スタミナ消耗 ×'+X.stamK:h.pos?h.pos.join("・")+' だけに効く':'下がる能力なし')+'</span></span>';
 }
+/* ---- ハーフタイムの戦術ボード(→docs/14 §14.229) ----
+ * モニター: 半透明のスタッツをワイドに(両端にエンブレム、下に前半の得点とカード)。
+ * 盤面: 指示は付箋で盤面の上に貼る(画面のいちばん上の層)。選ぶと効き目を盤面に重ねて見せ、ハーフタイムが終わるまで選び直せる。
+ * 終わると(「後半へ」か時間切れ)、選ばなかった付箋ははがれて落ち、選んだ指示がエンジンに渡る */
+const HTB={ set:[], sel:null, lay:null, t:[] };
+/** 能力ごとに効く位置(役割か束ね) */
+const HT_AX_GRP={ O:["FW","OMF"], D:["DF","DMF"], R:["MF"], C:["DMF","CMF","SMF"], S:["WG","SB","SMF"], P:["CF","CB"] };
+function htStatsHtml(M){
+  const nm=id=>{ for(const T of [M.home,M.away])for(const p of T.players.concat(T.out||[]))if(p.id===id)return nameOf(p.c); const c=CARDS[id]; return c?nameOf(c):"?"; };
+  const tl=M.events.filter(e=>e.half===1&&((e.type==="shot"&&e.res==="goal")||(e.type==="foul"&&e.card)))
+    .map(e=>({ s:e.side, m:e.min, mk:e.type==="shot"?'<i class="gb">⚽</i>':'<i class="'+(e.card==="y"?"yc":"rc")+'"></i>', n:nm(e.by) }));
+  const col=sd=>tl.filter(x=>x.s===sd).map(x=>'<li><em>'+x.m+"'</em>"+x.mk+'<span>'+x.n+'</span></li>').join("")||'<li class="no">―</li>';
+  const tm=(e,n)=>'<div class="hs-tm"><i class="em">'+$(e).innerHTML+'</i><small>'+$(n).textContent+'</small></div>';
+  return '<div class="ht-st wide"><div class="ht-stbox"><div class="hs-w">'+tm("hudHc","hudH")+'<div class="hs-c"><h5>STATS</h5>'+resStatsHtml(M)+
+    '<div class="hs-ev"><ul>'+col("H")+'</ul><ul class="a">'+col("A")+'</ul></div></div>'+tm("hudAc","hudA")+'</div></div></div>';
+}
+const htNoteFx=h=>'<i class="up">'+(h.pos?h.pos.join("・")+"の ":"")+(h.up?h.up.split("").map(a=>HT_AX[a]).join("")+"↑":"")+'</i>'+
+  (h.down?'<i class="dn">'+h.down.split("").map(a=>HT_AX[a]).join("")+"↓</i>":"")+(h.stam?'<i class="dn">スタミナ消耗</i>':"");
+/** 付箋を貼る(1枚ずつ、ペタ・ペタ・ペタ) */
+function htNotesOpen(set){
+  htBoardClear(); HTB.set=set; HTB.sel=null;
+  const bd=$("board").getBoundingClientRect(), bn=BD.bench.getBoundingClientRect(), h=bd.height, K=TUNING.ht;
+  const P=[[bd.left-8,bd.top+h*.15,-6],[bn.left-70,bd.top+h*.40,5],[bd.left-4,bd.top+h*.64,-3]];
+  const at=(x,y,r,d)=>'style="left:'+Math.round(x)+'px;top:'+Math.round(y)+'px;--r:'+r+'deg;--d:'+d+'ms"';
+  const lay=document.createElement("div"); lay.id="htNotes";
+  lay.innerHTML=set.map((x,i)=>{ const p=P[i%P.length]; return '<button class="hn" data-hn="'+i+'" '+at(p[0],p[1]+(i>=P.length?24:0),p[2],i*K.stickMs)+'><b>'+x.name+'</b><span>'+htNoteFx(x)+'</span></button>'; }).join("")+
+    '<button class="hn go" data-hn="go" '+at(bd.left+bd.width/2-60,bd.bottom-28,1,set.length*K.stickMs)+'><b>後半へ ▶</b></button>';
+  document.body.appendChild(lay); HTB.lay=lay;
+  set.concat([0]).forEach((_,i)=>HTB.t.push(setTimeout(()=>sndUi("tap"),i*K.stickMs+120)));
+  lay.addEventListener("click",e=>{
+    const b=e.target.closest("[data-hn]"); if(!b||lay.classList.contains("done"))return;
+    if(b.dataset.hn==="go"){ sndUi("ok"); closeOverlay(); return; }
+    HTB.sel=+b.dataset.hn; sndUi("tap");
+    lay.querySelectorAll(".hn").forEach(n=>n.classList.toggle("on",n===b));
+    htDraw(HTB.set[HTB.sel]);
+  });
+  htDraw(null);
+}
+/** 盤面に重ねる層。h が無ければ札と得点の印だけ。h があれば、効く選手を光らせ、能力ごとに矢印や線を描く */
+function htDraw(h){
+  const board=$("board"), R=board.getBoundingClientRect(); board.querySelectorAll(".ht-ly,.ht-band").forEach(e=>e.remove());
+  board.classList.toggle("ht-on",!!h);
+  const pl=G.M.home.players.filter(p=>BD.map.get(p.id)).map(p=>{ const el=BD.map.get(p.id), r=el.getBoundingClientRect(), role=p.role||(p.gk?"GK":"CMF");
+    return { p, el, role, grp:GROUP_OF[role]||role, x:r.left-R.left+r.width/2, y:r.top-R.top, b:r.bottom-R.top, l:r.left-R.left, w:r.width }; });
+  const inG=(q,list)=>list.includes(q.role)||list.includes(q.grp);
+  const all=h&&(h.up||"").length>=5, field=pl.filter(q=>q.grp!=="GK"), pos=h&&h.pos?field.filter(q=>h.pos.includes(q.grp)):field;
+  const hot=new Set();
+  if(h)for(const a of (h.up||""))for(const q of pos)if(all||inG(q,HT_AX_GRP[a]))hot.add(q);
+  pl.forEach(q=>{ q.el.classList.toggle("ht-hot",!!h&&hot.has(q)); q.el.classList.toggle("ht-dim",!!h&&!hot.has(q)); });
+  const W=R.width, red="#ff2e4d", wh="rgba(255,255,255,.92)", g=[];
+  const arrow=(x,y,d)=>'<path d="M'+x+' '+y+' q 7 '+(-18*d)+' 0 '+(-36*d)+'" class="'+(d>0?"ar":"ar dn")+'" marker-end="url(#htAh'+(d>0?'':'D')+')"/>';
+  const chip=(x,y,t,dn)=>'<g class="chip'+(dn?' dn':'')+'"><rect x="'+(x-17)+'" y="'+(y-10)+'" width="34" height="18" rx="2"/><text x="'+x+'" y="'+(y+4)+'">'+t+'</text></g>';
+  const cen=L=>L.length?{ x:L.reduce((a,q)=>a+q.x,0)/L.length, y:L.reduce((a,q)=>a+q.y,0)/L.length }:{ x:W/2, y:R.height/2 };
+  if(h&&!all){
+    for(const a of h.up||""){ const L=pos.filter(q=>inG(q,HT_AX_GRP[a]));
+      if(a==="O")L.forEach(q=>g.push(arrow(q.x,q.y-4,1)));
+      else if(a==="D"&&L.length){ const y=Math.min(...L.map(q=>q.y))-8; g.push('<line x1="12" y1="'+y+'" x2="'+(W-12)+'" y2="'+y+'" class="ln"/>'+'<text x="'+(W/2)+'" y="'+(y-6)+'" class="lt">守 ↑</text>'); }
+      else if(a==="R"&&L.length>1){ const s=L.slice().sort((p,q)=>p.x-q.x); g.push('<polygon points="'+s.map(q=>q.x+","+(q.y+q.b)/2).join(" ")+'" class="tri"/>'); }
+      else if(a==="C")L.forEach(q=>g.push('<ellipse cx="'+q.x+'" cy="'+(q.y+q.b)/2+'" rx="'+(q.w*.72)+'" ry="'+((q.b-q.y)*.66)+'" class="ring"/>'));
+      else if(a==="S")L.forEach(q=>g.push('<path d="M'+(q.l-5)+' '+(q.b-6)+' l0 -20 M'+(q.l-10)+' '+(q.b-2)+' l0 -14" class="spd"/>'));
+      else { const c=cen(L); g.push(chip(c.x,c.y-14,HT_AX[a]+"↑")); } }
+    for(const a of h.down||""){ const L=field.filter(q=>inG(q,HT_AX_GRP[a]));
+      if(a==="D"&&L.length){ const y=Math.min(...L.map(q=>q.y))-8; g.push('<line x1="12" y1="'+y+'" x2="'+(W-12)+'" y2="'+y+'" class="ln dn"/>'+'<text x="'+(W/2)+'" y="'+(y-6)+'" class="lt">守 ↓</text>'); }
+      else { const c=cen(L); g.push(chip(c.x,c.y+8,HT_AX[a]+"↓",true)); } } }
+  if(all){ const c=cen(field); g.push(chip(c.x-22,c.y,"全員↑")); if(h.stam)g.push('<g class="chip dn wide"><rect x="'+(c.x+2)+'" y="'+(c.y-10)+'" width="72" height="18" rx="2"/><text x="'+(c.x+38)+'" y="'+(c.y+4)+'">スタミナ消耗</text></g>'); }
+  for(const q of pl)if(q.p.st&&q.p.st.goals)g.push('<g class="gl"><circle cx="'+(q.l+q.w-2)+'" cy="'+(q.y+2)+'" r="7"/><text x="'+(q.l+q.w-2)+'" y="'+(q.y+5.5)+'">⚽</text></g>');
+  board.insertAdjacentHTML("beforeend",'<svg class="ht-ly" width="'+W+'" height="'+R.height+'"><defs>'+
+    '<marker id="htAh" markerWidth="6" markerHeight="6" refX="3.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="'+red+'"/></marker>'+
+    '<marker id="htAhD" markerWidth="6" markerHeight="6" refX="3.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="'+wh+'"/></marker></defs>'+g.join("")+'</svg>'+
+    '<div class="ht-band"><b>HALF TIME</b><span>TACTICS</span></div>');
+}
+/** ハーフタイムが終わった(字幕が閉じた)。選んだ指示をエンジンへ。付箋ははがれ、選んだ1枚だけ札の横に残ってから消える */
+function htFinish(){
+  const h=HTB.sel!=null?HTB.set[HTB.sel]:null, K=TUNING.ht, lay=HTB.lay;
+  if(h){ orderMatch(G.M,"H",{ type:"htPlan", up:h.up, down:h.down, k:h.k, stam:h.stam, pos:h.pos, name:h.name }); say("監督「"+h.name+"！」",false,"boss"); }
+  if(lay){ lay.classList.add("done");
+    const band=$("board").querySelector(".ht-band"), br=band?band.getBoundingClientRect():null;
+    lay.querySelectorAll(".hn").forEach(n=>{ if(n.classList.contains("on")&&br){ n.classList.add("keep"); n.style.left=Math.round(br.right+4)+"px"; n.style.top=Math.round(br.top-2)+"px"; } else n.classList.add("peel"); }); }
+  HTB.t.push(setTimeout(()=>{ if(HTB.lay)HTB.lay.classList.add("fade"); $("board").classList.add("ht-fade"); },K.keepMs));
+  HTB.t.push(setTimeout(htBoardClear,K.keepMs+400));
+  setPlaying(true);
+}
+/** 層・付箋・光を片づける */
+function htBoardClear(){
+  HTB.t.forEach(clearTimeout); HTB.t=[];
+  if(HTB.lay){ HTB.lay.remove(); HTB.lay=null; }
+  const b=$("board"); if(!b)return; b.classList.remove("ht-on","ht-fade"); b.querySelectorAll(".ht-ly,.ht-band").forEach(e=>e.remove());
+  b.querySelectorAll(".cd.ht-hot,.cd.ht-dim").forEach(e=>e.classList.remove("ht-hot","ht-dim"));
+}
+
 function closeOverlay(){
   // 閉じるときは、上下の赤い線が中央へ寄って1本の光の線になり、横に縮んで消える(テレビが切れるように。→docs/14 §14.160)。
   // 試合は裏ですぐ再開する(待ち時間は増えない)
@@ -428,14 +519,10 @@ function startEvent(ev){
     RV.ko={ side:null, by:null }; G.koHalf=true;
     setPlaying(false);
     setHud(ev.hg,ev.ag,"HT");
-    // ハーフタイムの指示(→docs/10 §10.8・docs/14 §14.69): 監督のバストアップが、吹き出しで登録した3つの指示を出す。
-    // 「このまま維持しろ」は無くした(選ばずに時間が来れば、何も変えずに後半へ)
+    // ハーフタイムの指示(→docs/10 §10.8・docs/14 §14.229): モニターは前半のスタッツ、指示は盤面に貼る付箋。選ばずに時間が来れば、何も変えずに後半へ
     const set=(CL&&CL.S&&CL.S.ht&&(G.meta.career||G.meta.rv||G.meta.story)?CL.S.ht.set:["b1","b2","b3"]).map(htOf).filter(Boolean);
-    const btns=set.map((h,i)=>'<button class="htb" data-ht="'+h.id+'" style="--i:'+i+'">'+h.name+'<i>'+htAxTxt(h)+'</i></button>').join("");
-    const av=CL&&CL.S&&CL.S.mgr&&(G.meta.career||G.meta.rv||G.meta.story)?CL.S.mgr.av:0, bust=typeof mgrArt==="function"?mgrArt(av,"bust"):null;
-    // モニターの中だけに出す(得点はヘッダにあるので出さない)。監督は左下から入り、指示は3つの白い吹き出し(→docs/14 §14.157)
-    overlay("HALF TIME",'<div class="ht-st"><div class="ht-stbox"><h5>STATS</h5>'+resStatsHtml(G.M)+'</div></div>'+   // 前半の数字は右に棒で(結果の画面と同じ。→docs/14 §14.178)
-      '<div class="ht-row">'+(bust?'<img class="ht-mgr" src="'+bust+'" alt="">':'')+'<div class="ht-opts">'+btns+'</div></div>',TUNING.ht.timer,()=>setPlaying(true));   // 監督の絵の幅は監督ごとに違うので、吹き出しは絵の右に並べる(→docs/14 §14.181)
+    overlay("HALF TIME",htStatsHtml(G.M),TUNING.ht.timer,htFinish);
+    htNotesOpen(set);
     $("cap").classList.add("ht");
     return;
   }
@@ -619,16 +706,6 @@ function boot(){
   });
   for(const [id,k] of INS_BTN)$(id).addEventListener("click",()=>toggleIns(k));
   $("replay").addEventListener("click",skipReplay);
-  // ハーフタイムの指示を選ぶ(字幕の中のボタン)
-  $("cap").addEventListener("click",e=>{
-    const b=e.target.closest("[data-ht]"), cap=$("cap"); if(!b||cap.classList.contains("picked"))return;
-    const h=htOf(b.dataset.ht);
-    if(h){ orderMatch(G.M,"H",{ type:"htPlan", up:h.up, down:h.down, k:h.k, stam:h.stam, pos:h.pos, name:h.name }); say("監督「"+h.name+"！」",false,"boss"); }
-    sndUi("ok");
-    // 選んだ吹き出しが残り、ほかは落ちて消える。少し見せてから後半へ(→docs/14 §14.157)
-    b.classList.add("sel"); cap.classList.add("picked"); G.capT=0;
-    setTimeout(()=>{ if(cap.classList.contains("picked"))closeOverlay(); },TUNING.ht.pickMs);
-  });
   // 「TOUCH で再開」の字幕(時間で消えない)は、画面のどこを触っても再開する
   document.addEventListener("pointerdown",()=>{ if(capOn()&&G.capT<=0&&G.onOv)closeOverlay(); },true);
   $("infoClose").addEventListener("click",hideInfo);
