@@ -7041,8 +7041,16 @@ function uniqNames(){
  */
 // ゴシップの秘密の情報(→docs/38)。p … 新聞の号が手がかりを持つ率 / life … 調べられる試合数 / truth … 本当の秘密にたどり着く率(秘書の親密度の段)/ w … 種類の出やすさ /
 //   weakK … 突いた相手のエースの OFE・SPE・TEC の下げ / cheatP・cheatFans … 突いたときに「卑怯」と書かれる率とファンの減り / fairFans / linkExp / spCost(億)
-TUNING.scoop={ p:0.3, life:5, truth:[0.4,0.55,0.7,0.85,0.9,0.95], w:{ ace:2, transfer:2, night:2, pair:2, sponsor:1, plan:2, ob:1 },
-  weakK:2, cheatP:0.4, cheatFans:1500, fairFans:800, linkExp:40, spCost:0.3 };
+// p … 新聞の号に手がかりが載る率(2026-12-09 に 0.3 → 0.15。同じ種類は任期に1度まで。1任期に調べるのは 6〜8 件ほど。→docs/53 §53.2)
+TUNING.scoop={ p:0.15, life:5, truth:[0.4,0.55,0.7,0.85,0.9,0.95], w:{ ace:2, transfer:2, night:2, pair:2, sponsor:1, plan:2, ob:1,
+    invest:1.5, ledger:1.5, pain:2, poach:1.5, rest:1.5, youth:1, bigsp:1 },
+  weakK:2, cheatP:0.4, cheatFans:1500, fairFans:800, linkExp:40, spCost:0.3,
+  // 右腕からの新しい手がかり(→docs/53 §53.2)。額は 1任期の稼ぎ 約195〜335億(docs/47 §47.9)に合わせた仮の値
+  invest:30, investN:10, investW:5, investFail:0.1,          // 出資: +30億、10試合で5勝できないとファン −10%
+  ledgerFix:3, ledgerP:0.5, ledgerLoss:0.2, ledgerFans:0.05,   // 帳簿の穴: 調査 −3億 / 放っておくと 50% で資金 −20%・ファン −5%
+  painP:0.4, keepCost:8, keepBond:10, youthCost:15, bigSpCost:3,
+  ignoreP:0.35,   // 危険の手がかり(帳簿・痛み)を調べずに古くなったとき、本当に起きる率
+  directP:0.2 };  // 相棒(段4)以上: 試合のあと、秘書が極秘の情報を直接持ってくる率
 /*
  * 選手の性格(→docs/40)。並びは grow.js の PERS_LABEL と同じ。実在選手風のカードは tools/squads.local.txt の「性格」の列で決まり、無ければ id から計算
  *   meet … ミーティングの★突破で合う言い方(0 褒める / 1 厳しく / 2 任せる)/ consult … 相談で合う言い方(0 共感 / 1 背中を押す / 2 助言)
@@ -9459,7 +9467,7 @@ function applyResult(S,W,fx,res){
   // gl … 育成の行(ロッカールームで出す) / news … 誰に何が起きたか(→grow.js の newsOf)
   S.last={ no:fx.no, comp:fx.comp, label:fx.label, opp:fx.opp, hg, ag, pso:res.pso||null, lines:out,
     gl, news:gr.news||[], card:card.id, cardNew:card.isNew };
-  if(typeof scoopAfterMatch==="function")scoopAfterMatch(S,fx);   // スクープの報告(→docs/38)
+  if(typeof scoopAfterMatch==="function")scoopAfterMatch(S,fx,out);   // スクープの報告(→docs/38)。危険が起きた・出資の約束の結果は out に
   S.lastPl={ goals:res.goals||{}, rate:res.rate||{}, mvp:res.mvp||null };   // 前の試合の選手ごとの出来事(話しかけの場面。→docs/39 A)
   // 長い期間の賞(→docs/37): リーグ戦の成績と、GK の無失点(任期)。得点王レースの首位に立ったら知らせる
   if(fx.kind==="league"&&res.played){ const l0=awRace(S,"gl",1)[0]; awLeagueAdd(S,res); const l1=awRace(S,"gl",1)[0];
@@ -9776,11 +9784,12 @@ function spOffers(S){
   const top=spRankMax(S), rng=mulberry32((S.seed^hashStr("spo:"+S.term+":"+S.cyc+":"+S.played))>>>0), out=[], used=new Set();
   for(let i=0;i<3;i++){
     let ind; do{ ind=SP_IND[Math.floor(rng()*SP_IND.length)]; }while(used.has(ind.id)); used.add(ind.id);
-    const rank=Math.max(1,i===0?top:top-(rng()<0.5?1:0));
+    const rank=Math.max(1,i===0?Math.min(5,top+(S.biz&&S.biz.spPlus?1:0)):top-(rng()<0.5?1:0));   // 冠スポンサーのスクープでひとつ上の格(→docs/53 §53.2)
     const name=ind.pre[Math.floor(rng()*ind.pre.length)]+ind.suf[Math.floor(rng()*ind.suf.length)];
     const pay=Math.round(TUNING.biz.sp.pay[rank-1]*(0.9+0.2*rng())*100)/100;
     const n=rank>=4?3:2, ms=[]; for(let j=0;j<n;j++)ms.push(mkMission(rng,rank));
     out.push({ ind:ind.id, rank, name, pay, ms });
+    if(i===0&&S.biz)S.biz.spPlus=false;
   }
   // レアスポンサー: 完全にランダム(3社目と入れ替わる)。☆5・収入が多い
   if(rng()<TUNING.biz.sp.rareP){
@@ -13186,26 +13195,50 @@ const SCOOPS={
   plan:{ name:"新しい布陣", rumor:"{opp}の監督、非公開練習で新しい布陣を試しているらしい", truth:"{opp}、次の試合で布陣を変えてくるようです。",
     ch:[["対策を練る",{ plan:true }],["気にしない",{}]] },
   ob:{ name:"伝説の OB", rumor:"{town}の街で、伝説のOBらしき人物を見かけたとの声", truth:"街で見かけたのは、本当にクラブの伝説の OB でした。クラブのことを気にかけているそうです。",
-    ch:[["会いに行く",{ ob:true }],["そっとしておく",{}]] } };
+    ch:[["会いに行く",{ ob:true }],["そっとしておく",{}]] },
+  // ここから下は秘書が「右腕」(段3)以上のときだけ手がかりになる(lv)。額は TUNING.scoop(→docs/53 §53.2)
+  invest:{ name:"投資家", lv:3, rumor:"見慣れない投資家が、{town}のクラブハウスの周りに ― 買収の噂も", truth:"あの投資家、出資先を探しているそうです。お会いになりますか？ ただ、結果が出ないと……",
+    ch:[["会う(+{inv}億)",{ invest:true }],["断る",{}]] },
+  ledger:{ name:"帳簿の穴", lv:3, danger:true, rumor:"クラブの経理、帳簿が合わない? 関係者は口を閉ざす", truth:"調べたところ、職員の使い込みでした。いまなら手を打てます。",
+    ch:[["調べさせる(−{lf}億)",{ ledgerFix:true }],["放っておく",{ ledgerBet:true }]] },
+  pain:{ name:"隠した痛み", lv:3, danger:true, rumor:"{p}、練習のあとに足を気にする仕草 ― 関係者は「問題ない」", truth:"{p}さん、痛みを隠しているようです。無理をさせると危ないかもしれません。",
+    ch:[["休ませる",{ painRest:true }],["様子を見る",{ painBet:true }]] },
+  poach:{ name:"引き抜き", lv:3, rumor:"ライバルクラブが{p}に接触か? 代理人の姿も", truth:"{p}さんに、ライバルクラブから引き抜きの話が来ています。",
+    ch:[["引き止める(−{kp}億)",{ keep:true }],["本人に任せる",{ player:"doubt" }]] },
+  rest:{ name:"主力の温存", lv:3, rumor:"{opp}、過密日程に悲鳴 ― 主力の疲れが限界か", truth:"{opp}、次の試合で主力を休ませるつもりのようです。",
+    ch:[["全力で叩く",{ rot:true }],["普段どおり",{}]] },
+  youth:{ name:"下部組織の逸材", lv:3, rumor:"下部組織のコーチが興奮気味 ―「とんでもないのがいる」", truth:"下部組織に、とんでもない逸材がいるそうです。見に行きますか？",
+    ch:[["見に行く(−{yc}億)",{ youth:true }],["今はいい",{}]] },
+  bigsp:{ name:"冠スポンサー", lv:3, rumor:"大企業の幹部、スタンドで熱心にメモ ― 冠スポンサーの噂", truth:"大企業が、冠スポンサーになるか考えているそうです。おもてなし、しますか？",
+    ch:[["もてなす(−{bc}億)",{ bigSp:true }],["普段どおり",{}]] } };
 const scoopOf=S=>S.scoop||(S.scoop={ inv:null, rep:null, weak:null, plan:null, found:{}, readNo:-1 });
-/** 名前を当てはめる */
+/** 名前を当てはめる(額は TUNING.scoop から) */
 function scoopFill(t,x){
+  const K=TUNING.scoop;
+  t=t.replace(/\{inv\}/g,K.invest).replace(/\{lf\}/g,K.ledgerFix).replace(/\{kp\}/g,K.keepCost).replace(/\{yc\}/g,K.youthCost).replace(/\{bc\}/g,K.bigSpCost);
   return t.replace(/\{opp\}/g,x.opp&&TEAMS[x.opp]?teamNameOf(TEAMS[x.opp]):"").replace(/\{a\}/g,x.ace&&CARDS[x.ace]?nameOf(CARDS[x.ace]):"")
     .replace(/\{p\}/g,x.id&&CARDS[x.id]?nameOf(CARDS[x.id]):"").replace(/\{q\}/g,x.id2&&CARDS[x.id2]?nameOf(CARDS[x.id2]):"")
     .replace(/\{sp\}/g,x.sp||"").replace(/\{town\}/g,x.town||"");
 }
 /** 新聞の号に手がかりを作るか(paper.js の makeArticle から)。作れば { k, id, id2, opp, ace, sp, town, at, txt } */
 function scoopLead(S,rng){
-  const K=TUNING.scoop, Z=scoopOf(S);
-  if(S.termOver||rng()>=K.p)return null;
+  if(S.termOver||rng()>=TUNING.scoop.p)return null;
+  return scoopMake(S,rng);
+}
+/** 手がかりを1つ作る(率は見ない)。同じ種類は任期に1度まで、新しい種類は秘書の段で(→docs/53 §53.2) */
+function scoopMake(S,rng){
+  const K=TUNING.scoop, Z=scoopOf(S), lv=typeof secLv==="function"?secLv(S):0;
+  if(!Z.tk||Z.tk.term!==S.term)Z.tk={ term:S.term, ks:[] };
   const sq=(S.sq||[]).filter(id=>CARDS[id]&&S.g&&S.g.pl[id]), nx=typeof upcoming==="function"?(upcoming(S,1)||[])[0]:null, opp=nx&&nx.opp&&TEAMS[nx.opp]?nx.opp:null;
   const ace=opp?(TEAMS[opp].kp||(TEAMS[opp].xi||[])[9]):null;
-  const ok={ ace:!!(opp&&ace&&CARDS[ace]), transfer:sq.length>0, night:sq.length>0, pair:sq.length>1, sponsor:!!(S.biz&&S.biz.sp), plan:!!opp, ob:!S.obSeed };
-  const w=Object.keys(SCOOPS).filter(k=>ok[k]).map(k=>[k,K.w[k]||1]); if(!w.length)return null;
+  const ok={ ace:!!(opp&&ace&&CARDS[ace]), transfer:sq.length>0, night:sq.length>0, pair:sq.length>1, sponsor:!!(S.biz&&S.biz.sp), plan:!!opp, ob:!S.obSeed,
+    invest:!!S.biz, ledger:!!S.biz, pain:sq.length>0, poach:sq.length>0, rest:!!opp, youth:!!S.biz, bigsp:!!S.biz };
+  const w=Object.keys(SCOOPS).filter(k=>ok[k]&&(SCOOPS[k].lv||0)<=lv&&!Z.tk.ks.includes(k)).map(k=>[k,K.w[k]||1]); if(!w.length)return null;
   let r=rng()*w.reduce((a,x)=>a+x[1],0), k=w[w.length-1][0]; for(const [kk,v] of w){ if(r<v){ k=kk; break; } r-=v; }
   const a=sq[Math.floor(rng()*sq.length)], b=sq.filter(x=>x!==a)[Math.floor(rng()*Math.max(1,sq.length-1))];
   const x={ k, id:a||null, id2:b||null, opp, ace, sp:S.biz&&S.biz.sp?S.biz.sp.name:"", town:S.club?S.club.town:"", at:S.played };
   x.txt="【うわさ】"+scoopFill(SCOOPS[k].rumor,x);
+  Z.tk.ks.push(k);
   return x;
 }
 /** その手がかりを今調べられるか(古くない・ほかを調べていない・報告を待っていない) */
@@ -13213,10 +13246,23 @@ const scoopCanAsk=(S,sc)=>!!sc&&!sc.asked&&S.played-sc.at<=TUNING.scoop.life&&!s
 /** 秘書に調べてもらう */
 function scoopAsk(S,sc){ if(!scoopCanAsk(S,sc))return false; sc.asked=true; scoopOf(S).inv=Object.assign({},sc,{ askAt:S.played }); return true; }
 /** 試合のあと(applyResult から): 調べた結果の報告を作る・相手の弱みと采配の対策を使い終える */
-function scoopAfterMatch(S,fx){
-  const Z=scoopOf(S);
+function scoopAfterMatch(S,fx,out){
+  const Z=scoopOf(S), K=TUNING.scoop, lv=typeof secLv==="function"?secLv(S):0;
+  out=out||[];
   if(Z.weak&&fx&&fx.opp===Z.weak.opp)Z.weak=null;
   if(Z.plan&&fx&&fx.opp===Z.plan.opp)Z.plan=null;
+  if(Z.rot&&fx&&fx.opp===Z.rot.opp)Z.rot=null;
+  // 出資の約束: 期限までに勝てなければ、ファンが離れる(→docs/53 §53.2)
+  if(Z.invest&&S.played-Z.invest.at>=K.investN){ const w=(S.rec?S.rec.w:0)-Z.invest.w0;
+    if(w<K.investW&&S.biz){ const d=Math.round(S.biz.fans*K.investFail); S.biz.fans-=d; out.push("📰 出資者が「期待外れ」と語った(ファン −"+d+"人)"); }
+    Z.invest=null; }
+  // 調べずに古くなった危険の手がかりは、ときどき本当に起きる
+  for(const a of (S.paper||[]).slice(-8)){ const sc=a&&a.scoop; if(!sc||sc.asked||sc.dz||!SCOOPS[sc.k]||!SCOOPS[sc.k].danger||S.played-sc.at<=K.life)continue;
+    sc.dz=true; const rng=mulberry32((S.seed^hashStr("scd:"+S.term+":"+S.played+":"+sc.k))>>>0);
+    if(rng()<K.ignoreP)scoopHarm(S,sc,rng,out); }
+  // 相棒(段4)以上: 新聞を読まなくても、秘書が極秘の情報を直接持ってくる
+  if(lv>=4&&!Z.inv&&!Z.rep&&!S.termOver){ const rng=mulberry32((S.seed^hashStr("scx:"+S.term+":"+S.played))>>>0);
+    if(rng()<K.directP){ const x=scoopMake(S,rng); if(x){ x.asked=true; Z.rep=Object.assign(x,{ ok:rng()<K.truth[lv], direct:true }); } } }
   if(Z.inv&&S.played>=Z.inv.askAt){   // 調べ始めた次の試合の結果を反映するとき(S.played はまだ増える前)
     const lv=typeof secLv==="function"?secLv(S):0, ok=mulberry32((S.seed^hashStr("scp:"+S.term+":"+S.played))>>>0)()<TUNING.scoop.truth[lv];
     Z.rep=Object.assign({},Z.inv,{ ok }); Z.inv=null;
@@ -13239,9 +13285,32 @@ function scoopAnswer(S,i){
   if(R.link&&r.id&&r.id2&&S.g.pl[r.id]&&S.g.pl[r.id2]&&typeof linkExp==="function"){ linkExp(S,r.id,r.id2,K.linkExp); out.push("🔗 "+nameOf(CARDS[r.id])+" と "+nameOf(CARDS[r.id2])+" の連携が深まった"); }
   if(R.spX2&&S.biz){ S.money=Math.round((S.money-K.spCost)*100)/100; S.biz.spX2=true; out.push("📣 次のミッションの報酬は2倍(資金 −"+K.spCost+"億)"); }
   if(R.plan){ Z.plan={ opp:r.opp }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" の布陣の変更に備える"); }
+  if(R.invest&&S.biz){ S.money=Math.round((S.money+K.invest)*100)/100; Z.invest={ at:S.played, w0:S.rec?S.rec.w:0 }; out.push("💰 出資を受けた(資金 +"+K.invest+"億)。"+K.investN+"試合で "+K.investW+"勝が約束"); }
+  if(R.ledgerFix&&S.biz){ S.money=Math.round((S.money-K.ledgerFix)*100)/100; out.push("🧾 使い込みを止めた(調査費 −"+K.ledgerFix+"億)"); }
+  if(R.ledgerBet){ if(rng()<K.ledgerP)scoopHarm(S,r,rng,out); else out.push("帳簿の件は、何も起きなかった"); }
+  if(R.painRest&&r.id&&S.g.pl[r.id]){ const g=S.g.pl[r.id]; g.fat=0; if(g.mot>1)g.mot--; out.push(nameOf(CARDS[r.id])+" を休ませた(ケガは防いだが、調子は1段下がった)"); }
+  if(R.painBet&&r.id&&S.g.pl[r.id]){ if(rng()<K.painP)scoopHarm(S,r,rng,out); else out.push(nameOf(CARDS[r.id])+" の足は、大事に至らなかった"); }
+  if(R.keep&&r.id&&S.g.pl[r.id]){ const g=S.g.pl[r.id]; S.money=Math.round((S.money-K.keepCost)*100)/100; g.mot=Math.min(4,(g.mot||2)+1); g.bond=(g.bond||0)+K.keepBond;
+    out.push("🤝 "+nameOf(CARDS[r.id])+" を引き止めた(資金 −"+K.keepCost+"億。調子が上がり、絆が深まった)"); }
+  if(R.rot){ Z.rot={ opp:r.opp }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" は主力を休ませてくる"); }
+  if(R.youth&&S.biz){ S.money=Math.round((S.money-K.youthCost)*100)/100; const id=scoopRookie(S,rng);
+    if(id){ S.coll[id]=(S.coll[id]||0)+1; out.push("🌱 下部組織の逸材、"+nameOf(CARDS[id])+" のルーキーカードを手に入れた(資金 −"+K.youthCost+"億)"); } }
+  if(R.bigSp&&S.biz){ S.money=Math.round((S.money-K.bigSpCost)*100)/100; S.biz.spPlus=true; out.push("📣 次のスポンサーの候補に、ひとつ上の格の企業が入る(資金 −"+K.bigSpCost+"億)"); }
   if(R.ob){ S.obSeed=true; out.push("🤝 伝説の OB「チャンピオンズトロフィーか、インターナショナルクラブチャンピオンシップ。どちらかを獲ってみせたら、わたしの昔の仲間たちと一戦、どうだろう」"); }   // 2大巨頭のほのめかし(→docs/44)
   if(!out.length)out.push("いつもどおりに戻った");
   return out;
+}
+/** 危険が本当に起きる(帳簿の穴・隠した痛み。2択で放っておいたとき・調べずに古くなったとき) */
+function scoopHarm(S,x,rng,out){
+  const K=TUNING.scoop;
+  if(x.k==="ledger"&&S.biz){ const d=Math.max(0,Math.round(S.money*K.ledgerLoss*100)/100), f=Math.round(S.biz.fans*K.ledgerFans);
+    S.money=Math.round((S.money-d)*100)/100; S.biz.fans-=f; out.push("📰 職員の使い込みが発覚(資金 −"+d+"億・ファン −"+f+"人)"); }
+  if(x.k==="pain"&&x.id&&S.g&&S.g.pl[x.id]){ const g=S.g.pl[x.id]; g.mot=0; g.injN=1; out.push("🩹 "+nameOf(CARDS[x.id])+" が足を痛めた(隠していた痛みが悪化)"); }
+}
+/** 下部組織の逸材: ルーキーカード(RC)から、持っていないものを優先して1枚 */
+function scoopRookie(S,rng){
+  const rc=Object.keys(CARDS).filter(id=>CARDS[id].rc), nw=rc.filter(id=>!S.coll[id]), L=nw.length?nw:rc;
+  return L.length?L[Math.floor(rng()*L.length)]:null;
 }
 /** 秘書の誘導の言い回し(→docs/38 §38.5) */
 const SCOOP_NUDGE=["気になるうわさが載っていますよ。もう新聞は読まれましたか？","たまにはニュースもチェックしてくださいね。ゴシップ欄が少し気になります。",
@@ -13252,6 +13321,10 @@ function scoopOppDef(S,fx,d){
   if(Z.weak&&Z.weak.opp===fx.opp){ const k=TUNING.scoop.weakK;
     d.xi=d.xi.map(x=>x.card.id!==Z.weak.id?x:Object.assign({},x,{ card:Object.assign({},x.card,{ off:Math.max(1,x.card.off-k), spd:Math.max(1,x.card.spd-k), tec:Math.max(1,x.card.tec-k) }) })); }
   if(Z.plan&&Z.plan.opp===fx.opp)d.pers="stubborn";
+  // 主力の温存: 先発の上手な2人(GK を除く)が控えの選手に替わる(→docs/53 §53.2)
+  if(Z.rot&&Z.rot.opp===fx.opp&&d.bench&&d.bench.length>=2){ const val=x=>typeof cardTotal==="function"?cardTotal(x.card):0;
+    const top=d.xi.map((x,i)=>[i,x]).filter(([i])=>i>0).sort((a,b)=>val(b[1])-val(a[1])).slice(0,2).map(([i])=>i), bn=d.bench.slice();
+    d.xi=d.xi.map((x,i)=>{ const j=top.indexOf(i); return j<0?x:Object.assign({},x,{ card:(bn[j].card||bn[j]) }); }); }
   return d;
 }
 
@@ -17631,8 +17704,8 @@ function scoopRepHtml(){
   const S=CL.S, r=S.scoop&&S.scoop.rep; if(!r||S.termOver)return "";
   const X=SCOOPS[r.k];
   return '<section class="sec sec-ev scoop-rep">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">SCOOP</em></b>'+
-    '<p>'+(r.ok?scoopFill(X.truth,r):'「'+scoopFill(X.rumor,r)+'」の件、調べてみましたが、ただの噂でした。')+'</p>'+
-    '<div class="sec-ch">'+(r.ok?X.ch.map((c,i)=>'<button class="btn ch" data-act="scoopans" data-i="'+i+'">'+c[0]+'</button>').join(""):'<button class="btn ch" data-act="scoopans" data-i="0">わかった</button>')+'</div></div></section>';
+    '<p>'+(r.direct?'極秘の情報です。':'')+(r.ok?scoopFill(X.truth,r):'「'+scoopFill(X.rumor,r)+'」の件、調べてみましたが、ただの噂でした。')+'</p>'+   // 相棒からは新聞を通さず直接(→docs/53 §53.3)
+    '<div class="sec-ch">'+(r.ok?X.ch.map((c,i)=>'<button class="btn ch" data-act="scoopans" data-i="'+i+'">'+scoopFill(c[0],r)+'</button>').join(""):'<button class="btn ch" data-act="scoopans" data-i="0">わかった</button>')+'</div></div></section>';
 }
 /** 秘書の誘導: まだ読んでいない号に、調べられる手がかりがあるとき(→docs/38 §38.5) */
 function scoopNudgeHtml(){

@@ -1141,6 +1141,27 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("見つけた秘密は手帳に(スクープ)",!!(S.note&&S.note["sc:ace"])&&E.noteCat("sc:ace")==="scoop"&&E.noteHow("sc:ace").length>0);
   Z.rep={ k:"ob", ok:true, at:S.played }; E.scoopAnswer(S,0);
   check("伝説の OB に会うと隠しイベントの種(S.obSeed)",S.obSeed===true);
+  // 後半のスクープ(→docs/53 §53.2)
+  { const T=E.newCareer(43), Y=E.scoopOf(T), id=T.sq[3], m0=T.money;
+    Y.rep={ k:"invest", ok:true, at:T.played }; E.scoopAnswer(T,0);
+    check("投資家に会うと資金が増える",T.money>m0&&!!Y.invest,m0+" → "+T.money);
+    const f0=T.biz.fans; T.played+=K.investN; E.scoopAfterMatch(T,{ opp:"x" });
+    check("約束の勝ち数に届かないとファンが減る",T.biz.fans<f0&&!Y.invest);
+    const m1=T.money; Y.rep={ k:"ledger", ok:true, at:T.played }; E.scoopAnswer(T,0);
+    check("帳簿の穴を調べさせると調査費がかかる",T.money<m1);
+    K.painP=1; Y.rep={ k:"pain", ok:true, at:T.played, id }; E.scoopAnswer(T,1);
+    check("隠した痛みを放っておくとケガになる",T.g.pl[id].injN>0);
+    const b0=T.g.pl[id].bond||0; Y.rep={ k:"poach", ok:true, at:T.played, id }; E.scoopAnswer(T,0);
+    check("引き抜きの話を止めると絆が深まる",(T.g.pl[id].bond||0)>b0);
+    const n0=Object.keys(T.coll).length; Y.rep={ k:"youth", ok:true, at:T.played }; E.scoopAnswer(T,0);
+    check("下部組織の逸材を見に行くとルーキーカード",Object.keys(T.coll).filter(k=>E.CARDS[k]&&E.CARDS[k].rc).length>0&&Object.keys(T.coll).length>n0);
+    Y.rep={ k:"bigsp", ok:true, at:T.played }; E.scoopAnswer(T,0);
+    check("大口のスポンサーをもてなすと次の候補が1段上がる",T.biz.spPlus===true);
+    const opp=Object.keys(E.TEAMS).find(k=>k!=="azr"&&E.TEAMS[k].xi&&E.TEAMS[k].bench&&E.TEAMS[k].bench.length>=2);
+    if(opp){ const fx={ opp, kind:"cup" }, a=E.oppDefOf(T,fx).xi.map(x=>x.card.id).join();
+      Y.rep={ k:"rest", ok:true, at:T.played, opp }; E.scoopAnswer(T,0);
+      check("主力を休ませる噂が本当なら、次の試合で相手の先発が変わる",E.oppDefOf(T,fx).xi.map(x=>x.card.id).join()!==a); }
+    K.painP=0.4; }
   K.p=0.3; K.truth=[0.4,0.55,0.7,0.85]; K.cheatP=0.4;
 }
 // コミュニケーションのパターン(→docs/39)

@@ -1896,8 +1896,8 @@ function scoopRepHtml(){
   const S=CL.S, r=S.scoop&&S.scoop.rep; if(!r||S.termOver)return "";
   const X=SCOOPS[r.k];
   return '<section class="sec sec-ev scoop-rep">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">SCOOP</em></b>'+
-    '<p>'+(r.ok?scoopFill(X.truth,r):'「'+scoopFill(X.rumor,r)+'」の件、調べてみましたが、ただの噂でした。')+'</p>'+
-    '<div class="sec-ch">'+(r.ok?X.ch.map((c,i)=>'<button class="btn ch" data-act="scoopans" data-i="'+i+'">'+c[0]+'</button>').join(""):'<button class="btn ch" data-act="scoopans" data-i="0">わかった</button>')+'</div></div></section>';
+    '<p>'+(r.direct?'極秘の情報です。':'')+(r.ok?scoopFill(X.truth,r):'「'+scoopFill(X.rumor,r)+'」の件、調べてみましたが、ただの噂でした。')+'</p>'+   // 相棒からは新聞を通さず直接(→docs/53 §53.3)
+    '<div class="sec-ch">'+(r.ok?X.ch.map((c,i)=>'<button class="btn ch" data-act="scoopans" data-i="'+i+'">'+scoopFill(c[0],r)+'</button>').join(""):'<button class="btn ch" data-act="scoopans" data-i="0">わかった</button>')+'</div></div></section>';
 }
 /** 秘書の誘導: まだ読んでいない号に、調べられる手がかりがあるとき(→docs/38 §38.5) */
 function scoopNudgeHtml(){

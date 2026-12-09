@@ -1253,8 +1253,16 @@ function uniqNames(){
  */
 // ゴシップの秘密の情報(→docs/38)。p … 新聞の号が手がかりを持つ率 / life … 調べられる試合数 / truth … 本当の秘密にたどり着く率(秘書の親密度の段)/ w … 種類の出やすさ /
 //   weakK … 突いた相手のエースの OFE・SPE・TEC の下げ / cheatP・cheatFans … 突いたときに「卑怯」と書かれる率とファンの減り / fairFans / linkExp / spCost(億)
-TUNING.scoop={ p:0.3, life:5, truth:[0.4,0.55,0.7,0.85,0.9,0.95], w:{ ace:2, transfer:2, night:2, pair:2, sponsor:1, plan:2, ob:1 },
-  weakK:2, cheatP:0.4, cheatFans:1500, fairFans:800, linkExp:40, spCost:0.3 };
+// p … 新聞の号に手がかりが載る率(2026-12-09 に 0.3 → 0.15。同じ種類は任期に1度まで。1任期に調べるのは 6〜8 件ほど。→docs/53 §53.2)
+TUNING.scoop={ p:0.15, life:5, truth:[0.4,0.55,0.7,0.85,0.9,0.95], w:{ ace:2, transfer:2, night:2, pair:2, sponsor:1, plan:2, ob:1,
+    invest:1.5, ledger:1.5, pain:2, poach:1.5, rest:1.5, youth:1, bigsp:1 },
+  weakK:2, cheatP:0.4, cheatFans:1500, fairFans:800, linkExp:40, spCost:0.3,
+  // 右腕からの新しい手がかり(→docs/53 §53.2)。額は 1任期の稼ぎ 約195〜335億(docs/47 §47.9)に合わせた仮の値
+  invest:30, investN:10, investW:5, investFail:0.1,          // 出資: +30億、10試合で5勝できないとファン −10%
+  ledgerFix:3, ledgerP:0.5, ledgerLoss:0.2, ledgerFans:0.05,   // 帳簿の穴: 調査 −3億 / 放っておくと 50% で資金 −20%・ファン −5%
+  painP:0.4, keepCost:8, keepBond:10, youthCost:15, bigSpCost:3,
+  ignoreP:0.35,   // 危険の手がかり(帳簿・痛み)を調べずに古くなったとき、本当に起きる率
+  directP:0.2 };  // 相棒(段4)以上: 試合のあと、秘書が極秘の情報を直接持ってくる率
 /*
  * 選手の性格(→docs/40)。並びは grow.js の PERS_LABEL と同じ。実在選手風のカードは tools/squads.local.txt の「性格」の列で決まり、無ければ id から計算
  *   meet … ミーティングの★突破で合う言い方(0 褒める / 1 厳しく / 2 任せる)/ consult … 相談で合う言い方(0 共感 / 1 背中を押す / 2 助言)

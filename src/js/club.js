@@ -558,7 +558,7 @@ function applyResult(S,W,fx,res){
   // gl … 育成の行(ロッカールームで出す) / news … 誰に何が起きたか(→grow.js の newsOf)
   S.last={ no:fx.no, comp:fx.comp, label:fx.label, opp:fx.opp, hg, ag, pso:res.pso||null, lines:out,
     gl, news:gr.news||[], card:card.id, cardNew:card.isNew };
-  if(typeof scoopAfterMatch==="function")scoopAfterMatch(S,fx);   // スクープの報告(→docs/38)
+  if(typeof scoopAfterMatch==="function")scoopAfterMatch(S,fx,out);   // スクープの報告(→docs/38)。危険が起きた・出資の約束の結果は out に
   S.lastPl={ goals:res.goals||{}, rate:res.rate||{}, mvp:res.mvp||null };   // 前の試合の選手ごとの出来事(話しかけの場面。→docs/39 A)
   // 長い期間の賞(→docs/37): リーグ戦の成績と、GK の無失点(任期)。得点王レースの首位に立ったら知らせる
   if(fx.kind==="league"&&res.played){ const l0=awRace(S,"gl",1)[0]; awLeagueAdd(S,res); const l1=awRace(S,"gl",1)[0];
@@ -875,11 +875,12 @@ function spOffers(S){
   const top=spRankMax(S), rng=mulberry32((S.seed^hashStr("spo:"+S.term+":"+S.cyc+":"+S.played))>>>0), out=[], used=new Set();
   for(let i=0;i<3;i++){
     let ind; do{ ind=SP_IND[Math.floor(rng()*SP_IND.length)]; }while(used.has(ind.id)); used.add(ind.id);
-    const rank=Math.max(1,i===0?top:top-(rng()<0.5?1:0));
+    const rank=Math.max(1,i===0?Math.min(5,top+(S.biz&&S.biz.spPlus?1:0)):top-(rng()<0.5?1:0));   // 冠スポンサーのスクープでひとつ上の格(→docs/53 §53.2)
     const name=ind.pre[Math.floor(rng()*ind.pre.length)]+ind.suf[Math.floor(rng()*ind.suf.length)];
     const pay=Math.round(TUNING.biz.sp.pay[rank-1]*(0.9+0.2*rng())*100)/100;
     const n=rank>=4?3:2, ms=[]; for(let j=0;j<n;j++)ms.push(mkMission(rng,rank));
     out.push({ ind:ind.id, rank, name, pay, ms });
+    if(i===0&&S.biz)S.biz.spPlus=false;
   }
   // レアスポンサー: 完全にランダム(3社目と入れ替わる)。☆5・収入が多い
   if(rng()<TUNING.biz.sp.rareP){
