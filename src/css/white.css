@@ -608,11 +608,18 @@ body.th-wl .paper .pp-scoop.on{border-color:#c9a227;color:#7a5a10;font-style:nor
 body.th-wl .paper .pp-scoop.done{border-color:#9aa0aa;color:#6b717c;font-style:normal;font-family:inherit;font-size:10px}
 @keyframes scoopPulse{50%{box-shadow:0 0 0 3px rgba(200,16,46,.18)}}
 @media (prefers-reduced-motion:reduce){body.th-wl .paper button.pp-scoop{animation:none}}
-/* オールタイムレジェンド(→docs/43): レジェンドの金の上に、黒と金の縁と、ゆっくり走る光 */
-.kc.r-A,.kb.r-A,.cardback.r-A{box-shadow:0 0 0 2px #0b0b0b,0 0 0 4px #d4af37,0 6px 18px rgba(0,0,0,.45)!important}
+/* オールタイムレジェンド(→docs/43・docs/14 §14.230): 外周の黒い縁はやめ、右半分を黒っぽい金にして光を走らせ、ネームラベルを金に */
+.kc.r-A,.kb.r-A,.cardback.r-A{box-shadow:0 0 0 1px #8a6a1c,0 4px 14px rgba(0,0,0,.5)!important}
 .kc.r-A .k-rar,.kb.r-A .kb-foot b{background:linear-gradient(100deg,#0b0b0b,#2b2410 45%,#d4af37 70%,#0b0b0b)!important;color:#f7e7a6!important;letter-spacing:.08em}
 .kc.r-A::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,240,180,.35) 45%,transparent 60%);
   background-size:250% 100%;animation:alSheen 3.6s linear infinite}
+.kc.r-A{background:repeating-linear-gradient(135deg,#3b2d0f 0 2px,#271d07 2px 4px),#271d07!important;color:#f3dc95}
+.kc.r-A::after{border-color:#d4af37!important;background:linear-gradient(115deg,transparent 28%,rgba(255,214,110,.18) 40%,rgba(255,240,190,.55) 46%,rgba(255,214,110,.18) 52%,transparent 64%)!important;background-size:250% 100%!important}
+.kc.r-A .k-art{background:radial-gradient(circle,rgba(255,206,110,.16) 1.1px,transparent 1.4px) 0 0/5px 5px}
+.kc.r-A .k-name{background:linear-gradient(100deg,#7a5410,#d9ab3e 22%,#fff0b8 48%,#e3b54c 70%,#7a5410)!important;color:#1b1203!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(90,60,10,.6)}
+.kc.r-A .k-name b{color:#1b1203!important;text-shadow:0 1px 0 rgba(255,245,210,.6)}
+.kc.r-A .k-name small{color:#4a3407!important}
+.kc.r-A .k-st b{color:#fff1c2} .kc.r-A .k-st i,.kc.r-A .k-sk,.kc.r-A .k-sk em,.kc.r-A .k-cno{color:#e2bf62!important}
 @keyframes alSheen{from{background-position:120% 0}to{background-position:-120% 0}}
 .rar.r-A{color:#f7e7a6!important;background:linear-gradient(100deg,#0b0b0b,#2b2410 45%,#d4af37 70%,#0b0b0b)!important;padding:0 8px}
 @media (prefers-reduced-motion:reduce){.kc.r-A::after{animation:none}}
