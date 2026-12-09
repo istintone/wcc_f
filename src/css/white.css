@@ -1316,6 +1316,19 @@ body.th-wl #club .st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6
 body.th-wl #club .st-unk{display:flex;align-items:center;gap:6px;padding:4px;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2)}
 body.th-wl #club .st-unk i{flex:none;width:26px;height:34px;display:flex;align-items:center;justify-content:center;background:#e9e5dc;color:#a59f92;font-family:var(--f-num);font-weight:900;font-style:normal;font-size:15px}
 body.th-wl #club .st-unk small{font-family:var(--f-num);font-size:var(--fs-xs);color:var(--w-mute);line-height:1.2}
+/* 師弟関係・LEGACY の称号(2026-12-09。→docs/53 §53.9) */
+body.th-wl #club .sec-tag.mt,body.th-wl #club .st-tag.mt{background:#1f2a44;color:#fff}
+body.th-wl #club .mt-who{display:flex;align-items:center;gap:8px;margin:6px 0}
+body.th-wl #club .mt-face{flex:none;width:40px;height:40px;overflow:hidden;border-radius:50%;background:#e9e5dc;display:block}
+body.th-wl #club .mt-face img{width:100%;height:100%;object-fit:cover}
+body.th-wl #club .mt-who b{display:block;font-size:var(--fs-m)}
+body.th-wl #club .mt-who small{font-size:var(--fs-xs);color:var(--w-mute)}
+body.th-wl #club .story-tile.mt-tile .st-pl.mt-face{width:56px;height:56px;border-radius:50%}
+body.th-wl #club .st-dots i.cur{background:rgba(201,151,31,.45)}
+body.th-wl #club .st-flv{font-size:var(--fs-xs);color:var(--w-mute);margin:0 0 6px;font-style:italic}
+body.th-wl #club .st-unk i.ttl{width:auto;min-width:44px;padding:0 6px;font-family:inherit;font-size:12px;font-weight:800;color:#6d675b}
+body.th-wl #club .st-unk.got{box-shadow:inset 0 0 0 1.5px var(--w-red,#c8102e)}
+body.th-wl #club .st-unk.got i.ttl{background:var(--w-red,#c8102e);color:#fff}
 /* カードのキャリアの輝き(→docs/51 §51.12): 番号とポジションの下に ◆。至高の輝きは金 */
 .kc .k-shine{margin-top:2px;font-style:normal;font-size:8px;letter-spacing:-.5px;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.8),0 0 1px #000}
 .kc .k-shine.top{color:#f0cf75;text-shadow:0 0 3px rgba(120,80,0,.9),0 0 1px #000}

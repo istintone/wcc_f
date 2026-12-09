@@ -116,8 +116,32 @@ function storyMgrHtml(){
   const rows=hs.filter(met).map(h=>{ const c=CARDS[h.id], a=artSrc(c,"play")||artSrc(c,"stand");
     return '<div class="st-row'+(Z.done[h.id]?' done':'')+'">'+(a?'<i class="st-pl sm play"><img src="'+a+'" alt=""></i>':'<i class="st-pl sm unk">?</i>')+
       '<div><b>'+nameOf(c)+'</b><small>'+c.team+' '+(c.season||'')+'</small></div>'+storyDots(h.id,S)+'</div>'; }).join("");
-  const unk=hs.filter(h=>!met(h)).map(h=>{ const c=CARDS[h.id]; return '<div class="st-unk"><i>?</i><small>'+c.team+' '+(c.season||'')+'</small></div>'; }).join("");
-  return '<section class="card story-mgr"><h3>LEGACY</h3>'+(rows?'<div class="st-list">'+rows+'</div>':'')+(unk?'<div class="st-grid">'+unk+'</div>':'')+'</section>';
+  // 会っていない主役のタイルには、その選手を呼べる監督の称号(→docs/53 §53.9)。もう取った称号は赤
+  const got=(S.career||[]).map(c=>c.title), tn=id=>{ const t=TITLES.find(z=>z.id===id); return t?t.name:"?"; };
+  const unk=hs.filter(h=>!met(h)).map(h=>{ const c=CARDS[h.id]; return '<div class="st-unk'+(got.includes(h.title)?' got':'')+'"><i class="ttl">'+tn(h.title)+'</i><small>'+c.team+' '+(c.season||'')+'</small></div>'; }).join("");
+  return '<section class="card story-mgr"><h3>LEGACY</h3>'+(rows?'<div class="st-list">'+rows+'</div>':'')+(unk?'<p class="st-flv">まだ見ぬ伝説たちは、こんな監督を探している</p><div class="st-grid">'+unk+'</div>':'')+'</section>';
+}
+/** HOME: 師匠からの申し出(秘書の札。→docs/53 §53.9) */
+function mentorInvHtml(){
+  const S=CL.S, Z=typeof mtOf==="function"?mtOf(S):null; if(!Z||!Z.inv||S.termOver)return "";
+  const M=MENTORS[Z.inv.t], tn=TITLES.find(z=>z.id===Z.inv.t).name, f=mgrArt(M.face,"face");
+  return '<section class="sec sec-ev mt-inv">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag mt">MENTOR</em></b>'+
+    '<p>監督、「'+tn+'」と呼ばれた方から、お話があるそうです。「君の戦いぶりを見ていた。この任期、わたしの下で学ばないか」とのことです。</p>'+
+    '<p class="mt-who">'+(f?'<i class="mt-face"><img src="'+f+'" alt=""></i>':'')+'<span><b>'+M.name+'</b><small>'+tn+'</small></span></p>'+
+    '<div class="sec-ch"><button class="btn ch" data-act="mtyes">弟子になる</button><button class="btn ch" data-act="mtno">今はいい</button></div></div></section>';
+}
+/** HOME: 師匠の札(LESSON の進み) */
+function mentorTileHtml(){
+  const S=CL.S, t=typeof mtActive==="function"?mtActive(S):null; if(!t||S.termOver)return "";
+  const Z=mtOf(S), M=MENTORS[t], tn=TITLES.find(z=>z.id===t).name, f=mgrArt(M.face,"face"), i=Math.min(2,Z.step), L=M.ls[i], x=mentorFacts(S);
+  const dots='<span class="st-dots">'+M.ls.map((_,j)=>'<i class="'+(j<Z.step?'on':j===Z.step?'cur':'')+'"></i>').join("")+'</span>';
+  const now={ fighter:i===0?'いま '+x.w+'勝':'いま '+Math.round(x.money)+'億', native:'いま '+x.n+'試合・'+x.used+'人', magic:'いま '+x.kpCh+'回・'+Math.round(x.wr*100)+'%',
+    tactician:'いま '+x.koWins+'回', factory:'いま '+x.dual+'人', master:'いま '+x.titles+'つ・'+Math.round(x.wr*100)+'%' }[t];
+  return '<section class="story-tile mt-tile'+(Z.step>=3?' done':'')+'">'+(f?'<i class="st-pl mt-face"><img src="'+f+'" alt=""></i>':'')+
+    '<div class="st-b"><div class="st-top"><i class="st-tag mt">MENTOR ・ '+tn+'</i>'+dots+'</div>'+
+    '<b>'+M.name+' <small>LESSON '+(i+1)+' ・ '+L[0]+'</small></b>'+
+    '<p class="st-pre">'+(Z.step>=3?'「もう教えることはない。あとは、君の手で掴め」':L[1])+'</p>'+
+    (Z.step>=3?'':'<p class="st-cond"><em>NEXT</em>'+L[2]+'('+now+')</p>')+'</div></section>';
 }
 function storyMatchStart(){
   const S=CL.S, st=storySetup(S); if(!st)return;
@@ -2384,8 +2408,8 @@ function homeHtml(){
   if(S.biz&&S.biz.offers&&!S.biz.sp&&!S.termOver)return homeHeadHtml()+alertBox+spPickHtml(true);
   // 次の試合が主役。その下に WEEKLY NEWS の1行。秘書・スポンサー・改修は、答えや判断が要るときだけ(→docs/14 第2弾)
   return homeHeadHtml()+(S.termOver?termEndHtml():nextTileHtml()+(typeof tutTileHtml==="function"?tutTileHtml():'')+teamTagsHtml()+newsLineHtml()+mrepLineHtml()+expTileHtml()+   // 並び: TEAM → WEEKLY NEWS → MATCH REPORT → CLUB MISSION → EVENT → CHAT(→docs/14 §14.218)
-    (typeof storyInvite==="function"&&!S.termOver?(storyInvite(S),''):'')+
-    oneAtATime([storyInvHtml(),lmInviteHtml(),scoopRepHtml(),tagEventHtml(),traitPropHtml(),stadOfferHtml()])+storyTileHtml()+scoopNudgeHtml()+(S.biz&&S.biz.offers?(CL.spOpen?spPickHtml(false):spRenewBarHtml()):'')+
+    (typeof storyInvite==="function"&&!S.termOver?(storyInvite(S),''):'')+(typeof mentorInvite==="function"&&!S.termOver?(mentorInvite(S),''):'')+
+    oneAtATime([storyInvHtml(),lmInviteHtml(),mentorInvHtml(),scoopRepHtml(),tagEventHtml(),traitPropHtml(),stadOfferHtml()])+storyTileHtml()+mentorTileHtml()+scoopNudgeHtml()+(S.biz&&S.biz.offers?(CL.spOpen?spPickHtml(false):spRenewBarHtml()):'')+
     playerVoiceHtml()+(secNeeded(S)?secHtml():''));
 }
 /** SEASON の賞レース(→docs/37 §37.4): リーグの得点王・アシスト王と、任期のゴールデンシュー。自分の選手とライバルが混ざる */
@@ -2651,6 +2675,7 @@ function onClubClick(e){
   if(act==="secpick"){ chooseSec(S,b.dataset.v); CL.secOpen=false; CL.msg=[secOf(S).name+"「"+SEC_LINES[secOf(S).id].hello+"」"]; save(); showClub(true); return; }
   if(act==="secopen"){ CL.secOpen=true; showClub(true); return; }
   if(act==="tutgo"){ tutMatchStart(); return; }
+  if(act==="mtyes"||act==="mtno"){ mentorAnswer(CL.S,act==="mtyes"); persist(CL.S); showClub(); return; }   // 師弟関係(→docs/53 §53.9)
   if(act==="lmgo"){ lmMatchStart(); return; }   // レジェンドマッチ(→docs/44)   // 練習試合(→docs/36 §36.3)
   if(act==="tutno"){ tutState(S).match=true; save(); showClub(true); return; }
   if(act==="chatx"){ CL.pick=[]; showClub(true); return; }

@@ -559,6 +559,7 @@ function applyResult(S,W,fx,res){
   S.last={ no:fx.no, comp:fx.comp, label:fx.label, opp:fx.opp, hg, ag, pso:res.pso||null, lines:out,
     gl, news:gr.news||[], card:card.id, cardNew:card.isNew };
   if(typeof scoopAfterMatch==="function")scoopAfterMatch(S,fx,out);   // スクープの報告(→docs/38)。危険が起きた・出資の約束の結果は out に
+  if(typeof mentorAfterMatch==="function")mentorAfterMatch(S,out);   // 師弟関係の LESSON(→docs/53 §53.9)
   S.lastPl={ goals:res.goals||{}, rate:res.rate||{}, mvp:res.mvp||null };   // 前の試合の選手ごとの出来事(話しかけの場面。→docs/39 A)
   // 長い期間の賞(→docs/37): リーグ戦の成績と、GK の無失点(任期)。得点王レースの首位に立ったら知らせる
   if(fx.kind==="league"&&res.played){ const l0=awRace(S,"gl",1)[0]; awLeagueAdd(S,res); const l1=awRace(S,"gl",1)[0];

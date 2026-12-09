@@ -276,7 +276,7 @@ function indOpts(S,id){
 function linkExp(S,a,b,v,cap){
   const l=linkSet(S,a,b);
   l.cap=Math.max(l.cap||0,cap);
-  if(l.lv<Math.min(l.cap,2))l.exp+=v*facK(S,"lounge")*playerTagK(S,a,"link")*playerTagK(S,b,"link");
+  if(l.lv<Math.min(l.cap,2))l.exp+=v*facK(S,"lounge")*mtK(S,"link")*playerTagK(S,a,"link")*playerTagK(S,b,"link");
 }
 /** 試合のあと、たまった経験で連携の段を上げる(黄金線=3 はここでは上がらない) */
 function settleLinks(S,out){
@@ -322,14 +322,14 @@ function doTraining(S,i,intensity){
       g.ie+=(I.spTrain+(e.ind||0))*k*growK(id,S)*facK(S,"train")*tagK(S,"exp");
       g.tr[o.param]=(g.tr[o.param]||0)+1;
       // 練習で入る特殊能力の経験は、★突破の話(！)の手前で止める。話はミーティングで経験を足して出す(印が増えすぎないように)
-      if(e.sp){ const add=e.sp*G0.sp.train*k*facK(S,"tact"); g.se=g.ss<4&&g.se<G0.sp.need[g.ss]?Math.min(g.se+add,G0.sp.need[g.ss]-1):g.se+add; }
+      if(e.sp){ const add=e.sp*G0.sp.train*k*facK(S,"tact")*mtK(S,"sp"); g.se=g.ss<4&&g.se<G0.sp.need[g.ss]?Math.min(g.se+add,G0.sp.need[g.ss]-1):g.se+add; }
     }
     if(e.link){
       const xi=squadXi(S);
       for(let a=0;a<xi.length;a++)for(let b=a+1;b<xi.length;b++)
         linkExp(S,xi[a],xi[b],e.link*k*linkBonusK(xi[a],xi[b]),linkCap(xi[a],xi[b]));
     }
-    if(e.set)S.g.set=Math.min(G0.set.max,S.g.set+G0.set.per*e.set*k*(tsetOf(S,"setK")||1));
+    if(e.set)S.g.set=Math.min(G0.set.max,S.g.set+G0.set.per*e.set*k*(tsetOf(S,"setK")||1)*mtK(S,"set"));
     for(const a of t.down)graphAdd(S,a,-R.down*k);
     for(const a of t.up)graphAdd(S,a,(all?R.upAll:R.up)*k*gk);
     ups=[...t.up];
@@ -526,7 +526,7 @@ function doIndTrain(S,id,choice){
     }
   }else{
     // 重なったカード1枚ごとに +10%(→docs/08 §8.12)
-    g.ie+=C.ind*growK(id,S)*facK(S,"train")*(spBoost(S,"indExp")||1)*(1+TUNING.grow.dup.indK*dupOf(S,id))*(tsetOf(S,"indK")||1)*playerTagK(S,id,"exp")*persK(id,"indExp");
+    g.ie+=C.ind*growK(id,S)*facK(S,"train")*(spBoost(S,"indExp")||1)*(1+TUNING.grow.dup.indK*dupOf(S,id))*(tsetOf(S,"indK")||1)*playerTagK(S,id,"exp")*persK(id,"indExp")*mtK(S,"ind");
     out.push(nameOf(CARDS[id])+" に個別指導(個人能力の経験 +"+C.ind+")");
   }
   g.bond++;
@@ -646,7 +646,7 @@ function doMeeting(S,id,choice){
       out.push(nameOf(CARDS[id])+" の心に響かなかった…(やる気が下がった)");
     }
   }else{
-    g.se+=P.meet*facK(S,"tact")*(tsetOf(S,"meetK")||1)*playerTagK(S,id,"exp");
+    g.se+=P.meet*facK(S,"tact")*(tsetOf(S,"meetK")||1)*mtK(S,"meet")*playerTagK(S,id,"exp");
     out.push(nameOf(CARDS[id])+" と戦術の話をした(特殊能力の経験 +"+P.meet+")");
   }
   g.bond+=2;
@@ -1744,6 +1744,9 @@ function answerTagEvent(S,i){
   if(!out.length)out.push("いつもどおりに戻った");
   return out;
 }
+
+/** 師弟関係の教え(→docs/53 §53.9)。mentor.js が無ければ 1 */
+const mtK=(S,k)=>typeof mentorK==="function"?mentorK(S,k):1;
 
 /* ---- COACHING NOTE(→docs/23 §23.10) ---- */
 /** 手帳に書く(初めてなら記録する。数も数える)。id … タグの id か "cb:コンビの id" */

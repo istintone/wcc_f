@@ -1256,6 +1256,29 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
     LK.offP=op; }
   check("2枚目・3枚目は約30%でオールタイムレジェンド(600枚で 140〜230枚)",a>=140&&a<=230,a+"枚");
 }
+{ // 師弟関係(→docs/53 §53.9)
+  console.log("\n■ 師弟関係");
+  const S=E.newCareer(5301); S.club=S.club||{ name:"T" };
+  const inv=E.mentorInvite(S);
+  check("レガシーに要る称号を持っていなければ、序盤に師匠から申し出(表の上から)",!!inv&&inv.t==="magic",inv&&inv.t);
+  check("申し出は1任期に1度",!E.mentorInvite(S));
+  E.mentorAnswer(S,true);
+  check("受けると師弟関係(この任期)",E.mtActive(S)==="magic");
+  S.ts.kpCh=10; const o=[]; E.mentorAfterMatch(S,o);
+  check("LESSON 1 を越えると、ごほうびの教え(ミーティングの経験 ×1.5)",E.mtOf(S).step===1&&E.mentorK(S,"meet")===1.5&&E.mentorK(S,"ind")===1,o.join(" / "));
+  for(let i=0;i<5;i++)E.mentorAfterMatch(S,[]);
+  check("教えは5試合で終わる",E.mentorK(S,"meet")===1);
+  S.ts.kpCh=30; S.rec={ w:12, d:3, l:5, gf:0, ga:0 }; const id=S.sq[0], m0=S.g.pl[id].mot; const o2=[]; E.mentorAfterMatch(S,o2);
+  check("条件を満たしていれば LESSON 2 と 3 を続けて越え、師匠が認める",E.mtOf(S).step===3&&/認めた/.test(o2.join(" "))&&S.g.pl[id].mot>=Math.min(4,m0),o2.join(" / "));
+  check("認められると、次の号の1面の種(新聞)",(S.pnews||[]).some(n=>n.t==="mentor"));
+  S.term++; check("任期が終われば師弟関係も終わる",!E.mtActive(S));
+  S.career=(S.career||[]).concat([{ title:"magic" }]); E.mtOf(S).asked=0;
+  check("取った称号は候補から外れる(次の称号へ)",E.mtCandidate(S)==="fighter");
+  S.story=S.story||{}; S.story.done={ acm09:1, ars11:1, rma10:1, mun09:1, int08:1, bar10:1 };
+  check("レガシーを全部終えていれば、申し出は来ない",!E.mtCandidate(S));
+  const T=E.newCareer(5302); T.club={ name:"T" }; T.rec={ w:8, d:1, l:2, gf:0, ga:0 };
+  check("11試合目からは申し出が来ない",!E.mentorInvite(T));
+}
 { // フラグメント(→docs/48)
   console.log("\n■ フラグメント");
   const S=E.newCareer(4801), F=E.TUNING.frag;

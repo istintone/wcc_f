@@ -95,6 +95,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | ゴシップの秘密の情報(スクープ)を変える・種類を足す | 種類と文と2択は `scoop.js` の `SCOOPS`、秘書の誘導は `SCOOP_NUDGE`、数値は `TUNING.scoop`、新聞の手がかりは `paper.js` の `makeArticle`(`scoopLead`)、画面は `clubui.js` の `scoopStamp` / `scoopRepHtml` / `scoopNudgeHtml` → `clubtest.js` の「スクープ」。正本は docs/38 |
 | 選手の性格(10。合う言い方・ささやかな効き目・話し方)を変える・足す | 一覧と合う言い方と効き目は `data.js` の `PERS_IDS` / `TUNING.pers`、決まり方は `persIdOf`、名前は `grow.js` の `PERS_LABEL`、効き目は `persK`(grow.js)・`capApt`(engine.js)・`applyTagStats`。新しい性格の言葉は `talks2.js` の `PERS_X`(`persMerge` が表に差し込む)。実在選手風のカードの性格は `tools/squads.local.txt` の「性格」の列 → `gen_cards.py`。正本は docs/40 |
 | 隠しイベント(レジェンドマッチ・招待状・レジェンドパック)を変える | 仕組みは `legend.js`(`lmOnTitle` / `lmPack` / `lmMatchStart` / `lmMatchEnd`)、数値は `TUNING.lm`、OB のほのめかしは `scoop.js` → `clubtest.js` の「レジェンドマッチ」。正本は docs/44 |
+| 師弟関係(師匠の申し出・LESSON・教え)を変える | 師匠と LESSON は `mentor.js` の `MENTORS`、数値は `TUNING.mentor`、試合のあとは `mentorAfterMatch`、経験の倍率は `grow.js` の `mtK`、画面は `clubui.js` の `mentorInvHtml` / `mentorTileHtml`、LEGACY のタイルは `storyMgrHtml` → `clubtest.js` の「師弟関係」。正本は docs/53 §53.9 |
 | チュートリアル(秘書の案内・練習試合)を変える | 場面と話すことは `tutorial.js` の `TUT_CLUB` / `TUT_MATCH`、出す判定は `tutCheck`、練習試合は `tutMatchStart` / `tutMatchEnd`、見たかどうかは `S.tut`。正本は docs/36 |
 | 設定・データの画面を変える | `src/js/settings.js`(実名パックの読み込み・セーブの書き出しと読み込み) |
 | 実名で遊ぶ(手元だけ) | `python build.py --real` → `index.local.html`(Git管理外。**公開しない**) |

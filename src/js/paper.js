@@ -44,6 +44,9 @@ const PAPER_TOPIC={
   join:{ tag:"MERCATO", head:["新戦力 {p}、{me}に加入","{me}が{p}を獲得 ― {pos}の補強に成功","電撃加入！ {p}が{me}のユニフォームに袖を通す"],
     sub:["{club}から加わった{age}歳。{mgr}監督の構想の中心に","即戦力の補強。ポジション争いがさらに激しくなる"],
     lead:["{me}は{p}の加入を発表した。{club}でプレーしてきた{age}歳の{pos}で、{rar}のカード。クラブ関係者は「チームに足りなかったピース」と期待を寄せる。"] },
+  mentor:{ tag:"MANAGER", head:["{mt}、{me}の{mgr}監督を認める","師弟の絆 ―「{ttl}」{mt}が太鼓判","{mgr}監督、{mt}の教えをやり遂げる"],
+    sub:["「{ttl}」と呼ばれた男が、弟子の成長に目を細めた","師から受け継いだものを、次はピッチで示す番だ"],
+    lead:["「{ttl}」として知られる{mt}が、{me}の{mgr}監督について「もう教えることはない」と語った。この任期、師弟として歩んできた二人。その教えは、確かにクラブに根づいている。"] },
   stad:{ tag:"CLUB", head:["新スタジアム「{st}」がお披露目","{me}の本拠地が生まれ変わる 収容{cap}万人に","{town}に新たな聖地 ― {st}"],
     sub:["より多くのサポーターが {me} の戦いを見届ける","改修でファンの熱も一段と高まりそうだ"],
     lead:["{me}の本拠地が「{st}」へと改修された。収容人数は{cap}万人。入場料収入の増加も見込まれ、クラブの経営にも追い風となりそうだ。"] },
@@ -162,6 +165,7 @@ function paperTopic(S,L,art,v,pick,rng){
   if(S.shineNew&&CARDS[S.shineNew]&&find(/^◆ .+「至高の輝き」/)){ const id=S.shineNew, r=(S.car||{})[id]||{}; t="shine"; x=Object.assign(pc(id),{ ap:r.ap||0, gl:r.gl||0, as:r.as||0 }); photo=id; }
   if(!t&&(m=find(/^⭐ (.+?) が覚醒/))){ const id=S.sq.find(i=>nameOf(CARDS[i])===m[1]); if(id){ t="awaken"; x=pc(id); photo=id; } }
   if(!t&&find(/^⬆ 昇格/)&&typeof divName==="function"){ t="promo"; x={ div:divName(S.grade+1) }; }
+  if(!t){ const n=news.filter(n=>n.t==="mentor").pop(); if(n){ t="mentor"; x={ mt:n.nm, ttl:n.ttl }; photo=null; } }   // 師弟関係(→docs/53 §53.9)
   if(!t){ const j=news.filter(n=>n.t==="join"&&CARDS[n.id]).pop(); if(j){ t="join"; x=pc(j.id); photo=j.id; } }
   if(!t){ const n=news.filter(n=>n.t==="stad").pop(); if(n&&typeof TUNING!=="undefined"){ const sd=TUNING.biz.stad[n.lv-1]; t="stad"; x={ st:sd.name, cap:(sd.cap/10000).toFixed(1), lv:n.lv }; photo=null; art.stadLv=n.lv; } }
   if(!t){ const n=news.filter(n=>n.t==="fac").pop(); if(n&&typeof FAC_INFO!=="undefined"&&FAC_INFO[n.k]){ t="fac"; x={ fac:FAC_INFO[n.k].name, lv:n.lv, eff:FAC_INFO[n.k].eff }; photo=null; art.stadLv=S.biz?S.biz.stad:1; } }
