@@ -207,7 +207,7 @@ const TUNING={
   //   prize       … 賞金(億)。cup は格ごとの1勝ぶん。優勝は titleK 倍が上乗せ
   //   linkTier    … 段1つごとに増える線の本数 / tierGraph … 段ごとの成長グラフの値(相手は育成しない代わり)/ tierGold … この段以上は既定の KP の軸が金色
   club:{ termLen:100, tierStat:[-0.55,0.15,0.75,1.45,2.15], statNoise:1.2, linkBase:6, linkTier:4,
-         tierGraph:[25,45,60,75,90], tierGold:5,
+         tierGraph:[25,45,60,75,90], tierGold:5, premCupUp:["PRE","ENT","KINGS"], friendlyUp:1,
          leagueTiers:[[1,1,2,2,2,3,3],[2,2,3,3,3,4,4],[4,4,5,5,5,5,5]], promoteRank:2, relegateRank:7, premierGraph:95,
          prize:{ league:1, leagueRank:[12,7,4,2,1,0,0,0], gradeK:[1,1.6,2.4], friendly:0.3, titleK:4,
                  cup:{ E:1.5, D:2, C:3, B:5, A:7, S:10 } },
@@ -267,7 +267,7 @@ const TUNING={
          // bonus … 試合で入る連携の経験の倍率(重なる)。同じ国籍 / 同じ実在クラブ / 同じ動物。nat・club が同じなら相性が悪くても薄線まで育つ
          link:{ need:[10,30], match:1, lounge:[8,4,0], goldP:0.5, hintNoise:0.25, bonus:{ nat:1.5, club:1.5, ani:1.3 },
                 pFit:[0.60,0.35,0.05], pMid:[0.15,0.60,0.25], pBad:[0.05,0.35,0.60], trustK:0.04 },
-         graph:{ ovrDiv:20, basic:4.5, up:4, upAll:1.7, down:2.5, max:100, cap:130, capFac:[0,4,8,12], breakP:0.3, golden:3 },
+         graph:{ ovrDiv:20, basic:4.5, up:4, upAll:1.7, down:2.5, max:100, cap:130, capFac:[0,4,8,12], breakP:0.3, golden:3, statK:[0.5,1,2,4], statGold:5 },   // statK … 軸が 25%・50%・75%・100% で、その能力に全員 +。金色は statGold(→docs/55 §55.9)
          set:{ per:0.02, max:0.2 },
          mot:{ mul:[0.80,0.92,0.97,1.02,1.06], start:3, winUp:0.35, loseDown:0.30, drawSwing:0.15,
            // 控え(→docs/08 §8.4): 出番の無い試合が benchGrace 続くと下がり始める。勝てば控えも少し上がる。
@@ -301,7 +301,7 @@ const TUNING={
                  big: { fans:[18000,26000], money:[30,60],  graph:[20,35], stad:2, fac:1 },
                  mega:{ fans:[32000,45000], money:[60,100], graph:[35,50], stad:3, fac:1 } },
           divK:[1,0.7,0.5], lean:15, spread:[0.6,0.32], rareP:0.05, rareSal:0.003, rareMax:0.25, oilMoney:100,
-          target:[35,40,48,55,63,70,80], targetSal:4,
+          target:[110,125,150,180,205,235,280], targetSal:4,
           misP:[0.1,0.17,0.24,0.31,0.38,0.45,0.5], misWin:4, misLose:3 },
   // カード(→docs/06)
   //   rate  … 払い出しのレアリティの率(白 / 黒 / ワールドクラス / レジェンド)
@@ -323,7 +323,8 @@ const TUNING={
     traitU:0.7, gradeMid:1.7, gradeK2:1.8, gradeW:[1.6,1.3,1.0,0.7,0.5,0.4], tplK:0.75,
     // めくる前の予兆(→docs/07 §7.12)。裏の光り方はレア度どおり。promo の割合で、一段下の光り方から途中で本来の光り方へ上がる
     promo:{ B:0.15, K:0.35, L:0.5 }, promoMs:1300,
-    atleMs:1500 },   // atleMs … オールタイムレジェンドは金になってから、この長さのあとで黒い金に染まる(→docs/14 §14.231)
+    atleMs:1500,
+    hid:{ premK:1.3, titleK:3, titleGrades:["A","S"] } },   // 隠れた率(画面に出さない。→docs/58 §58.4 C10): Premier の間 ×premK、A 以上の大会と Premier のリーグの優勝の直後の1枚 ×titleK   // atleMs … オールタイムレジェンドは金になってから、この長さのあとで黒い金に染まる(→docs/14 §14.231)
   // 試合の採点(→docs/07 §7.12)。base 点から足し引きして 0.5 刻み・min〜max に収める。記録(イベント)だけから数える
   //   goal/assist … 得点・最後のパス / onT/miss … 枠内・枠外 / passOk … 通したパス・運び(合計は passMax まで)
   //   lost … 奪われた / won … 奪った / save・block … 止めた / concede … 失点(GK) / concedeDf … 失点(DF 1人あたり)
@@ -358,11 +359,11 @@ const TUNING={
   //   spK 特殊練習が出る率の倍率 / cupKeep 大会で負けたときにやる気が下がる率の倍率 / qOk ★突破の成功率に足す / indK 個人練習の経験の倍率
   //   meetK ミーティングの経験の倍率 / loungeOk ラウンジの大成功に足す / giant 格上に勝ったとき出た選手のやる気が上がる率 / setK セットプレイの伸びの倍率
   //   youngK 21歳以下の伸びやすさの倍率 / benchK 控えのやる気が下がる率の倍率 / winUpK 勝ってやる気が上がる率の倍率
-  tset:{ favorW:4, legend:{ spK:1.5 }, emperor:{ cupKeep:0.5 }, master:{ qOk:0.07 }, factory:{ indK:1.1 }, magic:{ meetK:1.1 },
-    heir:{ loungeOk:0.08 }, assassin:{ giant:0.5 }, tactician:{ setK:1.2 }, native:{ youngK:1.1 }, fickle:{ benchK:0.5 }, fighter:{ winUpK:1.3 } },
+  tset:{ favorW:4, legend:{ spK:2 }, emperor:{ cupKeep:0.25 }, master:{ qOk:0.14 }, factory:{ indK:1.2 }, magic:{ meetK:1.2 },   // 効き目はおよそ倍(→docs/58 §58.4 C8)
+    heir:{ loungeOk:0.16 }, assassin:{ giant:0.9 }, tactician:{ setK:1.4 }, native:{ youngK:1.2 }, fickle:{ benchK:0.25 }, fighter:{ winUpK:1.6 } },
   // 監督能力(→docs/10 §10.2 C)。max … 1試合にセットできる数 / rankAt … ランク(I・II・III・マスター)に要る使った試合数 / rankK … ランクごとの効き目の倍率
   //   base … ランク I の効き目(MAB の説明を参照)
-  mab:{ max:3, rankAt:[0,10,30,60], rankK:[1,1.25,1.5,2],
+  mab:{ max:3, rankAt:[0,30,100,250], rankK:[1,1.4,1.8,2.5],
     // 全員・グループの力に掛かるもの(center・side・dfc・morale・spurt)は、ほんの少しでも勝敗に大きく響くので小さくしてある
     base:{ center:0.005, side:0.008, counter:0.08, post:0.05, duel:0.05, hotline:0.017, leader:0.05, half:0.01, dfc:0.007,
            stamina:0.017, morale:0.002, setpiece:0.05, saving:0.014, spurt:0.01 } },

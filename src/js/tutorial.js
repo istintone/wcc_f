@@ -5,13 +5,20 @@
  */
 /** クラブハウスの場面ごとの案内。when … その場面か / steps … [光らせる部品, 話すこと] */
 const TUT_CLUB=[
+  // 登録の流れ(秘書を選んだあと。→docs/36 §36.6)。setup … 登録が済む前でも出す
+  { id:"lic", setup:true, when:()=>!!document.querySelector("#club .card.lic"), steps:[
+    ["#club .card.lic","まずは監督ライセンスの登録です。お名前とアバターを決めてください。"] ] },
+  { id:"offer", setup:true, when:()=>!!document.querySelector("#club .card.offers"), steps:[
+    ["#club .card.offers","監督に、3つのクラブからオファーが届いています。地域も規模も違います。1つ選んで契約しましょう。"] ] },
+  { id:"contract", setup:true, when:()=>!!document.querySelector("#club .card.contract"), steps:[
+    ["#club .card.contract","クラブの名前・略称・色・エンブレムを決めて、契約です。"] ] },
   { id:"home", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .tile.next"), steps:[
     ["#club .chd","監督、ここがクラブの情報です。OVR はチームの強さ、資金は施設やスタジアムの改修に使えます。"],
     ["#club .tile.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"],
     ["#club .tile.next.now","次の試合です。「準備をはじめる」から TRAINING → COACHING → SCOUT → TACTICS と進めて、試合に入ります。"],
     ["#club .tabbar","下のメニューで、選手の並び・カード・日程・クラブ・監督の画面を行き来できます。"],
     ["#club .tut-tile","まずは練習試合で、試合中の操作を覚えましょう。結果は記録に残りません。"] ] },
-  { id:"sponsor", when:()=>CL.tab==="home"&&!CL.flow&&!!document.querySelector("#club .sppick"), steps:[
+  { id:"sponsor", setup:true, when:()=>CL.tab==="home"&&!CL.flow&&!!document.querySelector("#club .sppick"), steps:[
     ["#club .sppick","スポンサーを1社選びます。試合のたびに収入が入り、ミッションを達成すると報酬の効果が始まります。"] ] },
   { id:"entry", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .tile.entry"), steps:[
     ["#club .tile.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"] ] },
@@ -57,9 +64,10 @@ const tutState=S=>S.tut||(S.tut={ seen:{}, off:false, match:false });
 /** showClub のたびに呼ぶ。初めての場面なら案内を出す */
 function tutCheck(){
   const S=CL.S; if(!S||TUT.on)return;
-  const T=tutState(S); if(T.off||S.termOver||!S.mgr||!S.club||!S.biz||(!S.biz.sp&&!document.querySelector("#club .sppick"))||(S.sec&&!S.sec.chosen))return;
+  const T=tutState(S); if(T.off||S.termOver||(S.sec&&!S.sec.chosen))return;
+  const ready=!!(S.mgr&&S.club&&S.biz&&S.biz.sp);   // 登録が済む前は setup の場面だけ(→docs/36 §36.6)
   if(document.querySelector("#club .kmodal")||(typeof SC!=="undefined"&&SC.el&&/\bon\b/.test(SC.el.className))||CL.chat)return;
-  const sc=TUT_CLUB.find(x=>!T.seen[x.id]&&x.when());
+  const sc=TUT_CLUB.find(x=>!T.seen[x.id]&&(ready||x.setup)&&x.when());
   if(!sc)return;
   setTimeout(()=>{ if(TUT.on||T.seen[sc.id]||!sc.when())return;
     T.seen[sc.id]=1;

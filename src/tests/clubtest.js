@@ -50,7 +50,7 @@ const S0=E.newCareer(2026), W=E.worldOf(S0);
   const p51=vs(5,1,600), p31=vs(3,1,120), p53=vs(5,3,120), p33=vs(3,3,120);
   console.log("    1試合あたりの勝点  段5対段1 "+f2(p51)+" / 段3対段1 "+f2(p31)+" / 段5対段3 "+f2(p53)+" / 段3対段3 "+f2(p33));
   check("段が上のクラブほど勝つ",p51>p31&&p31>p33&&p53>p33);
-  check("ただし番狂わせは起きる(段5対段1でも勝点 2.95 未満。実測はおよそ 2.90)",p51<2.95);
+  check("ただし番狂わせは起きる(段5対段1でも勝点 3 未満、段5対段3 は 2.95 未満。グラフの上乗せで差が開いた。→docs/55 §55.9)",p51<3&&p53<2.95);
 }
 
 // ---------- ② 日程 ----------
@@ -467,10 +467,10 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
     check("チームスタイルの初期セットはリーダーシップ・ハーフタイムケア・士気向上",T.mab.set.join()==="leader,half,morale",T.mab.set.join());
     T.mab.set=[];
     check("監督能力は3つまでセットでき、もう一度押すと外れる",E.toggleMab(T,"center")&&E.toggleMab(T,"half")&&E.toggleMab(T,"dfc")&&!E.toggleMab(T,"duel")&&E.toggleMab(T,"half")&&T.mab.set.join()==="center,dfc");
-    for(let i=0;i<10;i++)E.applyResult(T,TW,E.nextFixture(T,TW),{ hg:1, ag:0, played:on, onPitch:on, starters:on });
-    check("セットして10試合でランク II、試合に効き目が渡る",E.mabRank(T,"center")===1&&E.playerDef(T).mab.center>E.TUNING.mab.base.center,JSON.stringify(E.playerDef(T).mab));
+    for(let i=0;i<30;i++)E.applyResult(T,TW,E.nextFixture(T,TW),{ hg:1, ag:0, played:on, onPitch:on, starters:on });
+    check("セットして30試合でランク II、試合に効き目が渡る",E.mabRank(T,"center")===1&&E.playerDef(T).mab.center>E.TUNING.mab.base.center,JSON.stringify(E.playerDef(T).mab));
     E.toggleMab(T,"center"); T.played=100; T.termOver=true; E.endTerm(T); E.startNextTerm(T,TW);
-    check("熟練度は任期をまたいで残る(監督のデータ)",T.mab.xp.center===10);
+    check("熟練度は任期をまたいで残る(監督のデータ)",T.mab.xp.center===30);
   }
   { // 称号のセット(→docs/10 §10.2 B)
     const T=E.newCareer(97); T.career=[{ term:1, title:"factory" },{ term:2, title:"rookie" }];
@@ -484,7 +484,7 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
     check("覚醒工場をセットすると、個人能力の特殊練習が出やすい",s1>s0+0.08,(s0*100).toFixed(0)+"% → "+(s1*100).toFixed(0)+"%");
     const A=E.newCareer(98), B=E.newCareer(98); B.tset="factory"; A.g.step=B.g.step="comm";
     E.doIndTrain(A,"h10"); E.doIndTrain(B,"h10");
-    check("覚醒工場: 個人練習の経験 ×1.1",Math.abs(B.g.pl.h10.ie/A.g.pl.h10.ie-1.1)<1e-9);
+    check("覚醒工場: 個人練習の経験 ×1.2",Math.abs(B.g.pl.h10.ie/A.g.pl.h10.ie-1.2)<1e-9);
     const TW=E.worldOf(T); T.played=100; T.termOver=true; E.endTerm(T); E.startNextTerm(T,TW);
     check("新しい任期では称号を選び直す",T.tsetChosen===false);
   }
@@ -1310,7 +1310,7 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   const V=E.newCareer(4804); V.grade=3; V.frag={ "RARE:L":5, "POS:CF":5 }; E.fragToggle(V,"RARE:L"); E.fragToggle(V,"POS:CF");
   let allL=true; for(let i=0;i<5;i++){ V.played=i; const r=E.payout(V); if(E.CARDS[r.id].rar!=="L")allL=false; }
   check("RARE を組むと、そのレア度から引く",allL&&!V.frag["RARE:L"]);
-  const X=E.newCareer(4805); X.grade=3; X.frag={ "POS:CB":4000 }; E.fragToggle(X,"POS:CB"); const rr={};
+  const X=E.newCareer(4805); X.grade=2; X.frag={ "POS:CB":4000 }; E.fragToggle(X,"POS:CB"); const rr={};   // Premier は隠れた率が掛かるので 1st Div で(→docs/58 C10)
   for(let i=0;i<4000;i++){ X.played=i; X.term=1+Math.floor(i/100); const r=E.payout(X); const c=E.CARDS[r.id]; rr[c.rar]=(rr[c.rar]||0)+1; }
   check("RARE を組まなければ、レア度は標準の率(白 6割・ワールドクラス 1割弱)",Math.abs(rr.W/4000-0.598)<0.04&&Math.abs((rr.K||0)/4000-0.085)<0.02,JSON.stringify(rr));
   const Y=E.newCareer(4806), WY=E.worldOf(Y); Y.frag={ "POS:CB":3 }; Y.fragSet=["POS:CB"];
@@ -1320,9 +1320,14 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   E.startNextTerm(Y,WY);
   check("フラグメントは任期をまたいで残る",Y.frag["NAT:ESP"]===7);
   check("グレードの倍率: 白 ×1・ワールドクラス3つ ×2.5・RARE は数えない",E.fragGradeK(["POS:CB"])===1&&Math.abs(E.fragGradeK(["POS:CB@K","AGE:20-24@K","KP:x@K"])-2.5)<1e-9&&E.fragGradeK(["RARE:L","POS:CB@B"])===1.15);
+  const pk0=E.TUNING.pack.hid.premK; E.TUNING.pack.hid.premK=1;   // Premier の隠れた率は外して測る
   const Z=E.newCareer(4808); Z.grade=3; Z.frag={ "POS:CB@K":3000, "AGE:20-24@K":3000, "ERA:2000-@K":3000 }; ["POS:CB@K","AGE:20-24@K","ERA:2000-@K"].forEach(x=>E.fragToggle(Z,x)); const rz={};
   for(let i=0;i<3000;i++){ Z.played=i; Z.term=1+Math.floor(i/100); const r=E.payout(Z); const c=E.CARDS[r.id]; rz[c.rar]=(rz[c.rar]||0)+1; }
   check("ワールドクラスのグレードを3つ組むと、ワールドクラス以上の率が 2.5倍(白から引く)",Math.abs((rz.K||0)/3000-0.085*2.5)<0.025&&Math.abs((rz.B||0)/3000-0.30)<0.03,JSON.stringify(rz));
+  E.TUNING.pack.hid.premK=pk0;
+  { const Q=E.newCareer(4809); const cnt=(grade,title)=>{ let k=0; Q.grade=grade; for(let i=0;i<3000;i++){ Q.played=i; Q.term=1+Math.floor(i/100); Q.titleNow=title; const r=E.payout(Q); if("KLA".includes(E.CARDS[r.id].rar))k++; } Q.titleNow=null; return k/3000; };
+    const a=cnt(1,null), b=cnt(3,null), c=cnt(1,[{ comp:"CONTI" }]);
+    check("隠れた率: Premier でワールドクラス以上 ×1.3、A 以上の大会の優勝の直後は ×3(→docs/58 C10)",Math.abs(b/a-1.3)<0.15&&Math.abs(c/a-3)<0.4,(a*100).toFixed(1)+"% / "+(b*100).toFixed(1)+"% / "+(c*100).toFixed(1)+"%"); }
 }
 { // カードのキャリア(→docs/51 §51.12)
   console.log("\n■ カードのキャリア");
@@ -1350,6 +1355,7 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   const S=E.newCareer(4901), W=E.worldOf(S);
   for(let i=0;i<30&&!S.termOver;i++){ const fx=E.nextFixture(S,W), m=E.fixtureMatch(S,fx); m.home.cpu=true; const M=E.simulateMatch(m.home,m.away,m.seed,m.opts);
     E.applyResult(S,W,fx,{ hg:M.home.score, ag:M.away.score, pso:M.pso, layout:null, kp:null, played:m.home.xi.map(x=>x.card.id), onPitch:M.home.players.map(p=>p.id), starters:m.home.xi.map(x=>x.card.id), subs:0, kpCh:0, inj:[] }); }
+  for(const id in S.g.pl){ S.g.pl[id].mot=3; S.g.pl[id].fat=0; }   // コードは調子と疲れを持たない(組み直すとふつうの調子)。比べる前にそろえる
   const code=E.rvEncode(S), R=E.rvDecode("https://example/#rival="+code), me=E.playerDef(S,{ kind:"friendly" }), d=E.rvDef(R);
   const same=me.xi.every((s,i)=>s.card.id===d.xi[i].card.id&&E.STATS.every(k=>Math.round(s.card[k])===d.xi[i].card[k])&&Math.abs(s.h-d.xi[i].h)<0.006&&Math.abs(s.x-d.xi[i].x)<0.6)&&me.bench.every((c,i)=>c.id===d.bench[i].id);
   check("コードから、先発11人・控え・能力・位置が元どおりに戻る(URL ごとでも読める)",!R.err&&same,"コード "+code.length+"文字");

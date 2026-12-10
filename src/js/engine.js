@@ -135,7 +135,7 @@ function mkPlayer(card,h,x,gk){
 }
 /** 能力に掛かる修正は必ずここへ足す(全判定の単一集約点) */
 function eff(p,k){
-  return p.c[k]*p.apt*(1-fatOf(p.stam)*TUNING.stam.wear[k])*p.fx.all*(p.c.cond||1)*(p.inj?TUNING.inj.k:1)*((p.c.ufx&&p.c.ufx[k])||1);   // 固有の裏のパラメータ(→docs/32)
+  return (p.c[k]+(p.gb?p.gb[k]:0))*p.apt*(1-fatOf(p.stam)*TUNING.stam.wear[k])*p.fx.all*(p.c.cond||1)*(p.inj?TUNING.inj.k:1)*((p.c.ufx&&p.c.ufx[k])||1);   // 固有の裏のパラメータ(→docs/32)
 }
 /** 消耗が能力に響く量(0〜fatMax)。減り始めは軽く、半分を切ると急に重くなる */
 function fatOf(stam){
@@ -159,6 +159,18 @@ function makeTeamDef(teamId,cpu){
     xi:t.xi.map((id,i)=>({ card:CARDS[id], h:f[i][0], x:f[i][1] })),
     bench:t.bench.map(id=>CARDS[id]) };
 }
+/**
+ * 成長グラフの能力の上乗せ(→docs/55 §55.9 案 D)。軸の値が 25・50・75・100 で statK の値、金色は statGold。
+ * 試合の始めのグラフで決める(ハーフタイムの指示でグラフが動いても変えない)。相手のグラフにも同じ規則で掛かる
+ */
+function graphStatBonus(g){
+  const out={ off:0, def:0, tec:0, pow:0, spd:0, sta:0 }; if(!g)return out;
+  const R=TUNING.grow.graph, K=R.statK, map={ O:"off", D:"def", R:"tec", P:"pow", S:"spd", C:"sta" };
+  for(const a in map){ const v=Math.round(+g[a]||0); let b=0;   // 整数で見る(RIVALS のコードは整数で持つ)
+    if(g.gold&&g.gold[a])b=R.statGold; else for(let i=K.length-1;i>=0;i--)if(v>=R.max*(i+1)/K.length){ b=K[i]; break; }
+    out[map[a]]=b; }
+  return out;
+}
 function buildTeam(def,side){
   const T={ side, id:def.id, name:def.name, short:def.short, color:def.color, cpu:!!def.cpu,
     players:def.xi.map((s,i)=>mkPlayer(s.card,s.h,s.x,i===0)),
@@ -170,6 +182,7 @@ function buildTeam(def,side){
     style:null, rank:null, axis:0, rk:0, rk0:0, fx:{}, linkSum:0, lineOff:0,
     st:{ steps:0, shots:0, onT:0, pass:0, passOk:0,
       fouls:0, yc:0, rc:0, ck:0, fk:0, pk:0, off:0 } };
+  T.gb=graphStatBonus(T.graph); T.players.forEach(p=>{ p.gb=T.gb; });
   if(def.kp)setKp(T,def.kp);
   // 相手はいちばん適性の高い選手を自動でキャプテンにする(プレイヤーは任命したときだけ)
   if(def.cpu&&!T.roles.cap){ const b=T.players.slice().sort((a,b)=>capApt(b.c)-capApt(a.c)||b.c.age-a.c.age)[0]; if(b)T.roles.cap=b.id; }
@@ -522,7 +535,7 @@ function doSub(M,T,outId,inId,t){
   if(T.subs>=TUNING.squad.subMax)return false;
   const i=T.players.findIndex(p=>p.id===outId), j=T.bench.findIndex(c=>c.id===inId);
   if(i<0||j<0)return false;
-  const out=T.players[i], np=mkPlayer(T.bench[j],out.h,out.ux,out.gk);
+  const out=T.players[i], np=mkPlayer(T.bench[j],out.h,out.ux,out.gk); np.gb=T.gb;
   np.b=out.b; np.b0=out.b0;
   T.players[i]=np; T.bench.splice(j,1); T.subs++;
   if(out.kp)T.kp=null;                       // KP を下げると KP は居なくなる

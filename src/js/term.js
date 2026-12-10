@@ -193,12 +193,12 @@ const TITLE_FX={
   legend:   { favor:null,              desc:"「トータルフットボール」のレア訓練 ・ レア訓練が出やすい" },
   emperor:  { favor:{ axis:"ORDCSP" }, desc:"「王者の圧力」のレア訓練 ・ 大会の試合で負けてもやる気が下がりにくい" },
   master:   { favor:{ eff:"sp" },      desc:"「ポゼッション」のレア訓練 ・ ミーティングの★突破が成功しやすい" },
-  factory:  { favor:{ eff:"ind" },     desc:"「個の力」のレア訓練 ・ 個人練習の経験 +10%" },
-  magic:    { favor:{ eff:"sp" },      desc:"「ファンタジスタ」のレア訓練 ・ ミーティングの経験 +10%" },
+  factory:  { favor:{ eff:"ind" },     desc:"「個の力」のレア訓練 ・ 個人練習の経験 +20%" },
+  magic:    { favor:{ eff:"sp" },      desc:"「ファンタジスタ」のレア訓練 ・ ミーティングの経験 +20%" },
   heir:     { favor:{ eff:"link" },    desc:"「連動」のレア訓練 ・ ラウンジが大成功しやすい" },
   assassin: { favor:{ axis:"DC" },     desc:"「堅守速攻」のレア訓練 ・ 強豪に勝つとやる気が上がりやすい" },
-  tactician:{ favor:{ eff:"set" },     desc:"「セットプレー」のレア訓練 ・ セットプレイの伸び +20%" },
-  native:   { favor:{ eff:"ind" },     desc:"「走る組織」のレア訓練 ・ 21歳以下の伸びやすさ +10%" },
+  tactician:{ favor:{ eff:"set" },     desc:"「セットプレー」のレア訓練 ・ セットプレイの伸び +40%" },
+  native:   { favor:{ eff:"ind" },     desc:"「走る組織」のレア訓練 ・ 21歳以下の伸びやすさ +20%" },
   fickle:   { favor:{ axis:"S" },      desc:"「ターンオーバー」のレア訓練 ・ 控えのやる気が下がりにくい" },
   fighter:  { favor:{ axis:"O" },      desc:"「ハイプレス」のレア訓練 ・ 勝つとやる気が上がりやすい" }
 };

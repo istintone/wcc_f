@@ -98,6 +98,15 @@ function newCollection(){
 const startSquad=()=>TEAMS.azr.xi.concat(TEAMS.azr.bench);
 
 /** 試合のあとに1枚引く。たねは任期と試合数で決まる(読み込み直しても同じカード) */
+/**
+ * 隠れた払い出しの率(→docs/58 §58.4 C10。画面には出さない)。Premier にいる間と、A 以上の大会・Premier のリーグの優勝の直後は
+ * ワールドクラス以上の率が上がる。title … この試合で獲ったタイトル [{ comp, div }]
+ */
+function packLuck(S,title){
+  const H=TUNING.pack.hid; let k=S&&S.grade>=3?H.premK:1;
+  if((title||[]).some(t=>t.comp==="LG"?t.div>=3:H.titleGrades.includes((COMPS[t.comp]||{}).grade)))k*=H.titleK;
+  return k;
+}
 function drawCard(S,salt,gk){
   // salt … 同じ試合で何枚か引くとき(スポンサーの選手パック)に1枚ずつ変える / gk … フラグメントのグレードの倍率(→docs/51 §51.8)
   const P=TUNING.pack, rng=mulberry32((S.seed^hashStr("pack:"+S.term+":"+S.played+(salt?":"+salt:"")))>>>0);
@@ -106,6 +115,8 @@ function drawCard(S,salt,gk){
   const rate=Object.assign({},P.rate);
   if(typeof oilMoney==="function"&&oilMoney(S)){ const add=(rate.K+rate.L)*(P.oilK-1); rate.K*=P.oilK; rate.L*=P.oilK; rate.W=Math.max(0,rate.W-add); }
   // フラグメントのグレード: ワールドクラス以上の率を gk 倍に。ふえたぶんは白から引く
+  const lk=salt?1:packLuck(S,S.titleNow);   // 隠れた率(試合のあとの1枚だけ)
+  if(lk>1){ const add=(rate.K+rate.L+rate.A)*(lk-1); rate.K*=lk; rate.L*=lk; rate.A*=lk; rate.W=Math.max(0,rate.W-add); }
   if(gk>1){ const add=(rate.K+rate.L+rate.A)*(gk-1); rate.K*=gk; rate.L*=gk; rate.A*=gk; rate.W=Math.max(0,rate.W-add); }
   for(const k of RAR_ORDER){ if(r<rate[k]){ rar=k; break; } r-=rate[k]; }
   const list=POOL.filter(id=>CARDS[id].rar===rar);

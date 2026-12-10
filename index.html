@@ -2374,9 +2374,9 @@ body.th-bk .radar text .dv.u,.th-navy .radar text .dv.u{fill:#ffcf3a}
 /* ---- SQUAD: 連携線のトグルと線の見方(盤面の下に1行)・KP ボタンと KP のフロート(→docs/14 §14.44) ---- */
 #club .sq-lkrow{display:flex;align-items:center;gap:6px;margin:5px 2px 0;font-size:var(--fs-xs,10.5px)}
 #club .sq-lkrow>small{font-weight:700;opacity:.8}
-#club .lk-tg{position:relative;flex:none;width:34px;height:18px;padding:0;border:0;border-radius:2px;background:#c8102e;cursor:pointer}   /* 赤 = 出す / 灰 = 出さない(→docs/54 A8) */
-#club .lk-tg i{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:1px;background:#fff;transition:left .15s}
-#club .lk-tg i{left:18px} #club .lk-tg.off{background:#9aa0aa} #club .lk-tg.off i{left:2px}   /* 出すときは つまみが右 */
+#club .lk-tg{position:relative;flex:none;width:34px;height:18px;padding:0;border:0;border-radius:9px;background:#c8102e;cursor:pointer}   /* 形は前のまま、色だけ赤(→docs/54 A8) */
+#club .lk-tg i{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+#club .lk-tg.off{background:#9aa0aa} #club .lk-tg.off i{left:18px}
 #club .sq-lkrow .lklg{gap:2px 8px;font-size:var(--fs-xs,10.5px);margin-left:auto;opacity:.85}
 #club .sq-lkrow .lklg i{width:14px;margin-right:2px}
 #club .sq-ctl-b{grid-template-columns:auto 1fr auto}
@@ -2406,7 +2406,7 @@ body.th-bk .radar text .dv.u,.th-navy .radar text .dv.u{fill:#ffcf3a}
 #club .sq-pitch .sq-lkrow .lklg i{width:10px;border-top-color:#cfe3d5}
 #club .sq-pitch .sq-lkrow .lklg i.l2{border-top-color:#fff} #club .sq-pitch .sq-lkrow .lklg i.l3{border-top-color:#f3cf6a} #club .sq-pitch .sq-lkrow .lklg i.omen{border-top-color:#f3cf6a}
 #club .sq-pitch .sq-lkrow>small{font-size:9px;opacity:1}
-#club .sq-pitch .lk-tg{width:28px;height:15px} #club .sq-pitch .lk-tg i{width:11px;height:11px;left:15px} #club .sq-pitch .lk-tg.off i{left:2px}
+#club .sq-pitch .lk-tg{width:28px;height:15px} #club .sq-pitch .lk-tg i{width:11px;height:11px} #club .sq-pitch .lk-tg.off i{left:15px}
 #club .sq-pitch .sq-lkrow{background:none;padding:0;z-index:2;pointer-events:none}
 #club .sq-pitch .sq-lkrow>*{pointer-events:auto}
 #club .sq-pitch .sq-lkrow .lklg{max-width:38%;padding:2px 4px;background:rgba(0,0,0,.42);border-radius:2px;font-size:8px;gap:0 4px}
@@ -5870,6 +5870,8 @@ body.th-wl #club .hof-row b{font-weight:900;font-size:var(--fs-m,14px)}
 body.th-wl #club .hof-row small{font-size:var(--fs-xs,10.5px);color:#6b6f78}
 .cardback .cb-hof{position:absolute;top:-8px;right:10px;padding:1px 8px;font-style:normal;font-family:var(--f-num);font-weight:800;font-size:9px;letter-spacing:.14em;
   color:#1b1203;background:linear-gradient(100deg,#b8892c,#f3dc95 50%,#b8892c);z-index:2}
+body.th-wl #club .tr .trx{display:block;margin-top:1px;font-family:var(--f-num);font-size:10px;font-weight:700;letter-spacing:.08em;color:#8a8f98}   /* 練習の能力の略称(→docs/58 A16) */
+body.th-wl #club .tr.on .trx{color:inherit;opacity:.8}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -6137,7 +6139,7 @@ const TUNING={
   //   prize       … 賞金(億)。cup は格ごとの1勝ぶん。優勝は titleK 倍が上乗せ
   //   linkTier    … 段1つごとに増える線の本数 / tierGraph … 段ごとの成長グラフの値(相手は育成しない代わり)/ tierGold … この段以上は既定の KP の軸が金色
   club:{ termLen:100, tierStat:[-0.55,0.15,0.75,1.45,2.15], statNoise:1.2, linkBase:6, linkTier:4,
-         tierGraph:[25,45,60,75,90], tierGold:5,
+         tierGraph:[25,45,60,75,90], tierGold:5, premCupUp:["PRE","ENT","KINGS"], friendlyUp:1,
          leagueTiers:[[1,1,2,2,2,3,3],[2,2,3,3,3,4,4],[4,4,5,5,5,5,5]], promoteRank:2, relegateRank:7, premierGraph:95,
          prize:{ league:1, leagueRank:[12,7,4,2,1,0,0,0], gradeK:[1,1.6,2.4], friendly:0.3, titleK:4,
                  cup:{ E:1.5, D:2, C:3, B:5, A:7, S:10 } },
@@ -6197,7 +6199,7 @@ const TUNING={
          // bonus … 試合で入る連携の経験の倍率(重なる)。同じ国籍 / 同じ実在クラブ / 同じ動物。nat・club が同じなら相性が悪くても薄線まで育つ
          link:{ need:[10,30], match:1, lounge:[8,4,0], goldP:0.5, hintNoise:0.25, bonus:{ nat:1.5, club:1.5, ani:1.3 },
                 pFit:[0.60,0.35,0.05], pMid:[0.15,0.60,0.25], pBad:[0.05,0.35,0.60], trustK:0.04 },
-         graph:{ ovrDiv:20, basic:4.5, up:4, upAll:1.7, down:2.5, max:100, cap:130, capFac:[0,4,8,12], breakP:0.3, golden:3 },
+         graph:{ ovrDiv:20, basic:4.5, up:4, upAll:1.7, down:2.5, max:100, cap:130, capFac:[0,4,8,12], breakP:0.3, golden:3, statK:[0.5,1,2,4], statGold:5 },   // statK … 軸が 25%・50%・75%・100% で、その能力に全員 +。金色は statGold(→docs/55 §55.9)
          set:{ per:0.02, max:0.2 },
          mot:{ mul:[0.80,0.92,0.97,1.02,1.06], start:3, winUp:0.35, loseDown:0.30, drawSwing:0.15,
            // 控え(→docs/08 §8.4): 出番の無い試合が benchGrace 続くと下がり始める。勝てば控えも少し上がる。
@@ -6231,7 +6233,7 @@ const TUNING={
                  big: { fans:[18000,26000], money:[30,60],  graph:[20,35], stad:2, fac:1 },
                  mega:{ fans:[32000,45000], money:[60,100], graph:[35,50], stad:3, fac:1 } },
           divK:[1,0.7,0.5], lean:15, spread:[0.6,0.32], rareP:0.05, rareSal:0.003, rareMax:0.25, oilMoney:100,
-          target:[35,40,48,55,63,70,80], targetSal:4,
+          target:[110,125,150,180,205,235,280], targetSal:4,
           misP:[0.1,0.17,0.24,0.31,0.38,0.45,0.5], misWin:4, misLose:3 },
   // カード(→docs/06)
   //   rate  … 払い出しのレアリティの率(白 / 黒 / ワールドクラス / レジェンド)
@@ -6253,7 +6255,8 @@ const TUNING={
     traitU:0.7, gradeMid:1.7, gradeK2:1.8, gradeW:[1.6,1.3,1.0,0.7,0.5,0.4], tplK:0.75,
     // めくる前の予兆(→docs/07 §7.12)。裏の光り方はレア度どおり。promo の割合で、一段下の光り方から途中で本来の光り方へ上がる
     promo:{ B:0.15, K:0.35, L:0.5 }, promoMs:1300,
-    atleMs:1500 },   // atleMs … オールタイムレジェンドは金になってから、この長さのあとで黒い金に染まる(→docs/14 §14.231)
+    atleMs:1500,
+    hid:{ premK:1.3, titleK:3, titleGrades:["A","S"] } },   // 隠れた率(画面に出さない。→docs/58 §58.4 C10): Premier の間 ×premK、A 以上の大会と Premier のリーグの優勝の直後の1枚 ×titleK   // atleMs … オールタイムレジェンドは金になってから、この長さのあとで黒い金に染まる(→docs/14 §14.231)
   // 試合の採点(→docs/07 §7.12)。base 点から足し引きして 0.5 刻み・min〜max に収める。記録(イベント)だけから数える
   //   goal/assist … 得点・最後のパス / onT/miss … 枠内・枠外 / passOk … 通したパス・運び(合計は passMax まで)
   //   lost … 奪われた / won … 奪った / save・block … 止めた / concede … 失点(GK) / concedeDf … 失点(DF 1人あたり)
@@ -6288,11 +6291,11 @@ const TUNING={
   //   spK 特殊練習が出る率の倍率 / cupKeep 大会で負けたときにやる気が下がる率の倍率 / qOk ★突破の成功率に足す / indK 個人練習の経験の倍率
   //   meetK ミーティングの経験の倍率 / loungeOk ラウンジの大成功に足す / giant 格上に勝ったとき出た選手のやる気が上がる率 / setK セットプレイの伸びの倍率
   //   youngK 21歳以下の伸びやすさの倍率 / benchK 控えのやる気が下がる率の倍率 / winUpK 勝ってやる気が上がる率の倍率
-  tset:{ favorW:4, legend:{ spK:1.5 }, emperor:{ cupKeep:0.5 }, master:{ qOk:0.07 }, factory:{ indK:1.1 }, magic:{ meetK:1.1 },
-    heir:{ loungeOk:0.08 }, assassin:{ giant:0.5 }, tactician:{ setK:1.2 }, native:{ youngK:1.1 }, fickle:{ benchK:0.5 }, fighter:{ winUpK:1.3 } },
+  tset:{ favorW:4, legend:{ spK:2 }, emperor:{ cupKeep:0.25 }, master:{ qOk:0.14 }, factory:{ indK:1.2 }, magic:{ meetK:1.2 },   // 効き目はおよそ倍(→docs/58 §58.4 C8)
+    heir:{ loungeOk:0.16 }, assassin:{ giant:0.9 }, tactician:{ setK:1.4 }, native:{ youngK:1.2 }, fickle:{ benchK:0.25 }, fighter:{ winUpK:1.6 } },
   // 監督能力(→docs/10 §10.2 C)。max … 1試合にセットできる数 / rankAt … ランク(I・II・III・マスター)に要る使った試合数 / rankK … ランクごとの効き目の倍率
   //   base … ランク I の効き目(MAB の説明を参照)
-  mab:{ max:3, rankAt:[0,10,30,60], rankK:[1,1.25,1.5,2],
+  mab:{ max:3, rankAt:[0,30,100,250], rankK:[1,1.4,1.8,2.5],
     // 全員・グループの力に掛かるもの(center・side・dfc・morale・spurt)は、ほんの少しでも勝敗に大きく響くので小さくしてある
     base:{ center:0.005, side:0.008, counter:0.08, post:0.05, duel:0.05, hotline:0.017, leader:0.05, half:0.01, dfc:0.007,
            stamina:0.017, morale:0.002, setpiece:0.05, saving:0.014, spurt:0.01 } },
@@ -7988,7 +7991,7 @@ function mkPlayer(card,h,x,gk){
 }
 /** 能力に掛かる修正は必ずここへ足す(全判定の単一集約点) */
 function eff(p,k){
-  return p.c[k]*p.apt*(1-fatOf(p.stam)*TUNING.stam.wear[k])*p.fx.all*(p.c.cond||1)*(p.inj?TUNING.inj.k:1)*((p.c.ufx&&p.c.ufx[k])||1);   // 固有の裏のパラメータ(→docs/32)
+  return (p.c[k]+(p.gb?p.gb[k]:0))*p.apt*(1-fatOf(p.stam)*TUNING.stam.wear[k])*p.fx.all*(p.c.cond||1)*(p.inj?TUNING.inj.k:1)*((p.c.ufx&&p.c.ufx[k])||1);   // 固有の裏のパラメータ(→docs/32)
 }
 /** 消耗が能力に響く量(0〜fatMax)。減り始めは軽く、半分を切ると急に重くなる */
 function fatOf(stam){
@@ -8012,6 +8015,18 @@ function makeTeamDef(teamId,cpu){
     xi:t.xi.map((id,i)=>({ card:CARDS[id], h:f[i][0], x:f[i][1] })),
     bench:t.bench.map(id=>CARDS[id]) };
 }
+/**
+ * 成長グラフの能力の上乗せ(→docs/55 §55.9 案 D)。軸の値が 25・50・75・100 で statK の値、金色は statGold。
+ * 試合の始めのグラフで決める(ハーフタイムの指示でグラフが動いても変えない)。相手のグラフにも同じ規則で掛かる
+ */
+function graphStatBonus(g){
+  const out={ off:0, def:0, tec:0, pow:0, spd:0, sta:0 }; if(!g)return out;
+  const R=TUNING.grow.graph, K=R.statK, map={ O:"off", D:"def", R:"tec", P:"pow", S:"spd", C:"sta" };
+  for(const a in map){ const v=Math.round(+g[a]||0); let b=0;   // 整数で見る(RIVALS のコードは整数で持つ)
+    if(g.gold&&g.gold[a])b=R.statGold; else for(let i=K.length-1;i>=0;i--)if(v>=R.max*(i+1)/K.length){ b=K[i]; break; }
+    out[map[a]]=b; }
+  return out;
+}
 function buildTeam(def,side){
   const T={ side, id:def.id, name:def.name, short:def.short, color:def.color, cpu:!!def.cpu,
     players:def.xi.map((s,i)=>mkPlayer(s.card,s.h,s.x,i===0)),
@@ -8023,6 +8038,7 @@ function buildTeam(def,side){
     style:null, rank:null, axis:0, rk:0, rk0:0, fx:{}, linkSum:0, lineOff:0,
     st:{ steps:0, shots:0, onT:0, pass:0, passOk:0,
       fouls:0, yc:0, rc:0, ck:0, fk:0, pk:0, off:0 } };
+  T.gb=graphStatBonus(T.graph); T.players.forEach(p=>{ p.gb=T.gb; });
   if(def.kp)setKp(T,def.kp);
   // 相手はいちばん適性の高い選手を自動でキャプテンにする(プレイヤーは任命したときだけ)
   if(def.cpu&&!T.roles.cap){ const b=T.players.slice().sort((a,b)=>capApt(b.c)-capApt(a.c)||b.c.age-a.c.age)[0]; if(b)T.roles.cap=b.id; }
@@ -8375,7 +8391,7 @@ function doSub(M,T,outId,inId,t){
   if(T.subs>=TUNING.squad.subMax)return false;
   const i=T.players.findIndex(p=>p.id===outId), j=T.bench.findIndex(c=>c.id===inId);
   if(i<0||j<0)return false;
-  const out=T.players[i], np=mkPlayer(T.bench[j],out.h,out.ux,out.gk);
+  const out=T.players[i], np=mkPlayer(T.bench[j],out.h,out.ux,out.gk); np.gb=T.gb;
   np.b=out.b; np.b0=out.b0;
   T.players[i]=np; T.bench.splice(j,1); T.subs++;
   if(out.kp)T.kp=null;                       // KP を下げると KP は居なくなる
@@ -9376,7 +9392,8 @@ function cupRng(S,id,tag){ return mulberry32((S.seed^hashStr(id+":"+S.term+":"+S
  */
 function drawCup(S,W,id){
   const comp=COMPS[id], cup=S.cups[id], rng=cupRng(S,id,"draw");
-  const pool=W.clubs.filter(c=>comp.tiers.includes(tierOf(c))).sort((a,b)=>tierOf(a)-tierOf(b)||(a<b?-1:1));
+  const up=S.grade>=3&&TUNING.club.premCupUp.includes(id)?1:0, tiers=comp.tiers.map(t=>Math.min(5,t+up));   // Premier のときは下の大会も相手の段を上げる(→docs/58 §58.4 C3)
+  const pool=W.clubs.filter(c=>tiers.includes(tierOf(c))).sort((a,b)=>tierOf(a)-tierOf(b)||(a<b?-1:1));
   const take=q=>{
     const i=clamp(Math.floor(q*pool.length+(rng()-0.5)*2),0,pool.length-1);
     return pool.length?pool.splice(i,1)[0]:W.clubs[Math.floor(rng()*W.clubs.length)];
@@ -9475,7 +9492,7 @@ function nextFixture(S,W){
   }
   // 出られない・負けた・棄権した枠はフレンドリーマッチ
   const rng=mulberry32((S.seed^hashStr("fr:"+S.term+":"+S.played))>>>0);
-  const lg=S.league.clubs.filter(c=>c!=="me"), want=clamp(S.grade+Math.floor(rng()*3),1,5);
+  const lg=S.league.clubs.filter(c=>c!=="me"), want=clamp(S.grade+TUNING.club.friendlyUp+Math.floor(rng()*3),1,5);   // フレンドリーは格 +1 から(→docs/58 §58.4 C3)
   const cand=W.clubs.filter(c=>tierOf(c)===want);
   const opp=(cand.length?cand:lg)[Math.floor(rng()*(cand.length||lg.length))];
   return Object.assign(base,{ kind:"friendly", comp:"FR", label:"", opp, home:true, ko:false, agg:null,
@@ -9549,7 +9566,7 @@ function applyResult(S,W,fx,res){
     out.push("リーグ "+rank+"位("+L.table.me.pts+"点)");
     if(L.done===14){
       got+=prize(C.prize.leagueRank[rank-1]||0);
-      if(rank===1){ S.titles.push({ term:S.term, cyc:S.cyc, comp:"LG", div:S.grade }); out.push("🏆 "+COMPS.LG.name+" 優勝"); if(typeof storyOnTitle==="function")storyOnTitle(S,"LG",out); }   // レジェンドの軌跡(→docs/50)
+      if(rank===1){ S.titles.push({ term:S.term, cyc:S.cyc, comp:"LG", div:S.grade, at:S.played }); out.push("🏆 "+COMPS.LG.name+" 優勝"); if(typeof storyOnTitle==="function")storyOnTitle(S,"LG",out); }   // レジェンドの軌跡(→docs/50)
       // 昇格・降格(次の周から。最終節の結果で知らせる →docs/19)
       const C2=TUNING.club, top=C2.leagueTiers.length;
       if(rank<=C2.promoteRank&&S.grade<top){ S.divMove=1; out.push("⬆ 昇格！ 次の周から "+divName(S.grade+1)); }
@@ -9590,7 +9607,7 @@ function applyResult(S,W,fx,res){
     }
     if(through&&last){
       cup.st="won"; got+=prize(pw*C.prize.titleK);
-      S.titles.push({ term:S.term, cyc:S.cyc, comp:fx.comp });
+      S.titles.push({ term:S.term, cyc:S.cyc, comp:fx.comp, at:S.played });
       out.push("🏆 "+comp.name+" 優勝");
       if(typeof lmOnTitle==="function")lmOnTitle(S,fx.comp,out);   // 2大巨頭を獲ったら、伝説からの招待状(→docs/44)
       if(typeof storyOnTitle==="function")storyOnTitle(S,fx.comp,out);   // レジェンドの軌跡の STEP(→docs/50)
@@ -9622,7 +9639,8 @@ function applyResult(S,W,fx,res){
   if(S.mab)for(const k of S.mab.set){ const r0=mabRank(S,k); S.mab.xp[k]=(S.mab.xp[k]||0)+1; const r1=mabRank(S,k);
     if(r1>r0)out.push("🎖 チームスタイル「"+MAB.find(x=>x.id===k).name+"」がランク "+MAB_RANK[r1]+" に"); }
   // カードの払い出し(→pool.js)。試合のたびに1枚
-  const card=payout(S); S.fragLast=card.frag;   // RECRUIT(フラグメント)で引いたら合った数を残す(排出の場面で出す。→docs/48)
+  S.titleNow=S.titles.filter(t=>t.term===S.term&&t.at===S.played);   // この試合のタイトル(隠れた払い出しの率。→pool.js の packLuck)
+  const card=payout(S); S.fragLast=card.frag; S.titleNow=null;   // RECRUIT(フラグメント)で引いたら合った数を残す(排出の場面で出す。→docs/48)
   out.unshift("カード: "+RARITY[CARDS[card.id].rar].name+" "+nameOf(CARDS[card.id])+(card.isNew?"(NEW)":"")+(card.frag?"(RECRUIT "+card.frag.hit+"/"+card.frag.of+")":""));
 
   // カードのキャリア(→docs/51 §51.12): 通算の記録と輝きの段。至高の輝きは新聞と秘書が知らせる
@@ -10454,6 +10472,15 @@ function newCollection(){
 const startSquad=()=>TEAMS.azr.xi.concat(TEAMS.azr.bench);
 
 /** 試合のあとに1枚引く。たねは任期と試合数で決まる(読み込み直しても同じカード) */
+/**
+ * 隠れた払い出しの率(→docs/58 §58.4 C10。画面には出さない)。Premier にいる間と、A 以上の大会・Premier のリーグの優勝の直後は
+ * ワールドクラス以上の率が上がる。title … この試合で獲ったタイトル [{ comp, div }]
+ */
+function packLuck(S,title){
+  const H=TUNING.pack.hid; let k=S&&S.grade>=3?H.premK:1;
+  if((title||[]).some(t=>t.comp==="LG"?t.div>=3:H.titleGrades.includes((COMPS[t.comp]||{}).grade)))k*=H.titleK;
+  return k;
+}
 function drawCard(S,salt,gk){
   // salt … 同じ試合で何枚か引くとき(スポンサーの選手パック)に1枚ずつ変える / gk … フラグメントのグレードの倍率(→docs/51 §51.8)
   const P=TUNING.pack, rng=mulberry32((S.seed^hashStr("pack:"+S.term+":"+S.played+(salt?":"+salt:"")))>>>0);
@@ -10462,6 +10489,8 @@ function drawCard(S,salt,gk){
   const rate=Object.assign({},P.rate);
   if(typeof oilMoney==="function"&&oilMoney(S)){ const add=(rate.K+rate.L)*(P.oilK-1); rate.K*=P.oilK; rate.L*=P.oilK; rate.W=Math.max(0,rate.W-add); }
   // フラグメントのグレード: ワールドクラス以上の率を gk 倍に。ふえたぶんは白から引く
+  const lk=salt?1:packLuck(S,S.titleNow);   // 隠れた率(試合のあとの1枚だけ)
+  if(lk>1){ const add=(rate.K+rate.L+rate.A)*(lk-1); rate.K*=lk; rate.L*=lk; rate.A*=lk; rate.W=Math.max(0,rate.W-add); }
   if(gk>1){ const add=(rate.K+rate.L+rate.A)*(gk-1); rate.K*=gk; rate.L*=gk; rate.A*=gk; rate.W=Math.max(0,rate.W-add); }
   for(const k of RAR_ORDER){ if(r<rate[k]){ rar=k; break; } r-=rate[k]; }
   const list=POOL.filter(id=>CARDS[id].rar===rar);
@@ -13231,12 +13260,12 @@ const TITLE_FX={
   legend:   { favor:null,              desc:"「トータルフットボール」のレア訓練 ・ レア訓練が出やすい" },
   emperor:  { favor:{ axis:"ORDCSP" }, desc:"「王者の圧力」のレア訓練 ・ 大会の試合で負けてもやる気が下がりにくい" },
   master:   { favor:{ eff:"sp" },      desc:"「ポゼッション」のレア訓練 ・ ミーティングの★突破が成功しやすい" },
-  factory:  { favor:{ eff:"ind" },     desc:"「個の力」のレア訓練 ・ 個人練習の経験 +10%" },
-  magic:    { favor:{ eff:"sp" },      desc:"「ファンタジスタ」のレア訓練 ・ ミーティングの経験 +10%" },
+  factory:  { favor:{ eff:"ind" },     desc:"「個の力」のレア訓練 ・ 個人練習の経験 +20%" },
+  magic:    { favor:{ eff:"sp" },      desc:"「ファンタジスタ」のレア訓練 ・ ミーティングの経験 +20%" },
   heir:     { favor:{ eff:"link" },    desc:"「連動」のレア訓練 ・ ラウンジが大成功しやすい" },
   assassin: { favor:{ axis:"DC" },     desc:"「堅守速攻」のレア訓練 ・ 強豪に勝つとやる気が上がりやすい" },
-  tactician:{ favor:{ eff:"set" },     desc:"「セットプレー」のレア訓練 ・ セットプレイの伸び +20%" },
-  native:   { favor:{ eff:"ind" },     desc:"「走る組織」のレア訓練 ・ 21歳以下の伸びやすさ +10%" },
+  tactician:{ favor:{ eff:"set" },     desc:"「セットプレー」のレア訓練 ・ セットプレイの伸び +40%" },
+  native:   { favor:{ eff:"ind" },     desc:"「走る組織」のレア訓練 ・ 21歳以下の伸びやすさ +20%" },
   fickle:   { favor:{ axis:"S" },      desc:"「ターンオーバー」のレア訓練 ・ 控えのやる気が下がりにくい" },
   fighter:  { favor:{ axis:"O" },      desc:"「ハイプレス」のレア訓練 ・ 勝つとやる気が上がりやすい" }
 };
@@ -16589,7 +16618,7 @@ function trainStepHtml(){
       ?'<div class="trs"><button class="tr rest" data-act="rest"><b>休養する</b></button></div></div></div>'+restEffectHtml()
       :'<div class="trs two">'+trainOptions(S).map((o,i)=>{ const st=htStars(S,o.sp);   // 称号のレア訓練は金の札に指示の ★、イベントは銀の札(→docs/26 §26.8)
         return '<button class="tr'+(o.sp>=0?' sp':'')+(o.ev?' ev':'')+(CL.trSel===i?' on':'')+(BRF.train===i?' br-rec':'')+'" data-act="train" data-i="'+i+'">'+
-        '<b>'+trainLabel(o)+'</b>'+(!o.ev&&st?'<small class="trh">'+st+'</small>':'')+'</button>'; }).join("")+'</div></div></div>'+trainEffectHtml());   // 中段のタグは出さない(→docs/14 §14.226)
+        '<b>'+trainLabel(o)+'</b>'+(!o.ev&&st?'<small class="trh">'+st+'</small>':o.sp<0&&!o.ev?'<small class="trx">'+AXIS_ABBR[PARAM_AXIS[o.param]]+'</small>':'')+'</button>'; }).join("")+'</div></div></div>'+trainEffectHtml());   // 中段のタグは出さない(→docs/14 §14.226)
 }
 /** ② コミュニケーション */
 /* ---- コミュニケーションのチャット(→docs/07 §7.14)。画面の下に重なる層で、選手(左)・秘書(紫)・監督(右・金)が話す ---- */
@@ -16699,11 +16728,11 @@ function prepHtml(){
     briefDockHtml(S)+'<div class="cl-main prep">'+(st==="train"?trainStepHtml():CL.strat?stratStepHtml():CL.scout?scoutStepHtml():commStepHtml())+'</div>'+
     '<footer class="prep-bot">'+   // 戻るは上の段のタブで(チーム練習は済ませたら戻れない。→docs/33 §33.10・docs/14 §14.227)
       (st==="train"?(CL.trSel!=null&&CL.int!==-1&&trainOptions(S)[CL.trSel]
-          ?'<button class="btn btn-main" data-act="trgo">この練習で決定 <small>'+trainLabel(trainOptions(S)[CL.trSel])+' ・ '+INT_LABEL[CL.int]+'</small></button>'
-          :'<button class="btn btn-main" disabled>この練習で決定</button>')   // 説明文の代わりに押せないボタン(→docs/24 U2)
+          ?'<button class="btn btn-main" data-act="trgo">COACHING <small>'+trainLabel(trainOptions(S)[CL.trSel])+' ・ '+INT_LABEL[CL.int]+'</small></button>'
+          :'<button class="btn btn-main" disabled>COACHING</button>')   // 説明文の代わりに押せないボタン(→docs/24 U2)
         :CL.strat?'<button class="btn btn-main" data-act="play">KICK OFF</button>'
         :CL.scout?'<button class="btn btn-main" data-act="scoutgo">TACTICS</button>'   // 個別指導へ戻るボタンは置かない(視察へ進む前に確かめているため。→docs/14 §14.166)
-        :(commLeft(CL.S)?(CL.armPlay?'<button class="btn btn-main warn" data-act="strat">残り '+commLeft(CL.S)+' 回を使わずに視察へ(もう一度押す)</button>'
+        :(commLeft(CL.S)?(CL.armPlay?'<button class="btn btn-main warn" data-act="strat">SCOUT <small>COACHING 残り '+commLeft(CL.S)+'</small></button>'
             :'<button class="btn btn-sub go-soft" data-act="strat">SCOUT</button>'):'<button class="btn btn-main" data-act="strat">SCOUT</button>'))+
     '</footer>'+(CL.scout&&CL.oppSel?oppCardModalHtml():'')+(CL.scout&&CL.scoutRep?scoutRepModalHtml():'');
   return h;
@@ -16924,7 +16953,7 @@ function fragSetHtml(){
   if(!has&&!fragAllBtn(S))return "";   // フラグメントを持つまで出さない(→docs/54 B15)
   return '<section class="card frgset"><h3>RECRUIT</h3>'+slots+(c?'<p class="frg-n">全部合う <b>'+c.all+'</b>人</p>':'')+
     (CL.fragOpen?'<div class="frg-list">'+fragListHtml(S)+'</div>'+foldBtn("fragopen",true)
-      :has?'<button class="btn btn-sub" data-act="fragopen">フラグメントを選ぶ</button>':(fragAllBtn(S)||'<button class="btn btn-sub" disabled>フラグメントを選ぶ</button>'))+'</section>';
+      :has?'<button class="btn btn-sub" data-act="fragopen">選ぶ</button>':(fragAllBtn(S)||'<button class="btn btn-sub" disabled>選ぶ</button>'))+'</section>';
 }
 /** 重なりをまとめて交換するボタン(重なりがあるときだけ。→docs/48・docs/51 A2) */
 function fragAllBtn(S){
@@ -17898,7 +17927,7 @@ function oppViewModalHtml(){
   const S=CL.S, id=CL.oppView; if(!id||!TEAMS[id])return "";
   const inLg=S.league&&S.league.clubs.includes(id), def=oppDefOf(S,{ opp:id, kind:inLg?"league":"cup" });
   return '<div class="kmodal mid" data-act="oppvclose"><div class="kmod-box opp-vbox" data-act="none">'+
-    '<header class="km-head"><span></span><b>'+teamNameOf(TEAMS[id])+'</b><small></small><span></span><button class="km-x" data-act="oppvclose" aria-label="閉じる">×</button></header>'+
+    '<header class="km-head"><span></span><b>OPPONENT</b><small>'+teamNameOf(TEAMS[id])+'</small><span></span><button class="km-x" data-act="oppvclose" aria-label="閉じる">×</button></header>'+
     '<div class="ov-body">'+scoutRepModalHtml(true,CL.fx&&CL.fx.opp===id?null:{ opp:id, kind:inLg?"league":"cup" })+'</div></div></div>';   // 視察と同じスカウティングレポート(→docs/34 §34.13)
 }
 /** 相手の選手のカードの裏(フロート) */
@@ -18500,7 +18529,7 @@ function mrepModalHtml(){
   const resJa={ goal:"ゴール", save:"セーブ", miss:"枠外", block:"ブロック", post:"ポスト" };
   const shots=r.shots.map(x=>'<li class="'+(x[1]==="H"?'me':'op')+(x[3]==="goal"?' gl':'')+'"><b>'+x[0]+"'</b>"+nm(x[2])+' <small>'+(resJa[x[3]]||x[3]||'')+(x[4]==="pk"?' ・ PK':x[4]==="fk"?' ・ FK':x[4]==="hdr"?' ・ ヘディング':'')+'</small></li>').join("");
   return '<div class="kmodal" data-act="mrepclose"><div class="kmod-box sc-rbox srep-box" data-act="none">'+
-    '<header class="km-head"><span></span><b>MATCH REPORT</b><small>GAME '+r.no+'</small><span></span><button class="km-x" data-act="mrepclose" aria-label="閉じる">×</button></header><article class="srep mrep">'+
+    '<header class="km-head"><span></span><b>GAME '+r.no+'</b><small>'+compNm(r.comp)+'</small><span></span><button class="km-x" data-act="mrepclose" aria-label="閉じる">×</button></header><article class="srep mrep">'+
     '<header class="sr-top"><small>WCC F ・ ANALYSIS DEPARTMENT</small><h2>MATCH REPORT</h2><i class="sr-stamp">GAME '+r.no+'</i></header>'+
     '<dl class="sr-meta"><dt>試合</dt><dd>'+compNm(r.comp)+(r.label?' ・ '+r.label:'')+'</dd><dt>結果</dt><dd><b>'+myTeam(S).short+' '+r.hg+' - '+r.ag+' '+t.short+'</b>'+(r.pso?' (PK '+r.pso[0]+'-'+r.pso[1]+')':'')+'</dd><dt>作成</dt><dd>'+se.name+'(監督付き秘書)</dd></dl>'+
     no(["01","数字"])+'<table class="sr-ax mr-ax"><thead><tr><th></th><th>'+myTeam(S).short+'</th><th></th><th>'+t.short+'</th></tr></thead><tbody>'+
@@ -18524,7 +18553,7 @@ function trepModalHtml(){
   const word=TREP_WORD[lv][hashStr("trep:"+S.term)%2];
   const up=e.pay0!=null&&e.salary>=e.pay0;
   return '<div class="kmodal" data-act="trepclose"><div class="kmod-box sc-rbox srep-box" data-act="none">'+
-    '<header class="km-head"><span></span><b>TERM REPORT</b><small>第'+e.term+'任期</small><span></span><button class="km-x" data-act="trepclose" aria-label="閉じる">×</button></header><article class="srep trep">'+
+    '<header class="km-head"><span></span><b>TERM '+e.term+'</b><small>'+embEsc((e.club&&e.club.short)||myTeam(S).short)+'</small><span></span><button class="km-x" data-act="trepclose" aria-label="閉じる">×</button></header><article class="srep trep">'+
     '<header class="sr-top"><small>'+myTeam(S).name+' ・ BOARD OF DIRECTORS</small><h2>TERM REPORT</h2><i class="sr-stamp">'+(lv==="over"?'EXCELLENT':lv==="meet"?'APPROVED':'REVIEW')+'</i></header>'+
     '<dl class="sr-meta"><dt>任期</dt><dd>第'+e.term+'任期</dd><dt>監督</dt><dd>'+(S.mgr?S.mgr.name:'')+' 監督</dd><dt>監督称号</dt><dd><b>'+t.name+'</b></dd></dl>'+
     no(["01","成績"])+'<p class="tr-rec"><b>'+x.w+'勝 '+x.d+'分 '+x.l+'敗</b> 勝率 '+Math.round(x.wr*100)+'% ・ 賞金 '+Math.round(x.money)+'億</p>'+
@@ -18550,6 +18579,8 @@ function homeHtml(){
   const S=CL.S;
   // セーブの異常の知らせは、選ぶ画面より先に出す(秘書の一言の欄が無い画面でも見えるように)
   const alertBox=CL.alert?'<section class="sec"><i class="sec-ic">SEC</i><div><p>'+CL.alert+'</p></div></section>':"";
+  // 秘書を最初に選ぶ。ライセンス・オファー・契約・スポンサーは秘書が案内する(→docs/36 §36.6)
+  if(S.sec&&!S.sec.chosen&&!S.termOver&&(!S.mgr||!S.cprof||!S.club))return alertBox+secPickHtml("SECRETARY");
   if(!S.mgr&&!S.termOver)return alertBox+licenseHtml();
   if(!S.cprof&&!S.termOver)return alertBox+offerHtml();          // クラブオファー(→docs/16)
   if(!S.club&&!S.termOver)return alertBox+contractHtml();
@@ -18702,7 +18733,7 @@ function trophyShelfHtml(termOnly){
   for(const t of list){ const k=trophyKey(t); n[k]=(n[k]||0)+1; if(!termOnly&&t.term===S.term)now[k]=1; }
   const kinds=TROPHY_ORDER.filter(id=>n[id]).length;
   const stop=(o,c)=>'<stop offset="'+o+'" stop-color="'+c+'"/>', grad=(k,cs)=>'<linearGradient id="tm-'+k+'" x1="0" x2="1">'+cs.map((c,i)=>stop(i/(cs.length-1),c)).join("")+'</linearGradient>';
-  return '<section class="card troph"><h3>TROPHIES</h3>'+
+  return '<section class="card troph"><h3>'+(termOnly?'TROPHIES':'CAREER TROPHIES')+'</h3>'+   // MANAGER は監督の通算(→docs/58 A21)
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+grad("g",["#8a6414","#ffe9a3","#e2b84a","#7a5510"])+
       grad("s",["#5d6470","#f4f6fa","#b8bec9","#555c68"])+grad("b",["#5a2f10","#f3c08e","#c07a3e","#5a2f10"])+'</defs></svg>'+
     '<div class="tro-grid">'+TROPHY_ORDER.map(id=>'<div class="tro'+(n[id]?' won':'')+'" title="'+trophyName(id)+'">'+trophyIconSvg(id,!!n[id])+
@@ -18749,8 +18780,10 @@ function managerTabHtml(){
       '<div><b>'+S.titles.length+'</b><small>タイトル</small></div><div><b>'+payTxt(S.pay!=null?S.pay:0)+'</b><small>年俸(億)</small></div></div></section>'+
     rvHtml()+trophyShelfHtml()+careerHtml()+hofHtml()+noteHtml()+fragMgrHtml()+storyMgrHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
 }
+/** 監督の登録とクラブの契約・スポンサーが済むまで(この間は下のタブを出さない。→docs/36 §36.6) */
+const inSetup=S=>!S.termOver&&(!S.mgr||!S.cprof||!S.club||(S.sec&&!S.sec.chosen)||(!!S.biz&&!!S.biz.offers&&!S.biz.sp));
 function tabbarHtml(){
-  const S=CL.S;
+  const S=CL.S; if(S&&inSetup(S))return "";
   return '<nav class="tabbar">'+TABS.map(([k,l,ic])=>'<button class="'+(CL.tab===k?'on':'')+'" data-act="tab" data-v="'+k+'">'+
     (TAB_ICON[k]?'<svg class="ico" viewBox="0 0 24 24">'+TAB_ICON[k]+'</svg>':'<i>'+ic+'</i>')+'<span>'+l+'</span></button>').join("")+'</nav>';   // SQUAD に兆しの点は出さない(→docs/14 §14.14)
 }
@@ -19038,13 +19071,20 @@ function onClubChange(e){
  */
 /** クラブハウスの場面ごとの案内。when … その場面か / steps … [光らせる部品, 話すこと] */
 const TUT_CLUB=[
+  // 登録の流れ(秘書を選んだあと。→docs/36 §36.6)。setup … 登録が済む前でも出す
+  { id:"lic", setup:true, when:()=>!!document.querySelector("#club .card.lic"), steps:[
+    ["#club .card.lic","まずは監督ライセンスの登録です。お名前とアバターを決めてください。"] ] },
+  { id:"offer", setup:true, when:()=>!!document.querySelector("#club .card.offers"), steps:[
+    ["#club .card.offers","監督に、3つのクラブからオファーが届いています。地域も規模も違います。1つ選んで契約しましょう。"] ] },
+  { id:"contract", setup:true, when:()=>!!document.querySelector("#club .card.contract"), steps:[
+    ["#club .card.contract","クラブの名前・略称・色・エンブレムを決めて、契約です。"] ] },
   { id:"home", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .tile.next"), steps:[
     ["#club .chd","監督、ここがクラブの情報です。OVR はチームの強さ、資金は施設やスタジアムの改修に使えます。"],
     ["#club .tile.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"],
     ["#club .tile.next.now","次の試合です。「準備をはじめる」から TRAINING → COACHING → SCOUT → TACTICS と進めて、試合に入ります。"],
     ["#club .tabbar","下のメニューで、選手の並び・カード・日程・クラブ・監督の画面を行き来できます。"],
     ["#club .tut-tile","まずは練習試合で、試合中の操作を覚えましょう。結果は記録に残りません。"] ] },
-  { id:"sponsor", when:()=>CL.tab==="home"&&!CL.flow&&!!document.querySelector("#club .sppick"), steps:[
+  { id:"sponsor", setup:true, when:()=>CL.tab==="home"&&!CL.flow&&!!document.querySelector("#club .sppick"), steps:[
     ["#club .sppick","スポンサーを1社選びます。試合のたびに収入が入り、ミッションを達成すると報酬の効果が始まります。"] ] },
   { id:"entry", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .tile.entry"), steps:[
     ["#club .tile.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"] ] },
@@ -19090,9 +19130,10 @@ const tutState=S=>S.tut||(S.tut={ seen:{}, off:false, match:false });
 /** showClub のたびに呼ぶ。初めての場面なら案内を出す */
 function tutCheck(){
   const S=CL.S; if(!S||TUT.on)return;
-  const T=tutState(S); if(T.off||S.termOver||!S.mgr||!S.club||!S.biz||(!S.biz.sp&&!document.querySelector("#club .sppick"))||(S.sec&&!S.sec.chosen))return;
+  const T=tutState(S); if(T.off||S.termOver||(S.sec&&!S.sec.chosen))return;
+  const ready=!!(S.mgr&&S.club&&S.biz&&S.biz.sp);   // 登録が済む前は setup の場面だけ(→docs/36 §36.6)
   if(document.querySelector("#club .kmodal")||(typeof SC!=="undefined"&&SC.el&&/\bon\b/.test(SC.el.className))||CL.chat)return;
-  const sc=TUT_CLUB.find(x=>!T.seen[x.id]&&x.when());
+  const sc=TUT_CLUB.find(x=>!T.seen[x.id]&&(ready||x.setup)&&x.when());
   if(!sc)return;
   setTimeout(()=>{ if(TUT.on||T.seen[sc.id]||!sc.when())return;
     T.seen[sc.id]=1;

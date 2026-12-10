@@ -296,7 +296,8 @@ function cupRng(S,id,tag){ return mulberry32((S.seed^hashStr(id+":"+S.term+":"+S
  */
 function drawCup(S,W,id){
   const comp=COMPS[id], cup=S.cups[id], rng=cupRng(S,id,"draw");
-  const pool=W.clubs.filter(c=>comp.tiers.includes(tierOf(c))).sort((a,b)=>tierOf(a)-tierOf(b)||(a<b?-1:1));
+  const up=S.grade>=3&&TUNING.club.premCupUp.includes(id)?1:0, tiers=comp.tiers.map(t=>Math.min(5,t+up));   // Premier のときは下の大会も相手の段を上げる(→docs/58 §58.4 C3)
+  const pool=W.clubs.filter(c=>tiers.includes(tierOf(c))).sort((a,b)=>tierOf(a)-tierOf(b)||(a<b?-1:1));
   const take=q=>{
     const i=clamp(Math.floor(q*pool.length+(rng()-0.5)*2),0,pool.length-1);
     return pool.length?pool.splice(i,1)[0]:W.clubs[Math.floor(rng()*W.clubs.length)];
@@ -395,7 +396,7 @@ function nextFixture(S,W){
   }
   // 出られない・負けた・棄権した枠はフレンドリーマッチ
   const rng=mulberry32((S.seed^hashStr("fr:"+S.term+":"+S.played))>>>0);
-  const lg=S.league.clubs.filter(c=>c!=="me"), want=clamp(S.grade+Math.floor(rng()*3),1,5);
+  const lg=S.league.clubs.filter(c=>c!=="me"), want=clamp(S.grade+TUNING.club.friendlyUp+Math.floor(rng()*3),1,5);   // フレンドリーは格 +1 から(→docs/58 §58.4 C3)
   const cand=W.clubs.filter(c=>tierOf(c)===want);
   const opp=(cand.length?cand:lg)[Math.floor(rng()*(cand.length||lg.length))];
   return Object.assign(base,{ kind:"friendly", comp:"FR", label:"", opp, home:true, ko:false, agg:null,
@@ -469,7 +470,7 @@ function applyResult(S,W,fx,res){
     out.push("リーグ "+rank+"位("+L.table.me.pts+"点)");
     if(L.done===14){
       got+=prize(C.prize.leagueRank[rank-1]||0);
-      if(rank===1){ S.titles.push({ term:S.term, cyc:S.cyc, comp:"LG", div:S.grade }); out.push("🏆 "+COMPS.LG.name+" 優勝"); if(typeof storyOnTitle==="function")storyOnTitle(S,"LG",out); }   // レジェンドの軌跡(→docs/50)
+      if(rank===1){ S.titles.push({ term:S.term, cyc:S.cyc, comp:"LG", div:S.grade, at:S.played }); out.push("🏆 "+COMPS.LG.name+" 優勝"); if(typeof storyOnTitle==="function")storyOnTitle(S,"LG",out); }   // レジェンドの軌跡(→docs/50)
       // 昇格・降格(次の周から。最終節の結果で知らせる →docs/19)
       const C2=TUNING.club, top=C2.leagueTiers.length;
       if(rank<=C2.promoteRank&&S.grade<top){ S.divMove=1; out.push("⬆ 昇格！ 次の周から "+divName(S.grade+1)); }
@@ -510,7 +511,7 @@ function applyResult(S,W,fx,res){
     }
     if(through&&last){
       cup.st="won"; got+=prize(pw*C.prize.titleK);
-      S.titles.push({ term:S.term, cyc:S.cyc, comp:fx.comp });
+      S.titles.push({ term:S.term, cyc:S.cyc, comp:fx.comp, at:S.played });
       out.push("🏆 "+comp.name+" 優勝");
       if(typeof lmOnTitle==="function")lmOnTitle(S,fx.comp,out);   // 2大巨頭を獲ったら、伝説からの招待状(→docs/44)
       if(typeof storyOnTitle==="function")storyOnTitle(S,fx.comp,out);   // レジェンドの軌跡の STEP(→docs/50)
@@ -542,7 +543,8 @@ function applyResult(S,W,fx,res){
   if(S.mab)for(const k of S.mab.set){ const r0=mabRank(S,k); S.mab.xp[k]=(S.mab.xp[k]||0)+1; const r1=mabRank(S,k);
     if(r1>r0)out.push("🎖 チームスタイル「"+MAB.find(x=>x.id===k).name+"」がランク "+MAB_RANK[r1]+" に"); }
   // カードの払い出し(→pool.js)。試合のたびに1枚
-  const card=payout(S); S.fragLast=card.frag;   // RECRUIT(フラグメント)で引いたら合った数を残す(排出の場面で出す。→docs/48)
+  S.titleNow=S.titles.filter(t=>t.term===S.term&&t.at===S.played);   // この試合のタイトル(隠れた払い出しの率。→pool.js の packLuck)
+  const card=payout(S); S.fragLast=card.frag; S.titleNow=null;   // RECRUIT(フラグメント)で引いたら合った数を残す(排出の場面で出す。→docs/48)
   out.unshift("カード: "+RARITY[CARDS[card.id].rar].name+" "+nameOf(CARDS[card.id])+(card.isNew?"(NEW)":"")+(card.frag?"(RECRUIT "+card.frag.hit+"/"+card.frag.of+")":""));
 
   // カードのキャリア(→docs/51 §51.12): 通算の記録と輝きの段。至高の輝きは新聞と秘書が知らせる
