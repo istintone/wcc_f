@@ -3470,3 +3470,8 @@ body.ht-board #bench{filter:brightness(.62) saturate(.75);transition:filter .3s}
 .pk-slot.om-A .pk-aura{display:block!important;opacity:0;inset:-40px;filter:none;border-radius:50%;
   background:radial-gradient(circle,rgba(255,244,200,1) 0,rgba(255,200,80,.8) 30%,rgba(120,80,10,0) 70%);animation:atleIn .7s ease-out 1}
 @keyframes atleIn{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+/* 採点表の得点の印: 絵文字が線のアイコン(span.ei-t)に替わると、行(.res-rt span)の形を受けて白い箱になっていた → 名前の右に小さく(→docs/54 A3) */
+.res-rt span.ei-t,.res-rt.two span.ei-t,.th-bk .res-rt span.ei-t{display:inline;padding:0;min-height:0;background:none;border:0;box-shadow:none;font-size:11px}
+.res-rt b u{margin-left:3px;color:inherit;opacity:.85}
+/* SEASON の日程: 大会名が切れるときは「…」で */
+#club .sched .sd-comp b .sd-nm{min-width:0;overflow:hidden;text-overflow:ellipsis}

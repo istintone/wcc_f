@@ -1138,7 +1138,7 @@ function upcoming(S,n){
       out.push({ no, comp:cid, label, kind:"cup", opp:cup.opp[ix]||null, home:type!=="leg2", ifWin, note:cup.opp[ix]?"":"勝ち上がり次第" }); continue;
     }
     if(cup.st==="wait"&&(ix===0?entryOk(S,cid):enter.has(cid))){ enter.add(cid);   // 出られる大会は、2戦目からも「勝ち進めば」で見せる
-      out.push({ no, comp:cid, label, kind:"cup", opp:null, home:type!=="leg2", note:ix===0?"出場可能(エントリー後に抽選)":"エントリー後に抽選", ifWin:ix>0&&type!=="grp"&&type!=="leg2" }); continue; }
+      out.push({ no, comp:cid, label, kind:"cup", opp:null, home:type!=="leg2", note:ix===0?"出場可能":"抽選待ち", ifWin:ix>0&&type!=="grp"&&type!=="leg2" }); continue; }
     if(cup.st==="wait"&&ix===0&&!wrap){ out.push({ no, comp:"FR", label:"", kind:"friendly", opp:null, home:true, note:"開催予定："+compNm(cid), cup:cid }); continue; }
     out.push({ no, comp:"FR", label:"", kind:"friendly", opp:null, home:true, slot:cid,
       note:cup.st==="wait"?compNm(cid)+"は条件待ち":cup.st==="in"?"":compNm(cid)+(cup.st==="won"?"は優勝済み":cup.st==="quit"?"は棄権":"は敗退")+"の枠" });

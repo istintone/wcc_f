@@ -38,7 +38,7 @@ function initCareer(seed){
     // 読めないセーブ(壊れた・新しい版で作られた)は上書きしない。退避してから新しく始める
     const raw=rawSave(CL.store);
     if(raw){
-      if(backupSave(CL.store,raw))CL.alert="前のセーブを読めなかったので、消さずに退避しました。CLUB の「設定・データ」から書き出せます";
+      if(backupSave(CL.store,raw))CL.alert="前のセーブを読めなかったので、消さずに退避しました。MANAGER の「設定・データ」から書き出せます";
       else{ CL.store=memStore(); CL.alert="前のセーブを読めず、退避もできませんでした。前のセーブを守るため、この任期は保存しません"; }
     }
     S=newCareer(seed);
@@ -115,10 +115,10 @@ function storyMgrHtml(){
   const hs=STORY_HEROES.filter(h=>CARDS[h.id]), met=h=>(Z.step[h.id]||0)>0||Z.hero===h.id||Z.done[h.id];
   const rows=hs.filter(met).map(h=>{ const c=CARDS[h.id], a=artSrc(c,"play")||artSrc(c,"stand");
     return '<div class="st-row'+(Z.done[h.id]?' done':'')+'">'+(a?'<i class="st-pl sm play"><img src="'+a+'" alt=""></i>':'<i class="st-pl sm unk">?</i>')+
-      '<div><b>'+nameOf(c)+'</b><small>'+c.team+' '+(c.season||'')+'</small></div>'+storyDots(h.id,S)+'</div>'; }).join("");
+      '<div><b>'+nameOf(c)+'</b></div>'+storyDots(h.id,S)+'</div>'; }).join("");
   // 会っていない主役のタイルには、その選手を呼べる監督の称号(→docs/53 §53.9)。もう取った称号は赤
   const got=(S.career||[]).map(c=>c.title), tn=id=>{ const t=TITLES.find(z=>z.id===id); return t?t.name:"?"; };
-  const unk=hs.filter(h=>!met(h)).map(h=>{ const c=CARDS[h.id]; return '<div class="st-unk'+(got.includes(h.title)?' got':'')+'"><i class="ttl">'+tn(h.title)+'</i><small>'+c.team+' '+(c.season||'')+'</small></div>'; }).join("");
+  const unk=hs.filter(h=>!met(h)).map(h=>{ const c=CARDS[h.id]; return '<div class="st-unk'+(got.includes(h.title)?' got':'')+'"><i class="ttl">'+tn(h.title)+'</i></div>'; }).join("");
   return '<section class="card story-mgr"><h3>LEGACY</h3>'+(rows?'<div class="st-list">'+rows+'</div>':'')+(unk?'<p class="st-flv">まだ見ぬ伝説たちは、こんな監督を探している</p><div class="st-grid">'+unk+'</div>':'')+'</section>';
 }
 /** HOME: 師匠からの申し出(秘書の札。→docs/53 §53.9) */
@@ -176,7 +176,7 @@ function rvMatchEnd(M){
 /** 保存する。失敗したら秘書が知らせる */
 function persist(S){
   const ok=saveCareer(CL.store,S||CL.S);
-  if(!ok)CL.alert="保存できませんでした(空き容量やブラウザの設定を確認してください)。CLUB の「設定・データ」から書き出しておくと安全です";
+  if(!ok)CL.alert="保存できませんでした(空き容量やブラウザの設定を確認してください)。MANAGER の「設定・データ」から書き出しておくと安全です";
   return ok;
 }
 function showClub(keepScroll){
@@ -705,7 +705,7 @@ function sqDetailHtml(){
       '<dt>信頼度</dt><dd>'+TRUST_LABEL[trustLv(g)]+'</dd>'+
       '<dt>調子・疲労</dt><dd><span class="mot m'+g.mot+'">'+MOT_LABEL[g.mot]+'</span> <span class="fat">'+batteryHtml(g)+'</span></dd>'+
       (ps?'<dt>性格</dt><dd>'+PERS_LABEL[persOf(id)]+'</dd>':'')+(an?'<dt>動物</dt><dd>'+an+'</dd>':'')+
-      (dupOf(S,id)?'<dt>重なり</dt><dd>×'+dupOf(S,id)+' ・ 個別指導の経験 +'+Math.round(TUNING.grow.dup.indK*dupOf(S,id)*100)+'%</dd>':'')+'</dl>'+
+      (dupOf(S,id)?'<dt>重なり</dt><dd>×'+dupOf(S,id)+' ・ 個人練習の経験 +'+Math.round(TUNING.grow.dup.indK*dupOf(S,id)*100)+'%</dd>':'')+'</dl>'+
     playerTagsHtml(id)+
     dossierHtml(S,id,c,no)+
     '<footer class="sr-sign"><div><span>報告者</span><b>'+se.name+'</b><i class="sr-hanko">'+se.name.slice(0,2)+'</i></div></footer>'+
@@ -1146,7 +1146,7 @@ function cardBackOf(id){
   const S=CL.S, c=CARDS[id], g=S.g.pl[id], cc=g?growCard(S,c):c;
   return '<div class="kdet back">'+cardBackHtml(cc,{ stars:g?[g.is,g.ss]:null, ss:g?g.ss:0, front:cardHtml(id,"s"),
     extra:'<p class="dim">'+RAR_TAG[c.rar||"B"]+' ・ 持っている枚数 '+(S.coll[id]||0)+'</p>'+   // 動物は出さない(選手の声で伝わる。→docs/14 §14.79)
-      (dupOf(S,id)?'<p class="dup">重なり ×'+dupOf(S,id)+': 個別指導の経験 +'+Math.round(TUNING.grow.dup.indK*dupOf(S,id)*100)+'% ・ 覚醒の上がり幅が大きくなりやすい</p>':'') })+'</div>';
+      (dupOf(S,id)?'<p class="dup">重なり ×'+dupOf(S,id)+': 個人練習の経験 +'+Math.round(TUNING.grow.dup.indK*dupOf(S,id)*100)+'% ・ 覚醒の上がり幅が大きくなりやすい</p>':'') })+'</div>';
 }
 /**
  * 選んだカードを画面の中央にフロートで出す(→docs/14 §14.27)。‹ › で並びの前後へ。
@@ -1345,9 +1345,7 @@ function termEndHtml(){
   h+='<h4>次の任期についてくる選手</h4>'+(e.follow.length?'<ul class="fol">'+e.follow.map(id=>{
       const g=S.g.pl[id], c=CARDS[id];
       return '<li><b>'+c.no+' '+nameOf(c)+'</b> 個人'+stars(g.is)+' 特殊'+stars(g.ss)+' <small>絆 '+g.bond+'</small></li>'; }).join("")+'</ul>'
-    :'<p class="dim">絆を深めた選手がいない(個別指導で呼ぶと絆が深まる)</p>')+
-    '<p class="dim">ついてくる選手は★と能力を保ったまま、互いの連携も残る。ほかの選手は初めから。'+
-    '次の任期は、届いたオファー(称号と年俸で決まる)からクラブを選ぶ。途中のリーグとカップは任期の終わりで打ち切り</p>'+
+    :'<p class="dim">絆を深めた選手がいない</p>')+
     '<button class="btn btn-sub" data-act="trep">TERM REPORT</button>'+
     '<button class="btn btn-main" data-act="term">次の任期へ</button></section>';
   return h;
@@ -1500,11 +1498,10 @@ function entryTileHtml(){
   return '<section class="tile next two entry">'+
     '<i class="en-wm" aria-hidden="true">'+compLogo(fx.comp,170,true)+'</i>'+   // 右の余白に大会のロゴを薄く大きく(→docs/45 §45.18)
     '<div class="nx-band">'+gradeTag(comp.grade)+compLogo(fx.comp,26,true)+'<b>'+compNm(fx.comp)+'</b><em>ENTRY</em><i>GAME '+fx.no+'</i></div>'+
-    '<p class="nx-hype">出場の権利を得た。出るか、見送るか。</p>'+
     '<div class="en-cup">'+trophyIconSvg(fx.comp,false)+'<div><b>'+compNm(fx.comp)+'</b><small>'+flow+'(全'+st.length+'試合)</small>'+
       '<small>組み合わせはエントリーで発表</small></div></div>'+
     formHtml(S)+
-    '<div class="nx-go2"><button class="go" data-act="cupenter">エントリー</button><button class="sk" data-act="decline">棄権<small>大会の枠はフレンドリーに</small></button></div></section>';
+    '<div class="nx-go2"><button class="go" data-act="cupenter">エントリー</button><button class="sk" data-act="decline">棄権</button></div></section>';
 }
 /** 試合の結果の印(W/D/L) */
 const wdlOf=a=>{ const d=a.hg-a.ag, w=d>0||(d===0&&a.pso&&a.pso[0]>a.pso[1]), l=d<0||(d===0&&a.pso&&a.pso[0]<a.pso[1]); return w?"W":l?"L":"D"; };
@@ -1572,7 +1569,7 @@ function secClubHtml(){
   return '<section class="card sec-card"><h3>SECRETARY</h3>'+
     '<div class="sc-row">'+(f?'<img class="sp-full" src="'+f+'" alt="">':'')+'<div>'+
     '<p><b>'+se.name+'</b> ・ '+se.desc+'</p><p class="dim">親密度 '+SEC_LV_LABEL[lv]+(lv<t.length?'(次まで '+(t[lv]-b)+')':'')+
-    ' ・ フォローの起きやすさ '+Math.round(TUNING.sec.follow[lv]*100)+'%</p><p class="sc-say">「'+secSay(S,"next")+'」</p></div></div>'+
+    '</p><p class="sc-say">「'+secSay(S,"next")+'」</p></div></div>'+
     '<button class="btn btn-sub" data-act="secopen">秘書を替える</button></section>';   // 見出しを英字にしたときに消えていた入口を戻す(→docs/14 §14.211)
 }
 /* ---- スタジアムと施設(→docs/05 §5.13) ---- */
@@ -1647,7 +1644,7 @@ function spPickHtml(first){
   const S=CL.S, Z=S.biz;
   return '<section class="card sppick"><h3>SPONSOR</h3>'+
     Z.offers.map((o,i)=>'<div class="spo r'+o.rank+(o.rare?' rare':'')+'">'+spCardHtml(o)+
-      '<button class="btn" data-act="spsign" data-i="'+i+'">この社と契約する</button></div>').join("")+
+      '<button class="btn btn-main" data-act="spsign" data-i="'+i+'">この社と契約する</button></div>').join("")+
     (!first&&Z.sp?'<button class="btn btn-sub" data-act="spkeep">'+Z.sp.name+' との契約を続ける(ミッションは新しくなる)</button>':'')+'</section>';
 }
 /** いま効いている報酬の効果 */
@@ -1656,7 +1653,7 @@ function spBoostHtml(){
   return on.length?'<p class="boost">'+on.map(x=>{ const r=Z.boostRank[x.eff]||1; return spItem(x,r)+': '+spEffTxt(x.eff,r)+' 残り'+Z.boost[x.eff]+'試合'; }).join('<br>')+'</p>':'';
 }
 /** HOME: 区切りのスポンサーの候補は1行の帯にたたむ(押すと開く) */
-function spRenewBarHtml(){ return '<button class="tile sp-bar" data-act="spopen">📣 スポンサーの契約を更新できます(候補 3社)<b>›</b></button>'; }
+function spRenewBarHtml(){ return '<button class="tile sp-bar" data-act="spopen">📣 スポンサーの契約を更新できます<b>›</b></button>'; }
 /** HOME: スポンサーは1行(社名・ミッションの達成数・効いている効果)。詳しくは CLUB タブ */
 /** CLUB のスポンサーの欄(胸ロゴとミッションの進み) */
 function spTileHtml(){
@@ -1669,7 +1666,7 @@ function bizClubHtml(){
   const sd=stadOf(S), nx=TUNING.biz.stad[Z.stad];
   let st='<section class="card stad"><h3>STADIUM</h3>'+stadiumSvg(Z.stad)+
     '<p>収容 <b>'+(sd.cap/10000).toFixed(1)+'万人</b> ・ ファン <b>'+(Z.fans/10000).toFixed(1)+'万人</b>'+(Z.att?' ・ 前のホーム '+(Z.att/10000).toFixed(1)+'万人':'')+'</p>'+
-    '<p class="dim">'+(nx?'次の改修: 「'+nx.name+'」'+nx.cost+'億(資金がたまるか、優勝・昇格のときに秘書が知らせる)':'これ以上の改修はない')+'</p></section>';
+    '<p class="dim">'+(nx?'次の改修: 「'+nx.name+'」'+nx.cost+'億':'これ以上の改修はない')+'</p></section>';
   // 施設(お金を使う唯一の操作)を先に、スタジアムの絵はそのあと(→docs/14 第2弾)
   let h='<section class="card facs"><h3>FACILITIES</h3>'+FAC_KEYS.map(k=>{
     const lv=Z.fac[k], c=facCost(S,k), f=FAC_INFO[k];
@@ -1839,7 +1836,7 @@ function mabHtml(){
   const S=CL.S, set=S.mab.set, M=TUNING.mab, rm=CL.flow==="prep"&&!S.briefOff?((briefOf(S)||{}).rec||{}).mab:null;
   const chip=k=>{ const a=MAB.find(x=>x.id===k), r=mabRank(S,k), on=set.includes(k), xp=S.mab.xp[k]||0, nx=M.rankAt[r+1];
     return '<button class="mab'+(on?' on':'')+(rm===k?' br-rec':'')+'" data-act="mab" data-v="'+k+'"><b>'+a.name+'</b><i>'+MAB_RANK[r]+'</i>'+
-      '<small>'+a.desc+(nx!=null?' ・ 次のランクまで '+(nx-xp)+'試合':'')+'</small></button>'; };
+      '<small>'+a.desc+'</small></button>'; };
   return '<section class="card mabs"><h3>TEAM STYLE</h3>'+   // 名称は「チームスタイル」、見出しの説明は外した(→docs/14 §14.176)
     (CL.mabOpen?'<div class="mab-list">'+MAB.map(a=>chip(a.id)).join("")+'</div>'+foldBtn("mabopen",true)
       :'<div class="mab-set">'+set.map(chip).join("")+'</div><button class="btn btn-sub'+(rm&&!set.includes(rm)?' br-rec':'')+'" data-act="mabopen">チームスタイルを選ぶ</button>')+'</section>';
@@ -1874,8 +1871,6 @@ function offerCardHtml(o,i){
 function offerHtml(){
   const S=CL.S, list=offersOf(S);
   return '<section class="card offers"><h3>CLUB OFFERS</h3>'+
-    '<p class="dim">3つのクラブから監督のオファーが届いた。クラブを選んだあと、監督契約でクラブ名とエンブレムを決める。'+
-    '大きいクラブほど設備は整っているが、期待される獲得賞金が高く、オーナーの指令も多い</p>'+
     list.map(offerCardHtml).join("")+'</section>';
 }
 /** HOME: クラブの期待(獲得賞金の進み)と、進んでいるオーナーの指令 */
@@ -2091,8 +2086,8 @@ function licenseHtml(){
   return '<section class="card lic"><h3>MANAGER LICENSE</h3>'+
     '<label>監督名<input data-f="mname" maxlength="12" value="'+embEsc(d.mname||"")+'" placeholder="例: 山田 太郎"></label>'+
     '<label>生年月日(任意)<input type="date" data-f="birth" value="'+embEsc(d.birth||"")+'"></label>'+
-    '<p class="lbl2">アバター(あとで MANAGER から変えられる)</p>'+mgrAvPickHtml(d.av|0,"licav")+
-    (ani!=null?'<p class="dim">監督の動物: '+ANI_ICON[ani]+ANIMALS[ani].name+'('+ANI_GROUP[ANIMALS[ani].g]+')。同じ群れの選手と相性が良い</p>':'<p class="dim">生年月日を入れると、監督の動物(動物占い)が分かる</p>')+
+    '<p class="lbl2">アバター</p>'+mgrAvPickHtml(d.av|0,"licav")+
+    (ani!=null?'<p class="dim">監督の動物: '+ANI_ICON[ani]+ANIMALS[ani].name+'('+ANI_GROUP[ANIMALS[ani].g]+')</p>':'')+
     '<button class="btn btn-main" data-act="license">登録する</button></section>';
 }
 /** 監督契約(初回と新しい任期の始め): クラブ名・略称・ホームタウン・色・エンブレム */
@@ -2333,7 +2328,7 @@ function matchReportData(S,M,L,RT){
 }
 function mrepLineHtml(){
   const S=CL.S, r=S.mrep; if(!r||r.no!==S.played)return "";
-  return '<button class="tile news mrep" data-act="mrep"><i class="nw-tag">MATCH<br>REPORT</i><span class="nw-line">'+(TEAMS[r.opp]?teamNameOf(TEAMS[r.opp]):'')+' 戦 '+r.hg+' - '+r.ag+' ・ アナリストの報告</span><b>›</b></button>';
+  return '<button class="tile news mrep" data-act="mrep"><i class="nw-tag">MATCH<br>REPORT</i><span class="nw-line">'+(TEAMS[r.opp]?teamNameOf(TEAMS[r.opp]):'')+' 戦 '+r.hg+' - '+r.ag+'</span><b>›</b></button>';
 }
 /** 次への課題: 数字から1〜2つ */
 function mrepAdvice(r){
@@ -2446,7 +2441,7 @@ function schedRowHtml(r){
   const res=r.res?'<b class="sd-res '+r.res+'">'+r.res+'</b><span class="sd-sc">'+r.sc+'</span>'+(r.pk?'<small class="sd-pk">'+r.pk+'</small>':'')
     :r.next?'<b class="sd-res nx">NEXT</b>':(r.ifWin?'<i class="sd-if">勝ち進めば</i>':'<i class="sd-if">—</i>');
   return '<li class="sd-row'+(r.res?' past':'')+(r.next?' next':'')+(r.comp==="FR"?' fr':'')+'"><i class="sd-no">'+r.no+'</i>'+
-    '<span class="sd-comp"><b>'+(g&&g!=="-"?gradeTag(g):'')+compLogo(r.comp,20,true)+schedComp(r.comp)+(r.n>1?' <em class="sd-n">×'+r.n+'</em>':'')+'</b><small>'+(r.label?compEn(r).round:"")+'</small></span>'+
+    '<span class="sd-comp"><b>'+(g&&g!=="-"?gradeTag(g):'')+compLogo(r.comp,20,true)+'<span class="sd-nm">'+schedComp(r.comp)+'</span>'+(r.n>1?' <em class="sd-n">×'+r.n+'</em>':'')+'</b><small>'+(r.label?compEn(r).round:"")+'</small></span>'+
     '<i class="sd-ha'+(T?(r.home?' h':' a'):'')+'">'+(T?(r.home?'H':'A'):'')+'</i>'+
     opp+'<span class="sd-r">'+res+'</span></li>';
 }
@@ -2516,7 +2511,7 @@ function bracketModalHtml(){
       (cup.grp?'<div class="br-grps">'+grpT(cup.grp,"GROUP A")+grpT(cup.grp2,"GROUP B")+'</div>':'')+
       '<div class="br-cols">'+rounds.map(R=>'<div class="br-col"><h5>'+R.lab+'</h5><div class="br-ps">'+R.P.map(p=>
         '<div class="bp'+(p.a==="me"||p.b==="me"?' mine':'')+'">'+row(p.a,p.sc?p.sc[0]:null,p.w,!!p.w)+row(p.b,p.sc?p.sc[1]:null,p.w,!!p.w)+(p.pk?'<small class="pk">PK</small>':'')+'</div>').join("")+'</div></div>').join("")+'</div>'+
-      '<p class="dim br-note">クラブを押すと、その SQUAD を見られる</p></div></div></div>';
+      '</div></div></div>';
 }
 /* ---- トロフィーの棚(→docs/14 §14.20): 全大会のトロフィーを並べ、獲得したものだけ光らせる ---- */
 const TROPHY_ORDER=["ICC","CT","JT","LGP","CONTI","CSC","LG1","W4","KINGS","NSC","LG2","ENT","PRE"];      // 格の高い順。リーグは Div ごと(→docs/19)

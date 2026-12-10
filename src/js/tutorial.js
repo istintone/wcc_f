@@ -7,20 +7,21 @@
 const TUT_CLUB=[
   { id:"home", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .tile.next"), steps:[
     ["#club .chd","監督、ここがクラブの情報です。OVR はチームの強さ、資金は施設やスタジアムの改修に使えます。"],
-    ["#club .tile.next","次の試合です。「試合の準備」から 練習 → コミュニケーション → 視察 → 戦術 の順に進めて、試合に入ります。"],
+    ["#club .tile.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"],
+    ["#club .tile.next.now","次の試合です。「準備をはじめる」から TRAINING → COACHING → SCOUT → TACTICS と進めて、試合に入ります。"],
     ["#club .tabbar","下のメニューで、選手の並び・カード・日程・クラブ・監督の画面を行き来できます。"],
     ["#club .tut-tile","まずは練習試合で、試合中の操作を覚えましょう。結果は記録に残りません。"] ] },
   { id:"train", when:()=>CL.flow==="prep"&&CL.S.g.step==="train", steps:[
     ["#club .ints","① 練習です。まず強さを選びます。強いほど伸びますが、疲れもたまります。疲れたら休養も。"],
     ["#club .trs","次に練習を選んで決めます。グラフは、どの能力が伸びるかの見込みです。"] ] },
   { id:"comm", when:()=>CL.flow==="prep"&&CL.S.g.step!=="train"&&!CL.scout&&!CL.strat, steps:[
-    ["#club .tabs.t4","② コミュニケーションです。ラウンジ・ミーティング・声かけ・個別指導の4つから、残りの回数だけ選手と話せます。"],
-    ["#club .cm-say","話した選手は、やる気や連携、能力の伸び方が変わります。吹き出しの印は、話したがっている選手です。"] ] },
+    ["#club .tabs.t4","② COACHING です。個人練習・ミーティング・ラウンジ・メディカルの4つから、残りの回数だけ選手と話せます。"],
+    ["#club .cm-board","話した選手は、やる気や連携、能力の伸び方が変わります。吹き出しの印は、話したがっている選手です。"] ] },
   { id:"scout", when:()=>CL.flow==="prep"&&CL.scout, steps:[
     ["#club .srep","③ 視察です。わたしが相手を調べた報告書です。親密度が上がると、黒塗りのところも読めるようになります。"],
     ["#club .sr-pitch","予想布陣とメンバーの選手を押すと、相手の選手のカードが見られます。"] ] },
   { id:"strat", when:()=>CL.flow==="prep"&&CL.strat, steps:[
-    ["#club .cl-main.prep","④ 戦術です。称号・監督能力・ハーフタイムの指示を選んでから、試合へ進みます。"] ] },
+    ["#club .cl-main.prep","④ TACTICS です。チームスタイルとハーフタイムの指示を選んで、KICK OFF へ進みます。"] ] },
   { id:"squad", when:()=>CL.tab==="squad"&&!CL.flow, steps:[
     ["#sqPitch","SQUAD です。カードを指で引っ張ると、並びを入れ替えたり位置を動かしたりできます。"],
     ["#club [data-act=sqauto]","迷ったら最適配置。今の陣形のまま、いちばん合う並びにします。"],
@@ -35,8 +36,8 @@ const TUT_CLUB=[
 /** 練習試合の案内(→docs/36 §36.3)。try … その操作をすると次へ */
 const TUT_MATCH=[
   ["#cards","練習試合です。盤面のカードを指で引っ張ると、その位置で戦います。1人動かしてみましょう。","move"],
-  ["#pad .cross","十字の戦術ボタンです。中央突破・左右のサイド・プレス・カウンターを、試合の流れに合わせて押します。押してみましょう。","ins"],
-  ["#btnKp","KP ボタンで、キープレイヤーのスタイルを発動します。押してから選手のカードを選びます。"],
+  ["#pad .cross","十字の戦術ボタンです。上が中央突破、左右がサイド攻撃、真ん中がプレス、下がカウンター。試合の流れに合わせて押します。押してみましょう。","ins"],
+  ["#btnKp","KP ボタンを押してから選手のカードを押すと、その選手がキープレイヤーになり、試合のスタイルが替わります。"],
   ["#btnShoot","SHOOT は、押しておくと次のチャンスで撃ちます。もう一度押すと取り消し。押してみましょう。","shoot"],
   ["#btnKeeper","KEEPER は、キーパーへの指示です。前に出て守るか、ゴールを守るか。"],
   ["#bench","控えです。控えのカードを盤面の選手に重ねると、交代できます。"],
@@ -95,10 +96,10 @@ function tutSkipAll(){
 /** 「やってみる」の操作をしたら次へ */
 function tutAct(k){ if(TUT.on&&TUT.wait===k)setTimeout(tutNext,350); }
 /** 設定の「チュートリアルをもう一度見る」 */
-function tutReplay(S){ S.tut={ seen:{}, off:false, match:false }; }
+function tutReplay(S){ S.tut={ seen:{}, off:false, match:false, again:true }; }   // again … 見直したときは試合数に関係なく練習試合の札を出す(→docs/36 §36.1)
 /** HOME の練習試合の札 */
 function tutTileHtml(){
-  const S=CL.S, T=tutState(S); if(T.off||T.match||S.termOver||(S.career&&S.career.length)||S.played>=5)return "";   // 1任期目の初めの5試合だけ(→docs/47 A1)
+  const S=CL.S, T=tutState(S); if(T.off||T.match||S.termOver||(!T.again&&((S.career&&S.career.length)||S.played>=5)))return "";   // 1任期目の初めの5試合だけ(→docs/47 A1)
   return '<section class="tile tut-tile"><div><small>TUTORIAL MATCH</small><b>練習試合で操作を覚える</b></div>'+
     '<button class="btn btn-main" data-act="tutgo">練習試合</button><button class="btn btn-sub" data-act="tutno">今はしない</button></section>';
 }
