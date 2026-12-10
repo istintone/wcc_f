@@ -383,21 +383,26 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
     const lo=tr(0), hi=tr(999);
     check("信頼が深いと、合わない言い方でも通りやすくなる",hi>lo+0.08,pc(lo)+" → "+pc(hi)); }
   { // ミーティングは周りにも効く(→docs/08 §8.3): 盤面で近い先発に経験。控えを呼んでも周りはいない
-    const T=E.newCareer(88); T.g.step="comm";
+    const T=E.newCareer(88); T.g.step="comm"; for(const x in T.g.pl)T.g.pl[x].bond=20;
     const near=E.meetNear(T,"h10"), far=T.sq.slice(0,11).filter(x=>x!=="h10"&&!near.includes(x));
     const se0={}; for(const x of T.sq)se0[x]=T.g.pl[x].se;
     const r=E.doMeeting(T,"h10",0);
     const gotNear=near.every(x=>T.g.pl[x].se>se0[x]), gotFar=far.some(x=>T.g.pl[x].se>se0[x]);
     check("ミーティングは盤面で近い先発(1〜3人)にも経験が入り、遠い選手には入らない",
-      near.length>=1&&near.length<=3&&gotNear&&!gotFar, near.join(",")+" ・ "+r.lines.slice(-1)[0]);
+      near.length>=1&&near.length<=4&&gotNear&&!gotFar&&r.near.join()===near.join(), near.join(","));
+    { const U=E.newCareer(88); for(const x in U.g.pl)U.g.pl[x].bond=20;
+      const c=U.sq.slice(0,11).sort((a,b)=>E.meetNear(U,b).length-E.meetNear(U,a).length)[0], hi=E.meetNear(U,c).length;   // 周りの多い先発で見る
+      U.g.pl[c].bond=0; const lo=E.meetNear(U,c).length;
+      for(const x in U.g.pl)U.g.pl[x].bond=0; U.g.pl[c].bond=20; const none=E.meetNear(U,c).length;
+      check("聞く人数は監督への信頼で増減する(呼んだ選手の信頼で上限・聞く側も信頼が要る。→docs/58 §58.11)",hi>lo&&lo===1&&none===0,hi+" / "+lo+" / "+none); }
     check("控えを呼んだときは、連携のある選手がいなければ周りに効かない",E.meetNear(T,T.sq[13]).length===0);
-    { const U=E.newCareer(88), b=U.sq[13], a=U.sq[2]; U.g.links[[a,b].sort().join("|")]={ lv:2, exp:0, gold:false };
+    { const U=E.newCareer(88), b=U.sq[13], a=U.sq[2]; for(const x in U.g.pl)U.g.pl[x].bond=20; U.g.links[[a,b].sort().join("|")]={ lv:2, exp:0, gold:false };
       check("連携のある選手は、控えでも盤面が遠くても周りに入る(先頭)",E.meetNear(U,b)[0]===a,E.meetNear(U,b).join(",")); }
     // ★突破の成否が周りのやる気に響く(多くの任期で数える)
     let up=0, down=0;
     for(let i=0;i<300;i++){
       for(const ok of [true,false]){
-        const U=E.newCareer(9000+i); U.g.step="comm"; U.g.pl.h10.se=99;
+        const U=E.newCareer(9000+i); U.g.step="comm"; U.g.pl.h10.se=99; for(const x in U.g.pl)U.g.pl[x].bond=20;
         const nr=E.meetNear(U,"h10"), m0=nr.map(x=>U.g.pl[x].mot);
         const res=E.doMeeting(U,"h10",ok?E.persOf("h10"):(E.persOf("h10")+1)%3).res;
         nr.forEach((x,k)=>{ const d=U.g.pl[x].mot-m0[k]; if(res===0&&d>0)up++; if(res===2&&d<0)down++; });

@@ -453,13 +453,23 @@ function trainStepHtml(){
         '<b>'+trainLabel(o)+'</b>'+(!o.ev&&st?'<small class="trh">'+st+'</small>':o.sp<0&&!o.ev?'<small class="trx">'+AXIS_ABBR[PARAM_AXIS[o.param]]+'</small>':'')+'</button>'; }).join("")+'</div></div></div>'+trainEffectHtml());   // 中段のタグは出さない(→docs/14 §14.226)
 }
 /** ② コミュニケーション */
-/* ---- コミュニケーションのチャット(→docs/07 §7.14)。画面の下に重なる層で、選手(左)・秘書(紫)・監督(右・金)が話す ---- */
+/* ---- コミュニケーションのチャット(→docs/07 §7.14)。画面の下に重なる層で、選手(左)・秘書(紫)・監督(右・赤)が LINE 風の吹き出しで話す(→docs/58 §58.11) ---- */
 const chatFace=id=>{ const c=CARDS[id], src=c&&typeof artSrc==="function"?artSrc(c,"stand"):null;
   return '<i class="cf pl">'+(src?'<img src="'+src+'" alt="">':'<b>'+(c?c.no:"")+'</b>')+'</i>'; };
 const chatPl=(id,t,first)=>'<div class="cm pl'+(first?' first':'')+'">'+(first?chatFace(id):'<i class="cf sp"></i>')+'<div>'+(first?'<small>'+cname(id)+'</small>':'')+'<p>'+t+'</p></div></div>';
 const chatSec=(t,first)=>'<div class="cm csec'+(first?' first':'')+'">'+(first?'<i class="cf pl se">'+(secArt(secOf(CL.S).id,"full")?'<img src="'+secArt(secOf(CL.S).id,"full")+'" alt="">':'')+'</i>':'<i class="cf sp"></i>')+'<div>'+(first?'<small>'+secOf(CL.S).name+'</small>':'')+'<p>'+t+'</p></div></div>';
 const chatMe=t=>{ const f=CL.S&&CL.S.mgr?mgrArt(CL.S.mgr.av,"full"):null; return '<div class="cm me"><p>'+t+'</p>'+(f?'<i class="cf pl mg"><img src="'+f+'" alt=""></i>':'')+'</div>'; };
-const chatNote=t=>'<div class="cn">'+t+'</div>';
+/** 結果の行をチャットに: 経験や調子の数字の報告は出さず(会話で見せる)、残りは秘書の言葉に(→docs/58 §58.11) */
+const CHAT_DROP=/経験 ?\+|経験の半分|をケアした\(|手当てした\(|^(大成功！|成功|失敗…)$|も聞いていた|奮い立った|動揺が広がった|に個人練習\(/;
+const chatLines=ls=>ls.filter(t=>!CHAT_DROP.test(t)).map((t,i)=>chatSec(t.replace(/^[^\p{L}\p{N}「]+/u,"").replace(/[(（][^()（）]*[)）]$/,""),i===0)).join("");
+/** ミーティングを周りで聞いていた選手のひと言 [[id, 言葉]] */
+function nearSays(id,r){
+  if(!r||!r.near||!r.near.length)return [];
+  const used={};
+  return r.near.map((x,i)=>{ const k=(r.down||[]).includes(x)?"lo":(r.up||[]).includes(x)?"hi":r.res===2?"care":"ok", L=NEAR_SAY[k];
+    let j=hashStr("ns:"+id+":"+x+":"+(CL.S?CL.S.played:0))%L.length; while(used[k+j]&&Object.keys(used).length<L.length)j=(j+1)%L.length; used[k+j]=1;
+    return [x,"「"+L[j]+"」"]; });
+}
 /** いま開いているやりとり(選手を選んだら)と、答えたあとの結果 */
 function commChatHtml(){
   const S=CL.S, U=COMM_UI[CL.comm];
@@ -468,7 +478,7 @@ function commChatHtml(){
     const PR=S.g.prop&&S.g.prop.id===K.who[0]?S.g.prop:null;   // 選手からの提案(→docs/23 §23.2 の 5)
     return '<div class="chat-sheet"><div class="ch-head"><b>'+K.title+'</b>'+(PR||commLeft(S)?'':'<button class="ch-x" data-act="chatok" aria-label="閉じる">×</button>')+'</div><div class="ch-log">'+
       K.who.map((x,i)=>chatPl(x,"「"+voiceOf(S,x)+"」",true)).join("")+chatMe(K.said)+
-      K.lines.map(chatNote).join("")+(K.react?chatPl(K.who[0],K.react,true):"")+
+      (K.react?chatPl(K.who[0],K.react,true):"")+(K.near||[]).map(n=>chatPl(n[0],n[1],true)).join("")+chatLines(K.lines)+
       (PR?chatPl(PR.id,"「監督、自分はこんな選手になりたいんです。どの道がいいと思いますか？」",true)+
         chatSec(secSay(S,"chProp",{ n:cname(PR.id) }),true):'')+
       '</div><div class="ch-acts">'+(PR?PR.opts.map((k,i)=>'<button class="cr prop" data-act="propick" data-i="'+i+'"><b>'+(i===0?'◎ ':'')+TAGS[k].name+'</b><small>'+TAGS[k].desc.replace(/^特性/,"")+'</small></button>').join("")+
@@ -511,23 +521,13 @@ function commChatHtml(){
 }
 /** 答えたあと: 結果をチャットに残す(OK で閉じる)。react は選手の返事(reactOf の「」の中) */
 function chatResult(kind,who,said,r,react){
-  CL.chat={ title:COMM_LABEL[kind], who, said, lines:r.lines||[], react:react?react.replace(/^[^「]*/,""):"" };
+  CL.chat={ title:COMM_LABEL[kind], who, said, lines:r.lines||[], react:react?react.replace(/^[^「]*/,""):"", near:nearSays(who[0],r) };
   CL.pick=[];
 }
 /** 個別指導の種類ごとの施設(→docs/14 §14.92)。見出しに施設のレベルを出す */
 const COMM_FAC={ ind:"train", meet:"tact", lounge:"lounge", talk:"med" };
 const commFacHtml=(S,k)=>{ const f=COMM_FAC[k], lv=S.biz&&f?S.biz.fac[f]||0:null;
   return lv==null?'':'<i class="flv'+(lv>0?' up':'')+'" title="'+FAC_INFO[f].name+'">Lv'+lv+'</i>'; };
-/** 秘書の呼びかけ(顔の丸 + 吹き出し)。個別指導の案内(→docs/14 §14.94) */
-const cmSayHtml=t=>'<div class="cm-say">'+secAv(CL.S)+'<p>'+t+'</p></div>';
-/** いまの個別指導の種類と、選んだ途中の状態に合わせた呼びかけ */
-function cmLine(S){
-  const k=CL.comm, ids=Object.keys(S.g.pl);
-  if(k==="lounge")return CL.pick[0]?secSay(S,"cmLounge2",{ n:nameOf(CARDS[CL.pick[0]]) }):secSay(S,"cmLounge");
-  if(k==="meet")return secSay(S,ids.some(id=>commSign(S,id,k))?"cmMeetSign":"cmMeet");
-  if(k==="talk"){ const h=ids.find(id=>S.g.pl[id].mot===0&&S.sq.includes(id)); return h?secSay(S,"cmTalkHurt",{ n:nameOf(CARDS[h]) }):secSay(S,"cmTalk"); }
-  return secSay(S,"cmInd");
-}
 function commStepHtml(){
   // 段に入ったら、秘書の勧めるタブを初めから開いておく(盤面が空のままにしない。→docs/47 A5)
   if(!CL.comm&&commLeft(CL.S)){ const r=(briefOf(CL.S)||{}).rec||{}; CL.comm=r.comm||"ind"; CL.pick=[]; }
@@ -539,7 +539,7 @@ function commStepHtml(){
       (left?'':' disabled')+'>'+COMM_LABEL[k]+(Object.keys(S.g.pl).some(id=>commSign(S,id,k))?'<b class="tsg">'+BUB+'</b>':'')+'<small>'+commFacHtml(S,k)+'</small></button>').join("")+'</div>';   // 2段目は施設のレベルだけ(→docs/14 §14.93)
   if(!left)return h+commChatHtml();   // 「個別指導は終了です」の言葉は出さない(→docs/46)   // 最後の1回の結果はここで見せる
   if(!U)return h;
-  h+=(CL.pick&&CL.pick.length?cmSayHtml(cmLine(S)):'')+commBoardHtml(all,CL.pick,U.info);   // 中段のタグは出さない(→docs/14 §14.226)   // 段の初めの言葉は秘書のブリーフィングへ(選手を選んだあとの案内だけ残す。→docs/46)
+  h+=commBoardHtml(all,CL.pick,U.info);   // 中段のタグは出さない(→docs/14 §14.226)   // 段の初めの言葉は秘書のブリーフィングへ(選手を選んだあとの案内だけ残す。→docs/46)
   h+=commChatHtml();
   return h;
 }

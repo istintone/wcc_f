@@ -150,13 +150,20 @@ body.th-wl #club .ch-head{color:var(--w-ink);border-bottom:1px solid var(--w-lin
 body.th-wl #club .ch-head b{font-weight:900;font-size:var(--fs-l)}
 body.th-wl #club .ch-head small{color:var(--w-mute)}
 body.th-wl #club .ch-x{border-radius:0;background:var(--w-black);color:#fff;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
-body.th-wl #club .cf{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--w-line2)}
-body.th-wl #club .cm small{color:var(--w-ink2)}
-body.th-wl #club .cm p{border-radius:0;background:#fff;color:var(--w-ink);box-shadow:inset 0 0 0 1px var(--w-line2);clip-path:polygon(9px 0,100% 0,100% 100%,0 100%,0 9px)}
-body.th-wl #club .cm.csec p{background:#f2edff;box-shadow:inset 0 0 0 1px rgba(125,79,196,.25)}
-body.th-wl #club .cm.me p{background:linear-gradient(180deg,#ffe7a0,var(--w-gold2) 60%,#e2a93a);box-shadow:none;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+/* LINE 風の吹き出し(→docs/58 §58.11): 丸い顔・丸い吹き出しに小さなしっぽ。選手と秘書は左(白・薄紫)、監督は右(赤) */
+body.th-wl #club .ch-log{background:#edf0f4}
+body.th-wl #club .cf{flex-basis:42px;width:42px;height:42px;box-shadow:none}
+body.th-wl #club .cm{gap:7px;margin:2px 0} body.th-wl #club .cm.first{margin-top:10px}
+body.th-wl #club .cm small{color:var(--w-ink2);font-weight:600;margin:0 0 3px 4px}
+body.th-wl #club .cm p{position:relative;border-radius:18px;background:#fff;color:var(--w-ink);box-shadow:0 1px 1px rgba(0,0,0,.06);clip-path:none;padding:8px 13px;max-width:250px}
+body.th-wl #club .cm.first p{border-top-left-radius:18px}
+body.th-wl #club .cm.first p::before{content:"";position:absolute;left:-6px;top:9px;border:7px solid transparent;border-left:0;border-right-color:#fff;border-top-width:3px;border-bottom-width:6px}
+body.th-wl #club .cm.csec p{background:#f1ebff;box-shadow:0 1px 1px rgba(0,0,0,.06)} body.th-wl #club .cm.csec.first p::before{border-right-color:#f1ebff}
+body.th-wl #club .cm.me{margin-top:10px}
+body.th-wl #club .cm.me p{background:var(--w-red);color:#fff;font-weight:700;border-radius:18px;box-shadow:none;clip-path:none}
+body.th-wl #club .cm.me p::after{content:"";position:absolute;right:-6px;top:9px;border:7px solid transparent;border-right:0;border-left-color:var(--w-red);border-top-width:3px;border-bottom-width:6px}
+body.th-wl #club .cm.me .cf{display:none}
 body.th-wl #club .cm .dim{color:var(--w-mute)}
-body.th-wl #club .cn{border-radius:0;color:var(--w-ink2);background:linear-gradient(90deg,transparent,rgba(0,0,0,.06) 20%,rgba(0,0,0,.06) 80%,transparent)}
 body.th-wl #club .ch-acts{border-top:1px solid var(--w-line2)}
 body.th-wl #club .cr{border-radius:0;box-shadow:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 body.th-wl #club .cr.ok{background:var(--w-black);color:#fff}

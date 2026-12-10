@@ -2927,11 +2927,6 @@ body[class] #club .sec.pvoice{border-left-color:#3b7dd8}body[class] #club .pvoic
 #club .cm-left{font-family:var(--f-num);font-size:var(--fs-s,12px);font-weight:700;color:var(--t-mute);letter-spacing:.04em;white-space:nowrap}
 #club .cm-left em{font-size:var(--fs-xl,19px);margin-left:2px}
 #club .cm-left.out em{color:var(--t-mute)}
-#club .cm-say{display:flex;align-items:center;gap:8px;margin:6px 0 4px}
-#club .cm-say .sec-av{width:30px;height:30px;box-shadow:0 0 0 1.5px var(--t-gold,#e9c76b)}
-#club .cm-say p{position:relative;flex:1;margin:0;padding:5px 10px;font-size:var(--fs-s,12px);font-weight:700;line-height:1.35;color:var(--t-ink);background:var(--t-card,#fff);border:1px solid var(--t-rule);border-radius:10px}
-#club .cm-say p::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-5px;border:5px solid transparent;border-right-color:var(--t-rule);border-left:0}
-#club .cm-say p::after{content:"";position:absolute;left:-4.5px;top:50%;margin-top:-4px;border:4px solid transparent;border-right-color:var(--t-card,#fff);border-left:0}
 /* 試合画面: 操作の台(フッター)をなくし、盤面を下まで。十字は左下・KP/SHOOT/KEEPER は右下に重ねる(→docs/07 §7.11・docs/14 §14.95)
    選手が入れないのは自陣の下 14% の帯。ボタンは小さく半透明にして、下の段の札が透けて見えるように */
 body[class] #pad{position:absolute!important;left:0;right:0;bottom:0;z-index:12;display:block!important;height:0;padding:0!important;
@@ -4606,13 +4601,20 @@ body.th-wl #club .ch-head{color:var(--w-ink);border-bottom:1px solid var(--w-lin
 body.th-wl #club .ch-head b{font-weight:900;font-size:var(--fs-l)}
 body.th-wl #club .ch-head small{color:var(--w-mute)}
 body.th-wl #club .ch-x{border-radius:0;background:var(--w-black);color:#fff;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
-body.th-wl #club .cf{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--w-line2)}
-body.th-wl #club .cm small{color:var(--w-ink2)}
-body.th-wl #club .cm p{border-radius:0;background:#fff;color:var(--w-ink);box-shadow:inset 0 0 0 1px var(--w-line2);clip-path:polygon(9px 0,100% 0,100% 100%,0 100%,0 9px)}
-body.th-wl #club .cm.csec p{background:#f2edff;box-shadow:inset 0 0 0 1px rgba(125,79,196,.25)}
-body.th-wl #club .cm.me p{background:linear-gradient(180deg,#ffe7a0,var(--w-gold2) 60%,#e2a93a);box-shadow:none;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)}
+/* LINE 風の吹き出し(→docs/58 §58.11): 丸い顔・丸い吹き出しに小さなしっぽ。選手と秘書は左(白・薄紫)、監督は右(赤) */
+body.th-wl #club .ch-log{background:#edf0f4}
+body.th-wl #club .cf{flex-basis:42px;width:42px;height:42px;box-shadow:none}
+body.th-wl #club .cm{gap:7px;margin:2px 0} body.th-wl #club .cm.first{margin-top:10px}
+body.th-wl #club .cm small{color:var(--w-ink2);font-weight:600;margin:0 0 3px 4px}
+body.th-wl #club .cm p{position:relative;border-radius:18px;background:#fff;color:var(--w-ink);box-shadow:0 1px 1px rgba(0,0,0,.06);clip-path:none;padding:8px 13px;max-width:250px}
+body.th-wl #club .cm.first p{border-top-left-radius:18px}
+body.th-wl #club .cm.first p::before{content:"";position:absolute;left:-6px;top:9px;border:7px solid transparent;border-left:0;border-right-color:#fff;border-top-width:3px;border-bottom-width:6px}
+body.th-wl #club .cm.csec p{background:#f1ebff;box-shadow:0 1px 1px rgba(0,0,0,.06)} body.th-wl #club .cm.csec.first p::before{border-right-color:#f1ebff}
+body.th-wl #club .cm.me{margin-top:10px}
+body.th-wl #club .cm.me p{background:var(--w-red);color:#fff;font-weight:700;border-radius:18px;box-shadow:none;clip-path:none}
+body.th-wl #club .cm.me p::after{content:"";position:absolute;right:-6px;top:9px;border:7px solid transparent;border-right:0;border-left-color:var(--w-red);border-top-width:3px;border-bottom-width:6px}
+body.th-wl #club .cm.me .cf{display:none}
 body.th-wl #club .cm .dim{color:var(--w-mute)}
-body.th-wl #club .cn{border-radius:0;color:var(--w-ink2);background:linear-gradient(90deg,transparent,rgba(0,0,0,.06) 20%,rgba(0,0,0,.06) 80%,transparent)}
 body.th-wl #club .ch-acts{border-top:1px solid var(--w-line2)}
 body.th-wl #club .cr{border-radius:0;box-shadow:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
 body.th-wl #club .cr.ok{background:var(--w-black);color:#fff}
@@ -6190,7 +6192,7 @@ const TUNING={
          sp:{ need:[16,24,32,40], awake:40, meet:14, train:1, qOk:0.70, qNg:0.30, qTrust:[0,0.05,0.10,0.15], qAni:[-0.05,0,0.08], qMin:0.10, qMax:0.95, failKeep:0.5, star5P:0.6, buff:0.05,
               // ミーティングは周りにも効く(→docs/08 §8.3・docs/05)。呼んだ先発の、SQUAD の盤面で近い先発 max 人まで(距離 r 以内)
               //   se … 周りに入る特殊能力の経験(meet に対する割合) / up … ★突破が成功したとき周りのやる気が上がる率 / down … 失敗で下がる率
-              near:{ r:0.35, max:3, se:0.35, up:0.5, down:0.3 } },
+              near:{ r:0.35, max:[1,2,3,4], trust:1, se:0.35, up:0.5, down:0.3 } },   // max … 呼んだ選手の信頼の段ごとの人数 / trust … 聞く側に要る信頼の段(→docs/58 §58.11)
          // bonus … 試合で入る連携の経験の倍率(重なる)。同じ国籍 / 同じ実在クラブ / 同じ動物。nat・club が同じなら相性が悪くても薄線まで育つ
          link:{ need:[10,30], match:1, lounge:[8,4,0], goldP:0.5, hintNoise:0.25, bonus:{ nat:1.5, club:1.5, ani:1.3 },
                 pFit:[0.60,0.35,0.05], pMid:[0.15,0.60,0.25], pBad:[0.05,0.35,0.60], trustK:0.04 },
@@ -10784,6 +10786,13 @@ const CONSULT={
 /** 性格ごとに合う言い方(0 共感 / 1 背中を押す / 2 助言) */
 const CONSULT_BEST=TUNING.pers.consult;   // 性格ごと(→docs/40)
 
+/** ミーティングを周りで聞いていた選手のひと言(→docs/58 §58.11)。ok … ふだん / hi … ★突破でやる気が上がった / lo … 失敗で動揺した / care … 失敗のあと、気づかう */
+const NEAR_SAY={
+  ok:["今の話、自分も聞いてました。一緒に練習しましょう！","その動き、次の練習で合わせてみませんか。","自分も同じことを考えてました。やりましょう。","居残り、付き合うよ。","監督、自分にも同じ話を聞かせてください！","なるほど……。あとで一緒に動きを確認しよう。"],
+  hi:["すごいな……。負けてられない、一緒にやろう！","今の、鳥肌が立ちました。自分も続きます！","乗ってきたな。このまま練習しよう！"],
+  lo:["……今日は空気が重いな。","なんだか、こっちまで落ち着かないですね……。","……自分も、少し考えさせてください。"],
+  care:["大丈夫か？ 次の練習、付き合うよ。","気にするなよ。また一緒にやろう。","あとで少し話そう。"] };
+
 /**
  * 新しい7つの性格の話し方(→docs/40)。DOM に触らない。読み込むときに grow.js / talks.js の表(性格の番号 3〜9)へ差し込む(persMerge)
  * 項目: voice(話しかけ14の状態)/ scene(場面13)/ react(返事: 種類4 × 結果3段)/ confess(相談の打ち明け6)/ trust(信頼の言葉4段)
@@ -11583,18 +11592,20 @@ function doLounge(S,a,b,choice){
   return { res, lines:out };
 }
 /**
- * ミーティングが一緒に効く「周り」の選手(→docs/08 §8.3: 仲のよい選手など)。合わせて near.max 人まで:
+ * ミーティングが一緒に効く「周り」の選手(→docs/08 §8.3: 仲のよい選手など)。監督への信頼で増減する(→docs/58 §58.11):
+ *   人数の上限は呼んだ選手の信頼の段(near.max)、聞くのは信頼の段が near.trust 以上の選手だけ
  *   ① 呼んだ選手と連携のある登録選手(太い順)
  *   ② 呼んだ選手が先発なら、SQUAD の盤面(S.layout の [h, x])で近い先発(距離 near.r 以内。距離は h と x/100 の直線)
  */
 function meetNear(S,id){
   fillLayout(S);                              // 先発の位置が無ければ陣形の枠で埋める(何度呼んでも同じ)
   const N=TUNING.grow.sp.near, on=S.sq.slice(0,11), me=S.layout[id];
-  const linked=S.sq.filter(x=>x!==id&&S.g.pl[x]&&linkOf(S,id,x).lv>0).sort((a,b)=>linkOf(S,id,b).lv-linkOf(S,id,a).lv);
-  const close=on.includes(id)&&me?on.filter(x=>x!==id&&S.layout[x]&&S.g.pl[x]&&!linked.includes(x))
+  const ok=x=>x!==id&&S.g.pl[x]&&trustLv(S.g.pl[x])>=N.trust;
+  const linked=S.sq.filter(x=>ok(x)&&linkOf(S,id,x).lv>0).sort((a,b)=>linkOf(S,id,b).lv-linkOf(S,id,a).lv);
+  const close=on.includes(id)&&me?on.filter(x=>ok(x)&&S.layout[x]&&!linked.includes(x))
     .map(x=>({ x, d:Math.hypot(S.layout[x][0]-me[0],(S.layout[x][1]-me[1])/100) }))
     .filter(o=>o.d<=N.r).sort((a,b)=>a.d-b.d).map(o=>o.x):[];
-  return linked.concat(close).slice(0,N.max);
+  return linked.concat(close).slice(0,N.max[trustLv(S.g.pl[id])]);
 }
 function meetInfo(S,id){
   const g=S.g.pl[id];
@@ -11626,7 +11637,6 @@ function doMeeting(S,id,choice){
     }
   }else{
     g.se+=P.meet*facK(S,"tact")*(tsetOf(S,"meetK")||1)*mtK(S,"meet")*playerTagK(S,id,"exp");
-    out.push(nameOf(CARDS[id])+" と戦術の話をした(特殊能力の経験 +"+P.meet+")");
   }
   g.bond+=2;
   checkSp(S,id,out);
@@ -11642,13 +11652,12 @@ function doMeeting(S,id,choice){
       if(res===0&&rn()<N.up&&q.mot>0&&q.mot<4){ q.mot++; up.push(x); }
       else if(res===2&&rn()<N.down&&q.mot>1){ q.mot--; down.push(x); }
     }
-    out.push("周りの "+near.map(x=>nameOf(CARDS[x])).join("・")+" も聞いていた(特殊能力の経験 +"+add+")");
-    if(up.length)out.push(up.map(x=>nameOf(CARDS[x])).join("・")+" も奮い立った(やる気が上がった)");
-    if(down.length)out.push(down.map(x=>nameOf(CARDS[x])).join("・")+" にも動揺が広がった(やる気が下がった)");
     if(res===2)secFollow(S,[[id,mot0]].concat(down.map(x=>[x,S.g.pl[x].mot+1])),[],out,"mt:"+id);
+    useComm(S,"meet");
+    return { res, lines:out, near, up, down };   // 聞いていた選手は、チャットでひと言ずつ話す(→docs/58 §58.11)
   }else if(res===2)secFollow(S,[[id,mot0]],[],out,"mt:"+id);
   useComm(S,"meet");
-  return { res, lines:out };
+  return { res, lines:out, near:[], up:[], down:[] };
 }
 /** 残りのコミュニケーションを使わずに試合へ */
 function skipComm(S){ if(S.g.step==="comm")S.g.step="ready"; }
@@ -16594,13 +16603,23 @@ function trainStepHtml(){
         '<b>'+trainLabel(o)+'</b>'+(!o.ev&&st?'<small class="trh">'+st+'</small>':o.sp<0&&!o.ev?'<small class="trx">'+AXIS_ABBR[PARAM_AXIS[o.param]]+'</small>':'')+'</button>'; }).join("")+'</div></div></div>'+trainEffectHtml());   // 中段のタグは出さない(→docs/14 §14.226)
 }
 /** ② コミュニケーション */
-/* ---- コミュニケーションのチャット(→docs/07 §7.14)。画面の下に重なる層で、選手(左)・秘書(紫)・監督(右・金)が話す ---- */
+/* ---- コミュニケーションのチャット(→docs/07 §7.14)。画面の下に重なる層で、選手(左)・秘書(紫)・監督(右・赤)が LINE 風の吹き出しで話す(→docs/58 §58.11) ---- */
 const chatFace=id=>{ const c=CARDS[id], src=c&&typeof artSrc==="function"?artSrc(c,"stand"):null;
   return '<i class="cf pl">'+(src?'<img src="'+src+'" alt="">':'<b>'+(c?c.no:"")+'</b>')+'</i>'; };
 const chatPl=(id,t,first)=>'<div class="cm pl'+(first?' first':'')+'">'+(first?chatFace(id):'<i class="cf sp"></i>')+'<div>'+(first?'<small>'+cname(id)+'</small>':'')+'<p>'+t+'</p></div></div>';
 const chatSec=(t,first)=>'<div class="cm csec'+(first?' first':'')+'">'+(first?'<i class="cf pl se">'+(secArt(secOf(CL.S).id,"full")?'<img src="'+secArt(secOf(CL.S).id,"full")+'" alt="">':'')+'</i>':'<i class="cf sp"></i>')+'<div>'+(first?'<small>'+secOf(CL.S).name+'</small>':'')+'<p>'+t+'</p></div></div>';
 const chatMe=t=>{ const f=CL.S&&CL.S.mgr?mgrArt(CL.S.mgr.av,"full"):null; return '<div class="cm me"><p>'+t+'</p>'+(f?'<i class="cf pl mg"><img src="'+f+'" alt=""></i>':'')+'</div>'; };
-const chatNote=t=>'<div class="cn">'+t+'</div>';
+/** 結果の行をチャットに: 経験や調子の数字の報告は出さず(会話で見せる)、残りは秘書の言葉に(→docs/58 §58.11) */
+const CHAT_DROP=/経験 ?\+|経験の半分|をケアした\(|手当てした\(|^(大成功！|成功|失敗…)$|も聞いていた|奮い立った|動揺が広がった|に個人練習\(/;
+const chatLines=ls=>ls.filter(t=>!CHAT_DROP.test(t)).map((t,i)=>chatSec(t.replace(/^[^\p{L}\p{N}「]+/u,"").replace(/[(（][^()（）]*[)）]$/,""),i===0)).join("");
+/** ミーティングを周りで聞いていた選手のひと言 [[id, 言葉]] */
+function nearSays(id,r){
+  if(!r||!r.near||!r.near.length)return [];
+  const used={};
+  return r.near.map((x,i)=>{ const k=(r.down||[]).includes(x)?"lo":(r.up||[]).includes(x)?"hi":r.res===2?"care":"ok", L=NEAR_SAY[k];
+    let j=hashStr("ns:"+id+":"+x+":"+(CL.S?CL.S.played:0))%L.length; while(used[k+j]&&Object.keys(used).length<L.length)j=(j+1)%L.length; used[k+j]=1;
+    return [x,"「"+L[j]+"」"]; });
+}
 /** いま開いているやりとり(選手を選んだら)と、答えたあとの結果 */
 function commChatHtml(){
   const S=CL.S, U=COMM_UI[CL.comm];
@@ -16609,7 +16628,7 @@ function commChatHtml(){
     const PR=S.g.prop&&S.g.prop.id===K.who[0]?S.g.prop:null;   // 選手からの提案(→docs/23 §23.2 の 5)
     return '<div class="chat-sheet"><div class="ch-head"><b>'+K.title+'</b>'+(PR||commLeft(S)?'':'<button class="ch-x" data-act="chatok" aria-label="閉じる">×</button>')+'</div><div class="ch-log">'+
       K.who.map((x,i)=>chatPl(x,"「"+voiceOf(S,x)+"」",true)).join("")+chatMe(K.said)+
-      K.lines.map(chatNote).join("")+(K.react?chatPl(K.who[0],K.react,true):"")+
+      (K.react?chatPl(K.who[0],K.react,true):"")+(K.near||[]).map(n=>chatPl(n[0],n[1],true)).join("")+chatLines(K.lines)+
       (PR?chatPl(PR.id,"「監督、自分はこんな選手になりたいんです。どの道がいいと思いますか？」",true)+
         chatSec(secSay(S,"chProp",{ n:cname(PR.id) }),true):'')+
       '</div><div class="ch-acts">'+(PR?PR.opts.map((k,i)=>'<button class="cr prop" data-act="propick" data-i="'+i+'"><b>'+(i===0?'◎ ':'')+TAGS[k].name+'</b><small>'+TAGS[k].desc.replace(/^特性/,"")+'</small></button>').join("")+
@@ -16652,23 +16671,13 @@ function commChatHtml(){
 }
 /** 答えたあと: 結果をチャットに残す(OK で閉じる)。react は選手の返事(reactOf の「」の中) */
 function chatResult(kind,who,said,r,react){
-  CL.chat={ title:COMM_LABEL[kind], who, said, lines:r.lines||[], react:react?react.replace(/^[^「]*/,""):"" };
+  CL.chat={ title:COMM_LABEL[kind], who, said, lines:r.lines||[], react:react?react.replace(/^[^「]*/,""):"", near:nearSays(who[0],r) };
   CL.pick=[];
 }
 /** 個別指導の種類ごとの施設(→docs/14 §14.92)。見出しに施設のレベルを出す */
 const COMM_FAC={ ind:"train", meet:"tact", lounge:"lounge", talk:"med" };
 const commFacHtml=(S,k)=>{ const f=COMM_FAC[k], lv=S.biz&&f?S.biz.fac[f]||0:null;
   return lv==null?'':'<i class="flv'+(lv>0?' up':'')+'" title="'+FAC_INFO[f].name+'">Lv'+lv+'</i>'; };
-/** 秘書の呼びかけ(顔の丸 + 吹き出し)。個別指導の案内(→docs/14 §14.94) */
-const cmSayHtml=t=>'<div class="cm-say">'+secAv(CL.S)+'<p>'+t+'</p></div>';
-/** いまの個別指導の種類と、選んだ途中の状態に合わせた呼びかけ */
-function cmLine(S){
-  const k=CL.comm, ids=Object.keys(S.g.pl);
-  if(k==="lounge")return CL.pick[0]?secSay(S,"cmLounge2",{ n:nameOf(CARDS[CL.pick[0]]) }):secSay(S,"cmLounge");
-  if(k==="meet")return secSay(S,ids.some(id=>commSign(S,id,k))?"cmMeetSign":"cmMeet");
-  if(k==="talk"){ const h=ids.find(id=>S.g.pl[id].mot===0&&S.sq.includes(id)); return h?secSay(S,"cmTalkHurt",{ n:nameOf(CARDS[h]) }):secSay(S,"cmTalk"); }
-  return secSay(S,"cmInd");
-}
 function commStepHtml(){
   // 段に入ったら、秘書の勧めるタブを初めから開いておく(盤面が空のままにしない。→docs/47 A5)
   if(!CL.comm&&commLeft(CL.S)){ const r=(briefOf(CL.S)||{}).rec||{}; CL.comm=r.comm||"ind"; CL.pick=[]; }
@@ -16680,7 +16689,7 @@ function commStepHtml(){
       (left?'':' disabled')+'>'+COMM_LABEL[k]+(Object.keys(S.g.pl).some(id=>commSign(S,id,k))?'<b class="tsg">'+BUB+'</b>':'')+'<small>'+commFacHtml(S,k)+'</small></button>').join("")+'</div>';   // 2段目は施設のレベルだけ(→docs/14 §14.93)
   if(!left)return h+commChatHtml();   // 「個別指導は終了です」の言葉は出さない(→docs/46)   // 最後の1回の結果はここで見せる
   if(!U)return h;
-  h+=(CL.pick&&CL.pick.length?cmSayHtml(cmLine(S)):'')+commBoardHtml(all,CL.pick,U.info);   // 中段のタグは出さない(→docs/14 §14.226)   // 段の初めの言葉は秘書のブリーフィングへ(選手を選んだあとの案内だけ残す。→docs/46)
+  h+=commBoardHtml(all,CL.pick,U.info);   // 中段のタグは出さない(→docs/14 §14.226)   // 段の初めの言葉は秘書のブリーフィングへ(選手を選んだあとの案内だけ残す。→docs/46)
   h+=commChatHtml();
   return h;
 }

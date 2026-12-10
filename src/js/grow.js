@@ -580,18 +580,20 @@ function doLounge(S,a,b,choice){
   return { res, lines:out };
 }
 /**
- * ミーティングが一緒に効く「周り」の選手(→docs/08 §8.3: 仲のよい選手など)。合わせて near.max 人まで:
+ * ミーティングが一緒に効く「周り」の選手(→docs/08 §8.3: 仲のよい選手など)。監督への信頼で増減する(→docs/58 §58.11):
+ *   人数の上限は呼んだ選手の信頼の段(near.max)、聞くのは信頼の段が near.trust 以上の選手だけ
  *   ① 呼んだ選手と連携のある登録選手(太い順)
  *   ② 呼んだ選手が先発なら、SQUAD の盤面(S.layout の [h, x])で近い先発(距離 near.r 以内。距離は h と x/100 の直線)
  */
 function meetNear(S,id){
   fillLayout(S);                              // 先発の位置が無ければ陣形の枠で埋める(何度呼んでも同じ)
   const N=TUNING.grow.sp.near, on=S.sq.slice(0,11), me=S.layout[id];
-  const linked=S.sq.filter(x=>x!==id&&S.g.pl[x]&&linkOf(S,id,x).lv>0).sort((a,b)=>linkOf(S,id,b).lv-linkOf(S,id,a).lv);
-  const close=on.includes(id)&&me?on.filter(x=>x!==id&&S.layout[x]&&S.g.pl[x]&&!linked.includes(x))
+  const ok=x=>x!==id&&S.g.pl[x]&&trustLv(S.g.pl[x])>=N.trust;
+  const linked=S.sq.filter(x=>ok(x)&&linkOf(S,id,x).lv>0).sort((a,b)=>linkOf(S,id,b).lv-linkOf(S,id,a).lv);
+  const close=on.includes(id)&&me?on.filter(x=>ok(x)&&S.layout[x]&&!linked.includes(x))
     .map(x=>({ x, d:Math.hypot(S.layout[x][0]-me[0],(S.layout[x][1]-me[1])/100) }))
     .filter(o=>o.d<=N.r).sort((a,b)=>a.d-b.d).map(o=>o.x):[];
-  return linked.concat(close).slice(0,N.max);
+  return linked.concat(close).slice(0,N.max[trustLv(S.g.pl[id])]);
 }
 function meetInfo(S,id){
   const g=S.g.pl[id];
@@ -623,7 +625,6 @@ function doMeeting(S,id,choice){
     }
   }else{
     g.se+=P.meet*facK(S,"tact")*(tsetOf(S,"meetK")||1)*mtK(S,"meet")*playerTagK(S,id,"exp");
-    out.push(nameOf(CARDS[id])+" と戦術の話をした(特殊能力の経験 +"+P.meet+")");
   }
   g.bond+=2;
   checkSp(S,id,out);
@@ -639,13 +640,12 @@ function doMeeting(S,id,choice){
       if(res===0&&rn()<N.up&&q.mot>0&&q.mot<4){ q.mot++; up.push(x); }
       else if(res===2&&rn()<N.down&&q.mot>1){ q.mot--; down.push(x); }
     }
-    out.push("周りの "+near.map(x=>nameOf(CARDS[x])).join("・")+" も聞いていた(特殊能力の経験 +"+add+")");
-    if(up.length)out.push(up.map(x=>nameOf(CARDS[x])).join("・")+" も奮い立った(やる気が上がった)");
-    if(down.length)out.push(down.map(x=>nameOf(CARDS[x])).join("・")+" にも動揺が広がった(やる気が下がった)");
     if(res===2)secFollow(S,[[id,mot0]].concat(down.map(x=>[x,S.g.pl[x].mot+1])),[],out,"mt:"+id);
+    useComm(S,"meet");
+    return { res, lines:out, near, up, down };   // 聞いていた選手は、チャットでひと言ずつ話す(→docs/58 §58.11)
   }else if(res===2)secFollow(S,[[id,mot0]],[],out,"mt:"+id);
   useComm(S,"meet");
-  return { res, lines:out };
+  return { res, lines:out, near:[], up:[], down:[] };
 }
 /** 残りのコミュニケーションを使わずに試合へ */
 function skipComm(S){ if(S.g.step==="comm")S.g.step="ready"; }
