@@ -99,6 +99,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | 育成の伸び幅(レア度の倍率・途中加入の伸びしろ)を変える | `TUNING.grow.ind.myStarUp` / `rarK`、`TUNING.grow.join`、`grow.js` の `starGain` / `rarK` / `awakeGain` / `joinTags` / `newcomerCheck` → `clubtest.js` の「育成の効き」。成長グラフの能力の上乗せは `TUNING.grow.graph.statK` / `statGold` と `engine.js` の `graphStatBonus`(相手にも同じ規則)。正本は docs/55 |
 | 殿堂・率いたクラブを変える | 判定は `term.js` の `hofJudge` と `TUNING.hof`、式は `scenes.js` の `sceneHof`、画面は `clubui.js` の `hofHtml` / `careerHtml`、新聞は `paper.js` の話題 `hof` → `clubtest.js` の「殿堂」。正本は docs/56 |
 | 出来事の続き(連鎖)を変える・足す | `data.js` の `TAG_EVENTS`(選択肢の `next`、続きは `chain:true`)と `TUNING.evChain`、仕組みは `grow.js` の `tagEventRoll` / `answerTagEvent` → `clubtest.js` の「出来事の続き」。正本は docs/57 |
+| 歴代の自分(PAST SELVES)・秘書の振り返りを変える | 残すのは `term.js` の `pastSelf`(`endTerm` で `S.career[].rv`)、挑むのは `rivals.js` の `pastSelves` / `pastResult` と `clubui.js` の `rvHtml` / `rvMatchEnd`、振り返りは `grow.js` の `secRecall` / `secMilestone` と `SEC_LINES` の `recall*` / `milestone`、節目は `TUNING.sec.milestone` → `clubtest.js` の「歴代の自分・秘書が覚えている」。正本は docs/59 |
 | チュートリアル(秘書の案内・練習試合)を変える | 場面と話すことは `tutorial.js` の `TUT_CLUB` / `TUT_MATCH`、出す判定は `tutCheck`、練習試合は `tutMatchStart` / `tutMatchEnd`、見たかどうかは `S.tut`。正本は docs/36 |
 | 設定・データの画面を変える | `src/js/settings.js`(実名パックの読み込み・セーブの書き出しと読み込み) |
 | 実名で遊ぶ(手元だけ) | `python build.py --real` → `index.local.html`(Git管理外。**公開しない**) |

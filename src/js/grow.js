@@ -999,7 +999,7 @@ Object.assign(SEC_LINES.s0,{
   cmTalkHurt:"{n} がケガをしています。手当てしてあげてください。",
   tiredMany:"選手の多くが疲れを訴えています。今日は休憩か、軽めの練習がよさそうです。",
   chProp:"{n} が自分の育て方を相談してきました。選んだ道が、その選手の特性になります。",
-  chLink:"{a} と {b}、いまは「{l}」です。", chNear:"周りで {n} も聞いています。", nearMany:"皆さんの気持ちが、ひとつになってきましたね。", nearCare:"皆さん、気にかけてくれていますね。",
+  chLink:"{a} と {b}、いまは「{l}」です。", chNear:"周りで {n} も聞いています。", nearMany:"皆さんの気持ちが、ひとつになってきましたね。", nearCare:"皆さん、気にかけてくれていますね。", recallPrev:"前の任期は{c}で{w}勝{d}分{l}敗。「{t}」と呼ばれましたね。今期もよろしくお願いします。", recallFirst:"最初の{c}のこと、ときどき思い出します。あそこから、ずいぶん遠くまで来ましたね。", recallTotal:"これまでに{n}試合。監督の歩みを、ずっと隣で見てきました。", milestone:"通算{n}試合です。一つひとつの試合が、ここまで積み重なりました。",
   chReady:"★突破の話を切り出してきました。性格は「{p}」です。", chMot:"いま {m} ・ 疲労 {f}%です。",
   scStyle:"{s}が得意なチームです。",
   scAdv:"{w}はこちらのほうが上ですので、{a}のがよいと思います。",
@@ -1026,7 +1026,7 @@ Object.assign(SEC_LINES.s1,{
   cmTalkHurt:"{n} がケガしてます！ 手当てしてあげてください！",
   tiredMany:"みんなヘトヘトだって言ってます！ 今日は休ませてあげませんか？",
   chProp:"{n} が育て方の相談に来ましたよ！ 選んだ道が特性になります！",
-  chLink:"{a} と {b}、いまは「{l}」ですよ！", chNear:"周りで {n} も聞き耳たててます！", nearMany:"わぁ、みんな乗ってきました！ いい雰囲気です！", nearCare:"みんな、心配してくれてますよ……！",
+  chLink:"{a} と {b}、いまは「{l}」ですよ！", chNear:"周りで {n} も聞き耳たててます！", nearMany:"わぁ、みんな乗ってきました！ いい雰囲気です！", nearCare:"みんな、心配してくれてますよ……！", recallPrev:"前の任期は{c}で{w}勝{d}分{l}敗！ 「{t}」ですよ、監督！ 今期もいきましょう！", recallFirst:"最初の{c}、覚えてます？ あのころの監督、ちょっと緊張してましたよね！", recallTotal:"監督、もう{n}試合ですよ！ ずーっと一緒です！", milestone:"やった！ 通算{n}試合です！ お祝いしなきゃ！",
   chReady:"★突破の話、切り出してきましたよ！ 性格は「{p}」です！", chMot:"いま {m} ・ 疲労 {f}% です！",
   scStyle:"{s}が得意なチームみたいです！",
   scAdv:"{w}はこっちが上です！ {a}作戦でいきましょう！",
@@ -1053,7 +1053,7 @@ Object.assign(SEC_LINES.s2,{
   cmTalkHurt:"{n} が負傷中。処置を推奨します。",
   tiredMany:"疲労を訴える選手が多数。休憩か軽めの練習を推奨します。",
   chProp:"{n} から育成方針の相談です。選択がそのまま特性になります。",
-  chLink:"{a} と {b}、現在「{l}」。", chNear:"{n} も周りで聞いています。", nearMany:"周囲が自発的に参加。チームの士気が上がっています。", nearCare:"周囲がフォローに回っています。立て直せます。",
+  chLink:"{a} と {b}、現在「{l}」。", chNear:"{n} も周りで聞いています。", nearMany:"周囲が自発的に参加。チームの士気が上がっています。", nearCare:"周囲がフォローに回っています。立て直せます。", recallPrev:"前任期は{c}、{w}勝{d}分{l}敗。称号は「{t}」。今期の記録を始めます。", recallFirst:"最初の{c}の記録を見返しました。……監督は、確実に変わっています。", recallTotal:"通算{n}試合。記録は、すべて残してあります。", milestone:"通算{n}試合に到達。……区切りの数字です。記録しておきます。",
   chReady:"★突破の話を切り出してきました。性格は「{p}」。", chMot:"状態は {m}、疲労 {f}%。",
   scStyle:"{s}を得意とするチームです。",
   scAdv:"{w}はこちらが上回っています。{a}のが合理的です。",
@@ -1080,7 +1080,7 @@ Object.assign(SEC_LINES.s3,{
   cmTalkHurt:"{n} がケガをしてるの。手当てしてあげて。",
   tiredMany:"みんな疲れたって言ってるわ。今日はゆっくりさせてあげて。",
   chProp:"{n} が育て方の相談に来たわ。選んだ道が、あの子の特性になるのよ。",
-  chLink:"{a} と {b}、いまは「{l}」ね。", chNear:"周りで {n} も聞いているわ。", nearMany:"あらあら、みんな集まってきたわね。いい空気よ。", nearCare:"みんな優しいわね。大丈夫よ。",
+  chLink:"{a} と {b}、いまは「{l}」ね。", chNear:"周りで {n} も聞いているわ。", nearMany:"あらあら、みんな集まってきたわね。いい空気よ。", nearCare:"みんな優しいわね。大丈夫よ。", recallPrev:"前の任期は{c}で{w}勝{d}分{l}敗。「{t}」だなんて、立派になったわね。", recallFirst:"最初の{c}のころ、覚えてる？ あのころのあなた、初々しかったわよ。", recallTotal:"もう{n}試合なのね。ずいぶん一緒に歩いてきたわ。", milestone:"通算{n}試合ね。おめでとう。ちゃんと見てたわよ。",
   chReady:"★突破の話を切り出してきたわ。性格は「{p}」よ。", chMot:"いま {m} ・ 疲労 {f}% ね。",
   scStyle:"{s}が得意なチームみたいね。",
   scAdv:"{w}はこちらのほうが上よ。{a}のがいいと思うわ。",
@@ -1687,6 +1687,22 @@ const SEC_REP_HINT={
       "監督とよくお話しするから、相手のことも見えてくるのよ。レポート、自信あるわ。",
       "次の相手のこと、ぜんぶ調べておいたわ。監督のためだもの、当然よ。"]
 };
+/** 秘書が覚えている(→docs/59 §59.6): 任期2以降の幕開けに振り返る。前の任期 / 最初のクラブ(任期3以降・いまと違う) / 通算の試合。どれを話すかは任期ごと */
+function secRecall(S){
+  const C=S.career||[]; if(!C.length||S.played!==0)return null;
+  const p=C[C.length-1], f=C[0], n=C.reduce((a,c)=>a+(c.w||0)+(c.d||0)+(c.l||0),0), opts=[];
+  if(p.club)opts.push(["recallPrev",{ c:p.club.name, w:p.w, d:p.d, l:p.l, t:(titleOf(p.title)||{}).name||"" }]);
+  if(C.length>=2&&f.club&&S.club&&f.club.name!==S.club.name)opts.push(["recallFirst",{ c:f.club.name }]);
+  if(n>0)opts.push(["recallTotal",{ n }]);
+  if(!opts.length)return null;
+  const o=opts[hashStr("rc:"+S.term)%opts.length]; return secSay(S,o[0],o[1]);
+}
+/** 通算の試合が節目(TUNING.sec.milestone)に届いた試合のあと、次の試合まで */
+function secMilestone(S){
+  if(!S.played)return null;
+  const n=(S.career||[]).reduce((a,c)=>a+(c.w||0)+(c.d||0)+(c.l||0),0)+S.played;
+  return (TUNING.sec.milestone||[]).includes(n)?secSay(S,"milestone",{ n }):null;
+}
 /** 殿堂のほのめかし(→docs/56 §56.6)。近い選手がいる試合で、試合ごとの乱数。同じ選手は任期に1度 */
 function secHofHint(S){
   if(!S.sec||!S.sec.chosen||S.termOver||!S.played||typeof hofNear!=="function")return null;

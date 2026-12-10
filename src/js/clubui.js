@@ -78,8 +78,14 @@ function rvHtml(){
     h+='<div class="rv-opp">'+embSvg("rv",R.name,52,{ color:R.color, design:R.emblem, text:R.short })+
       '<div class="rv-o"><b>'+embEsc(R.name)+'</b><small>'+(R.mgr?embEsc(R.mgr)+' 監督':'')+(tt?' ・ '+tt.name:'')+'</small>'+
       '<p><span class="rv-ovr">OVR <i>'+rvOvr(R).toFixed(1)+'</i></span>'+(kp?'<span class="rv-kp">KP '+nameOf(kp)+'</span>':'')+'</p>'+
-      (x?'<p class="rv-rec">'+x.w+'勝 '+x.d+'分 '+x.l+'敗</p>':'')+'</div></div>'+
+      (R.past?(()=>{ const y=(Z.past||{})[R.past]; return y?'<p class="rv-rec">'+y.w+'勝 '+y.d+'分 '+y.l+'敗</p>':''; })():x?'<p class="rv-rec">'+x.w+'勝 '+x.d+'分 '+x.l+'敗</p>':'')+'</div></div>'+
       '<div class="rv-go"><button class="btn btn-sub" data-act="rvx">やめる</button><button class="btn btn-main" data-act="rvgo">KICK OFF</button></div>'; }
+  // 歴代の自分(→docs/59 §59.5)
+  const PS=pastSelves(S);
+  if(PS.length)h+='<p class="rv-k">PAST SELVES</p><div class="rv-past">'+PS.map(p=>{ const t=p.c.title&&titleOf(p.c.title), r=p.rec;
+    return '<button class="rv-ps'+(r&&r.beat?' beat':'')+(R&&R.past===p.term?' on':'')+'" data-act="rvpast" data-i="'+p.term+'"><i style="background:'+p.R.color+'"></i>'+
+      '<b>TERM '+p.term+'</b><span>'+embEsc(p.c.rv.name)+'<small>'+p.c.w+'勝'+p.c.d+'分'+p.c.l+'敗'+(t?' ・ '+t.name:'')+'</small></span>'+
+      '<em>'+(r?r.w+'-'+r.d+'-'+r.l:'')+(r&&r.beat?'<u>超えた</u>':'')+'</em></button>'; }).join("")+'</div>';
   const L=Object.values(Z.rec).sort((a,b)=>String(b.last||"").localeCompare(String(a.last||""))).slice(0,8);
   if(L.length)h+='<table class="tbl rv-tbl">'+L.map(x=>'<tr><td><i style="background:'+x.color+'"></i>'+embEsc(x.name)+'</td><td>'+x.w+'-'+x.d+'-'+x.l+'</td></tr>').join("")+'</table>';
   return h+'</section>';
@@ -169,6 +175,9 @@ function rvMatchStart(){
 /** 試合が終わった(main.js の FULL TIME から)。戦績を残し、勝てば1日1回フラグメント */
 function rvMatchEnd(M){
   const S=CL.S, R=CL.rvNow; CL.rvNow=null; if(!R){ showClub(); return; }
+  if(R.past){ const r=pastResult(S,R.past,M.home.score,M.away.score,M.pso); persist(S); CL.rvIn=null;   // 歴代の自分(→docs/59 §59.5)
+    CL.tab="mgr"; CL.flow=null; CL.rvTo=true; showClub();
+    setTimeout(()=>infoBar([r.first?"🏆 TERM "+R.past+" の自分を超えた":r.win?"TERM "+R.past+" の自分に勝利":r.lose?"TERM "+R.past+" の自分に敗戦":"TERM "+R.past+" の自分と引き分け"]),300); return; }
   const r=rvResult(S,R,M.home.score,M.away.score,M.pso,rvToday()); persist(S);
   CL.tab="mgr"; CL.flow=null; CL.rvTo=true; showClub();
   setTimeout(()=>infoBar([(r.win?"🏆 RIVALS で "+R.name+" に勝利":r.lose?"RIVALS で "+R.name+" に敗戦":"RIVALS で "+R.name+" と引き分け")]
@@ -1400,6 +1409,7 @@ function secLine(S){
   // ケガをした先発がいれば、入れ替えかケアを勧める(→docs/08 §8.8)
   const hurt=S.sq.slice(0,11).filter(id=>g.pl[id]&&g.pl[id].mot===0);
   if(hurt.length&&g.step!=="ready")return secSay(S,"hurt",{ n:hurt.map(cname).join("・") });
+  const ms=secMilestone(S); if(ms)return ms;   // 通算の試合の節目(→docs/59 §59.6)
   const hh=secHofHint(S); if(hh)return hh;     // 殿堂入りが近い選手(→docs/56 §56.6)
   const rh=secRepHint(S); if(rh)return rh;      // ごくまれに、視察レポートの出来(親密度)をほのめかす(→docs/14 §14.170)
   if(fx.kind==="friendly"&&omen)return secSay(S,"omen");
@@ -1408,7 +1418,7 @@ function secLine(S){
   if(teamFatigue(S)>=TUNING.grow.int.tiredSign)return secSay(S,"tired");
   if(sign)return secSay(S,"sign",{ n:sign });
   if(fx.ko&&/決勝/.test(fx.label))return secSay(S,"final",{ c:COMPS[fx.comp].name });
-  if(S.played===0)return secSay(S,"welcome");
+  if(S.played===0)return secRecall(S)||secSay(S,"welcome");   // 任期2以降の幕開けは、秘書が振り返る(→docs/59 §59.6)
   return secSay(S,"next");
 }
 /** 次の試合の煽り(同じ試合なら毎回同じ文) */
@@ -2850,6 +2860,7 @@ function onClubClick(e){
   else if(act==="rvload"){ const R=rvDecode((CL.draft&&CL.draft.rvcode)||""); CL.rvIn=R.err?null:R; CL.rvErr=R.err||null; showClub(true); }
   else if(act==="rvx"){ CL.rvIn=null; CL.rvErr=null; if(CL.draft)CL.draft.rvcode=""; showClub(true); }
   else if(act==="rvgo"){ rvMatchStart(); }
+  else if(act==="rvpast"){ const p=pastSelves(S).find(x=>x.term===+b.dataset.i); if(p){ CL.rvIn=p.R; CL.rvErr=null; } showClub(true); }   // 歴代の自分(→docs/59 §59.5)
   else if(act==="fragx"){ const key=fragExchange(S,b.dataset.id); if(key){ save(); infoBar(["🧩 フラグメント「"+FRAG_NAME[key.slice(0,key.indexOf(":"))]+" "+fragLabel(key)+"」を手に入れた"]); } showClub(true); }   // →docs/48
   else if(act==="fragall"){ const L=fragExchangeAll(S); if(L.length){ save(); const c={}; L.forEach(k=>c[k]=(c[k]||0)+1);
       infoBar(["🧩 フラグメントを "+L.length+"個 手に入れた"].concat(Object.keys(c).slice(0,4).map(k=>FRAG_NAME[k.slice(0,k.indexOf(":"))]+" "+fragLabel(k)+(c[k]>1?" ×"+c[k]:"")))); } showClub(true); }

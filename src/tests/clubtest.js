@@ -1451,5 +1451,21 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   T.g.tev={ k:"c_youth", id:null }; const o2=E.answerTagEvent(T,0);
   check("下部組織に迎え入れると、ルーキーカード",Object.keys(T.coll).length===c0+1||/ルーキーカード/.test(o2.join("")),o2.join(" / "));
 }
+{ // 歴代の自分・秘書が覚えている(→docs/59)
+  console.log("\n■ 歴代の自分・秘書が覚えている");
+  const S=E.newCareer(5901), W=E.worldOf(S); S.club=E.defaultClub(); S.played=30; S.g.pl[S.sq[0]].is=4;
+  E.endTerm(S); const c=S.career[S.career.length-1];
+  check("任期の終わりのチームを歴代の記録に残す(先発11人以上・★も)",!!c.rv&&c.rv.pl.length>=11&&c.rv.pl.some(p=>p.is===4)&&!c.rv.code);
+  const P=E.pastSelves(S); check("PAST SELVES に任期ごとに出る",P.length===1&&P[0].term===c.term&&/^TERM /.test(P[0].R.name)&&P[0].R.past===c.term);
+  const r1=E.pastResult(S,c.term,1,0,null), r2=E.pastResult(S,c.term,2,0,null), r3=E.pastResult(S,c.term,0,1,null);
+  check("初めて勝った任期に「超えた」印(2度目からは印だけ残る)",r1.first&&!r2.first&&r3.lose&&S.rv.past[c.term].beat&&S.rv.past[c.term].w===2&&S.rv.past[c.term].l===1);
+  check("RIVALS の相手の一覧には混ぜない",Object.keys(S.rv.rec).length===0);
+  const T=E.newCareer(5902); E.worldOf(T); T.club=E.defaultClub(); T.sec.chosen=true; T.played=0;
+  check("任期1では振り返らない",E.secRecall(T)===null);
+  T.career=[{ term:1, title:E.TITLES[0].id, w:30, d:10, l:20, club:{ name:"テスト・ユナイテッド" } }];
+  const say=E.secRecall(T); check("任期2の幕開けに、前の任期・通算の試合を振り返る",typeof say==="string"&&say.length>0&&!/\{/.test(say),say);
+  T.played=1; check("試合が始まったら振り返らない",E.secRecall(T)===null);
+  T.played=40; const ms=E.secMilestone(T); T.played=41; check("通算100試合の節目にひと言",typeof ms==="string"&&/100/.test(ms)&&E.secMilestone(T)===null,ms);
+}
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);

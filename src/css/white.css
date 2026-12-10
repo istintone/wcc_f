@@ -1313,6 +1313,17 @@ body.th-wl #club .rv-o p{margin:4px 0 0;display:flex;gap:10px;align-items:baseli
 body.th-wl #club .rv-ovr{font-family:var(--f-num);font-weight:800;font-size:var(--fs-xs);letter-spacing:.08em;color:var(--w-mute)} body.th-wl #club .rv-ovr i{font-style:italic;font-size:var(--fs-l);color:var(--w-red)}
 body.th-wl #club .rv-rec{font-family:var(--f-num);font-weight:700}
 body.th-wl #club .rv-go{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:8px}
+/* 歴代の自分(→docs/59 §59.5) */
+body.th-wl #club .rv-k{margin:14px 0 4px;font-family:var(--f-num);font-weight:800;letter-spacing:.14em;font-size:var(--fs-s,12px);color:var(--w-red)}
+body.th-wl #club .rv-past{display:grid;gap:4px}
+body.th-wl #club .rv-ps{display:grid;grid-template-columns:6px 54px 1fr auto;align-items:center;gap:8px;width:100%;padding:7px 10px 7px 0;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2);text-align:left;color:var(--w-ink);cursor:pointer;font:inherit}
+body.th-wl #club .rv-ps i{align-self:stretch;margin:-7px 0}
+body.th-wl #club .rv-ps b{font-family:var(--f-num);font-weight:800;font-size:var(--fs-s,12px);letter-spacing:.06em}
+body.th-wl #club .rv-ps span{min-width:0;font-weight:700;font-size:var(--fs-m,13px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.th-wl #club .rv-ps small{display:block;font-weight:500;font-size:var(--fs-xs,10.5px);color:var(--w-mute)}
+body.th-wl #club .rv-ps em{font-style:normal;font-family:var(--f-num);font-weight:700;font-size:var(--fs-s,12px);text-align:right}
+body.th-wl #club .rv-ps u{display:block;text-decoration:none;font-family:inherit;font-size:10px;font-weight:800;color:#fff;background:var(--w-gold2);padding:1px 6px;margin-top:2px}
+body.th-wl #club .rv-ps.on{box-shadow:inset 0 0 0 2px var(--w-red)}
 body.th-wl #club .rv-tbl{margin-top:10px;width:100%}
 body.th-wl #club .rv-tbl td:last-child{text-align:right;font-family:var(--f-num);font-weight:700}
 body.th-wl #club .rv-tbl i{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:1px}

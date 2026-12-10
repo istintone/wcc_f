@@ -106,3 +106,18 @@ function rvResult(S,R,hg,ag,pso,day){
     frag=fragGrant(S,p.id,rng); }
   return { win, lose, frag };
 }
+
+/* ---- 歴代の自分(→docs/59 §59.5)。任期の終わりに残したチームに挑む。フラグメントは出ず、初めて勝った任期に「超えた」印 ---- */
+/** 挑める歴代 [{ term, R, rec }] */
+function pastSelves(S){
+  const P=rvOf(S).past||{};
+  return (S.career||[]).filter(c=>c.rv&&c.rv.pl&&c.rv.pl.length>=11).map(c=>({ term:c.term, c, R:Object.assign({},c.rv,{ name:"TERM "+c.term+" "+c.rv.name, past:c.term }), rec:P[c.term]||null }));
+}
+/** 歴代の自分との結果を残す */
+function pastResult(S,term,hg,ag,pso){
+  const Z=rvOf(S), P=Z.past||(Z.past={}), x=P[term]||(P[term]={ w:0, d:0, l:0, beat:false });
+  const win=hg>ag||(hg===ag&&pso&&pso[0]>pso[1]), lose=hg<ag||(hg===ag&&pso&&pso[0]<pso[1]);
+  if(win)x.w++; else if(lose)x.l++; else x.d++;
+  const first=win&&!x.beat; if(win)x.beat=true;
+  return { win, lose, first };
+}

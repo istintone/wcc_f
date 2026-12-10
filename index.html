@@ -5764,6 +5764,17 @@ body.th-wl #club .rv-o p{margin:4px 0 0;display:flex;gap:10px;align-items:baseli
 body.th-wl #club .rv-ovr{font-family:var(--f-num);font-weight:800;font-size:var(--fs-xs);letter-spacing:.08em;color:var(--w-mute)} body.th-wl #club .rv-ovr i{font-style:italic;font-size:var(--fs-l);color:var(--w-red)}
 body.th-wl #club .rv-rec{font-family:var(--f-num);font-weight:700}
 body.th-wl #club .rv-go{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:8px}
+/* 歴代の自分(→docs/59 §59.5) */
+body.th-wl #club .rv-k{margin:14px 0 4px;font-family:var(--f-num);font-weight:800;letter-spacing:.14em;font-size:var(--fs-s,12px);color:var(--w-red)}
+body.th-wl #club .rv-past{display:grid;gap:4px}
+body.th-wl #club .rv-ps{display:grid;grid-template-columns:6px 54px 1fr auto;align-items:center;gap:8px;width:100%;padding:7px 10px 7px 0;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2);text-align:left;color:var(--w-ink);cursor:pointer;font:inherit}
+body.th-wl #club .rv-ps i{align-self:stretch;margin:-7px 0}
+body.th-wl #club .rv-ps b{font-family:var(--f-num);font-weight:800;font-size:var(--fs-s,12px);letter-spacing:.06em}
+body.th-wl #club .rv-ps span{min-width:0;font-weight:700;font-size:var(--fs-m,13px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.th-wl #club .rv-ps small{display:block;font-weight:500;font-size:var(--fs-xs,10.5px);color:var(--w-mute)}
+body.th-wl #club .rv-ps em{font-style:normal;font-family:var(--f-num);font-weight:700;font-size:var(--fs-s,12px);text-align:right}
+body.th-wl #club .rv-ps u{display:block;text-decoration:none;font-family:inherit;font-size:10px;font-weight:800;color:#fff;background:var(--w-gold2);padding:1px 6px;margin-top:2px}
+body.th-wl #club .rv-ps.on{box-shadow:inset 0 0 0 2px var(--w-red)}
 body.th-wl #club .rv-tbl{margin-top:10px;width:100%}
 body.th-wl #club .rv-tbl td:last-child{text-align:right;font-family:var(--f-num);font-weight:700}
 body.th-wl #club .rv-tbl i{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:1px}
@@ -6319,6 +6330,7 @@ const TUNING={
   // 秘書(→docs/08 §8.7)。lv … 親密度の段の境目(他人行儀 → 打ち解けた → 信頼 → 右腕 → 相棒 → 最良のパートナー。右腕から上は 2026-12-09。→docs/53 §53.3)/ follow … 段ごとのフォローの率
   //   match … 試合のたびの親密度 / title … 大会の優勝1つの親密度 / eventP … 試合のあとに監督室の会話が起きる率
   sec:{ lv:[5,20,45,150,300], follow:[0.15,0.25,0.35,0.5,0.55,0.6], match:1, title:3, eventP:0.15,
+    milestone:[100,250,500,1000],   // 通算の試合の節目で秘書がひと言(→docs/59 §59.6)
     // 視察レポートで読める量(親密度の段 0〜3。→docs/14 §14.167)。notes … 所見の数 / key … 要注意人物(kp・atk 攻めの柱・dfn 守りの柱・sub スーパーサブ)
     repHint:0.12,   // HOME で秘書が視察レポートの出来(親密度)をほのめかす率(試合ごと。→docs/14 §14.170)
     rep:{ notes:[1,3,5,99,99,99], key:[["kp"],["kp","atk"],["kp","atk","dfn"],["kp","atk","dfn","sub"],["kp","atk","dfn","sub"],["kp","atk","dfn","sub"]] } },
@@ -12032,7 +12044,7 @@ Object.assign(SEC_LINES.s0,{
   cmTalkHurt:"{n} がケガをしています。手当てしてあげてください。",
   tiredMany:"選手の多くが疲れを訴えています。今日は休憩か、軽めの練習がよさそうです。",
   chProp:"{n} が自分の育て方を相談してきました。選んだ道が、その選手の特性になります。",
-  chLink:"{a} と {b}、いまは「{l}」です。", chNear:"周りで {n} も聞いています。", nearMany:"皆さんの気持ちが、ひとつになってきましたね。", nearCare:"皆さん、気にかけてくれていますね。",
+  chLink:"{a} と {b}、いまは「{l}」です。", chNear:"周りで {n} も聞いています。", nearMany:"皆さんの気持ちが、ひとつになってきましたね。", nearCare:"皆さん、気にかけてくれていますね。", recallPrev:"前の任期は{c}で{w}勝{d}分{l}敗。「{t}」と呼ばれましたね。今期もよろしくお願いします。", recallFirst:"最初の{c}のこと、ときどき思い出します。あそこから、ずいぶん遠くまで来ましたね。", recallTotal:"これまでに{n}試合。監督の歩みを、ずっと隣で見てきました。", milestone:"通算{n}試合です。一つひとつの試合が、ここまで積み重なりました。",
   chReady:"★突破の話を切り出してきました。性格は「{p}」です。", chMot:"いま {m} ・ 疲労 {f}%です。",
   scStyle:"{s}が得意なチームです。",
   scAdv:"{w}はこちらのほうが上ですので、{a}のがよいと思います。",
@@ -12059,7 +12071,7 @@ Object.assign(SEC_LINES.s1,{
   cmTalkHurt:"{n} がケガしてます！ 手当てしてあげてください！",
   tiredMany:"みんなヘトヘトだって言ってます！ 今日は休ませてあげませんか？",
   chProp:"{n} が育て方の相談に来ましたよ！ 選んだ道が特性になります！",
-  chLink:"{a} と {b}、いまは「{l}」ですよ！", chNear:"周りで {n} も聞き耳たててます！", nearMany:"わぁ、みんな乗ってきました！ いい雰囲気です！", nearCare:"みんな、心配してくれてますよ……！",
+  chLink:"{a} と {b}、いまは「{l}」ですよ！", chNear:"周りで {n} も聞き耳たててます！", nearMany:"わぁ、みんな乗ってきました！ いい雰囲気です！", nearCare:"みんな、心配してくれてますよ……！", recallPrev:"前の任期は{c}で{w}勝{d}分{l}敗！ 「{t}」ですよ、監督！ 今期もいきましょう！", recallFirst:"最初の{c}、覚えてます？ あのころの監督、ちょっと緊張してましたよね！", recallTotal:"監督、もう{n}試合ですよ！ ずーっと一緒です！", milestone:"やった！ 通算{n}試合です！ お祝いしなきゃ！",
   chReady:"★突破の話、切り出してきましたよ！ 性格は「{p}」です！", chMot:"いま {m} ・ 疲労 {f}% です！",
   scStyle:"{s}が得意なチームみたいです！",
   scAdv:"{w}はこっちが上です！ {a}作戦でいきましょう！",
@@ -12086,7 +12098,7 @@ Object.assign(SEC_LINES.s2,{
   cmTalkHurt:"{n} が負傷中。処置を推奨します。",
   tiredMany:"疲労を訴える選手が多数。休憩か軽めの練習を推奨します。",
   chProp:"{n} から育成方針の相談です。選択がそのまま特性になります。",
-  chLink:"{a} と {b}、現在「{l}」。", chNear:"{n} も周りで聞いています。", nearMany:"周囲が自発的に参加。チームの士気が上がっています。", nearCare:"周囲がフォローに回っています。立て直せます。",
+  chLink:"{a} と {b}、現在「{l}」。", chNear:"{n} も周りで聞いています。", nearMany:"周囲が自発的に参加。チームの士気が上がっています。", nearCare:"周囲がフォローに回っています。立て直せます。", recallPrev:"前任期は{c}、{w}勝{d}分{l}敗。称号は「{t}」。今期の記録を始めます。", recallFirst:"最初の{c}の記録を見返しました。……監督は、確実に変わっています。", recallTotal:"通算{n}試合。記録は、すべて残してあります。", milestone:"通算{n}試合に到達。……区切りの数字です。記録しておきます。",
   chReady:"★突破の話を切り出してきました。性格は「{p}」。", chMot:"状態は {m}、疲労 {f}%。",
   scStyle:"{s}を得意とするチームです。",
   scAdv:"{w}はこちらが上回っています。{a}のが合理的です。",
@@ -12113,7 +12125,7 @@ Object.assign(SEC_LINES.s3,{
   cmTalkHurt:"{n} がケガをしてるの。手当てしてあげて。",
   tiredMany:"みんな疲れたって言ってるわ。今日はゆっくりさせてあげて。",
   chProp:"{n} が育て方の相談に来たわ。選んだ道が、あの子の特性になるのよ。",
-  chLink:"{a} と {b}、いまは「{l}」ね。", chNear:"周りで {n} も聞いているわ。", nearMany:"あらあら、みんな集まってきたわね。いい空気よ。", nearCare:"みんな優しいわね。大丈夫よ。",
+  chLink:"{a} と {b}、いまは「{l}」ね。", chNear:"周りで {n} も聞いているわ。", nearMany:"あらあら、みんな集まってきたわね。いい空気よ。", nearCare:"みんな優しいわね。大丈夫よ。", recallPrev:"前の任期は{c}で{w}勝{d}分{l}敗。「{t}」だなんて、立派になったわね。", recallFirst:"最初の{c}のころ、覚えてる？ あのころのあなた、初々しかったわよ。", recallTotal:"もう{n}試合なのね。ずいぶん一緒に歩いてきたわ。", milestone:"通算{n}試合ね。おめでとう。ちゃんと見てたわよ。",
   chReady:"★突破の話を切り出してきたわ。性格は「{p}」よ。", chMot:"いま {m} ・ 疲労 {f}% ね。",
   scStyle:"{s}が得意なチームみたいね。",
   scAdv:"{w}はこちらのほうが上よ。{a}のがいいと思うわ。",
@@ -12720,6 +12732,22 @@ const SEC_REP_HINT={
       "監督とよくお話しするから、相手のことも見えてくるのよ。レポート、自信あるわ。",
       "次の相手のこと、ぜんぶ調べておいたわ。監督のためだもの、当然よ。"]
 };
+/** 秘書が覚えている(→docs/59 §59.6): 任期2以降の幕開けに振り返る。前の任期 / 最初のクラブ(任期3以降・いまと違う) / 通算の試合。どれを話すかは任期ごと */
+function secRecall(S){
+  const C=S.career||[]; if(!C.length||S.played!==0)return null;
+  const p=C[C.length-1], f=C[0], n=C.reduce((a,c)=>a+(c.w||0)+(c.d||0)+(c.l||0),0), opts=[];
+  if(p.club)opts.push(["recallPrev",{ c:p.club.name, w:p.w, d:p.d, l:p.l, t:(titleOf(p.title)||{}).name||"" }]);
+  if(C.length>=2&&f.club&&S.club&&f.club.name!==S.club.name)opts.push(["recallFirst",{ c:f.club.name }]);
+  if(n>0)opts.push(["recallTotal",{ n }]);
+  if(!opts.length)return null;
+  const o=opts[hashStr("rc:"+S.term)%opts.length]; return secSay(S,o[0],o[1]);
+}
+/** 通算の試合が節目(TUNING.sec.milestone)に届いた試合のあと、次の試合まで */
+function secMilestone(S){
+  if(!S.played)return null;
+  const n=(S.career||[]).reduce((a,c)=>a+(c.w||0)+(c.d||0)+(c.l||0),0)+S.played;
+  return (TUNING.sec.milestone||[]).includes(n)?secSay(S,"milestone",{ n }):null;
+}
 /** 殿堂のほのめかし(→docs/56 §56.6)。近い選手がいる試合で、試合ごとの乱数。同じ選手は任期に1度 */
 function secHofHint(S){
   if(!S.sec||!S.sec.chosen||S.termOver||!S.played||typeof hofNear!=="function")return null;
@@ -13207,6 +13235,11 @@ function hofNear(S){
     const r=(S.car||{})[id]||{}, hon=((S.honors||{})[id]||[]).length, g=S.g.pl[id]||{};
     return hon>=C.hon||(r.ap||0)>=C.ap-C.near||((F[id]||0)>=C.follow-1&&(g.bond||0)>=bm); })||null;
 }
+/** 歴代の自分(→docs/59 §59.5): 任期の終わりのチームを RIVALS の形で残す。コードではなく読み直した中身(カードの一覧が増えても読める) */
+function pastSelf(S){
+  if(typeof rvEncode!=="function")return null;
+  try{ const R=rvDecode(rvEncode(S)); if(R.err)return null; delete R.code; return R; }catch(e){ return null; }
+}
 /** 任期が終わった瞬間に呼ぶ。結果を S.tend に置き、歴代に積む */
 function endTerm(S){
   if(typeof awTermEnd==="function")awTermEnd(S);   // 任期の賞(→docs/37)。授賞式は任期の終わりの画面の前に
@@ -13229,7 +13262,7 @@ function endTerm(S){
     misK:exp?(exp.ok?misUp(pay0):-misDn(pay0)):0 };
   // 率いたクラブ(→docs/56 A)。クラブの名前・略称・色・エンブレムと Div を残す
   const cl=S.club?{ name:S.club.name, short:S.club.short, color:S.club.color, emblem:S.club.emblem, grade:S.grade||1 }:null;
-  S.career.push({ term:S.term, title:title.id, w:x.w, d:x.d, l:x.l, titles:x.titles, salary, money:Math.round(x.money), club:cl });
+  S.career.push({ term:S.term, title:title.id, w:x.w, d:x.d, l:x.l, titles:x.titles, salary, money:Math.round(x.money), club:cl, rv:pastSelf(S) });
   S.tend.hof=hofJudge(S);   // money … その任期に稼いだ資金(最高額を競う)
   return S.tend;
 }
@@ -13990,6 +14023,21 @@ function rvResult(S,R,hg,ag,pso,day){
     const rng=mulberry32((S.seed^hashStr("rv:"+day+":"+k))>>>0), p=R.pl[Math.floor(rng()*R.pl.length)];
     frag=fragGrant(S,p.id,rng); }
   return { win, lose, frag };
+}
+
+/* ---- 歴代の自分(→docs/59 §59.5)。任期の終わりに残したチームに挑む。フラグメントは出ず、初めて勝った任期に「超えた」印 ---- */
+/** 挑める歴代 [{ term, R, rec }] */
+function pastSelves(S){
+  const P=rvOf(S).past||{};
+  return (S.career||[]).filter(c=>c.rv&&c.rv.pl&&c.rv.pl.length>=11).map(c=>({ term:c.term, c, R:Object.assign({},c.rv,{ name:"TERM "+c.term+" "+c.rv.name, past:c.term }), rec:P[c.term]||null }));
+}
+/** 歴代の自分との結果を残す */
+function pastResult(S,term,hg,ag,pso){
+  const Z=rvOf(S), P=Z.past||(Z.past={}), x=P[term]||(P[term]={ w:0, d:0, l:0, beat:false });
+  const win=hg>ag||(hg===ag&&pso&&pso[0]>pso[1]), lose=hg<ag||(hg===ag&&pso&&pso[0]<pso[1]);
+  if(win)x.w++; else if(lose)x.l++; else x.d++;
+  const first=win&&!x.beat; if(win)x.beat=true;
+  return { win, lose, first };
 }
 
 // ================= 紋章の意匠(pftb docs/10 §3.54b)=================
@@ -16254,8 +16302,14 @@ function rvHtml(){
     h+='<div class="rv-opp">'+embSvg("rv",R.name,52,{ color:R.color, design:R.emblem, text:R.short })+
       '<div class="rv-o"><b>'+embEsc(R.name)+'</b><small>'+(R.mgr?embEsc(R.mgr)+' 監督':'')+(tt?' ・ '+tt.name:'')+'</small>'+
       '<p><span class="rv-ovr">OVR <i>'+rvOvr(R).toFixed(1)+'</i></span>'+(kp?'<span class="rv-kp">KP '+nameOf(kp)+'</span>':'')+'</p>'+
-      (x?'<p class="rv-rec">'+x.w+'勝 '+x.d+'分 '+x.l+'敗</p>':'')+'</div></div>'+
+      (R.past?(()=>{ const y=(Z.past||{})[R.past]; return y?'<p class="rv-rec">'+y.w+'勝 '+y.d+'分 '+y.l+'敗</p>':''; })():x?'<p class="rv-rec">'+x.w+'勝 '+x.d+'分 '+x.l+'敗</p>':'')+'</div></div>'+
       '<div class="rv-go"><button class="btn btn-sub" data-act="rvx">やめる</button><button class="btn btn-main" data-act="rvgo">KICK OFF</button></div>'; }
+  // 歴代の自分(→docs/59 §59.5)
+  const PS=pastSelves(S);
+  if(PS.length)h+='<p class="rv-k">PAST SELVES</p><div class="rv-past">'+PS.map(p=>{ const t=p.c.title&&titleOf(p.c.title), r=p.rec;
+    return '<button class="rv-ps'+(r&&r.beat?' beat':'')+(R&&R.past===p.term?' on':'')+'" data-act="rvpast" data-i="'+p.term+'"><i style="background:'+p.R.color+'"></i>'+
+      '<b>TERM '+p.term+'</b><span>'+embEsc(p.c.rv.name)+'<small>'+p.c.w+'勝'+p.c.d+'分'+p.c.l+'敗'+(t?' ・ '+t.name:'')+'</small></span>'+
+      '<em>'+(r?r.w+'-'+r.d+'-'+r.l:'')+(r&&r.beat?'<u>超えた</u>':'')+'</em></button>'; }).join("")+'</div>';
   const L=Object.values(Z.rec).sort((a,b)=>String(b.last||"").localeCompare(String(a.last||""))).slice(0,8);
   if(L.length)h+='<table class="tbl rv-tbl">'+L.map(x=>'<tr><td><i style="background:'+x.color+'"></i>'+embEsc(x.name)+'</td><td>'+x.w+'-'+x.d+'-'+x.l+'</td></tr>').join("")+'</table>';
   return h+'</section>';
@@ -16345,6 +16399,9 @@ function rvMatchStart(){
 /** 試合が終わった(main.js の FULL TIME から)。戦績を残し、勝てば1日1回フラグメント */
 function rvMatchEnd(M){
   const S=CL.S, R=CL.rvNow; CL.rvNow=null; if(!R){ showClub(); return; }
+  if(R.past){ const r=pastResult(S,R.past,M.home.score,M.away.score,M.pso); persist(S); CL.rvIn=null;   // 歴代の自分(→docs/59 §59.5)
+    CL.tab="mgr"; CL.flow=null; CL.rvTo=true; showClub();
+    setTimeout(()=>infoBar([r.first?"🏆 TERM "+R.past+" の自分を超えた":r.win?"TERM "+R.past+" の自分に勝利":r.lose?"TERM "+R.past+" の自分に敗戦":"TERM "+R.past+" の自分と引き分け"]),300); return; }
   const r=rvResult(S,R,M.home.score,M.away.score,M.pso,rvToday()); persist(S);
   CL.tab="mgr"; CL.flow=null; CL.rvTo=true; showClub();
   setTimeout(()=>infoBar([(r.win?"🏆 RIVALS で "+R.name+" に勝利":r.lose?"RIVALS で "+R.name+" に敗戦":"RIVALS で "+R.name+" と引き分け")]
@@ -17576,6 +17633,7 @@ function secLine(S){
   // ケガをした先発がいれば、入れ替えかケアを勧める(→docs/08 §8.8)
   const hurt=S.sq.slice(0,11).filter(id=>g.pl[id]&&g.pl[id].mot===0);
   if(hurt.length&&g.step!=="ready")return secSay(S,"hurt",{ n:hurt.map(cname).join("・") });
+  const ms=secMilestone(S); if(ms)return ms;   // 通算の試合の節目(→docs/59 §59.6)
   const hh=secHofHint(S); if(hh)return hh;     // 殿堂入りが近い選手(→docs/56 §56.6)
   const rh=secRepHint(S); if(rh)return rh;      // ごくまれに、視察レポートの出来(親密度)をほのめかす(→docs/14 §14.170)
   if(fx.kind==="friendly"&&omen)return secSay(S,"omen");
@@ -17584,7 +17642,7 @@ function secLine(S){
   if(teamFatigue(S)>=TUNING.grow.int.tiredSign)return secSay(S,"tired");
   if(sign)return secSay(S,"sign",{ n:sign });
   if(fx.ko&&/決勝/.test(fx.label))return secSay(S,"final",{ c:COMPS[fx.comp].name });
-  if(S.played===0)return secSay(S,"welcome");
+  if(S.played===0)return secRecall(S)||secSay(S,"welcome");   // 任期2以降の幕開けは、秘書が振り返る(→docs/59 §59.6)
   return secSay(S,"next");
 }
 /** 次の試合の煽り(同じ試合なら毎回同じ文) */
@@ -19026,6 +19084,7 @@ function onClubClick(e){
   else if(act==="rvload"){ const R=rvDecode((CL.draft&&CL.draft.rvcode)||""); CL.rvIn=R.err?null:R; CL.rvErr=R.err||null; showClub(true); }
   else if(act==="rvx"){ CL.rvIn=null; CL.rvErr=null; if(CL.draft)CL.draft.rvcode=""; showClub(true); }
   else if(act==="rvgo"){ rvMatchStart(); }
+  else if(act==="rvpast"){ const p=pastSelves(S).find(x=>x.term===+b.dataset.i); if(p){ CL.rvIn=p.R; CL.rvErr=null; } showClub(true); }   // 歴代の自分(→docs/59 §59.5)
   else if(act==="fragx"){ const key=fragExchange(S,b.dataset.id); if(key){ save(); infoBar(["🧩 フラグメント「"+FRAG_NAME[key.slice(0,key.indexOf(":"))]+" "+fragLabel(key)+"」を手に入れた"]); } showClub(true); }   // →docs/48
   else if(act==="fragall"){ const L=fragExchangeAll(S); if(L.length){ save(); const c={}; L.forEach(k=>c[k]=(c[k]||0)+1);
       infoBar(["🧩 フラグメントを "+L.length+"個 手に入れた"].concat(Object.keys(c).slice(0,4).map(k=>FRAG_NAME[k.slice(0,k.indexOf(":"))]+" "+fragLabel(k)+(c[k]>1?" ×"+c[k]:"")))); } showClub(true); }

@@ -131,6 +131,11 @@ function hofNear(S){
     const r=(S.car||{})[id]||{}, hon=((S.honors||{})[id]||[]).length, g=S.g.pl[id]||{};
     return hon>=C.hon||(r.ap||0)>=C.ap-C.near||((F[id]||0)>=C.follow-1&&(g.bond||0)>=bm); })||null;
 }
+/** 歴代の自分(→docs/59 §59.5): 任期の終わりのチームを RIVALS の形で残す。コードではなく読み直した中身(カードの一覧が増えても読める) */
+function pastSelf(S){
+  if(typeof rvEncode!=="function")return null;
+  try{ const R=rvDecode(rvEncode(S)); if(R.err)return null; delete R.code; return R; }catch(e){ return null; }
+}
 /** 任期が終わった瞬間に呼ぶ。結果を S.tend に置き、歴代に積む */
 function endTerm(S){
   if(typeof awTermEnd==="function")awTermEnd(S);   // 任期の賞(→docs/37)。授賞式は任期の終わりの画面の前に
@@ -153,7 +158,7 @@ function endTerm(S){
     misK:exp?(exp.ok?misUp(pay0):-misDn(pay0)):0 };
   // 率いたクラブ(→docs/56 A)。クラブの名前・略称・色・エンブレムと Div を残す
   const cl=S.club?{ name:S.club.name, short:S.club.short, color:S.club.color, emblem:S.club.emblem, grade:S.grade||1 }:null;
-  S.career.push({ term:S.term, title:title.id, w:x.w, d:x.d, l:x.l, titles:x.titles, salary, money:Math.round(x.money), club:cl });
+  S.career.push({ term:S.term, title:title.id, w:x.w, d:x.d, l:x.l, titles:x.titles, salary, money:Math.round(x.money), club:cl, rv:pastSelf(S) });
   S.tend.hof=hofJudge(S);   // money … その任期に稼いだ資金(最高額を競う)
   return S.tend;
 }
