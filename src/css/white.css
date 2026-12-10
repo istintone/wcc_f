@@ -162,7 +162,6 @@ body.th-wl #club .cm.csec p{background:#f1ebff;box-shadow:0 1px 1px rgba(0,0,0,.
 body.th-wl #club .cm.me{margin-top:10px}
 body.th-wl #club .cm.me p{background:var(--w-red);color:#fff;font-weight:700;border-radius:18px;box-shadow:none;clip-path:none}
 body.th-wl #club .cm.me p::after{content:"";position:absolute;right:-6px;top:9px;border:7px solid transparent;border-right:0;border-left-color:var(--w-red);border-top-width:3px;border-bottom-width:6px}
-body.th-wl #club .cm.me .cf{display:none}
 body.th-wl #club .cm .dim{color:var(--w-mute)}
 body.th-wl #club .ch-acts{border-top:1px solid var(--w-line2)}
 body.th-wl #club .cr{border-radius:0;box-shadow:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}

@@ -4613,7 +4613,6 @@ body.th-wl #club .cm.csec p{background:#f1ebff;box-shadow:0 1px 1px rgba(0,0,0,.
 body.th-wl #club .cm.me{margin-top:10px}
 body.th-wl #club .cm.me p{background:var(--w-red);color:#fff;font-weight:700;border-radius:18px;box-shadow:none;clip-path:none}
 body.th-wl #club .cm.me p::after{content:"";position:absolute;right:-6px;top:9px;border:7px solid transparent;border-right:0;border-left-color:var(--w-red);border-top-width:3px;border-bottom-width:6px}
-body.th-wl #club .cm.me .cf{display:none}
 body.th-wl #club .cm .dim{color:var(--w-mute)}
 body.th-wl #club .ch-acts{border-top:1px solid var(--w-line2)}
 body.th-wl #club .cr{border-radius:0;box-shadow:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
@@ -6192,7 +6191,7 @@ const TUNING={
          sp:{ need:[16,24,32,40], awake:40, meet:14, train:1, qOk:0.70, qNg:0.30, qTrust:[0,0.05,0.10,0.15], qAni:[-0.05,0,0.08], qMin:0.10, qMax:0.95, failKeep:0.5, star5P:0.6, buff:0.05,
               // ミーティングは周りにも効く(→docs/08 §8.3・docs/05)。呼んだ先発の、SQUAD の盤面で近い先発 max 人まで(距離 r 以内)
               //   se … 周りに入る特殊能力の経験(meet に対する割合) / up … ★突破が成功したとき周りのやる気が上がる率 / down … 失敗で下がる率
-              near:{ r:0.35, max:[1,2,3,4], trust:1, se:0.35, up:0.5, down:0.3 } },   // max … 呼んだ選手の信頼の段ごとの人数 / trust … 聞く側に要る信頼の段(→docs/58 §58.11)
+              near:{ r:0.35, max:[1,2,3,3], trust:1, se:0.35, up:0.5, down:0.3 } },   // max … 呼んだ選手の信頼の段ごとの人数 / trust … 聞く側に要る信頼の段(→docs/58 §58.11)
          // bonus … 試合で入る連携の経験の倍率(重なる)。同じ国籍 / 同じ実在クラブ / 同じ動物。nat・club が同じなら相性が悪くても薄線まで育つ
          link:{ need:[10,30], match:1, lounge:[8,4,0], goldP:0.5, hintNoise:0.25, bonus:{ nat:1.5, club:1.5, ani:1.3 },
                 pFit:[0.60,0.35,0.05], pMid:[0.15,0.60,0.25], pBad:[0.05,0.35,0.60], trustK:0.04 },
@@ -10792,6 +10791,12 @@ const NEAR_SAY={
   hi:["すごいな……。負けてられない、一緒にやろう！","今の、鳥肌が立ちました。自分も続きます！","乗ってきたな。このまま練習しよう！"],
   lo:["……今日は空気が重いな。","なんだか、こっちまで落ち着かないですね……。","……自分も、少し考えさせてください。"],
   care:["大丈夫か？ 次の練習、付き合うよ。","気にするなよ。また一緒にやろう。","あとで少し話そう。"] };
+/** 聞いていた選手に、監督が返す言葉(人数ごと。fail … ★突破に失敗したあと)。{a}{b} は聞いていた選手(→docs/58 §58.11) */
+const MGR_NEAR={
+  1:["{a}も一緒にやろう。","いいぞ、{a}。付き合ってくれ。"],
+  2:["{a}も{b}も、頼もしいな。みんなでやろう。","よし、{a}と{b}も入れ。合わせていこう。"],
+  3:["よし、全員で合わせるぞ！","いい空気だ。このまま練習に行こう！"],
+  fail:["……すまない、少し言い方を考える。","心配をかけたな。もう一度、話してみる。"] };
 
 /**
  * 新しい7つの性格の話し方(→docs/40)。DOM に触らない。読み込むときに grow.js / talks.js の表(性格の番号 3〜9)へ差し込む(persMerge)
@@ -12011,7 +12016,7 @@ Object.assign(SEC_LINES.s0,{
   cmTalkHurt:"{n} がケガをしています。手当てしてあげてください。",
   tiredMany:"選手の多くが疲れを訴えています。今日は休憩か、軽めの練習がよさそうです。",
   chProp:"{n} が自分の育て方を相談してきました。選んだ道が、その選手の特性になります。",
-  chLink:"{a} と {b}、いまは「{l}」です。", chNear:"周りで {n} も聞いています。",
+  chLink:"{a} と {b}、いまは「{l}」です。", chNear:"周りで {n} も聞いています。", nearMany:"皆さんの気持ちが、ひとつになってきましたね。", nearCare:"皆さん、気にかけてくれていますね。",
   chReady:"★突破の話を切り出してきました。性格は「{p}」です。", chMot:"いま {m} ・ 疲労 {f}%です。",
   scStyle:"{s}が得意なチームです。",
   scAdv:"{w}はこちらのほうが上ですので、{a}のがよいと思います。",
@@ -12038,7 +12043,7 @@ Object.assign(SEC_LINES.s1,{
   cmTalkHurt:"{n} がケガしてます！ 手当てしてあげてください！",
   tiredMany:"みんなヘトヘトだって言ってます！ 今日は休ませてあげませんか？",
   chProp:"{n} が育て方の相談に来ましたよ！ 選んだ道が特性になります！",
-  chLink:"{a} と {b}、いまは「{l}」ですよ！", chNear:"周りで {n} も聞き耳たててます！",
+  chLink:"{a} と {b}、いまは「{l}」ですよ！", chNear:"周りで {n} も聞き耳たててます！", nearMany:"わぁ、みんな乗ってきました！ いい雰囲気です！", nearCare:"みんな、心配してくれてますよ……！",
   chReady:"★突破の話、切り出してきましたよ！ 性格は「{p}」です！", chMot:"いま {m} ・ 疲労 {f}% です！",
   scStyle:"{s}が得意なチームみたいです！",
   scAdv:"{w}はこっちが上です！ {a}作戦でいきましょう！",
@@ -12065,7 +12070,7 @@ Object.assign(SEC_LINES.s2,{
   cmTalkHurt:"{n} が負傷中。処置を推奨します。",
   tiredMany:"疲労を訴える選手が多数。休憩か軽めの練習を推奨します。",
   chProp:"{n} から育成方針の相談です。選択がそのまま特性になります。",
-  chLink:"{a} と {b}、現在「{l}」。", chNear:"{n} も周りで聞いています。",
+  chLink:"{a} と {b}、現在「{l}」。", chNear:"{n} も周りで聞いています。", nearMany:"周囲が自発的に参加。チームの士気が上がっています。", nearCare:"周囲がフォローに回っています。立て直せます。",
   chReady:"★突破の話を切り出してきました。性格は「{p}」。", chMot:"状態は {m}、疲労 {f}%。",
   scStyle:"{s}を得意とするチームです。",
   scAdv:"{w}はこちらが上回っています。{a}のが合理的です。",
@@ -12092,7 +12097,7 @@ Object.assign(SEC_LINES.s3,{
   cmTalkHurt:"{n} がケガをしてるの。手当てしてあげて。",
   tiredMany:"みんな疲れたって言ってるわ。今日はゆっくりさせてあげて。",
   chProp:"{n} が育て方の相談に来たわ。選んだ道が、あの子の特性になるのよ。",
-  chLink:"{a} と {b}、いまは「{l}」ね。", chNear:"周りで {n} も聞いているわ。",
+  chLink:"{a} と {b}、いまは「{l}」ね。", chNear:"周りで {n} も聞いているわ。", nearMany:"あらあら、みんな集まってきたわね。いい空気よ。", nearCare:"みんな優しいわね。大丈夫よ。",
   chReady:"★突破の話を切り出してきたわ。性格は「{p}」よ。", chMot:"いま {m} ・ 疲労 {f}% ね。",
   scStyle:"{s}が得意なチームみたいね。",
   scAdv:"{w}はこちらのほうが上よ。{a}のがいいと思うわ。",
@@ -16609,9 +16614,16 @@ const chatFace=id=>{ const c=CARDS[id], src=c&&typeof artSrc==="function"?artSrc
 const chatPl=(id,t,first)=>'<div class="cm pl'+(first?' first':'')+'">'+(first?chatFace(id):'<i class="cf sp"></i>')+'<div>'+(first?'<small>'+cname(id)+'</small>':'')+'<p>'+t+'</p></div></div>';
 const chatSec=(t,first)=>'<div class="cm csec'+(first?' first':'')+'">'+(first?'<i class="cf pl se">'+(secArt(secOf(CL.S).id,"full")?'<img src="'+secArt(secOf(CL.S).id,"full")+'" alt="">':'')+'</i>':'<i class="cf sp"></i>')+'<div>'+(first?'<small>'+secOf(CL.S).name+'</small>':'')+'<p>'+t+'</p></div></div>';
 const chatMe=t=>{ const f=CL.S&&CL.S.mgr?mgrArt(CL.S.mgr.av,"full"):null; return '<div class="cm me"><p>'+t+'</p>'+(f?'<i class="cf pl mg"><img src="'+f+'" alt=""></i>':'')+'</div>'; };
-/** 結果の行をチャットに: 経験や調子の数字の報告は出さず(会話で見せる)、残りは秘書の言葉に(→docs/58 §58.11) */
-const CHAT_DROP=/経験 ?\+|経験の半分|をケアした\(|手当てした\(|^(大成功！|成功|失敗…)$|も聞いていた|奮い立った|動揺が広がった|に個人練習\(/;
-const chatLines=ls=>ls.filter(t=>!CHAT_DROP.test(t)).map((t,i)=>chatSec(t.replace(/^[^\p{L}\p{N}「]+/u,"").replace(/[(（][^()（）]*[)）]$/,""),i===0)).join("");
+/** 結果の行をチャットに: 出すのは話した言葉だけ(秘書のフォロー)。★・経験・調子の報告は出さない(→docs/58 §58.11)。cont … 直前も秘書なら顔を続けて出さない */
+const chatLines=(ls,cont)=>ls.map(t=>(/^💬 秘書のフォロー: [^「]*「(.+)」/.exec(t)||[])[1]).filter(Boolean).map((t,i)=>chatSec(t,i===0&&!cont)).join("");
+/** 聞いていた人数に合わせて、監督が返し、3人そろうと(失敗のあとは2人から)秘書も添える(→docs/58 §58.11) */
+function nearReply(S,K){
+  const n=(K.near||[]).length; if(!n)return "";
+  const L=K.fail?MGR_NEAR.fail:MGR_NEAR[Math.min(n,3)], j=hashStr("nr:"+K.who[0]+":"+S.played)%L.length;
+  const t=L[j].replace("{a}",cname(K.near[0][0])).replace("{b}",n>1?cname(K.near[1][0]):"");
+  const sec=K.fail?(n>=2?secSay(S,"nearCare"):""):(n>=3?secSay(S,"nearMany"):"");
+  return chatMe(t)+(sec?chatSec(sec,true):"");
+}
 /** ミーティングを周りで聞いていた選手のひと言 [[id, 言葉]] */
 function nearSays(id,r){
   if(!r||!r.near||!r.near.length)return [];
@@ -16628,7 +16640,7 @@ function commChatHtml(){
     const PR=S.g.prop&&S.g.prop.id===K.who[0]?S.g.prop:null;   // 選手からの提案(→docs/23 §23.2 の 5)
     return '<div class="chat-sheet"><div class="ch-head"><b>'+K.title+'</b>'+(PR||commLeft(S)?'':'<button class="ch-x" data-act="chatok" aria-label="閉じる">×</button>')+'</div><div class="ch-log">'+
       K.who.map((x,i)=>chatPl(x,"「"+voiceOf(S,x)+"」",true)).join("")+chatMe(K.said)+
-      (K.react?chatPl(K.who[0],K.react,true):"")+(K.near||[]).map(n=>chatPl(n[0],n[1],true)).join("")+chatLines(K.lines)+
+      (K.react?chatPl(K.who[0],K.react,true):"")+(K.near||[]).map(n=>chatPl(n[0],n[1],true)).join("")+(nr=>nr+chatLines(K.lines,/cm csec/.test(nr)))(nearReply(S,K))+
       (PR?chatPl(PR.id,"「監督、自分はこんな選手になりたいんです。どの道がいいと思いますか？」",true)+
         chatSec(secSay(S,"chProp",{ n:cname(PR.id) }),true):'')+
       '</div><div class="ch-acts">'+(PR?PR.opts.map((k,i)=>'<button class="cr prop" data-act="propick" data-i="'+i+'"><b>'+(i===0?'◎ ':'')+TAGS[k].name+'</b><small>'+TAGS[k].desc.replace(/^特性/,"")+'</small></button>').join("")+
@@ -16671,7 +16683,7 @@ function commChatHtml(){
 }
 /** 答えたあと: 結果をチャットに残す(OK で閉じる)。react は選手の返事(reactOf の「」の中) */
 function chatResult(kind,who,said,r,react){
-  CL.chat={ title:COMM_LABEL[kind], who, said, lines:r.lines||[], react:react?react.replace(/^[^「]*/,""):"", near:nearSays(who[0],r) };
+  CL.chat={ title:COMM_LABEL[kind], who, said, lines:r.lines||[], react:react?react.replace(/^[^「]*/,""):"", near:nearSays(who[0],r), fail:r.res===2 };
   CL.pick=[];
 }
 /** 個別指導の種類ごとの施設(→docs/14 §14.92)。見出しに施設のレベルを出す */

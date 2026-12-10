@@ -263,7 +263,7 @@ const TUNING={
          sp:{ need:[16,24,32,40], awake:40, meet:14, train:1, qOk:0.70, qNg:0.30, qTrust:[0,0.05,0.10,0.15], qAni:[-0.05,0,0.08], qMin:0.10, qMax:0.95, failKeep:0.5, star5P:0.6, buff:0.05,
               // ミーティングは周りにも効く(→docs/08 §8.3・docs/05)。呼んだ先発の、SQUAD の盤面で近い先発 max 人まで(距離 r 以内)
               //   se … 周りに入る特殊能力の経験(meet に対する割合) / up … ★突破が成功したとき周りのやる気が上がる率 / down … 失敗で下がる率
-              near:{ r:0.35, max:[1,2,3,4], trust:1, se:0.35, up:0.5, down:0.3 } },   // max … 呼んだ選手の信頼の段ごとの人数 / trust … 聞く側に要る信頼の段(→docs/58 §58.11)
+              near:{ r:0.35, max:[1,2,3,3], trust:1, se:0.35, up:0.5, down:0.3 } },   // max … 呼んだ選手の信頼の段ごとの人数 / trust … 聞く側に要る信頼の段(→docs/58 §58.11)
          // bonus … 試合で入る連携の経験の倍率(重なる)。同じ国籍 / 同じ実在クラブ / 同じ動物。nat・club が同じなら相性が悪くても薄線まで育つ
          link:{ need:[10,30], match:1, lounge:[8,4,0], goldP:0.5, hintNoise:0.25, bonus:{ nat:1.5, club:1.5, ani:1.3 },
                 pFit:[0.60,0.35,0.05], pMid:[0.15,0.60,0.25], pBad:[0.05,0.35,0.60], trustK:0.04 },

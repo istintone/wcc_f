@@ -459,9 +459,16 @@ const chatFace=id=>{ const c=CARDS[id], src=c&&typeof artSrc==="function"?artSrc
 const chatPl=(id,t,first)=>'<div class="cm pl'+(first?' first':'')+'">'+(first?chatFace(id):'<i class="cf sp"></i>')+'<div>'+(first?'<small>'+cname(id)+'</small>':'')+'<p>'+t+'</p></div></div>';
 const chatSec=(t,first)=>'<div class="cm csec'+(first?' first':'')+'">'+(first?'<i class="cf pl se">'+(secArt(secOf(CL.S).id,"full")?'<img src="'+secArt(secOf(CL.S).id,"full")+'" alt="">':'')+'</i>':'<i class="cf sp"></i>')+'<div>'+(first?'<small>'+secOf(CL.S).name+'</small>':'')+'<p>'+t+'</p></div></div>';
 const chatMe=t=>{ const f=CL.S&&CL.S.mgr?mgrArt(CL.S.mgr.av,"full"):null; return '<div class="cm me"><p>'+t+'</p>'+(f?'<i class="cf pl mg"><img src="'+f+'" alt=""></i>':'')+'</div>'; };
-/** 結果の行をチャットに: 経験や調子の数字の報告は出さず(会話で見せる)、残りは秘書の言葉に(→docs/58 §58.11) */
-const CHAT_DROP=/経験 ?\+|経験の半分|をケアした\(|手当てした\(|^(大成功！|成功|失敗…)$|も聞いていた|奮い立った|動揺が広がった|に個人練習\(/;
-const chatLines=ls=>ls.filter(t=>!CHAT_DROP.test(t)).map((t,i)=>chatSec(t.replace(/^[^\p{L}\p{N}「]+/u,"").replace(/[(（][^()（）]*[)）]$/,""),i===0)).join("");
+/** 結果の行をチャットに: 出すのは話した言葉だけ(秘書のフォロー)。★・経験・調子の報告は出さない(→docs/58 §58.11)。cont … 直前も秘書なら顔を続けて出さない */
+const chatLines=(ls,cont)=>ls.map(t=>(/^💬 秘書のフォロー: [^「]*「(.+)」/.exec(t)||[])[1]).filter(Boolean).map((t,i)=>chatSec(t,i===0&&!cont)).join("");
+/** 聞いていた人数に合わせて、監督が返し、3人そろうと(失敗のあとは2人から)秘書も添える(→docs/58 §58.11) */
+function nearReply(S,K){
+  const n=(K.near||[]).length; if(!n)return "";
+  const L=K.fail?MGR_NEAR.fail:MGR_NEAR[Math.min(n,3)], j=hashStr("nr:"+K.who[0]+":"+S.played)%L.length;
+  const t=L[j].replace("{a}",cname(K.near[0][0])).replace("{b}",n>1?cname(K.near[1][0]):"");
+  const sec=K.fail?(n>=2?secSay(S,"nearCare"):""):(n>=3?secSay(S,"nearMany"):"");
+  return chatMe(t)+(sec?chatSec(sec,true):"");
+}
 /** ミーティングを周りで聞いていた選手のひと言 [[id, 言葉]] */
 function nearSays(id,r){
   if(!r||!r.near||!r.near.length)return [];
@@ -478,7 +485,7 @@ function commChatHtml(){
     const PR=S.g.prop&&S.g.prop.id===K.who[0]?S.g.prop:null;   // 選手からの提案(→docs/23 §23.2 の 5)
     return '<div class="chat-sheet"><div class="ch-head"><b>'+K.title+'</b>'+(PR||commLeft(S)?'':'<button class="ch-x" data-act="chatok" aria-label="閉じる">×</button>')+'</div><div class="ch-log">'+
       K.who.map((x,i)=>chatPl(x,"「"+voiceOf(S,x)+"」",true)).join("")+chatMe(K.said)+
-      (K.react?chatPl(K.who[0],K.react,true):"")+(K.near||[]).map(n=>chatPl(n[0],n[1],true)).join("")+chatLines(K.lines)+
+      (K.react?chatPl(K.who[0],K.react,true):"")+(K.near||[]).map(n=>chatPl(n[0],n[1],true)).join("")+(nr=>nr+chatLines(K.lines,/cm csec/.test(nr)))(nearReply(S,K))+
       (PR?chatPl(PR.id,"「監督、自分はこんな選手になりたいんです。どの道がいいと思いますか？」",true)+
         chatSec(secSay(S,"chProp",{ n:cname(PR.id) }),true):'')+
       '</div><div class="ch-acts">'+(PR?PR.opts.map((k,i)=>'<button class="cr prop" data-act="propick" data-i="'+i+'"><b>'+(i===0?'◎ ':'')+TAGS[k].name+'</b><small>'+TAGS[k].desc.replace(/^特性/,"")+'</small></button>').join("")+
@@ -521,7 +528,7 @@ function commChatHtml(){
 }
 /** 答えたあと: 結果をチャットに残す(OK で閉じる)。react は選手の返事(reactOf の「」の中) */
 function chatResult(kind,who,said,r,react){
-  CL.chat={ title:COMM_LABEL[kind], who, said, lines:r.lines||[], react:react?react.replace(/^[^「]*/,""):"", near:nearSays(who[0],r) };
+  CL.chat={ title:COMM_LABEL[kind], who, said, lines:r.lines||[], react:react?react.replace(/^[^「]*/,""):"", near:nearSays(who[0],r), fail:r.res===2 };
   CL.pick=[];
 }
 /** 個別指導の種類ごとの施設(→docs/14 §14.92)。見出しに施設のレベルを出す */
