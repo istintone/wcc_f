@@ -500,16 +500,17 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
     E.doIndTrain(A,"h10"); E.doIndTrain(B,"h10");
     check("重なり3枚で個別指導の経験 ×1.3、数えるのは5枚まで",Math.abs(B.g.pl.h10.ie/A.g.pl.h10.ie-1.3)<1e-9&&(()=>{ const C=E.newCareer(1); C.coll.h10=20; return E.dupOf(C,"h10")===5; })());
     const avg=n=>{ const T=E.newCareer(92); T.coll.h10=1+n; let s=0; const r=(()=>{ let a=12345; return ()=>{ a=(a*1103515245+12345)%2147483648; return a/2147483648; }; })();
-      for(let i=0;i<4000;i++)s+=E.awakeGain(T,"h10",r); return s/4000; };
+      for(let i=0;i<4000;i++)s+=E.awakePts(E.dupOf(T,"h10"),r); return s/4000; };   // レア度の倍率の前のポイント(→docs/55)
     const a0=avg(0), a5=avg(5);
     check("覚醒の上がり幅は、重なりなしで平均2.35前後、5枚で3前後(1〜3 に awakeAdd 1 を足す。→docs/47 §47.8)",Math.abs(a0-2.35)<0.06&&Math.abs(a5-3.0)<0.08,a0.toFixed(2)+" → "+a5.toFixed(2));
     // 覚醒(→docs/14 §14.207): ポイント 2〜4 を能力に割り振る。合計はポイントと同じ(最大 +4。→docs/47 §47.8)
     { const r=(()=>{ let a=777; return ()=>{ a=(a*1103515245+12345)%2147483648; return a/2147483648; }; })(), pat={}; let bad=0, mx=0;
+      const rk=E.rarK(E.CARDS.h10), lo=Math.round(2*rk), hi=Math.round(4*rk);
       for(let i=0;i<3000;i++){ const T=E.newCareer(93); T.coll.h10=1+(i%6); const g=T.g.pl.h10, u0=Object.assign({},g.up), out=[]; E.awaken(T,"h10",r,out);
         const d=E.STATS.map(k=>(g.up[k]||0)-(u0[k]||0)).filter(v=>v>0).sort((x,y)=>y-x), s=d.reduce((x,y)=>x+y,0); mx=Math.max(mx,s);
-        if(!d.length||s<2||s>4||d.length>4||d.some(v=>v!==Math.round(v)))bad++; pat[d.join("+")]=(pat[d.join("+")]||0)+1; }
+        if(!d.length||s<lo||s>hi||d.length>hi||d.some(v=>v!==Math.round(v)))bad++; pat[d.join("+")]=(pat[d.join("+")]||0)+1; }
       console.log("    覚醒の割り振り "+Object.keys(pat).sort().map(k=>k+" "+(pat[k]/30).toFixed(0)+"%").join(" / "));
-      check("覚醒はポイント 2〜4 を能力に割り振る(合計は 2〜4)",bad===0&&mx===4&&pat["3"]&&pat["2+1"]&&pat["1+1+1"]&&pat["2"]&&pat["1+1"]); }
+      check("覚醒はポイント 2〜4 × レア度の倍率を能力に割り振る(ブロンズ ×1.4 で合計 3〜6。→docs/55)",bad===0&&mx===hi); }
   }
   { // スポンサーとミッション(→docs/05 §5.14・docs/08 §8.9): マスタ = 業種 × ☆1〜5
     check("マスタは11業種 × ☆5(報酬の名前が5つずつ)",E.SP_IND.length===11&&E.SP_IND.every(x=>x.items.length===5));
@@ -1390,6 +1391,53 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   S.story.asked=0; S.story.hero=null; check("持っている・終えた選手は招待されない",E.storyInvite(S)===null);
   const T=E.newCareer(5002); E.worldOf(T); T.club=E.defaultClub(); T.career=[{ title:"fighter" }]; T.pay=3; E.storyInvite(T); E.storyAnswer(T,true); T.story.step.ars11=2; T.term++;
   check("任期が変わるとレンタルは終わり、進んだ STEP は残る",E.storyHero(T)===null&&T.story.step.ars11===2);
+}
+{ // 育成の効き(→docs/55)
+  console.log("\n■ 育成の効き");
+  const C=id=>E.CARDS[id], find=r=>E.POOL.find(id=>C(id).rar===r);
+  check("★1つの伸び幅はレア度で(W 1.8 / B 1.4 / K 1.0 / L 0.5 / ATLE 0)",["W","B","K","L","A"].map(r=>E.starGain(C(find(r)))).join("/")==="1.8/1.4/1/0.5/0");
+  const S=E.newCareer(5501); E.worldOf(S); S.club=E.defaultClub();
+  S.sq.slice(0,11).forEach(id=>{ S.g.pl[id].is=2; }); S.played=20;
+  const out=E.POOL.find(id=>!S.sq.includes(id)&&C(id).rar==="W"&&C(id).age>24&&C(id).age<30); S.coll[out]=1;
+  E.swapSquad(S,S.sq[3],out);
+  check("任期の途中に入れた選手に「伸びしろ」(経験 ×2)",E.pHas(S,out,"newcomer")&&E.playerTagK(S,out,"exp")===2);
+  S.g.pl[out].is=2; const o=[]; E.newcomerCheck(S,o);
+  check("チームの★の平均に届くと「伸びしろ」は消える",!E.pHas(S,out,"newcomer"),o.join(" / "));
+  check("王者の行進は能力を上げない(調子だけ)",!E.TAGS.march.stat);
+}
+{ // 殿堂(→docs/56)
+  console.log("\n■ 殿堂");
+  const S=E.newCareer(5601); E.worldOf(S); S.club=E.defaultClub();
+  const a=S.sq[0], b=S.sq[1]; S.car=S.car||{}; S.car[a]={ ap:300 }; S.car[b]={ ap:10 };
+  const got=E.hofJudge(S);
+  check("通算300試合で殿堂入り",got.includes(a)&&!got.includes(b)&&S.hof[a].term===S.term);
+  check("一度入ったら二度は入らない",!E.hofJudge(S).includes(a));
+  check("殿堂入りは次の号の1面の種",(S.pnews||[]).some(n=>n.t==="hof"&&n.id===a));
+  const at=E.POOL.find(id=>E.CARDS[id].rar==="A");
+  S.car[at]={ ap:5 }; check("ATLE は至高の輝きだけでは入らない(賞が要る)",!E.hofJudge(S).includes(at));
+  S.honors=S.honors||{}; S.honors[at]=[[1,"mvp"]]; check("至高の輝き + 賞1つで入る",E.hofJudge(S).includes(at));
+  const T=E.newCareer(5602); E.worldOf(T); T.club=E.defaultClub(); T.club.emblem={ x:1 };
+  E.endTerm(T); const last=T.career[T.career.length-1];
+  check("歴代の記録にクラブの名前・色・エンブレムが残る",!!last.club&&last.club.name===T.club.name&&!!last.club.emblem);
+}
+{ // 出来事の続き(→docs/57)
+  console.log("\n■ 出来事の続き");
+  const S=E.newCareer(5701); E.worldOf(S); S.club=E.defaultClub(); S.played=10;
+  const id=S.sq[2], ev=E.TAG_EVENTS.find(e=>e.k==="night");
+  check("続きの出来事はふつうの抽選に入らない",E.TAG_EVENTS.filter(e=>e.chain).length>=12);
+  let seeded=0, tries=0;
+  while(!seeded&&tries<40){ S.played=10+tries; S.g.seeds=[]; S.g.tev={ k:"night", id }; E.answerTagEvent(S,1); seeded=(S.g.seeds||[]).length; tries++; }
+  const sd=S.g.seeds[0];
+  check("選んだものに続きがあれば、数試合後の種になる(率で)",!!sd&&sd.k==="c_night"&&sd.id===id&&sd.at>=S.played+3&&sd.at<=S.played+7,JSON.stringify(sd));
+  S.g.tev=null; S.played=sd.at; E.tagEventRoll(S);
+  check("時が来ると、続きの出来事が同じ選手で起きる",S.g.tev&&S.g.tev.k==="c_night"&&S.g.tev.id===id);
+  const o=E.answerTagEvent(S,1);
+  check("続きの選択の結果(また見逃すと問題児)",E.pHas(S,id,"trouble"),o.join(" / "));
+  S.g.seeds=[{ k:"c_sorry", id:"none", at:0 }]; S.g.tev=null; E.tagEventRoll(S);
+  check("選手が SQUAD にいなければ、続きは消える",!(S.g.tev&&S.g.tev.k==="c_sorry")&&!S.g.seeds.length);
+  const T=E.newCareer(5702); E.worldOf(T); T.club=E.defaultClub(); const c0=Object.keys(T.coll).length;
+  T.g.tev={ k:"c_youth", id:null }; const o2=E.answerTagEvent(T,0);
+  check("下部組織に迎え入れると、ルーキーカード",Object.keys(T.coll).length===c0+1||/ルーキーカード/.test(o2.join("")),o2.join(" / "));
 }
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);

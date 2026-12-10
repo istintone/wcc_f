@@ -249,7 +249,11 @@ const TUNING={
   //   comm … コミュニケーション。max=1試合の回数 / ind=個人練習の経験 / talk・talkLow=ケアで上がるやる気(落ちている選手は2段)
   //          missRate=この採点より低いと「ミスの場面」の話しかけ / consultMot・consultFat=相談で合う言い方を選んだときの、やる気の上乗せと疲れの抜け(→docs/39)
   grow:{ startOff:0, startKeep:6, spChance:0.12, evTrainK:1.3, trainEvP:0.10,   // イベントのレア訓練: 経験の倍率・試合ごとに出来事が起きる率(→docs/26 §26.4)
-         ind:{ need:[35,65,92,127], awake:54, train:0.4, trainFit:0.4, spTrain:0.4, match:0.3, starUp:0.5, awakeP:0.6, awakeNew:0.5 },
+         ind:{ need:[35,65,92,127], awake:54, train:0.4, trainFit:0.4, spTrain:0.4, match:0.3, starUp:0.5, awakeP:0.6, awakeNew:0.5,
+              // 自分の選手の伸び幅(→docs/55 案A): ★1つで myStarUp × rarK、覚醒のポイントも × rarK。starUp は相手クラブの育ち(club.js)のまま
+              //   ATLE は 0(初めから完成品。★はレアKPや特別な動きのためだけ)
+              myStarUp:1.0, rarK:{ W:1.8, B:1.4, K:1.0, L:0.5, A:0 } },
+         join:{ from:1 },   // 途中加入(→docs/55 案C): 任期のこの試合数から入れた選手に「伸びしろ」(チームの★の平均に届くまで経験 ×2)
          // dup … 重なったカード(→docs/08 §8.12)。indK … 重なり1枚ごとの個別指導の経験の上乗せ / max … 数える枚数の上限
          //   awakeP … 覚醒で上がる値 1/2/3 の率(重なりなし)/ awakeStep … 重なり1枚ごとに足す率(1 から引き、2・3 に足す)
          commSignK:0.8,   // コミュニケーションの「！」: 次の★・連携の段まで 80% 以上なら付ける
@@ -931,7 +935,7 @@ const teamNameOf=t=>(PACK.teams[t.id]&&PACK.teams[t.id].name)||t.name;
  *   keep:true … 上限の数に入れず、押し出されない(黄金期)。dur:"graph.golden" のような文字は TUNING.grow から読む
  *   fx の motLock:"on" … 全員(ケガ以外)を絶好調に固定する */
 TUNING.tag={
-  str:{ s:0.15, m:0.3, l:0.5 },   // 小・中・大
+  str:{ s:0.15, m:0.3, l:0.5, x:1.0 },   // 小・中・大・特大(×2)
   teamMax:3,                      // チームの汎用(保存するもの)の上限。超えたら残りの試合がいちばん短いものを押し出す
   playerMax:2,                    // 選手の汎用の上限(任期まで続くもの・一過性のもの、それぞれ)
   streak:3,                       // 勢い・スランプが付く連勝・連敗の数
@@ -945,7 +949,7 @@ const TAGS={
   slump:    { name:"スランプ",     scope:"team", kind:"gen", pol:-1, dur:null, endOn:"win", opp:"momentum", fam:"flowDown", fx:{ motDown:"+m" }, desc:"負けたとき、調子が下がりやすい。勝つと消える" },
   // 段が上がるチームの流れ(→docs/23 §23.12 ①)。step … 崩れたときに戻る段 / stepOn … 崩れる結果
   rush:     { name:"破竹の勢い",   scope:"team", kind:"gen", pol:1,  dur:null, fam:"flowUp", step:"momentum", stepOn:"lose", fx:{ motUp:"+l", motDown:"-s" }, desc:"5連勝。調子が上がりやすく、落ちにくい。負けると「勢い」に戻る" },
-  march:    { name:"王者の行進",   scope:"team", kind:"gen", pol:1,  dur:null, fam:"flowUp", step:"rush", stepOn:"lose", fx:{ motUp:"+l", motDown:"-m" }, stat:[{ who:"all", st:ALL6_T, k:"s" }], desc:"8試合負けなし。調子が上がりやすく落ちにくい。能力すべて +1。負けると「破竹の勢い」に戻る" },
+  march:    { name:"王者の行進",   scope:"team", kind:"gen", pol:1,  dur:null, fam:"flowUp", step:"rush", stepOn:"lose", fx:{ motUp:"+l", motDown:"-m" }, desc:"8試合負けなし。調子が上がりやすく落ちにくい。負けると「破竹の勢い」に戻る" },   // 能力 +1 は外した(勝つほど強い雪だるまを弱める。→docs/55 案B)
   mire:     { name:"泥沼",         scope:"team", kind:"gen", pol:-1, dur:null, fam:"flowDown", step:"slump", stepOn:"win", fx:{ motDown:"+l" }, desc:"5連敗。調子が下がりやすい。勝つと「スランプ」に戻る" },
   collapse: { name:"崩壊寸前",     scope:"team", kind:"gen", pol:-1, dur:null, fam:"flowDown", step:"mire", stepOn:"win", fx:{ motDown:"+l", motUp:"-m" }, stat:[{ who:"all", st:ALL6_T, k:"s", neg:true }], desc:"7試合勝ちなし。能力すべて −1、調子が上がりにくい。勝つと「泥沼」に戻る" },
   // 組み合わせ・出来事で付くチームのタグ(→docs/23 §23.12 ②③)
@@ -1033,6 +1037,7 @@ Object.assign(TAGS,{
   injRes:  { name:"ケガに強い",   scope:"player", kind:"gen", pol:1,  dur:null, opp:"injProne", fx:{ inj:"-m" }, desc:"ケガをしにくい" },
   injProne:{ name:"ケガがち",     scope:"player", kind:"gen", pol:-1, dur:null, opp:"injRes",   fx:{ inj:"+m" }, desc:"ケガをしやすい" },
   rebel:   { name:"反抗期",       scope:"player", kind:"gen", pol:-1, dur:5, opp:"growth", fx:{ comm:"-m" }, desc:"コミュニケーションが失敗しやすい" },
+  newcomer:{ name:"伸びしろ",     scope:"player", kind:"gen", pol:1,  dur:null, fx:{ exp:"+x" }, desc:"途中から加わった。チームの★に追いつくまで経験 ×2" },   // →docs/55 案C
   growth:  { name:"成長期",       scope:"player", kind:"gen", pol:1,  dur:5, opp:"rebel",  fx:{ comm:"+m", exp:"+s" }, desc:"コミュニケーションが成功しやすく、経験が入りやすい" },
   rookie:  { name:"ROOKIE",       scope:"player", kind:"gen", pol:1,  dur:5, onAdd:"mot4", fx:{ motDown:"-l" }, desc:"加入したての若手。絶好調で始まり、調子が落ちにくい" },
   veteran: { name:"ベテラン",     scope:"player", kind:"gen", pol:1,  dur:5, fx:{ fat:"-x" }, desc:"加入したての熟練。試合の疲労がたまらない" },
@@ -1284,23 +1289,40 @@ TUNING.award={ share:[0.28,0.40], asShare:[0.12,0.22], minAp:5, xiRate:6.8, youn
 const TAG_EVENTS=[
   { k:"camp",   q:"地元の企業から、合宿の申し出が届きました。",           ch:[["受ける",{ team:"camp" }],["断る",{}]] },
   { k:"boom",   q:"地元の企業が、協賛を増やしたいそうです。広告に {n} を出してほしいとのこと。", p:true,
-    ch:[["受ける",{ team:"boom", player:"gossip" }],["断る",{}]] },
+    ch:[["受ける",{ team:"boom", player:"gossip", next:{ k:"c_shoot", after:[3,6], p:0.7 } }],["断る",{}]] },
   { k:"rumor",  q:"{n} が移籍の噂に心を乱しているようです。",              p:true, ch:[["話を聞く",{ bet:[0.6,"growth",null] }],["放っておく",{ player:"rebel" }]] },
   { k:"press",  q:"{n} の私生活が週刊誌に載りました。",                    p:true, ch:[["かばう",{}],["本人に任せる",{ bet:[0.5,"mood","gossip"] }]] },
   { k:"mood",   q:"{n} がロッカールームを盛り上げています。",              p:true, ch:[["任せる",{ player:"mood" }],["静かに見守る",{}]] },
   { k:"bday",   q:"今日は {n} の誕生日です。",                             p:true, ch:[["みんなで祝う",{ player:"birthday" }],["普段どおり",{}]] },
-  { k:"extra",  q:"{n} が居残りで自主練をしたいと言っています。",          p:true, ch:[["付き合う",{ player:"growth", fat:0.08 }],["休ませる",{ fat:-0.08 }]] },
+  { k:"extra",  q:"{n} が居残りで自主練をしたいと言っています。",          p:true, ch:[["付き合う",{ player:"growth", fat:0.08, next:{ k:"c_extra", after:[3,6], p:0.7 } }],["休ませる",{ fat:-0.08 }]] },
   // 第2弾(→docs/23 §23.12 ③)。pick … 選ぶ選手(inj = ケガをしたことがある / cap = キャプテン)。money は億、fans は人、teamFat は SQUAD 全員の疲労
-  { k:"callup", q:"{n} が代表に招集されました。",                           p:true, ch:[["送り出す",{ player:"callup", fat:0.06 }],["クラブを優先させる",{ bet:[0.5,null,"rebel"] }]] },
+  { k:"callup", q:"{n} が代表に招集されました。",                           p:true, ch:[["送り出す",{ player:"callup", fat:0.06, next:{ k:"c_intl", after:[3,6], p:0.6 } }],["クラブを優先させる",{ bet:[0.5,null,"rebel"], next:{ k:"c_coach", after:[3,6], p:0.7 } }]] },
   { k:"charity",q:"地元の病院から、チャリティーマッチの依頼が来ました。",   ch:[["受ける",{ team:"pride", fans:1500, teamFat:0.03 }],["断る",{}]] },
-  { k:"gear",   q:"{n} に、スパイクの契約の話が来ています。",               p:true, ch:[["受けさせる",{ bet:[0.6,"scorer","gossip"], money:0.3 }],["サッカーに集中させる",{}]] },
-  { k:"critic", q:"スポーツ紙に、監督を批判する記事が出ました。",           ch:[["会見で反論する",{ teamBet:[0.5,"momentum","slump"] }],["黙って結果で返す",{ team:"resolve" }]] },
+  { k:"gear",   q:"{n} に、スパイクの契約の話が来ています。",               p:true, ch:[["受けさせる",{ bet:[0.6,"scorer","gossip"], money:0.3, next:{ k:"c_spike", after:[3,6], p:0.7 } }],["サッカーに集中させる",{}]] },
+  { k:"critic", q:"スポーツ紙に、監督を批判する記事が出ました。",           ch:[["会見で反論する",{ teamBet:[0.5,"momentum","slump"], next:{ k:"c_critic", after:[2,4], p:0.7 } }],["黙って結果で返す",{ team:"resolve" }]] },
   { k:"rally",  q:"{n} が、決起集会を開きたいと言っています。",             p:true, pick:"cap", ch:[["許可する",{ team:"unity", teamFat:0.03 }],["今は練習に集中",{}]] },
-  { k:"night",  q:"{n} の夜遊びが、週刊誌に見つかりました。",               p:true, ch:[["罰金を科す",{ player:"rebel", money:0.2 }],["今回は見逃す",{ player:"gossip" }]] },
+  { k:"night",  q:"{n} の夜遊びが、週刊誌に見つかりました。",               p:true, ch:[["罰金を科す",{ player:"rebel", money:0.2, next:{ k:"c_sorry", after:[3,6], p:0.6 } }],["今回は見逃す",{ player:"gossip", next:{ k:"c_night", after:[3,7], p:0.7 } }]] },
   { k:"mentor", q:"{n} の恩師が、クラブハウスを訪ねてきました。",           p:true, ch:[["会わせる",{ player:"growth" }],["練習を優先させる",{ fat:-0.04 }]] },
-  { k:"trip",   q:"次は長距離の遠征です。移動をどうしますか？",             ch:[["前の日に入る(0.5億)",{ money:-0.5, teamFat:-0.05 }],["いつもどおり",{ teamFat:0.05 }]] },
-  { k:"kids",   q:"地元の子どもたちが、クラブハウスに見学に来ています。",   ch:[["選手と交流させる",{ team:"pride", fans:800 }],["見学だけにする",{}]] },
-  { k:"rehab",  q:"ケガから戻った {n} が、焦っているようです。",           p:true, pick:"inj", ch:[["じっくり戻す",{ fat:-0.06 }],["すぐ使う",{ bet:[0.5,"burst","injProne"] }]] },
+  { k:"trip",   q:"次は長距離の遠征です。移動をどうしますか？",             ch:[["前の日に入る(0.5億)",{ money:-0.5, teamFat:-0.05, next:{ k:"c_trip", after:[2,5], p:0.7 } }],["いつもどおり",{ teamFat:0.05 }]] },
+  { k:"kids",   q:"地元の子どもたちが、クラブハウスに見学に来ています。",   ch:[["選手と交流させる",{ team:"pride", fans:800, next:{ k:"c_youth", after:[25,45], p:0.5 } }],["見学だけにする",{}]] },
+  { k:"rehab",  q:"ケガから戻った {n} が、焦っているようです。",           p:true, pick:"inj", ch:[["じっくり戻す",{ fat:-0.06, next:{ k:"c_back", after:[3,6], p:0.8 } }],["すぐ使う",{ bet:[0.5,"burst","injProne"], next:{ k:"c_rehab", after:[3,6], p:0.6 } }]] },
+  // 続きのきっかけになる出来事(→docs/57)
+  { k:"event",  q:"大手の飲料メーカーが、試合前のイベントに選手を出してほしいそうです。", ch:[["受ける",{ money:0.8, teamFat:0.04, next:{ k:"c_event", after:[2,5], p:0.6 } }],["断る",{}]] },
+  { k:"trainee",q:"練習生の中に、光るものを持つ子がいます。",                ch:[["目をかける(0.2億)",{ money:-0.2, next:{ k:"c_youth", after:[20,40], p:0.6 } }],["今は見送る",{}]] },
+  // 出来事の続き(→docs/57)。chain … ふつうの抽選には入らない。前の選択の数試合後に起きる。{n} は前の出来事と同じ選手
+  { k:"c_night",  chain:true, p:true, q:"{n} が、また週刊誌に載りました。",                 ch:[["厳しく処分する",{ player:"rebel", money:0.3 }],["今回も見逃す",{ player:"trouble" }]] },
+  { k:"c_sorry",  chain:true, p:true, q:"{n} が、罰金のことで謝りに来ました。",             ch:[["受け入れる",{ drop:"rebel", bond:2, player:"mood" }],["突き放す",{}]] },
+  { k:"c_shoot",  chain:true, q:"広告の撮影が、試合の前日に入ってしまいました。",          ch:[["撮影に出す",{ money:0.5, teamFat:0.05 }],["断る(違約金 0.3億)",{ money:-0.3 }]] },
+  { k:"c_spike",  chain:true, p:true, q:"{n} の新しいスパイクが、足に合わないようです。",    ch:[["元のスパイクに戻す(0.3億)",{ money:-0.3 }],["慣れるまで使わせる",{ bet:[0.5,"sniff","injProne"] }]] },
+  { k:"c_rehab",  chain:true, p:true, q:"{n} が、同じ箇所に痛みを訴えています。",          ch:[["休ませる",{ fat:-0.1 }],["使い続ける",{ bet:[0.4,"iron","injProne"] }]] },
+  { k:"c_back",   chain:true, p:true, q:"{n} が「完全に戻りました」と言っています。",      ch:[["次の試合から使う",{ player:"burst" }],["もう少し様子を見る",{ fat:-0.05 }]] },
+  { k:"c_critic", chain:true, q:"反論の会見が話題になり、記者たちが次の試合を待ち構えています。", ch:[["受けて立つ",{ teamBet:[0.5,"resolve","slump"] }],["沈黙する",{}]] },
+  { k:"c_intl",   chain:true, p:true, q:"{n} が、代表の試合で決勝点を決めました！",        ch:[["クラブでも称える",{ player:"star", side:"{n}、代表で決勝点" }],["浮かれないよう釘を刺す",{ player:"growth" }]] },
+  { k:"c_coach",  chain:true, p:true, q:"代表監督から、{n} を送り出さなかったことに苦情が届きました。", ch:[["謝って次は送り出す",{ player:"callup", fat:0.06 }],["方針を貫く",{ bet:[0.5,null,"rebel"], fans:-500 }]] },
+  { k:"c_youth",  chain:true, q:"以前クラブハウスに来ていた子が、うちの下部組織に入りたいそうです。", ch:[["迎え入れる",{ youth:1 }],["今は見送る",{}]] },
+  { k:"c_trip",   chain:true, q:"遠征先のサポーターが、前の日から歓迎してくれていたそうです。", ch:[["お礼に交流会を開く",{ fans:1200, teamFat:0.02 }],["気持ちだけ受け取る",{ fans:300 }]] },
+  { k:"c_extra",  chain:true, p:true, q:"{n} の居残り練習が、毎日続いています。",          ch:[["休ませる",{ fat:-0.06 }],["続けさせる",{ bet:[0.5,"awaken","tire2"] }]] },
+  { k:"c_event",  chain:true, q:"イベントの疲れが抜けず、選手たちの動きが重そうです。",    ch:[["練習を軽くする",{ teamFat:-0.06 }],["気合いで乗り切る",{ teamBet:[0.4,"unity","slump"] }]] },
   // 練習のイベント(→docs/26 §26.4)。tr … 次のチーム練習に1回だけ出るレア訓練(配列なら1つを選ぶ)/ need … スタジアム・施設の条件 / w … 選ばれやすさ(段が高いほど大きい)
   { k:"trMedia", tr:"非公開練習", need:{ stad:5 }, w:5, q:"メディアが練習を取材に来ています。今日は非公開練習にしましょうか？", ch:[["非公開にする",{ train:1 }],["公開のままにする",{}]] },
   { k:"trFans",  tr:"フルコート3対3", need:{ stad:3 }, w:3, q:"サポーターが練習を見に来ています。見せる練習「{t}」をしませんか？", ch:[["やろう",{ train:1 }],["いつもどおりで",{}]] },
@@ -1336,6 +1358,7 @@ const NOTE_HOW={
   fever:"ファンが 1万・3万・6万・10万人を越える", crowded:"カップの試合が3つ続く", afterglow:"大会で優勝する",
   injRes:"同じ選手を任期の中で5回メディカルでケアする", injProne:"同じ選手が任期の中で2回ケガをする",
   rebel:"出場なしが15試合続く / 出来事「移籍の噂」を放っておく", growth:"23歳以下の選手の★が上がる / 出来事で話を聞く・自主練に付き合う",
+  newcomer:"任期の途中に SQUAD へ加える(チームの★の平均が1以上のとき)",
   rookie:"23歳以下の選手を SQUAD に加える", veteran:"31歳以上の選手を SQUAD に加える",
   bandiera:"任期の中でチームでいちばん早く70試合に出場する", supersub:"途中出場で2得点する", ace:"先発で10得点する",
   pillar:"キャプテンとして30試合先発する", mvp:"格 S・A の大会の決勝で MVP になる", strat:"試合の最後の KP として10勝する",
@@ -1370,3 +1393,7 @@ const PV_ME=["俺","僕","私","自分"];
  *   star … スター1人ごとの入場料とスポンサー収入の倍率 / trouble … 問題児1人ごとのスポンサー収入の倍率
  *   giantN・titleN・promoN … ジャイアントキリング・大会の優勝・昇格の試合でスターになる人数 / gossipN … 問題児になるゴシップの回数(任期の中) */
 TUNING.tag.fame={ star:1.3, trouble:0.85, giantN:1, titleN:2, promoN:2, gossipN:2, starCap:4, starGossip:0.02 };   // starCap … スターの倍率の上限 / starGossip … スターが試合のたびにゴシップを付けられる率(→docs/24 §24.6)
+// 殿堂(→docs/56)。ap … 通算の出場 / follow … ついてきた任期 / 至高の輝き + 賞1つ以上でも入る
+TUNING.hof={ ap:300, follow:3 };
+// 出来事の続き(→docs/57)。max … 同時に持てる続きの種の数
+TUNING.evChain={ max:3 };

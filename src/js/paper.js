@@ -44,6 +44,9 @@ const PAPER_TOPIC={
   join:{ tag:"MERCATO", head:["新戦力 {p}、{me}に加入","{me}が{p}を獲得 ― {pos}の補強に成功","電撃加入！ {p}が{me}のユニフォームに袖を通す"],
     sub:["{club}から加わった{age}歳。{mgr}監督の構想の中心に","即戦力の補強。ポジション争いがさらに激しくなる"],
     lead:["{me}は{p}の加入を発表した。{club}でプレーしてきた{age}歳の{pos}で、{rar}のカード。クラブ関係者は「チームに足りなかったピース」と期待を寄せる。"] },
+  hof:{ tag:"HALL OF FAME", head:["{p}、{me}の殿堂入り","クラブの歴史に名を刻む ― {p}が殿堂へ","{me}の象徴、{p}が殿堂に"],
+    sub:["通算 {ap} 試合。{mgr}監督とともに歩んだ日々が、クラブの歴史になった","積み重ねた記録が、色あせない勲章に変わった"],
+    lead:["{me}は{p}の殿堂入りを発表した。通算 {ap} 試合に出場し、{gl} 得点。{mgr}監督のもとで長く戦い続けた{pos}の名は、これからもクラブハウスに残り続ける。"] },
   mentor:{ tag:"MANAGER", head:["{mt}、{me}の{mgr}監督を認める","師弟の絆 ―「{ttl}」{mt}が太鼓判","{mgr}監督、{mt}の教えをやり遂げる"],
     sub:["「{ttl}」と呼ばれた男が、弟子の成長に目を細めた","師から受け継いだものを、次はピッチで示す番だ"],
     lead:["「{ttl}」として知られる{mt}が、{me}の{mgr}監督について「もう教えることはない」と語った。この任期、師弟として歩んできた二人。その教えは、確かにクラブに根づいている。"] },
@@ -147,6 +150,7 @@ function makeArticle(S,M,L,RT){
   const q=mine[1]?nameOf(CARDS[mine[1].id]):v.p;
   // うわさ話: ときどき本当かもしれない手がかり(スクープ。→docs/38)。紙面に SCOOP? の判子
   const sc=typeof scoopLead==="function"?scoopLead(S,rng):null;
+  for(const x of (S.pside||[]).splice(0))side.unshift(x);   // 出来事の続きの記事(→docs/57)
   if(sc)side.push(sc.txt); else if(v.p)side.push("【うわさ】"+paperFill(pick(PAPER_RUMOR),Object.assign({},v,{ q })));
   const art={ no:S.played, term:S.term, comp:L.comp, label:L.label||"", opp:L.opp, hg, ag, pso:pso||null, kind, topic:"match",
     head, sub, lead, quote, side:side.slice(0,4), mvp:mvp?{ id:mvp.id, r:mvp.r }:null, photo:mvp?mvp.id:null, scoop:sc&&side.slice(0,4).includes(sc.txt)?sc:null };
@@ -165,6 +169,7 @@ function paperTopic(S,L,art,v,pick,rng){
   if(S.shineNew&&CARDS[S.shineNew]&&find(/^◆ .+「至高の輝き」/)){ const id=S.shineNew, r=(S.car||{})[id]||{}; t="shine"; x=Object.assign(pc(id),{ ap:r.ap||0, gl:r.gl||0, as:r.as||0 }); photo=id; }
   if(!t&&(m=find(/^⭐ (.+?) が覚醒/))){ const id=S.sq.find(i=>nameOf(CARDS[i])===m[1]); if(id){ t="awaken"; x=pc(id); photo=id; } }
   if(!t&&find(/^⬆ 昇格/)&&typeof divName==="function"){ t="promo"; x={ div:divName(S.grade+1) }; }
+  if(!t){ const n=news.filter(n=>n.t==="hof"&&CARDS[n.id]).pop(); if(n){ const r=(S.car||{})[n.id]||{}; t="hof"; x=Object.assign(pc(n.id),{ ap:r.ap||0, gl:r.gl||0 }); photo=n.id; } }   // 殿堂(→docs/56)
   if(!t){ const n=news.filter(n=>n.t==="mentor").pop(); if(n){ t="mentor"; x={ mt:n.nm, ttl:n.ttl }; photo=null; } }   // 師弟関係(→docs/53 §53.9)
   if(!t){ const j=news.filter(n=>n.t==="join"&&CARDS[n.id]).pop(); if(j){ t="join"; x=pc(j.id); photo=j.id; } }
   if(!t){ const n=news.filter(n=>n.t==="stad").pop(); if(n&&typeof TUNING!=="undefined"){ const sd=TUNING.biz.stad[n.lv-1]; t="stad"; x={ st:sd.name, cap:(sd.cap/10000).toFixed(1), lv:n.lv }; photo=null; art.stadLv=n.lv; } }

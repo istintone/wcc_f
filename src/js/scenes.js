@@ -292,6 +292,20 @@ function sndShutter(){ if(sndOk())noiseBurst(now(),0.08,0.35,"highpass",2500,400
 /**
  * 任期の終わりの授賞式(→docs/37 §37.4)。賞ごとに1場面: 賞の名前 → 候補3人が並ぶ → 受賞者の発表。TOUCH で次の賞へ
  */
+/** 殿堂入りの式(→docs/56 B)。授賞式のあと、新しく入った選手を1人ずつ */
+function sceneHof(list,go){
+  const S=CL.S; let i=0;
+  const one=()=>{ const id=list[i]; if(!id){ go(); return; } const c=CARDS[id], r=(S.car||{})[id]||{}, f=artSrc(c,"stand"), hon=((S.honors||{})[id]||[]).length;
+    sceneShow("sc-award sc-hof",
+      '<div class="aw-head"><small>HALL OF FAME</small><b>殿堂入り</b><i>第'+S.term+'任期'+(list.length>1?' ・ '+(i+1)+' / '+list.length:'')+'</i></div>'+
+      '<div class="hof-pic">'+(f?'<img src="'+f+'" alt="">':'')+'</div>'+
+      '<div class="aw-win me"><small>'+c.pos+'</small><b>'+nameOf(c)+'</b><em>'+(r.ap||0)+' 試合 ・ '+(r.gl||0)+' 得点'+(hon?' ・ 受賞 '+hon:'')+'</em></div>'+
+      '<div class="touch sm">TOUCH</div>',
+      { next:()=>{ i++; one(); }, lock:1700 });
+    setTimeout(sndFanfare,900);
+  };
+  one();
+}
 function sceneAwards(list,go){
   const S=CL.S; let i=0;
   const face=x=>x.id==="mgr"?(S.mgr?mgrArt(S.mgr.av,"full"):null):/^mgr:/.test(x.id)?null:(CARDS[x.id]?artSrc(CARDS[x.id],"stand"):null);

@@ -311,7 +311,7 @@ function doTraining(S,i,intensity){
   if(o.sp<0){
     for(const id of ids){
       const g=S.g.pl[id], top=STATS.slice().sort((a,b)=>CARDS[id][b]-CARDS[id][a]).slice(0,2);
-      g.ie+=(I.train+(top.includes(o.param)?I.trainFit:0))*k*growK(id,S)*facK(S,"train")*tagK(S,"exp");
+      g.ie+=(I.train+(top.includes(o.param)?I.trainFit:0))*k*growK(id,S)*facK(S,"train")*tagK(S,"exp")*playerTagK(S,id,"exp");
       g.tr[o.param]=(g.tr[o.param]||0)+1;
     }
     graphAdd(S,PARAM_AXIS[o.param],R.basic*k*gk); ups=[PARAM_AXIS[o.param]];
@@ -319,7 +319,7 @@ function doTraining(S,i,intensity){
     const t=TRAIN_SP[o.sp], e=t.eff, all=t.up.length===6;
     for(const id of ids){
       const g=S.g.pl[id];
-      g.ie+=(I.spTrain+(e.ind||0))*k*growK(id,S)*facK(S,"train")*tagK(S,"exp");
+      g.ie+=(I.spTrain+(e.ind||0))*k*growK(id,S)*facK(S,"train")*tagK(S,"exp")*playerTagK(S,id,"exp");
       g.tr[o.param]=(g.tr[o.param]||0)+1;
       // 練習で入る特殊能力の経験は、★突破の話(！)の手前で止める。話はミーティングで経験を足して出す(印が増えすぎないように)
       if(e.sp){ const add=e.sp*G0.sp.train*k*facK(S,"tact")*mtK(S,"sp"); g.se=g.ss<4&&g.se<G0.sp.need[g.ss]?Math.min(g.se+add,G0.sp.need[g.ss]-1):g.se+add; }
@@ -515,10 +515,11 @@ function doIndTrain(S,id,choice){
     const r=mulberry32((S.seed^hashStr("it:"+S.term+":"+S.played+":"+S.g.cn+":"+id+":"+k))>>>0)();
     if(r<p){
       g.ie-=I.need[g.is]; g.is++; res=0;
-      const card=CARDS[id], room=card[k]+(g.up[k]||0)<STAT_MAX;
-      if(room)g.up[k]=(g.up[k]||0)+I.starUp;
-      out.push(nameOf(card)+" 個人能力 ★"+g.is+(room?"("+STAT_LABEL[k]+" +"+I.starUp+")":""));
-      plHist(S,id,"個人能力 ★"+g.is+(room?"("+STAT_LABEL[k]+" +"+I.starUp+")":""));
+      const card=CARDS[id], gain=starGain(card), room=gain>0&&card[k]+(g.up[k]||0)<STAT_MAX;
+      if(room)g.up[k]=Math.min(STAT_MAX-card[k],(g.up[k]||0)+gain);
+      out.push(nameOf(card)+" 個人能力 ★"+g.is+(room?"("+STAT_LABEL[k]+" +"+gain+")":""));
+      plHist(S,id,"個人能力 ★"+g.is+(room?"("+STAT_LABEL[k]+" +"+gain+")":""));
+      newcomerCheck(S,out);
     }else{
       g.ie=Math.floor(g.ie*P.failKeep); res=2;
       if(g.mot>0)g.mot=Math.max(1,g.mot-1);
@@ -689,7 +690,11 @@ function awakePts(n,rng){
   const D=TUNING.grow.dup, p=D.awakeP.map((v,i)=>Math.max(0,v+D.awakeStep[i]*n)), t=p.reduce((a,b)=>a+b,0);
   const a=D.awakeAdd||0; let r=rng()*t; for(let i=0;i<3;i++){ if(r<p[i])return i+1+a; r-=p[i]; } return 1+a;
 }
-const awakeGain=(S,id,rng)=>awakePts(dupOf(S,id),rng);
+const awakeGain=(S,id,rng)=>Math.round(awakePts(dupOf(S,id),rng)*rarK(CARDS[id]));   // 伸び幅はレア度で(→docs/55 案A)
+/** レア度の伸び幅の倍率(自分の選手だけ)。ATLE は 0 */
+const rarK=c=>{ const R=TUNING.grow.ind.rarK; return c&&R[c.rar]!=null?R[c.rar]:1; };
+/** ★1つで上がる値(小数1桁) */
+const starGain=c=>Math.round(TUNING.grow.ind.myStarUp*rarK(c)*10)/10;
 /** 覚醒のポイントを能力に割り振る(自分の選手と相手クラブで同じ。→docs/14 §14.207・docs/31)。up = いまの上乗せ。返り値は { 能力: 上がる値 } */
 function awakeSplit(card,up,pts,rng){
   const add={}, room=k=>STAT_MAX-card[k]-(up[k]||0)-(add[k]||0);
@@ -713,7 +718,7 @@ function awaken(S,id,rng,out){
   const got=STATS.filter(k=>add[k]).map(k=>{ g.up[k]=(g.up[k]||0)+add[k]; return STAT_LABEL[k]+" +"+add[k]; });
   const sum=STATS.reduce((a,k)=>a+(add[k]||0),0);
   g.is=5; g.q=false; g.ie=0;
-  out.push("⭐ "+nameOf(card)+" が覚醒！("+got.join("・")+")"+(GAIN_MARK[sum-(TUNING.grow.dup.awakeAdd||0)]||"")); plHist(S,id,"覚醒("+got.join("・")+")");
+  out.push("⭐ "+nameOf(card)+" が覚醒！"+(got.length?"("+got.join("・")+")":"")+(GAIN_MARK[sum-(TUNING.grow.dup.awakeAdd||0)]||"")); plHist(S,id,"覚醒("+got.join("・")+")");
   if(S.ts&&S.ts.awake!=null)S.ts.awake++;
   newsOf("awake",[id],out);
 }
@@ -736,6 +741,7 @@ function afterMatchGrowth(S,fx,res){
   for(let a=0;a<on.length;a++)for(let b=a+1;b<on.length;b++)
     linkExp(S,on[a],on[b],L.match*linkBonusK(on[a],on[b]),linkCap(on[a],on[b]));
   for(const id in S.g.pl)checkInd(S,id,out);
+  newcomerCheck(S,out);
   settleLinks(S,out);
   // フレンドリーマッチの勝利で開花: **その試合に出場していれば**(途中出場・途中交代も可。スーパーサブの KP も。→docs/21 §21.5)
   if(fx.kind==="friendly"&&res.win){
@@ -1416,7 +1422,12 @@ function joinTags(S,id,out){
   const P=TUNING.tag.player, c=CARDS[id]; if(!c||!S.g||!S.g.pl[id])return;
   if(c.age<=P.rookieAge)addPlayerTag(S,id,"rookie",out);
   else if(c.age>=P.vetAge)addPlayerTag(S,id,"veteran",out);
+  if(S.played>=TUNING.grow.join.from&&c.rar!=="A"&&teamStarAvg(S,id)>=1)addPlayerTag(S,id,"newcomer",out);   // 途中加入の伸びしろ(→docs/55 案C)
 }
+/** 先発の個人能力の★の平均(伸びしろの選手を除く) */
+function teamStarAvg(S,skip){ const xs=S.sq.slice(0,11).filter(id=>id!==skip&&S.g.pl[id]&&!pHas(S,id,"newcomer")).map(id=>S.g.pl[id].is); return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:0; }
+/** 伸びしろ: チームの★の平均(切り捨て)に届いたら外す */
+function newcomerCheck(S,out){ for(const id in S.g.pl)if(pHas(S,id,"newcomer")&&S.g.pl[id].is>=Math.floor(teamStarAvg(S,id)))dropPlayerTag(S,id,"newcomer",out); }
 /** その選手にいちばん合う特性(role … いまのポジション。無ければカードのポジション)。カードの型 → 当たらなければ能力の近さ(→docs/23 §23.13 B) */
 function bestTrait(S,id,role){
   const c=CARDS[id], roles=role?[role]:(c.roles||[c.pos]), ok=k=>TAGS[k]&&TAGS[k].kind==="trait"&&TAGS[k].pos.some(p=>roles.includes(p));
@@ -1573,12 +1584,15 @@ function autoTeamTags(S,fx,res,out){
 /** 出来事を起こすか(試合のあと)。答えるまで次は起きない */
 function tagEventRoll(S){
   if(S.g.tev||S.termOver)return;
+  // 出来事の続き(→docs/57): 時が来た種があれば、それを先に。選手が SQUAD にいなければ種は消える
+  const sd=S.g.seeds||[], due=sd.findIndex(x=>x.at<=S.played);
+  if(due>=0){ const x=sd.splice(due,1)[0], ev=TAG_EVENTS.find(e=>e.k===x.k); if(ev&&(!ev.p||(x.id&&S.sq.includes(x.id)))){ S.g.tev={ k:ev.k, id:ev.p?x.id:null }; return; } }
   const r=mulberry32((S.seed^hashStr("tev:"+S.term+":"+S.played))>>>0);
   if(r()>=TUNING.tag.event.p)return;
   const sq=S.sq.filter(id=>S.g.pl[id]&&S.g.pl[id].mot>0);
   // pick … 選ぶ選手(inj = ケガをしたことがある / cap = キャプテン)。当てはまる選手がいない出来事は選ばない(→docs/23 §23.12 ③)
   const who=e=>e.pick==="inj"?sq.filter(id=>pCnt(S.g.pl[id]).inj>0):e.pick==="cap"?sq.filter(id=>S.roles&&S.roles.cap===id):sq;
-  const base=TAG_EVENTS.filter(e=>!e.tr&&(!e.p||who(e).length));
+  const base=TAG_EVENTS.filter(e=>!e.tr&&!e.chain&&(!e.p||who(e).length));
   if(!base.length)return;
   const ev=base[Math.floor(r()*base.length)], pool=who(ev);
   S.g.tev={ k:ev.k, id:ev.p&&pool.length?pool[Math.floor(r()*pool.length)]:null };
@@ -1734,7 +1748,14 @@ function answerTagEvent(S,i){
   if(R.fat&&id){ const g=S.g.pl[id]; g.fat=clamp(g.fat+R.fat,0,TUNING.grow.int.fatMax); }
   // 第2弾の語彙(→docs/23 §23.12 ③): 資金・ファン・SQUAD 全員の疲労・確率でチームのタグ
   if(R.money){ S.money=Math.round((S.money+R.money)*100)/100; out.push("資金 "+(R.money>0?"+":"")+R.money+"億"); }
-  if(R.fans&&S.biz){ S.biz.fans+=R.fans; out.push("ファン +"+R.fans+"人"); }
+  if(R.fans&&S.biz){ S.biz.fans=Math.max(0,S.biz.fans+R.fans); out.push("ファン "+(R.fans>0?"+":"")+R.fans+"人"); }
+  // 出来事の続き(→docs/57): drop … 選手のタグを外す / bond … 絆 / youth … ルーキーカード / side … 次の号の2面の記事 / next … 続きの種
+  if(R.drop&&id&&pHas(S,id,R.drop))dropPlayerTag(S,id,R.drop,out);
+  if(R.bond&&id&&S.g.pl[id]){ S.g.pl[id].bond+=R.bond; out.push(nameOf(CARDS[id])+" との絆が深まった"); }
+  if(R.youth&&typeof scoopRookie==="function"){ const y=scoopRookie(S,mulberry32((S.seed^hashStr("cy:"+S.term+":"+S.played))>>>0)); if(y){ S.coll[y]=(S.coll[y]||0)+1; out.push("🌱 "+nameOf(CARDS[y])+" のルーキーカードを手に入れた"); } }
+  if(R.side)(S.pside||(S.pside=[])).push(R.side.split("{n}").join(id?nameOf(CARDS[id]):""));
+  if(R.next){ const n=R.next, r=mulberry32((S.seed^hashStr("cn:"+S.term+":"+S.played+":"+n.k))>>>0);
+    if(r()<n.p){ const sd=S.g.seeds||(S.g.seeds=[]); if(sd.length<TUNING.evChain.max)sd.push({ k:n.k, id, at:S.played+n.after[0]+Math.floor(r()*(n.after[1]-n.after[0]+1)) }); } }
   if(R.teamFat){ for(const x of S.sq){ const g=S.g.pl[x]; if(g)g.fat=clamp((g.fat||0)+R.teamFat,0,TUNING.grow.int.fatMax); } out.push(R.teamFat>0?"チームに疲れが残った":"チームの疲れが抜けた"); }
   if(R.teamBet){ const [p,hit,miss]=R.teamBet, ok=mulberry32((S.seed^hashStr("ttb:"+S.term+":"+S.played))>>>0)()<p; addTeamTag(S,ok?hit:miss,out); }
   if(!out.length)out.push("いつもどおりに戻った");

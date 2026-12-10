@@ -1350,12 +1350,22 @@ function termEndHtml(){
     '<button class="btn btn-main" data-act="term">次の任期へ</button></section>';
   return h;
 }
+/** 歴代の任期のクラブのエンブレム */
+const careerEmb=(cl,size)=>embSvg("azr",cl.name||"",Math.round(size*1.1),{ color:cl.color, design:cl.emblem, text:cl.short });
+/** 殿堂の棚(→docs/56 C)。押すとカードの詳細 */
+function hofHtml(){
+  const S=CL.S, H=S.hof||{}, ids=Object.keys(H).filter(id=>CARDS[id]).sort((a,b)=>H[a].term-H[b].term);
+  if(!ids.length)return "";
+  return '<section class="card hof"><h3>HALL OF FAME</h3><div class="hof-list">'+ids.map(id=>{ const c=CARDS[id], r=(S.car||{})[id]||{}, a=artSrc(c,"play"), hon=((S.honors||{})[id]||[]).length;
+    return '<button class="hof-row" data-act="card" data-id="'+id+'">'+(a?'<img src="'+a+'" alt="">':'<i></i>')+'<b>'+nameOf(c)+'</b><small>第'+H[id].term+'任期 ・ '+(r.ap||0)+'試合'+(hon?' ・ 受賞 '+hon:'')+((S.fol||{})[id]?' ・ '+S.fol[id]+'任期':'')+'</small></button>'; }).join("")+'</div></section>';
+}
 /** 歴代の任期 */
 function careerHtml(){
   const S=CL.S;
   if(!S.career.length)return "";
   const best=Math.max(...S.career.map(c=>c.money||0));
-  return '<section class="card"><h3>HISTORY</h3><table class="tbl">'+
+  const cls=S.career.filter(c=>c.club);   // 率いたクラブ(→docs/56 A)
+  return '<section class="card"><h3>HISTORY</h3>'+(cls.length?'<div class="hs-clubs">'+cls.map(c=>'<span><i>'+careerEmb(c.club,30)+'</i><small>'+embEsc(c.club.short||"")+'</small><em>'+c.term+'</em></span>').join("")+'</div>':'')+'<table class="tbl">'+
     '<tr><th></th><th></th><th>勝</th><th>分</th><th>敗</th><th>冠</th><th>資金</th><th>年俸</th></tr>'+
     S.career.map(c=>'<tr'+(c.money&&c.money===best?' class="me"':'')+'><td>第'+c.term+'任期</td><td class="nm2">'+titleOf(c.title).name+'</td><td>'+c.w+'</td><td>'+c.d+
       '</td><td>'+c.l+'</td><td>'+c.titles+'</td><td>'+(c.money!=null?c.money:"—")+'</td><td>'+c.salary+'</td></tr>').join("")+'</table></section>';
@@ -2594,7 +2604,7 @@ function managerTabHtml(){
     '<section class="card"><h3>CAREER RECORD</h3>'+
       '<div class="rec"><div><b>'+all.w+'</b><small>勝</small></div><div><b>'+all.d+'</b><small>分</small></div><div><b>'+all.l+'</b><small>敗</small></div>'+
       '<div><b>'+S.titles.length+'</b><small>タイトル</small></div><div><b>'+payTxt(S.pay!=null?S.pay:0)+'</b><small>年俸(億)</small></div></div></section>'+
-    rvHtml()+trophyShelfHtml()+careerHtml()+noteHtml()+fragMgrHtml()+storyMgrHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
+    rvHtml()+trophyShelfHtml()+careerHtml()+hofHtml()+noteHtml()+fragMgrHtml()+storyMgrHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
 }
 function tabbarHtml(){
   const S=CL.S;
@@ -2654,7 +2664,8 @@ function finishFixture(M){
   sceneResult(M,L,RT=>{
     const done=()=>{ sceneHide(); showClub(); };
     // 任期の最後の試合のあとは、カードの次に授賞式(→docs/37 §37.4)
-    const aw=()=>{ const S=CL.S; if(S.tAwards&&S.tAwards.length&&!S.tAwShown){ S.tAwShown=true; persist(S); sceneAwards(S.tAwards,done); } else done(); };
+    const hof=()=>{ const S=CL.S, h=S.tend&&S.tend.hof; if(h&&h.length&&!S.tend.hofShown){ S.tend.hofShown=true; persist(S); sceneHof(h,done); } else done(); };   // 殿堂入りの式(→docs/56)
+    const aw=()=>{ const S=CL.S; if(S.tAwards&&S.tAwards.length&&!S.tAwShown){ S.tAwShown=true; persist(S); sceneAwards(S.tAwards,hof); } else hof(); };
     const card=()=>{ if(L&&L.card)sceneCard(L.card,L.cardNew,aw); else aw(); };
     if(L&&L.lines.some(x=>/^🏆 /.test(x)))sceneTrophy(M,L,card); else sceneLocker(M,L,RT,card);
   });

@@ -5850,6 +5850,23 @@ body.th-wl #club .cbm{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
 body.th-wl #club .cbm>.kc,body.th-wl #club .cbm>.cb-unk{width:calc((100% - 18px)/4);flex:none}
 body.th-wl #club .cbm>.kc.unown{opacity:.45;filter:grayscale(.6)}
 body.th-wl #club .cb-unk{min-height:80px;display:flex;align-items:center;justify-content:center;background:#e9e5dc;color:#a59f92;font-family:var(--f-num);font-weight:900;font-size:26px}
+/* 殿堂(→docs/56): 式の絵・HISTORY のクラブの列・MANAGER の棚・カードの裏の印 */
+#scene.sc-hof .aw-head small{color:#9a7414}
+#scene.sc-hof .hof-pic{width:200px;height:230px;margin:18px 0 8px;display:flex;align-items:flex-end;justify-content:center;
+  background:radial-gradient(closest-side,rgba(212,175,55,.45),rgba(212,175,55,0));animation:awIn .6s .3s both}
+#scene.sc-hof .hof-pic img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+body.th-wl #club .hs-clubs{display:flex;gap:10px;overflow-x:auto;padding:0 0 10px;margin-bottom:8px;border-bottom:1px solid var(--w-line,#e3ded5)}
+body.th-wl #club .hs-clubs span{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px}
+body.th-wl #club .hs-clubs small{font-family:var(--f-num);font-weight:800;font-size:10px;letter-spacing:.04em}
+body.th-wl #club .hs-clubs em{font-style:normal;font-family:var(--f-num);font-size:9px;color:#8a8f99}
+body.th-wl #club .hof-list{display:flex;flex-direction:column;gap:6px}
+body.th-wl #club .hof-row{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;
+  padding:6px 10px;border:0;background:linear-gradient(90deg,#fbf3dc,#fff 70%);box-shadow:inset 3px 0 0 #c9a23a;font:inherit;cursor:pointer}
+body.th-wl #club .hof-row img,body.th-wl #club .hof-row>i{grid-row:1/3;width:40px;height:40px;object-fit:cover;object-position:50% 10%}
+body.th-wl #club .hof-row b{font-weight:900;font-size:var(--fs-m,14px)}
+body.th-wl #club .hof-row small{font-size:var(--fs-xs,10.5px);color:#6b6f78}
+.cardback .cb-hof{position:absolute;top:-8px;right:10px;padding:1px 8px;font-style:normal;font-family:var(--f-num);font-weight:800;font-size:9px;letter-spacing:.14em;
+  color:#1b1203;background:linear-gradient(100deg,#b8892c,#f3dc95 50%,#b8892c);z-index:2}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -6159,7 +6176,11 @@ const TUNING={
   //   comm … コミュニケーション。max=1試合の回数 / ind=個人練習の経験 / talk・talkLow=ケアで上がるやる気(落ちている選手は2段)
   //          missRate=この採点より低いと「ミスの場面」の話しかけ / consultMot・consultFat=相談で合う言い方を選んだときの、やる気の上乗せと疲れの抜け(→docs/39)
   grow:{ startOff:0, startKeep:6, spChance:0.12, evTrainK:1.3, trainEvP:0.10,   // イベントのレア訓練: 経験の倍率・試合ごとに出来事が起きる率(→docs/26 §26.4)
-         ind:{ need:[35,65,92,127], awake:54, train:0.4, trainFit:0.4, spTrain:0.4, match:0.3, starUp:0.5, awakeP:0.6, awakeNew:0.5 },
+         ind:{ need:[35,65,92,127], awake:54, train:0.4, trainFit:0.4, spTrain:0.4, match:0.3, starUp:0.5, awakeP:0.6, awakeNew:0.5,
+              // 自分の選手の伸び幅(→docs/55 案A): ★1つで myStarUp × rarK、覚醒のポイントも × rarK。starUp は相手クラブの育ち(club.js)のまま
+              //   ATLE は 0(初めから完成品。★はレアKPや特別な動きのためだけ)
+              myStarUp:1.0, rarK:{ W:1.8, B:1.4, K:1.0, L:0.5, A:0 } },
+         join:{ from:1 },   // 途中加入(→docs/55 案C): 任期のこの試合数から入れた選手に「伸びしろ」(チームの★の平均に届くまで経験 ×2)
          // dup … 重なったカード(→docs/08 §8.12)。indK … 重なり1枚ごとの個別指導の経験の上乗せ / max … 数える枚数の上限
          //   awakeP … 覚醒で上がる値 1/2/3 の率(重なりなし)/ awakeStep … 重なり1枚ごとに足す率(1 から引き、2・3 に足す)
          commSignK:0.8,   // コミュニケーションの「！」: 次の★・連携の段まで 80% 以上なら付ける
@@ -6841,7 +6862,7 @@ const teamNameOf=t=>(PACK.teams[t.id]&&PACK.teams[t.id].name)||t.name;
  *   keep:true … 上限の数に入れず、押し出されない(黄金期)。dur:"graph.golden" のような文字は TUNING.grow から読む
  *   fx の motLock:"on" … 全員(ケガ以外)を絶好調に固定する */
 TUNING.tag={
-  str:{ s:0.15, m:0.3, l:0.5 },   // 小・中・大
+  str:{ s:0.15, m:0.3, l:0.5, x:1.0 },   // 小・中・大・特大(×2)
   teamMax:3,                      // チームの汎用(保存するもの)の上限。超えたら残りの試合がいちばん短いものを押し出す
   playerMax:2,                    // 選手の汎用の上限(任期まで続くもの・一過性のもの、それぞれ)
   streak:3,                       // 勢い・スランプが付く連勝・連敗の数
@@ -6855,7 +6876,7 @@ const TAGS={
   slump:    { name:"スランプ",     scope:"team", kind:"gen", pol:-1, dur:null, endOn:"win", opp:"momentum", fam:"flowDown", fx:{ motDown:"+m" }, desc:"負けたとき、調子が下がりやすい。勝つと消える" },
   // 段が上がるチームの流れ(→docs/23 §23.12 ①)。step … 崩れたときに戻る段 / stepOn … 崩れる結果
   rush:     { name:"破竹の勢い",   scope:"team", kind:"gen", pol:1,  dur:null, fam:"flowUp", step:"momentum", stepOn:"lose", fx:{ motUp:"+l", motDown:"-s" }, desc:"5連勝。調子が上がりやすく、落ちにくい。負けると「勢い」に戻る" },
-  march:    { name:"王者の行進",   scope:"team", kind:"gen", pol:1,  dur:null, fam:"flowUp", step:"rush", stepOn:"lose", fx:{ motUp:"+l", motDown:"-m" }, stat:[{ who:"all", st:ALL6_T, k:"s" }], desc:"8試合負けなし。調子が上がりやすく落ちにくい。能力すべて +1。負けると「破竹の勢い」に戻る" },
+  march:    { name:"王者の行進",   scope:"team", kind:"gen", pol:1,  dur:null, fam:"flowUp", step:"rush", stepOn:"lose", fx:{ motUp:"+l", motDown:"-m" }, desc:"8試合負けなし。調子が上がりやすく落ちにくい。負けると「破竹の勢い」に戻る" },   // 能力 +1 は外した(勝つほど強い雪だるまを弱める。→docs/55 案B)
   mire:     { name:"泥沼",         scope:"team", kind:"gen", pol:-1, dur:null, fam:"flowDown", step:"slump", stepOn:"win", fx:{ motDown:"+l" }, desc:"5連敗。調子が下がりやすい。勝つと「スランプ」に戻る" },
   collapse: { name:"崩壊寸前",     scope:"team", kind:"gen", pol:-1, dur:null, fam:"flowDown", step:"mire", stepOn:"win", fx:{ motDown:"+l", motUp:"-m" }, stat:[{ who:"all", st:ALL6_T, k:"s", neg:true }], desc:"7試合勝ちなし。能力すべて −1、調子が上がりにくい。勝つと「泥沼」に戻る" },
   // 組み合わせ・出来事で付くチームのタグ(→docs/23 §23.12 ②③)
@@ -6943,6 +6964,7 @@ Object.assign(TAGS,{
   injRes:  { name:"ケガに強い",   scope:"player", kind:"gen", pol:1,  dur:null, opp:"injProne", fx:{ inj:"-m" }, desc:"ケガをしにくい" },
   injProne:{ name:"ケガがち",     scope:"player", kind:"gen", pol:-1, dur:null, opp:"injRes",   fx:{ inj:"+m" }, desc:"ケガをしやすい" },
   rebel:   { name:"反抗期",       scope:"player", kind:"gen", pol:-1, dur:5, opp:"growth", fx:{ comm:"-m" }, desc:"コミュニケーションが失敗しやすい" },
+  newcomer:{ name:"伸びしろ",     scope:"player", kind:"gen", pol:1,  dur:null, fx:{ exp:"+x" }, desc:"途中から加わった。チームの★に追いつくまで経験 ×2" },   // →docs/55 案C
   growth:  { name:"成長期",       scope:"player", kind:"gen", pol:1,  dur:5, opp:"rebel",  fx:{ comm:"+m", exp:"+s" }, desc:"コミュニケーションが成功しやすく、経験が入りやすい" },
   rookie:  { name:"ROOKIE",       scope:"player", kind:"gen", pol:1,  dur:5, onAdd:"mot4", fx:{ motDown:"-l" }, desc:"加入したての若手。絶好調で始まり、調子が落ちにくい" },
   veteran: { name:"ベテラン",     scope:"player", kind:"gen", pol:1,  dur:5, fx:{ fat:"-x" }, desc:"加入したての熟練。試合の疲労がたまらない" },
@@ -7194,23 +7216,40 @@ TUNING.award={ share:[0.28,0.40], asShare:[0.12,0.22], minAp:5, xiRate:6.8, youn
 const TAG_EVENTS=[
   { k:"camp",   q:"地元の企業から、合宿の申し出が届きました。",           ch:[["受ける",{ team:"camp" }],["断る",{}]] },
   { k:"boom",   q:"地元の企業が、協賛を増やしたいそうです。広告に {n} を出してほしいとのこと。", p:true,
-    ch:[["受ける",{ team:"boom", player:"gossip" }],["断る",{}]] },
+    ch:[["受ける",{ team:"boom", player:"gossip", next:{ k:"c_shoot", after:[3,6], p:0.7 } }],["断る",{}]] },
   { k:"rumor",  q:"{n} が移籍の噂に心を乱しているようです。",              p:true, ch:[["話を聞く",{ bet:[0.6,"growth",null] }],["放っておく",{ player:"rebel" }]] },
   { k:"press",  q:"{n} の私生活が週刊誌に載りました。",                    p:true, ch:[["かばう",{}],["本人に任せる",{ bet:[0.5,"mood","gossip"] }]] },
   { k:"mood",   q:"{n} がロッカールームを盛り上げています。",              p:true, ch:[["任せる",{ player:"mood" }],["静かに見守る",{}]] },
   { k:"bday",   q:"今日は {n} の誕生日です。",                             p:true, ch:[["みんなで祝う",{ player:"birthday" }],["普段どおり",{}]] },
-  { k:"extra",  q:"{n} が居残りで自主練をしたいと言っています。",          p:true, ch:[["付き合う",{ player:"growth", fat:0.08 }],["休ませる",{ fat:-0.08 }]] },
+  { k:"extra",  q:"{n} が居残りで自主練をしたいと言っています。",          p:true, ch:[["付き合う",{ player:"growth", fat:0.08, next:{ k:"c_extra", after:[3,6], p:0.7 } }],["休ませる",{ fat:-0.08 }]] },
   // 第2弾(→docs/23 §23.12 ③)。pick … 選ぶ選手(inj = ケガをしたことがある / cap = キャプテン)。money は億、fans は人、teamFat は SQUAD 全員の疲労
-  { k:"callup", q:"{n} が代表に招集されました。",                           p:true, ch:[["送り出す",{ player:"callup", fat:0.06 }],["クラブを優先させる",{ bet:[0.5,null,"rebel"] }]] },
+  { k:"callup", q:"{n} が代表に招集されました。",                           p:true, ch:[["送り出す",{ player:"callup", fat:0.06, next:{ k:"c_intl", after:[3,6], p:0.6 } }],["クラブを優先させる",{ bet:[0.5,null,"rebel"], next:{ k:"c_coach", after:[3,6], p:0.7 } }]] },
   { k:"charity",q:"地元の病院から、チャリティーマッチの依頼が来ました。",   ch:[["受ける",{ team:"pride", fans:1500, teamFat:0.03 }],["断る",{}]] },
-  { k:"gear",   q:"{n} に、スパイクの契約の話が来ています。",               p:true, ch:[["受けさせる",{ bet:[0.6,"scorer","gossip"], money:0.3 }],["サッカーに集中させる",{}]] },
-  { k:"critic", q:"スポーツ紙に、監督を批判する記事が出ました。",           ch:[["会見で反論する",{ teamBet:[0.5,"momentum","slump"] }],["黙って結果で返す",{ team:"resolve" }]] },
+  { k:"gear",   q:"{n} に、スパイクの契約の話が来ています。",               p:true, ch:[["受けさせる",{ bet:[0.6,"scorer","gossip"], money:0.3, next:{ k:"c_spike", after:[3,6], p:0.7 } }],["サッカーに集中させる",{}]] },
+  { k:"critic", q:"スポーツ紙に、監督を批判する記事が出ました。",           ch:[["会見で反論する",{ teamBet:[0.5,"momentum","slump"], next:{ k:"c_critic", after:[2,4], p:0.7 } }],["黙って結果で返す",{ team:"resolve" }]] },
   { k:"rally",  q:"{n} が、決起集会を開きたいと言っています。",             p:true, pick:"cap", ch:[["許可する",{ team:"unity", teamFat:0.03 }],["今は練習に集中",{}]] },
-  { k:"night",  q:"{n} の夜遊びが、週刊誌に見つかりました。",               p:true, ch:[["罰金を科す",{ player:"rebel", money:0.2 }],["今回は見逃す",{ player:"gossip" }]] },
+  { k:"night",  q:"{n} の夜遊びが、週刊誌に見つかりました。",               p:true, ch:[["罰金を科す",{ player:"rebel", money:0.2, next:{ k:"c_sorry", after:[3,6], p:0.6 } }],["今回は見逃す",{ player:"gossip", next:{ k:"c_night", after:[3,7], p:0.7 } }]] },
   { k:"mentor", q:"{n} の恩師が、クラブハウスを訪ねてきました。",           p:true, ch:[["会わせる",{ player:"growth" }],["練習を優先させる",{ fat:-0.04 }]] },
-  { k:"trip",   q:"次は長距離の遠征です。移動をどうしますか？",             ch:[["前の日に入る(0.5億)",{ money:-0.5, teamFat:-0.05 }],["いつもどおり",{ teamFat:0.05 }]] },
-  { k:"kids",   q:"地元の子どもたちが、クラブハウスに見学に来ています。",   ch:[["選手と交流させる",{ team:"pride", fans:800 }],["見学だけにする",{}]] },
-  { k:"rehab",  q:"ケガから戻った {n} が、焦っているようです。",           p:true, pick:"inj", ch:[["じっくり戻す",{ fat:-0.06 }],["すぐ使う",{ bet:[0.5,"burst","injProne"] }]] },
+  { k:"trip",   q:"次は長距離の遠征です。移動をどうしますか？",             ch:[["前の日に入る(0.5億)",{ money:-0.5, teamFat:-0.05, next:{ k:"c_trip", after:[2,5], p:0.7 } }],["いつもどおり",{ teamFat:0.05 }]] },
+  { k:"kids",   q:"地元の子どもたちが、クラブハウスに見学に来ています。",   ch:[["選手と交流させる",{ team:"pride", fans:800, next:{ k:"c_youth", after:[25,45], p:0.5 } }],["見学だけにする",{}]] },
+  { k:"rehab",  q:"ケガから戻った {n} が、焦っているようです。",           p:true, pick:"inj", ch:[["じっくり戻す",{ fat:-0.06, next:{ k:"c_back", after:[3,6], p:0.8 } }],["すぐ使う",{ bet:[0.5,"burst","injProne"], next:{ k:"c_rehab", after:[3,6], p:0.6 } }]] },
+  // 続きのきっかけになる出来事(→docs/57)
+  { k:"event",  q:"大手の飲料メーカーが、試合前のイベントに選手を出してほしいそうです。", ch:[["受ける",{ money:0.8, teamFat:0.04, next:{ k:"c_event", after:[2,5], p:0.6 } }],["断る",{}]] },
+  { k:"trainee",q:"練習生の中に、光るものを持つ子がいます。",                ch:[["目をかける(0.2億)",{ money:-0.2, next:{ k:"c_youth", after:[20,40], p:0.6 } }],["今は見送る",{}]] },
+  // 出来事の続き(→docs/57)。chain … ふつうの抽選には入らない。前の選択の数試合後に起きる。{n} は前の出来事と同じ選手
+  { k:"c_night",  chain:true, p:true, q:"{n} が、また週刊誌に載りました。",                 ch:[["厳しく処分する",{ player:"rebel", money:0.3 }],["今回も見逃す",{ player:"trouble" }]] },
+  { k:"c_sorry",  chain:true, p:true, q:"{n} が、罰金のことで謝りに来ました。",             ch:[["受け入れる",{ drop:"rebel", bond:2, player:"mood" }],["突き放す",{}]] },
+  { k:"c_shoot",  chain:true, q:"広告の撮影が、試合の前日に入ってしまいました。",          ch:[["撮影に出す",{ money:0.5, teamFat:0.05 }],["断る(違約金 0.3億)",{ money:-0.3 }]] },
+  { k:"c_spike",  chain:true, p:true, q:"{n} の新しいスパイクが、足に合わないようです。",    ch:[["元のスパイクに戻す(0.3億)",{ money:-0.3 }],["慣れるまで使わせる",{ bet:[0.5,"sniff","injProne"] }]] },
+  { k:"c_rehab",  chain:true, p:true, q:"{n} が、同じ箇所に痛みを訴えています。",          ch:[["休ませる",{ fat:-0.1 }],["使い続ける",{ bet:[0.4,"iron","injProne"] }]] },
+  { k:"c_back",   chain:true, p:true, q:"{n} が「完全に戻りました」と言っています。",      ch:[["次の試合から使う",{ player:"burst" }],["もう少し様子を見る",{ fat:-0.05 }]] },
+  { k:"c_critic", chain:true, q:"反論の会見が話題になり、記者たちが次の試合を待ち構えています。", ch:[["受けて立つ",{ teamBet:[0.5,"resolve","slump"] }],["沈黙する",{}]] },
+  { k:"c_intl",   chain:true, p:true, q:"{n} が、代表の試合で決勝点を決めました！",        ch:[["クラブでも称える",{ player:"star", side:"{n}、代表で決勝点" }],["浮かれないよう釘を刺す",{ player:"growth" }]] },
+  { k:"c_coach",  chain:true, p:true, q:"代表監督から、{n} を送り出さなかったことに苦情が届きました。", ch:[["謝って次は送り出す",{ player:"callup", fat:0.06 }],["方針を貫く",{ bet:[0.5,null,"rebel"], fans:-500 }]] },
+  { k:"c_youth",  chain:true, q:"以前クラブハウスに来ていた子が、うちの下部組織に入りたいそうです。", ch:[["迎え入れる",{ youth:1 }],["今は見送る",{}]] },
+  { k:"c_trip",   chain:true, q:"遠征先のサポーターが、前の日から歓迎してくれていたそうです。", ch:[["お礼に交流会を開く",{ fans:1200, teamFat:0.02 }],["気持ちだけ受け取る",{ fans:300 }]] },
+  { k:"c_extra",  chain:true, p:true, q:"{n} の居残り練習が、毎日続いています。",          ch:[["休ませる",{ fat:-0.06 }],["続けさせる",{ bet:[0.5,"awaken","tire2"] }]] },
+  { k:"c_event",  chain:true, q:"イベントの疲れが抜けず、選手たちの動きが重そうです。",    ch:[["練習を軽くする",{ teamFat:-0.06 }],["気合いで乗り切る",{ teamBet:[0.4,"unity","slump"] }]] },
   // 練習のイベント(→docs/26 §26.4)。tr … 次のチーム練習に1回だけ出るレア訓練(配列なら1つを選ぶ)/ need … スタジアム・施設の条件 / w … 選ばれやすさ(段が高いほど大きい)
   { k:"trMedia", tr:"非公開練習", need:{ stad:5 }, w:5, q:"メディアが練習を取材に来ています。今日は非公開練習にしましょうか？", ch:[["非公開にする",{ train:1 }],["公開のままにする",{}]] },
   { k:"trFans",  tr:"フルコート3対3", need:{ stad:3 }, w:3, q:"サポーターが練習を見に来ています。見せる練習「{t}」をしませんか？", ch:[["やろう",{ train:1 }],["いつもどおりで",{}]] },
@@ -7246,6 +7285,7 @@ const NOTE_HOW={
   fever:"ファンが 1万・3万・6万・10万人を越える", crowded:"カップの試合が3つ続く", afterglow:"大会で優勝する",
   injRes:"同じ選手を任期の中で5回メディカルでケアする", injProne:"同じ選手が任期の中で2回ケガをする",
   rebel:"出場なしが15試合続く / 出来事「移籍の噂」を放っておく", growth:"23歳以下の選手の★が上がる / 出来事で話を聞く・自主練に付き合う",
+  newcomer:"任期の途中に SQUAD へ加える(チームの★の平均が1以上のとき)",
   rookie:"23歳以下の選手を SQUAD に加える", veteran:"31歳以上の選手を SQUAD に加える",
   bandiera:"任期の中でチームでいちばん早く70試合に出場する", supersub:"途中出場で2得点する", ace:"先発で10得点する",
   pillar:"キャプテンとして30試合先発する", mvp:"格 S・A の大会の決勝で MVP になる", strat:"試合の最後の KP として10勝する",
@@ -7280,6 +7320,10 @@ const PV_ME=["俺","僕","私","自分"];
  *   star … スター1人ごとの入場料とスポンサー収入の倍率 / trouble … 問題児1人ごとのスポンサー収入の倍率
  *   giantN・titleN・promoN … ジャイアントキリング・大会の優勝・昇格の試合でスターになる人数 / gossipN … 問題児になるゴシップの回数(任期の中) */
 TUNING.tag.fame={ star:1.3, trouble:0.85, giantN:1, titleN:2, promoN:2, gossipN:2, starCap:4, starGossip:0.02 };   // starCap … スターの倍率の上限 / starGossip … スターが試合のたびにゴシップを付けられる率(→docs/24 §24.6)
+// 殿堂(→docs/56)。ap … 通算の出場 / follow … ついてきた任期 / 至高の輝き + 賞1つ以上でも入る
+TUNING.hof={ ap:300, follow:3 };
+// 出来事の続き(→docs/57)。max … 同時に持てる続きの種の数
+TUNING.evChain={ max:3 };
 
 /* 生成物。手で編集しない。 python tools/gen_trainings.py が tools/train_source.txt から書き出す。
    特殊練習(→docs/05 §5.3)。基本練習6種の上位として、同じ slot の枠に差し替わって出る。
@@ -11244,7 +11288,7 @@ function doTraining(S,i,intensity){
   if(o.sp<0){
     for(const id of ids){
       const g=S.g.pl[id], top=STATS.slice().sort((a,b)=>CARDS[id][b]-CARDS[id][a]).slice(0,2);
-      g.ie+=(I.train+(top.includes(o.param)?I.trainFit:0))*k*growK(id,S)*facK(S,"train")*tagK(S,"exp");
+      g.ie+=(I.train+(top.includes(o.param)?I.trainFit:0))*k*growK(id,S)*facK(S,"train")*tagK(S,"exp")*playerTagK(S,id,"exp");
       g.tr[o.param]=(g.tr[o.param]||0)+1;
     }
     graphAdd(S,PARAM_AXIS[o.param],R.basic*k*gk); ups=[PARAM_AXIS[o.param]];
@@ -11252,7 +11296,7 @@ function doTraining(S,i,intensity){
     const t=TRAIN_SP[o.sp], e=t.eff, all=t.up.length===6;
     for(const id of ids){
       const g=S.g.pl[id];
-      g.ie+=(I.spTrain+(e.ind||0))*k*growK(id,S)*facK(S,"train")*tagK(S,"exp");
+      g.ie+=(I.spTrain+(e.ind||0))*k*growK(id,S)*facK(S,"train")*tagK(S,"exp")*playerTagK(S,id,"exp");
       g.tr[o.param]=(g.tr[o.param]||0)+1;
       // 練習で入る特殊能力の経験は、★突破の話(！)の手前で止める。話はミーティングで経験を足して出す(印が増えすぎないように)
       if(e.sp){ const add=e.sp*G0.sp.train*k*facK(S,"tact")*mtK(S,"sp"); g.se=g.ss<4&&g.se<G0.sp.need[g.ss]?Math.min(g.se+add,G0.sp.need[g.ss]-1):g.se+add; }
@@ -11448,10 +11492,11 @@ function doIndTrain(S,id,choice){
     const r=mulberry32((S.seed^hashStr("it:"+S.term+":"+S.played+":"+S.g.cn+":"+id+":"+k))>>>0)();
     if(r<p){
       g.ie-=I.need[g.is]; g.is++; res=0;
-      const card=CARDS[id], room=card[k]+(g.up[k]||0)<STAT_MAX;
-      if(room)g.up[k]=(g.up[k]||0)+I.starUp;
-      out.push(nameOf(card)+" 個人能力 ★"+g.is+(room?"("+STAT_LABEL[k]+" +"+I.starUp+")":""));
-      plHist(S,id,"個人能力 ★"+g.is+(room?"("+STAT_LABEL[k]+" +"+I.starUp+")":""));
+      const card=CARDS[id], gain=starGain(card), room=gain>0&&card[k]+(g.up[k]||0)<STAT_MAX;
+      if(room)g.up[k]=Math.min(STAT_MAX-card[k],(g.up[k]||0)+gain);
+      out.push(nameOf(card)+" 個人能力 ★"+g.is+(room?"("+STAT_LABEL[k]+" +"+gain+")":""));
+      plHist(S,id,"個人能力 ★"+g.is+(room?"("+STAT_LABEL[k]+" +"+gain+")":""));
+      newcomerCheck(S,out);
     }else{
       g.ie=Math.floor(g.ie*P.failKeep); res=2;
       if(g.mot>0)g.mot=Math.max(1,g.mot-1);
@@ -11622,7 +11667,11 @@ function awakePts(n,rng){
   const D=TUNING.grow.dup, p=D.awakeP.map((v,i)=>Math.max(0,v+D.awakeStep[i]*n)), t=p.reduce((a,b)=>a+b,0);
   const a=D.awakeAdd||0; let r=rng()*t; for(let i=0;i<3;i++){ if(r<p[i])return i+1+a; r-=p[i]; } return 1+a;
 }
-const awakeGain=(S,id,rng)=>awakePts(dupOf(S,id),rng);
+const awakeGain=(S,id,rng)=>Math.round(awakePts(dupOf(S,id),rng)*rarK(CARDS[id]));   // 伸び幅はレア度で(→docs/55 案A)
+/** レア度の伸び幅の倍率(自分の選手だけ)。ATLE は 0 */
+const rarK=c=>{ const R=TUNING.grow.ind.rarK; return c&&R[c.rar]!=null?R[c.rar]:1; };
+/** ★1つで上がる値(小数1桁) */
+const starGain=c=>Math.round(TUNING.grow.ind.myStarUp*rarK(c)*10)/10;
 /** 覚醒のポイントを能力に割り振る(自分の選手と相手クラブで同じ。→docs/14 §14.207・docs/31)。up = いまの上乗せ。返り値は { 能力: 上がる値 } */
 function awakeSplit(card,up,pts,rng){
   const add={}, room=k=>STAT_MAX-card[k]-(up[k]||0)-(add[k]||0);
@@ -11646,7 +11695,7 @@ function awaken(S,id,rng,out){
   const got=STATS.filter(k=>add[k]).map(k=>{ g.up[k]=(g.up[k]||0)+add[k]; return STAT_LABEL[k]+" +"+add[k]; });
   const sum=STATS.reduce((a,k)=>a+(add[k]||0),0);
   g.is=5; g.q=false; g.ie=0;
-  out.push("⭐ "+nameOf(card)+" が覚醒！("+got.join("・")+")"+(GAIN_MARK[sum-(TUNING.grow.dup.awakeAdd||0)]||"")); plHist(S,id,"覚醒("+got.join("・")+")");
+  out.push("⭐ "+nameOf(card)+" が覚醒！"+(got.length?"("+got.join("・")+")":"")+(GAIN_MARK[sum-(TUNING.grow.dup.awakeAdd||0)]||"")); plHist(S,id,"覚醒("+got.join("・")+")");
   if(S.ts&&S.ts.awake!=null)S.ts.awake++;
   newsOf("awake",[id],out);
 }
@@ -11669,6 +11718,7 @@ function afterMatchGrowth(S,fx,res){
   for(let a=0;a<on.length;a++)for(let b=a+1;b<on.length;b++)
     linkExp(S,on[a],on[b],L.match*linkBonusK(on[a],on[b]),linkCap(on[a],on[b]));
   for(const id in S.g.pl)checkInd(S,id,out);
+  newcomerCheck(S,out);
   settleLinks(S,out);
   // フレンドリーマッチの勝利で開花: **その試合に出場していれば**(途中出場・途中交代も可。スーパーサブの KP も。→docs/21 §21.5)
   if(fx.kind==="friendly"&&res.win){
@@ -12349,7 +12399,12 @@ function joinTags(S,id,out){
   const P=TUNING.tag.player, c=CARDS[id]; if(!c||!S.g||!S.g.pl[id])return;
   if(c.age<=P.rookieAge)addPlayerTag(S,id,"rookie",out);
   else if(c.age>=P.vetAge)addPlayerTag(S,id,"veteran",out);
+  if(S.played>=TUNING.grow.join.from&&c.rar!=="A"&&teamStarAvg(S,id)>=1)addPlayerTag(S,id,"newcomer",out);   // 途中加入の伸びしろ(→docs/55 案C)
 }
+/** 先発の個人能力の★の平均(伸びしろの選手を除く) */
+function teamStarAvg(S,skip){ const xs=S.sq.slice(0,11).filter(id=>id!==skip&&S.g.pl[id]&&!pHas(S,id,"newcomer")).map(id=>S.g.pl[id].is); return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:0; }
+/** 伸びしろ: チームの★の平均(切り捨て)に届いたら外す */
+function newcomerCheck(S,out){ for(const id in S.g.pl)if(pHas(S,id,"newcomer")&&S.g.pl[id].is>=Math.floor(teamStarAvg(S,id)))dropPlayerTag(S,id,"newcomer",out); }
 /** その選手にいちばん合う特性(role … いまのポジション。無ければカードのポジション)。カードの型 → 当たらなければ能力の近さ(→docs/23 §23.13 B) */
 function bestTrait(S,id,role){
   const c=CARDS[id], roles=role?[role]:(c.roles||[c.pos]), ok=k=>TAGS[k]&&TAGS[k].kind==="trait"&&TAGS[k].pos.some(p=>roles.includes(p));
@@ -12506,12 +12561,15 @@ function autoTeamTags(S,fx,res,out){
 /** 出来事を起こすか(試合のあと)。答えるまで次は起きない */
 function tagEventRoll(S){
   if(S.g.tev||S.termOver)return;
+  // 出来事の続き(→docs/57): 時が来た種があれば、それを先に。選手が SQUAD にいなければ種は消える
+  const sd=S.g.seeds||[], due=sd.findIndex(x=>x.at<=S.played);
+  if(due>=0){ const x=sd.splice(due,1)[0], ev=TAG_EVENTS.find(e=>e.k===x.k); if(ev&&(!ev.p||(x.id&&S.sq.includes(x.id)))){ S.g.tev={ k:ev.k, id:ev.p?x.id:null }; return; } }
   const r=mulberry32((S.seed^hashStr("tev:"+S.term+":"+S.played))>>>0);
   if(r()>=TUNING.tag.event.p)return;
   const sq=S.sq.filter(id=>S.g.pl[id]&&S.g.pl[id].mot>0);
   // pick … 選ぶ選手(inj = ケガをしたことがある / cap = キャプテン)。当てはまる選手がいない出来事は選ばない(→docs/23 §23.12 ③)
   const who=e=>e.pick==="inj"?sq.filter(id=>pCnt(S.g.pl[id]).inj>0):e.pick==="cap"?sq.filter(id=>S.roles&&S.roles.cap===id):sq;
-  const base=TAG_EVENTS.filter(e=>!e.tr&&(!e.p||who(e).length));
+  const base=TAG_EVENTS.filter(e=>!e.tr&&!e.chain&&(!e.p||who(e).length));
   if(!base.length)return;
   const ev=base[Math.floor(r()*base.length)], pool=who(ev);
   S.g.tev={ k:ev.k, id:ev.p&&pool.length?pool[Math.floor(r()*pool.length)]:null };
@@ -12667,7 +12725,14 @@ function answerTagEvent(S,i){
   if(R.fat&&id){ const g=S.g.pl[id]; g.fat=clamp(g.fat+R.fat,0,TUNING.grow.int.fatMax); }
   // 第2弾の語彙(→docs/23 §23.12 ③): 資金・ファン・SQUAD 全員の疲労・確率でチームのタグ
   if(R.money){ S.money=Math.round((S.money+R.money)*100)/100; out.push("資金 "+(R.money>0?"+":"")+R.money+"億"); }
-  if(R.fans&&S.biz){ S.biz.fans+=R.fans; out.push("ファン +"+R.fans+"人"); }
+  if(R.fans&&S.biz){ S.biz.fans=Math.max(0,S.biz.fans+R.fans); out.push("ファン "+(R.fans>0?"+":"")+R.fans+"人"); }
+  // 出来事の続き(→docs/57): drop … 選手のタグを外す / bond … 絆 / youth … ルーキーカード / side … 次の号の2面の記事 / next … 続きの種
+  if(R.drop&&id&&pHas(S,id,R.drop))dropPlayerTag(S,id,R.drop,out);
+  if(R.bond&&id&&S.g.pl[id]){ S.g.pl[id].bond+=R.bond; out.push(nameOf(CARDS[id])+" との絆が深まった"); }
+  if(R.youth&&typeof scoopRookie==="function"){ const y=scoopRookie(S,mulberry32((S.seed^hashStr("cy:"+S.term+":"+S.played))>>>0)); if(y){ S.coll[y]=(S.coll[y]||0)+1; out.push("🌱 "+nameOf(CARDS[y])+" のルーキーカードを手に入れた"); } }
+  if(R.side)(S.pside||(S.pside=[])).push(R.side.split("{n}").join(id?nameOf(CARDS[id]):""));
+  if(R.next){ const n=R.next, r=mulberry32((S.seed^hashStr("cn:"+S.term+":"+S.played+":"+n.k))>>>0);
+    if(r()<n.p){ const sd=S.g.seeds||(S.g.seeds=[]); if(sd.length<TUNING.evChain.max)sd.push({ k:n.k, id, at:S.played+n.after[0]+Math.floor(r()*(n.after[1]-n.after[0]+1)) }); } }
   if(R.teamFat){ for(const x of S.sq){ const g=S.g.pl[x]; if(g)g.fat=clamp((g.fat||0)+R.teamFat,0,TUNING.grow.int.fatMax); } out.push(R.teamFat>0?"チームに疲れが残った":"チームの疲れが抜けた"); }
   if(R.teamBet){ const [p,hit,miss]=R.teamBet, ok=mulberry32((S.seed^hashStr("ttb:"+S.term+":"+S.played))>>>0)()<p; addTeamTag(S,ok?hit:miss,out); }
   if(!out.length)out.push("いつもどおりに戻った");
@@ -13067,6 +13132,19 @@ function nextPay(pay,P){
   else{ const k=T.dn[0]*(1+Math.pow(pay/T.dn[1],T.dn[2])); v=pay*(1+k*d); }
   return Math.max(T.payMin,Math.round(v*10)/10);
 }
+/**
+ * 殿堂(→docs/56 B)。任期の終わりに、ついてきた任期を数え、条件を満たしたカードを殿堂へ。返り値は新しく入ったカード
+ * 条件: 至高の輝き + 長い期間の賞1つ以上 / ついてきた任期が follow 以上 / 通算の出場が ap 以上
+ */
+function hofJudge(S){
+  const C=TUNING.hof, F=S.fol||(S.fol={}), H=S.hof||(S.hof={}), got=[];
+  for(const id of followers(S))F[id]=(F[id]||0)+1;
+  const ids=new Set(Object.keys(S.car||{}).concat(Object.keys(F)));
+  for(const id of ids){ if(!CARDS[id]||H[id])continue;
+    const r=(S.car||{})[id]||{}, hon=((S.honors||{})[id]||[]).length;
+    if((carLv(S,id)>=3&&hon>=1)||(F[id]||0)>=C.follow||(r.ap||0)>=C.ap){ H[id]={ term:S.term }; got.push(id); if(typeof paperNews==="function")paperNews(S,{ t:"hof", id }); } }
+  return got;
+}
 /** 任期が終わった瞬間に呼ぶ。結果を S.tend に置き、歴代に積む */
 function endTerm(S){
   if(typeof awTermEnd==="function")awTermEnd(S);   // 任期の賞(→docs/37)。授賞式は任期の終わりの画面の前に
@@ -13087,7 +13165,10 @@ function endTerm(S){
   S.tend={ term:S.term, title:title.id, salary, total:S.salary, fac:S.fac, facUp:S.fac>before,
     grade:title.grade, follow:followers(S), facts:x, club:cp?cp.name:null, exp, mis:(S.ts.misLog||[]).slice(), misSal, pay0, payEv, ev:ev.P, req, parts:ev.parts,
     misK:exp?(exp.ok?misUp(pay0):-misDn(pay0)):0 };
-  S.career.push({ term:S.term, title:title.id, w:x.w, d:x.d, l:x.l, titles:x.titles, salary, money:Math.round(x.money) });   // money … その任期に稼いだ資金(最高額を競う)
+  // 率いたクラブ(→docs/56 A)。クラブの名前・略称・色・エンブレムと Div を残す
+  const cl=S.club?{ name:S.club.name, short:S.club.short, color:S.club.color, emblem:S.club.emblem, grade:S.grade||1 }:null;
+  S.career.push({ term:S.term, title:title.id, w:x.w, d:x.d, l:x.l, titles:x.titles, salary, money:Math.round(x.money), club:cl });
+  S.tend.hof=hofJudge(S);   // money … その任期に稼いだ資金(最高額を競う)
   return S.tend;
 }
 /**
@@ -14791,6 +14872,9 @@ const PAPER_TOPIC={
   join:{ tag:"MERCATO", head:["新戦力 {p}、{me}に加入","{me}が{p}を獲得 ― {pos}の補強に成功","電撃加入！ {p}が{me}のユニフォームに袖を通す"],
     sub:["{club}から加わった{age}歳。{mgr}監督の構想の中心に","即戦力の補強。ポジション争いがさらに激しくなる"],
     lead:["{me}は{p}の加入を発表した。{club}でプレーしてきた{age}歳の{pos}で、{rar}のカード。クラブ関係者は「チームに足りなかったピース」と期待を寄せる。"] },
+  hof:{ tag:"HALL OF FAME", head:["{p}、{me}の殿堂入り","クラブの歴史に名を刻む ― {p}が殿堂へ","{me}の象徴、{p}が殿堂に"],
+    sub:["通算 {ap} 試合。{mgr}監督とともに歩んだ日々が、クラブの歴史になった","積み重ねた記録が、色あせない勲章に変わった"],
+    lead:["{me}は{p}の殿堂入りを発表した。通算 {ap} 試合に出場し、{gl} 得点。{mgr}監督のもとで長く戦い続けた{pos}の名は、これからもクラブハウスに残り続ける。"] },
   mentor:{ tag:"MANAGER", head:["{mt}、{me}の{mgr}監督を認める","師弟の絆 ―「{ttl}」{mt}が太鼓判","{mgr}監督、{mt}の教えをやり遂げる"],
     sub:["「{ttl}」と呼ばれた男が、弟子の成長に目を細めた","師から受け継いだものを、次はピッチで示す番だ"],
     lead:["「{ttl}」として知られる{mt}が、{me}の{mgr}監督について「もう教えることはない」と語った。この任期、師弟として歩んできた二人。その教えは、確かにクラブに根づいている。"] },
@@ -14894,6 +14978,7 @@ function makeArticle(S,M,L,RT){
   const q=mine[1]?nameOf(CARDS[mine[1].id]):v.p;
   // うわさ話: ときどき本当かもしれない手がかり(スクープ。→docs/38)。紙面に SCOOP? の判子
   const sc=typeof scoopLead==="function"?scoopLead(S,rng):null;
+  for(const x of (S.pside||[]).splice(0))side.unshift(x);   // 出来事の続きの記事(→docs/57)
   if(sc)side.push(sc.txt); else if(v.p)side.push("【うわさ】"+paperFill(pick(PAPER_RUMOR),Object.assign({},v,{ q })));
   const art={ no:S.played, term:S.term, comp:L.comp, label:L.label||"", opp:L.opp, hg, ag, pso:pso||null, kind, topic:"match",
     head, sub, lead, quote, side:side.slice(0,4), mvp:mvp?{ id:mvp.id, r:mvp.r }:null, photo:mvp?mvp.id:null, scoop:sc&&side.slice(0,4).includes(sc.txt)?sc:null };
@@ -14912,6 +14997,7 @@ function paperTopic(S,L,art,v,pick,rng){
   if(S.shineNew&&CARDS[S.shineNew]&&find(/^◆ .+「至高の輝き」/)){ const id=S.shineNew, r=(S.car||{})[id]||{}; t="shine"; x=Object.assign(pc(id),{ ap:r.ap||0, gl:r.gl||0, as:r.as||0 }); photo=id; }
   if(!t&&(m=find(/^⭐ (.+?) が覚醒/))){ const id=S.sq.find(i=>nameOf(CARDS[i])===m[1]); if(id){ t="awaken"; x=pc(id); photo=id; } }
   if(!t&&find(/^⬆ 昇格/)&&typeof divName==="function"){ t="promo"; x={ div:divName(S.grade+1) }; }
+  if(!t){ const n=news.filter(n=>n.t==="hof"&&CARDS[n.id]).pop(); if(n){ const r=(S.car||{})[n.id]||{}; t="hof"; x=Object.assign(pc(n.id),{ ap:r.ap||0, gl:r.gl||0 }); photo=n.id; } }   // 殿堂(→docs/56)
   if(!t){ const n=news.filter(n=>n.t==="mentor").pop(); if(n){ t="mentor"; x={ mt:n.nm, ttl:n.ttl }; photo=null; } }   // 師弟関係(→docs/53 §53.9)
   if(!t){ const j=news.filter(n=>n.t==="join"&&CARDS[n.id]).pop(); if(j){ t="join"; x=pc(j.id); photo=j.id; } }
   if(!t){ const n=news.filter(n=>n.t==="stad").pop(); if(n&&typeof TUNING!=="undefined"){ const sd=TUNING.biz.stad[n.lv-1]; t="stad"; x={ st:sd.name, cap:(sd.cap/10000).toFixed(1), lv:n.lv }; photo=null; art.stadLv=n.lv; } }
@@ -15109,7 +15195,8 @@ function cardBackHtml(c,x){
   x=x||{};
   const sk=c.skill?SKILLS[c.skill]:null, st=styleOfCard(c), R=typeof rareOfCard==="function"?rareOfCard(c):null;
   const bar=k=>{ const v=c[k], w=v/STAT_MAX*100; return '<div class="cb-st"><i>'+STAT_LABEL[k]+'</i><em><u style="width:'+w.toFixed(0)+'%"></u></em><b>'+(Math.round(v*10)/10)+'</b></div>'; };
-  return '<div class="cardback r-'+rarCls(c.rar||"B")+'">'+
+  const hof=typeof CL!=="undefined"&&CL.S&&CL.S.hof&&CL.S.hof[c.id];   // 殿堂入りの印(→docs/56 C)
+  return '<div class="cardback r-'+rarCls(c.rar||"B")+(hof?' hof':'')+'">'+(hof?'<i class="cb-hof">HALL OF FAME</i>':'')+
     '<div class="cb-head"><b class="cb-no">'+c.no+'</b><div><b>'+nameOf(c)+'</b><small>'+(typeof cardNoOf==="function"?cardNoOf(c)+' ・ ':'')+(typeof clubOfCard==="function"?clubOfCard(c):'')+(c.age?' ・ '+c.age+'歳':'')+'</small></div>'+
       '<span class="cb-pos '+c.pos.toLowerCase()+'">'+c.pos+'</span></div>'+
     '<div class="cb-body'+(x.front?' wf':'')+'">'+(x.front?'<div class="cb-front">'+x.front+'</div>':'')+'<div class="cb-map">'+aptMapSvg(c)+'<small>'+c.roles.join(" / ")+'</small></div>'+
@@ -17377,12 +17464,22 @@ function termEndHtml(){
     '<button class="btn btn-main" data-act="term">次の任期へ</button></section>';
   return h;
 }
+/** 歴代の任期のクラブのエンブレム */
+const careerEmb=(cl,size)=>embSvg("azr",cl.name||"",Math.round(size*1.1),{ color:cl.color, design:cl.emblem, text:cl.short });
+/** 殿堂の棚(→docs/56 C)。押すとカードの詳細 */
+function hofHtml(){
+  const S=CL.S, H=S.hof||{}, ids=Object.keys(H).filter(id=>CARDS[id]).sort((a,b)=>H[a].term-H[b].term);
+  if(!ids.length)return "";
+  return '<section class="card hof"><h3>HALL OF FAME</h3><div class="hof-list">'+ids.map(id=>{ const c=CARDS[id], r=(S.car||{})[id]||{}, a=artSrc(c,"play"), hon=((S.honors||{})[id]||[]).length;
+    return '<button class="hof-row" data-act="card" data-id="'+id+'">'+(a?'<img src="'+a+'" alt="">':'<i></i>')+'<b>'+nameOf(c)+'</b><small>第'+H[id].term+'任期 ・ '+(r.ap||0)+'試合'+(hon?' ・ 受賞 '+hon:'')+((S.fol||{})[id]?' ・ '+S.fol[id]+'任期':'')+'</small></button>'; }).join("")+'</div></section>';
+}
 /** 歴代の任期 */
 function careerHtml(){
   const S=CL.S;
   if(!S.career.length)return "";
   const best=Math.max(...S.career.map(c=>c.money||0));
-  return '<section class="card"><h3>HISTORY</h3><table class="tbl">'+
+  const cls=S.career.filter(c=>c.club);   // 率いたクラブ(→docs/56 A)
+  return '<section class="card"><h3>HISTORY</h3>'+(cls.length?'<div class="hs-clubs">'+cls.map(c=>'<span><i>'+careerEmb(c.club,30)+'</i><small>'+embEsc(c.club.short||"")+'</small><em>'+c.term+'</em></span>').join("")+'</div>':'')+'<table class="tbl">'+
     '<tr><th></th><th></th><th>勝</th><th>分</th><th>敗</th><th>冠</th><th>資金</th><th>年俸</th></tr>'+
     S.career.map(c=>'<tr'+(c.money&&c.money===best?' class="me"':'')+'><td>第'+c.term+'任期</td><td class="nm2">'+titleOf(c.title).name+'</td><td>'+c.w+'</td><td>'+c.d+
       '</td><td>'+c.l+'</td><td>'+c.titles+'</td><td>'+(c.money!=null?c.money:"—")+'</td><td>'+c.salary+'</td></tr>').join("")+'</table></section>';
@@ -18621,7 +18718,7 @@ function managerTabHtml(){
     '<section class="card"><h3>CAREER RECORD</h3>'+
       '<div class="rec"><div><b>'+all.w+'</b><small>勝</small></div><div><b>'+all.d+'</b><small>分</small></div><div><b>'+all.l+'</b><small>敗</small></div>'+
       '<div><b>'+S.titles.length+'</b><small>タイトル</small></div><div><b>'+payTxt(S.pay!=null?S.pay:0)+'</b><small>年俸(億)</small></div></div></section>'+
-    rvHtml()+trophyShelfHtml()+careerHtml()+noteHtml()+fragMgrHtml()+storyMgrHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
+    rvHtml()+trophyShelfHtml()+careerHtml()+hofHtml()+noteHtml()+fragMgrHtml()+storyMgrHtml()+secClubHtml()+settingsHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
 }
 function tabbarHtml(){
   const S=CL.S;
@@ -18681,7 +18778,8 @@ function finishFixture(M){
   sceneResult(M,L,RT=>{
     const done=()=>{ sceneHide(); showClub(); };
     // 任期の最後の試合のあとは、カードの次に授賞式(→docs/37 §37.4)
-    const aw=()=>{ const S=CL.S; if(S.tAwards&&S.tAwards.length&&!S.tAwShown){ S.tAwShown=true; persist(S); sceneAwards(S.tAwards,done); } else done(); };
+    const hof=()=>{ const S=CL.S, h=S.tend&&S.tend.hof; if(h&&h.length&&!S.tend.hofShown){ S.tend.hofShown=true; persist(S); sceneHof(h,done); } else done(); };   // 殿堂入りの式(→docs/56)
+    const aw=()=>{ const S=CL.S; if(S.tAwards&&S.tAwards.length&&!S.tAwShown){ S.tAwShown=true; persist(S); sceneAwards(S.tAwards,hof); } else hof(); };
     const card=()=>{ if(L&&L.card)sceneCard(L.card,L.cardNew,aw); else aw(); };
     if(L&&L.lines.some(x=>/^🏆 /.test(x)))sceneTrophy(M,L,card); else sceneLocker(M,L,RT,card);
   });
@@ -22258,6 +22356,20 @@ function sndShutter(){ if(sndOk())noiseBurst(now(),0.08,0.35,"highpass",2500,400
 /**
  * 任期の終わりの授賞式(→docs/37 §37.4)。賞ごとに1場面: 賞の名前 → 候補3人が並ぶ → 受賞者の発表。TOUCH で次の賞へ
  */
+/** 殿堂入りの式(→docs/56 B)。授賞式のあと、新しく入った選手を1人ずつ */
+function sceneHof(list,go){
+  const S=CL.S; let i=0;
+  const one=()=>{ const id=list[i]; if(!id){ go(); return; } const c=CARDS[id], r=(S.car||{})[id]||{}, f=artSrc(c,"stand"), hon=((S.honors||{})[id]||[]).length;
+    sceneShow("sc-award sc-hof",
+      '<div class="aw-head"><small>HALL OF FAME</small><b>殿堂入り</b><i>第'+S.term+'任期'+(list.length>1?' ・ '+(i+1)+' / '+list.length:'')+'</i></div>'+
+      '<div class="hof-pic">'+(f?'<img src="'+f+'" alt="">':'')+'</div>'+
+      '<div class="aw-win me"><small>'+c.pos+'</small><b>'+nameOf(c)+'</b><em>'+(r.ap||0)+' 試合 ・ '+(r.gl||0)+' 得点'+(hon?' ・ 受賞 '+hon:'')+'</em></div>'+
+      '<div class="touch sm">TOUCH</div>',
+      { next:()=>{ i++; one(); }, lock:1700 });
+    setTimeout(sndFanfare,900);
+  };
+  one();
+}
 function sceneAwards(list,go){
   const S=CL.S; let i=0;
   const face=x=>x.id==="mgr"?(S.mgr?mgrArt(S.mgr.av,"full"):null):/^mgr:/.test(x.id)?null:(CARDS[x.id]?artSrc(CARDS[x.id],"stand"):null);

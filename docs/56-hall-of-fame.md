@@ -43,3 +43,12 @@
 1. 殿堂入りの条件(上の3つのどれか)でよいか。数(300試合・3任期)
 2. 殿堂入りに効き目(能力の上乗せなど)を付けるか、名誉だけにするか(案: 名誉だけ。育成の効きの話と混ぜない)
 3. 率いたクラブの列を MANAGER の CAREER に置くか、CLUB に置くか
+
+## 56.5 決まったこと・実装(2026-12-10)
+
+オーナーはすべて同意。条件は 56.2 のとおり(`TUNING.hof { ap:300, follow:3 }`)、名誉だけ(能力は上がらない)、率いたクラブは MANAGER の HISTORY の上に列で。
+
+- `term.js` の `hofJudge`(任期の終わり。ついてきた任期は `S.fol`、殿堂は `S.hof`)。歴代の記録の各任期に `club:{ name, short, color, emblem, grade }`
+- 式は `scenes.js` の `sceneHof`(授賞式のあと)。新聞は `paper.js` の話題 `hof`
+- MANAGER: HISTORY の上にエンブレムの列(`careerEmb`)、HALL OF FAME の棚(`hofHtml`。押すとカードの詳細)。カードの裏に HALL OF FAME の印
+- 秘書のほのめかしはまだ(次の段)

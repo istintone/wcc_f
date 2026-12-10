@@ -1394,3 +1394,20 @@ body.th-wl #club .cbm{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px}
 body.th-wl #club .cbm>.kc,body.th-wl #club .cbm>.cb-unk{width:calc((100% - 18px)/4);flex:none}
 body.th-wl #club .cbm>.kc.unown{opacity:.45;filter:grayscale(.6)}
 body.th-wl #club .cb-unk{min-height:80px;display:flex;align-items:center;justify-content:center;background:#e9e5dc;color:#a59f92;font-family:var(--f-num);font-weight:900;font-size:26px}
+/* 殿堂(→docs/56): 式の絵・HISTORY のクラブの列・MANAGER の棚・カードの裏の印 */
+#scene.sc-hof .aw-head small{color:#9a7414}
+#scene.sc-hof .hof-pic{width:200px;height:230px;margin:18px 0 8px;display:flex;align-items:flex-end;justify-content:center;
+  background:radial-gradient(closest-side,rgba(212,175,55,.45),rgba(212,175,55,0));animation:awIn .6s .3s both}
+#scene.sc-hof .hof-pic img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+body.th-wl #club .hs-clubs{display:flex;gap:10px;overflow-x:auto;padding:0 0 10px;margin-bottom:8px;border-bottom:1px solid var(--w-line,#e3ded5)}
+body.th-wl #club .hs-clubs span{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px}
+body.th-wl #club .hs-clubs small{font-family:var(--f-num);font-weight:800;font-size:10px;letter-spacing:.04em}
+body.th-wl #club .hs-clubs em{font-style:normal;font-family:var(--f-num);font-size:9px;color:#8a8f99}
+body.th-wl #club .hof-list{display:flex;flex-direction:column;gap:6px}
+body.th-wl #club .hof-row{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;
+  padding:6px 10px;border:0;background:linear-gradient(90deg,#fbf3dc,#fff 70%);box-shadow:inset 3px 0 0 #c9a23a;font:inherit;cursor:pointer}
+body.th-wl #club .hof-row img,body.th-wl #club .hof-row>i{grid-row:1/3;width:40px;height:40px;object-fit:cover;object-position:50% 10%}
+body.th-wl #club .hof-row b{font-weight:900;font-size:var(--fs-m,14px)}
+body.th-wl #club .hof-row small{font-size:var(--fs-xs,10.5px);color:#6b6f78}
+.cardback .cb-hof{position:absolute;top:-8px;right:10px;padding:1px 8px;font-style:normal;font-family:var(--f-num);font-weight:800;font-size:9px;letter-spacing:.14em;
+  color:#1b1203;background:linear-gradient(100deg,#b8892c,#f3dc95 50%,#b8892c);z-index:2}

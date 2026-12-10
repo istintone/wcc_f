@@ -111,6 +111,19 @@ function nextPay(pay,P){
   else{ const k=T.dn[0]*(1+Math.pow(pay/T.dn[1],T.dn[2])); v=pay*(1+k*d); }
   return Math.max(T.payMin,Math.round(v*10)/10);
 }
+/**
+ * 殿堂(→docs/56 B)。任期の終わりに、ついてきた任期を数え、条件を満たしたカードを殿堂へ。返り値は新しく入ったカード
+ * 条件: 至高の輝き + 長い期間の賞1つ以上 / ついてきた任期が follow 以上 / 通算の出場が ap 以上
+ */
+function hofJudge(S){
+  const C=TUNING.hof, F=S.fol||(S.fol={}), H=S.hof||(S.hof={}), got=[];
+  for(const id of followers(S))F[id]=(F[id]||0)+1;
+  const ids=new Set(Object.keys(S.car||{}).concat(Object.keys(F)));
+  for(const id of ids){ if(!CARDS[id]||H[id])continue;
+    const r=(S.car||{})[id]||{}, hon=((S.honors||{})[id]||[]).length;
+    if((carLv(S,id)>=3&&hon>=1)||(F[id]||0)>=C.follow||(r.ap||0)>=C.ap){ H[id]={ term:S.term }; got.push(id); if(typeof paperNews==="function")paperNews(S,{ t:"hof", id }); } }
+  return got;
+}
 /** 任期が終わった瞬間に呼ぶ。結果を S.tend に置き、歴代に積む */
 function endTerm(S){
   if(typeof awTermEnd==="function")awTermEnd(S);   // 任期の賞(→docs/37)。授賞式は任期の終わりの画面の前に
@@ -131,7 +144,10 @@ function endTerm(S){
   S.tend={ term:S.term, title:title.id, salary, total:S.salary, fac:S.fac, facUp:S.fac>before,
     grade:title.grade, follow:followers(S), facts:x, club:cp?cp.name:null, exp, mis:(S.ts.misLog||[]).slice(), misSal, pay0, payEv, ev:ev.P, req, parts:ev.parts,
     misK:exp?(exp.ok?misUp(pay0):-misDn(pay0)):0 };
-  S.career.push({ term:S.term, title:title.id, w:x.w, d:x.d, l:x.l, titles:x.titles, salary, money:Math.round(x.money) });   // money … その任期に稼いだ資金(最高額を競う)
+  // 率いたクラブ(→docs/56 A)。クラブの名前・略称・色・エンブレムと Div を残す
+  const cl=S.club?{ name:S.club.name, short:S.club.short, color:S.club.color, emblem:S.club.emblem, grade:S.grade||1 }:null;
+  S.career.push({ term:S.term, title:title.id, w:x.w, d:x.d, l:x.l, titles:x.titles, salary, money:Math.round(x.money), club:cl });
+  S.tend.hof=hofJudge(S);   // money … その任期に稼いだ資金(最高額を競う)
   return S.tend;
 }
 /**
