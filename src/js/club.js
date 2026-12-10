@@ -977,7 +977,10 @@ const myTeam=S=>Object.assign({},TEAMS.azr,S&&S.club?{ name:S.club.name, short:S
 
 /* ---------- 監督能力(→docs/10 §10.2 C) ----------
  * S.mab = { set:[セットした能力の id(最大3)], xp:{ id: 使った試合数 } }。監督のデータなので任期をまたいで残る */
-function mabRank(S,k){ const t=TUNING.mab.rankAt, x=(S.mab&&S.mab.xp[k])||0; let r=0; while(r+1<t.length&&x>=t[r+1])r++; return r; }
+function mabRankRaw(S,k){ const t=TUNING.mab.rankAt, x=(S.mab&&S.mab.xp[k])||0; let r=0; while(r+1<t.length&&x>=t[r+1])r++; return r; }
+/** チームスタイルのランクの上限は監督ランク(年俸)で決まる(→docs/58 §58.8 C7)。熟練度は上限を超えても積み、年俸が上がると一気に上がる */
+const mabCap=S=>{ const c=TUNING.mab.capByRank; return c[Math.min(c.length,Math.max(1,facLevel(S.pay!=null?S.pay:TUNING.term.pay0)))-1]; };
+function mabRank(S,k){ return Math.min(mabRankRaw(S,k),mabCap(S)); }
 const mabVal=(S,k)=>TUNING.mab.base[k]*TUNING.mab.rankK[mabRank(S,k)];
 /** 試合に渡す効き目 { id: 値 } */
 function mabOf(S){ const o={}; for(const k of (S.mab&&S.mab.set)||[])if(TUNING.mab.base[k]!=null)o[k]=mabVal(S,k); return o; }

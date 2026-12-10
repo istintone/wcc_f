@@ -471,6 +471,12 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
     check("セットして30試合でランク II、試合に効き目が渡る",E.mabRank(T,"center")===1&&E.playerDef(T).mab.center>E.TUNING.mab.base.center,JSON.stringify(E.playerDef(T).mab));
     E.toggleMab(T,"center"); T.played=100; T.termOver=true; E.endTerm(T); E.startNextTerm(T,TW);
     check("熟練度は任期をまたいで残る(監督のデータ)",T.mab.xp.center===30);
+    { const U=E.newCareer(990); U.mab.xp.center=300; U.pay=0.3; const r1=E.mabRank(U,"center"); U.pay=80; const r5=E.mabRank(U,"center");
+      check("チームスタイルのランクの上限は監督ランク(年俸)で決まる(→docs/58 §58.8 C7)",E.mabRankRaw(U,"center")===3&&r1===1&&r5===3,r1+" → "+r5); }
+    { const U=E.newCareer(991), id=U.sq[U.sq.length-1], g=U.g.pl[id]; g.bond=20; const out=[];
+      for(let i=0;i<20;i++){ U.played=i; E.bondDecay(U,out); } const g1=g.bond;
+      const x=U.sq[U.sq.length-2], h=U.g.pl[x]; h.bond=20; for(let i=0;i<20;i++){ U.played=20+i; if(i%3===0)h.bond+=1; E.bondDecay(U,out); }
+      check("呼ばない控えは5試合ごとに絆 −1、呼んでいれば下がらない(→docs/58 §58.8 C12)",g1===17&&h.bond===27,g1+" / "+h.bond); }
   }
   { // 称号のセット(→docs/10 §10.2 B)
     const T=E.newCareer(97); T.career=[{ term:1, title:"factory" },{ term:2, title:"rookie" }];

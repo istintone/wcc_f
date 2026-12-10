@@ -1416,3 +1416,4 @@ body.th-wl #club .hof-row small{font-size:var(--fs-xs,10.5px);color:#6b6f78}
   color:#1b1203;background:linear-gradient(100deg,#b8892c,#f3dc95 50%,#b8892c);z-index:2}
 body.th-wl #club .tr .trx{display:block;margin-top:1px;font-family:var(--f-num);font-size:10px;font-weight:700;letter-spacing:.08em;color:#8a8f98}   /* 練習の能力の略称(→docs/58 A16) */
 body.th-wl #club .tr.on .trx{color:inherit;opacity:.8}
+body.th-wl #club .mab i .lk{width:10px;height:10px;margin-left:3px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2.4}   /* ランクが監督ランクの上限で止まっている(→docs/58 §58.8 C7) */

@@ -742,6 +742,7 @@ function afterMatchGrowth(S,fx,res){
     linkExp(S,on[a],on[b],L.match*linkBonusK(on[a],on[b]),linkCap(on[a],on[b]));
   for(const id in S.g.pl)checkInd(S,id,out);
   newcomerCheck(S,out);
+  bondDecay(S,out);
   settleLinks(S,out);
   // フレンドリーマッチの勝利で開花: **その試合に出場していれば**(途中出場・途中交代も可。スーパーサブの KP も。→docs/21 §21.5)
   if(fx.kind==="friendly"&&res.win){
@@ -1431,6 +1432,19 @@ function joinTags(S,id,out){
 /** 先発の個人能力の★の平均(伸びしろの選手を除く) */
 function teamStarAvg(S,skip){ const xs=S.sq.slice(0,11).filter(id=>id!==skip&&S.g.pl[id]&&!pHas(S,id,"newcomer")).map(id=>S.g.pl[id].is); return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:0; }
 /** 伸びしろ: チームの★の平均(切り捨て)に届いたら外す */
+/**
+ * 絆は呼ばないと少しずつ薄れる(→docs/58 §58.8 C12)。COACHING などで絆が上がった試合から数えて、
+ * 控えは decay.bench、先発は decay.starter 試合ごとに −1。信頼の段が下がったときだけ知らせる
+ */
+function bondDecay(S,out){
+  const D=TUNING.term.bondDecay, xi=new Set(S.sq.slice(0,11));
+  for(const id in S.g.pl){ const g=S.g.pl[id];
+    if(g.callAt==null||(g.bond||0)>(g.bondSeen||0))g.callAt=S.played;
+    const n=xi.has(id)?D.starter:D.bench;
+    if((g.bond||0)>0&&S.played-g.callAt>=n){ const lv=trustLv(g); g.bond--; g.callAt=S.played;
+      if(trustLv(g)<lv&&CARDS[id])out.push(nameOf(CARDS[id])+" との距離が、少し離れた"); }
+    g.bondSeen=g.bond||0; }
+}
 function newcomerCheck(S,out){ for(const id in S.g.pl)if(pHas(S,id,"newcomer")&&S.g.pl[id].is>=Math.floor(teamStarAvg(S,id)))dropPlayerTag(S,id,"newcomer",out); }
 /** その選手にいちばん合う特性(role … いまのポジション。無ければカードのポジション)。カードの型 → 当たらなければ能力の近さ(→docs/23 §23.13 B) */
 function bestTrait(S,id,role){
@@ -1765,7 +1779,7 @@ function answerTagEvent(S,i){
   if(R.fans&&S.biz){ S.biz.fans=Math.max(0,S.biz.fans+R.fans); out.push("ファン "+(R.fans>0?"+":"")+R.fans+"人"); }
   // 出来事の続き(→docs/57): drop … 選手のタグを外す / bond … 絆 / youth … ルーキーカード / side … 次の号の2面の記事 / next … 続きの種
   if(R.drop&&id&&pHas(S,id,R.drop))dropPlayerTag(S,id,R.drop,out);
-  if(R.bond&&id&&S.g.pl[id]){ S.g.pl[id].bond+=R.bond; out.push(nameOf(CARDS[id])+" との絆が深まった"); }
+  if(R.bond&&id&&S.g.pl[id]){ const g=S.g.pl[id]; g.bond=Math.max(0,(g.bond||0)+R.bond); out.push(nameOf(CARDS[id])+(R.bond>0?" との絆が深まった":" との距離が離れた")); }   // うかつな答えは絆を下げる(→docs/58 §58.8)
   if(R.youth&&typeof scoopRookie==="function"){ const y=scoopRookie(S,mulberry32((S.seed^hashStr("cy:"+S.term+":"+S.played))>>>0)); if(y){ S.coll[y]=(S.coll[y]||0)+1; out.push("🌱 "+nameOf(CARDS[y])+" のルーキーカードを手に入れた"); } }
   if(R.side)(S.pside||(S.pside=[])).push(R.side.split("{n}").join(id?nameOf(CARDS[id]):""));
   if(R.next){ const n=R.next, r=mulberry32((S.seed^hashStr("cn:"+S.term+":"+S.played+":"+n.k))>>>0);

@@ -1849,7 +1849,7 @@ function stratStepHtml(){
 function mabHtml(){
   const S=CL.S, set=S.mab.set, M=TUNING.mab, rm=CL.flow==="prep"&&!S.briefOff?((briefOf(S)||{}).rec||{}).mab:null;
   const chip=k=>{ const a=MAB.find(x=>x.id===k), r=mabRank(S,k), on=set.includes(k), xp=S.mab.xp[k]||0, nx=M.rankAt[r+1];
-    return '<button class="mab'+(on?' on':'')+(rm===k?' br-rec':'')+'" data-act="mab" data-v="'+k+'"><b>'+a.name+'</b><i>'+MAB_RANK[r]+'</i>'+
+    return '<button class="mab'+(on?' on':'')+(rm===k?' br-rec':'')+'" data-act="mab" data-v="'+k+'"><b>'+a.name+'</b><i'+(mabRankRaw(S,k)>r?' class="capd"':'')+'>'+MAB_RANK[r]+(mabRankRaw(S,k)>r?'<svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>':'')+'</i>'+
       '<small>'+a.desc+'</small></button>'; };
   return '<section class="card mabs"><h3>TEAM STYLE</h3>'+   // 名称は「チームスタイル」、見出しの説明は外した(→docs/14 §14.176)
     (CL.mabOpen?'<div class="mab-list">'+MAB.map(a=>chip(a.id)).join("")+'</div>'+foldBtn("mabopen",true)
