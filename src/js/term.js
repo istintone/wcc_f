@@ -113,7 +113,7 @@ function nextPay(pay,P){
 }
 /**
  * 殿堂(→docs/56 B)。任期の終わりに、ついてきた任期を数え、条件を満たしたカードを殿堂へ。返り値は新しく入ったカード
- * 条件: 至高の輝き + 長い期間の賞1つ以上 / ついてきた任期が follow 以上 / 通算の出場が ap 以上
+ * 条件: 長い期間の賞が hon 以上 / ついてきた任期が follow 以上 / 通算の出場が ap 以上
  */
 function hofJudge(S){
   const C=TUNING.hof, F=S.fol||(S.fol={}), H=S.hof||(S.hof={}), got=[];
@@ -121,7 +121,7 @@ function hofJudge(S){
   const ids=new Set(Object.keys(S.car||{}).concat(Object.keys(F)));
   for(const id of ids){ if(!CARDS[id]||H[id])continue;
     const r=(S.car||{})[id]||{}, hon=((S.honors||{})[id]||[]).length;
-    if((carLv(S,id)>=3&&hon>=1)||(F[id]||0)>=C.follow||(r.ap||0)>=C.ap){ H[id]={ term:S.term }; got.push(id); if(typeof paperNews==="function")paperNews(S,{ t:"hof", id }); } }
+    if(hon>=C.hon||(F[id]||0)>=C.follow||(r.ap||0)>=C.ap){ H[id]={ term:S.term }; got.push(id); if(typeof paperNews==="function")paperNews(S,{ t:"hof", id }); } }
   return got;
 }
 /** 殿堂入りが近い先発(秘書のほのめかし用。→docs/56 §56.6)。条件をもう満たしている / 出場があと near 試合 / 次もついてきそうで3任期目 */
@@ -129,7 +129,7 @@ function hofNear(S){
   const C=TUNING.hof, F=S.fol||{}, H=S.hof||{}, bm=TUNING.term.bondMin;
   return S.sq.slice(0,11).find(id=>{ if(!CARDS[id]||H[id])return false;
     const r=(S.car||{})[id]||{}, hon=((S.honors||{})[id]||[]).length, g=S.g.pl[id]||{};
-    return (carLv(S,id)>=3&&hon>=1)||(r.ap||0)>=C.ap-C.near||((F[id]||0)>=C.follow-1&&(g.bond||0)>=bm); })||null;
+    return hon>=C.hon||(r.ap||0)>=C.ap-C.near||((F[id]||0)>=C.follow-1&&(g.bond||0)>=bm); })||null;
 }
 /** 任期が終わった瞬間に呼ぶ。結果を S.tend に置き、歴代に積む */
 function endTerm(S){

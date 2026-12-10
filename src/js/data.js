@@ -312,9 +312,6 @@ const TUNING={
   // RIVALS(→docs/49 §49.1): pers … 相手の監督の称号ごとの、試合で操作する監督の性格(→docs/13)
   rivals:{ pers:{ legend:"steady", emperor:"stubborn", master:"careful", magic:"quick", heir:"steady", assassin:"attack", factory:"steady",
     tactician:"careful", fickle:"quick", fighter:"attack", native:"steady", wander:"quick", rookie:"steady" } },
-  // カードのキャリア(→docs/51 §51.12): ap … 輝きの段(片鱗・開花・至高の輝き)に要る通算の出場 / cond … 至高の輝きに要る、その選手らしい記録(FW 得点・MF アシスト・DF と GK 無失点、どれでも MVP)
-  //   skK … 至高の輝きの KP(スキル)の効き目の倍率。オールタイムレジェンドは初めから至高の輝き
-  car:{ ap:[60,160,300], cond:{ gl:100, as:100, cs:100, mvp:20 }, skK:1.15 },
   frag:{ w:{ POS:24, AGE:20, KP:20, SEASON:12, NAT:10, CLUB:8, ERA:4 }, rareW:{ W:0, B:2, K:6, L:10, A:14 }, gradeK:{ W:0, B:0.15, K:0.5, L:1, A:1.5 }, slots:[1,2,3], season:"25-26" },
   pack:{ rate:{ W:0.598, B:0.30, K:0.085, L:0.015, A:0.002 }, oilK:2,   // A … オールタイムレジェンド(→docs/43。500枚に1枚) / oilK … オイルマネー(レアスポンサー)のときの金パック(K・L)の率の倍率(→docs/23)
     trait:1.5, lowK:0.5, gradeBase:1.4, gradeK:0.8,
@@ -1395,7 +1392,7 @@ const PV_ME=["俺","僕","私","自分"];
  *   star … スター1人ごとの入場料とスポンサー収入の倍率 / trouble … 問題児1人ごとのスポンサー収入の倍率
  *   giantN・titleN・promoN … ジャイアントキリング・大会の優勝・昇格の試合でスターになる人数 / gossipN … 問題児になるゴシップの回数(任期の中) */
 TUNING.tag.fame={ star:1.3, trouble:0.85, giantN:1, titleN:2, promoN:2, gossipN:2, starCap:4, starGossip:0.02 };   // starCap … スターの倍率の上限 / starGossip … スターが試合のたびにゴシップを付けられる率(→docs/24 §24.6)
-// 殿堂(→docs/56)。ap … 通算の出場 / follow … ついてきた任期 / 至高の輝き + 賞1つ以上でも入る
-TUNING.hof={ ap:300, follow:3, near:40, hint:0.2 };
+// 殿堂(→docs/56)。ap … 通算の出場 / follow … ついてきた任期 / hon … 長い期間の賞の数(輝きの廃止で置き換え。→docs/58 §58.9)
+TUNING.hof={ ap:300, follow:3, hon:2, near:40, hint:0.2 };
 // 出来事の続き(→docs/57)。max … 同時に持てる続きの種の数
 TUNING.evChain={ max:3 };

@@ -1335,26 +1335,17 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
     const a=cnt(1,null), b=cnt(3,null), c=cnt(1,[{ comp:"CONTI" }]);
     check("隠れた率: Premier でワールドクラス以上 ×1.3、A 以上の大会の優勝の直後は ×3(→docs/58 C10)",Math.abs(b/a-1.3)<0.15&&Math.abs(c/a-3)<0.4,(a*100).toFixed(1)+"% / "+(b*100).toFixed(1)+"% / "+(c*100).toFixed(1)+"%"); }
 }
-{ // カードのキャリア(→docs/51 §51.12)
-  console.log("\n■ カードのキャリア");
-  const S=E.newCareer(5101), C=E.TUNING.car;
-  const fw=E.POOL.find(id=>E.CARDS[id].pos==="FW"&&E.CARDS[id].rar==="W"), df=E.POOL.find(id=>E.CARDS[id].pos==="DF"&&E.CARDS[id].rar==="W"), at=E.POOL.find(id=>E.CARDS[id].rar==="A");
-  check("はじめは段0。オールタイムレジェンドは初めから至高の輝き",E.carLv(S,fw)===0&&E.carLv(S,at)===3);
-  let ups=[];
-  for(let i=0;i<C.ap[1];i++)ups=ups.concat(E.carAfterMatch(S,{ played:[fw,df], goals:i%3===0?{ [fw]:1 }:{}, assists:{}, mvp:null },i%2,0));
-  check("出場 60 で片鱗・160 で開花(段が上がった試合を返す)",E.carLv(S,fw)===2&&ups.filter(u=>u.id===fw).map(u=>u.lv).join()==="1,2"&&E.carOf(S,fw).ap===C.ap[1],JSON.stringify(E.carOf(S,fw)));
-  const c=E.CARDS[fw], b=E.carBonus(S,c), ord=E.STATS.slice().sort((x,y)=>c[y]-c[x]||E.STATS.indexOf(x)-E.STATS.indexOf(y));
-  check("開花: いちばん高い能力と2番目が +1",b[ord[0]]===1&&b[ord[1]]===1&&Object.keys(b).length===2);
-  for(let i=C.ap[1];i<C.ap[2];i++)E.carAfterMatch(S,{ played:[fw,df], goals:{}, assists:{}, mvp:null },i%2,0);
-  check("出場 300 でも、その選手らしい記録が無ければ至高の輝きにならない(FW は 100得点)",E.carLv(S,fw)===2&&E.carOf(S,fw).gl<C.cond.gl);
-  E.carOf(S,fw).gl=C.cond.gl-1; const up=E.carAfterMatch(S,{ played:[fw], goals:{ [fw]:1 }, assists:{}, mvp:null },1,0);
-  check("100得点目で至高の輝き: 全部 +1(高い2つは +2)",E.carLv(S,fw)===3&&up.some(u=>u.id===fw&&u.lv===3)&&E.carBonus(S,c)[ord[0]]===2&&E.carBonus(S,c)[ord[5]]===1);
-  check("DF・GK は無失点の試合を数える",E.carOf(S,df).cs===C.ap[2]/2);
-  const T=E.newCareer(5102), W=E.worldOf(T); T.car[T.sq[0]]={ ap:C.ap[1], gl:0, as:0, mvp:0, cs:0, tt:0 };
+{ // カードの通算の記録(→docs/51 §51.12。輝きは廃止 →docs/58 §58.9)
+  console.log("\n■ カードの通算の記録");
+  const S=E.newCareer(5101);
+  const fw=E.POOL.find(id=>E.CARDS[id].pos==="FW"&&E.CARDS[id].rar==="W"), df=E.POOL.find(id=>E.CARDS[id].pos==="DF"&&E.CARDS[id].rar==="W");
+  for(let i=0;i<300;i++)E.carAfterMatch(S,{ played:[fw,df], goals:i%3===0?{ [fw]:1 }:{}, assists:{}, mvp:i%10===0?fw:null },i%2,0);
+  check("出場・得点・MVP・無失点(DF・GK)を積む",E.carOf(S,fw).ap===300&&E.carOf(S,fw).gl===100&&E.carOf(S,fw).mvp===30&&E.carOf(S,df).cs===150,JSON.stringify(E.carOf(S,fw)));
+  const T=E.newCareer(5102), W=E.worldOf(T); T.car[T.sq[0]]={ ap:400, gl:200, as:200, mvp:50, cs:200, tt:0 };
   const g0=E.CARDS[T.sq[0]], gc=E.growCard(T,g0), base=E.newCareer(5102), gb=E.growCard(base,g0);
-  check("輝きは試合で使う能力に乗る(growCard)",E.STATS.reduce((a,k)=>a+gc[k]-gb[k],0)===2);
+  check("長く使っても、カードは強くならない",E.STATS.every(k=>gc[k]===gb[k])&&gc.buffK===gb.buffK);
   E.startNextTerm(T,W);
-  check("キャリアは任期をまたいで残る",T.car[T.sq[0]]&&T.car[T.sq[0]].ap===C.ap[1]);
+  check("記録は任期をまたいで残る",T.car[T.sq[0]]&&T.car[T.sq[0]].ap===400);
 }
 { // RIVALS(→docs/49 §49.1)
   console.log("\n■ RIVALS");
@@ -1428,8 +1419,8 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("一度入ったら二度は入らない",!E.hofJudge(S).includes(a));
   check("殿堂入りは次の号の1面の種",(S.pnews||[]).some(n=>n.t==="hof"&&n.id===a));
   const at=E.POOL.find(id=>E.CARDS[id].rar==="A");
-  S.car[at]={ ap:5 }; check("ATLE は至高の輝きだけでは入らない(賞が要る)",!E.hofJudge(S).includes(at));
-  S.honors=S.honors||{}; S.honors[at]=[[1,"mvp"]]; check("至高の輝き + 賞1つで入る",E.hofJudge(S).includes(at));
+  S.car[at]={ ap:5 }; S.honors=S.honors||{}; S.honors[at]=[[1,"mvp"]]; check("長い期間の賞1つだけでは入らない",!E.hofJudge(S).includes(at));
+  S.honors[at].push([2,"best11"]); check("長い期間の賞2つで入る",E.hofJudge(S).includes(at));
   { const N=E.newCareer(5603); E.worldOf(N); const x=N.sq[2]; N.car={ [x]:{ ap:265 } };
     check("出場があと40試合の先発は、殿堂入りが近い(秘書のほのめかし。→docs/56 §56.6)",E.hofNear(N)===x&&(N.car[x].ap=200,E.hofNear(N)===null)); }
   const T=E.newCareer(5602); E.worldOf(T); T.club=E.defaultClub(); T.club.emblem={ x:1 };

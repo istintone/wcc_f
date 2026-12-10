@@ -227,7 +227,7 @@ function newCareer(seed){
     layout:{}, form:TEAMS.azr.form, kp:TEAMS.azr.kp, last:null, termOver:false, history:[], g:newGrowth(),
     ts:newTermStats(), tend:null, career:[], salary:0, fac:1,
     sq:startSquad(), coll:newCollection(), frag:{}, fragSet:[], story:{ hero:null, term:0, inv:null, asked:0, step:{}, done:{}, ready:false }, sec:newSec(), biz:newBiz(), mgr:null, club:null, tset:null, tsetChosen:true, mab:{ set:MAB_DEFAULT.slice(), xp:{} }, ht:{ cnt:{}, set:["b1","b2","b3"] }, htV2:true, mabDef:true, pay:TUNING.term.pay0, paper:[],
-    roles:{ cap:null, pk:null, fk:null, ck:null }, capHist:[], tgoals:{}, tstat:{}, cprof:null, coffers:null, mis:null, tut:{ seen:{}, off:false, match:false }, car:{}, shineNew:null, awards:[], honors:{}, lstat:{}, awAcc:{}, awNext:[], mgrAwards:0 };
+    roles:{ cap:null, pk:null, fk:null, ck:null }, capHist:[], tgoals:{}, tstat:{}, cprof:null, coffers:null, mis:null, tut:{ seen:{}, off:false, match:false }, car:{}, awards:[], honors:{}, lstat:{}, awAcc:{}, awNext:[], mgrAwards:0 };
   const W=genWorld(S.seed);
   S.league=newLeague(S,W); S.cups=newCups();
   spRenew(S);                                  // 最初のスポンサーの候補
@@ -547,10 +547,8 @@ function applyResult(S,W,fx,res){
   const card=payout(S); S.fragLast=card.frag; S.titleNow=null;   // RECRUIT(フラグメント)で引いたら合った数を残す(排出の場面で出す。→docs/48)
   out.unshift("カード: "+RARITY[CARDS[card.id].rar].name+" "+nameOf(CARDS[card.id])+(card.isNew?"(NEW)":"")+(card.frag?"(RECRUIT "+card.frag.hit+"/"+card.frag.of+")":""));
 
-  // カードのキャリア(→docs/51 §51.12): 通算の記録と輝きの段。至高の輝きは新聞と秘書が知らせる
-  const shine=carAfterMatch(S,res,ag,S.titles.length-t0);
-  for(const u of shine)out.push("◆ "+nameOf(CARDS[u.id])+" の輝き「"+CAR_LV[u.lv]+"」");
-  const top=shine.find(u=>u.lv>=3); S.shineNew=top?top.id:null;
+  // カードの通算の記録(→docs/51 §51.12。輝きは廃止 →docs/58 §58.9)
+  carAfterMatch(S,res,ag,S.titles.length-t0);
   // 称号の条件に使う記録(→term.js)
   const ts=S.ts;
   ts.kpCh+=res.kpCh||0; ts.subs+=res.subs||0;
@@ -712,7 +710,7 @@ function migrate(S){
   if(!S.tgoals)S.tgoals={};
   if(!S.tstat)S.tstat={};
   if(!S.car)S.car={};   // カードのキャリア(→docs/51 §51.12)
-  if(S.shineNew===undefined)S.shineNew=null;
+  delete S.shineNew;   // 輝きは廃止(→docs/58 §58.9)
   if(!S.paper)S.paper=[];
   if(S.mgr===undefined)S.mgr=null;                 // 監督ライセンスは次に開いたときに登録する
   if(S.club===undefined)S.club=S.played>0||S.term>1?defaultClub():null;   // 途中の任期は今までのクラブのまま
