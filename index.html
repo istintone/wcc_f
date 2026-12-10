@@ -2374,9 +2374,9 @@ body.th-bk .radar text .dv.u,.th-navy .radar text .dv.u{fill:#ffcf3a}
 /* ---- SQUAD: 連携線のトグルと線の見方(盤面の下に1行)・KP ボタンと KP のフロート(→docs/14 §14.44) ---- */
 #club .sq-lkrow{display:flex;align-items:center;gap:6px;margin:5px 2px 0;font-size:var(--fs-xs,10.5px)}
 #club .sq-lkrow>small{font-weight:700;opacity:.8}
-#club .lk-tg{position:relative;flex:none;width:34px;height:18px;padding:0;border:0;border-radius:9px;background:#1f8a4c;cursor:pointer}
-#club .lk-tg i{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
-#club .lk-tg.off{background:#9aa0aa} #club .lk-tg.off i{left:18px}
+#club .lk-tg{position:relative;flex:none;width:34px;height:18px;padding:0;border:0;border-radius:2px;background:#c8102e;cursor:pointer}   /* 赤 = 出す / 灰 = 出さない(→docs/54 A8) */
+#club .lk-tg i{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:1px;background:#fff;transition:left .15s}
+#club .lk-tg i{left:18px} #club .lk-tg.off{background:#9aa0aa} #club .lk-tg.off i{left:2px}   /* 出すときは つまみが右 */
 #club .sq-lkrow .lklg{gap:2px 8px;font-size:var(--fs-xs,10.5px);margin-left:auto;opacity:.85}
 #club .sq-lkrow .lklg i{width:14px;margin-right:2px}
 #club .sq-ctl-b{grid-template-columns:auto 1fr auto}
@@ -2406,7 +2406,7 @@ body.th-bk .radar text .dv.u,.th-navy .radar text .dv.u{fill:#ffcf3a}
 #club .sq-pitch .sq-lkrow .lklg i{width:10px;border-top-color:#cfe3d5}
 #club .sq-pitch .sq-lkrow .lklg i.l2{border-top-color:#fff} #club .sq-pitch .sq-lkrow .lklg i.l3{border-top-color:#f3cf6a} #club .sq-pitch .sq-lkrow .lklg i.omen{border-top-color:#f3cf6a}
 #club .sq-pitch .sq-lkrow>small{font-size:9px;opacity:1}
-#club .sq-pitch .lk-tg{width:28px;height:15px} #club .sq-pitch .lk-tg i{width:11px;height:11px} #club .sq-pitch .lk-tg.off i{left:15px}
+#club .sq-pitch .lk-tg{width:28px;height:15px} #club .sq-pitch .lk-tg i{width:11px;height:11px;left:15px} #club .sq-pitch .lk-tg.off i{left:2px}
 #club .sq-pitch .sq-lkrow{background:none;padding:0;z-index:2;pointer-events:none}
 #club .sq-pitch .sq-lkrow>*{pointer-events:auto}
 #club .sq-pitch .sq-lkrow .lklg{max-width:38%;padding:2px 4px;background:rgba(0,0,0,.42);border-radius:2px;font-size:8px;gap:0 4px}
@@ -4648,6 +4648,7 @@ body.th-wl #scene .touch,body.th-wl #scene .lk-head b,body.th-wl #scene .tr-head
 body.th-wl #scene .res-word,body.th-wl #scene .vs-mark,body.th-wl #scene .rn b,body.th-wl #scene .pk-back b,body.th-wl #ovTitle,
 body.th-wl #flash b,body.th-wl #cap b,body.th-wl #replay b{font-family:var(--f-num);font-style:italic;font-weight:800}
 body.th-wl #scene .touch{letter-spacing:.42em}
+body.th-wl #scene .pk-go small,body.th-wl #replay small{font-family:var(--f-num);font-style:italic;font-weight:800;letter-spacing:.42em}   /* TOUCH の合図を同じ書体に(→docs/54 A13) */
 body.th-wl #scene.sc-title,body.th-wl #scene.sc-vs{background:
     linear-gradient(118deg,transparent 0 66%,rgba(208,16,47,.06) 66% 73%,transparent 73%),
     repeating-linear-gradient(120deg,rgba(0,0,0,.028) 0 1px,transparent 1px 26px),
@@ -4987,6 +4988,8 @@ body.th-wl .paper .pp-ad small{color:rgba(255,255,255,.82);font-size:10px;letter
 #tut{display:none}
 #tut.on{display:block;position:fixed;inset:0;z-index:400}
 #tut.try{pointer-events:none}
+body.ht-board #tut.on{z-index:2147483100}   /* 練習試合のハーフタイムは付箋より上に(→docs/36 §36.5) */
+body.tut-on #secBrief{visibility:hidden}   /* 案内の間は準備のアドバイスを隠す(→docs/54 B19) */
 #tut.try .tut-say{pointer-events:auto}
 #tut .tut-hole{position:fixed;border-radius:6px;box-shadow:0 0 0 9999px rgba(10,12,18,.62);outline:3px solid #ffd23f;outline-offset:0;pointer-events:none;animation:tutPulse 1.2s ease-in-out infinite;transition:all .25s}
 #tut .tut-dim{position:fixed;inset:0;background:rgba(10,12,18,.62)}
@@ -5879,7 +5882,7 @@ body:not(.th-wl)>*{opacity:0!important}
     <div class="sb"><i id="hudHc" class="em"></i><b id="hudH" class="tn">HOME</b><span id="hudScore">0 - 0</span><b id="hudA" class="tn">AWAY</b><i id="hudAc" class="em"></i></div>
     <div class="clk"><span id="hudClock">0'</span><button id="btnSpeed" class="btn spd">×1</button></div>
   </header>
-  <div id="viewWrap"><canvas id="view"></canvas><div id="flash"></div><div id="cap"></div><button id="replay" class="replay"><b>REPLAY</b><small>タッチでスキップ ▶▶</small></button>
+  <div id="viewWrap"><canvas id="view"></canvas><div id="flash"></div><div id="cap"></div><button id="replay" class="replay"><b>REPLAY</b><small>TOUCH ▶▶</small></button>
   </div>
   <div id="stylebar"><span id="styH" class="kpl"></span><span id="styA" class="kpl"></span></div>
   <div id="ticker">&nbsp;</div>
@@ -7209,7 +7212,7 @@ TUNING.pers={ meet:[0,1,2,1,2,0,2,0,1,2], consult:[0,1,2,0,2,0,1,0,1,2],
 const persIdOf=id=>(typeof CARDS!=="undefined"&&CARDS[id]&&CARDS[id].pers&&PERS_IDS.includes(CARDS[id].pers))?CARDS[id].pers:PERS_IDS[hashStr("pers:"+id)%PERS_IDS.length];
 // 隠しイベント: レジェンドマッチ(→docs/44)。comps … 招待状が届く大会(2大巨頭)/ rareP … OB に会っていないときに届く率 / packA … レジェンドパックの2枚目・3枚目がオールタイムレジェンドになる率
 TUNING.lm={ comps:["CT","ICC"], rareP:0.15, packA:0.3, secLv:5, offP:0.3 };
-TUNING.mentor={ until:10, boostN:5 };   // 師弟関係(→docs/53 §53.9): 申し出は任期の10試合目まで・教えの倍率は5試合
+TUNING.mentor={ until:10, from:3, boostN:5 };   // 師弟関係(→docs/53 §53.9): 申し出は任期の10試合目まで・教えの倍率は5試合
 TUNING.award={ share:[0.28,0.40], asShare:[0.12,0.22], minAp:5, xiRate:6.8, youngAge:23,
   poyW:{ gl:3, as:2, mvp:4, rate:10, title:2 }, mgrTitle:8,
   prize:{ poy:5, shoe:3, gk:3, young:2, mgr:3 }, fans:{ poy:3000, shoe:2000, gk:1500, young:1500, mgr:2000 } };   // 長い期間の賞(→docs/37)
@@ -7321,7 +7324,7 @@ const PV_ME=["俺","僕","私","自分"];
  *   giantN・titleN・promoN … ジャイアントキリング・大会の優勝・昇格の試合でスターになる人数 / gossipN … 問題児になるゴシップの回数(任期の中) */
 TUNING.tag.fame={ star:1.3, trouble:0.85, giantN:1, titleN:2, promoN:2, gossipN:2, starCap:4, starGossip:0.02 };   // starCap … スターの倍率の上限 / starGossip … スターが試合のたびにゴシップを付けられる率(→docs/24 §24.6)
 // 殿堂(→docs/56)。ap … 通算の出場 / follow … ついてきた任期 / 至高の輝き + 賞1つ以上でも入る
-TUNING.hof={ ap:300, follow:3 };
+TUNING.hof={ ap:300, follow:3, near:40, hint:0.2 };
 // 出来事の続き(→docs/57)。max … 同時に持てる続きの種の数
 TUNING.evChain={ max:3 };
 
@@ -11804,6 +11807,7 @@ const SEC_LINES={
     comm:"練習は済みました。コミュニケーションがあと {n} 回使えます。",
     tired:"選手が疲れています。今日の練習は軽めにしてはいかがでしょう。",
     sign:"吹き出しの印が付いた選手が {n} 人います。話を聞いてあげてください。",
+    hof:"{n}選手、このクラブの歴史に名を残しそうですね。",
     shine:"監督……{n}選手の、本当の輝きを見ました。長く信じて使い続けた監督だからこそ、です。",
     omen:"フレンドリーマッチです。兆しのある選手を出して勝てば、開花します。",
     final:"{c}の決勝です。ここで勝てばタイトルです。",
@@ -11822,6 +11826,7 @@ const SEC_LINES={
     comm:"練習おわりました！ コミュニケーションはあと {n} 回できますよ！",
     tired:"みんなヘトヘトみたいです……。今日は軽めにしませんか？",
     sign:"吹き出しの印が付いた選手が {n} 人いますよ！ 話を聞いてあげてください！",
+    hof:"{n}さんって、なんだかクラブの伝説になりそうな気がしません？",
     shine:"監督、見ました!? {n}さん、すっごく輝いてました！ ずっと使い続けてきたからですよ！",
     omen:"フレンドリーマッチです！ 兆しのある選手を出して勝てば、きっと開花します！",
     final:"{c}の決勝ですよ！ 勝てばタイトルです、ドキドキしますね！",
@@ -11840,6 +11845,7 @@ const SEC_LINES={
     comm:"練習は完了。コミュニケーションの残りは {n} 回です。",
     tired:"チームの疲労が溜まっています。今日の練習は軽めが合理的です。",
     sign:"吹き出しの印が付いた選手が {n} 人。対応を推奨します。",
+    hof:"{n}の記録、クラブの歴史に残る水準に近づいています。",
     shine:"{n}、通算の記録が規定値を超えました。……数字では測れない輝きです。正直、見とれました。",
     omen:"フレンドリーマッチです。兆しのある選手を出して勝てば、開花の確率があります。",
     final:"{c}の決勝です。勝てばタイトル。",
@@ -11858,6 +11864,7 @@ const SEC_LINES={
     comm:"練習はおしまい。コミュニケーションはあと {n} 回できるわよ。",
     tired:"みんな少しお疲れみたい。今日は軽めにしてあげたら？",
     sign:"吹き出しの印が付いた子が {n} 人いるわ。お話、聞いてあげて。",
+    hof:"{n}くん、いつかこのクラブで語り継がれる子になりそうね。",
     shine:"{n}くん、とうとう本当の輝きを見せてくれたわね。あなたが長く信じてきたからよ。",
     omen:"フレンドリーマッチね。兆しのある子を出して勝てば、花が開くかも。",
     final:"{c}の決勝ね。勝てばタイトルよ。",
@@ -12675,6 +12682,16 @@ const SEC_REP_HINT={
       "監督とよくお話しするから、相手のことも見えてくるのよ。レポート、自信あるわ。",
       "次の相手のこと、ぜんぶ調べておいたわ。監督のためだもの、当然よ。"]
 };
+/** 殿堂のほのめかし(→docs/56 §56.6)。近い選手がいる試合で、試合ごとの乱数。同じ選手は任期に1度 */
+function secHofHint(S){
+  if(!S.sec||!S.sec.chosen||S.termOver||!S.played||typeof hofNear!=="function")return null;
+  const h=S.hofHint||(S.hofHint={});
+  if(h.at===S.term+":"+S.played&&CARDS[h.id])return secSay(S,"hof",{ n:nameOf(CARDS[h.id]) });
+  const id=hofNear(S); if(!id||h[id]===S.term)return null;
+  if(mulberry32((S.seed^hashStr("shh:"+S.term+":"+S.played))>>>0)()>=TUNING.hof.hint)return null;
+  h[id]=S.term; h.at=S.term+":"+S.played; h.id=id;
+  return secSay(S,"hof",{ n:nameOf(CARDS[id]) });
+}
 function secRepHint(S){
   if(!S.sec||!S.sec.chosen||S.termOver||!S.played)return null;
   if(mulberry32((S.seed^hashStr("srh:"+S.term+":"+S.played))>>>0)()>=TUNING.sec.repHint)return null;
@@ -13144,6 +13161,13 @@ function hofJudge(S){
     const r=(S.car||{})[id]||{}, hon=((S.honors||{})[id]||[]).length;
     if((carLv(S,id)>=3&&hon>=1)||(F[id]||0)>=C.follow||(r.ap||0)>=C.ap){ H[id]={ term:S.term }; got.push(id); if(typeof paperNews==="function")paperNews(S,{ t:"hof", id }); } }
   return got;
+}
+/** 殿堂入りが近い先発(秘書のほのめかし用。→docs/56 §56.6)。条件をもう満たしている / 出場があと near 試合 / 次もついてきそうで3任期目 */
+function hofNear(S){
+  const C=TUNING.hof, F=S.fol||{}, H=S.hof||{}, bm=TUNING.term.bondMin;
+  return S.sq.slice(0,11).find(id=>{ if(!CARDS[id]||H[id])return false;
+    const r=(S.car||{})[id]||{}, hon=((S.honors||{})[id]||[]).length, g=S.g.pl[id]||{};
+    return (carLv(S,id)>=3&&hon>=1)||(r.ap||0)>=C.ap-C.near||((F[id]||0)>=C.follow-1&&(g.bond||0)>=bm); })||null;
 }
 /** 任期が終わった瞬間に呼ぶ。結果を S.tend に置き、歴代に積む */
 function endTerm(S){
@@ -13789,6 +13813,7 @@ function mentorInvite(S){
   const Z=mtOf(S), K=TUNING.mentor;
   if(S.termOver||!S.club||Z.asked===S.term||mtActive(S))return null;
   const n=S.rec?S.rec.w+S.rec.d+S.rec.l:0; if(n>K.until)return null;
+  if(!(S.career&&S.career.length)&&n<K.from)return null;   // 1任期目は数試合こなしてから(最初の HOME に詰め込まない。→docs/54 B10)
   const t=mtCandidate(S); if(!t)return null;
   Z.asked=S.term; Z.inv={ t, term:S.term };
   return Z.inv;
@@ -16233,6 +16258,7 @@ function storyMgrHtml(){
   // 会っていない主役のタイルには、その選手を呼べる監督の称号(→docs/53 §53.9)。もう取った称号は赤
   const got=(S.career||[]).map(c=>c.title), tn=id=>{ const t=TITLES.find(z=>z.id===id); return t?t.name:"?"; };
   const unk=hs.filter(h=>!met(h)).map(h=>{ const c=CARDS[h.id]; return '<div class="st-unk'+(got.includes(h.title)?' got':'')+'"><i class="ttl">'+tn(h.title)+'</i></div>'; }).join("");
+  if(!rows&&!got.length)return "";   // 主役に会うか、称号を1つ取るまで出さない(→docs/54 B15)
   return '<section class="card story-mgr"><h3>LEGACY</h3>'+(rows?'<div class="st-list">'+rows+'</div>':'')+(unk?'<p class="st-flv">まだ見ぬ伝説たちは、こんな監督を探している</p><div class="st-grid">'+unk+'</div>':'')+'</section>';
 }
 /** HOME: 師匠からの申し出(秘書の札。→docs/53 §53.9) */
@@ -16669,7 +16695,7 @@ function prepHtml(){
     '<div class="steps s4">'+["TRAINING","COACHING","SCOUT","TACTICS"].map((t,i)=>{ const back=i+1<no&&i>=1, c=(i+1<no?'done':i+1===no?'now':'');
       return back?'<button class="'+c+' back" data-act="stepto" data-v="'+(i+1)+'"><i>'+(i+1)+'</i>'+t+'</button>':'<span class="'+c+'"><i>'+(i+1)+'</i>'+t+'</span>'; }).join("")+'</div></header>'+
     '<div class="prep-vs">'+gradeTag(comp.grade)+'<b>'+compNm(fx.comp)+'</b> '+compEn(fx).round+
-      ' <span>vs '+teamNameOf(TEAMS[fx.opp])+'</span><span class="br-ctl"><button class="lk-tg'+(S.briefOff?' off':'')+'" data-act="brieftg" aria-label="秘書のアドバイスの表示"><i></i></button></span></div>'+
+      ' <span>vs '+teamNameOf(TEAMS[fx.opp])+'</span><span class="br-ctl"><small>秘書</small><button class="lk-tg'+(S.briefOff?' off':'')+'" data-act="brieftg" aria-label="秘書のアドバイスの表示"><i></i></button></span></div>'+
     briefDockHtml(S)+'<div class="cl-main prep">'+(st==="train"?trainStepHtml():CL.strat?stratStepHtml():CL.scout?scoutStepHtml():commStepHtml())+'</div>'+
     '<footer class="prep-bot">'+   // 戻るは上の段のタブで(チーム練習は済ませたら戻れない。→docs/33 §33.10・docs/14 §14.227)
       (st==="train"?(CL.trSel!=null&&CL.int!==-1&&trainOptions(S)[CL.trSel]
@@ -16803,7 +16829,7 @@ function sqDetailHtml(){
     '<header class="sr-top"><small>WCC F ・ SQUAD REPORT</small><h2>PLAYER REPORT</h2>'+
       (on?'<i class="sr-stamp pr-role '+c.pos.toLowerCase()+' '+rl.cls+'">'+rl.role+' '+rl.mark+'</i>':'<i class="sr-stamp pr-role">SUB</i>')+'</header>'+
     '<dl class="sr-meta"><dt>選手</dt><dd><b class="pr-no">'+c.no+'</b><b>'+nameOf(c)+'</b></dd>'+
-      '<dt>所属・年齢</dt><dd>'+clubOfCard(c)+' ・ '+c.age+'歳 ・ '+natTxt(c)+'</dd>'+
+      '<dt>所属・年齢</dt><dd>'+(c.id[0]==="h"&&CL.S&&CL.S.club&&CL.S.club.name?embEsc(CL.S.club.name):clubOfCard(c))+' ・ '+c.age+'歳 ・ '+natTxt(c)+'</dd>'+
       '<dt>カード</dt><dd>'+RAR_TAG[c.rar||"B"]+' '+(c.season||CARD_SEASON)+' ・ '+cardNoOf(c)+' ・ 持っている枚数 '+(S.coll[id]||0)+'</dd></dl>'+
     no(["SPEC","INFORMATION"])+
     '<div class="pr-card"><div class="pr-front">'+cardHtml(id,"s")+'</div><div class="pr-map">'+aptMapSvg(cc)+'<small>'+c.roles.join(" / ")+'</small></div>'+
@@ -16895,6 +16921,7 @@ function fragSetHtml(){
   const lock=["","1st Div","Premier"];
   const slots='<div class="frg-slots">'+[0,1,2].map(i=>i<n?(set[i]?fragChip(set[i],F[set[i]],true):'<span class="frg-slot">EMPTY</span>'):'<span class="frg-slot lock">'+lock[i]+'</span>').join("")+'</div>';
   const c=set.length?fragCount(S,set):null;
+  if(!has&&!fragAllBtn(S))return "";   // フラグメントを持つまで出さない(→docs/54 B15)
   return '<section class="card frgset"><h3>RECRUIT</h3>'+slots+(c?'<p class="frg-n">全部合う <b>'+c.all+'</b>人</p>':'')+
     (CL.fragOpen?'<div class="frg-list">'+fragListHtml(S)+'</div>'+foldBtn("fragopen",true)
       :has?'<button class="btn btn-sub" data-act="fragopen">フラグメントを選ぶ</button>':(fragAllBtn(S)||'<button class="btn btn-sub" disabled>フラグメントを選ぶ</button>'))+'</section>';
@@ -16907,6 +16934,7 @@ function fragAllBtn(S){
 /** MANAGER: 持っているフラグメント(任期をまたいで残る) */
 function fragMgrHtml(){
   const S=CL.S, F=S.frag||{}, tot=Object.values(F).reduce((a,b)=>a+b,0);
+  if(!tot&&!fragAllBtn(S))return "";   // 持つまで出さない(→docs/54 B15)
   return '<section class="card frgmgr"><h3>FRAGMENTS</h3>'+(tot?'<p class="frg-tot"><b>'+tot+'</b>個</p>'+fragListHtml(S,"none"):(fragAllBtn(S)||'<p class="dim">—</p>'))+'</section>';
 }
 function htSetHtml(){
@@ -17411,8 +17439,8 @@ function collectionHtml(){
   let h='<section class="card coll"><h3>CARDS</h3>'+
     // 絞り込みと並べ替えを1段に。並べ替えは押すたびに切り替わる(→docs/14 第2弾)。COMBO は特別なコンビごとの並び(→docs/23 §23.15)
     '<div class="cfrow"><div class="tabs t6">'+["ALL","GK","DF","MF","FW","COMBO"].map(k=>'<button class="tab'+(CL.cf===k?' on':'')+'" data-act="cf" data-v="'+k+'">'+
-      (k==="ALL"?"全部":k)+'</button>').join("")+'</div>'+
-    (CL.cf==="COMBO"?'':'<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"レア", no:"No.", tot:"合計" })[CL.cs||"rar"]+'</button>')+'</div>'+
+      k+'</button>').join("")+'</div>'+
+    (CL.cf==="COMBO"?'':'<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"RARITY", no:"No.", tot:"TOTAL" })[CL.cs||"rar"]+'</button>')+'</div>'+
     (()=>{ const d=ids.reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0); return d?'<button class="btn btn-sub frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':''; })();   // →docs/48
   if(CL.cf==="COMBO")return h+comboViewHtml(S)+'</section>';
   // 登録中のカードも並べて「登録中」の印を付ける(コレクションとして全部見えるように)
@@ -17508,6 +17536,7 @@ function secLine(S){
   if(S.shineNew&&CARDS[S.shineNew])return secSay(S,"shine",{ n:nameOf(CARDS[S.shineNew]) });   // 至高の輝き(→docs/51 §51.12)。次の試合まで
   const hurt=S.sq.slice(0,11).filter(id=>g.pl[id]&&g.pl[id].mot===0);
   if(hurt.length&&g.step!=="ready")return secSay(S,"hurt",{ n:hurt.map(cname).join("・") });
+  const hh=secHofHint(S); if(hh)return hh;     // 殿堂入りが近い選手(→docs/56 §56.6)
   const rh=secRepHint(S); if(rh)return rh;      // ごくまれに、視察レポートの出来(親密度)をほのめかす(→docs/14 §14.170)
   if(fx.kind==="friendly"&&omen)return secSay(S,"omen");
   if(g.step!=="train"&&commLeft(S))return secSay(S,"comm",{ n:commLeft(S) });
@@ -17661,7 +17690,7 @@ function secNeeded(S){
   if(S.sq.slice(0,11).some(id=>g.pl[id]&&g.pl[id].mot===0)&&g.step!=="ready")return true;   // ケガ
   if(fx&&fx.kind==="friendly"&&(Object.values(g.pl).some(p=>p.q||p.sq)||Object.values(g.links).some(l=>l.gold)))return true;   // 兆し
   if(fx&&fx.ko&&/決勝/.test(fx.label||""))return true;
-  if(secRepHint(S))return true;
+  if(secRepHint(S)||secHofHint(S))return true;
   return S.played===0;                            // 最初のあいさつ
 }
 /** 秘書の一言 */
@@ -17688,7 +17717,7 @@ function talkDoneHtml(d,av,nm,tag){
 /** CLUB の秘書の欄: いまの秘書と親密度。開くと選び直せる */
 function secClubHtml(){
   const S=CL.S, se=secOf(S), b=secBond(S), lv=secLv(S), t=TUNING.sec.lv;
-  if(CL.secOpen)return secPickHtml("秘書を替える");
+  if(CL.secOpen)return secPickHtml("SECRETARY");
   const f=secArt(se.id,"full");
   return '<section class="card sec-card"><h3>SECRETARY</h3>'+
     '<div class="sc-row">'+(f?'<img class="sp-full" src="'+f+'" alt="">':'')+'<div>'+
@@ -18525,7 +18554,7 @@ function homeHtml(){
   if(!S.cprof&&!S.termOver)return alertBox+offerHtml();          // クラブオファー(→docs/16)
   if(!S.club&&!S.termOver)return alertBox+contractHtml();
   if(!S.tsetChosen&&!S.termOver){ if(earnedTitles(S).length)return homeHeadHtml()+alertBox+titleSetHtml(); S.tsetChosen=true; }
-  if(S.sec&&!S.sec.chosen&&!S.termOver)return homeHeadHtml()+alertBox+secPickHtml("秘書を選ぶ");
+  if(S.sec&&!S.sec.chosen&&!S.termOver)return homeHeadHtml()+alertBox+secPickHtml("SECRETARY");
   // スポンサー: 契約が無ければ選ぶまで始められない。区切りでは選び直せる(続けてもよい)
   if(S.biz&&S.biz.offers&&!S.biz.sp&&!S.termOver)return homeHeadHtml()+alertBox+spPickHtml(true);
   // 次の試合が主役。その下に WEEKLY NEWS の1行。秘書・スポンサー・改修は、答えや判断が要るときだけ(→docs/14 第2弾)
@@ -19004,7 +19033,7 @@ function onClubChange(e){
 
 /**
  * チュートリアル(→docs/36)。A = クラブハウスの場面に初めて来たときだけ秘書が案内する / B = 練習試合で試合中の操作を順に。
- * 画面の上に重なる層(#tut)。押すところを光らせて(まわりを暗く)、秘書の顔と吹き出しで1〜2行。TOUCH で次へ、SKIP で全部止める。
+ * 画面の上に重なる層(#tut)。押すところを光らせて(まわりを暗く)、秘書の顔と吹き出しで1〜2行。TOUCH で次へ、SKIP でその場面だけ飛ばす(全部止めるのは設定)。
  * 見たかどうかは S.tut = { seen:{ 場面:1 }, off, match }
  */
 /** クラブハウスの場面ごとの案内。when … その場面か / steps … [光らせる部品, 話すこと] */
@@ -19015,6 +19044,14 @@ const TUT_CLUB=[
     ["#club .tile.next.now","次の試合です。「準備をはじめる」から TRAINING → COACHING → SCOUT → TACTICS と進めて、試合に入ります。"],
     ["#club .tabbar","下のメニューで、選手の並び・カード・日程・クラブ・監督の画面を行き来できます。"],
     ["#club .tut-tile","まずは練習試合で、試合中の操作を覚えましょう。結果は記録に残りません。"] ] },
+  { id:"sponsor", when:()=>CL.tab==="home"&&!CL.flow&&!!document.querySelector("#club .sppick"), steps:[
+    ["#club .sppick","スポンサーを1社選びます。試合のたびに収入が入り、ミッションを達成すると報酬の効果が始まります。"] ] },
+  { id:"entry", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .tile.entry"), steps:[
+    ["#club .tile.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"] ] },
+  { id:"tag", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .tt-row"), steps:[
+    ["#club .tt-row","TEAM の札は、いまのチームの状態です。試合を重ねると付いたり消えたりします。"] ] },
+  { id:"mission", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .et-mis"), steps:[
+    ["#club .et-mis","オーナーからの指令です。達成すると年俸が上がり、失敗すると下がります。"] ] },
   { id:"train", when:()=>CL.flow==="prep"&&CL.S.g.step==="train", steps:[
     ["#club .ints","① 練習です。まず強さを選びます。強いほど伸びますが、疲れもたまります。疲れたら休養も。"],
     ["#club .trs","次に練習を選んで決めます。グラフは、どの能力が伸びるかの見込みです。"] ] },
@@ -19034,6 +19071,8 @@ const TUT_CLUB=[
     ["#club .card.coll","CARDS です。試合のあとに引いたカードがここに集まります。押すと大きく見られます。"] ] },
   { id:"season", when:()=>CL.tab==="season"&&!CL.flow, steps:[
     ["#club .cl-main","SEASON です。日程と順位、大会の勝ち上がりが見られます。相手のクラブを押すと、スカウティングレポートが開きます。"] ] },
+  { id:"mgr", when:()=>CL.tab==="mgr"&&!CL.flow&&!!document.querySelector("#club .mgr-card"), steps:[
+    ["#club .mgr-card","MANAGER です。監督の記録と歴代の任期、秘書や設定もここにあります。"] ] },
   { id:"club", when:()=>CL.tab==="club"&&!CL.flow, steps:[
     ["#club .sptile","CLUB です。スポンサーのミッションを達成すると、報酬の効果が始まります。"],
     ["#club .card.facs","資金で施設を建てると、練習や回復が良くなります。"] ] } ];
@@ -19051,22 +19090,25 @@ const tutState=S=>S.tut||(S.tut={ seen:{}, off:false, match:false });
 /** showClub のたびに呼ぶ。初めての場面なら案内を出す */
 function tutCheck(){
   const S=CL.S; if(!S||TUT.on)return;
-  const T=tutState(S); if(T.off||S.termOver||!S.mgr||!S.club||!S.biz||!S.biz.sp||(S.sec&&!S.sec.chosen))return;
+  const T=tutState(S); if(T.off||S.termOver||!S.mgr||!S.club||!S.biz||(!S.biz.sp&&!document.querySelector("#club .sppick"))||(S.sec&&!S.sec.chosen))return;
   if(document.querySelector("#club .kmodal")||(typeof SC!=="undefined"&&SC.el&&/\bon\b/.test(SC.el.className))||CL.chat)return;
   const sc=TUT_CLUB.find(x=>!T.seen[x.id]&&x.when());
   if(!sc)return;
   setTimeout(()=>{ if(TUT.on||T.seen[sc.id]||!sc.when())return;
-    T.seen[sc.id]=1; persist(S);
-    tutRun(sc.steps.filter(s=>!s[0]||document.querySelector(s[0])).map(s=>({ sel:s[0], text:s[1] })),sc.id,null); },450);   // 画面の入りの動きが済んでから
+    T.seen[sc.id]=1;
+    const st=sc.steps.filter(s=>!s[0]||document.querySelector(s[0]));
+    if(st.some(s=>s[0]==="#club .tile.entry"))T.seen.entry=1;   // HOME の案内でエントリーを話したら、あとで同じことを言わない
+    persist(S);
+    tutRun(st.map(s=>({ sel:s[0], text:s[1] })),sc.id,null); },450);   // 画面の入りの動きが済んでから
 }
 /** 案内を順に出す。fin … 終わったら(飛ばしても)呼ぶ */
 function tutRun(steps,id,fin){
   if(!steps.length){ if(fin)fin(); return; }
-  Object.assign(TUT,{ on:true, steps, i:0, done:fin, id });
+  Object.assign(TUT,{ on:true, steps, i:0, done:fin, id }); document.body.classList.add("tut-on");   // 案内の間は準備の秘書のアドバイスを隠す(→docs/36 §36.5)
   let el=document.getElementById("tut");
   if(!el){ el=document.createElement("div"); el.id="tut"; document.body.appendChild(el);
     el.addEventListener("click",e=>{
-      if(e.target.closest("[data-tut=skip]")){ tutSkipAll(); return; }
+      if(e.target.closest("[data-tut=skip]")){ tutEnd(); return; }   // SKIP はその場面だけ(→docs/36 §36.5)
       if(!TUT.wait||e.target.closest(".tut-say"))tutNext(); }); }
   tutDraw();
 }
@@ -19088,11 +19130,11 @@ function tutNext(){
   tutEnd();
 }
 function tutEnd(){
-  const el=document.getElementById("tut"); if(el){ el.className=""; el.innerHTML=""; }
+  const el=document.getElementById("tut"); if(el){ el.className=""; el.innerHTML=""; } document.body.classList.remove("tut-on");
   const f=TUT.done; Object.assign(TUT,{ on:false, steps:null, done:null, wait:null, id:null });
   if(f)f();
 }
-/** SKIP: 残りのチュートリアルを全部止める(設定からもう一度見られる) */
+/** 設定の「チュートリアルを出さない」: 残りを全部止める(「もう一度見る」で戻る) */
 function tutSkipAll(){
   if(CL.S){ const T=tutState(CL.S); T.off=true; persist(CL.S); }
   tutEnd();
@@ -19120,6 +19162,13 @@ function tutMatchStart(){
 function tutMatchEnd(){
   const S=CL.S; tutState(S).match=true; persist(S);
   showClub();
+  setTimeout(()=>{ if(!TUT.on)tutRun([{ sel:"#club .tile.next.now", text:"お疲れさまでした。本番は「準備をはじめる」から。結果は記録に残ります。" }].filter(s=>document.querySelector(s.sel)),"matchEnd",null); },500);   // 締めの一言(→docs/36 §36.5)
+}
+/** 練習試合のハーフタイム(→docs/36 §36.5)。案内の間は残り時間を止める */
+function tutHalftime(n){
+  setTimeout(()=>tutRun([
+    { sel:"#htNotes .hn:not(.go)", text:"ハーフタイムです。付箋の指示を1枚選ぶと、後半はその能力が上がります。効く選手は盤面で光ります。" },
+    { sel:"#htNotes .hn.go", text:"決めたら「後半へ」。本番では、時間が来るとそのまま後半に入ります。" }].filter(s=>document.querySelector(s.sel)),"ht",null),n*TUNING.ht.stickMs+400);
 }
 /* 試合中の「やってみる」: 盤面のカードを動かした・十字のボタン・SHOOT */
 document.addEventListener("pointerup",()=>{ if(TUT.on&&typeof BD!=="undefined"&&BD.drag&&BD.drag.moved&&!BD.drag.bench)tutAct("move"); },true);
@@ -19260,7 +19309,8 @@ function settingsHtml(){
     (rawBad()?'<h4>退避したセーブ</h4><p class="dim">読めなかった前のセーブを、消さずに取ってある。書き出して保管するか、要らなければ消す</p>'+
       '<button class="btn btn-sub" data-act="exbad">退避したセーブを書き出す</button>'+
       '<button class="btn btn-sub" data-act="rmbad">退避したセーブを消す</button>':'')+
-    '<h4>チュートリアル</h4><button class="btn btn-sub" data-act="tutreplay">チュートリアルをもう一度見る</button>'+   // →docs/36
+    '<h4>チュートリアル</h4><button class="btn btn-sub" data-act="tutreplay">チュートリアルをもう一度見る</button>'+
+      (S&&!(S.tut&&S.tut.off)?'<button class="btn btn-sub" data-act="tutoff">チュートリアルを出さない</button>':'')+   // →docs/36
     '<h4>最初から</h4>'+
     '<button class="btn btn-sub" data-act="reset">'+(CL.armReset?"本当に最初からやり直す(セーブが消える)":"最初からやり直す")+'</button>'+
     '</section>';
@@ -19269,6 +19319,7 @@ function rawBad(){ try{ return CL.store.getItem(SAVE_BAD_KEY); }catch(e){ return
 function settingsMsg(t){ CL.setMsg=t; showClub(true); }
 function onSettingsClick(act,b){
   const S=CL.S;
+  if(act==="tutoff"){ tutState(S).off=true; persist(S); showClub(true); return true; }   // SKIP はその場面だけになったので、全部止めるのはここ(→docs/36 §36.5)
   if(act==="tutreplay"){ tutReplay(S); persist(S); CL.set=false; CL.tab="home"; showClub(); return true; }
   if(act==="sndtoggle"){ sndUnlock(); sndSetOn(!SND.on); showClub(true); return true; }
   if(act==="bgmtoggle"){ sndUnlock(); bgmSetOn(!BGM.on); showClub(true); return true; }
@@ -23284,6 +23335,7 @@ function startEvent(ev){
     const set=(CL&&CL.S&&CL.S.ht&&(G.meta.career||G.meta.rv||G.meta.story)?CL.S.ht.set:["b1","b2","b3"]).map(htOf).filter(Boolean);
     overlay("HALF TIME",htStatsHtml(G.M),TUNING.ht.timer,htFinish);
     htNotesOpen(set);
+    if(G.meta.tut&&typeof tutHalftime==="function")tutHalftime(set.length);   // 練習試合だけ案内(→docs/36 §36.5)
     $("cap").classList.add("ht");
     return;
   }
@@ -23435,7 +23487,7 @@ function endReplay(){
 function skipReplay(){ if(!G.replay)return; endReplay(); G.hold=200; sndUi("tap"); }
 function frame(ts){
   const dt=Math.min(100,ts-(G.last||ts)); G.last=ts;
-  if(G.capT>0){ G.capT-=dt; const u=$("cap").querySelector(".cap-bar u"); if(u)u.style.width=Math.max(0,G.capT/G.capT0*100)+"%"; if(G.capT<=0)closeOverlay(); }   // 字幕は実時間で数える(倍速に関わらず数秒)
+  if(G.capT>0&&!(typeof TUT!=="undefined"&&TUT.on)){ G.capT-=dt; const u=$("cap").querySelector(".cap-bar u"); if(u)u.style.width=Math.max(0,G.capT/G.capT0*100)+"%"; if(G.capT<=0)closeOverlay(); }   // 字幕は実時間で数える(倍速に関わらず数秒)
   if(G.playing&&!capOn())advance(dt*G.speed);
   // 監督室や場面に隠れている間は描かない(電池)。試合の画面が見えている間だけ
   const hidden=document.getElementById("club").classList.contains("on")||document.getElementById("scene").classList.contains("on");

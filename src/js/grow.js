@@ -827,6 +827,7 @@ const SEC_LINES={
     comm:"練習は済みました。コミュニケーションがあと {n} 回使えます。",
     tired:"選手が疲れています。今日の練習は軽めにしてはいかがでしょう。",
     sign:"吹き出しの印が付いた選手が {n} 人います。話を聞いてあげてください。",
+    hof:"{n}選手、このクラブの歴史に名を残しそうですね。",
     shine:"監督……{n}選手の、本当の輝きを見ました。長く信じて使い続けた監督だからこそ、です。",
     omen:"フレンドリーマッチです。兆しのある選手を出して勝てば、開花します。",
     final:"{c}の決勝です。ここで勝てばタイトルです。",
@@ -845,6 +846,7 @@ const SEC_LINES={
     comm:"練習おわりました！ コミュニケーションはあと {n} 回できますよ！",
     tired:"みんなヘトヘトみたいです……。今日は軽めにしませんか？",
     sign:"吹き出しの印が付いた選手が {n} 人いますよ！ 話を聞いてあげてください！",
+    hof:"{n}さんって、なんだかクラブの伝説になりそうな気がしません？",
     shine:"監督、見ました!? {n}さん、すっごく輝いてました！ ずっと使い続けてきたからですよ！",
     omen:"フレンドリーマッチです！ 兆しのある選手を出して勝てば、きっと開花します！",
     final:"{c}の決勝ですよ！ 勝てばタイトルです、ドキドキしますね！",
@@ -863,6 +865,7 @@ const SEC_LINES={
     comm:"練習は完了。コミュニケーションの残りは {n} 回です。",
     tired:"チームの疲労が溜まっています。今日の練習は軽めが合理的です。",
     sign:"吹き出しの印が付いた選手が {n} 人。対応を推奨します。",
+    hof:"{n}の記録、クラブの歴史に残る水準に近づいています。",
     shine:"{n}、通算の記録が規定値を超えました。……数字では測れない輝きです。正直、見とれました。",
     omen:"フレンドリーマッチです。兆しのある選手を出して勝てば、開花の確率があります。",
     final:"{c}の決勝です。勝てばタイトル。",
@@ -881,6 +884,7 @@ const SEC_LINES={
     comm:"練習はおしまい。コミュニケーションはあと {n} 回できるわよ。",
     tired:"みんな少しお疲れみたい。今日は軽めにしてあげたら？",
     sign:"吹き出しの印が付いた子が {n} 人いるわ。お話、聞いてあげて。",
+    hof:"{n}くん、いつかこのクラブで語り継がれる子になりそうね。",
     shine:"{n}くん、とうとう本当の輝きを見せてくれたわね。あなたが長く信じてきたからよ。",
     omen:"フレンドリーマッチね。兆しのある子を出して勝てば、花が開くかも。",
     final:"{c}の決勝ね。勝てばタイトルよ。",
@@ -1698,6 +1702,16 @@ const SEC_REP_HINT={
       "監督とよくお話しするから、相手のことも見えてくるのよ。レポート、自信あるわ。",
       "次の相手のこと、ぜんぶ調べておいたわ。監督のためだもの、当然よ。"]
 };
+/** 殿堂のほのめかし(→docs/56 §56.6)。近い選手がいる試合で、試合ごとの乱数。同じ選手は任期に1度 */
+function secHofHint(S){
+  if(!S.sec||!S.sec.chosen||S.termOver||!S.played||typeof hofNear!=="function")return null;
+  const h=S.hofHint||(S.hofHint={});
+  if(h.at===S.term+":"+S.played&&CARDS[h.id])return secSay(S,"hof",{ n:nameOf(CARDS[h.id]) });
+  const id=hofNear(S); if(!id||h[id]===S.term)return null;
+  if(mulberry32((S.seed^hashStr("shh:"+S.term+":"+S.played))>>>0)()>=TUNING.hof.hint)return null;
+  h[id]=S.term; h.at=S.term+":"+S.played; h.id=id;
+  return secSay(S,"hof",{ n:nameOf(CARDS[id]) });
+}
 function secRepHint(S){
   if(!S.sec||!S.sec.chosen||S.termOver||!S.played)return null;
   if(mulberry32((S.seed^hashStr("srh:"+S.term+":"+S.played))>>>0)()>=TUNING.sec.repHint)return null;

@@ -192,6 +192,7 @@ body.th-wl #scene .touch,body.th-wl #scene .lk-head b,body.th-wl #scene .tr-head
 body.th-wl #scene .res-word,body.th-wl #scene .vs-mark,body.th-wl #scene .rn b,body.th-wl #scene .pk-back b,body.th-wl #ovTitle,
 body.th-wl #flash b,body.th-wl #cap b,body.th-wl #replay b{font-family:var(--f-num);font-style:italic;font-weight:800}
 body.th-wl #scene .touch{letter-spacing:.42em}
+body.th-wl #scene .pk-go small,body.th-wl #replay small{font-family:var(--f-num);font-style:italic;font-weight:800;letter-spacing:.42em}   /* TOUCH の合図を同じ書体に(→docs/54 A13) */
 body.th-wl #scene.sc-title,body.th-wl #scene.sc-vs{background:
     linear-gradient(118deg,transparent 0 66%,rgba(208,16,47,.06) 66% 73%,transparent 73%),
     repeating-linear-gradient(120deg,rgba(0,0,0,.028) 0 1px,transparent 1px 26px),
@@ -531,6 +532,8 @@ body.th-wl .paper .pp-ad small{color:rgba(255,255,255,.82);font-size:10px;letter
 #tut{display:none}
 #tut.on{display:block;position:fixed;inset:0;z-index:400}
 #tut.try{pointer-events:none}
+body.ht-board #tut.on{z-index:2147483100}   /* 練習試合のハーフタイムは付箋より上に(→docs/36 §36.5) */
+body.tut-on #secBrief{visibility:hidden}   /* 案内の間は準備のアドバイスを隠す(→docs/54 B19) */
 #tut.try .tut-say{pointer-events:auto}
 #tut .tut-hole{position:fixed;border-radius:6px;box-shadow:0 0 0 9999px rgba(10,12,18,.62);outline:3px solid #ffd23f;outline-offset:0;pointer-events:none;animation:tutPulse 1.2s ease-in-out infinite;transition:all .25s}
 #tut .tut-dim{position:fixed;inset:0;background:rgba(10,12,18,.62)}

@@ -524,6 +524,7 @@ function startEvent(ev){
     const set=(CL&&CL.S&&CL.S.ht&&(G.meta.career||G.meta.rv||G.meta.story)?CL.S.ht.set:["b1","b2","b3"]).map(htOf).filter(Boolean);
     overlay("HALF TIME",htStatsHtml(G.M),TUNING.ht.timer,htFinish);
     htNotesOpen(set);
+    if(G.meta.tut&&typeof tutHalftime==="function")tutHalftime(set.length);   // 練習試合だけ案内(→docs/36 §36.5)
     $("cap").classList.add("ht");
     return;
   }
@@ -675,7 +676,7 @@ function endReplay(){
 function skipReplay(){ if(!G.replay)return; endReplay(); G.hold=200; sndUi("tap"); }
 function frame(ts){
   const dt=Math.min(100,ts-(G.last||ts)); G.last=ts;
-  if(G.capT>0){ G.capT-=dt; const u=$("cap").querySelector(".cap-bar u"); if(u)u.style.width=Math.max(0,G.capT/G.capT0*100)+"%"; if(G.capT<=0)closeOverlay(); }   // 字幕は実時間で数える(倍速に関わらず数秒)
+  if(G.capT>0&&!(typeof TUT!=="undefined"&&TUT.on)){ G.capT-=dt; const u=$("cap").querySelector(".cap-bar u"); if(u)u.style.width=Math.max(0,G.capT/G.capT0*100)+"%"; if(G.capT<=0)closeOverlay(); }   // 字幕は実時間で数える(倍速に関わらず数秒)
   if(G.playing&&!capOn())advance(dt*G.speed);
   // 監督室や場面に隠れている間は描かない(電池)。試合の画面が見えている間だけ
   const hidden=document.getElementById("club").classList.contains("on")||document.getElementById("scene").classList.contains("on");

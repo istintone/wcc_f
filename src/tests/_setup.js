@@ -3,7 +3,7 @@
 const fs=require("fs"), path=require("path");
 const ENGINE_FILES=["combos.js","uniques.js","data.js","trainings.js","realcards.js","rarekp.js","engine.js","club.js","pool.js","talks.js","talks2.js","grow.js","term.js","awards.js","scoop.js","legend.js","paper.js","story.js","mentor.js","rivals.js","emblem-art.js","emblem.js","calls.js"];
 const EXPORTS=["CALLS","TUNING","CARDS","RARE_KP","RARE_MOVES","rareOf","rareOfCard","capApt","setRole","autoSquad","slotValue","persOfClub","COACH_PERS","TEAMS","FORMS","CHANNELS","STAT_MAX","STYLES","SKILLS","AXIS_LABEL","AXIS_ABBR","AXIS_PAIR","PARAM_AXIS","styleAxes","styleRank","graphAdd","graphCap","graphGoldN","mkOffer","makeOffers","pickOffer","offersOf","mgrLv","OF_REGIONS","OF_COUNTRIES","countryOf","leagueOf","OF_RARES","misText",
-  "starGain","rarK","awakePts","hofJudge","teamStarAvg","newcomerCheck","pHas","noteEnd","createMatch","stepMatch","orderMatch","finishMatch","simulateMatch",
+  "starGain","rarK","awakePts","hofJudge","hofNear","teamStarAvg","newcomerCheck","pHas","noteEnd","createMatch","stepMatch","orderMatch","finishMatch","simulateMatch",
   "makeTeamDef","roleAt","posAt","baseRole","aptOf","matchMin","teamOf",
   "COMPS","CUP_IDS","SCHED","genWorld","newCareer","worldOf","nextFixture","fixtureMatch","declineCup","enterCup",
   "applyResult","newTerm","playerDef","TRAIN_SP","STATS","MOT_LABEL","LOUNGE_BEST",

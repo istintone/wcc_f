@@ -1751,9 +1751,9 @@ body.th-bk .radar text .dv.u,.th-navy .radar text .dv.u{fill:#ffcf3a}
 /* ---- SQUAD: 連携線のトグルと線の見方(盤面の下に1行)・KP ボタンと KP のフロート(→docs/14 §14.44) ---- */
 #club .sq-lkrow{display:flex;align-items:center;gap:6px;margin:5px 2px 0;font-size:var(--fs-xs,10.5px)}
 #club .sq-lkrow>small{font-weight:700;opacity:.8}
-#club .lk-tg{position:relative;flex:none;width:34px;height:18px;padding:0;border:0;border-radius:9px;background:#1f8a4c;cursor:pointer}
-#club .lk-tg i{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
-#club .lk-tg.off{background:#9aa0aa} #club .lk-tg.off i{left:18px}
+#club .lk-tg{position:relative;flex:none;width:34px;height:18px;padding:0;border:0;border-radius:2px;background:#c8102e;cursor:pointer}   /* 赤 = 出す / 灰 = 出さない(→docs/54 A8) */
+#club .lk-tg i{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:1px;background:#fff;transition:left .15s}
+#club .lk-tg i{left:18px} #club .lk-tg.off{background:#9aa0aa} #club .lk-tg.off i{left:2px}   /* 出すときは つまみが右 */
 #club .sq-lkrow .lklg{gap:2px 8px;font-size:var(--fs-xs,10.5px);margin-left:auto;opacity:.85}
 #club .sq-lkrow .lklg i{width:14px;margin-right:2px}
 #club .sq-ctl-b{grid-template-columns:auto 1fr auto}
@@ -1783,7 +1783,7 @@ body.th-bk .radar text .dv.u,.th-navy .radar text .dv.u{fill:#ffcf3a}
 #club .sq-pitch .sq-lkrow .lklg i{width:10px;border-top-color:#cfe3d5}
 #club .sq-pitch .sq-lkrow .lklg i.l2{border-top-color:#fff} #club .sq-pitch .sq-lkrow .lklg i.l3{border-top-color:#f3cf6a} #club .sq-pitch .sq-lkrow .lklg i.omen{border-top-color:#f3cf6a}
 #club .sq-pitch .sq-lkrow>small{font-size:9px;opacity:1}
-#club .sq-pitch .lk-tg{width:28px;height:15px} #club .sq-pitch .lk-tg i{width:11px;height:11px} #club .sq-pitch .lk-tg.off i{left:15px}
+#club .sq-pitch .lk-tg{width:28px;height:15px} #club .sq-pitch .lk-tg i{width:11px;height:11px;left:15px} #club .sq-pitch .lk-tg.off i{left:2px}
 #club .sq-pitch .sq-lkrow{background:none;padding:0;z-index:2;pointer-events:none}
 #club .sq-pitch .sq-lkrow>*{pointer-events:auto}
 #club .sq-pitch .sq-lkrow .lklg{max-width:38%;padding:2px 4px;background:rgba(0,0,0,.42);border-radius:2px;font-size:8px;gap:0 4px}

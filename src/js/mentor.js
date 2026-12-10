@@ -45,6 +45,7 @@ function mentorInvite(S){
   const Z=mtOf(S), K=TUNING.mentor;
   if(S.termOver||!S.club||Z.asked===S.term||mtActive(S))return null;
   const n=S.rec?S.rec.w+S.rec.d+S.rec.l:0; if(n>K.until)return null;
+  if(!(S.career&&S.career.length)&&n<K.from)return null;   // 1任期目は数試合こなしてから(最初の HOME に詰め込まない。→docs/54 B10)
   const t=mtCandidate(S); if(!t)return null;
   Z.asked=S.term; Z.inv={ t, term:S.term };
   return Z.inv;

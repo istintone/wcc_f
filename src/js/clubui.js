@@ -119,6 +119,7 @@ function storyMgrHtml(){
   // 会っていない主役のタイルには、その選手を呼べる監督の称号(→docs/53 §53.9)。もう取った称号は赤
   const got=(S.career||[]).map(c=>c.title), tn=id=>{ const t=TITLES.find(z=>z.id===id); return t?t.name:"?"; };
   const unk=hs.filter(h=>!met(h)).map(h=>{ const c=CARDS[h.id]; return '<div class="st-unk'+(got.includes(h.title)?' got':'')+'"><i class="ttl">'+tn(h.title)+'</i></div>'; }).join("");
+  if(!rows&&!got.length)return "";   // 主役に会うか、称号を1つ取るまで出さない(→docs/54 B15)
   return '<section class="card story-mgr"><h3>LEGACY</h3>'+(rows?'<div class="st-list">'+rows+'</div>':'')+(unk?'<p class="st-flv">まだ見ぬ伝説たちは、こんな監督を探している</p><div class="st-grid">'+unk+'</div>':'')+'</section>';
 }
 /** HOME: 師匠からの申し出(秘書の札。→docs/53 §53.9) */
@@ -555,7 +556,7 @@ function prepHtml(){
     '<div class="steps s4">'+["TRAINING","COACHING","SCOUT","TACTICS"].map((t,i)=>{ const back=i+1<no&&i>=1, c=(i+1<no?'done':i+1===no?'now':'');
       return back?'<button class="'+c+' back" data-act="stepto" data-v="'+(i+1)+'"><i>'+(i+1)+'</i>'+t+'</button>':'<span class="'+c+'"><i>'+(i+1)+'</i>'+t+'</span>'; }).join("")+'</div></header>'+
     '<div class="prep-vs">'+gradeTag(comp.grade)+'<b>'+compNm(fx.comp)+'</b> '+compEn(fx).round+
-      ' <span>vs '+teamNameOf(TEAMS[fx.opp])+'</span><span class="br-ctl"><button class="lk-tg'+(S.briefOff?' off':'')+'" data-act="brieftg" aria-label="秘書のアドバイスの表示"><i></i></button></span></div>'+
+      ' <span>vs '+teamNameOf(TEAMS[fx.opp])+'</span><span class="br-ctl"><small>秘書</small><button class="lk-tg'+(S.briefOff?' off':'')+'" data-act="brieftg" aria-label="秘書のアドバイスの表示"><i></i></button></span></div>'+
     briefDockHtml(S)+'<div class="cl-main prep">'+(st==="train"?trainStepHtml():CL.strat?stratStepHtml():CL.scout?scoutStepHtml():commStepHtml())+'</div>'+
     '<footer class="prep-bot">'+   // 戻るは上の段のタブで(チーム練習は済ませたら戻れない。→docs/33 §33.10・docs/14 §14.227)
       (st==="train"?(CL.trSel!=null&&CL.int!==-1&&trainOptions(S)[CL.trSel]
@@ -689,7 +690,7 @@ function sqDetailHtml(){
     '<header class="sr-top"><small>WCC F ・ SQUAD REPORT</small><h2>PLAYER REPORT</h2>'+
       (on?'<i class="sr-stamp pr-role '+c.pos.toLowerCase()+' '+rl.cls+'">'+rl.role+' '+rl.mark+'</i>':'<i class="sr-stamp pr-role">SUB</i>')+'</header>'+
     '<dl class="sr-meta"><dt>選手</dt><dd><b class="pr-no">'+c.no+'</b><b>'+nameOf(c)+'</b></dd>'+
-      '<dt>所属・年齢</dt><dd>'+clubOfCard(c)+' ・ '+c.age+'歳 ・ '+natTxt(c)+'</dd>'+
+      '<dt>所属・年齢</dt><dd>'+(c.id[0]==="h"&&CL.S&&CL.S.club&&CL.S.club.name?embEsc(CL.S.club.name):clubOfCard(c))+' ・ '+c.age+'歳 ・ '+natTxt(c)+'</dd>'+
       '<dt>カード</dt><dd>'+RAR_TAG[c.rar||"B"]+' '+(c.season||CARD_SEASON)+' ・ '+cardNoOf(c)+' ・ 持っている枚数 '+(S.coll[id]||0)+'</dd></dl>'+
     no(["SPEC","INFORMATION"])+
     '<div class="pr-card"><div class="pr-front">'+cardHtml(id,"s")+'</div><div class="pr-map">'+aptMapSvg(cc)+'<small>'+c.roles.join(" / ")+'</small></div>'+
@@ -781,6 +782,7 @@ function fragSetHtml(){
   const lock=["","1st Div","Premier"];
   const slots='<div class="frg-slots">'+[0,1,2].map(i=>i<n?(set[i]?fragChip(set[i],F[set[i]],true):'<span class="frg-slot">EMPTY</span>'):'<span class="frg-slot lock">'+lock[i]+'</span>').join("")+'</div>';
   const c=set.length?fragCount(S,set):null;
+  if(!has&&!fragAllBtn(S))return "";   // フラグメントを持つまで出さない(→docs/54 B15)
   return '<section class="card frgset"><h3>RECRUIT</h3>'+slots+(c?'<p class="frg-n">全部合う <b>'+c.all+'</b>人</p>':'')+
     (CL.fragOpen?'<div class="frg-list">'+fragListHtml(S)+'</div>'+foldBtn("fragopen",true)
       :has?'<button class="btn btn-sub" data-act="fragopen">フラグメントを選ぶ</button>':(fragAllBtn(S)||'<button class="btn btn-sub" disabled>フラグメントを選ぶ</button>'))+'</section>';
@@ -793,6 +795,7 @@ function fragAllBtn(S){
 /** MANAGER: 持っているフラグメント(任期をまたいで残る) */
 function fragMgrHtml(){
   const S=CL.S, F=S.frag||{}, tot=Object.values(F).reduce((a,b)=>a+b,0);
+  if(!tot&&!fragAllBtn(S))return "";   // 持つまで出さない(→docs/54 B15)
   return '<section class="card frgmgr"><h3>FRAGMENTS</h3>'+(tot?'<p class="frg-tot"><b>'+tot+'</b>個</p>'+fragListHtml(S,"none"):(fragAllBtn(S)||'<p class="dim">—</p>'))+'</section>';
 }
 function htSetHtml(){
@@ -1297,8 +1300,8 @@ function collectionHtml(){
   let h='<section class="card coll"><h3>CARDS</h3>'+
     // 絞り込みと並べ替えを1段に。並べ替えは押すたびに切り替わる(→docs/14 第2弾)。COMBO は特別なコンビごとの並び(→docs/23 §23.15)
     '<div class="cfrow"><div class="tabs t6">'+["ALL","GK","DF","MF","FW","COMBO"].map(k=>'<button class="tab'+(CL.cf===k?' on':'')+'" data-act="cf" data-v="'+k+'">'+
-      (k==="ALL"?"全部":k)+'</button>').join("")+'</div>'+
-    (CL.cf==="COMBO"?'':'<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"レア", no:"No.", tot:"合計" })[CL.cs||"rar"]+'</button>')+'</div>'+
+      k+'</button>').join("")+'</div>'+
+    (CL.cf==="COMBO"?'':'<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"RARITY", no:"No.", tot:"TOTAL" })[CL.cs||"rar"]+'</button>')+'</div>'+
     (()=>{ const d=ids.reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0); return d?'<button class="btn btn-sub frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':''; })();   // →docs/48
   if(CL.cf==="COMBO")return h+comboViewHtml(S)+'</section>';
   // 登録中のカードも並べて「登録中」の印を付ける(コレクションとして全部見えるように)
@@ -1394,6 +1397,7 @@ function secLine(S){
   if(S.shineNew&&CARDS[S.shineNew])return secSay(S,"shine",{ n:nameOf(CARDS[S.shineNew]) });   // 至高の輝き(→docs/51 §51.12)。次の試合まで
   const hurt=S.sq.slice(0,11).filter(id=>g.pl[id]&&g.pl[id].mot===0);
   if(hurt.length&&g.step!=="ready")return secSay(S,"hurt",{ n:hurt.map(cname).join("・") });
+  const hh=secHofHint(S); if(hh)return hh;     // 殿堂入りが近い選手(→docs/56 §56.6)
   const rh=secRepHint(S); if(rh)return rh;      // ごくまれに、視察レポートの出来(親密度)をほのめかす(→docs/14 §14.170)
   if(fx.kind==="friendly"&&omen)return secSay(S,"omen");
   if(g.step!=="train"&&commLeft(S))return secSay(S,"comm",{ n:commLeft(S) });
@@ -1547,7 +1551,7 @@ function secNeeded(S){
   if(S.sq.slice(0,11).some(id=>g.pl[id]&&g.pl[id].mot===0)&&g.step!=="ready")return true;   // ケガ
   if(fx&&fx.kind==="friendly"&&(Object.values(g.pl).some(p=>p.q||p.sq)||Object.values(g.links).some(l=>l.gold)))return true;   // 兆し
   if(fx&&fx.ko&&/決勝/.test(fx.label||""))return true;
-  if(secRepHint(S))return true;
+  if(secRepHint(S)||secHofHint(S))return true;
   return S.played===0;                            // 最初のあいさつ
 }
 /** 秘書の一言 */
@@ -1574,7 +1578,7 @@ function talkDoneHtml(d,av,nm,tag){
 /** CLUB の秘書の欄: いまの秘書と親密度。開くと選び直せる */
 function secClubHtml(){
   const S=CL.S, se=secOf(S), b=secBond(S), lv=secLv(S), t=TUNING.sec.lv;
-  if(CL.secOpen)return secPickHtml("秘書を替える");
+  if(CL.secOpen)return secPickHtml("SECRETARY");
   const f=secArt(se.id,"full");
   return '<section class="card sec-card"><h3>SECRETARY</h3>'+
     '<div class="sc-row">'+(f?'<img class="sp-full" src="'+f+'" alt="">':'')+'<div>'+
@@ -2411,7 +2415,7 @@ function homeHtml(){
   if(!S.cprof&&!S.termOver)return alertBox+offerHtml();          // クラブオファー(→docs/16)
   if(!S.club&&!S.termOver)return alertBox+contractHtml();
   if(!S.tsetChosen&&!S.termOver){ if(earnedTitles(S).length)return homeHeadHtml()+alertBox+titleSetHtml(); S.tsetChosen=true; }
-  if(S.sec&&!S.sec.chosen&&!S.termOver)return homeHeadHtml()+alertBox+secPickHtml("秘書を選ぶ");
+  if(S.sec&&!S.sec.chosen&&!S.termOver)return homeHeadHtml()+alertBox+secPickHtml("SECRETARY");
   // スポンサー: 契約が無ければ選ぶまで始められない。区切りでは選び直せる(続けてもよい)
   if(S.biz&&S.biz.offers&&!S.biz.sp&&!S.termOver)return homeHeadHtml()+alertBox+spPickHtml(true);
   // 次の試合が主役。その下に WEEKLY NEWS の1行。秘書・スポンサー・改修は、答えや判断が要るときだけ(→docs/14 第2弾)

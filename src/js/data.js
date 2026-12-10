@@ -1282,7 +1282,7 @@ TUNING.pers={ meet:[0,1,2,1,2,0,2,0,1,2], consult:[0,1,2,0,2,0,1,0,1,2],
 const persIdOf=id=>(typeof CARDS!=="undefined"&&CARDS[id]&&CARDS[id].pers&&PERS_IDS.includes(CARDS[id].pers))?CARDS[id].pers:PERS_IDS[hashStr("pers:"+id)%PERS_IDS.length];
 // 隠しイベント: レジェンドマッチ(→docs/44)。comps … 招待状が届く大会(2大巨頭)/ rareP … OB に会っていないときに届く率 / packA … レジェンドパックの2枚目・3枚目がオールタイムレジェンドになる率
 TUNING.lm={ comps:["CT","ICC"], rareP:0.15, packA:0.3, secLv:5, offP:0.3 };
-TUNING.mentor={ until:10, boostN:5 };   // 師弟関係(→docs/53 §53.9): 申し出は任期の10試合目まで・教えの倍率は5試合
+TUNING.mentor={ until:10, from:3, boostN:5 };   // 師弟関係(→docs/53 §53.9): 申し出は任期の10試合目まで・教えの倍率は5試合
 TUNING.award={ share:[0.28,0.40], asShare:[0.12,0.22], minAp:5, xiRate:6.8, youngAge:23,
   poyW:{ gl:3, as:2, mvp:4, rate:10, title:2 }, mgrTitle:8,
   prize:{ poy:5, shoe:3, gk:3, young:2, mgr:3 }, fans:{ poy:3000, shoe:2000, gk:1500, young:1500, mgr:2000 } };   // 長い期間の賞(→docs/37)
@@ -1394,6 +1394,6 @@ const PV_ME=["俺","僕","私","自分"];
  *   giantN・titleN・promoN … ジャイアントキリング・大会の優勝・昇格の試合でスターになる人数 / gossipN … 問題児になるゴシップの回数(任期の中) */
 TUNING.tag.fame={ star:1.3, trouble:0.85, giantN:1, titleN:2, promoN:2, gossipN:2, starCap:4, starGossip:0.02 };   // starCap … スターの倍率の上限 / starGossip … スターが試合のたびにゴシップを付けられる率(→docs/24 §24.6)
 // 殿堂(→docs/56)。ap … 通算の出場 / follow … ついてきた任期 / 至高の輝き + 賞1つ以上でも入る
-TUNING.hof={ ap:300, follow:3 };
+TUNING.hof={ ap:300, follow:3, near:40, hint:0.2 };
 // 出来事の続き(→docs/57)。max … 同時に持てる続きの種の数
 TUNING.evChain={ max:3 };

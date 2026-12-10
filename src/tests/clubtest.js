@@ -1260,6 +1260,8 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
 { // 師弟関係(→docs/53 §53.9)
   console.log("\n■ 師弟関係");
   const S=E.newCareer(5301); S.club=S.club||{ name:"T" };
+  check("1任期目は3試合目まで申し出が来ない(→docs/36 §36.5)",!E.mentorInvite(S));
+  S.rec.w=3;
   const inv=E.mentorInvite(S);
   check("レガシーに要る称号を持っていなければ、序盤に師匠から申し出(表の上から)",!!inv&&inv.t==="magic",inv&&inv.t);
   check("申し出は1任期に1度",!E.mentorInvite(S));
@@ -1416,6 +1418,8 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   const at=E.POOL.find(id=>E.CARDS[id].rar==="A");
   S.car[at]={ ap:5 }; check("ATLE は至高の輝きだけでは入らない(賞が要る)",!E.hofJudge(S).includes(at));
   S.honors=S.honors||{}; S.honors[at]=[[1,"mvp"]]; check("至高の輝き + 賞1つで入る",E.hofJudge(S).includes(at));
+  { const N=E.newCareer(5603); E.worldOf(N); const x=N.sq[2]; N.car={ [x]:{ ap:265 } };
+    check("出場があと40試合の先発は、殿堂入りが近い(秘書のほのめかし。→docs/56 §56.6)",E.hofNear(N)===x&&(N.car[x].ap=200,E.hofNear(N)===null)); }
   const T=E.newCareer(5602); E.worldOf(T); T.club=E.defaultClub(); T.club.emblem={ x:1 };
   E.endTerm(T); const last=T.career[T.career.length-1];
   check("歴代の記録にクラブの名前・色・エンブレムが残る",!!last.club&&last.club.name===T.club.name&&!!last.club.emblem);

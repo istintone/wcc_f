@@ -51,4 +51,10 @@
 - `term.js` の `hofJudge`(任期の終わり。ついてきた任期は `S.fol`、殿堂は `S.hof`)。歴代の記録の各任期に `club:{ name, short, color, emblem, grade }`
 - 式は `scenes.js` の `sceneHof`(授賞式のあと)。新聞は `paper.js` の話題 `hof`
 - MANAGER: HISTORY の上にエンブレムの列(`careerEmb`)、HALL OF FAME の棚(`hofHtml`。押すとカードの詳細)。カードの裏に HALL OF FAME の印
-- 秘書のほのめかしはまだ(次の段)
+- 秘書のほのめかしは 56.6
+
+## 56.6 秘書のほのめかし(2026-12-10)
+
+- 殿堂入りが近い先発がいると、HOME の秘書の一言で、たまに(試合ごとに `TUNING.hof.hint` 0.2)その選手の名を出す。条件そのものは言わない(秘書ごとの言葉は `SEC_LINES` の `hof`)
+- 「近い」= もう条件を満たしている(キャリア Lv3 + 栄誉)/ 出場があと `TUNING.hof.near` 40 試合 / ついてきた任期があと1つで、絆が次もついてくる値(`term.js` の `hofNear`)
+- 同じ選手は任期に1度だけ

@@ -124,6 +124,13 @@ function hofJudge(S){
     if((carLv(S,id)>=3&&hon>=1)||(F[id]||0)>=C.follow||(r.ap||0)>=C.ap){ H[id]={ term:S.term }; got.push(id); if(typeof paperNews==="function")paperNews(S,{ t:"hof", id }); } }
   return got;
 }
+/** 殿堂入りが近い先発(秘書のほのめかし用。→docs/56 §56.6)。条件をもう満たしている / 出場があと near 試合 / 次もついてきそうで3任期目 */
+function hofNear(S){
+  const C=TUNING.hof, F=S.fol||{}, H=S.hof||{}, bm=TUNING.term.bondMin;
+  return S.sq.slice(0,11).find(id=>{ if(!CARDS[id]||H[id])return false;
+    const r=(S.car||{})[id]||{}, hon=((S.honors||{})[id]||[]).length, g=S.g.pl[id]||{};
+    return (carLv(S,id)>=3&&hon>=1)||(r.ap||0)>=C.ap-C.near||((F[id]||0)>=C.follow-1&&(g.bond||0)>=bm); })||null;
+}
 /** 任期が終わった瞬間に呼ぶ。結果を S.tend に置き、歴代に積む */
 function endTerm(S){
   if(typeof awTermEnd==="function")awTermEnd(S);   // 任期の賞(→docs/37)。授賞式は任期の終わりの画面の前に
