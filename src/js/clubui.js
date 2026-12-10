@@ -2196,6 +2196,7 @@ function paperFront(a,o){
     '<h1 class="pp-h1">'+a.head+'</h1><p class="pp-sub">'+a.sub+'</p>'+
     '<div class="pp-body"><p class="pp-lead"><b class="pp-drop">'+drop+'</b>'+rest+'</p>'+(a.quote?'<blockquote class="pp-q">'+a.quote+'</blockquote>':'')+'</div>'+
     paperMatchBox(a)+
+    (a.pag&&a.pag.length?'<section class="pp-data pp-tab"><p class="pp-k">TABELLINO ・ 出場</p><p>'+a.pag.map(x=>CARDS[x[0]]?nameOf(CARDS[x[0]]):'').filter(Boolean).join('、')+'</p></section>':'')+   // 面を埋める(→docs/34 §34.15)
     (!p3&&a.side.length?'<aside id="ppGossip" class="pp-gos"><header><b>RUMORS</b><span>ゴシップ</span></header><ol>'+a.side.map(x=>'<li>'+x+'</li>').join("")+'</ol></aside>':'');
 }
 /* ---- 面をめくる(→docs/34 §34.14)。紙は平らなまま、右下の角から左上へ斜めの折り目が動く。
@@ -2259,6 +2260,8 @@ function ppTurn(d){ if(CL.ppBusy)return false; const fx=ppStart(d); if(!fx)retur
  *  上へはらう   … いちばん下まで読んだ面が、右下の角から斜めにめくれる(指に付いてくる。3割を超えて離すとめくる)
  *  下へはらう   … いちばん上にいるとき、前の面が左上から戻ってくる */
 function ppBind(pw){
+  // 3枚の面の高さを、いちばん高い面にそろえる(実際の新聞のように。→docs/34 §34.15)
+  { const arts=[...pw.querySelectorAll(".pp-sheet > article")], h=Math.max(0,...arts.map(x=>x.offsetHeight)); if(h)arts.forEach(x=>x.style.minHeight=h+"px"); }
   let t0=null, fx=null;
   const atTop=()=>pw.scrollTop<=2, atBot=()=>pw.scrollTop+pw.clientHeight>=pw.scrollHeight-4;
   pw.addEventListener("touchstart",e=>{ t0=CL.ppBusy?null:[e.touches[0].clientX,e.touches[0].clientY,atTop(),atBot()]; fx=null; },{ passive:true });
@@ -2302,7 +2305,25 @@ function paperPage2(a){
   const rd=a.round&&a.round.length?'<section class="pp-sec"><p class="pp-k">ALTRI RISULTATI ・ 他会場</p><div class="pp-round">'+a.round.map(r=>'<div><span>'+nm(r[0])+'</span><b>'+r[2]+' - '+r[3]+'</b><span>'+nm(r[1])+'</span></div>').join("")+'</div></section>':'';
   return '<article class="paper v2 pp-p2" data-act="none"><div class="pp-folio"><span>PAGELLE &amp; CAMPIONATO</span><span>2</span></div>'+
     '<section class="pp-sec"><p class="pp-k">PAGELLE ・ 採点</p><div class="pp-two"><ul class="pp-pag">'+a.pag.slice(0,half).map(row).join("")+'</ul><ul class="pp-pag">'+a.pag.slice(half).map(row).join("")+'</ul></div></section>'+
-    tbl+rd+'</article>';
+    tbl+rd+paperSeason(a)+'</article>';
+}
+/** 2面の下: 今季の記録(戦績・チーム内の得点とアシストの上位。→docs/34 §34.15) */
+function paperSeason(a){
+  const Z=a.season; if(!Z)return '';
+  const nm=id=>CARDS[id]?nameOf(CARDS[id]):'', li=(L,u)=>L.length?L.map((x,i)=>'<li><i>'+(i+1)+'</i><b>'+nm(x[0])+'</b><em>'+x[1]+u+'</em></li>').join(""):'<li class="dim">—</li>';
+  return '<section class="pp-sec"><p class="pp-k">STAGIONE ・ 今季の記録</p>'+
+    '<div class="pp-nums pp-rec"><div><b>'+Z.rec[0]+'</b><span>勝</span></div><div><b>'+Z.rec[1]+'</b><span>分</span></div><div><b>'+Z.rec[2]+'</b><span>敗</span></div><div><b>'+Z.gf+'-'+Z.ga+'</b><span>得失点</span></div></div>'+
+    '<div class="pp-two"><div><p class="pp-k2">GOL ・ 得点</p><ol class="pp-rank">'+li(Z.sc,'')+'</ol></div><div><p class="pp-k2">ASSIST ・ アシスト</p><ol class="pp-rank">'+li(Z.as,'')+'</ol></div></div></section>';
+}
+/** 3面の中ほど: 日程・株価(採点の上下)・医務室(→docs/34 §34.15) */
+function paperP3More(a){
+  const nm=id=>CARDS[id]?nameOf(CARDS[id]):'';
+  const cal=a.cal&&a.cal.length?'<section class="pp-sec"><p class="pp-k">CALENDARIO ・ 日程</p><ul class="pp-cal">'+a.cal.map(x=>'<li><small>'+(COMPS[x[0]]?compNm(x[0]):'')+(x[1]?' '+x[1]:'')+'</small><b>'+teamNameOf(TEAMS[x[2]])+'</b><i>'+"★".repeat(tierOf(x[2]))+'</i></li>').join("")+'</ul></section>':'';
+  const P=(a.pag||[]).slice().sort((x,y)=>y[1]-x[1]), up=P.filter(x=>x[1]>=6.5).slice(0,2), dn=P.filter(x=>x[1]<=5.5).slice(-2).reverse();
+  const bor=P.length?'<section class="pp-sec"><p class="pp-k">BORSINO ・ 株価</p><ul class="pp-bor">'+
+    (up.map(x=>'<li class="up"><i>▲</i><b>'+nm(x[0])+'</b></li>').join("")+dn.map(x=>'<li class="dn"><i>▼</i><b>'+nm(x[0])+'</b></li>').join("")||'<li class="eq"><i>―</i><b>横ばい</b></li>')+'</ul></section>':'';
+  const inf=a.inf?'<section class="pp-sec"><p class="pp-k">INFERMERIA ・ 医務室</p><ul class="pp-inf">'+(a.inf.length?a.inf.map(id=>'<li><b>'+nm(id)+'</b><small>負傷</small></li>').join(""):'<li class="dim">負傷者なし</li>')+'</ul></section>':'';
+  return cal+(bor||inf?'<div class="pp-two">'+bor+inf+'</div>':'');
 }
 /** 3面: 次の相手・ゴシップ・秘書のコラム・サポーターの投書・スポンサーの広告 */
 /** ゴシップの手がかりの判子(→docs/38)。押すと秘書が調べる。調査中・調査済み・古くなったものは押せない印 */
@@ -2317,7 +2338,7 @@ function paperPage3(a){
   const S=CL.S, T=a.next&&TEAMS[a.next.opp], kp=T&&T.kp&&CARDS[T.kp], st=kp?styleOfCard(kp):null, pers=T?(TUNING.coach.pers[persOfClub(a.next.opp)]||{}).name:'';
   const next=T?'<section class="pp-box"><p class="pp-k">PROSSIMA ・ NEXT</p><b>'+teamNameOf(T)+' <small>'+"★".repeat(tierOf(a.next.opp))+'</small></b><p>'+(COMPS[a.next.comp]?compNm(a.next.comp)+'。':'')+(kp?'KP は '+nameOf(kp)+(st?'('+st.name+')':'')+'。':'')+(pers?'相手監督は'+pers+'型。':'')+'</p></section>':'';
   const ind=a.ad&&typeof SP_IND!=="undefined"?(SP_IND.find(x=>x.id===a.ad.ind)||{}).name:'';
-  return '<article class="paper v2 pp-p3" data-act="none"><div class="pp-folio"><span>PROSSIMA &amp; PETTEGOLEZZI</span><span>3</span></div>'+next+
+  return '<article class="paper v2 pp-p3" data-act="none"><div class="pp-folio"><span>PROSSIMA &amp; PETTEGOLEZZI</span><span>3</span></div>'+next+paperP3More(a)+
     '<div class="pp-two">'+(a.side.length?'<section id="ppGossip" class="pp-sec"><p class="pp-k">RUMORS ・ ゴシップ</p><ol class="pp-rum">'+a.side.map(x=>'<li>'+x+(a.scoop&&x===a.scoop.txt?scoopStamp(a):'')+'</li>').join("")+'</ol></section>':'')+
     (a.col?'<section class="pp-sec"><p class="pp-k">LA RUBRICA ・ コラム</p><div class="pp-col">'+secAv(S)+'<p><b>秘書 '+secOf(S).name+'</b><br>'+a.col+'</p></div></section>':'')+'</div>'+
     (a.letter?'<p class="pp-letter">「'+a.letter+'」<small>'+(S.club?S.club.town:'')+'・サポーター</small></p>':'')+

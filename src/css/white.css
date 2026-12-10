@@ -336,6 +336,22 @@ body.th-wl .paper .pp-nums b{display:block;font-family:var(--f-num);font-weight:
 body.th-wl .paper .pp-nums span{font-size:10.5px;color:var(--w-mute)}
 body.th-wl .paper .pp-goals{margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11.5px}
 body.th-wl .paper .pp-goals li{list-style:none} body.th-wl .paper .pp-goals b{font-family:var(--f-num);margin-right:4px}
+/* 面を埋める記事(→docs/34 §34.16): 今季の記録・日程・株価・医務室 */
+body.th-wl .paper .pp-rec{grid-template-columns:repeat(3,1fr) 1.4fr;margin-bottom:6px}
+body.th-wl .paper .pp-k2{margin:2px 0 2px;font-family:var(--f-num);font-weight:800;letter-spacing:.1em;font-size:10px;color:var(--pp-ink)}
+body.th-wl .paper .pp-rank,body.th-wl .paper .pp-cal,body.th-wl .paper .pp-bor,body.th-wl .paper .pp-inf{margin:0;padding:0;list-style:none}
+body.th-wl .paper .pp-rank li{display:grid;grid-template-columns:14px 1fr auto;gap:0 4px;align-items:baseline;padding:3px 0;border-bottom:1px solid var(--pp-pink2);font-size:12.5px}
+body.th-wl .paper .pp-rank i{font-style:normal;font-family:var(--f-num);font-weight:800;color:var(--w-mute)}
+body.th-wl .paper .pp-rank b{font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.th-wl .paper .pp-rank em{font-style:normal;font-family:var(--f-num);font-weight:800;font-size:16px}
+body.th-wl .paper .pp-cal li{display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:4px 0;border-bottom:1px solid var(--pp-pink2)}
+body.th-wl .paper .pp-cal small{grid-column:1/3;font-size:10px;color:var(--w-mute)} body.th-wl .paper .pp-cal b{font-size:13px;font-weight:800} body.th-wl .paper .pp-cal i{font-style:normal;color:var(--w-gold);font-size:11px}
+body.th-wl .paper .pp-bor li,body.th-wl .paper .pp-inf li{display:flex;align-items:baseline;gap:6px;padding:3px 0;border-bottom:1px solid var(--pp-pink2);font-size:12.5px}
+body.th-wl .paper .pp-bor i{font-style:normal;font-size:11px} body.th-wl .paper .pp-bor .up i{color:var(--w-red)} body.th-wl .paper .pp-bor .dn i{color:var(--w-blue)} body.th-wl .paper .pp-bor .eq i{color:var(--w-mute)}
+body.th-wl .paper .pp-bor b,body.th-wl .paper .pp-inf b{font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.th-wl .paper .pp-inf small{margin-left:auto;font-size:10px;color:var(--w-red);font-weight:700}
+body.th-wl .pp-sheet > article.paper{display:flex;flex-direction:column} body.th-wl #club .paper-wrap .pp-sheet > article.pp-p3 .pp-ad{margin:auto 10px 10px}   /* 高さをそろえた面で、広告は下に */
+body.th-wl .paper .pp-tab p:not(.pp-k){margin:0;font-size:12px;line-height:1.6;color:var(--pp-ink)}
 body.th-wl .paper .pp-pag{margin:0;padding:0}
 body.th-wl .paper .pp-pag li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:0 6px;padding:4px 0;border-bottom:1px solid var(--pp-pink2)}
 body.th-wl .paper .pp-pag b{font-weight:800;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

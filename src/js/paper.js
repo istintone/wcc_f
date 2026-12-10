@@ -101,6 +101,11 @@ function paperPages(S,M,L,RT,art,pick){
   const k=art.kind==="win"||art.kind==="rout"||art.kind==="pkwin"||art.kind==="title"?"win":art.kind==="draw"?"draw":"lose";
   art.col=pick(PAPER_COL[k]); art.letter=paperFill(pick(PAPER_LETTER[k]),{ mvp:art.mvp&&CARDS[art.mvp.id]?nameOf(CARDS[art.mvp.id]):"" });
   if(S.biz&&S.biz.sp)art.ad={ name:S.biz.sp.name, rank:S.biz.sp.rank, ind:S.biz.sp.ind };
+  // 面を埋める記事(→docs/34 §34.15): 今季の記録(2面)・日程と医務室(3面)。号を出したときの様子を残す
+  const T=S.tstat||{}, top=k=>Object.keys(T).filter(id=>CARDS[id]&&(T[id][k]||0)>0).sort((a,b)=>T[b][k]-T[a][k]).slice(0,3).map(id=>[id,T[id][k]]);
+  if(S.rec)art.season={ rec:[S.rec.w,S.rec.d,S.rec.l], gf:S.rec.gf||0, ga:S.rec.ga||0, sc:top("gl"), as:top("as") };
+  if(typeof upcoming==="function")art.cal=(upcoming(S,4)||[]).slice(1).filter(x=>x.opp&&TEAMS[x.opp]).map(x=>[x.comp,x.label||"",x.opp]);
+  art.inf=S.g&&S.g.pl?S.sq.filter(id=>S.g.pl[id]&&S.g.pl[id].mot===0).slice(0,3):[];
 }
 /** 試合の外で起きたこと(新加入・スタジアム・施設)を次の号のために積む */
 function paperNews(S,n){ (S.pnews||(S.pnews=[])).push(n); if(S.pnews.length>8)S.pnews.shift(); }
