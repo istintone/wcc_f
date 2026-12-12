@@ -585,11 +585,11 @@ body.th-wl #club .tut-tile .btn-sub{grid-column:1/-1;height:30px;font-size:var(-
 /* 試合の盤面と控えを1枚の芝の台に(→docs/33 §33.16)。左の余白をなくしてピッチとベンチをくっつけ、まとめて中央に。
    控えはタッチラインの外のベンチ(少し暗い芝・点線のテクニカルエリア)。台のまわりは金属の縁 */
 body.th-wl #deck{justify-content:center!important;padding-top:8px}
-body.th-wl #board{margin-left:0!important;border:4px solid #3a3d46!important;border-right:0!important;border-radius:6px 0 0 6px!important;
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.5),inset 0 0 40px rgba(0,0,0,.3),0 0 0 2px #0b0b0b,0 12px 24px rgba(0,0,0,.35)!important}
-body.th-wl #bench{flex-basis:58px!important;margin:0!important;padding-top:6px;border-radius:0 6px 6px 0;border:4px solid #3a3d46!important;border-left:0!important;
+body.th-wl #board{margin-left:0!important;border:0!important;border-radius:6px 0 0 6px!important;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.3),0 10px 24px rgba(30,20,10,.18)!important}   /* 縁と黒い輪はやめ、SQUAD の盤面と同じ淡い影だけ(→docs/60 §60.7) */
+body.th-wl #bench{flex-basis:58px!important;margin:0!important;padding-top:6px;border-radius:0 6px 6px 0;border:0!important;
   background:linear-gradient(90deg,rgba(255,255,255,.9) 0 2px,transparent 2px),repeating-linear-gradient(0deg,#22713a 0 34px,#1f6935 34px 68px)!important;
-  box-shadow:0 0 0 2px #0b0b0b,inset 6px 0 10px rgba(0,0,0,.25),0 12px 24px rgba(0,0,0,.35)!important;position:relative}
+  box-shadow:inset 6px 0 10px rgba(0,0,0,.25),0 10px 24px rgba(30,20,10,.18)!important;position:relative}
 body.th-wl #bench::before{content:"";position:absolute;left:7px;right:5px;top:22px;bottom:8px;border:1.5px dashed rgba(255,255,255,.55);border-radius:4px;pointer-events:none}
 body.th-wl #bench .lbl{color:#fff!important;background:none;padding:1px 0;font-size:9px;letter-spacing:.24em;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 /* 長い期間の賞(→docs/37): SEASON の賞レース・授賞式・カードの裏の受賞歴 */
@@ -1500,3 +1500,70 @@ body.th-wl #club .form-strip .fm{width:18px;height:18px;display:flex;align-items
 body.th-wl #club .form-strip .fm.w{background:var(--w-red)} body.th-wl #club .form-strip .fm.d{background:#9a948b} body.th-wl #club .form-strip .fm.l{background:var(--w-black)}
 body.th-wl #club .form-strip b{font-family:var(--f-num);font-weight:900;font-style:italic;font-size:20px;line-height:1;color:var(--w-ink)} body.th-wl #club .form-strip b em{font-style:normal;font-size:10px;margin-left:1px}
 body.th-wl #club .form-strip .bat{transform:scale(1.4)}
+/* ---- 第3弾(→docs/60 §60.7) ---- */
+/* 数え上げの間だけ、上がるときは赤・下がるときは灰に */
+body.th-wl #club .chd .cu{transition:color .3s} body.th-wl #club .chd .cu.cu-up{color:var(--w-red)} body.th-wl #club .chd .cu.cu-dn{color:var(--w-mute)}
+/* SQUAD の連携の線: ふだんは細く淡く、選んだ・押している選手の線だけ濃く */
+body.th-wl #club .sq-links:not(.cm-links) .l1{stroke:rgba(255,255,255,.32);stroke-width:1}
+body.th-wl #club .sq-links:not(.cm-links) .l2{stroke:rgba(255,255,255,.55);stroke-width:1.8}
+body.th-wl #club .sq-links:not(.cm-links) .l3{stroke-width:2.6;opacity:.75}
+body.th-wl #club .sq-links.fx:not(.cm-links) .lk:not(.hi):not(.soon){opacity:.12}
+body.th-wl #club .sq-links.fx:not(.cm-links) .l1.hi{stroke:rgba(255,255,255,.85);stroke-width:2}
+body.th-wl #club .sq-links.fx:not(.cm-links) .l2.hi{stroke:#fff;stroke-width:4}
+body.th-wl #club .sq-links.fx:not(.cm-links) .l3.hi{stroke-width:5;opacity:1}
+/* 試合の台: 地を半透明にして、下の段の札が透けて見えるように(ボタンはそのまま) */
+body.th-wl #pad .cross,body.th-wl #pad .act{background:
+    radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.3px) 0 0/6px 6px,
+    linear-gradient(180deg,rgba(250,248,244,.66),rgba(236,231,223,.74))!important}
+/* CARDS の絞り込みの帯は、流しても上に残す */
+body.th-wl #club .cl-main .cfrow{position:sticky;top:0;z-index:4;margin:0 -12px;padding:6px 12px;background:#fff;box-shadow:0 6px 8px -8px rgba(0,0,0,.25)}
+/* SQUAD と準備の段の控えも、試合と同じタッチラインの外の芝に(盤面とくっつける。→docs/60 §60.7) */
+body.th-wl #club .sq-3col.sq-2col,body.th-wl #club .cm-board{gap:0!important;column-gap:0!important;align-items:stretch!important;justify-content:center!important}
+body.th-wl #club .cm-board{grid-template-columns:auto 54px!important}
+body.th-wl #club .sq-2col .sq-side,body.th-wl #club .cm-board .sq-bench{position:relative;border-radius:0!important;
+  background:linear-gradient(90deg,rgba(255,255,255,.9) 0 2px,transparent 2px),repeating-linear-gradient(0deg,#22713a 0 34px,#1f6935 34px 68px)!important;
+  box-shadow:inset 6px 0 10px rgba(0,0,0,.25),0 10px 24px rgba(30,20,10,.18)!important}
+body.th-wl #club .sq-2col .sq-side{padding:6px 4px 6px 6px!important}
+body.th-wl #club .sq-2col .sq-side .sq-bench,body.th-wl #club .sq-2col .sq-side .sq-roles{background:none!important;box-shadow:none!important}
+body.th-wl #club .cm-board .sq-bench{padding:6px 4px 6px 6px!important;justify-content:flex-start}
+body.th-wl #club .sq-2col .sq-side .sq-bench::before,body.th-wl #club .cm-board .sq-bench::before{content:"";position:absolute;left:5px;right:2px;top:20px;bottom:4px;border:1.5px dashed rgba(255,255,255,.5);border-radius:4px;pointer-events:none}
+body.th-wl #club .sq-2col .sq-side .sq-bench{position:relative}
+body.th-wl #club .sq-2col .sq-side .lbl,body.th-wl #club .cm-board .sq-bench .lbl,body.th-wl #club .sq-2col .sq-side .sq-roles>.lbl,body.th-wl #club .sq-2col .sq-side .sq-roles h4{color:#fff!important;background:none!important;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+/* 控えの列は、札と右上のタグの札がそろって点線の枠に入る幅に(盤面の幅はそのぶん詰める。SQUAD と準備の段で同じ 76px) */
+body.th-wl #club .sq-3col.sq-2col .sq-pitch,body.th-wl #club .cm-board .cm-pitch{width:calc(100% - 76px)!important;max-width:none!important}
+body.th-wl #club .sq-2col .sq-side{flex:0 0 76px!important;width:76px!important;padding:6px 6px 6px 8px!important}
+body.th-wl #club .cm-board{grid-template-columns:auto 76px!important}
+body.th-wl #club .cm-board .sq-bench{padding:6px 6px 6px 8px!important;align-items:flex-start!important}
+body.th-wl #club .sq-2col .sq-side .sq-bench{align-items:flex-start!important}
+body.th-wl #club .sq-2col .sq-side .sq-bench .sqc,body.th-wl #club .cm-board .sq-bench .sqc{margin-left:2px!important;margin-right:0!important;align-self:flex-start!important}
+body.th-wl #club .sq-2col .sq-side .sq-bench .lbl,body.th-wl #club .cm-board .sq-bench .lbl{align-self:stretch;text-align:center}
+body.th-wl #club .sq-2col .sq-side .sq-bench::before,body.th-wl #club .cm-board .sq-bench::before{left:5px;right:4px}
+/* 盤面の札も控えと同じ大きさ(44×53)に。字・電池・調子の印も控えと同じ(SQUAD・準備の段。→docs/60 §60.7) */
+body.th-wl #club .sq-3col .sq-pitch .sqc,body.th-wl #club .cm-board .cm-pitch .sqc.cmx{width:44px!important;height:53px!important}
+body.th-wl #club .sq-3col .sq-pitch .sqc{grid-template-rows:13px 16px 1fr!important}
+body.th-wl #club .sq-3col .sq-pitch .sqc .rl{height:13px!important;line-height:13px!important;font-size:8px!important}
+body.th-wl #club .sq-3col .sq-pitch .sqc .no{font-size:14px!important;line-height:14px!important}
+body.th-wl #club .sq-3col .sq-pitch .sqc .nm{font-size:7.5px!important}
+body.th-wl #club .cm-board .cm-pitch .sqc.cmx{grid-template-rows:12px 14px 10px 1fr!important}
+body.th-wl #club .cm-board .cm-pitch .sqc.cmx .rl{height:12px!important;line-height:12px!important;font-size:8.5px!important}
+body.th-wl #club .cm-board .cm-pitch .sqc.cmx .no{font-size:13px!important;line-height:14px!important}
+body.th-wl #club .cm-board .cm-pitch .sqc.cmx .nm,body.th-wl #club .cm-board .cm-pitch .sqc.cmx .if{font-size:7.5px!important}
+body.th-wl #club .sq-3col .sq-pitch .sqc .mtg,body.th-wl #club .cm-board .cm-pitch .sqc.cmx .mtg{top:auto!important;right:1px!important;bottom:1px!important;padding:0 2px!important;font-size:6.5px!important;line-height:9px!important;height:9px!important}
+body.th-wl #club .sq-3col .sq-pitch .sqc .bat,body.th-wl #club .cm-board .cm-pitch .sqc.cmx .bat{top:auto!important;right:auto!important;left:2px!important;bottom:2px!important;width:13px!important;height:6px!important}
+/* 控えをつまんだときの写し(→docs/60 §60.7)。枠組みは場所を取らず、札は控えと同じ大きさ */
+body.th-wl #club .sq-ghost-wrap,body.th-wl #club .sq-ghost-wrap>.sq-bench{position:fixed!important;left:0;top:0;width:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;z-index:200;pointer-events:none}
+body.th-wl #club .sq-ghost-wrap .sqc.sq-ghost{position:fixed!important;width:44px!important;height:53px!important;margin:0!important}
+/* 控えの枠をそろえる(SQUAD と準備の段で同じ寸法): 列の内側いっぱいの点線、札 44px + 右上のタグの札 8px を中央に、上はタグの札が入る余白 */
+body.th-wl #club .sq-2col .sq-side{padding:6px 4px 6px 6px!important}
+body.th-wl #club .sq-2col .sq-side .sq-bench{padding:0!important;margin:0!important}
+body.th-wl #club .cm-board .sq-bench{padding:6px 4px 6px 6px!important}
+body.th-wl #club .sq-2col .sq-side .sq-bench::before{left:0!important;right:0!important;top:18px!important;bottom:-2px!important}
+body.th-wl #club .cm-board .sq-bench::before{left:6px!important;right:4px!important;top:24px!important;bottom:4px!important}
+body.th-wl #club .sq-2col .sq-side .sq-bench .lbl,body.th-wl #club .cm-board .sq-bench .lbl{margin:0 0 12px!important;line-height:16px!important;height:16px}
+body.th-wl #club .sq-2col .sq-side .sq-bench .sqc,body.th-wl #club .cm-board .sq-bench .sqc{margin-left:7px!important}
+body.th-wl #club .cm-board .sq-bench{flex:0 0 76px!important;width:76px!important;max-width:none!important;min-width:0!important;justify-self:stretch!important;box-sizing:border-box!important}
+/* SQUAD は控えと ORDER が入りきる高さまで盤面をのばす(列の高さを盤面に伝える) */
+body.th-wl #club .tab-squad .sq-2col .sq-side{contain:none!important;min-height:0!important}
+body.th-wl #club .tab-squad .sq-2col .sq-pitch{align-self:stretch!important;min-height:0}
+body.th-wl #club .tab-squad .sq-2col .sq-side .sq-bench .sqc{margin-bottom:8px!important}
+body.th-wl #club .tab-squad .sq-2col .sq-side .sq-bench,body.th-wl #club .tab-squad .sq-2col .sq-side .sq-roles{flex:0 0 auto!important;justify-content:flex-start!important}

@@ -209,7 +209,7 @@ function showClub(keepScroll){
   holdBind();                                  // 長押しのボタン(→docs/14 §14.124)
   if(el.querySelector(".paper-wrap"))ppBind(el.querySelector(".paper-wrap"));
   // 画面の切り替えに向き(→docs/33 §33.10 GC2): タブは並びの右へ行くと右から、準備の段は進むと右から・戻ると左から入る
-  const vk=CL.flow==="prep"&&!CL.S.termOver?["p",CL.S.g.step==="train"?1:CL.strat?4:CL.scout?3:2]:["t",TABS.findIndex(t=>t[0]===CL.tab)];
+  const vk=CL.flow==="prep"&&!CL.S.termOver?["p",CL.S.g.step==="train"?1:CL.strat?4:CL.scout?3:2]:["t",TABS.findIndex(t=>t[0]===CL.tab)+(SUB_KEYS[CL.tab]?SUB_KEYS[CL.tab].indexOf(CL.sub[CL.tab])*0.1:0)];   // 小さなタブも並びの向きに(→docs/60 U6)
   if(main&&CL._vk&&(CL._vk[0]!==vk[0]?1:CL._vk[1]!==vk[1]))main.classList.add(CL._vk[0]!==vk[0]?(vk[0]==="p"?"sl-r":"sl-l"):vk[1]>CL._vk[1]?"sl-r":"sl-l");   /* タブ → 準備は右から、準備 → タブは左から(→docs/33 §33.15) */
   CL._vk=vk;
   // モーダルは開いたときだけ下から出る(中を操作して描き直すたびには動かさない)
@@ -224,13 +224,50 @@ function showClub(keepScroll){
   briefCheck();   // 準備の段に入ったら秘書のブリーフィング(→docs/46)
   msBind();       // HOME の試合の帯(→docs/45 §45.16)
   fitMid();
+  const bd=el.querySelector("#secBrief.dock:not(.still)"); if(bd)bd.addEventListener("animationend",()=>fitMid(),{ once:true });   // のびきってから測り直す
+  cuRun(el);      // 数字の数え上げ(→docs/60 U6)
+  swipeBind();    // 指でめくる(→docs/60 U8)
+}
+/** CLUB と MANAGER の小さなタブの並び(→docs/60 U2)。めくる順もこれ */
+const SUB_KEYS={ club:["club","fac","sp","tro"], mgr:["pro","rec","rv","note","set"] };
+/** 下のタブへ移る(押したときと同じ) */
+function goTab(v){ CL.tab=v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); }
+/** 左右のはらいで、小さなタブ → 下のタブの順にめくる(→docs/60 U8)。盤面・カード・新聞・試合のパネルなど、はらう操作が決まっている所と横に流せる所は除く */
+const swHScroll=t=>{ for(let n=t;n&&n.id!=="club";n=n.parentElement){ if(n.scrollWidth>n.clientWidth+2){ const o=getComputedStyle(n).overflowX; if(o==="auto"||o==="scroll")return true; } } return false; };
+function swipeBind(){
+  const el=document.getElementById("club"); if(!el||el._sw)return; el._sw=1;
+  const W=TUNING.view.swipe; let s=null;
+  el.addEventListener("touchstart",e=>{ s=null; const t=e.target;
+    if(e.touches.length!==1||CL.flow||el.querySelector(".kmodal")||document.querySelector("#tut.on"))return;
+    if(t.closest(".sq-pitch,.sq-bench,.paper-wrap,.nx-row,.cm-board,.kmodal,input,textarea,select,.subtabs,.tabbar")||swHScroll(t))return;
+    s={ x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now() }; },{ passive:true });
+  el.addEventListener("touchend",e=>{ if(!s)return; const c=e.changedTouches[0], dx=c.clientX-s.x, dy=c.clientY-s.y, dt=Date.now()-s.t; s=null;
+    if(dt>W.ms||Math.abs(dx)<W.dx||Math.abs(dx)<Math.abs(dy)*W.ratio)return;
+    swipeTab(dx<0?1:-1); },{ passive:true });
+}
+function swipeTab(d){
+  const sub=SUB_KEYS[CL.tab];
+  if(sub){ const i=sub.indexOf(CL.sub[CL.tab])+d; if(i>=0&&i<sub.length){ CL.sub[CL.tab]=sub[i]; CL.set=sub[i]==="set"; showClub(); return; } }
+  const j=TABS.findIndex(t=>t[0]===CL.tab)+d; if(j<0||j>=TABS.length)return;
+  const v=TABS[j][0]; if(SUB_KEYS[v])CL.sub[v]=SUB_KEYS[v][d>0?0:SUB_KEYS[v].length-1];
+  CL.set=CL.sub.mgr==="set"&&v==="mgr"; goTab(v);
 }
 /** 盤面の画面の中段(→docs/14 §14.223)。上段と盤面のあいだが空くほど、レーダーを大きく(mb1)・タグを中段に並べる(mb2)。はみ出す段はつけない */
 function fitMid(){
   const m=document.querySelector("#club .cl-main.tab-squad,#club .cl-main.prep"); if(!m)return;
+  const p=m.querySelector(".sq-pitch"); if(p){ p.style.height=""; p.style.aspectRatio=""; }   // のばした盤面は測り直す前に戻す
   m.classList.remove("mb1","mb2"); const over=()=>m.scrollHeight>m.clientHeight+1;
   if(over())return;
   for(const c of ["mb1","mb2"]){ m.classList.add(c); if(over()){ m.classList.remove(c); break; } }
+  // まだ空いていれば、盤面を縦にのばして埋める(→docs/60 U5)。のびるのは元の高さの TUNING.view.fitPitch まで
+  if(!p)return;
+  const box=[...m.children].find(c=>c.contains(p))||p;   // 下の端にそろえる余白(margin-top:auto)をいったん外し、上へ寄る分を空きとして測る
+  const t0=box.getBoundingClientRect().top; box.style.setProperty("margin-top","0px","important");
+  const bd=document.querySelector("#secBrief.dock"), grow=bd?Math.max(0,bd.scrollHeight-bd.offsetHeight):0;   // 秘書の案内がのびて出る途中なら、のびきった分を先に引く
+  const gap=t0-box.getBoundingClientRect().top-grow; box.style.removeProperty("margin-top");
+  if(gap<8)return;
+  const h=p.offsetHeight, add=Math.min(gap-4,h*TUNING.view.fitPitch);
+  if(add>4){ p.style.aspectRatio="auto"; p.style.height=(h+add).toFixed(0)+"px"; if(over()){ p.style.height=""; p.style.aspectRatio=""; } }
 }
 window.addEventListener("resize",()=>fitMid());
 function hideClub(){ document.getElementById("club").classList.remove("on"); CL._vk=null; }   // 試合から戻ったときは向きの動きを付けない
@@ -291,7 +328,7 @@ function commBoardHtml(ids,on,info,stars){
  * 黄金線の兆しは金の点線を重ね、強くなる前兆がある相手は線を光らせる
  */
 function loungeLinksSvg(a,ids,L){
-  const S=CL.S, P=id=>sqPos(L[id][0],L[id][1]), A=P(a);
+  const S=CL.S, P=id=>sqPos(L[id][0],L[id][1],id===S.sq[0]), A=P(a);
   let h='<svg class="sq-links cm-links" viewBox="0 0 100 100" preserveAspectRatio="none">';
   for(const b of ids){
     if(b===a||!L[b])continue;
@@ -590,12 +627,15 @@ function prepHtml(){
  * ドラッグで動かす / 2枚タップで入れ替え(控えとも)/ 陣形の選択で一括で並べ直す */
 const SQ_FORMS=Object.keys(FORMS);
 /** 盤面の座標 h(0=自ゴール…1)・x(0…100) ⇔ ピッチ上の % */
-// 縦は2本の直線: 自陣の下 1/4(h 0〜0.25)を広めに取り、キーパーとセンターバックの札が重ならないようにする(→docs/14 §14.59)
-const SQ_Y=[[0,95],[0.25,64],[1,6]];
-const sqT=h=>{ const [a,b,c]=SQ_Y, [p,q]=h<=b[0]?[a,b]:[b,c]; return p[1]+(h-p[0])*(q[1]-p[1])/(q[0]-p[0]); };
-const sqH=t=>{ const [a,b,c]=SQ_Y, [p,q]=t>=b[1]?[a,b]:[b,c]; return p[0]+(t-p[1])*(q[0]-p[0])/(q[1]-p[1]); };
-const sqPos=(h,x)=>({ l:7+x*0.86, t:sqT(h) });
-const sqInv=(l,t)=>({ x:(l-7)/0.86, h:sqH(t) });
+// 縦は折れ線(→docs/60 §60.7。前は docs/14 §14.59 の2本の直線)。キーパーだけ別の目盛り:
+//  GK  … 動ける 0.03〜0.15 を盤面の下 10%(ペナルティエリアの線まで)に詰める
+//  ほか … いちばん下(0.14)がキーパーの札のすぐ上。縦に3段ある MF を広く。配分は DF 18.5% ・ MF 33%(DMF・CMF・OMF 各 11%)・ FW 18%
+const SQ_Y=[[0,96],[0.14,79.5],[0.36,61],[0.68,28],[1,6]], SQ_GK=[[0,97],[0.15,86]];
+const sqSeg=(Y,v,k)=>{ for(let i=1;i<Y.length;i++){ const p=Y[i-1], q=Y[i]; if(k===0?v<=q[0]:v>=q[1])return [p,q]; } return Y.slice(-2); };
+const sqT=(h,gk)=>{ const [p,q]=sqSeg(gk?SQ_GK:SQ_Y,h,0); return p[1]+(h-p[0])*(q[1]-p[1])/(q[0]-p[0]); };
+const sqH=(t,gk)=>{ const [p,q]=sqSeg(gk?SQ_GK:SQ_Y,t,1); return p[0]+(t-p[1])*(q[0]-p[0])/(q[1]-p[1]); };
+const sqPos=(h,x,gk)=>({ l:7+x*0.86, t:sqT(h,gk) });
+const sqInv=(l,t,gk)=>({ x:(l-7)/0.86, h:sqH(t,gk) });
 const APT_MARK=a=>a>=TUNING.apt.own?"◎":a>=TUNING.apt.group?"○":a>=TUNING.apt.near?"△":"×";
 /** 位置での役割と適性 */
 function sqRole(id,i,h,x){
@@ -618,7 +658,7 @@ const starRow=(n,kind,sign)=>'<span class="srow '+kind+(n>=5?' aw':'')+'">'+[0,1
 function sqTokenHtml(id,i,on,o){
   const S=CL.S, c=CARDS[id], g=S.g.pl[id], col=cardColor(c);
   let pos="", rl=null;
-  if(on){ const l=S.layout[id], p=sqPos(l[0],l[1]); rl=sqRole(id,i,l[0],l[1]);
+  if(on){ const l=S.layout[id], p=sqPos(l[0],l[1],i===0); rl=sqRole(id,i,l[0],l[1]);
     pos=' style="left:'+p.l.toFixed(2)+'%;top:'+p.t.toFixed(2)+'%;--cc:'+col+'"'; }
   else pos=' style="--cc:'+col+'"';
   return (o?'<button':'<div')+' class="sqc '+c.pos.toLowerCase()+' r-'+rarCls(c.rar||"B")+(!o&&CL.sqSel===id?' sel':'')+(on?'':' bn')+(S.kp===id&&on?' kp':'')+
@@ -654,21 +694,22 @@ function sqTokenHtml(id,i,on,o){
 /** 連携の線(薄線・太線・黄金線。黄金線の兆しは点線を重ねる) */
 function sqLinksSvg(){
   const S=CL.S, on=S.sq.slice(0,11);
-  let h='<svg class="sq-links" viewBox="0 0 100 100" preserveAspectRatio="none">';
+  let h='<svg class="sq-links'+(CL.sqSel?' fx':'')+'" viewBox="0 0 100 100" preserveAspectRatio="none">';
   for(const k of Object.keys(S.g.links)){
     const l=S.g.links[k], p=k.split("|");
     if(l.lv<1||!on.includes(p[0])||!on.includes(p[1]))continue;
-    const a=S.layout[p[0]], b=S.layout[p[1]], A=sqPos(a[0],a[1]), B=sqPos(b[0],b[1]);
+    const a=S.layout[p[0]], b=S.layout[p[1]], A=sqPos(a[0],a[1],p[0]===S.sq[0]), B=sqPos(b[0],b[1],p[1]===S.sq[0]);
     const ln=cls=>'<line class="'+cls+'" data-a="'+p[0]+'" data-b="'+p[1]+'" x1="'+A.l.toFixed(2)+'" y1="'+A.t.toFixed(2)+
       '" x2="'+B.l.toFixed(2)+'" y2="'+B.t.toFixed(2)+'" vector-effect="non-scaling-stroke"/>';
-    h+=ln("lk l"+l.lv)+(l.gold&&l.lv===2?ln("lk omen"):"");
+    const hi=CL.sqSel===p[0]||CL.sqSel===p[1]?" hi":"";   // 選んだ選手の線だけ濃く(→docs/60 SQUAD)
+    h+=ln("lk l"+l.lv+hi)+(l.gold&&l.lv===2?ln("lk omen"+hi):"");
   }
   // 選んだ選手について、次の段が近い相手(線なし・薄線で、経験が soon を超えたもの)を細い点線で(→docs/05 §5.3 見える化)
   for(let i=0;i<on.length;i++)for(let j=i+1;j<on.length;j++){
     const a=on[i], b=on[j], l=linkOf(S,a,b);
     if(CL.sqSel!==a&&CL.sqSel!==b)continue;
     if(l.lv>=2||linkProgress(S,a,b)<TUNING.grow.soon)continue;
-    const A=sqPos(S.layout[a][0],S.layout[a][1]), B=sqPos(S.layout[b][0],S.layout[b][1]);
+    const A=sqPos(S.layout[a][0],S.layout[a][1],a===S.sq[0]), B=sqPos(S.layout[b][0],S.layout[b][1],b===S.sq[0]);
     h+='<line class="lk soon" data-a="'+a+'" data-b="'+b+'" x1="'+A.l.toFixed(2)+'" y1="'+A.t.toFixed(2)+'" x2="'+B.l.toFixed(2)+
       '" y2="'+B.t.toFixed(2)+'" vector-effect="non-scaling-stroke"/>';
   }
@@ -1005,6 +1046,8 @@ function sqSwap(a,b){
 }
 /** 動かしている選手の適性を、ピッチに薄く色で出す / 消す */
 function sqAptOn(pitch,id){ sqAptOff(pitch); pitch.insertAdjacentHTML("afterbegin",aptOverlaySvg(growCard(CL.S,CARDS[id]),(h,x)=>{ const p=sqPos(h,x); return [p.l,p.t]; })); }
+function sqLinkFocus(pitch,id){ const s=pitch.querySelector(".sq-links"); if(!s)return; s.classList.toggle("fx",!!id);
+  s.querySelectorAll(".lk").forEach(l=>l.classList.toggle("hi",!!id&&(l.dataset.a===id||l.dataset.b===id))); }
 function sqAptOff(pitch){ const o=pitch.querySelector(".apt-ov"); if(o)o.remove(); }
 /** 指の下にある、自分以外の選手のカード(ピッチでも控えでも) */
 function sqCardAt(x,y,self){
@@ -1015,11 +1058,12 @@ function sqCardAt(x,y,self){
 function sqBind(pitch){
   let d=null;
   const at=e=>{ const r=pitch.getBoundingClientRect();
-    const q=sqInv((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100);
+    const q=sqInv((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100,d.i===0);
     return clampPos(d.i===0,q.h,q.x); };
   pitch.addEventListener("pointerdown",e=>{
     const el=e.target.closest(".sqc"); if(!el)return;
     d={ el, id:el.dataset.id, i:+el.dataset.i, x0:e.clientX, y0:e.clientY, moved:false, pid:e.pointerId };
+    sqLinkFocus(pitch,d.id);   // 押している選手の線だけ濃く
     try{ el.setPointerCapture(e.pointerId); }catch(_){}
   });
   pitch.addEventListener("pointermove",e=>{
@@ -1027,7 +1071,7 @@ function sqBind(pitch){
     if(!d.moved&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<7)return;
     if(!d.moved)sqAptOn(pitch,d.id);               // 動かし始めたら適性の色を出す(→docs/14 §14.14)
     d.moved=true; d.el.classList.add("drag");
-    const q=at(e), p=sqPos(q.h,q.x); d.q=q;
+    const q=at(e), p=sqPos(q.h,q.x,d.i===0); d.q=q;
     d.el.style.left=p.l+"%"; d.el.style.top=p.t+"%";
     const rl=sqRole(d.id,d.i,q.h,q.x), b=d.el.querySelector(".rl");
     b.className="rl "+rl.cls; b.textContent=rl.role;
@@ -1039,7 +1083,7 @@ function sqBind(pitch){
   });
   const end=e=>{
     if(!d||e.pointerId!==d.pid)return;
-    const dd=d; d=null; sqAptOff(pitch);
+    const dd=d; d=null; sqAptOff(pitch); sqLinkFocus(pitch,CL.sqSel);
     const tg=dd.moved?sqCardAt(e.clientX,e.clientY,dd.el):null;
     if(tg){ sqSwap(dd.id,tg.dataset.id); showClub(true); }               // 別の選手に重ねたら入れ替え
     else if(dd.moved&&dd.q){ CL.S.layout[dd.id]=[r2(dd.q.h),r2(dd.q.x)]; persist(CL.S); showClub(true); }
@@ -1059,7 +1103,9 @@ function sqBind(pitch){
   bench.addEventListener("pointermove",e=>{
     if(!b||e.pointerId!==b.pid)return;
     if(!b.moved&&Math.hypot(e.clientX-b.x0,e.clientY-b.y0)<10)return;
-    if(!b.moved){ sqAptOn(pitch,b.id); b.moved=true; b.g=b.el.cloneNode(true); b.g.classList.add("sq-ghost"); document.body.appendChild(b.g); b.el.classList.add("dragging"); }
+    if(!b.moved){ sqAptOn(pitch,b.id); b.moved=true; b.g=b.el.cloneNode(true); b.g.classList.add("sq-ghost");
+      // 写しは控えと同じ枠組み(#club の中の sq-3col > sq-bench)に入れて、控えの札と同じ見た目のまま指についてくる
+      b.w=document.createElement("div"); b.w.className="sq-3col sq-ghost-wrap"; b.w.innerHTML='<div class="sq-bench"></div>'; b.w.firstChild.appendChild(b.g); document.getElementById("club").appendChild(b.w); b.el.classList.add("dragging"); }
     b.g.style.left=e.clientX+"px"; b.g.style.top=(e.clientY-24)+"px";
     const tg=sqCardAt(e.clientX,e.clientY,b.el);
     document.querySelectorAll("#club .sqc.tgt").forEach(x=>{ if(x!==tg)x.classList.remove("tgt"); });
@@ -1068,7 +1114,7 @@ function sqBind(pitch){
   const bend=e=>{
     if(!b||e.pointerId!==b.pid)return;
     const bb=b; b=null; sqAptOff(pitch);
-    if(bb.g)bb.g.remove(); bb.el.classList.remove("dragging");
+    if(bb.w)bb.w.remove(); bb.el.classList.remove("dragging");
     if(!bb.moved){ if(e.type==="pointerup")sqPick(bb.id); return; }
     const tg=sqCardAt(e.clientX,e.clientY,bb.el);
     if(tg&&!tg.classList.contains("sq-ghost")){ sqSwap(bb.id,tg.dataset.id); }
@@ -1434,15 +1480,28 @@ function hypeOf(S,fx){
 }
 /** HOME の見出し(クラブと任期) */
 const powDelta=S=>{ const d=teamPower(S)-(S.ts.pow0||teamPower(S)); return d>=0.05?" +"+d.toFixed(1):d<=-0.05?" "+d.toFixed(1):""; };
+/** 数え上げる数字(→docs/60 U6)。前に見せた値から、描き直したあとに数え上げる */
+const cuSpan=(k,v,d)=>'<span class="cu" data-k="'+k+'" data-v="'+(+v).toFixed(d)+'" data-d="'+d+'">'+(+v).toFixed(d)+'</span>';
+function cuRun(el){
+  const P=CL._cu||(CL._cu={}), rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  el.querySelectorAll(".cu").forEach(n=>{
+    const k=n.dataset.k, v=+n.dataset.v, d=+n.dataset.d, p=P[k]; P[k]=v;
+    if(p==null||p===v||rm)return;
+    const t0=performance.now(), T=TUNING.view.cuMs; n.classList.add(v>p?"cu-up":"cu-dn");
+    const f=t=>{ if(!n.isConnected)return; const r=Math.min(1,(t-t0)/T), e=1-Math.pow(1-r,3);
+      n.textContent=(p+(v-p)*e).toFixed(d); if(r<1)requestAnimationFrame(f); else n.classList.remove("cu-up","cu-dn"); };
+    n.textContent=p.toFixed(d); requestAnimationFrame(f);
+  });
+}
 function homeHeadHtml(){
   if(CL.S.ts&&CL.S.ts.pow0==null){ CL.S.ts.pow0=teamPower(CL.S); CL.S.ts.ax0=teamAxisPower(CL.S); }   // 任期の始め(または初めて見たとき)のチーム力と6軸(→docs/14 §14.111)
   const S=CL.S, C=TUNING.club, last=S.career.length?titleOf(S.career[S.career.length-1].title).name:null;
   // 2行目は1行に収まる分だけ(格・ランク・称号は CLUB にある。→docs/14 第2弾)
   return '<header class="chd">'+emblemSvg(myTeam(S),30)+'<div><b>'+myTeam(S).name+'</b><small class="chd-mgr"><span>'+(S.mgr?S.mgr.name+' 監督':'')+'</span>'+mgrTitleChip(S)+'</small></div>'+
-    '<div class="num pw"><small>OVR</small><b>'+teamOvr(S).toFixed(1)+'</b></div>'+   // 合算値だけ。伸びの内訳は SQUAD の窓(→docs/14 §14.110)
+    '<div class="num pw"><small>OVR</small><b>'+cuSpan("ovr",teamOvr(S),1)+'</b></div>'+   // 合算値だけ。伸びの内訳は SQUAD の窓(→docs/14 §14.110)
     '<div class="num"><small>第'+S.term+'任期</small><b>'+S.played+'<i>/'+C.termLen+'</i></b></div>'+
-    '<div class="num"><small>資金</small><b>'+S.money.toFixed(0)+'<i>億</i></b></div>'+
-    (S.biz?'<div class="num"><small>サポーター</small><b>'+(S.biz.fans/10000).toFixed(1)+'<i>万</i></b></div>':'')+'</header>';
+    '<div class="num"><small>資金</small><b>'+cuSpan("money",S.money,0)+'<i>億</i></b></div>'+
+    (S.biz?'<div class="num"><small>サポーター</small><b>'+cuSpan("fans",S.biz.fans/10000,1)+'<i>万</i></b></div>':'')+'</header>';
 }
 /** 次の試合のタイル。**タイル全体が押す面**で、中にボタンを置かない(pftb の決まり) */
 /* ---- HOME の試合のパネルを回す(→docs/45 §45.16) ----
