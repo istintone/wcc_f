@@ -1837,3 +1837,127 @@ body.th-wl #club .cabm .chd .chd-mgr .tg b{font-size:9.5px!important;line-height
 #club .cabm .cab-wheel.tw .tn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:800}
 /* 7. タブの地をディスプレイの紺に */
 body.th-wl #club .cabm .cab-menu{background:linear-gradient(90deg,#232938,#171b25)!important}
+/* ==== チーム練習の筐体(→docs/61 §61.4) ==== */
+#club .cabm .cab-view.tr-view{padding-top:26px}
+#club .cabm .cab-vs{position:absolute;left:10px;right:10px;top:6px;margin:0;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;font-size:10.5px;color:rgba(255,255,255,.75)}
+#club .cabm .cab-vs b{font-weight:900;color:#fff}
+#club .cabm .cab-vs span{font-family:var(--f-num);font-style:italic;font-weight:800}
+#club .cabm .cab-vs em{margin-left:auto;font-style:normal;font-weight:900;color:#ff8b9b;overflow:hidden;text-overflow:ellipsis}
+#club .cabm .cab-vs .gr{flex:0 0 auto}
+#club .cabm .cab-r.m-tr{gap:5px;justify-content:flex-start}
+#club .cabm .cab-crumb{flex:0 0 14px;display:flex;align-items:center;gap:5px;font-family:var(--f-num);font-style:italic;font-size:9.5px;font-weight:900;letter-spacing:.08em;color:rgba(255,255,255,.55)}
+#club .cabm .cab-crumb i{font-style:italic;padding:0 6px;color:#fff;background:var(--w-red);clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+#club .cabm .cab-crumb b{color:rgba(255,255,255,.4)}
+#club .cabm .cab-wheel.trw{flex:1 1 auto;min-height:110px}
+#club .cabm .cab-wheel.trw .nm{gap:6px;padding:0 10px}
+#club .cabm .cab-wheel.trw .wi.cur .tn{font-size:14px;font-weight:900}
+#club .cabm .cab-wheel.trw .tn{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#club .cabm .cab-wheel.trw .tc{margin-left:auto;font-family:var(--f-num);font-style:italic;font-size:9.5px;font-weight:900;color:rgba(255,255,255,.55)}
+#club .cabm .cab-wheel.trw .sp .tn{color:#f0cf75} #club .cabm .cab-wheel.trw .ev .tn{color:#dfe6f0}
+#club .cabm .cab-wheel.trw .rec{font-style:normal;font-size:9px;color:#e9c76b}
+#club .cabm .cab-r.m-tr .cab-ti{flex:0 0 auto}
+#club .cabm .tab-train .cab-menu button[disabled],#club .cl-main.cabm .cab-menu button[disabled]{opacity:1;cursor:default}
+#club .cabm .cab-menu button.done{color:rgba(255,255,255,.75)}
+#club .cabm .cab-wheel.trw .wi:not(.cur) .tn{color:rgba(255,255,255,.72)}
+#club .cabm .cab-wheel.trw .wi:not(.cur).sp .tn{color:rgba(240,207,117,.8)}
+/* ==== コーチングの筐体(→docs/61 §61.5) ==== */
+#club .cabm .cab-crumb .cm-left{margin-left:auto;font-size:10px;color:rgba(255,255,255,.6)}
+#club .cabm .cab-crumb .cm-left em{font-style:italic;font-size:15px;color:#fff;margin-right:1px}
+#club .cabm .cab-crumb .cm-left.out em{color:rgba(255,255,255,.4)}
+#club .cabm .cmw .tsg{display:inline-flex;width:13px;height:13px;color:#ff8b9b} #club .cabm .cmw .tsg svg{width:100%;height:100%;fill:currentColor}
+#club .cabm .cmw .tc .flv{font-style:italic;font-weight:900;color:rgba(255,255,255,.55)} #club .cabm .cmw .tc .flv.up{color:#f0cf75}
+#club .cabm .cab-menu button.arm{color:#fff;background:var(--w-red)}
+/* 会話: 左に吹き出し、右に返事の板 */
+#club .cabm .cm-view.talk{display:block;padding:26px 0 0}
+#club .cabm .cm-view .chat-sheet{position:absolute!important;left:0;right:0;top:26px;bottom:0;max-height:none;max-width:none;margin:0;z-index:auto;animation:none;
+  display:flex;flex-direction:column;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;border-radius:0}
+#club .cabm .cm-view .ch-head{display:none}
+#club .cabm .cm-view .ch-log{flex:1 1 auto;min-height:0;background:none!important;padding:0 12px 10px 10px;scrollbar-width:none}
+#club .cabm .cm-view .ch-log::-webkit-scrollbar{display:none}
+#club .cabm .cm-view .cf{flex-basis:28px;width:28px;height:28px}
+#club .cabm .cm-view .cm{gap:5px} #club .cabm .cm-view .cm.first{margin-top:6px} #club .cabm .cm-view .cm.me{margin-top:6px}
+#club .cabm .cm-view .cm small{color:rgba(255,255,255,.7);font-size:9.5px;margin:0 0 2px 3px}
+#club .cabm .cm-view .cm p{font-size:11.5px;line-height:1.45;padding:5px 10px;max-width:255px;border-radius:12px}
+#club .cabm .cm-view .cm.first p::before,#club .cabm .cm-view .cm.me p::after{top:6px}
+/* 返事の候補: 監督の吹き出しと同じ右寄せで、枠だけの吹き出し。カーソルは黄色の枠 */
+#club .cabm .cm-view .ch-acts{display:flex!important;flex-direction:column;align-items:flex-end;gap:5px;margin:10px 0 0;padding:0;border:0!important;background:none}
+#club .cabm .cm-view .ch-acts .cr{max-width:255px;width:auto;min-height:0;padding:6px 12px;font-size:11.5px;line-height:1.4;font-weight:800;text-align:left;color:#fff;
+  background:rgba(255,255,255,.06)!important;border:1.5px solid rgba(255,255,255,.4);box-shadow:none;clip-path:none;border-radius:14px}
+#club .cabm .cm-view .ch-acts .cr small{display:block;color:rgba(255,255,255,.7);font-weight:600}
+#club .cabm .cm-view .ch-acts .cr.ok{min-width:96px;text-align:center;font-family:var(--f-num);font-style:italic;letter-spacing:.06em}
+#club .cabm .cm-view .ch-acts .cr.prop b{color:#f0cf75}
+#club .cabm .cm-view .ch-acts[data-cur="0"] .cr:nth-child(1),#club .cabm .cm-view .ch-acts[data-cur="1"] .cr:nth-child(2),#club .cabm .cm-view .ch-acts[data-cur="2"] .cr:nth-child(3),
+#club .cabm .cm-view .ch-acts[data-cur="3"] .cr:nth-child(4),#club .cabm .cm-view .ch-acts[data-cur="4"] .cr:nth-child(5),#club .cabm .cm-view .ch-acts[data-cur="5"] .cr:nth-child(6){
+  border:2px solid #f5d33a;background:var(--w-red)!important}
+#club .cabm .cab-deck .sqc .if:empty{display:none}
+#club .cabm .cab-deck .sqc .if{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);z-index:3;white-space:nowrap;padding:1px 5px;font-size:8.5px;font-weight:800;line-height:1.3;color:#fff;background:rgba(14,18,30,.85);border-radius:2px}
+#club .cabm .cab-deck .sqc .if .rel-gd{color:#f0cf75} #club .cabm .cab-deck .sqc .if .rel-sg{color:#e9d8a0}
+#club .cabm .cab-deck .sqc.bn .stars{display:none}
+/* ==== 視察の筐体(→docs/61 §61.6) ==== */
+#club .cabm #cpad .btn-kp.lbl{font-size:8.5px!important;letter-spacing:.02em}
+#club .cabm .cab-r.m-sc{gap:6px;justify-content:center}
+#club .cabm .cab-lg{display:flex;align-items:center;justify-content:center;gap:4px;font-family:var(--f-num);font-style:italic;font-size:9px;font-weight:900;color:rgba(255,255,255,.7)}
+#club .cabm .cab-lg i{width:9px;height:9px;background:var(--c)} #club .cabm .cab-lg i.op{margin-left:6px;background:#ff3d6e}
+#club .cabm .sc-ovr{flex-direction:row!important;align-items:flex-end!important;gap:6px!important;padding-top:17px!important}
+#club .cabm .sc-ovr span{display:flex;flex-direction:column;align-items:center;line-height:1}
+#club .cabm .sc-ovr span small{font-size:9px;font-weight:800;color:rgba(255,255,255,.6);white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis}
+#club .cabm .sc-ovr span b{font-family:var(--f-num);font-style:italic;font-size:20px}
+#club .cabm .sc-ovr span.op b{color:#ff8b9b}
+#club .cabm .sc-ovr em{font-family:var(--f-num);font-style:italic;font-weight:900;font-size:10px;color:rgba(255,255,255,.5);padding-bottom:3px}
+#club .cabm .sc-ovr .vd{position:absolute;right:6px;top:4px;font-style:italic;font-family:var(--f-num);font-weight:900;font-size:10px;letter-spacing:.1em;padding:1px 6px;border:1.5px solid currentColor;transform:rotate(-6deg)}
+#club .cabm .sc-ovr .vd.v-up{color:#ff3552} #club .cabm .sc-ovr .vd.v-dn{color:#9aa0aa} #club .cabm .sc-ovr .vd.v-ev{color:#e9c76b}
+#club .cabm .sc-opp{display:grid!important;grid-template-columns:auto 1fr;column-gap:6px;align-items:center!important}
+#club .cabm .sc-opp svg{grid-row:1/3}
+#club .cabm .sc-opp b{font-size:13px!important}
+#club .cabm .sc-opp small{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#club .cabm .cab-deck .sqc.opp{cursor:pointer}
+/* ==== 戦略方針の筐体(→docs/61 §61.7) ==== */
+#club .cabm .cab-view.tc-view{padding-top:30px}
+#club .cabm .cab-sub{position:absolute;left:10px;right:10px;top:5px;display:flex;gap:4px}
+#club .cabm .cab-sub button{flex:1;height:20px;padding:0;border:0;font-family:var(--f-num);font-style:italic;font-weight:900;font-size:9.5px;letter-spacing:.08em;color:rgba(255,255,255,.6);
+  background:rgba(255,255,255,.07);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+#club .cabm .cab-sub button.on{color:#fff;background:var(--w-red)}
+#club .cabm .cab-sub button[disabled]{opacity:.35}
+#club .cabm .cab-r.m-tc{gap:6px;justify-content:flex-start}
+#club .cabm .tc-pl{width:100%;padding:16px 8px 6px!important}
+#club .cabm .tc-pl.cur,#club .cabm .cab-ko.cur{box-shadow:inset 0 0 0 2px #f5d33a!important}
+#club .cabm .tcs{display:flex;flex-wrap:wrap;gap:3px;width:100%}
+#club .cabm .tcp{display:inline-flex;align-items:baseline;gap:3px;max-width:100%;padding:1px 6px;background:rgba(255,255,255,.1);font-size:10.5px;font-weight:800;white-space:nowrap;overflow:hidden}
+#club .cabm .tcp b{font-size:10.5px!important;font-weight:800!important}
+#club .cabm .tcp .rk{font-style:italic;font-family:var(--f-num);font-size:9px;font-weight:900;color:#e9c76b}
+#club .cabm .tcp.none{color:rgba(255,255,255,.3)}
+#club .cabm .cab-ko{flex:0 0 auto;margin-top:auto;height:32px;border:0;font-family:var(--f-num);font-style:italic;font-weight:900;font-size:15px;letter-spacing:.12em;color:#fff;
+  background:linear-gradient(180deg,#ff4a5f,#c8102e)}
+#club .cabm .cab-wheel.tcw .ck{font-style:normal;font-size:9px;color:rgba(255,255,255,.4)}
+#club .cabm .cab-wheel.tcw .set .ck{color:#ff3552}
+#club .cabm .cab-wheel.tcw .set .tn{color:#fff}
+#club .cabm .tc-ti{position:relative;flex:0 0 auto!important;min-height:46px;padding-top:16px!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)!important}
+#club .cabm .tc-ti .plt{position:absolute;left:0;top:0;padding:1px 12px 1px 7px;font-style:italic;font-family:var(--f-num);font-size:8.5px;font-weight:900;letter-spacing:.14em;color:#fff;background:var(--w-red);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+#club .cabm .tc-ti .cnt{position:absolute;right:6px;top:2px;font-style:italic;font-family:var(--f-num);font-weight:900;font-size:11px;color:#fff}
+#club .cabm .tc-ti .ds{font-size:10px;line-height:1.4;color:rgba(255,255,255,.85)}
+#club .cabm .tc-ti .ds small{display:block;color:rgba(255,255,255,.6)}
+/* 視察: 届いたレポート(ディスプレイの右下)と、開いたレポート(盤面も覆う) */
+#club .cabm .sc-doc{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:15px 8px 5px;border:0;text-align:left;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#club .cabm .sc-doc .plt{position:absolute;left:0;top:0;padding:1px 12px 1px 7px;font-style:italic;font-family:var(--f-num);font-size:8.5px;font-weight:900;letter-spacing:.14em;color:#fff;background:var(--w-red);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+#club .cabm .sc-doc .pp{position:relative;flex:1 1 auto;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:4px 8px;color:#1a1a1a;
+  background:repeating-linear-gradient(180deg,#fffdf7 0 9px,#f3efe4 9px 10px);border-top:4px solid #c8102e;transform:rotate(-1.5deg);box-shadow:0 4px 10px rgba(0,0,0,.45)}
+#club .cabm .sc-doc .pp small{font-size:6.5px;font-weight:800;letter-spacing:.12em;color:#777}
+#club .cabm .sc-doc .pp b{font-family:var(--f-num);font-style:italic;font-weight:900;font-size:13px;letter-spacing:.04em;line-height:1.1}
+#club .cabm .sc-doc .pp em{font-style:normal;font-size:9.5px;font-weight:800;color:#444}
+#club .cabm .sc-doc .stp{position:absolute;right:5px;bottom:4px;font-style:normal;font-family:var(--f-num);font-weight:900;font-size:7.5px;letter-spacing:.1em;color:#c8102e;border:1.5px solid #c8102e;padding:0 3px;transform:rotate(-10deg);opacity:.85}
+#club .cabm .sc-doc .fr{margin-top:3px;font-family:var(--f-num);font-style:italic;font-size:8.5px;font-weight:900;letter-spacing:.08em;color:rgba(255,255,255,.55);text-align:right}
+#club .cabm .sc-doc .fr b{font-family:inherit;font-style:normal;font-size:10px;color:#fff;letter-spacing:0}
+#club .cabm .sc-doc.arrive .pp{animation:repArrive .7s cubic-bezier(.2,1.1,.35,1) .25s both}
+@keyframes repArrive{from{transform:translate(140%,-30%) rotate(18deg);opacity:0}to{transform:rotate(-1.5deg);opacity:1}}
+#club .cabm .sc-doc:active .pp{filter:brightness(.92)}
+#club .cabm.rep-open>.cab-disp,#club .cabm.rep-open>.cab-deck{display:none!important}
+#club .cabm .cab-rep{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:#f4f1ea;animation:repOpen .32s cubic-bezier(.2,.9,.3,1) both}
+@keyframes repOpen{from{transform:translateY(-12%) scale(.92);opacity:0}to{transform:none;opacity:1}}
+#club .cabm .cab-rep header{flex:0 0 46px;display:flex;align-items:center;padding-left:14px;background:#14161c;border-bottom:3px solid var(--w-red)}
+#club .cabm .cab-rep header b{font-family:var(--f-num);font-style:italic;font-weight:900;font-size:15px;letter-spacing:.1em;color:#fff}
+#club .cabm .cab-rep header .km-x{margin-left:auto;width:46px;height:46px;border:0;background:var(--w-red);color:#fff;font-size:22px;border-radius:0}
+#club .cabm .cab-rep .cr-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 10px}
+#club .cabm .cab-rep .srep-inline{margin:0}
+#club .cabm.rep-open #cpad::before{content:"";position:absolute;left:0;right:0;bottom:0;height:116px;background:linear-gradient(180deg,#e9e5de,#dcd7ce);box-shadow:0 -1px 0 rgba(0,0,0,.12)}
+#club .cabm.rep-open .cr-body{padding-bottom:150px}
