@@ -804,7 +804,7 @@ function fragSetHtml(){
 /** 重なりをまとめて交換するボタン(重なりがあるときだけ。→docs/48・docs/51 A2) */
 function fragAllBtn(S){
   const d=Object.keys(S.coll||{}).reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0);
-  return d?'<button class="btn btn-sub frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':'';
+  return d?'<button class="btn btn-lite frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':'';
 }
 /** MANAGER: 持っているフラグメント(任期をまたいで残る) */
 function fragMgrHtml(){
@@ -1315,7 +1315,7 @@ function collectionHtml(){
     '<div class="cfrow"><div class="tabs t6">'+["ALL","GK","DF","MF","FW","COMBO"].map(k=>'<button class="tab'+(CL.cf===k?' on':'')+'" data-act="cf" data-v="'+k+'">'+
       k+'</button>').join("")+'</div>'+
     (CL.cf==="COMBO"?'':'<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"RARITY", no:"No.", tot:"TOTAL" })[CL.cs||"rar"]+'</button>')+'</div>'+
-    (()=>{ const d=ids.reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0); return d?'<button class="btn btn-sub frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':''; })();   // →docs/48
+    (()=>{ const d=ids.reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0); return d?'<button class="btn btn-lite frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':''; })();   // →docs/48
   if(CL.cf==="COMBO")return h+comboViewHtml(S)+'</section>';
   // 登録中のカードも並べて「登録中」の印を付ける(コレクションとして全部見えるように)
   const list=ids.filter(id=>CL.cf==="ALL"||CARDS[id].pos===CL.cf).sort(by[CL.cs]||by.rar);
@@ -1596,7 +1596,7 @@ function secClubHtml(){
     '<div class="sc-row">'+(f?'<img class="sp-full" src="'+f+'" alt="">':'')+'<div>'+
     '<p><b>'+se.name+'</b> ・ '+se.desc+'</p><p class="dim">親密度 '+SEC_LV_LABEL[lv]+(lv<t.length?'(次まで '+(t[lv]-b)+')':'')+
     '</p><p class="sc-say">「'+secSay(S,"next")+'」</p></div></div>'+
-    '<button class="btn btn-sub" data-act="secopen">秘書を替える</button></section>';   // 見出しを英字にしたときに消えていた入口を戻す(→docs/14 §14.211)
+    '<button class="btn btn-lite" data-act="secopen">秘書を替える</button></section>';   // 見出しを英字にしたときに消えていた入口を戻す(→docs/14 §14.211)
 }
 /* ---- スタジアムと施設(→docs/05 §5.13) ---- */
 /** スタジアムの絵(夜)。段が上がるほどスタンドが高く広く、照明塔と屋根が付く(独自の意匠 →docs/14 第3弾) */
@@ -1697,7 +1697,7 @@ function bizClubHtml(){
   let h='<section class="card facs"><h3>FACILITIES</h3>'+FAC_KEYS.map(k=>{
     const lv=Z.fac[k], c=facCost(S,k), f=FAC_INFO[k];
     return '<div class="fac"><div><b>'+f.name+' <i>Lv'+lv+'</i></b><small>'+f.eff+(lv?'(いま '+facEffTxt(k,lv)+')':'')+'</small></div>'+
-      (c==null?'<span class="dim">最大</span>':'<button class="btn btn-sub" data-act="fac" data-v="'+k+'"'+(S.money<c?' disabled':'')+'>'+c+'億で'+(lv?'上げる':'建てる')+'</button>')+'</div>'; }).join("")+'</section>';
+      (c==null?'<span class="dim">最大</span>':'<button class="btn btn-lite" data-act="fac" data-v="'+k+'"'+(S.money<c?' disabled':'')+'>'+c+'億で'+(lv?'上げる':'建てる')+'</button>')+'</div>'; }).join("")+'</section>';
   return h+st;
 }
 const facEffTxt=(k,lv)=>k==="med"?"疲労の残り ×"+TUNING.biz.medFat[lv]+"・ケガが治る率 +"+Math.round(TUNING.biz.medHeal[lv]*100)+"%"
@@ -2486,11 +2486,11 @@ function schedRowHtml(r){
   // 進行表: 番号 | 大会と段 | H/A | 相手 | 結果(勝敗の印 + スコア)。行の高さはそろえる(注記は1行で切る)
   const T=r.opp&&TEAMS[r.opp], g=r.comp==="FR"?"":COMPS[r.comp].grade;
   const opp=T?'<span class="sd-opp oppv" data-act="oppview" data-id="'+r.opp+'">'+emblemSvg(Object.assign({ id:r.opp },T),18)+'<b>'+teamNameOf(T)+'</b></span>'
-    :'<span class="sd-opp none">'+(r.cup?"開催予定："+(TROPHY_SHORT[r.cup]||compNm(r.cup)):(r.slot?(TROPHY_SHORT[r.slot]||compNm(r.slot))+" の枠":r.note)||"相手は当日に決まる")+'</span>';   // 注記は短く(→docs/47 A3)
+    :'<span class="sd-opp none">'+(r.cup?"開催予定："+(TROPHY_SHORT[r.cup]||compNm(r.cup)):(r.slot?(TROPHY_SHORT[r.slot]||compNm(r.slot))+" の枠":(r.note&&r.n>1?"次の周":r.note))||"相手は当日に決まる")+(r.note&&r.n>1?' <em class="sd-n">×'+r.n+'</em>':'')+'</span>';   // 注記は短く(→docs/47 A3)
   const res=r.res?'<b class="sd-res '+r.res+'">'+r.res+'</b><span class="sd-sc">'+r.sc+'</span>'+(r.pk?'<small class="sd-pk">'+r.pk+'</small>':'')
     :r.next?'<b class="sd-res nx">NEXT</b>':(r.ifWin?'<i class="sd-if">勝ち進めば</i>':'<i class="sd-if">—</i>');
   return '<li class="sd-row'+(r.res?' past':'')+(r.next?' next':'')+(r.comp==="FR"?' fr':'')+'"><i class="sd-no">'+r.no+'</i>'+
-    '<span class="sd-comp"><b>'+(g&&g!=="-"?gradeTag(g):'')+compLogo(r.comp,20,true)+'<span class="sd-nm">'+schedComp(r.comp)+'</span>'+(r.n>1?' <em class="sd-n">×'+r.n+'</em>':'')+'</b><small>'+(r.label?compEn(r).round:"")+'</small></span>'+
+    '<span class="sd-comp"><b>'+(g&&g!=="-"?gradeTag(g):'')+compLogo(r.comp,20,true)+'<span class="sd-nm">'+schedComp(r.comp)+'</span>'+(r.n>1&&!r.note?' <em class="sd-n">×'+r.n+'</em>':'')+'</b><small>'+(r.label?compEn(r).round:"")+'</small></span>'+
     '<i class="sd-ha'+(T?(r.home?' h':' a'):'')+'">'+(T?(r.home?'H':'A'):'')+'</i>'+
     opp+'<span class="sd-r">'+res+'</span></li>';
 }
@@ -2504,7 +2504,9 @@ function scheduleHtml(){
   if(!past.length&&!fut.length)return "";
   // この先の続くフレンドリー(次の試合を除く)は1行にまとめて ×N(→docs/24 A2)。下の注記は出さない(字で説明しない)
   const grp=[]; for(const r of fut){ const l=grp[grp.length-1];
-    if(r.comp==="FR"&&!r.next&&l&&l.comp==="FR"&&!l.next){ l.n=(l.n||1)+1; continue; } grp.push(r); }
+    if(r.comp==="FR"&&!r.next&&l&&l.comp==="FR"&&!l.next){ l.n=(l.n||1)+1; continue; }
+    if(r.note&&!r.opp&&l&&l.note&&!l.opp&&l.comp===r.comp){ l.n=(l.n||1)+1; continue; }   // 次の周の相手の決まっていない試合も、同じ大会が続けば1行に(→docs/60 第1弾)
+    grp.push(r); }
   return '<section class="card sched"><h3>SCHEDULE</h3><ol class="sd-list">'+
     past.map(schedRowHtml).join("")+grp.map(schedRowHtml).join("")+'</ol></section>';
 }
@@ -2598,11 +2600,13 @@ function trophyShelfHtml(termOnly){
   for(const t of list){ const k=trophyKey(t); n[k]=(n[k]||0)+1; if(!termOnly&&t.term===S.term)now[k]=1; }
   const kinds=TROPHY_ORDER.filter(id=>n[id]).length;
   const stop=(o,c)=>'<stop offset="'+o+'" stop-color="'+c+'"/>', grad=(k,cs)=>'<linearGradient id="tm-'+k+'" x1="0" x2="1">'+cs.map((c,i)=>stop(i/(cs.length-1),c)).join("")+'</linearGradient>';
-  return '<section class="card troph"><h3>'+(termOnly?'TROPHIES':'CAREER TROPHIES')+'</h3>'+   // MANAGER は監督の通算(→docs/58 A21)
+  return '<section class="card troph'+(termOnly?'':' career')+'"><h3>'+(termOnly?'TROPHIES':'CAREER TROPHIES')+'</h3>'+   // MANAGER は監督の通算(→docs/58 A21)
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+grad("g",["#8a6414","#ffe9a3","#e2b84a","#7a5510"])+
       grad("s",["#5d6470","#f4f6fa","#b8bec9","#555c68"])+grad("b",["#5a2f10","#f3c08e","#c07a3e","#5a2f10"])+'</defs></svg>'+
-    '<div class="tro-grid">'+TROPHY_ORDER.map(id=>'<div class="tro'+(n[id]?' won':'')+'" title="'+trophyName(id)+'">'+trophyIconSvg(id,!!n[id])+
-      '<small>'+TROPHY_SHORT[id]+'</small>'+(n[id]?'<b>×'+n[id]+'</b>':'')+(now[id]?'<i>今期</i>':'')+'</div>').join("")+'</div></section>';
+    // 取ったトロフィーは大きく、まだのものは小さな列にまとめる(→docs/60 U3)。MANAGER(通算)は金の台
+    (kinds?'<div class="tro-grid">'+TROPHY_ORDER.filter(id=>n[id]).map(id=>'<div class="tro won" title="'+trophyName(id)+'">'+trophyIconSvg(id,true)+
+      '<small>'+TROPHY_SHORT[id]+'</small><b>×'+n[id]+'</b>'+(now[id]?'<i>今期</i>':'')+'</div>').join("")+'</div>':'')+
+    '<div class="tro-rest">'+TROPHY_ORDER.filter(id=>!n[id]).map(id=>'<i title="'+trophyName(id)+'">'+trophyIconSvg(id,false)+'</i>').join("")+'</div></section>';
 }
 /** CLUB: この任期の記録・歴代・設定 */
 /** CLUB の上段: クラブの情報(エンブレム・名前・略称・ホームタウン)。「クラブを編集する」で設定を変える(→docs/14 §14.71) */

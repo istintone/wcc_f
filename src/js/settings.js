@@ -109,7 +109,7 @@ function saveText(name,text){
 /* ---- 画面(クラブハウスの下の「設定・データ」) ---- */
 
 function settingsHtml(){
-  if(!CL.set)return '<footer class="cft"><button class="btn btn-sub" data-act="set">設定・データ</button></footer>';
+  if(!CL.set)return '<footer class="cft"><button class="btn btn-lite" data-act="set">設定・データ</button></footer>';
   const S=CL.S, kb=(JSON.stringify(S).length/1024).toFixed(1);
   return '<section class="card set"><h3>SETTINGS <button class="xb" data-act="set" aria-label="閉じる">×</button></h3>'+
     // 音: 効果音と BGM を別々に(→docs/14 第4弾)

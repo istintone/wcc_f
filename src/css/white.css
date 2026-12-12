@@ -1444,3 +1444,19 @@ body.th-wl #club .hof-row small{font-size:var(--fs-xs,10.5px);color:#6b6f78}
 body.th-wl #club .tr .trx{display:block;margin-top:1px;font-family:var(--f-num);font-size:10px;font-weight:700;letter-spacing:.08em;color:#8a8f98}   /* 練習の能力の略称(→docs/58 A16) */
 body.th-wl #club .tr.on .trx{color:inherit;opacity:.8}
 body.th-wl #club .mab i .lk{width:10px;height:10px;margin-left:3px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2.4}   /* ランクが監督ランクの上限で止まっている(→docs/58 §58.8 C7) */
+
+/* ===== docs/60 第1弾 ===== */
+/* U4 ボタンの格: 小(文字だけ・右に ›)。主 = 赤の面(btn-main)、副 = 赤の枠(btn-sub) */
+body.th-wl #club .btn-lite{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 6px;background:none!important;box-shadow:none!important;border:0!important;border-radius:0;color:var(--w-red)!important;font-weight:800;font-size:var(--fs-m,13px);cursor:pointer}
+body.th-wl #club .btn-lite::after{content:"›";font-size:1.25em;line-height:1;margin-top:-2px}
+body.th-wl #club .btn-lite:active{opacity:.6} body.th-wl #club .btn-lite:disabled{color:var(--w-mute)!important;opacity:.6}
+body.th-wl #club .cft{text-align:center} body.th-wl #club .sec-card .btn-lite{display:flex;margin:6px 0 0 auto}
+body.th-wl #club .frg-all.btn-lite{width:auto;margin:6px 0 0 auto}
+/* U3 トロフィーの棚: 取ったものだけ大きく、まだのものは小さな列。MANAGER(通算)の台は金 */
+body.th-wl #club .tro-rest{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:8px;color:#c9c3ba}
+body.th-wl #club .tro-rest i{width:21px;height:26px;display:flex;align-items:flex-end;justify-content:center;opacity:.8}
+body.th-wl #club .tro-rest svg{width:100%;height:auto;max-height:26px}
+body.th-wl #club .troph.career .tro-grid{background:repeating-linear-gradient(180deg,transparent 0 80px,var(--w-gold2) 80px 82px,#e2a93a 82px 83px,transparent 83px 92px)}
+body.th-wl #club .sched .sd-opp .sd-n{display:inline;width:auto;height:auto;background:none;margin-left:4px;font-size:var(--fs-s,12px);opacity:1}   /* 次の周 ×N(→docs/60 第1弾) */
+/* U7 文字の最小: 本文の小さな文字を 12px に */
+body.th-wl #club .facs .fac small,body.th-wl #club .stad p.dim,body.th-wl #club .sc-row .dim,body.th-wl #club .sptile .boost,body.th-wl #club .sptile .rw,body.th-wl #club .sptile .st{font-size:12px}
