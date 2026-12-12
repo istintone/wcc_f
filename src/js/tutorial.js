@@ -48,8 +48,7 @@ const TUT_CLUB=[
   { id:"mgr", when:()=>CL.tab==="mgr"&&!CL.flow&&!!document.querySelector("#club .mgr-card"), steps:[
     ["#club .mgr-card","MANAGER です。監督の記録と歴代の任期、秘書や設定もここにあります。"] ] },
   { id:"club", when:()=>CL.tab==="club"&&!CL.flow, steps:[
-    ["#club .sptile","CLUB です。スポンサーのミッションを達成すると、報酬の効果が始まります。"],
-    ["#club .card.facs","資金で施設を建てると、練習や回復が良くなります。"] ] } ];
+    ["#club .subtabs","CLUB です。クラブの成績・施設・スポンサー・トロフィーを、上で切り替えて見られます。"] ] } ];
 /** 練習試合の案内(→docs/36 §36.3)。try … その操作をすると次へ */
 const TUT_MATCH=[
   ["#cards","練習試合です。盤面のカードを指で引っ張ると、その位置で戦います。1人動かしてみましょう。","move"],

@@ -68,3 +68,11 @@
 2. U2 の小さなタブの分け方(MANAGER: PROFILE / RECORDS / RIVALS / NOTE / SETTINGS、CLUB: CLUB / FACILITIES / SPONSOR / TROPHIES)でよいか
 3. HOME の調子の帯(直近5試合・順位・疲れ)を足してよいか(印だけで、説明の文は付けない)
 4. U6 の端末を震わせるのを入れてよいか
+
+## 60.6 第2弾でやったこと(2026-12-12)
+
+- U2: CLUB は CLUB / FACILITIES / SPONSOR / TROPHIES、MANAGER は PROFILE / RECORDS / RIVALS / NOTE / SETTINGS の小さなタブ(`clubui.js` の `subTabsHtml`、選んでいるのは `CL.sub`)。SETTINGS はタブで開くので、欄の × は出さない
+- U1: CLUB と PROFILE の先頭を赤い地の大きな欄(エンブレムか監督の顔・勝分敗の数字の列。`recRowHtml`)
+- 施設: 2列のタイル。Lv の目盛り・効き目・建てるボタン
+- HOME: 次の試合の下に調子の帯(`formStripHtml`。直近5試合・リーグの順位・疲れの電池)
+- チュートリアルの CLUB の場面は小さなタブを指す
