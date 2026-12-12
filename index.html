@@ -172,17 +172,18 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:h
 
 /* ---- 操作の台(左に十字の戦術ボタン、右に SHOOT / KEEPER。→docs/04 §4.9b) ---- */
 #pad{flex:0 0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;
+  padding:6px 10px calc(env(safe-area-inset-bottom) + 6px);background:#0b0f1a;border-top:1px solid var(--line)}#cpad{flex:0 0 auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;
   padding:6px 10px calc(env(safe-area-inset-bottom) + 6px);background:#0b0f1a;border-top:1px solid var(--line)}
-#pad .cross{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,30px);gap:3px}
-#pad .tac{height:auto;min-width:0;padding:0;font-size:10.5px;line-height:1.1;white-space:nowrap;border-radius:6px}
-#pad .tac.up{grid-area:1/2} #pad .tac.lf{grid-area:2/1} #pad .tac.md{grid-area:2/2;border-radius:50%}
-#pad .tac.rt{grid-area:2/3} #pad .tac.dn{grid-area:3/2}
-#pad .tac.on{background:var(--accent);color:#201400;border-color:#fff}
-#pad .mid{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-#pad .mid .pr{display:flex;gap:4px}
-#pad .mid .btn{height:30px;min-width:40px;padding:0 8px;font-size:13px}
-#pad .mid .btn-kp{width:100%;max-width:92px}
-#pad .act{display:flex;flex-direction:column;align-items:center;gap:6px}
+#pad .cross{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,30px);gap:3px}#cpad .cross{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,30px);gap:3px}
+#pad .tac{height:auto;min-width:0;padding:0;font-size:10.5px;line-height:1.1;white-space:nowrap;border-radius:6px}#cpad .tac{height:auto;min-width:0;padding:0;font-size:10.5px;line-height:1.1;white-space:nowrap;border-radius:6px}
+#pad .tac.up{grid-area:1/2}#cpad .tac.up{grid-area:1/2} #pad .tac.lf{grid-area:2/1}#cpad .tac.lf{grid-area:2/1} #pad .tac.md{grid-area:2/2;border-radius:50%}#cpad .tac.md{grid-area:2/2;border-radius:50%}
+#pad .tac.rt{grid-area:2/3}#cpad .tac.rt{grid-area:2/3} #pad .tac.dn{grid-area:3/2}#cpad .tac.dn{grid-area:3/2}
+#pad .tac.on{background:var(--accent);color:#201400;border-color:#fff}#cpad .tac.on{background:var(--accent);color:#201400;border-color:#fff}
+#pad .mid{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}#cpad .mid{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+#pad .mid .pr{display:flex;gap:4px}#cpad .mid .pr{display:flex;gap:4px}
+#pad .mid .btn{height:30px;min-width:40px;padding:0 8px;font-size:13px}#cpad .mid .btn{height:30px;min-width:40px;padding:0 8px;font-size:13px}
+#pad .mid .btn-kp{width:100%;max-width:92px}#cpad .mid .btn-kp{width:100%;max-width:92px}
+#pad .act{display:flex;flex-direction:column;align-items:center;gap:6px}#cpad .act{display:flex;flex-direction:column;align-items:center;gap:6px}
 .btn{height:40px;min-width:48px;padding:0 12px;border-radius:8px;border:1px solid var(--line);
   background:var(--panel);color:var(--text);font-size:15px;font-weight:700;font-family:inherit}
 .btn:active{filter:brightness(1.3)}
@@ -381,9 +382,10 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:h
    ========================================================================= */
 /* ---- 筐体のボタン(盛り上がり、押すと沈む) ---- */
 #pad .tac{background:linear-gradient(180deg,#2c3754,#141b2b);border:1px solid #46557a;
+  box-shadow:0 3px 0 #05070d,inset 0 1px 0 rgba(255,255,255,.18);transition:transform .05s}#cpad .tac{background:linear-gradient(180deg,#2c3754,#141b2b);border:1px solid #46557a;
   box-shadow:0 3px 0 #05070d,inset 0 1px 0 rgba(255,255,255,.18);transition:transform .05s}
-#pad .tac:active{transform:translateY(2px);box-shadow:0 1px 0 #05070d,inset 0 1px 0 rgba(255,255,255,.1)}
-#pad .tac.on{background:linear-gradient(180deg,#ffe28a,#d9a52e);box-shadow:0 3px 0 #6e4f0e,0 0 12px rgba(242,193,78,.6)}
+#pad .tac:active{transform:translateY(2px);box-shadow:0 1px 0 #05070d,inset 0 1px 0 rgba(255,255,255,.1)}#cpad .tac:active{transform:translateY(2px);box-shadow:0 1px 0 #05070d,inset 0 1px 0 rgba(255,255,255,.1)}
+#pad .tac.on{background:linear-gradient(180deg,#ffe28a,#d9a52e);box-shadow:0 3px 0 #6e4f0e,0 0 12px rgba(242,193,78,.6)}#cpad .tac.on{background:linear-gradient(180deg,#ffe28a,#d9a52e);box-shadow:0 3px 0 #6e4f0e,0 0 12px rgba(242,193,78,.6)}
 .btn-shoot{background:radial-gradient(circle at 50% 35%,#ff6a5c,#b3261e 60%,#7a1712);border:2px solid #ff9a8f;
   border-radius:24px;box-shadow:0 4px 0 #4a0c09,0 0 14px rgba(255,80,60,.45);font-style:italic;font-weight:900}
 .btn-shoot:active{transform:translateY(3px);box-shadow:0 1px 0 #4a0c09}
@@ -547,9 +549,9 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:h
 /* 倍速は上部(誤って押さないように) */
 #hud .spd{flex:0 0 auto;height:28px;min-width:40px;padding:0 6px;font-size:12px;border-radius:6px}
 /* 操作の台: 大きく、筐体のボタンらしく */
-#pad .cross{grid-template-columns:repeat(3,60px);grid-template-rows:repeat(3,38px);gap:4px}
-#pad .tac{font-size:11.5px;font-weight:800}
-#pad .mid .btn{height:38px;min-width:56px;font-size:15px}
+#pad .cross{grid-template-columns:repeat(3,60px);grid-template-rows:repeat(3,38px);gap:4px}#cpad .cross{grid-template-columns:repeat(3,60px);grid-template-rows:repeat(3,38px);gap:4px}
+#pad .tac{font-size:11.5px;font-weight:800}#cpad .tac{font-size:11.5px;font-weight:800}
+#pad .mid .btn{height:38px;min-width:56px;font-size:15px}#cpad .mid .btn{height:38px;min-width:56px;font-size:15px}
 .btn-shoot,.btn-keeper{width:84px;height:58px;border-radius:29px;font-size:13px}
 
 /* ---- ゴールのリプレイ(→docs/07 §7.12)。モニターの上に札を出し、押せば飛ばす ---- */
@@ -666,7 +668,7 @@ body.th-bk{
 .k-no,.k-pos,.k-rar,.k-st b{font-family:"Oswald","Arial Narrow","Helvetica Neue",system-ui,sans-serif}   /* カードは触らない */
 .th-wr #hudScore,.th-wr #hudClock,.th-wr .tn,
 #scene .logo b,#scene .vs-mark,#scene .res-word,#scene .rn,#scene .pk-head b,#scene .touch,
-.th-wr #club .chd .num b,.th-wr #pad .tac,.th-wr .btn-shoot,.th-wr #flash b,.th-wr .cd .no{font-family:var(--f-num)}
+.th-wr #club .chd .num b,.th-wr #pad .tac,.th-wr .btn-shoot,.th-wr #flash b,.th-wr .cd .no{font-family:var(--f-num)}.th-wr #cpad .tac{font-family:var(--f-num)}
 
 /* =========================================================================
    カード(トレーディングカードの構成。どのテーマでも使う)
@@ -856,14 +858,15 @@ body.th-bk{
 .th-wr .cd .kpm{background:var(--t-sub);color:#fff}
 .th-wr #bench{background:var(--t-paper2);border-left:1px solid var(--t-rule)}
 .th-wr #bench .lbl{color:var(--t-mute)}
-.th-wr #pad{background:var(--t-card);border-top:1px solid var(--t-rule)}
+.th-wr #pad{background:var(--t-card);border-top:1px solid var(--t-rule)}.th-wr #cpad{background:var(--t-card);border-top:1px solid var(--t-rule)}
 .th-wr .btn{background:var(--t-card);color:var(--t-ink);border:1px solid var(--t-rule)}
 .th-wr #pad .tac{background:linear-gradient(180deg,#fff,#efebe4);color:var(--t-ink);border:1px solid #cfc6b7;
+  box-shadow:0 3px 0 #b7ac9a;font-weight:700;letter-spacing:.04em}.th-wr #cpad .tac{background:linear-gradient(180deg,#fff,#efebe4);color:var(--t-ink);border:1px solid #cfc6b7;
   box-shadow:0 3px 0 #b7ac9a;font-weight:700;letter-spacing:.04em}
-.th-wr #pad .tac small{color:var(--t-mute)}
-.th-wr #pad .tac:active{box-shadow:0 1px 0 #b7ac9a}
-.th-wr #pad .tac.on{background:var(--t-sub);color:#fff;border-color:var(--t-sub2);box-shadow:0 3px 0 var(--t-sub2),0 0 10px rgba(200,16,46,.35)}
-.th-wr #pad .tac.on small{color:rgba(255,255,255,.85)}
+.th-wr #pad .tac small{color:var(--t-mute)}.th-wr #cpad .tac small{color:var(--t-mute)}
+.th-wr #pad .tac:active{box-shadow:0 1px 0 #b7ac9a}.th-wr #cpad .tac:active{box-shadow:0 1px 0 #b7ac9a}
+.th-wr #pad .tac.on{background:var(--t-sub);color:#fff;border-color:var(--t-sub2);box-shadow:0 3px 0 var(--t-sub2),0 0 10px rgba(200,16,46,.35)}.th-wr #cpad .tac.on{background:var(--t-sub);color:#fff;border-color:var(--t-sub2);box-shadow:0 3px 0 var(--t-sub2),0 0 10px rgba(200,16,46,.35)}
+.th-wr #pad .tac.on small{color:rgba(255,255,255,.85)}.th-wr #cpad .tac.on small{color:rgba(255,255,255,.85)}
 .th-wr .btn-kp{color:var(--t-gold3);border-color:var(--t-gold)}
 .th-wr .btn-shoot{background:var(--t-sub);border:0;border-radius:3px;color:#fff;font-style:normal;font-weight:700;letter-spacing:.2em;
   clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);box-shadow:none}
@@ -1106,17 +1109,19 @@ body.th-bk{
 #club .lklg i.omen{border-top:2px dashed #e2b23d}
 
 /* ---- 操作の台(白×赤)。筐体の台: 黒い天板に、黄色い十字・赤い中央、赤い SHOOT と青い KEEPER の丸ボタン ---- */
-.th-wr #pad{background:linear-gradient(180deg,#1d1d1d,#0c0c0c);border-top:3px solid var(--t-gold)}
+.th-wr #pad{background:linear-gradient(180deg,#1d1d1d,#0c0c0c);border-top:3px solid var(--t-gold)}.th-wr #cpad{background:linear-gradient(180deg,#1d1d1d,#0c0c0c);border-top:3px solid var(--t-gold)}
 .th-wr #pad .tac{font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#2a1d00;border:0;border-radius:6px;
+  background:linear-gradient(180deg,#ffe58a,#f2b822 60%,#d9960f);box-shadow:0 4px 0 #8a5c06,inset 0 1px 0 rgba(255,255,255,.6)}.th-wr #cpad .tac{font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#2a1d00;border:0;border-radius:6px;
   background:linear-gradient(180deg,#ffe58a,#f2b822 60%,#d9960f);box-shadow:0 4px 0 #8a5c06,inset 0 1px 0 rgba(255,255,255,.6)}
-.th-wr #pad .tac:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5c06}
-.th-wr #pad .tac.md{color:#fff;background:radial-gradient(circle at 50% 35%,#ff6a5c,#c8102e 65%,#8f0a1f);box-shadow:0 4px 0 #5e0614,inset 0 1px 0 rgba(255,255,255,.4)}
+.th-wr #pad .tac:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5c06}.th-wr #cpad .tac:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5c06}
+.th-wr #pad .tac.md{color:#fff;background:radial-gradient(circle at 50% 35%,#ff6a5c,#c8102e 65%,#8f0a1f);box-shadow:0 4px 0 #5e0614,inset 0 1px 0 rgba(255,255,255,.4)}.th-wr #cpad .tac.md{color:#fff;background:radial-gradient(circle at 50% 35%,#ff6a5c,#c8102e 65%,#8f0a1f);box-shadow:0 4px 0 #5e0614,inset 0 1px 0 rgba(255,255,255,.4)}
 .th-wr #pad .tac.on{color:#fff;background:linear-gradient(180deg,#ff5a6e,var(--t-sub) 60%,var(--t-sub2));
+  box-shadow:0 4px 0 #5e0614,0 0 14px rgba(255,90,110,.75),inset 0 1px 0 rgba(255,255,255,.4)}.th-wr #cpad .tac.on{color:#fff;background:linear-gradient(180deg,#ff5a6e,var(--t-sub) 60%,var(--t-sub2));
   box-shadow:0 4px 0 #5e0614,0 0 14px rgba(255,90,110,.75),inset 0 1px 0 rgba(255,255,255,.4)}
-.th-wr #pad .tac.md.on{background:radial-gradient(circle at 50% 35%,#fff3b0,#f2c14e 60%,#b8892c);color:#2a1d00;box-shadow:0 4px 0 #6e4f0e,0 0 14px rgba(242,193,78,.8)}
-.th-wr #pad .mid .btn{background:#2a2a2a;color:#fff;border:1px solid #444}
-.th-wr #pad .btn-kp{background:#2a2a2a;color:var(--t-gold2);border:1px solid var(--t-gold)}
-.th-wr #pad .btn-kp.on{background:var(--t-gold);color:#fff;border-color:var(--t-gold3)}
+.th-wr #pad .tac.md.on{background:radial-gradient(circle at 50% 35%,#fff3b0,#f2c14e 60%,#b8892c);color:#2a1d00;box-shadow:0 4px 0 #6e4f0e,0 0 14px rgba(242,193,78,.8)}.th-wr #cpad .tac.md.on{background:radial-gradient(circle at 50% 35%,#fff3b0,#f2c14e 60%,#b8892c);color:#2a1d00;box-shadow:0 4px 0 #6e4f0e,0 0 14px rgba(242,193,78,.8)}
+.th-wr #pad .mid .btn{background:#2a2a2a;color:#fff;border:1px solid #444}.th-wr #cpad .mid .btn{background:#2a2a2a;color:#fff;border:1px solid #444}
+.th-wr #pad .btn-kp{background:#2a2a2a;color:var(--t-gold2);border:1px solid var(--t-gold)}.th-wr #cpad .btn-kp{background:#2a2a2a;color:var(--t-gold2);border:1px solid var(--t-gold)}
+.th-wr #pad .btn-kp.on{background:var(--t-gold);color:#fff;border-color:var(--t-gold3)}.th-wr #cpad .btn-kp.on{background:var(--t-gold);color:#fff;border-color:var(--t-gold3)}
 .th-wr #subInfo{color:#aaa}
 .th-wr .btn-shoot,.th-wr .btn-keeper{clip-path:none;border:0;border-radius:29px;font-family:var(--f-num);font-weight:700;letter-spacing:.14em;color:#fff;
   box-shadow:0 5px 0 rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.35)}
@@ -1366,13 +1371,14 @@ body.th-bk{
 .kc-m .k-st{top:36%;right:12%}
 .kc .k-sk{right:24%}
 /* 十字: 消えているボタンは暗い黄色(ランプが消えた色)、点いたら明るく光らせる。中央(プレス)も同じ決まり */
-.th-wr #pad .tac{background:linear-gradient(180deg,#a8923f,#7d6a24 60%,#5e4f17);color:#1d1600;box-shadow:0 4px 0 #3b3008,inset 0 1px 0 rgba(255,255,255,.25)}
-.th-wr #pad .tac.md{background:radial-gradient(circle at 50% 35%,#a84a43,#7a1622 65%,#560d17);color:#f3d6d6}
+.th-wr #pad .tac{background:linear-gradient(180deg,#a8923f,#7d6a24 60%,#5e4f17);color:#1d1600;box-shadow:0 4px 0 #3b3008,inset 0 1px 0 rgba(255,255,255,.25)}.th-wr #cpad .tac{background:linear-gradient(180deg,#a8923f,#7d6a24 60%,#5e4f17);color:#1d1600;box-shadow:0 4px 0 #3b3008,inset 0 1px 0 rgba(255,255,255,.25)}
+.th-wr #pad .tac.md{background:radial-gradient(circle at 50% 35%,#a84a43,#7a1622 65%,#560d17);color:#f3d6d6}.th-wr #cpad .tac.md{background:radial-gradient(circle at 50% 35%,#a84a43,#7a1622 65%,#560d17);color:#f3d6d6}
 .th-wr #pad .tac.on{color:#2a1d00;background:linear-gradient(180deg,#fff6c2,#ffd84a 55%,#f2b822);
+  box-shadow:0 4px 0 #8a5c06,0 0 16px rgba(255,216,74,.95),inset 0 1px 0 #fff}.th-wr #cpad .tac.on{color:#2a1d00;background:linear-gradient(180deg,#fff6c2,#ffd84a 55%,#f2b822);
   box-shadow:0 4px 0 #8a5c06,0 0 16px rgba(255,216,74,.95),inset 0 1px 0 #fff}
-.th-wr #pad .tac.md.on{color:#fff;background:radial-gradient(circle at 50% 35%,#ffb3a8,#ff3b30 55%,#c8102e);box-shadow:0 4px 0 #5e0614,0 0 16px rgba(255,80,60,.95)}
-.th-wr #pad .tac.on::after{content:"";position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
-.th-wr #pad .tac{position:relative}
+.th-wr #pad .tac.md.on{color:#fff;background:radial-gradient(circle at 50% 35%,#ffb3a8,#ff3b30 55%,#c8102e);box-shadow:0 4px 0 #5e0614,0 0 16px rgba(255,80,60,.95)}.th-wr #cpad .tac.md.on{color:#fff;background:radial-gradient(circle at 50% 35%,#ffb3a8,#ff3b30 55%,#c8102e);box-shadow:0 4px 0 #5e0614,0 0 16px rgba(255,80,60,.95)}
+.th-wr #pad .tac.on::after{content:"";position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}.th-wr #cpad .tac.on::after{content:"";position:absolute;top:4px;right:5px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff}
+.th-wr #pad .tac{position:relative}.th-wr #cpad .tac{position:relative}
 /* 準備: コミュニケーションが残っている間の「試合へ」は控えめ */
 #club .prep-bot .go-soft{background:transparent;color:var(--t-sub);border:2px solid var(--t-sub);font-size:var(--fs-m,13px)}
 /* CARDS: 登録中の印は角の小さい札に */
@@ -1705,9 +1711,10 @@ body.th-bk{
 /* 第2回ブラッシュアップ 第1弾(→docs/14): 暗いテーマでも、試合の盤面の札は白い印刷物なので文字は濃い色 */
 .th-bk .cd{--t-ink:#121212;--t-ink2:#3a3a3a;--t-mute:#6d675e;color:#121212}
 /* 点灯中は全ボタン共通で「白い縁 + 右上のランプ」(中央のプレスは普段から赤なので、色だけでは区別できない →docs/14) */
-#pad .tac.on,.btn-keeper.on{outline:2px solid #fff;outline-offset:1px}
-#pad .tac{position:relative}
+#pad .tac.on,.btn-keeper.on{outline:2px solid #fff;outline-offset:1px}#cpad .tac.on{outline:2px solid #fff;outline-offset:1px}
+#pad .tac{position:relative}#cpad .tac{position:relative}
 #pad .tac.on::before,.btn-keeper.on::before{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;
+  background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.8)}#cpad .tac.on::before{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;
   background:#fff;box-shadow:0 0 6px 2px rgba(255,255,255,.8)}
 .btn-keeper{position:relative}
 .btn-keeper.on::after{content:"ON";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#f0cf75}
@@ -1776,19 +1783,20 @@ body.th-bk{
 
 /* ---- 操作の台(暗いテーマ): 立体のベージュをやめ、暗い平面の平行四辺形に(→docs/14 第3弾)。
    点いているものだけ赤。中央(プレス)は形で区別(ひし形)。SHOOT・KEEPER の「玉」は光沢を弱める ---- */
-.th-bk #pad{background:linear-gradient(180deg,#14161c,#07080b);border-top:2px solid var(--t-sub)}
+.th-bk #pad{background:linear-gradient(180deg,#14161c,#07080b);border-top:2px solid var(--t-sub)}.th-bk #cpad{background:linear-gradient(180deg,#14161c,#07080b);border-top:2px solid var(--t-sub)}
 .th-bk #pad .tac{color:#e9ebf0;background:#1f232d;border:1px solid #3a404e;border-radius:2px;box-shadow:none;
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);font-weight:800;letter-spacing:.04em}.th-bk #cpad .tac{color:#e9ebf0;background:#1f232d;border:1px solid #3a404e;border-radius:2px;box-shadow:none;
   clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);font-weight:800;letter-spacing:.04em}
-.th-bk #pad .tac:active{transform:translateY(1px);box-shadow:none;background:#2a2f3b}
-.th-bk #pad .tac.md{color:#e9ebf0;background:#2a1418;border-color:#6b1a27;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border-radius:0}
-.th-bk #pad .tac.on{color:#fff;background:linear-gradient(90deg,var(--t-sub2),var(--t-sub));border-color:#ff8a9a;box-shadow:none;outline:none}
-.th-bk #pad .tac.md.on{background:linear-gradient(180deg,var(--t-sub3),var(--t-sub2))}
-.th-bk #pad .tac.on::before{right:9%;top:4px}
+.th-bk #pad .tac:active{transform:translateY(1px);box-shadow:none;background:#2a2f3b}.th-bk #cpad .tac:active{transform:translateY(1px);box-shadow:none;background:#2a2f3b}
+.th-bk #pad .tac.md{color:#e9ebf0;background:#2a1418;border-color:#6b1a27;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border-radius:0}.th-bk #cpad .tac.md{color:#e9ebf0;background:#2a1418;border-color:#6b1a27;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border-radius:0}
+.th-bk #pad .tac.on{color:#fff;background:linear-gradient(90deg,var(--t-sub2),var(--t-sub));border-color:#ff8a9a;box-shadow:none;outline:none}.th-bk #cpad .tac.on{color:#fff;background:linear-gradient(90deg,var(--t-sub2),var(--t-sub));border-color:#ff8a9a;box-shadow:none;outline:none}
+.th-bk #pad .tac.md.on{background:linear-gradient(180deg,var(--t-sub3),var(--t-sub2))}.th-bk #cpad .tac.md.on{background:linear-gradient(180deg,var(--t-sub3),var(--t-sub2))}
+.th-bk #pad .tac.on::before{right:9%;top:4px}.th-bk #cpad .tac.on::before{right:9%;top:4px}
 .th-bk .btn-shoot,.th-bk .btn-keeper{box-shadow:0 3px 0 rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)}
 .th-bk .btn-shoot{background:linear-gradient(180deg,#f0344f,#a80d25)}
 .th-bk .btn-keeper{background:linear-gradient(180deg,#2f6fd0,#16438f)}
 .th-bk .btn-keeper.on,.th-bk .btn-shoot.armed{background:linear-gradient(180deg,#f7d77c,#c9971f);color:#201400}
-.th-bk #pad .btn-kp{border-radius:2px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+.th-bk #pad .btn-kp{border-radius:2px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}.th-bk #cpad .btn-kp{border-radius:2px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
 /* ---- 場面の空きを選手の絵で埋める(→docs/14 第3弾) ---- */
 #scene .vs-side{position:relative;overflow:visible}
 #scene .vs-art{position:absolute;bottom:-6px;height:150px;image-rendering:pixelated;opacity:.95;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));z-index:0}
@@ -2930,165 +2938,196 @@ body[class] #club .sec.pvoice{border-left-color:#3b7dd8}body[class] #club .pvoic
 /* 試合画面: 操作の台(フッター)をなくし、盤面を下まで。十字は左下・KP/SHOOT/KEEPER は右下に重ねる(→docs/07 §7.11・docs/14 §14.95)
    選手が入れないのは自陣の下 14% の帯。ボタンは小さく半透明にして、下の段の札が透けて見えるように */
 body[class] #pad{position:absolute!important;left:0;right:0;bottom:0;z-index:12;display:block!important;height:0;padding:0!important;
+  background:none!important;border:0!important;box-shadow:none!important;pointer-events:none}body[class] #cpad{position:absolute!important;left:0;right:0;bottom:0;z-index:12;display:block!important;height:0;padding:0!important;
   background:none!important;border:0!important;box-shadow:none!important;pointer-events:none}
-body[class] #pad>*{pointer-events:auto}
+body[class] #pad>*{pointer-events:auto}body[class] #cpad>*{pointer-events:auto}
 body[class] #pad .cross{position:absolute;left:6px;bottom:calc(env(safe-area-inset-bottom) + 6px);
+  grid-template-columns:repeat(3,40px)!important;grid-template-rows:repeat(3,34px)!important;gap:3px!important}body[class] #cpad .cross{position:absolute;left:6px;bottom:calc(env(safe-area-inset-bottom) + 6px);
   grid-template-columns:repeat(3,40px)!important;grid-template-rows:repeat(3,34px)!important;gap:3px!important}
 body[class] #pad .tac{font-size:9px!important;line-height:1.05!important;letter-spacing:-.04em!important;white-space:normal!important;padding:0 2px!important;
+  border-radius:8px!important;opacity:.86;box-shadow:0 2px 0 rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.35)!important}body[class] #cpad .tac{font-size:9px!important;line-height:1.05!important;letter-spacing:-.04em!important;white-space:normal!important;padding:0 2px!important;
   border-radius:8px!important;opacity:.86;box-shadow:0 2px 0 rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.35)!important}
-body[class] #pad .tac.md{border-radius:50%!important}
-body[class] #pad .tac.on{opacity:1}
-body[class] #pad .act{position:absolute;right:6px;bottom:calc(env(safe-area-inset-bottom) + 6px);display:flex;flex-direction:row;align-items:flex-end;gap:6px}
-body[class] #pad .btn-shoot{order:2;width:62px!important;height:62px!important;border-radius:50%!important;font-size:10.5px!important;letter-spacing:.06em!important;opacity:.92}
-body[class] #pad .btn-keeper{order:1;width:50px!important;height:50px!important;border-radius:50%!important;font-size:8.5px!important;letter-spacing:.04em!important;opacity:.88}
-body[class] #pad .mid{position:absolute;right:6px;bottom:calc(env(safe-area-inset-bottom) + 76px);display:flex;flex-direction:column;align-items:center;gap:2px}
+body[class] #pad .tac.md{border-radius:50%!important}body[class] #cpad .tac.md{border-radius:50%!important}
+body[class] #pad .tac.on{opacity:1}body[class] #cpad .tac.on{opacity:1}
+body[class] #pad .act{position:absolute;right:6px;bottom:calc(env(safe-area-inset-bottom) + 6px);display:flex;flex-direction:row;align-items:flex-end;gap:6px}body[class] #cpad .act{position:absolute;right:6px;bottom:calc(env(safe-area-inset-bottom) + 6px);display:flex;flex-direction:row;align-items:flex-end;gap:6px}
+body[class] #pad .btn-shoot{order:2;width:62px!important;height:62px!important;border-radius:50%!important;font-size:10.5px!important;letter-spacing:.06em!important;opacity:.92}body[class] #cpad .btn-shoot{order:2;width:62px!important;height:62px!important;border-radius:50%!important;font-size:10.5px!important;letter-spacing:.06em!important;opacity:.92}
+body[class] #pad .btn-keeper{order:1;width:50px!important;height:50px!important;border-radius:50%!important;font-size:8.5px!important;letter-spacing:.04em!important;opacity:.88}body[class] #cpad .btn-keeper{order:1;width:50px!important;height:50px!important;border-radius:50%!important;font-size:8.5px!important;letter-spacing:.04em!important;opacity:.88}
+body[class] #pad .mid{position:absolute;right:6px;bottom:calc(env(safe-area-inset-bottom) + 76px);display:flex;flex-direction:column;align-items:center;gap:2px}body[class] #cpad .mid{position:absolute;right:6px;bottom:calc(env(safe-area-inset-bottom) + 76px);display:flex;flex-direction:column;align-items:center;gap:2px}
 body[class] #pad .mid .btn-kp{width:62px!important;max-width:none;height:28px!important;min-width:0!important;padding:0!important;font-size:12px!important;border-radius:14px!important;opacity:.92;
+  box-shadow:0 2px 0 rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.35)}body[class] #cpad .mid .btn-kp{width:62px!important;max-width:none;height:28px!important;min-width:0!important;padding:0!important;font-size:12px!important;border-radius:14px!important;opacity:.92;
   box-shadow:0 2px 0 rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.35)}
-body[class] #pad #subInfo{font-size:9px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap}
+body[class] #pad #subInfo{font-size:9px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap}body[class] #cpad #subInfo{font-size:9px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap}
 /* 十字はさらに小さく・交代の数は出さない・退いた選手はグレー(→docs/14 §14.95) */
-body[class] #pad .cross{grid-template-columns:repeat(3,34px)!important;grid-template-rows:repeat(3,28px)!important;gap:2px!important}
-body[class] #pad .tac{font-size:8px!important;border-radius:7px!important}
-body[class] #pad #subInfo{display:none}
-body[class] #pad .mid{bottom:calc(env(safe-area-inset-bottom) + 74px)}
+body[class] #pad .cross{grid-template-columns:repeat(3,34px)!important;grid-template-rows:repeat(3,28px)!important;gap:2px!important}body[class] #cpad .cross{grid-template-columns:repeat(3,34px)!important;grid-template-rows:repeat(3,28px)!important;gap:2px!important}
+body[class] #pad .tac{font-size:8px!important;border-radius:7px!important}body[class] #cpad .tac{font-size:8px!important;border-radius:7px!important}
+body[class] #pad #subInfo{display:none}body[class] #cpad #subInfo{display:none}
+body[class] #pad .mid{bottom:calc(env(safe-area-inset-bottom) + 74px)}body[class] #cpad .mid{bottom:calc(env(safe-area-inset-bottom) + 74px)}
 #bench .cd.off{filter:grayscale(1);opacity:.4;pointer-events:none}
 #bench .cd.off::after{content:"OUT";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);padding:0 4px;font-family:var(--f-num);font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;background:#333;border-radius:2px}
 /* 筐体の意匠(→docs/07 §7.11): 黄色い十字・赤い中央(プレス)・赤い SHOOT・青い KEEPER。テーマに関わらず同じ(盤面の上に置くので、地の色に寄せない) */
 body[class] #pad .tac{color:#2a1d00!important;border:0!important;background:linear-gradient(180deg,#ffe58a,#f2b822 60%,#d9960f)!important;
+  box-shadow:0 3px 0 #8a5c06,0 3px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)!important;font-weight:900!important}body[class] #cpad .tac{color:#2a1d00!important;border:0!important;background:linear-gradient(180deg,#ffe58a,#f2b822 60%,#d9960f)!important;
   box-shadow:0 3px 0 #8a5c06,0 3px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)!important;font-weight:900!important}
-body[class] #pad .tac.md{color:#fff!important;background:radial-gradient(circle at 50% 35%,#ff6a5c,#c8102e 65%,#8f0a1f)!important;box-shadow:0 3px 0 #5e0614,0 3px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4)!important}
-body[class] #pad .tac:active{transform:translateY(2px)}
-body[class] #pad .tac.on{color:#fff!important;background:linear-gradient(180deg,#ff5a6e,#c8102e 60%,#8f0a1f)!important;box-shadow:0 3px 0 #5e0614,0 0 12px rgba(255,90,110,.85)!important}
-body[class] #pad .tac.md.on{color:#2a1d00!important;background:radial-gradient(circle at 50% 35%,#fff3b0,#f2c14e 60%,#b8892c)!important;box-shadow:0 3px 0 #6e4f0e,0 0 12px rgba(242,193,78,.9)!important}
+body[class] #pad .tac.md{color:#fff!important;background:radial-gradient(circle at 50% 35%,#ff6a5c,#c8102e 65%,#8f0a1f)!important;box-shadow:0 3px 0 #5e0614,0 3px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4)!important}body[class] #cpad .tac.md{color:#fff!important;background:radial-gradient(circle at 50% 35%,#ff6a5c,#c8102e 65%,#8f0a1f)!important;box-shadow:0 3px 0 #5e0614,0 3px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.4)!important}
+body[class] #pad .tac:active{transform:translateY(2px)}body[class] #cpad .tac:active{transform:translateY(2px)}
+body[class] #pad .tac.on{color:#fff!important;background:linear-gradient(180deg,#ff5a6e,#c8102e 60%,#8f0a1f)!important;box-shadow:0 3px 0 #5e0614,0 0 12px rgba(255,90,110,.85)!important}body[class] #cpad .tac.on{color:#fff!important;background:linear-gradient(180deg,#ff5a6e,#c8102e 60%,#8f0a1f)!important;box-shadow:0 3px 0 #5e0614,0 0 12px rgba(255,90,110,.85)!important}
+body[class] #pad .tac.md.on{color:#2a1d00!important;background:radial-gradient(circle at 50% 35%,#fff3b0,#f2c14e 60%,#b8892c)!important;box-shadow:0 3px 0 #6e4f0e,0 0 12px rgba(242,193,78,.9)!important}body[class] #cpad .tac.md.on{color:#2a1d00!important;background:radial-gradient(circle at 50% 35%,#fff3b0,#f2c14e 60%,#b8892c)!important;box-shadow:0 3px 0 #6e4f0e,0 0 12px rgba(242,193,78,.9)!important}
 body[class] #pad .btn-shoot,body[class] #pad .btn-keeper{clip-path:none!important;border:2px solid rgba(255,255,255,.55)!important;color:#fff!important;font-family:var(--f-num);font-weight:700;font-style:normal!important;
+  box-shadow:0 4px 0 rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.35)!important}body[class] #cpad .btn-shoot,body[class] #cpad .btn-keeper{clip-path:none!important;border:2px solid rgba(255,255,255,.55)!important;color:#fff!important;font-family:var(--f-num);font-weight:700;font-style:normal!important;
   box-shadow:0 4px 0 rgba(0,0,0,.55),0 4px 10px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.35)!important}
-body[class] #pad .btn-shoot{background:radial-gradient(circle at 50% 30%,#ff7b6e,#c8102e 60%,#7d0a1b)!important}
-body[class] #pad .btn-keeper{background:radial-gradient(circle at 50% 30%,#7fb2ff,#1d5fbf 60%,#0f3473)!important}
-body[class] #pad .btn-shoot.armed,body[class] #pad .btn-keeper.on{color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fff3b0,#f2c14e 60%,#b8892c)!important;box-shadow:0 4px 0 #6e4f0e,0 0 14px rgba(242,193,78,.9)!important}
-body[class] #pad .btn-shoot:active,body[class] #pad .btn-keeper:active{transform:translateY(3px)}
-body[class] #pad .btn-kp{background:#16130e!important;color:#f2c14e!important;border:1.5px solid #c99a2a!important;clip-path:none!important;font-family:var(--f-num);font-style:normal!important}
-body[class] #pad .btn-kp.on{background:#f2c14e!important;color:#2a1d00!important;border-color:#fff3b0!important}
+body[class] #pad .btn-shoot{background:radial-gradient(circle at 50% 30%,#ff7b6e,#c8102e 60%,#7d0a1b)!important}body[class] #cpad .btn-shoot{background:radial-gradient(circle at 50% 30%,#ff7b6e,#c8102e 60%,#7d0a1b)!important}
+body[class] #pad .btn-keeper{background:radial-gradient(circle at 50% 30%,#7fb2ff,#1d5fbf 60%,#0f3473)!important}body[class] #cpad .btn-keeper{background:radial-gradient(circle at 50% 30%,#7fb2ff,#1d5fbf 60%,#0f3473)!important}
+body[class] #pad .btn-shoot.armed,body[class] #pad .btn-keeper.on{color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fff3b0,#f2c14e 60%,#b8892c)!important;box-shadow:0 4px 0 #6e4f0e,0 0 14px rgba(242,193,78,.9)!important}body[class] #cpad .btn-shoot.armed,body[class] #cpad .btn-keeper.on{color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fff3b0,#f2c14e 60%,#b8892c)!important;box-shadow:0 4px 0 #6e4f0e,0 0 14px rgba(242,193,78,.9)!important}
+body[class] #pad .btn-shoot:active,body[class] #pad .btn-keeper:active{transform:translateY(3px)}body[class] #cpad .btn-shoot:active,body[class] #cpad .btn-keeper:active{transform:translateY(3px)}
+body[class] #pad .btn-kp{background:#16130e!important;color:#f2c14e!important;border:1.5px solid #c99a2a!important;clip-path:none!important;font-family:var(--f-num);font-style:normal!important}body[class] #cpad .btn-kp{background:#16130e!important;color:#f2c14e!important;border:1.5px solid #c99a2a!important;clip-path:none!important;font-family:var(--f-num);font-style:normal!important}
+body[class] #pad .btn-kp.on{background:#f2c14e!important;color:#2a1d00!important;border-color:#fff3b0!important}body[class] #cpad .btn-kp.on{background:#f2c14e!important;color:#2a1d00!important;border-color:#fff3b0!important}
 /* ピッチを画面の中央に(→docs/14 §14.96): 盤面と控えの列は上に寄せ、下はボタンの置き場 */
 #deck{align-items:flex-start!important}
 /* 筐体の操作パネル(→docs/14 §14.97): 画面の左右の端から伸びる、黒い縁のオレンジの板。左に一枚の十字、右に丸いボタン。架空の筐体(ロゴ・本家の文字は入れない) */
 body[class] #pad .cross,body[class] #pad .act{position:absolute;bottom:0;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom);
   background:linear-gradient(180deg,#f7a640 0%,#ec8a22 55%,#d4701a 100%);border:3px solid #111;
+  box-shadow:0 -2px 10px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -6px 0 rgba(0,0,0,.12)}body[class] #cpad .cross,body[class] #cpad .act{position:absolute;bottom:0;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom);
+  background:linear-gradient(180deg,#f7a640 0%,#ec8a22 55%,#d4701a 100%);border:3px solid #111;
   box-shadow:0 -2px 10px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -6px 0 rgba(0,0,0,.12)}
 /* 左の板: 十字。上・左右・下の腕と赤い中央をすき間なくつなげて一枚の十字に */
 body[class] #pad .cross{left:0;width:126px;height:112px;padding:22px 10px 8px 12px;border-left:0;border-bottom:0;border-radius:0 34px 0 0;
+  grid-template-columns:36px 30px 36px!important;grid-template-rows:27px 30px 27px!important;gap:0!important;align-content:start}body[class] #cpad .cross{left:0;width:126px;height:112px;padding:22px 10px 8px 12px;border-left:0;border-bottom:0;border-radius:0 34px 0 0;
   grid-template-columns:36px 30px 36px!important;grid-template-rows:27px 30px 27px!important;gap:0!important;align-content:start}
-body[class] #pad .cross::before{content:"TACTICS";position:absolute;left:12px;top:5px;font-family:var(--f-num);font-size:8.5px;font-weight:700;letter-spacing:.18em;color:#1a1208;opacity:.8}
-body[class] #pad .cross::after{content:"";position:absolute;left:0;right:22px;top:16px;height:2px;background:#1a1208;opacity:.25}
+body[class] #pad .cross::before{content:"TACTICS";position:absolute;left:12px;top:5px;font-family:var(--f-num);font-size:8.5px;font-weight:700;letter-spacing:.18em;color:#1a1208;opacity:.8}body[class] #cpad .cross::before{content:"TACTICS";position:absolute;left:12px;top:5px;font-family:var(--f-num);font-size:8.5px;font-weight:700;letter-spacing:.18em;color:#1a1208;opacity:.8}
+body[class] #pad .cross::after{content:"";position:absolute;left:0;right:22px;top:16px;height:2px;background:#1a1208;opacity:.25}body[class] #cpad .cross::after{content:"";position:absolute;left:0;right:22px;top:16px;height:2px;background:#1a1208;opacity:.25}
 body[class] #pad .tac{opacity:1!important;font-size:7.5px!important;line-height:1.05!important;letter-spacing:-.05em!important;
   color:#2a1d00!important;background:linear-gradient(180deg,#fff27a,#ffd21e 55%,#e9b10a)!important;border:0!important;border-radius:0!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.18)!important;outline:2px solid #111;outline-offset:-1px;z-index:1}body[class] #cpad .tac{opacity:1!important;font-size:7.5px!important;line-height:1.05!important;letter-spacing:-.05em!important;
+  color:#2a1d00!important;background:linear-gradient(180deg,#fff27a,#ffd21e 55%,#e9b10a)!important;border:0!important;border-radius:0!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.18)!important;outline:2px solid #111;outline-offset:-1px;z-index:1}
-body[class] #pad .tac.up{border-radius:6px 6px 0 0!important}
-body[class] #pad .tac.dn{border-radius:0 0 6px 6px!important}
-body[class] #pad .tac.lf{border-radius:6px 0 0 6px!important}
-body[class] #pad .tac.rt{border-radius:0 6px 6px 0!important}
-body[class] #pad .tac.md{border-radius:2px!important;color:#fff!important;font-size:8px!important;background:linear-gradient(180deg,#ff5a4a,#d8141f 60%,#a00d16)!important;z-index:2}
-body[class] #pad .tac.on{color:#fff!important;background:linear-gradient(180deg,#ff8a7e,#e8202e 60%,#b00f1c)!important;box-shadow:0 0 12px rgba(255,80,80,.9),inset 0 1px 0 rgba(255,255,255,.5)!important;z-index:3}
-body[class] #pad .tac.md.on{color:#2a1d00!important;background:linear-gradient(180deg,#fffbe0,#ffe36a 55%,#f2c14e)!important;box-shadow:0 0 12px rgba(255,230,120,.95)!important}
-body[class] #pad .tac:active{transform:translateY(1px)}
+body[class] #pad .tac.up{border-radius:6px 6px 0 0!important}body[class] #cpad .tac.up{border-radius:6px 6px 0 0!important}
+body[class] #pad .tac.dn{border-radius:0 0 6px 6px!important}body[class] #cpad .tac.dn{border-radius:0 0 6px 6px!important}
+body[class] #pad .tac.lf{border-radius:6px 0 0 6px!important}body[class] #cpad .tac.lf{border-radius:6px 0 0 6px!important}
+body[class] #pad .tac.rt{border-radius:0 6px 6px 0!important}body[class] #cpad .tac.rt{border-radius:0 6px 6px 0!important}
+body[class] #pad .tac.md{border-radius:2px!important;color:#fff!important;font-size:8px!important;background:linear-gradient(180deg,#ff5a4a,#d8141f 60%,#a00d16)!important;z-index:2}body[class] #cpad .tac.md{border-radius:2px!important;color:#fff!important;font-size:8px!important;background:linear-gradient(180deg,#ff5a4a,#d8141f 60%,#a00d16)!important;z-index:2}
+body[class] #pad .tac.on{color:#fff!important;background:linear-gradient(180deg,#ff8a7e,#e8202e 60%,#b00f1c)!important;box-shadow:0 0 12px rgba(255,80,80,.9),inset 0 1px 0 rgba(255,255,255,.5)!important;z-index:3}body[class] #cpad .tac.on{color:#fff!important;background:linear-gradient(180deg,#ff8a7e,#e8202e 60%,#b00f1c)!important;box-shadow:0 0 12px rgba(255,80,80,.9),inset 0 1px 0 rgba(255,255,255,.5)!important;z-index:3}
+body[class] #pad .tac.md.on{color:#2a1d00!important;background:linear-gradient(180deg,#fffbe0,#ffe36a 55%,#f2c14e)!important;box-shadow:0 0 12px rgba(255,230,120,.95)!important}body[class] #cpad .tac.md.on{color:#2a1d00!important;background:linear-gradient(180deg,#fffbe0,#ffe36a 55%,#f2c14e)!important;box-shadow:0 0 12px rgba(255,230,120,.95)!important}
+body[class] #pad .tac:active{transform:translateY(1px)}body[class] #cpad .tac:active{transform:translateY(1px)}
 /* 右の板: KEEPER(水色)と SHOOT(赤)の丸。上に小さな黄色の KP */
 body[class] #pad .act{right:0;width:140px;height:104px;padding:0 12px 10px 12px;border-right:0;border-bottom:0;border-radius:34px 0 0 0;
+  display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-end;gap:10px}body[class] #cpad .act{right:0;width:140px;height:104px;padding:0 12px 10px 12px;border-right:0;border-bottom:0;border-radius:34px 0 0 0;
   display:flex;flex-direction:row;align-items:flex-end;justify-content:flex-end;gap:10px}
-body[class] #pad .act::before{content:"ACTION";position:absolute;right:12px;top:5px;font-family:var(--f-num);font-size:8.5px;font-weight:700;letter-spacing:.18em;color:#1a1208;opacity:.8}
-body[class] #pad .act::after{content:"";position:absolute;left:22px;right:0;top:16px;height:2px;background:#1a1208;opacity:.25}
-body[class] #pad .btn-shoot,body[class] #pad .btn-keeper{opacity:1!important;border:0!important;box-shadow:0 0 0 3px #111,0 4px 0 3px #111,inset 0 3px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.25)!important;margin-bottom:4px}
-body[class] #pad .btn-shoot{width:56px!important;height:56px!important;font-size:9.5px!important;background:radial-gradient(circle at 50% 30%,#ff8a7e,#e8202e 55%,#a00d16)!important}
-body[class] #pad .btn-keeper{width:46px!important;height:46px!important;font-size:7.5px!important;background:radial-gradient(circle at 50% 30%,#bff4ff,#2ec4e6 55%,#0f7fa0)!important}
-body[class] #pad .btn-shoot.armed,body[class] #pad .btn-keeper.on{color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fffbe0,#ffe36a 55%,#e9b10a)!important;box-shadow:0 0 0 3px #111,0 4px 0 3px #111,0 0 16px 4px rgba(255,230,120,.9)!important}
-body[class] #pad .mid{right:84px!important;bottom:calc(env(safe-area-inset-bottom) + 62px)!important;z-index:13}
+body[class] #pad .act::before{content:"ACTION";position:absolute;right:12px;top:5px;font-family:var(--f-num);font-size:8.5px;font-weight:700;letter-spacing:.18em;color:#1a1208;opacity:.8}body[class] #cpad .act::before{content:"ACTION";position:absolute;right:12px;top:5px;font-family:var(--f-num);font-size:8.5px;font-weight:700;letter-spacing:.18em;color:#1a1208;opacity:.8}
+body[class] #pad .act::after{content:"";position:absolute;left:22px;right:0;top:16px;height:2px;background:#1a1208;opacity:.25}body[class] #cpad .act::after{content:"";position:absolute;left:22px;right:0;top:16px;height:2px;background:#1a1208;opacity:.25}
+body[class] #pad .btn-shoot,body[class] #pad .btn-keeper{opacity:1!important;border:0!important;box-shadow:0 0 0 3px #111,0 4px 0 3px #111,inset 0 3px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.25)!important;margin-bottom:4px}body[class] #cpad .btn-shoot,body[class] #cpad .btn-keeper{opacity:1!important;border:0!important;box-shadow:0 0 0 3px #111,0 4px 0 3px #111,inset 0 3px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.25)!important;margin-bottom:4px}
+body[class] #pad .btn-shoot{width:56px!important;height:56px!important;font-size:9.5px!important;background:radial-gradient(circle at 50% 30%,#ff8a7e,#e8202e 55%,#a00d16)!important}body[class] #cpad .btn-shoot{width:56px!important;height:56px!important;font-size:9.5px!important;background:radial-gradient(circle at 50% 30%,#ff8a7e,#e8202e 55%,#a00d16)!important}
+body[class] #pad .btn-keeper{width:46px!important;height:46px!important;font-size:7.5px!important;background:radial-gradient(circle at 50% 30%,#bff4ff,#2ec4e6 55%,#0f7fa0)!important}body[class] #cpad .btn-keeper{width:46px!important;height:46px!important;font-size:7.5px!important;background:radial-gradient(circle at 50% 30%,#bff4ff,#2ec4e6 55%,#0f7fa0)!important}
+body[class] #pad .btn-shoot.armed,body[class] #pad .btn-keeper.on{color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fffbe0,#ffe36a 55%,#e9b10a)!important;box-shadow:0 0 0 3px #111,0 4px 0 3px #111,0 0 16px 4px rgba(255,230,120,.9)!important}body[class] #cpad .btn-shoot.armed,body[class] #cpad .btn-keeper.on{color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fffbe0,#ffe36a 55%,#e9b10a)!important;box-shadow:0 0 0 3px #111,0 4px 0 3px #111,0 0 16px 4px rgba(255,230,120,.9)!important}
+body[class] #pad .mid{right:84px!important;bottom:calc(env(safe-area-inset-bottom) + 62px)!important;z-index:13}body[class] #cpad .mid{right:84px!important;bottom:calc(env(safe-area-inset-bottom) + 62px)!important;z-index:13}
 body[class] #pad .mid .btn-kp{width:30px!important;height:30px!important;border-radius:50%!important;font-size:9.5px!important;opacity:1!important;
   color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fffbe0,#ffd21e 55%,#c99a0a)!important;border:0!important;
+  box-shadow:0 0 0 2.5px #111,0 3px 0 2.5px #111,inset 0 2px 0 rgba(255,255,255,.6)!important}body[class] #cpad .mid .btn-kp{width:30px!important;height:30px!important;border-radius:50%!important;font-size:9.5px!important;opacity:1!important;
+  color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fffbe0,#ffd21e 55%,#c99a0a)!important;border:0!important;
   box-shadow:0 0 0 2.5px #111,0 3px 0 2.5px #111,inset 0 2px 0 rgba(255,255,255,.6)!important}
-body[class] #pad .mid .btn-kp.on{background:radial-gradient(circle at 50% 30%,#fff,#ffe36a 55%,#f2c14e)!important;box-shadow:0 0 0 2.5px #111,0 0 14px 3px rgba(255,230,120,.95)!important}
+body[class] #pad .mid .btn-kp.on{background:radial-gradient(circle at 50% 30%,#fff,#ffe36a 55%,#f2c14e)!important;box-shadow:0 0 0 2.5px #111,0 0 14px 3px rgba(255,230,120,.95)!important}body[class] #cpad .mid .btn-kp.on{background:radial-gradient(circle at 50% 30%,#fff,#ffe36a 55%,#f2c14e)!important;box-shadow:0 0 0 2.5px #111,0 0 14px 3px rgba(255,230,120,.95)!important}
 /* ピッチになるべくかからないように(下の空き + GK 横の入れない帯に収める) */
-body[class] #pad .cross{width:110px;height:93px;padding:16px 8px 5px 10px;grid-template-columns:32px 28px 32px!important;grid-template-rows:23px 26px 23px!important;border-radius:0 28px 0 0}
-body[class] #pad .cross::before,body[class] #pad .act::before{top:3px;font-size:7.5px}
-body[class] #pad .cross::after,body[class] #pad .act::after{top:12px}
-body[class] #pad .tac{font-size:7px!important}
-body[class] #pad .act{width:124px;height:92px;padding:0 10px 6px 10px;gap:8px;border-radius:28px 0 0 0}
-body[class] #pad .btn-shoot{width:52px!important;height:52px!important;font-size:9px!important}
-body[class] #pad .btn-keeper{width:42px!important;height:42px!important;font-size:7px!important}
-body[class] #pad .mid{right:80px!important;bottom:calc(env(safe-area-inset-bottom) + 58px)!important}
-body[class] #pad .mid .btn-kp{width:28px!important;height:28px!important;font-size:9px!important}
+body[class] #pad .cross{width:110px;height:93px;padding:16px 8px 5px 10px;grid-template-columns:32px 28px 32px!important;grid-template-rows:23px 26px 23px!important;border-radius:0 28px 0 0}body[class] #cpad .cross{width:110px;height:93px;padding:16px 8px 5px 10px;grid-template-columns:32px 28px 32px!important;grid-template-rows:23px 26px 23px!important;border-radius:0 28px 0 0}
+body[class] #pad .cross::before,body[class] #pad .act::before{top:3px;font-size:7.5px}body[class] #cpad .cross::before,body[class] #cpad .act::before{top:3px;font-size:7.5px}
+body[class] #pad .cross::after,body[class] #pad .act::after{top:12px}body[class] #cpad .cross::after,body[class] #cpad .act::after{top:12px}
+body[class] #pad .tac{font-size:7px!important}body[class] #cpad .tac{font-size:7px!important}
+body[class] #pad .act{width:124px;height:92px;padding:0 10px 6px 10px;gap:8px;border-radius:28px 0 0 0}body[class] #cpad .act{width:124px;height:92px;padding:0 10px 6px 10px;gap:8px;border-radius:28px 0 0 0}
+body[class] #pad .btn-shoot{width:52px!important;height:52px!important;font-size:9px!important}body[class] #cpad .btn-shoot{width:52px!important;height:52px!important;font-size:9px!important}
+body[class] #pad .btn-keeper{width:42px!important;height:42px!important;font-size:7px!important}body[class] #cpad .btn-keeper{width:42px!important;height:42px!important;font-size:7px!important}
+body[class] #pad .mid{right:80px!important;bottom:calc(env(safe-area-inset-bottom) + 58px)!important}body[class] #cpad .mid{right:80px!important;bottom:calc(env(safe-area-inset-bottom) + 58px)!important}
+body[class] #pad .mid .btn-kp{width:28px!important;height:28px!important;font-size:9px!important}body[class] #cpad .mid .btn-kp{width:28px!important;height:28px!important;font-size:9px!important}
 /* 操作パネルをテーマの赤・黒・白で(→docs/14 §14.98): 黒い板に赤い縁、上に赤い帯(白い刻印)と白い細線、地に赤の斜めストライプ。左右は同じ大きさ */
 body[class] #pad .cross,body[class] #pad .act{width:118px!important;height:100px!important;border:3px solid #0b0b0b!important;
   background:
     linear-gradient(180deg,#c8102e 0 15px,#fff 15px 17px,transparent 17px),
     repeating-linear-gradient(-58deg,rgba(200,16,46,.22) 0 5px,transparent 5px 12px),
     linear-gradient(180deg,#25262b,#0d0d10)!important;
+  box-shadow:0 -3px 12px rgba(0,0,0,.5),inset 0 0 0 2px #c8102e,inset 0 3px 0 rgba(255,255,255,.25)!important}body[class] #cpad .cross,body[class] #cpad .act{width:118px!important;height:100px!important;border:3px solid #0b0b0b!important;
+  background:
+    linear-gradient(180deg,#c8102e 0 15px,#fff 15px 17px,transparent 17px),
+    repeating-linear-gradient(-58deg,rgba(200,16,46,.22) 0 5px,transparent 5px 12px),
+    linear-gradient(180deg,#25262b,#0d0d10)!important;
   box-shadow:0 -3px 12px rgba(0,0,0,.5),inset 0 0 0 2px #c8102e,inset 0 3px 0 rgba(255,255,255,.25)!important}
 body[class] #pad .cross{border-left:0!important;border-bottom:0!important;border-radius:0 26px 0 0!important;padding:19px 0 0 8px!important;
+  grid-template-columns:36px 30px 36px!important;grid-template-rows:26px 28px 26px!important}body[class] #cpad .cross{border-left:0!important;border-bottom:0!important;border-radius:0 26px 0 0!important;padding:19px 0 0 8px!important;
   grid-template-columns:36px 30px 36px!important;grid-template-rows:26px 28px 26px!important}
-body[class] #pad .act{border-right:0!important;border-bottom:0!important;border-radius:26px 0 0 0!important;padding:0 0 8px 0!important;justify-content:center!important;gap:12px!important}
-body[class] #pad .cross::before,body[class] #pad .act::before{top:2px!important;color:#fff!important;opacity:1!important;font-size:8px!important;letter-spacing:.22em!important}
-body[class] #pad .cross::after,body[class] #pad .act::after{display:none}
+body[class] #pad .act{border-right:0!important;border-bottom:0!important;border-radius:26px 0 0 0!important;padding:0 0 8px 0!important;justify-content:center!important;gap:12px!important}body[class] #cpad .act{border-right:0!important;border-bottom:0!important;border-radius:26px 0 0 0!important;padding:0 0 8px 0!important;justify-content:center!important;gap:12px!important}
+body[class] #pad .cross::before,body[class] #pad .act::before{top:2px!important;color:#fff!important;opacity:1!important;font-size:8px!important;letter-spacing:.22em!important}body[class] #cpad .cross::before,body[class] #cpad .act::before{top:2px!important;color:#fff!important;opacity:1!important;font-size:8px!important;letter-spacing:.22em!important}
+body[class] #pad .cross::after,body[class] #pad .act::after{display:none}body[class] #cpad .cross::after,body[class] #cpad .act::after{display:none}
 /* 十字: 中央は □、上下左右の先は ▲(外向きの矢じりの形) */
-body[class] #pad .tac{outline:0!important;border-radius:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.2)!important}
-body[class] #pad .tac.up{clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%)!important;padding-top:9px!important;border-radius:0!important}
-body[class] #pad .tac.dn{clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)!important;padding-bottom:9px!important;border-radius:0!important}
-body[class] #pad .tac.lf{clip-path:polygon(0 50%,32% 0,100% 0,100% 100%,32% 100%)!important;padding-left:10px!important;border-radius:0!important}
-body[class] #pad .tac.rt{clip-path:polygon(0 0,68% 0,100% 50%,68% 100%,0 100%)!important;padding-right:10px!important;border-radius:0!important}
-body[class] #pad .tac.md{clip-path:none!important;border-radius:3px!important;margin:1px;box-shadow:0 0 0 2px #0b0b0b,inset 0 1px 0 rgba(255,255,255,.5)!important}
+body[class] #pad .tac{outline:0!important;border-radius:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.2)!important}body[class] #cpad .tac{outline:0!important;border-radius:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.2)!important}
+body[class] #pad .tac.up{clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%)!important;padding-top:9px!important;border-radius:0!important}body[class] #cpad .tac.up{clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%)!important;padding-top:9px!important;border-radius:0!important}
+body[class] #pad .tac.dn{clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)!important;padding-bottom:9px!important;border-radius:0!important}body[class] #cpad .tac.dn{clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)!important;padding-bottom:9px!important;border-radius:0!important}
+body[class] #pad .tac.lf{clip-path:polygon(0 50%,32% 0,100% 0,100% 100%,32% 100%)!important;padding-left:10px!important;border-radius:0!important}body[class] #cpad .tac.lf{clip-path:polygon(0 50%,32% 0,100% 0,100% 100%,32% 100%)!important;padding-left:10px!important;border-radius:0!important}
+body[class] #pad .tac.rt{clip-path:polygon(0 0,68% 0,100% 50%,68% 100%,0 100%)!important;padding-right:10px!important;border-radius:0!important}body[class] #cpad .tac.rt{clip-path:polygon(0 0,68% 0,100% 50%,68% 100%,0 100%)!important;padding-right:10px!important;border-radius:0!important}
+body[class] #pad .tac.md{clip-path:none!important;border-radius:3px!important;margin:1px;box-shadow:0 0 0 2px #0b0b0b,inset 0 1px 0 rgba(255,255,255,.5)!important}body[class] #cpad .tac.md{clip-path:none!important;border-radius:3px!important;margin:1px;box-shadow:0 0 0 2px #0b0b0b,inset 0 1px 0 rgba(255,255,255,.5)!important}
 /* 右: 3つの丸は同じ大きさ。下に KEEPER・SHOOT、上の真ん中に黄色の KP(三角形) */
-body[class] #pad .btn-shoot,body[class] #pad .btn-keeper,body[class] #pad .mid .btn-kp{width:38px!important;height:38px!important;border-radius:50%!important;margin:0!important}
-body[class] #pad .btn-shoot{font-size:8px!important} body[class] #pad .btn-keeper{font-size:6.5px!important} body[class] #pad .mid .btn-kp{font-size:10px!important}
-body[class] #pad .btn-shoot,body[class] #pad .btn-keeper{box-shadow:0 0 0 2.5px #0b0b0b,0 3px 0 2.5px #0b0b0b,inset 0 3px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.25)!important}
-body[class] #pad .mid{right:40px!important;bottom:calc(env(safe-area-inset-bottom) + 51px)!important}
-body[class] #pad .cross{padding-top:17px!important}
+body[class] #pad .btn-shoot,body[class] #pad .btn-keeper,body[class] #pad .mid .btn-kp{width:38px!important;height:38px!important;border-radius:50%!important;margin:0!important}body[class] #cpad .btn-shoot,body[class] #cpad .btn-keeper,body[class] #cpad .mid .btn-kp{width:38px!important;height:38px!important;border-radius:50%!important;margin:0!important}
+body[class] #pad .btn-shoot{font-size:8px!important}body[class] #cpad .btn-shoot{font-size:8px!important} body[class] #pad .btn-keeper{font-size:6.5px!important}body[class] #cpad .btn-keeper{font-size:6.5px!important} body[class] #pad .mid .btn-kp{font-size:10px!important}body[class] #cpad .mid .btn-kp{font-size:10px!important}
+body[class] #pad .btn-shoot,body[class] #pad .btn-keeper{box-shadow:0 0 0 2.5px #0b0b0b,0 3px 0 2.5px #0b0b0b,inset 0 3px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.25)!important}body[class] #cpad .btn-shoot,body[class] #cpad .btn-keeper{box-shadow:0 0 0 2.5px #0b0b0b,0 3px 0 2.5px #0b0b0b,inset 0 3px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.25)!important}
+body[class] #pad .mid{right:40px!important;bottom:calc(env(safe-area-inset-bottom) + 51px)!important}body[class] #cpad .mid{right:40px!important;bottom:calc(env(safe-area-inset-bottom) + 51px)!important}
+body[class] #pad .cross{padding-top:17px!important}body[class] #cpad .cross{padding-top:17px!important}
 /* 操作パネルを TOP 画面の意匠で(→docs/14 §14.99): 白い紙の地にドット、斜めの赤い帯 + 黒い帯と金の細線、斜体の刻印。ボタンは赤・黒・金 */
 body[class] #pad .cross,body[class] #pad .act{overflow:hidden;border:0!important;
   background:
     radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.3px) 0 0/6px 6px,
     linear-gradient(115deg,transparent 0 62%,rgba(200,16,46,.07) 62% 74%,transparent 74%),
     linear-gradient(180deg,#faf8f4,#ece7df)!important;
+  box-shadow:0 -4px 16px rgba(0,0,0,.38),inset 0 1px 0 #fff!important}body[class] #cpad .cross,body[class] #cpad .act{overflow:hidden;border:0!important;
+  background:
+    radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.3px) 0 0/6px 6px,
+    linear-gradient(115deg,transparent 0 62%,rgba(200,16,46,.07) 62% 74%,transparent 74%),
+    linear-gradient(180deg,#faf8f4,#ece7df)!important;
   box-shadow:0 -4px 16px rgba(0,0,0,.38),inset 0 1px 0 #fff!important}
-body[class] #pad .cross{border-right:3px solid #c8102e!important}
-body[class] #pad .act{border-left:3px solid #c8102e!important}
+body[class] #pad .cross{border-right:3px solid #c8102e!important}body[class] #cpad .cross{border-right:3px solid #c8102e!important}
+body[class] #pad .act{border-left:3px solid #c8102e!important}body[class] #cpad .act{border-left:3px solid #c8102e!important}
 /* 斜めの帯: 赤(刻印入り)→ 黒 → 金の細線。左右で向きを鏡に(中央へ上がる) */
 body[class] #pad .cross::before,body[class] #pad .act::before{display:block!important;position:absolute;top:-6px!important;height:20px;left:-12px!important;right:-12px!important;z-index:0;
   padding:7px 0 0 22px;box-sizing:border-box;font-family:var(--f-num);font-style:italic;font-weight:700;font-size:8px!important;letter-spacing:.3em!important;color:#fff!important;opacity:1!important;
+  background:linear-gradient(90deg,#a50e25,#f02a48);transform:skewY(-7deg);transform-origin:0 0}body[class] #cpad .cross::before,body[class] #cpad .act::before{display:block!important;position:absolute;top:-6px!important;height:20px;left:-12px!important;right:-12px!important;z-index:0;
+  padding:7px 0 0 22px;box-sizing:border-box;font-family:var(--f-num);font-style:italic;font-weight:700;font-size:8px!important;letter-spacing:.3em!important;color:#fff!important;opacity:1!important;
   background:linear-gradient(90deg,#a50e25,#f02a48);transform:skewY(-7deg);transform-origin:0 0}
-body[class] #pad .act::before{padding:7px 22px 0 0;text-align:right;background:linear-gradient(270deg,#a50e25,#f02a48);transform:skewY(7deg);transform-origin:100% 0}
+body[class] #pad .act::before{padding:7px 22px 0 0;text-align:right;background:linear-gradient(270deg,#a50e25,#f02a48);transform:skewY(7deg);transform-origin:100% 0}body[class] #cpad .act::before{padding:7px 22px 0 0;text-align:right;background:linear-gradient(270deg,#a50e25,#f02a48);transform:skewY(7deg);transform-origin:100% 0}
 body[class] #pad .cross::after,body[class] #pad .act::after{display:block!important;content:""!important;position:absolute;top:13px!important;left:-12px!important;right:-12px!important;height:4px!important;z-index:0;
+  background:#111!important;opacity:1!important;border-bottom:1.5px solid #e9c76b;transform:skewY(-7deg);transform-origin:0 0}body[class] #cpad .cross::after,body[class] #cpad .act::after{display:block!important;content:""!important;position:absolute;top:13px!important;left:-12px!important;right:-12px!important;height:4px!important;z-index:0;
   background:#111!important;opacity:1!important;border-bottom:1.5px solid #e9c76b;transform:skewY(-7deg);transform-origin:0 0}
-body[class] #pad .act::after{transform:skewY(7deg);transform-origin:100% 0}
-body[class] #pad .cross>*,body[class] #pad .act>*{position:relative;z-index:1}
-body[class] #pad .cross{padding-top:21px!important}
+body[class] #pad .act::after{transform:skewY(7deg);transform-origin:100% 0}body[class] #cpad .act::after{transform:skewY(7deg);transform-origin:100% 0}
+body[class] #pad .cross>*,body[class] #pad .act>*{position:relative;z-index:1}body[class] #cpad .cross>*,body[class] #cpad .act>*{position:relative;z-index:1}
+body[class] #pad .cross{padding-top:21px!important}body[class] #cpad .cross{padding-top:21px!important}
 /* 十字: 黒い腕に白い字、中央は赤い □。点いた腕は赤、点いたプレスは金 */
-body[class] #pad .tac{color:#fff!important;background:linear-gradient(180deg,#3a3c44,#16171b 60%,#0b0b0d)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important}
-body[class] #pad .tac.md{color:#fff!important;background:linear-gradient(180deg,#f02a48,#c8102e 55%,#8f0a1f)!important;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.25)!important}
-body[class] #pad .tac.on{color:#fff!important;background:linear-gradient(180deg,#ff5a6e,#e8202e 55%,#a50e25)!important;box-shadow:0 0 10px rgba(240,42,72,.9)!important}
-body[class] #pad .tac.md.on{color:#2a1d00!important;background:linear-gradient(180deg,#fff3c4,#e9c76b 55%,#b8892c)!important;box-shadow:0 0 0 2px #fff,0 0 12px rgba(233,199,107,.95)!important}
+body[class] #pad .tac{color:#fff!important;background:linear-gradient(180deg,#3a3c44,#16171b 60%,#0b0b0d)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important}body[class] #cpad .tac{color:#fff!important;background:linear-gradient(180deg,#3a3c44,#16171b 60%,#0b0b0d)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important}
+body[class] #pad .tac.md{color:#fff!important;background:linear-gradient(180deg,#f02a48,#c8102e 55%,#8f0a1f)!important;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.25)!important}body[class] #cpad .tac.md{color:#fff!important;background:linear-gradient(180deg,#f02a48,#c8102e 55%,#8f0a1f)!important;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(0,0,0,.25)!important}
+body[class] #pad .tac.on{color:#fff!important;background:linear-gradient(180deg,#ff5a6e,#e8202e 55%,#a50e25)!important;box-shadow:0 0 10px rgba(240,42,72,.9)!important}body[class] #cpad .tac.on{color:#fff!important;background:linear-gradient(180deg,#ff5a6e,#e8202e 55%,#a50e25)!important;box-shadow:0 0 10px rgba(240,42,72,.9)!important}
+body[class] #pad .tac.md.on{color:#2a1d00!important;background:linear-gradient(180deg,#fff3c4,#e9c76b 55%,#b8892c)!important;box-shadow:0 0 0 2px #fff,0 0 12px rgba(233,199,107,.95)!important}body[class] #cpad .tac.md.on{color:#2a1d00!important;background:linear-gradient(180deg,#fff3c4,#e9c76b 55%,#b8892c)!important;box-shadow:0 0 0 2px #fff,0 0 12px rgba(233,199,107,.95)!important}
 /* 右の丸: SHOOT 赤・KEEPER 黒・KP 金。白い縁で紙の地から浮かせる */
 body[class] #pad .btn-shoot,body[class] #pad .btn-keeper,body[class] #pad .mid .btn-kp{border:0!important;font-style:italic!important;letter-spacing:.06em!important;
+  box-shadow:0 0 0 2.5px #fff,0 3px 8px 2px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35)!important}body[class] #cpad .btn-shoot,body[class] #cpad .btn-keeper,body[class] #cpad .mid .btn-kp{border:0!important;font-style:italic!important;letter-spacing:.06em!important;
   box-shadow:0 0 0 2.5px #fff,0 3px 8px 2px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35)!important}
-body[class] #pad .btn-shoot{color:#fff!important;background:radial-gradient(circle at 50% 30%,#ff6a7e,#e8202e 55%,#8f0a1f)!important}
-body[class] #pad .btn-keeper{color:#fff!important;background:radial-gradient(circle at 50% 30%,#5a5c66,#1d1e23 60%,#09090b)!important}
-body[class] #pad .mid .btn-kp{color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fff6d0,#e9c76b 55%,#a8791f)!important}
+body[class] #pad .btn-shoot{color:#fff!important;background:radial-gradient(circle at 50% 30%,#ff6a7e,#e8202e 55%,#8f0a1f)!important}body[class] #cpad .btn-shoot{color:#fff!important;background:radial-gradient(circle at 50% 30%,#ff6a7e,#e8202e 55%,#8f0a1f)!important}
+body[class] #pad .btn-keeper{color:#fff!important;background:radial-gradient(circle at 50% 30%,#5a5c66,#1d1e23 60%,#09090b)!important}body[class] #cpad .btn-keeper{color:#fff!important;background:radial-gradient(circle at 50% 30%,#5a5c66,#1d1e23 60%,#09090b)!important}
+body[class] #pad .mid .btn-kp{color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fff6d0,#e9c76b 55%,#a8791f)!important}body[class] #cpad .mid .btn-kp{color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fff6d0,#e9c76b 55%,#a8791f)!important}
 body[class] #pad .btn-shoot.armed,body[class] #pad .btn-keeper.on,body[class] #pad .mid .btn-kp.on{color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fffbe8,#ffe08a 55%,#e9b10a)!important;
+  box-shadow:0 0 0 2.5px #fff,0 0 16px 4px rgba(255,214,110,.95)!important}body[class] #cpad .btn-shoot.armed,body[class] #cpad .btn-keeper.on,body[class] #cpad .mid .btn-kp.on{color:#2a1d00!important;background:radial-gradient(circle at 50% 30%,#fffbe8,#ffe08a 55%,#e9b10a)!important;
   box-shadow:0 0 0 2.5px #fff,0 0 16px 4px rgba(255,214,110,.95)!important}
-body[class] #pad .btn-keeper.on{color:#2a1d00!important}
-body[class] #pad .cross::before,body[class] #pad .act::before{top:3px!important;height:16px;padding-top:4px}
-body[class] #pad .cross::after,body[class] #pad .act::after{top:19px!important;height:3px!important}
-body[class] #pad .cross{padding-top:23px!important;grid-template-rows:24px 26px 24px!important}
+body[class] #pad .btn-keeper.on{color:#2a1d00!important}body[class] #cpad .btn-keeper.on{color:#2a1d00!important}
+body[class] #pad .cross::before,body[class] #pad .act::before{top:3px!important;height:16px;padding-top:4px}body[class] #cpad .cross::before,body[class] #cpad .act::before{top:3px!important;height:16px;padding-top:4px}
+body[class] #pad .cross::after,body[class] #pad .act::after{top:19px!important;height:3px!important}body[class] #cpad .cross::after,body[class] #cpad .act::after{top:19px!important;height:3px!important}
+body[class] #pad .cross{padding-top:23px!important;grid-template-rows:24px 26px 24px!important}body[class] #cpad .cross{padding-top:23px!important;grid-template-rows:24px 26px 24px!important}
 /* 帯は水平に(→docs/14 §14.100) */
-body[class] #pad .cross::before,body[class] #pad .act::before,body[class] #pad .cross::after,body[class] #pad .act::after{transform:none!important;left:0!important;right:0!important}
-body[class] #pad .cross::before,body[class] #pad .act::before{top:0!important;height:15px;padding-top:3px}
-body[class] #pad .cross::after,body[class] #pad .act::after{top:15px!important}
-body[class] #pad .cross::before{padding-left:12px} body[class] #pad .act::before{padding-right:12px}
+body[class] #pad .cross::before,body[class] #pad .act::before,body[class] #pad .cross::after,body[class] #pad .act::after{transform:none!important;left:0!important;right:0!important}body[class] #cpad .cross::before,body[class] #cpad .act::before,body[class] #cpad .cross::after,body[class] #cpad .act::after{transform:none!important;left:0!important;right:0!important}
+body[class] #pad .cross::before,body[class] #pad .act::before{top:0!important;height:15px;padding-top:3px}body[class] #cpad .cross::before,body[class] #cpad .act::before{top:0!important;height:15px;padding-top:3px}
+body[class] #pad .cross::after,body[class] #pad .act::after{top:15px!important}body[class] #cpad .cross::after,body[class] #cpad .act::after{top:15px!important}
+body[class] #pad .cross::before{padding-left:12px}body[class] #cpad .cross::before{padding-left:12px} body[class] #pad .act::before{padding-right:12px}body[class] #cpad .act::before{padding-right:12px}
 /* 十字: 字は出さない。筐体と同じ黄色の三角(外向き)と赤い □ */
 body[class] #pad .tac{font-size:0!important;color:transparent!important;padding:0!important;
+  background:linear-gradient(180deg,#fff27a,#ffd21e 55%,#e2a90a)!important;box-shadow:none!important}body[class] #cpad .tac{font-size:0!important;color:transparent!important;padding:0!important;
   background:linear-gradient(180deg,#fff27a,#ffd21e 55%,#e2a90a)!important;box-shadow:none!important}
-body[class] #pad .tac.up{clip-path:polygon(50% 8%,94% 92%,6% 92%)!important}
-body[class] #pad .tac.dn{clip-path:polygon(6% 8%,94% 8%,50% 92%)!important}
-body[class] #pad .tac.lf{clip-path:polygon(8% 50%,92% 8%,92% 92%)!important}
-body[class] #pad .tac.rt{clip-path:polygon(8% 8%,92% 50%,8% 92%)!important}
-body[class] #pad .tac.md{background:linear-gradient(180deg,#f02a48,#c8102e 55%,#8f0a1f)!important;box-shadow:0 0 0 2px #111!important;margin:3px!important;border-radius:2px!important}
-body[class] #pad .tac.on{background:linear-gradient(180deg,#ff6a7e,#e8202e 55%,#a50e25)!important;filter:drop-shadow(0 0 5px rgba(240,42,72,.95))}
-body[class] #pad .tac.md.on{background:linear-gradient(180deg,#fff3c4,#e9c76b 55%,#b8892c)!important;box-shadow:0 0 0 2px #111,0 0 12px rgba(233,199,107,.95)!important;filter:none}
+body[class] #pad .tac.up{clip-path:polygon(50% 8%,94% 92%,6% 92%)!important}body[class] #cpad .tac.up{clip-path:polygon(50% 8%,94% 92%,6% 92%)!important}
+body[class] #pad .tac.dn{clip-path:polygon(6% 8%,94% 8%,50% 92%)!important}body[class] #cpad .tac.dn{clip-path:polygon(6% 8%,94% 8%,50% 92%)!important}
+body[class] #pad .tac.lf{clip-path:polygon(8% 50%,92% 8%,92% 92%)!important}body[class] #cpad .tac.lf{clip-path:polygon(8% 50%,92% 8%,92% 92%)!important}
+body[class] #pad .tac.rt{clip-path:polygon(8% 8%,92% 50%,8% 92%)!important}body[class] #cpad .tac.rt{clip-path:polygon(8% 8%,92% 50%,8% 92%)!important}
+body[class] #pad .tac.md{background:linear-gradient(180deg,#f02a48,#c8102e 55%,#8f0a1f)!important;box-shadow:0 0 0 2px #111!important;margin:3px!important;border-radius:2px!important}body[class] #cpad .tac.md{background:linear-gradient(180deg,#f02a48,#c8102e 55%,#8f0a1f)!important;box-shadow:0 0 0 2px #111!important;margin:3px!important;border-radius:2px!important}
+body[class] #pad .tac.on{background:linear-gradient(180deg,#ff6a7e,#e8202e 55%,#a50e25)!important;filter:drop-shadow(0 0 5px rgba(240,42,72,.95))}body[class] #cpad .tac.on{background:linear-gradient(180deg,#ff6a7e,#e8202e 55%,#a50e25)!important;filter:drop-shadow(0 0 5px rgba(240,42,72,.95))}
+body[class] #pad .tac.md.on{background:linear-gradient(180deg,#fff3c4,#e9c76b 55%,#b8892c)!important;box-shadow:0 0 0 2px #111,0 0 12px rgba(233,199,107,.95)!important;filter:none}body[class] #cpad .tac.md.on{background:linear-gradient(180deg,#fff3c4,#e9c76b 55%,#b8892c)!important;box-shadow:0 0 0 2px #111,0 0 12px rgba(233,199,107,.95)!important;filter:none}
 /* 発動中の指示の札(ピッチの左上)。操作パネルの帯と同じ意匠: 赤い帯に白い斜体 + 下に黒と金の細線。点くと左から滑り込む */
 #insTags{position:absolute;left:8px;top:8px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}
 #insTags i{display:block;max-height:0;margin:0;overflow:hidden;opacity:0;transform:translateX(-120%);transition:transform .22s ease-out,opacity .22s,max-height .22s,margin .22s;
@@ -3096,7 +3135,7 @@ body[class] #pad .tac.md.on{background:linear-gradient(180deg,#fff3c4,#e9c76b 55
   background:linear-gradient(90deg,#a50e25,#f02a48);border-left:3px solid #fff;box-shadow:0 2px 0 #111,0 3.5px 0 #e9c76b,0 4px 8px rgba(0,0,0,.35);
   clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 #insTags i.on{max-height:22px;margin-bottom:6px;opacity:1;transform:none}
-body[class] #pad .tac.md{font-size:0!important;color:transparent!important}
+body[class] #pad .tac.md{font-size:0!important;color:transparent!important}body[class] #cpad .tac.md{font-size:0!important;color:transparent!important}
 /* 発動中の札は、画面の左端から出す(筐体の演出。→docs/14 §14.100) */
 #insTags{left:0!important;top:10px!important;z-index:9!important}
 #insTags i{padding:0 14px 0 10px!important;border-left:0!important;font-size:10.5px!important;line-height:20px!important;transform:translateX(-105%);
@@ -3119,62 +3158,70 @@ body[class] #hudClock{font-family:var(--f-num);font-style:italic;font-weight:800
 /* 十字の三角にも白い縁取り・点いたら金に光る(右の丸と共通。→docs/14 §14.102)
    ボタン自体は切り抜かず、白い三角(::before)と黄色い三角(::after)を重ねる。影と光は filter で形に沿わせる */
 body[class] #pad .tac:not(.md){clip-path:none!important;background:transparent!important;box-shadow:none!important;position:relative;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}body[class] #cpad .tac:not(.md){clip-path:none!important;background:transparent!important;box-shadow:none!important;position:relative;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 body[class] #pad .tac:not(.md)::before,body[class] #pad .tac:not(.md)::after{content:""!important;position:absolute!important;display:block!important;
+  width:auto!important;height:auto!important;border-radius:0!important;box-shadow:none!important}body[class] #cpad .tac:not(.md)::before,body[class] #cpad .tac:not(.md)::after{content:""!important;position:absolute!important;display:block!important;
   width:auto!important;height:auto!important;border-radius:0!important;box-shadow:none!important}
-body[class] #pad .tac:not(.md)::before{inset:0!important;background:#fff!important}
-body[class] #pad .tac:not(.md)::after{inset:4px!important;background:linear-gradient(180deg,#fff27a,#ffd21e 55%,#e2a90a)!important}
-body[class] #pad .tac.up::before,body[class] #pad .tac.up::after{clip-path:polygon(50% 0,100% 100%,0 100%)}
-body[class] #pad .tac.dn::before,body[class] #pad .tac.dn::after{clip-path:polygon(0 0,100% 0,50% 100%)}
-body[class] #pad .tac.lf::before,body[class] #pad .tac.lf::after{clip-path:polygon(0 50%,100% 0,100% 100%)}
-body[class] #pad .tac.rt::before,body[class] #pad .tac.rt::after{clip-path:polygon(0 0,100% 50%,0 100%)}
-body[class] #pad .tac.up::after{inset:7px 5px 3px 5px!important} body[class] #pad .tac.dn::after{inset:3px 5px 7px 5px!important}
-body[class] #pad .tac.lf::after{inset:5px 3px 5px 7px!important} body[class] #pad .tac.rt::after{inset:5px 7px 5px 3px!important}
+body[class] #pad .tac:not(.md)::before{inset:0!important;background:#fff!important}body[class] #cpad .tac:not(.md)::before{inset:0!important;background:#fff!important}
+body[class] #pad .tac:not(.md)::after{inset:4px!important;background:linear-gradient(180deg,#fff27a,#ffd21e 55%,#e2a90a)!important}body[class] #cpad .tac:not(.md)::after{inset:4px!important;background:linear-gradient(180deg,#fff27a,#ffd21e 55%,#e2a90a)!important}
+body[class] #pad .tac.up::before,body[class] #pad .tac.up::after{clip-path:polygon(50% 0,100% 100%,0 100%)}body[class] #cpad .tac.up::before,body[class] #cpad .tac.up::after{clip-path:polygon(50% 0,100% 100%,0 100%)}
+body[class] #pad .tac.dn::before,body[class] #pad .tac.dn::after{clip-path:polygon(0 0,100% 0,50% 100%)}body[class] #cpad .tac.dn::before,body[class] #cpad .tac.dn::after{clip-path:polygon(0 0,100% 0,50% 100%)}
+body[class] #pad .tac.lf::before,body[class] #pad .tac.lf::after{clip-path:polygon(0 50%,100% 0,100% 100%)}body[class] #cpad .tac.lf::before,body[class] #cpad .tac.lf::after{clip-path:polygon(0 50%,100% 0,100% 100%)}
+body[class] #pad .tac.rt::before,body[class] #pad .tac.rt::after{clip-path:polygon(0 0,100% 50%,0 100%)}body[class] #cpad .tac.rt::before,body[class] #cpad .tac.rt::after{clip-path:polygon(0 0,100% 50%,0 100%)}
+body[class] #pad .tac.up::after{inset:7px 5px 3px 5px!important}body[class] #cpad .tac.up::after{inset:7px 5px 3px 5px!important} body[class] #pad .tac.dn::after{inset:3px 5px 7px 5px!important}body[class] #cpad .tac.dn::after{inset:3px 5px 7px 5px!important}
+body[class] #pad .tac.lf::after{inset:5px 3px 5px 7px!important}body[class] #cpad .tac.lf::after{inset:5px 3px 5px 7px!important} body[class] #pad .tac.rt::after{inset:5px 7px 5px 3px!important}body[class] #cpad .tac.rt::after{inset:5px 7px 5px 3px!important}
 /* 中央の □: 白い縁取り */
-body[class] #pad .tac.md{box-shadow:0 0 0 2.5px #fff,0 2px 5px 2px rgba(0,0,0,.3)!important}
-body[class] #pad .tac.md::after,body[class] #pad .tac.on::after{content:none}
+body[class] #pad .tac.md{box-shadow:0 0 0 2.5px #fff,0 2px 5px 2px rgba(0,0,0,.3)!important}body[class] #cpad .tac.md{box-shadow:0 0 0 2.5px #fff,0 2px 5px 2px rgba(0,0,0,.3)!important}
+body[class] #pad .tac.md::after,body[class] #pad .tac.on::after{content:none}body[class] #cpad .tac.md::after,body[class] #cpad .tac.on::after{content:none}
 /* 点いたら金(右の丸と同じ)。白い丸の印は出さない(発動中の札で分かる) */
-body[class] #pad .tac:not(.md).on{filter:drop-shadow(0 0 5px rgba(255,214,110,.95)) drop-shadow(0 0 2px rgba(255,214,110,.9))}
-body[class] #pad .tac:not(.md).on::after{content:""!important;background:linear-gradient(180deg,#fffbe8,#ffe08a 50%,#e9b10a)!important}
-body[class] #pad .tac.md.on{background:radial-gradient(circle at 50% 30%,#fffbe8,#ffe08a 55%,#e9b10a)!important;box-shadow:0 0 0 2.5px #fff,0 0 14px 4px rgba(255,214,110,.95)!important}
-body[class] #pad .btn-keeper.on::after{content:none}
+body[class] #pad .tac:not(.md).on{filter:drop-shadow(0 0 5px rgba(255,214,110,.95)) drop-shadow(0 0 2px rgba(255,214,110,.9))}body[class] #cpad .tac:not(.md).on{filter:drop-shadow(0 0 5px rgba(255,214,110,.95)) drop-shadow(0 0 2px rgba(255,214,110,.9))}
+body[class] #pad .tac:not(.md).on::after{content:""!important;background:linear-gradient(180deg,#fffbe8,#ffe08a 50%,#e9b10a)!important}body[class] #cpad .tac:not(.md).on::after{content:""!important;background:linear-gradient(180deg,#fffbe8,#ffe08a 50%,#e9b10a)!important}
+body[class] #pad .tac.md.on{background:radial-gradient(circle at 50% 30%,#fffbe8,#ffe08a 55%,#e9b10a)!important;box-shadow:0 0 0 2.5px #fff,0 0 14px 4px rgba(255,214,110,.95)!important}body[class] #cpad .tac.md.on{background:radial-gradient(circle at 50% 30%,#fffbe8,#ffe08a 55%,#e9b10a)!important;box-shadow:0 0 0 2.5px #fff,0 0 14px 4px rgba(255,214,110,.95)!important}
+body[class] #pad .btn-keeper.on::after{content:none}body[class] #cpad .btn-keeper.on::after{content:none}
 /* 点いたときの金をそろえる(白い光の点は入れない): 濃い金 + 強めの光 */
-body[class] #pad .tac:not(.md).on{filter:drop-shadow(0 0 4px rgba(255,190,40,1)) drop-shadow(0 0 8px rgba(255,190,40,.85))!important}
-body[class] #pad .tac:not(.md).on::after{background:linear-gradient(180deg,#ffc93a,#f29a00 60%,#d97f00)!important}
+body[class] #pad .tac:not(.md).on{filter:drop-shadow(0 0 4px rgba(255,190,40,1)) drop-shadow(0 0 8px rgba(255,190,40,.85))!important}body[class] #cpad .tac:not(.md).on{filter:drop-shadow(0 0 4px rgba(255,190,40,1)) drop-shadow(0 0 8px rgba(255,190,40,.85))!important}
+body[class] #pad .tac:not(.md).on::after{background:linear-gradient(180deg,#ffc93a,#f29a00 60%,#d97f00)!important}body[class] #cpad .tac:not(.md).on::after{background:linear-gradient(180deg,#ffc93a,#f29a00 60%,#d97f00)!important}
 body[class] #pad .tac.md.on,body[class] #pad .btn-shoot.armed,body[class] #pad .btn-keeper.on,body[class] #pad .mid .btn-kp.on{color:#2a1400!important;
+  background:linear-gradient(180deg,#ffc93a,#f29a00 60%,#d97f00)!important;box-shadow:0 0 0 2.5px #fff,0 0 10px 3px rgba(255,190,40,1),0 0 18px 6px rgba(255,190,40,.6)!important}body[class] #cpad .tac.md.on,body[class] #cpad .btn-shoot.armed,body[class] #cpad .btn-keeper.on,body[class] #cpad .mid .btn-kp.on{color:#2a1400!important;
   background:linear-gradient(180deg,#ffc93a,#f29a00 60%,#d97f00)!important;box-shadow:0 0 0 2.5px #fff,0 0 10px 3px rgba(255,190,40,1),0 0 18px 6px rgba(255,190,40,.6)!important}
-body[class] #pad .tac.md.on::before,body[class] #pad .btn-keeper.on::before{content:none!important}
+body[class] #pad .tac.md.on::before,body[class] #pad .btn-keeper.on::before{content:none!important}body[class] #cpad .tac.md.on::before,body[class] #cpad .btn-keeper.on::before{content:none!important}
 /* 十字を正方形に(→docs/14 §14.103): 3×3 のマスを同じ大きさに。三角はほぼ正三角形、中央の □ は白とグレーの二重の縁 */
 body[class] #pad .cross{grid-template-columns:repeat(3,24px)!important;grid-template-rows:repeat(3,24px)!important;gap:3px!important;
+  justify-content:center!important;align-content:start!important;padding:20px 0 0 0!important}body[class] #cpad .cross{grid-template-columns:repeat(3,24px)!important;grid-template-rows:repeat(3,24px)!important;gap:3px!important;
   justify-content:center!important;align-content:start!important;padding:20px 0 0 0!important}
-body[class] #pad .tac.up::before,body[class] #pad .tac.up::after{clip-path:polygon(50% 7%,100% 93%,0 93%)!important}
-body[class] #pad .tac.dn::before,body[class] #pad .tac.dn::after{clip-path:polygon(0 7%,100% 7%,50% 93%)!important}
-body[class] #pad .tac.lf::before,body[class] #pad .tac.lf::after{clip-path:polygon(7% 50%,93% 0,93% 100%)!important}
-body[class] #pad .tac.rt::before,body[class] #pad .tac.rt::after{clip-path:polygon(7% 0,93% 50%,7% 100%)!important}
-body[class] #pad .tac.up::after{inset:5px 5px 3px 5px!important} body[class] #pad .tac.dn::after{inset:3px 5px 5px 5px!important}
-body[class] #pad .tac.lf::after{inset:5px 3px 5px 5px!important} body[class] #pad .tac.rt::after{inset:5px 5px 5px 3px!important}
+body[class] #pad .tac.up::before,body[class] #pad .tac.up::after{clip-path:polygon(50% 7%,100% 93%,0 93%)!important}body[class] #cpad .tac.up::before,body[class] #cpad .tac.up::after{clip-path:polygon(50% 7%,100% 93%,0 93%)!important}
+body[class] #pad .tac.dn::before,body[class] #pad .tac.dn::after{clip-path:polygon(0 7%,100% 7%,50% 93%)!important}body[class] #cpad .tac.dn::before,body[class] #cpad .tac.dn::after{clip-path:polygon(0 7%,100% 7%,50% 93%)!important}
+body[class] #pad .tac.lf::before,body[class] #pad .tac.lf::after{clip-path:polygon(7% 50%,93% 0,93% 100%)!important}body[class] #cpad .tac.lf::before,body[class] #cpad .tac.lf::after{clip-path:polygon(7% 50%,93% 0,93% 100%)!important}
+body[class] #pad .tac.rt::before,body[class] #pad .tac.rt::after{clip-path:polygon(7% 0,93% 50%,7% 100%)!important}body[class] #cpad .tac.rt::before,body[class] #cpad .tac.rt::after{clip-path:polygon(7% 0,93% 50%,7% 100%)!important}
+body[class] #pad .tac.up::after{inset:5px 5px 3px 5px!important}body[class] #cpad .tac.up::after{inset:5px 5px 3px 5px!important} body[class] #pad .tac.dn::after{inset:3px 5px 5px 5px!important}body[class] #cpad .tac.dn::after{inset:3px 5px 5px 5px!important}
+body[class] #pad .tac.lf::after{inset:5px 3px 5px 5px!important}body[class] #cpad .tac.lf::after{inset:5px 3px 5px 5px!important} body[class] #pad .tac.rt::after{inset:5px 5px 5px 3px!important}body[class] #cpad .tac.rt::after{inset:5px 5px 5px 3px!important}
 body[class] #pad .tac.md{margin:3px!important;border-radius:0!important;background:linear-gradient(180deg,#a3141f,#7a0a12 60%,#5a060c)!important;
+  box-shadow:0 0 0 2px #fff,0 0 0 3px #9a9a9a,0 0 0 5px #fff,0 2px 5px 5px rgba(0,0,0,.25)!important}body[class] #cpad .tac.md{margin:3px!important;border-radius:0!important;background:linear-gradient(180deg,#a3141f,#7a0a12 60%,#5a060c)!important;
   box-shadow:0 0 0 2px #fff,0 0 0 3px #9a9a9a,0 0 0 5px #fff,0 2px 5px 5px rgba(0,0,0,.25)!important}
 body[class] #pad .tac.md.on{background:linear-gradient(180deg,#ffc93a,#f29a00 60%,#d97f00)!important;
+  box-shadow:0 0 0 2px #fff,0 0 0 3px #9a9a9a,0 0 0 5px #fff,0 0 12px 6px rgba(255,190,40,.95)!important}body[class] #cpad .tac.md.on{background:linear-gradient(180deg,#ffc93a,#f29a00 60%,#d97f00)!important;
   box-shadow:0 0 0 2px #fff,0 0 0 3px #9a9a9a,0 0 0 5px #fff,0 0 12px 6px rgba(255,190,40,.95)!important}
 /* 十字を大きく。KP の丸と同じく、上の帯に少しかかってよい */
-body[class] #pad .cross{grid-template-columns:repeat(3,28px)!important;grid-template-rows:repeat(3,28px)!important;padding-top:9px!important}
-body[class] #pad .tac.up::after{inset:6px 6px 3px 6px!important} body[class] #pad .tac.dn::after{inset:3px 6px 6px 6px!important}
-body[class] #pad .tac.lf::after{inset:6px 3px 6px 6px!important} body[class] #pad .tac.rt::after{inset:6px 6px 6px 3px!important}
+body[class] #pad .cross{grid-template-columns:repeat(3,28px)!important;grid-template-rows:repeat(3,28px)!important;padding-top:9px!important}body[class] #cpad .cross{grid-template-columns:repeat(3,28px)!important;grid-template-rows:repeat(3,28px)!important;padding-top:9px!important}
+body[class] #pad .tac.up::after{inset:6px 6px 3px 6px!important}body[class] #cpad .tac.up::after{inset:6px 6px 3px 6px!important} body[class] #pad .tac.dn::after{inset:3px 6px 6px 6px!important}body[class] #cpad .tac.dn::after{inset:3px 6px 6px 6px!important}
+body[class] #pad .tac.lf::after{inset:6px 3px 6px 6px!important}body[class] #cpad .tac.lf::after{inset:6px 3px 6px 6px!important} body[class] #pad .tac.rt::after{inset:6px 6px 6px 3px!important}body[class] #cpad .tac.rt::after{inset:6px 6px 6px 3px!important}
 /* 三角は点いたら赤(→docs/14 §14.103) */
-body[class] #pad .tac:not(.md).on::after{background:linear-gradient(180deg,#ff6a7e,#e8202e 55%,#a50e25)!important}
-body[class] #pad .tac:not(.md).on{filter:drop-shadow(0 0 4px rgba(240,42,72,1)) drop-shadow(0 0 8px rgba(240,42,72,.8))!important}
+body[class] #pad .tac:not(.md).on::after{background:linear-gradient(180deg,#ff6a7e,#e8202e 55%,#a50e25)!important}body[class] #cpad .tac:not(.md).on::after{background:linear-gradient(180deg,#ff6a7e,#e8202e 55%,#a50e25)!important}
+body[class] #pad .tac:not(.md).on{filter:drop-shadow(0 0 4px rgba(240,42,72,1)) drop-shadow(0 0 8px rgba(240,42,72,.8))!important}body[class] #cpad .tac:not(.md).on{filter:drop-shadow(0 0 4px rgba(240,42,72,1)) drop-shadow(0 0 8px rgba(240,42,72,.8))!important}
 /* 左右から突き出したパネル(→docs/14 §14.104): 下の端も丸め、赤い線が曲がって画面の横の端へ抜ける。画面の下端からは少し浮かせる */
 body[class] #pad .cross,body[class] #pad .act{bottom:calc(env(safe-area-inset-bottom) + 6px)!important;height:92px!important;
   border-bottom:3px solid #c8102e!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.38),inset 0 1px 0 #fff,inset 0 -2px 0 #111,inset 0 -3.5px 0 #e9c76b!important}body[class] #cpad .cross,body[class] #cpad .act{bottom:calc(env(safe-area-inset-bottom) + 6px)!important;height:92px!important;
+  border-bottom:3px solid #c8102e!important;
   box-shadow:0 3px 12px rgba(0,0,0,.38),inset 0 1px 0 #fff,inset 0 -2px 0 #111,inset 0 -3.5px 0 #e9c76b!important}
-body[class] #pad .cross{border-radius:0 26px 26px 0!important;padding-top:5px!important;grid-template-columns:repeat(3,26px)!important;grid-template-rows:repeat(3,26px)!important}
-body[class] #pad .act{border-radius:26px 0 0 26px!important;padding-bottom:9px!important}
-body[class] #pad .mid{bottom:calc(env(safe-area-inset-bottom) + 58px)!important}
+body[class] #pad .cross{border-radius:0 26px 26px 0!important;padding-top:5px!important;grid-template-columns:repeat(3,26px)!important;grid-template-rows:repeat(3,26px)!important}body[class] #cpad .cross{border-radius:0 26px 26px 0!important;padding-top:5px!important;grid-template-columns:repeat(3,26px)!important;grid-template-rows:repeat(3,26px)!important}
+body[class] #pad .act{border-radius:26px 0 0 26px!important;padding-bottom:9px!important}body[class] #cpad .act{border-radius:26px 0 0 26px!important;padding-bottom:9px!important}
+body[class] #pad .mid{bottom:calc(env(safe-area-inset-bottom) + 58px)!important}body[class] #cpad .mid{bottom:calc(env(safe-area-inset-bottom) + 58px)!important}
 /* パネルを上に広げる(→docs/14 §14.104): 十字は帯の下に収め、下の ▽ もパネルの中に。KP は ACTION の帯にかからない高さ */
-body[class] #pad .cross,body[class] #pad .act{height:108px!important}
-body[class] #pad .cross{padding-top:17px!important}
-body[class] #pad .mid{bottom:calc(env(safe-area-inset-bottom) + 55px)!important}
+body[class] #pad .cross,body[class] #pad .act{height:108px!important}body[class] #cpad .cross,body[class] #cpad .act{height:108px!important}
+body[class] #pad .cross{padding-top:17px!important}body[class] #cpad .cross{padding-top:17px!important}
+body[class] #pad .mid{bottom:calc(env(safe-area-inset-bottom) + 55px)!important}body[class] #cpad .mid{bottom:calc(env(safe-area-inset-bottom) + 55px)!important}
 /* 話題のタグ(白。→docs/23 §23.11): バフ(金)・デバフ(紫)と別の第3の色 */
 #club .tg.fm{background:linear-gradient(180deg,#fff,#eeeae3);color:#1a1a1a;box-shadow:inset 0 0 0 1px #bdb6aa}
 .ptags .t.fm{color:#b8860b;background:#fff;box-shadow:inset 0 0 0 1px #bdb6aa}
@@ -4066,12 +4113,12 @@ body.th-wr #scene.sc-title .touch{animation:fadeIn .4s 1.3s both,blink 1.1s 1.7s
 @keyframes hnStick{0%{opacity:0;transform:rotate(var(--r)) translateY(-12px) scale(1.3)}60%{opacity:1;transform:rotate(var(--r)) scale(.96)}100%{transform:rotate(var(--r)) scale(1)}}
 @keyframes hnPeel{0%{transform:rotate(var(--r))}35%{transform:rotate(calc(var(--r) + 12deg)) translate(4px,-6px) scale(1.02)}100%{opacity:0;transform:rotate(calc(var(--r) + 38deg)) translate(26px,140px) scale(.9)}}
 /* ハーフタイムの下半分は戦術ボード: 余白も暗くし、操作の台は左右の画面外へ(→docs/14 §14.229) */
-#pad .cross,#pad .mid,#pad .act{transition:transform .38s cubic-bezier(.5,0,.2,1),opacity .3s}
-body.ht-board #pad .cross{transform:translateX(-115%);opacity:0;pointer-events:none}
-body.ht-board #pad .act{transform:translateX(115%);opacity:0;pointer-events:none}
-body.ht-board #pad .mid{opacity:0;pointer-events:none}
-body.ht-board #deck,body.ht-board #pad{background:linear-gradient(rgba(16,20,27,.42),rgba(16,20,27,.42)),repeating-linear-gradient(120deg,rgba(0,0,0,.03) 0 1px,transparent 1px 22px),linear-gradient(180deg,#e9e5de,#dcd7ce)!important;box-shadow:none!important}
-body.ht-board #pad{border-top-color:rgba(16,20,27,.35)!important}
+#pad .cross,#pad .mid,#pad .act{transition:transform .38s cubic-bezier(.5,0,.2,1),opacity .3s}#cpad .cross,#cpad .mid,#cpad .act{transition:transform .38s cubic-bezier(.5,0,.2,1),opacity .3s}
+body.ht-board #pad .cross{transform:translateX(-115%);opacity:0;pointer-events:none}body.ht-board #cpad .cross{transform:translateX(-115%);opacity:0;pointer-events:none}
+body.ht-board #pad .act{transform:translateX(115%);opacity:0;pointer-events:none}body.ht-board #cpad .act{transform:translateX(115%);opacity:0;pointer-events:none}
+body.ht-board #pad .mid{opacity:0;pointer-events:none}body.ht-board #cpad .mid{opacity:0;pointer-events:none}
+body.ht-board #deck,body.ht-board #pad{background:linear-gradient(rgba(16,20,27,.42),rgba(16,20,27,.42)),repeating-linear-gradient(120deg,rgba(0,0,0,.03) 0 1px,transparent 1px 22px),linear-gradient(180deg,#e9e5de,#dcd7ce)!important;box-shadow:none!important}body.ht-board #cpad{background:linear-gradient(rgba(16,20,27,.42),rgba(16,20,27,.42)),repeating-linear-gradient(120deg,rgba(0,0,0,.03) 0 1px,transparent 1px 22px),linear-gradient(180deg,#e9e5de,#dcd7ce)!important;box-shadow:none!important}
+body.ht-board #pad{border-top-color:rgba(16,20,27,.35)!important}body.ht-board #cpad{border-top-color:rgba(16,20,27,.35)!important}
 body.ht-board #bench{filter:brightness(.62) saturate(.75);transition:filter .3s}
 /* オールタイムレジェンド: 金のパックが、少しして黒い金に染まる(→docs/14 §14.231) */
 .om-A .pk-top{background:linear-gradient(180deg,rgba(255,230,160,.22),transparent 40%,rgba(0,0,0,.3)),
@@ -4262,7 +4309,7 @@ body.th-bk #scene .res-word,body.th-bk #scene .vs-mark,body.th-bk #scene .rn b{f
 
 /* ---- 試合の HUD と操作の台 ---- */
 body.th-bk #hudScore,body.th-bk #hudClock{font-family:var(--f-disp);font-style:italic;font-weight:800}
-body.th-bk #pad .tac{font-family:var(--f-jp)}
+body.th-bk #pad .tac{font-family:var(--f-jp)}body.th-bk #cpad .tac{font-family:var(--f-jp)}
 body.th-bk .btn-shoot,body.th-bk .btn-keeper{font-family:var(--f-disp);font-style:italic;font-weight:800;letter-spacing:.16em;font-size:16px}
 
 /* ---- 試合: HUD・実況の帯・盤面の外(→docs/14 §14.18) ---- */
@@ -4368,17 +4415,22 @@ body.th-bk #ovBody{color:var(--n-ink2)} body.th-bk #ovBody b,body.th-bk #ovBody 
 /* ---- 試合の操作台: 暗いガラスの平行四辺形に細い縁。点いているものは赤く光る ---- */
 body.th-bk #pad{background:
     repeating-linear-gradient(120deg,rgba(255,255,255,.02) 0 1px,transparent 1px 22px),
+    linear-gradient(180deg,#0d1020,#05060b);border-top:1px solid rgba(255,42,80,.6);box-shadow:0 -1px 0 rgba(255,42,80,.25),0 -10px 24px rgba(0,0,0,.45)}body.th-bk #cpad{background:
+    repeating-linear-gradient(120deg,rgba(255,255,255,.02) 0 1px,transparent 1px 22px),
     linear-gradient(180deg,#0d1020,#05060b);border-top:1px solid rgba(255,42,80,.6);box-shadow:0 -1px 0 rgba(255,42,80,.25),0 -10px 24px rgba(0,0,0,.45)}
 body.th-bk #pad .tac{color:var(--n-ink);background:linear-gradient(180deg,rgba(40,46,70,.9),rgba(18,21,34,.95));border:0;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.12);font-weight:800}body.th-bk #cpad .tac{color:var(--n-ink);background:linear-gradient(180deg,rgba(40,46,70,.9),rgba(18,21,34,.95));border:0;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.12);font-weight:800}
-body.th-bk #pad .tac small{color:var(--n-mute)}
-body.th-bk #pad .tac:active{background:linear-gradient(180deg,rgba(60,66,96,.95),rgba(26,30,46,.95))}
-body.th-bk #pad .tac.md{background:radial-gradient(circle at 50% 40%,rgba(255,42,80,.35),rgba(60,10,22,.95) 70%);box-shadow:inset 0 0 0 1px rgba(255,90,124,.45)}
+body.th-bk #pad .tac small{color:var(--n-mute)}body.th-bk #cpad .tac small{color:var(--n-mute)}
+body.th-bk #pad .tac:active{background:linear-gradient(180deg,rgba(60,66,96,.95),rgba(26,30,46,.95))}body.th-bk #cpad .tac:active{background:linear-gradient(180deg,rgba(60,66,96,.95),rgba(26,30,46,.95))}
+body.th-bk #pad .tac.md{background:radial-gradient(circle at 50% 40%,rgba(255,42,80,.35),rgba(60,10,22,.95) 70%);box-shadow:inset 0 0 0 1px rgba(255,90,124,.45)}body.th-bk #cpad .tac.md{background:radial-gradient(circle at 50% 40%,rgba(255,42,80,.35),rgba(60,10,22,.95) 70%);box-shadow:inset 0 0 0 1px rgba(255,90,124,.45)}
 body.th-bk #pad .tac.on,body.th-bk #pad .tac.md.on{color:#fff;background:linear-gradient(180deg,var(--n-red2),var(--n-red) 45%,var(--n-red3));
+  box-shadow:inset 0 0 0 1px rgba(255,200,210,.7),inset 0 0 14px rgba(255,255,255,.25);text-shadow:0 0 8px rgba(255,255,255,.5)}body.th-bk #cpad .tac.on,body.th-bk #cpad .tac.md.on{color:#fff;background:linear-gradient(180deg,var(--n-red2),var(--n-red) 45%,var(--n-red3));
   box-shadow:inset 0 0 0 1px rgba(255,200,210,.7),inset 0 0 14px rgba(255,255,255,.25);text-shadow:0 0 8px rgba(255,255,255,.5)}
 body.th-bk #pad .btn-kp{background:linear-gradient(180deg,rgba(60,48,16,.9),rgba(24,19,6,.95));border:0;color:var(--n-gold);
+  box-shadow:inset 0 0 0 1px rgba(255,209,102,.55);font-family:var(--f-num);font-style:italic;font-weight:800;letter-spacing:.12em}body.th-bk #cpad .btn-kp{background:linear-gradient(180deg,rgba(60,48,16,.9),rgba(24,19,6,.95));border:0;color:var(--n-gold);
   box-shadow:inset 0 0 0 1px rgba(255,209,102,.55);font-family:var(--f-num);font-style:italic;font-weight:800;letter-spacing:.12em}
-body.th-bk #pad .btn-kp:disabled{opacity:.4}
+body.th-bk #pad .btn-kp:disabled{opacity:.4}body.th-bk #cpad .btn-kp:disabled{opacity:.4}
 body.th-bk .btn-shoot{background:linear-gradient(180deg,var(--n-red2),var(--n-red) 45%,var(--n-red3));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,160,180,.5),0 0 18px rgba(255,42,80,.35)}
 body.th-bk .btn-keeper{background:linear-gradient(180deg,#5fb4ff,#2a76e6 45%,#123f94);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(150,200,255,.5),0 0 18px rgba(69,160,255,.3)}
 body.th-bk .btn-keeper.on,body.th-bk .btn-shoot.armed{background:linear-gradient(180deg,#ffe7a0,var(--n-gold) 45%,#b8861c);color:#1a1200;
@@ -4694,17 +4746,19 @@ body.th-wl #deck{background:repeating-linear-gradient(120deg,rgba(0,0,0,.03) 0 1
 body.th-wl #bench{background:#f4f2ee;border-left:1px solid var(--w-line2)}
 body.th-wl #bench .lbl{font-family:var(--f-num);font-weight:700;letter-spacing:.2em}
 /* 操作の台: 白い平行四辺形に細い罫。点いているものは赤。中央(プレス)は黒のひし形 */
-body.th-wl #pad{background:linear-gradient(180deg,#fff,#efebe5);border-top:3px solid var(--w-red);box-shadow:0 -2px 0 var(--w-black)}
+body.th-wl #pad{background:linear-gradient(180deg,#fff,#efebe5);border-top:3px solid var(--w-red);box-shadow:0 -2px 0 var(--w-black)}body.th-wl #cpad{background:linear-gradient(180deg,#fff,#efebe5);border-top:3px solid var(--w-red);box-shadow:0 -2px 0 var(--w-black)}
 body.th-wl #pad .tac{color:var(--w-ink);background:linear-gradient(180deg,#fff,#eeebe6);border:0;border-radius:0;
+  box-shadow:inset 0 0 0 1px var(--w-line2),inset 0 -2px 0 rgba(0,0,0,.07);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);font-family:var(--f-jp);font-weight:800}body.th-wl #cpad .tac{color:var(--w-ink);background:linear-gradient(180deg,#fff,#eeebe6);border:0;border-radius:0;
   box-shadow:inset 0 0 0 1px var(--w-line2),inset 0 -2px 0 rgba(0,0,0,.07);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);font-family:var(--f-jp);font-weight:800}
-body.th-wl #pad .tac small{color:var(--w-mute)}
-body.th-wl #pad .tac:active{background:#f6e3e6;transform:translateY(1px)}
-body.th-wl #pad .tac.md{color:#fff;background:linear-gradient(180deg,#2b2d35,var(--w-black));box-shadow:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-body.th-wl #pad .tac.on,body.th-wl #pad .tac.md.on{color:#fff;background:linear-gradient(180deg,var(--w-red2),var(--w-red) 50%,var(--w-red3));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-body.th-wl #pad .tac.on small{color:rgba(255,255,255,.85)}
+body.th-wl #pad .tac small{color:var(--w-mute)}body.th-wl #cpad .tac small{color:var(--w-mute)}
+body.th-wl #pad .tac:active{background:#f6e3e6;transform:translateY(1px)}body.th-wl #cpad .tac:active{background:#f6e3e6;transform:translateY(1px)}
+body.th-wl #pad .tac.md{color:#fff;background:linear-gradient(180deg,#2b2d35,var(--w-black));box-shadow:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}body.th-wl #cpad .tac.md{color:#fff;background:linear-gradient(180deg,#2b2d35,var(--w-black));box-shadow:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+body.th-wl #pad .tac.on,body.th-wl #pad .tac.md.on{color:#fff;background:linear-gradient(180deg,var(--w-red2),var(--w-red) 50%,var(--w-red3));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}body.th-wl #cpad .tac.on,body.th-wl #cpad .tac.md.on{color:#fff;background:linear-gradient(180deg,var(--w-red2),var(--w-red) 50%,var(--w-red3));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+body.th-wl #pad .tac.on small{color:rgba(255,255,255,.85)}body.th-wl #cpad .tac.on small{color:rgba(255,255,255,.85)}
 body.th-wl #pad .btn-kp{border:0;border-radius:0;color:var(--w-gold2);background:linear-gradient(180deg,#2b2d35,var(--w-black));
+  clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);font-family:var(--f-num);font-style:italic;font-weight:800;letter-spacing:.12em}body.th-wl #cpad .btn-kp{border:0;border-radius:0;color:var(--w-gold2);background:linear-gradient(180deg,#2b2d35,var(--w-black));
   clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);font-family:var(--f-num);font-style:italic;font-weight:800;letter-spacing:.12em}
-body.th-wl #pad .btn-kp:disabled{opacity:.45}
+body.th-wl #pad .btn-kp:disabled{opacity:.45}body.th-wl #cpad .btn-kp:disabled{opacity:.45}
 body.th-wl .btn-shoot,body.th-wl .btn-keeper{font-family:var(--f-num);font-style:italic;font-weight:800;letter-spacing:.16em;font-size:15px}
 body.th-wl .btn-keeper{background:radial-gradient(circle at 50% 30%,#5a5d68,#22242b 60%,#0b0c10)}
 body.th-wl #subInfo{font-family:var(--f-num);font-weight:700;letter-spacing:.1em}
@@ -5299,10 +5353,11 @@ body.th-wl #btnSpeed{border-radius:0!important;font-family:var(--f-num);font-sty
 body.th-wl #board,body.th-wl #bench{border-radius:0!important}
 body.th-wl #deck .cd{border-radius:0!important}
 /* 操作の台: 角の丸みをやめ、画面の内側の上の角を斜めに切る */
-body.th-wl #pad .cross{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
-body.th-wl #pad .act{border-radius:0!important;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)}
+body.th-wl #pad .cross{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}body.th-wl #cpad .cross{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+body.th-wl #pad .act{border-radius:0!important;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)}body.th-wl #cpad .act{border-radius:0!important;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%,0 18px)}
 /* 十字の矢印: 黄色をやめて金(差し色) */
 body.th-wl #pad .tac.up::after,body.th-wl #pad .tac.dn::after,body.th-wl #pad .tac.lf::after,body.th-wl #pad .tac.rt::after{
+  background:linear-gradient(180deg,#f7e1a0,var(--w-gold2) 30%,var(--w-gold) 70%,#8a6414)!important}body.th-wl #cpad .tac.up::after,body.th-wl #cpad .tac.dn::after,body.th-wl #cpad .tac.lf::after,body.th-wl #cpad .tac.rt::after{
   background:linear-gradient(180deg,#f7e1a0,var(--w-gold2) 30%,var(--w-gold) 70%,#8a6414)!important}
 /* 場面(→docs/45 §45.9 段階4): カードの排出は紺をやめて黒地に赤と金の細い斜めの帯・薄い網点。結果(勝ち = 赤・負け = 黒・分け = 紙)と対戦カード(紙)は決まりに沿っているので残す */
 body.th-wl .sc-card{background:
@@ -5965,6 +6020,8 @@ body.th-wl #club .sq-links.fx:not(.cm-links) .l3.hi{stroke-width:5;opacity:1}
 /* 試合の台: 地を半透明にして、下の段の札が透けて見えるように(ボタンはそのまま) */
 body.th-wl #pad .cross,body.th-wl #pad .act{background:
     radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.3px) 0 0/6px 6px,
+    linear-gradient(180deg,rgba(250,248,244,.66),rgba(236,231,223,.74))!important}body.th-wl #cpad .cross,body.th-wl #cpad .act{background:
+    radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.3px) 0 0/6px 6px,
     linear-gradient(180deg,rgba(250,248,244,.66),rgba(236,231,223,.74))!important}
 /* CARDS の絞り込みの帯は、流しても上に残す */
 body.th-wl #club .cl-main .cfrow{position:sticky;top:0;z-index:4;margin:0 -12px;padding:6px 12px;background:#fff;box-shadow:0 6px 8px -8px rgba(0,0,0,.25)}
@@ -6018,6 +6075,276 @@ body.th-wl #club .tab-squad .sq-2col .sq-side{contain:none!important;min-height:
 body.th-wl #club .tab-squad .sq-2col .sq-pitch{align-self:stretch!important;min-height:0}
 body.th-wl #club .tab-squad .sq-2col .sq-side .sq-bench .sqc{margin-bottom:8px!important}
 body.th-wl #club .tab-squad .sq-2col .sq-side .sq-bench,body.th-wl #club .tab-squad .sq-2col .sq-side .sq-roles{flex:0 0 auto!important;justify-content:flex-start!important}
+
+/* ==== SQUAD の筐体(→docs/61): 上にディスプレイ(試合の HUD・映像・帯・字幕と同じ高さ)、下に盤面と試合と同じ操作の台 ==== */
+#club .cl-main.cabm{position:absolute;inset:0;display:flex!important;flex-direction:column;gap:0!important;padding:0!important;margin:0!important;max-width:none;overflow:hidden!important;
+  background:repeating-linear-gradient(120deg,rgba(0,0,0,.03) 0 1px,transparent 1px 22px),linear-gradient(180deg,#e9e5de,#dcd7ce)!important}   /* 盤の外は試合の #deck と同じ天板 */
+#club .cabm .cab-disp{flex:0 0 auto;display:flex;flex-direction:column;position:relative;z-index:2}
+#club .cabm .cab-hud{flex:0 0 46px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:0 6px 0 10px;background:#fff;border-bottom:3px solid var(--w-red);box-shadow:0 2px 0 var(--w-black)}
+#club .cabm .cab-hud svg{flex:0 0 auto;width:22px;height:26px}
+/* 映像の場所: 暗い画面に走査線。左にレーダーと OVR、右に選ぶもの */
+#club .cabm .cab-view{position:relative;flex:1 1 auto;min-height:0;box-sizing:border-box;display:grid;grid-template-columns:44% minmax(0,1fr);gap:8px;padding:10px 12px 10px 8px;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 30% 0%,#2a3040,#12151d 70%);color:#e9ecf2;overflow:hidden}
+
+#club .cabm .cab-l{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#club .cabm .cab-rd{flex:1 1 auto;min-height:0;width:100%;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center}
+#club .cabm .cab-radar{height:100%;width:auto;max-width:100%;max-height:100%}
+#club .cabm .cab-radar .rd-lb text{fill:#cfd5df}
+#club .cabm .cab-radar .rd-lb.gd text{fill:#f0cf75}
+#club .cabm .cab-ovr{flex:0 0 auto;display:flex;align-items:baseline;gap:6px;font-family:var(--f-num)}
+#club .cabm .cab-ovr small{font-size:9px;font-weight:800;letter-spacing:.22em;color:rgba(255,255,255,.55)}
+#club .cabm .cab-ovr b{font-size:24px;font-style:italic;font-weight:900;color:#fff;line-height:1}
+#club .cabm .cab-r{min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px;justify-content:center}
+#club .cabm .cab-h{font-family:var(--f-num);font-size:10px;font-weight:900;letter-spacing:.22em;color:#ff8b9b}
+#club .cabm .cab-r button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+#club .cabm .cab-row{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:5px 10px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:0}
+#club .cabm .cab-row small{font-family:var(--f-num);font-size:9px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.55)}
+#club .cabm .cab-row b{font-size:13px;font-weight:800;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#club .cabm .cab-row b.big{font-family:var(--f-num);font-size:20px;font-style:italic;line-height:1.05}
+#club .cabm .cab-row span{font-size:10px;font-weight:700;color:rgba(255,255,255,.75)}
+#club .cabm .cab-row:active{background:rgba(240,42,72,.28)}
+/* FORMATION: ◀ 4-4-2 ▶ と布陣の図 */
+#club .cabm .cab-fsel{display:flex;align-items:center;justify-content:space-between}
+#club .cabm .cab-fsel .ar{width:36px;height:34px;padding:0;border:0;background:none;font-size:20px;color:#f02a48}
+#club .cabm .cab-fsel .ar:active{color:#ffe36a}
+#club .cabm .cab-fsel .nm{flex:1;padding:0;border:0;background:none}
+#club .cabm .cab-fsel .nm b{font-family:var(--f-num);font-size:26px;font-style:italic;font-weight:900;color:#fff}
+#club .cabm .cab-fsel .nm.now b{color:#ffe36a}
+#club .cabm .cab-fmini{position:relative;flex:1 1 0;min-height:0;width:auto;aspect-ratio:.72;align-self:center;padding:0;cursor:pointer;border:1px solid rgba(255,255,255,.45);
+  background:linear-gradient(180deg,rgba(255,255,255,.35) 0 1px,transparent 1px) 0 50%/100% 1px no-repeat,repeating-linear-gradient(0deg,#22713a 0 12.5%,#1f6935 12.5% 25%)}
+#club .cabm .cab-fmini>i{position:absolute;width:9px;height:9px;background:#fff;transform:translate(-50%,-50%);box-shadow:0 1px 2px rgba(0,0,0,.45)}
+/* KP: いま ▶ 選んだ選手 */
+#club .cabm .cab-kpcmp{display:flex;align-items:stretch;gap:4px}
+#club .cabm .cab-kpcmp .ar{align-self:center;font-style:normal;font-size:16px;color:#f02a48}
+#club .cabm .cab-kpc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+#club .cabm .cab-kpc small{font-size:9px;font-weight:800;letter-spacing:.1em;color:rgba(255,255,255,.55)}
+#club .cabm .cab-kpc b{max-width:100%;font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#club .cabm .cab-kpc span{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.8)}
+#club .cabm .cab-kpc.new{border-color:#ffe36a;background:rgba(240,42,72,.25)}
+#club .cabm .cab-kpc.wait{border-style:dashed;animation:cabBlink 1.1s ease-in-out infinite}
+@keyframes cabBlink{50%{border-color:#ffe36a}}
+/* SET PLAY: 行ごとに ◀ 選手 ▶ */
+#club .cabm .cab-set{display:flex;flex-direction:column;gap:4px}
+#club .cabm .cab-sr{display:grid;grid-template-columns:34px 22px minmax(0,1fr) 22px;align-items:center;height:30px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+#club .cabm .cab-sr.cur{outline:2px solid #ffe36a;outline-offset:0;background:rgba(240,42,72,.28)}
+#club .cabm .cab-sr button{height:100%;padding:0;border:0;background:none}
+#club .cabm .cab-sr .lb{font-family:var(--f-num);font-size:10px;font-weight:900;letter-spacing:.1em;color:rgba(255,255,255,.6)}
+#club .cabm .cab-sr .ar{font-size:11px;color:#f02a48;visibility:hidden}
+#club .cabm .cab-sr.cur .ar{visibility:visible}
+#club .cabm .cab-sr .nm{display:flex;align-items:center;gap:5px;min-width:0;font-size:12px;font-weight:800;text-align:left}
+#club .cabm .cab-sr .nm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#club .cabm .cab-sr.chg .nm span{color:#ffe36a}
+#club .cabm .cab-sr .mk{flex:0 0 auto;font-style:normal;font-family:var(--f-num);font-size:9px;font-weight:900;padding:0 4px;color:#111;background:#c99a2a}
+/* AUTO: 入る人・出る人 */
+#club .cabm .cab-auto{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:800;min-height:0;overflow:hidden}
+#club .cabm .cab-auto p{margin:0;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden}
+#club .cabm .cab-auto i{font-style:normal;font-family:var(--f-num);font-size:8.5px;font-weight:900;letter-spacing:.08em;padding:0 4px;color:#fff;background:#3a3f4c}
+#club .cabm .cab-auto i.in{background:#1f8a4c} #club .cabm .cab-auto i.out{background:var(--w-red);margin-left:4px}
+#club .cabm .cab-auto .same{font-size:28px;color:#7ee2a0;justify-content:center}
+#club .cabm .cab-go{align-self:flex-end;padding:4px 18px;border:0;font-family:var(--f-num);font-style:italic;font-weight:900;letter-spacing:.12em;color:#fff;background:linear-gradient(180deg,#f02a48,#a50e25)}
+/* TAGS: 一覧をディスプレイの中で流す(十字の上下でも) */
+#club .cabm .cab-r.m-tags{justify-content:flex-start}
+#club .cabm .cab-tags{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+#club .cabm .cab-tags h4{margin:6px 0 2px;font-family:var(--f-num);font-style:italic;font-size:9px;font-weight:900;letter-spacing:.14em;color:rgba(255,255,255,.5)}
+#club .cabm .cab-tags .tgm-row{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+#club .cabm .cab-tags .tgm-row p{margin:0;font-size:10.5px;line-height:1.4;color:#e9ecf2}
+#club .cabm .cab-tags .tgm-row small{font-size:9.5px;color:rgba(255,255,255,.55)}
+#club .cabm .cab-tags .none{margin:20px 0;text-align:center;color:rgba(255,255,255,.4)}
+/* FORMATION の見込み: 入る人・出る人 */
+#club .cabm .cab-r.m-form .cab-fmini{flex:0 0 auto!important;height:100%;width:auto!important}
+/* 盤面: 試合と同じ大きさ(cabFit)。控えは右の芝 */
+#club .cabm .cab-deck{position:relative;flex:1 1 auto;min-height:0}
+#club .cabm .cab-deck .sq-3col.sq-2col{display:flex!important;align-items:flex-start!important;justify-content:flex-start!important;height:100%;margin:0!important;padding:0!important;grid-template-columns:none!important}
+#club .cabm .cab-deck .sq-pitch{flex:0 0 auto;max-width:none!important;max-height:none!important;margin-top:0!important}
+body.th-wl #club .cabm .cab-deck .sq-2col .sq-side{flex:0 0 auto!important;min-height:0!important;overflow:visible!important;padding:6px 0!important}
+#club .cabm .cab-deck .sq-bench{width:100%!important;height:100%;padding-left:0!important;padding-right:0!important;box-sizing:border-box}
+body.th-wl #club .cabm .sq-2col .sq-side .sq-bench::before{left:3px!important;right:3px!important}
+body.th-wl #club .cabm .sq-2col .sq-side .sq-bench .sqc{margin-left:7px!important}
+#club .cabm .sq-pitch .cab-gh{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);border:2px dashed rgba(255,227,106,.85);border-radius:50%;background:rgba(255,227,106,.12);pointer-events:none;z-index:1}
+#club .cabm .sq-pitch.kpmode,#club .cabm .sq-pitch.setmode{outline:3px solid #ffe36a;outline-offset:-3px}
+#club .cabm .sq-pitch .sqc.dim{filter:grayscale(.8) brightness(.7)}
+#club .cabm .sq-pitch .sqc.cand{box-shadow:0 0 0 3px #ffe36a,0 0 14px rgba(255,227,106,.9)!important;z-index:5}
+#club .cabm .sq-pitch .sqc.aout{opacity:.45}
+#club .cabm .sq-bench .sqc.ain{box-shadow:0 0 0 3px #7ee2a0!important}
+/* 操作の台は、試合の #pad の決まりがそのまま当たる(build.py が #cpad に写す) */
+#club .cabm #cpad .btn{min-height:0}
+/* 筐体のディスプレイ(→docs/61 §61.3): HOME と同じヘッダ・小さなタブ・映像の場所。高さの合計は試合の HUD + 映像 + 帯 + 字幕と同じ */
+#club .cabm .cab-disp{height:calc(131px + clamp(150px,28dvh,260px));background:#12151d}
+@media (max-height:700px){ #club .cabm .cab-disp{height:calc(131px + clamp(130px,25dvh,200px))} }
+body.th-wl #club .cabm .cab-disp>.chd{flex:0 0 auto;margin:0!important;padding:8px 12px 7px!important;background:#fff;border-bottom:0}
+body.th-wl #club .cabm .cab-menu{position:static;flex:0 0 auto;margin:0!important;padding:0 4px;border-top:3px solid var(--w-red)}
+body.th-wl #club .cabm .cab-menu button{position:relative;flex:1 1 0;min-width:0;height:32px;padding:0 2px;font-size:10.5px;letter-spacing:.04em}
+body.th-wl #club .cabm .cab-menu button.cur{color:#ffe36a}
+body.th-wl #club .cabm .cab-menu button.cur::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;background:#ffe36a}
+/* 左: レーダーの真下に OVR を重ねる */
+#club .cabm .cab-l{position:relative;padding:0;border:0;background:none;color:inherit}
+#club .cabm .cab-l .cab-rd{flex:0 0 auto;height:auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+#club .cabm .cab-l .cab-ovr{position:relative;margin-top:0;padding:2px 12px 3px 10px;align-items:baseline;background:linear-gradient(90deg,#0b0b0d,#2a2b31);border-left:3px solid var(--w-red);
+  clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+#club .cabm .cab-l .cab-ovr b{font-size:22px}
+/* 右: チームシート(札。左上に斜めのラベル) */
+#club .cabm .cab-r.m-home{gap:7px}
+#club .cabm .cab-pl{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:15px 10px 6px;text-align:left;border:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#club .cabm .cab-pl:active{background:rgba(240,42,72,.28)}
+#club .cabm .cab-pl .plt{position:absolute;left:0;top:0;padding:1px 12px 1px 7px;font-style:italic;font-family:var(--f-num);font-size:8.5px;font-weight:900;letter-spacing:.14em;color:#fff;
+  background:var(--w-red);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+#club .cabm .cab-pl b{max-width:100%;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#club .cabm .pl-form b{font-family:var(--f-num);font-style:italic;font-size:22px;line-height:1.05}
+#club .cabm .pl-kp .plt{color:#2a1d00;background:linear-gradient(180deg,#fff3c4,#e9c76b 55%,#b8892c)}
+#club .cabm .pl-kp span{font-size:10px;font-weight:800;color:#e9c76b}
+#club .cabm .pl-set{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;row-gap:2px;width:100%}
+#club .cabm .pl-set span{display:flex;align-items:baseline;gap:5px;min-width:0}
+#club .cabm .pl-set small{flex:0 0 auto;font-family:var(--f-num);font-size:8.5px;font-weight:900;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+#club .cabm .pl-set em{min-width:0;font-style:normal;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#club .cabm .cab-l .cab-radar{width:100%;height:auto;max-height:calc(clamp(150px,28dvh,260px) - 16px)}
+@media (max-height:700px){ #club .cabm .cab-l .cab-radar{max-height:calc(clamp(130px,25dvh,200px) - 16px)} }
+/* レーダーの光(金の軸)が上で切れないように */
+#club .cabm .cab-radar{overflow:visible}
+#club .cabm .cab-view{padding-top:14px}
+/* FORMATION: 図の左右の中段に赤い三角、名前は図の下。選手の場所は ○ */
+#club .cabm .cab-r.m-form{align-items:stretch;gap:4px}
+#club .cabm .cab-fbox{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;gap:4px}
+#club .cabm .cab-fbox .cab-fmini{flex:0 1 auto;height:100%;max-height:100%}
+#club .cabm .cab-fbox .ar{flex:0 0 22px;height:40px;padding:0;border:0;background:#f02a48;clip-path:polygon(100% 0,100% 100%,0 50%)}
+#club .cabm .cab-fbox .ar.r{clip-path:polygon(0 0,100% 50%,0 100%)}
+#club .cabm .cab-fbox .ar:active{background:#ffe36a}
+#club .cabm .cab-fmini>i{width:10px;height:10px;border-radius:50%}
+#club .cabm .cab-r .cab-fname{flex:0 0 auto;align-self:center;padding:0 10px;border:0;background:none;font-family:var(--f-num);font-style:italic;font-weight:900;font-size:17px;letter-spacing:.04em;color:#fff;line-height:1.2}
+#club .cabm .cab-r .cab-fname.now{color:#ffe36a}
+/* OVR の見込み */
+#club .cabm .cab-ovr .dv{margin-left:4px;font-style:normal;font-family:var(--f-num);font-size:11px;font-weight:900}
+#club .cabm .cab-ovr .dv.u{color:#ff3552}
+#club .cabm .cab-ovr .dv.d{color:#9aa0aa}
+/* KEY PLAYER: 選手名の横にキープレー(スタイルとランク) */
+#club .cabm .cab-pl.pl-kp{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:0}
+#club .cabm .cab-pl.pl-kp b{flex:0 1 auto;min-width:0}
+#club .cabm .cab-pl.pl-kp span{flex:0 0 auto;display:flex;align-items:center;gap:4px;white-space:nowrap}
+#club .cabm .cab-pl.pl-kp span{margin-left:auto}
+/* 布陣の図: センターサークル・ペナルティエリア・ゴールエリアの線。三角は小さく。入れ替わる選手は図の上に浮かせる */
+#club .cabm .cab-fmini .fm{position:absolute;left:50%;transform:translateX(-50%);border:1px solid rgba(255,255,255,.45);pointer-events:none}
+#club .cabm .cab-fmini .pa{width:58%;height:15%} #club .cabm .cab-fmini .ga{width:28%;height:6%}
+#club .cabm .cab-fmini .t{top:-1px;border-top:0} #club .cabm .cab-fmini .b{bottom:-1px;border-bottom:0}
+#club .cabm .cab-fmini .cc{top:50%;width:26%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+#club .cabm .cab-fmini>i{z-index:1}
+#club .cabm .cab-fbox .ar{flex:0 0 14px;height:26px}
+#club .cabm .cab-fmini .cab-auto{position:absolute;left:4px;right:4px;bottom:4px;z-index:2;padding:4px 6px;gap:3px;background:rgba(12,14,20,.86);box-shadow:0 2px 8px rgba(0,0,0,.4);pointer-events:none}
+#club .cabm .cab-fmini .cab-auto p{font-size:10.5px}
+/* 布陣の図は盤面と同じ縦横比(TUNING.play.boardAspect)と同じ線の位置(タッチライン 上下4%・左右5%) */
+#club .cabm .cab-r .cab-fmini{border:0!important;background:repeating-linear-gradient(0deg,#22713a 0 12.5%,#1f6935 12.5% 25%)!important}
+#club .cabm .cab-fmini .fm{transform:none;border-color:rgba(255,255,255,.5)}
+#club .cabm .cab-fmini .fr{left:5%;right:5%;top:4%;bottom:4%;width:auto;border:1px solid rgba(255,255,255,.55)}
+#club .cabm .cab-fmini .hl{left:5%;right:5%;top:50%;width:auto;height:0;border-width:1px 0 0}
+#club .cabm .cab-fmini .pa{left:24%;width:52%;height:13%} #club .cabm .cab-fmini .ga{left:38%;width:24%;height:5%}
+#club .cabm .cab-fmini .pa.t,#club .cabm .cab-fmini .ga.t{top:4%;bottom:auto;border-top:0;border-bottom-width:1px}
+#club .cabm .cab-fmini .pa.b,#club .cabm .cab-fmini .ga.b{bottom:4%;top:auto;border-bottom:0;border-top-width:1px}
+#club .cabm .cab-fmini .cc{left:38%;top:50%;width:24%;transform:translateY(-50%)}
+/* SET PLAY: 縦に回るホイール。真ん中が選んでいる役(左右で選手) */
+#club .cabm .cab-r.m-set{justify-content:stretch}
+#club .cabm .cab-wheel{position:relative;flex:1 1 auto;min-height:0;perspective:420px;overflow:hidden;touch-action:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+#club .cabm .cab-wheel::before{content:"";position:absolute;left:0;right:0;top:50%;height:42px;margin-top:-21px;border-top:1px solid rgba(255,227,106,.35);border-bottom:1px solid rgba(255,227,106,.35);pointer-events:none}
+#club .cabm .cab-wheel .wi{position:absolute;left:0;right:0;top:50%;height:36px;margin-top:-18px;display:flex;align-items:center;transform:var(--tf);opacity:var(--op);
+  transition:transform .3s cubic-bezier(.3,1.3,.5,1),opacity .3s;backface-visibility:hidden;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#club .cabm .cab-wheel.pre .wi{transform:var(--ptf);opacity:var(--pop);transition:none}
+#club .cabm .cab-wheel .wi.cur{height:40px;margin-top:-20px;background:rgba(240,42,72,.28);box-shadow:inset 0 0 0 2px #ffe36a}
+#club .cabm .cab-wheel .lb{flex:0 0 38px;padding-left:8px;font-family:var(--f-num);font-size:10px;font-weight:900;letter-spacing:.1em;color:rgba(255,255,255,.6)}
+#club .cabm .cab-wheel .wi.cur .lb{color:#ffe36a;font-size:11px}
+#club .cabm .cab-wheel .nm{flex:1;min-width:0;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden}
+#club .cabm .cab-wheel .nm span{overflow:hidden;text-overflow:ellipsis}
+#club .cabm .cab-wheel .wi.cur .nm{font-size:13.5px}
+#club .cabm .cab-wheel .wi.chg .nm span{color:#ffe36a}
+#club .cabm .cab-wheel .mk{flex:0 0 auto;font-style:normal;font-family:var(--f-num);font-size:9px;font-weight:900;padding:0 4px;color:#111;background:#c99a2a}
+#club .cabm .cab-wheel .row{display:flex;align-items:center;width:100%;height:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+#club .cabm .cab-r .cab-wheel .ar{flex:0 0 12px;width:12px;height:18px;margin:0 6px;padding:0;border:0;background:#f02a48;clip-path:polygon(100% 0,100% 100%,0 50%)}
+#club .cabm .cab-r .cab-wheel .ar.r{clip-path:polygon(0 0,100% 50%,0 100%)}
+#club .cabm .cab-r .cab-wheel .ar:active{background:#ffe36a}
+/* SET PLAY: ホイールの上に今の選手・下に切り替え先の選手 */
+#club .cabm .cab-r.m-set{gap:4px}
+#club .cabm .cab-pi{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;padding:4px 7px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#club .cabm .cab-pi.nx{box-shadow:inset 0 0 0 1px rgba(255,227,106,.6)}
+#club .cabm .cab-pi.nx.same{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);opacity:.7}
+#club .cabm .cab-pi.none{min-height:46px;justify-content:center}
+#club .cabm .cab-pi .ph{display:flex;align-items:center;gap:5px;min-width:0}
+#club .cabm .cab-pi .mk{flex:0 0 auto;font-style:normal;font-family:var(--f-num);font-size:9px;font-weight:900;padding:0 4px;color:#111;background:#c99a2a}
+#club .cabm .cab-pi .pn{flex:1;min-width:0;font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#club .cabm .cab-pi.none .pn{color:rgba(255,255,255,.5)}
+#club .cabm .cab-pi .po{flex:0 0 auto;font-family:var(--f-num);font-style:italic;font-size:15px;font-weight:900;line-height:1}
+#club .cabm .cab-pi .po small{margin-right:3px;font-size:8px;font-style:normal;letter-spacing:.1em;color:rgba(255,255,255,.5)}
+#club .cabm .cab-pi .ps{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+#club .cabm .cab-pi .ps span{display:flex;flex-direction:column;align-items:center;font-family:var(--f-num);font-size:12px;font-weight:900;line-height:1.05}
+#club .cabm .cab-pi .ps small{font-size:7.5px;letter-spacing:.04em;color:rgba(255,255,255,.5)}
+#club .cabm .cab-pi .u{color:#ff3552} #club .cabm .cab-pi .d{color:#9aa0aa}
+/* KP の行(ホイールの先頭): ランクの札と金の縁 */
+#club .cabm .cab-wheel .wi.kp .lb{color:#e9c76b}
+#club .cabm .cab-wheel .wi.kp.cur{box-shadow:inset 0 0 0 2px #e9c76b}
+#club .cabm .cab-wheel .rk,#club .cabm .cab-pi .rk{flex:0 0 auto;font-style:normal}
+#club .cabm .cab-pi .pst{margin-left:6px;font-size:9.5px;font-weight:800;color:#e9c76b}
+/* TAGS: ホイール(上)と効き目の札(下) */
+#club .cabm .cab-r.m-tags{gap:5px}
+#club .cabm .cab-wheel.tw{flex:0 0 118px}
+#club .cabm .cab-wheel.tw .nm{gap:6px;padding:0 8px}
+#club .cabm .cab-wheel.tw .tg{flex:0 1 auto;min-width:0;pointer-events:none}
+#club .cabm .cab-wheel.tw .tc{flex:0 0 auto;margin-left:auto;font-size:9px;font-weight:800;color:rgba(255,255,255,.55)}
+#club .cabm .cab-ti{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding:6px 8px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,227,106,.45)}
+#club .cabm .cab-ti p{margin:0}
+#club .cabm .cab-ti .tw{font-size:11px;font-weight:900}
+#club .cabm .cab-ti .tw i{margin-left:6px;font-style:normal;font-size:9px;font-weight:800;padding:0 4px;color:#111;background:#c99a2a}
+#club .cabm .cab-ti .td{font-size:10px;line-height:1.4;color:rgba(255,255,255,.8)}
+#club .cabm .cab-ti .tg6 b{display:block;font-size:9px;font-weight:800;color:rgba(255,255,255,.55);margin-bottom:1px}
+#club .cabm .cab-ti .ps{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}
+#club .cabm .cab-ti .ps span{display:flex;flex-direction:column;align-items:center;font-family:var(--f-num);font-size:12px;font-weight:900;line-height:1.05}
+#club .cabm .cab-ti .ps small{font-size:7.5px;letter-spacing:.04em;color:rgba(255,255,255,.5)}
+#club .cabm .cab-ti .u{color:#ff3552} #club .cabm .cab-ti .d{color:#9aa0aa} #club .cabm .cab-ti .z{color:rgba(255,255,255,.25)}
+#club .cabm .cab-ti .tm{display:flex;align-items:baseline;gap:6px;font-size:10.5px}
+#club .cabm .cab-ti .tm b{font-weight:800} #club .cabm .cab-ti .tm em{font-style:normal;font-family:var(--f-num);font-size:13px;font-weight:900;color:#ff3552}
+#club .cabm .cab-none{margin:auto;color:rgba(255,255,255,.4)}
+/* SQUAD: チームの称号の札 */
+#club .cabm .cab-pl.pl-ttl .plt{color:#2a1d00;background:linear-gradient(180deg,#fff3c4,#e9c76b 55%,#b8892c)}
+#club .cabm .cab-pl.pl-ttl>span{display:flex;flex-wrap:wrap;gap:4px;max-width:100%}
+#club .cabm .cab-pl.pl-ttl .tg{pointer-events:none}
+#club .cabm .cab-r.m-home{gap:6px}
+#club .cabm .cab-pl.pl-ttl>span{flex-wrap:nowrap;overflow:hidden}
+#club .cabm .cab-pl.pl-ttl .tg{flex:0 0 auto;transform:scale(.9);transform-origin:left center;margin-right:-6px}
+#club .cabm .cab-r.m-home{justify-content:center;min-height:0;overflow:hidden}
+@media (max-height:760px){
+  #club .cabm .cab-r.m-home{gap:4px}
+  #club .cabm .cab-pl{padding:13px 8px 4px}
+  #club .cabm .pl-form b{font-size:17px}
+  #club .cabm .cab-pl b{font-size:12.5px}
+}
+/* ディスプレイのレーダー: 白い地をやめ、暗い画面に光る線(→docs/61 §61.3) */
+#club .cabm .cab-radar .rd-bg{fill:rgba(120,140,180,.10);stroke:rgba(255,255,255,.55);stroke-opacity:1;stroke-width:1}
+#club .cabm .cab-radar .rd-grid{stroke:#fff;stroke-opacity:.14}
+#club .cabm .cab-radar .rd-ring{stroke:#fff;stroke-opacity:.22}
+#club .cabm .cab-radar>polygon:not(.rd-bg){stroke-width:1.8;filter:drop-shadow(0 0 2.5px rgba(255,255,255,.45))}
+#club .cabm .cab-radar>polygon:last-of-type{fill-opacity:.55}
+/* TAGS の説明の枠: 黄色い縁をやめ、チームシートの札と同じ斜めの見出し */
+#club .cabm .cab-ti{position:relative;padding-top:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
+#club .cabm .cab-ti .plt{position:absolute;left:0;top:0;padding:1px 12px 1px 7px;font-style:italic;font-family:var(--f-num);font-size:8.5px;font-weight:900;letter-spacing:.14em;color:#fff;
+  background:var(--w-red);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+/* ---- 調和の手直し(→docs/61) ---- */
+/* 1. ヘッダの高さを固定(監督称号の札が出ても揺れない) */
+body.th-wl #club .cabm .cab-disp>.chd{height:62px;box-sizing:border-box;overflow:hidden;align-items:center!important}
+body.th-wl #club .cabm .chd .chd-mgr{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;line-height:16px}
+body.th-wl #club .cabm .chd .chd-mgr span{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.th-wl #club .cabm .chd .chd-mgr .tg{flex:0 0 auto;height:16px!important;min-height:0!important;padding:0 7px 0 14px!important;font-size:9.5px!important;line-height:16px!important;margin:0!important;overflow:visible!important}
+body.th-wl #club .cabm .chd .chd-mgr .tg b{font-size:9.5px!important;line-height:16px!important}
+/* 2. キッカーの向き不向き(S〜C)は枠線だけ。KP のランクの札と見分ける */
+#club .cabm .cab-r .mk{background:none!important;color:#e9c76b!important;box-shadow:inset 0 0 0 1px #c99a2a;font-style:normal}
+/* 4. SET PLAY の上下の札に見出し(NOW / NEXT) */
+#club .cabm .cab-pi{position:relative;padding-top:16px!important}
+#club .cabm .cab-pi .plt,#club .cabm .cab-auto .plt{position:absolute;left:0;top:0;padding:1px 12px 1px 7px;font-style:italic;font-family:var(--f-num);font-size:8.5px;font-weight:900;letter-spacing:.14em;color:#fff;
+  background:var(--w-red);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+#club .cabm .cab-pi.now .plt{background:#4a505e}
+#club .cabm .cab-pi.nx{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#club .cabm .cab-pi{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
+/* 5. 入れ替わる選手の札: ほかの札と同じ見出しつき・すりガラス */
+#club .cabm .cab-fmini .cab-auto{padding:16px 7px 5px!important;background:rgba(24,28,38,.72)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)!important}
+/* 6. ホイールの前後の行は名前を文字で */
+#club .cabm .cab-wheel.tw .tn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:800}
+/* 7. タブの地をディスプレイの紺に */
+body.th-wl #club .cabm .cab-menu{background:linear-gradient(90deg,#232938,#171b25)!important}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -6497,7 +6824,7 @@ const TUNING={
   //   manH … 手前での選手の高さ / goalH … ゴールの高さ / standH … スタジアムの段ごとの奥のスタンドの高さ
   //   wallV … 奥の壁(広告の帯の下の端)の奥行き(0 = 奥のタッチライン。負は外側)/ boardH … 広告の帯の高さ / boardNLv … 帯の枠の数(スタジアムの段ごと)/ boardLed … LED になる段 / boardRot … LED のパートナーの枠が入れ替わる間(ms。→docs/35)
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
-  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25,   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8,   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -12359,7 +12686,7 @@ function tagsAfterMatch(S,fx,res,out){
 function teamTagsView(S){
   const v=[], g=S.g||{};
   for(const t of g.tags||[]){ const T=TAGS[t.id]; if(!T)continue;
-    v.push({ id:t.id, title:T.kind==="title", left:t.n!=null?t.n+"試合":T.endOn==="win"?"勝つまで":T.endOn==="lose"?"負けるまで":T.kind==="title"?"任期中":"" }); }
+    v.push({ id:t.id, title:T.kind==="title", left:t.n!=null?t.n+"試合":T.endOn==="win"?"勝つまで":T.endOn==="lose"?"負けるまで":"" }); }   // 称号は期限を出さない(任期中 = 実質ずっと。→docs/61 §61.3)
   v.sort((a,b)=>(b.title?1:0)-(a.title?1:0));   // 称号を先に
   const B=S.biz&&S.biz.boost, fac={};
   if(B)for(const e in B)if(B[e]>0&&SP_FAC_TAG[e]){ const id=SP_FAC_TAG[e], f=fac[id]||(fac[id]={ n:0, eff:[] });
@@ -16102,11 +16429,11 @@ const LONG_MS=420;                           // これだけ動かさずに押�
 const LIFT_PX=34;                            // ドラッグ中、カードを指より上に出す量(動いた量に合わせて徐々に)
 const DRAG_PX=12;                            // 盤面のカードは、これ以上動かしたらドラッグ(指ブレで位置が変わらないように →docs/14)
 
-// 盤面の % 座標 [左, 上]。端のカードが切れないよう内側に寄せる(SQUAD の盤面と同じ考え方 →clubui.js sqPos)
-const bdPos=(h,x)=>[9+x*0.82, 93-h*86];
-function bdInv(cx,cy){
+// 盤面の % 座標 [左, 上]。横は端のカードが切れないよう内側に寄せる。縦は SQUAD と同じ折れ線(キーパーだけ別の目盛り。clubui.js の SQ_Y / SQ_GK →docs/60 §60.7)
+const bdPos=(h,x,gk)=>[9+x*0.82, sqT(h,gk)];
+function bdInv(cx,cy,gk){
   const r=BD.board.getBoundingClientRect();
-  return { x:((cx-r.left)/r.width*100-9)/0.82, h:(93-(cy-r.top)/r.height*100)/86 };
+  return { x:((cx-r.left)/r.width*100-9)/0.82, h:sqH((cy-r.top)/r.height*100,gk) };
 }
 const aptClass=a=>a>=TUNING.apt.own?"a0":a>=TUNING.apt.group?"a1":"a2";
 
@@ -16129,11 +16456,12 @@ function initBoard(){
   BD.bench=document.getElementById("bench");
   // ペナルティエリアを判定と同じ値から引く(自陣 h≦1-boxH / 敵陣 h≧boxH / 左右は中央 ±boxX)
   const O=TUNING.rule, lf=bdPos(0,50-O.boxX)[0], rt=100-bdPos(0,50+O.boxX)[0];
-  const depth=100-bdPos(1-O.boxH,0)[1];       // 自陣のエリアの奥行き(下の端から)
+  // 奥行き: 自陣はキーパーの目盛り(キーパーが出られる端と線がそろう)、敵陣はほかの選手の目盛り
+  const depth={ paOwn:100-bdPos(1-O.boxH,0,true)[1], paOpp:bdPos(O.boxH,0)[1] };
   for(const id of ["paOwn","paOpp"]){
     const el=document.getElementById(id);
     el.style.left=lf+"%"; el.style.right=rt+"%";
-    el.style.height="calc("+depth+"% - 6px)";
+    el.style.height="calc("+depth[id]+"% - 6px)";
   }
   fitBoard();
   window.addEventListener("resize",fitBoard);
@@ -16203,7 +16531,7 @@ function syncBoard(M){
     const el=BD.map.get(p.id);
     if(!el)continue;
     if(!(BD.drag&&BD.drag.id===p.id&&!BD.drag.bench)){
-      const [l,t]=bdPos(p.h,p.ux!=null?p.ux:p.x);   // 盤面は監督が置いた位置(特性で開く・絞るのは試合の中の立ち位置。→docs/32 §32.13)
+      const [l,t]=bdPos(p.h,p.ux!=null?p.ux:p.x,p.gk);   // 盤面は監督が置いた位置(特性で開く・絞るのは試合の中の立ち位置。→docs/32 §32.13)
       el.style.left=l+"%"; el.style.top=t+"%";
       setCardLook(el,p.gk?"GK":posAt(p.h,p.ux!=null?p.ux:p.x),p.apt);   // 表記は SQUAD と同じ細かいポジション(見た目だけ。→docs/17・docs/54 A5)
     }
@@ -16240,8 +16568,8 @@ function bindFieldDrag(el,id,gk){
     if(!d.moved&&dist<DRAG_PX)return;
     if(!d.moved){ d.moved=true; clearTimeout(d.timer); hideInfo(); bdAptOn(id); }   // 動かし始めたら適性の色(→docs/14 §14.14)
     const lift=Math.min(LIFT_PX,(dist-DRAG_PX)*1.2);
-    const raw=bdInv(e.clientX-d.gx,e.clientY-d.gy-lift), q=clampPos(gk,raw.h,raw.x), h=q.h, x=q.x;
-    const [l,t]=bdPos(h,x);
+    const raw=bdInv(e.clientX-d.gx,e.clientY-d.gy-lift,gk), q=clampPos(gk,raw.h,raw.x), h=q.h, x=q.x;
+    const [l,t]=bdPos(h,x,gk);
     el.style.left=l+"%"; el.style.top=t+"%";
     const role=gk?"GK":posAt(h,x);   // 細かいポジション(→docs/17)
     setCardLook(el,role,aptOf(CARDS[id],role));
@@ -16571,7 +16899,7 @@ function showClub(keepScroll){
   if(typeof tutCheck==="function")tutCheck();   // 初めての場面なら秘書が案内する(→docs/36)
   briefCheck();   // 準備の段に入ったら秘書のブリーフィング(→docs/46)
   msBind();       // HOME の試合の帯(→docs/45 §45.16)
-  fitMid();
+  fitMid(); cabFit(); cabWheelBind();
   const bd=el.querySelector("#secBrief.dock:not(.still)"); if(bd)bd.addEventListener("animationend",()=>fitMid(),{ once:true });   // のびきってから測り直す
   cuRun(el);      // 数字の数え上げ(→docs/60 U6)
   swipeBind();    // 指でめくる(→docs/60 U8)
@@ -16579,7 +16907,7 @@ function showClub(keepScroll){
 /** CLUB と MANAGER の小さなタブの並び(→docs/60 U2)。めくる順もこれ */
 const SUB_KEYS={ club:["club","fac","sp","tro"], mgr:["pro","rec","rv","note","set"] };
 /** 下のタブへ移る(押したときと同じ) */
-function goTab(v){ CL.tab=v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); }
+function goTab(v){ CL.cab=null; CL.tab=v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); }
 /** 左右のはらいで、小さなタブ → 下のタブの順にめくる(→docs/60 U8)。盤面・カード・新聞・試合のパネルなど、はらう操作が決まっている所と横に流せる所は除く */
 const swHScroll=t=>{ for(let n=t;n&&n.id!=="club";n=n.parentElement){ if(n.scrollWidth>n.clientWidth+2){ const o=getComputedStyle(n).overflowX; if(o==="auto"||o==="scroll")return true; } } return false; };
 function swipeBind(){
@@ -16587,7 +16915,7 @@ function swipeBind(){
   const W=TUNING.view.swipe; let s=null;
   el.addEventListener("touchstart",e=>{ s=null; const t=e.target;
     if(e.touches.length!==1||CL.flow||el.querySelector(".kmodal")||document.querySelector("#tut.on"))return;
-    if(t.closest(".sq-pitch,.sq-bench,.paper-wrap,.nx-row,.cm-board,.kmodal,input,textarea,select,.subtabs,.tabbar")||swHScroll(t))return;
+    if(t.closest(".sq-pitch,.sq-bench,.paper-wrap,.nx-row,.cm-board,.cabm,.kmodal,input,textarea,select,.subtabs,.tabbar")||swHScroll(t))return;
     s={ x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now() }; },{ passive:true });
   el.addEventListener("touchend",e=>{ if(!s)return; const c=e.changedTouches[0], dx=c.clientX-s.x, dy=c.clientY-s.y, dt=Date.now()-s.t; s=null;
     if(dt>W.ms||Math.abs(dx)<W.dx||Math.abs(dx)<Math.abs(dy)*W.ratio)return;
@@ -16602,7 +16930,7 @@ function swipeTab(d){
 }
 /** 盤面の画面の中段(→docs/14 §14.223)。上段と盤面のあいだが空くほど、レーダーを大きく(mb1)・タグを中段に並べる(mb2)。はみ出す段はつけない */
 function fitMid(){
-  const m=document.querySelector("#club .cl-main.tab-squad,#club .cl-main.prep"); if(!m)return;
+  const m=document.querySelector("#club .cl-main.tab-squad:not(.cabm),#club .cl-main.prep"); if(!m)return;
   const p=m.querySelector(".sq-pitch"); if(p){ p.style.height=""; p.style.aspectRatio=""; }   // のばした盤面は測り直す前に戻す
   m.classList.remove("mb1","mb2"); const over=()=>m.scrollHeight>m.clientHeight+1;
   if(over())return;
@@ -17252,6 +17580,12 @@ function sqTagLineHtml(S){
 }
 /** タグの一覧(SQUAD)。称号・コンビ(あと1人の組も)・先発の固有。持っていない・見たことのない相手は「?」 */
 function tagsModalHtml(){
+  return '<div class="kmodal mid" data-act="tagsclose"><div class="kmod-box tgm-box" data-act="none">'+
+    '<header class="km-head"><span></span><b>TAGS</b><small></small><span></span><button class="km-x" data-act="tagsclose" aria-label="閉じる">×</button></header>'+
+    '<div class="tgm">'+tagsBodyHtml()+'</div></div></div>';
+}
+/** タグの一覧の中身(フロートと SQUAD の筐体の TAGS で共通) */
+function tagsBodyHtml(){
   const S=CL.S, v=sqTagList(S), xi=S.sq.slice(0,11);
   const row=(t,d,w)=>'<div class="tgm-row">'+tagSpan(t)+'<div><p>'+d+'</p>'+(w?'<small>'+w+'</small>':'')+'</div></div>';
   const ttl=v.filter(t=>/ttl/.test(t.cls)), cmb=v.filter(t=>/cmb/.test(t.cls));
@@ -17263,9 +17597,7 @@ function tagsModalHtml(){
   if(ttl.length)h+='<h4>TITLE</h4>'+ttl.map(t=>row(t,t.desc,t.who)).join("");
   if(cmb.length||near.length)h+='<h4>COMBO</h4>'+cmb.map(t=>row(t,t.desc,t.who)).join("")+near.join("");
   if(unq.length)h+='<h4>UNIQUE</h4>'+unq.join("");
-  return '<div class="kmodal mid" data-act="tagsclose"><div class="kmod-box tgm-box" data-act="none">'+
-    '<header class="km-head"><span></span><b>TAGS</b><small></small><span></span><button class="km-x" data-act="tagsclose" aria-label="閉じる">×</button></header>'+
-    '<div class="tgm">'+h+'</div></div></div>';
+  return h;
 }
 function squadHtml(){
   const S=CL.S, G0=TUNING.grow;
@@ -17376,9 +17708,227 @@ function sqRolesHtml(){
         :'<span class="nm auto">'+(k==="cap"?'未任命':'自動')+'</span>')+'</span>'+
       (c&&!on?'<small>SUB</small>':'')+'</button>'; }).join("")+'</div>';
 }
+/* ---- SQUAD の筐体(上にディスプレイ、下に盤面と試合と同じ操作の台。→docs/61) ----
+ * 十字 = カーソル(中央は使わない)・赤 = 決定・青 = 戻る(ふだんの表示では HOME へ)・黄 = KP。ディスプレイの項目は指でも押せる */
+const CAB_MENU=[["home","SQUAD"],["form","FORMATION"],["set","SET PLAY"],["tags","TAGS"]];
+/** SET PLAY のホイールの役。KP もここで選ぶ(→docs/61 §61.3) */
+const CAB_ROWS=["kp","cap","pk","fk","ck"], CAB_LABEL=Object.assign({ kp:"KP" },ROLE_LABEL);
+const cabCur=(S,k)=>k==="kp"?S.kp||null:(S.roles||{})[k]||null;
+/** 陣形を変えたら、その陣形で最適配置に並べ直す(→docs/61 §61.3) */
+function formAuto(S,f){ if(!setForm(S,f))return false; autoSquad(S); return true; }
+const cabOn=()=>CL.tab==="squad"&&!CL.flow&&CL.paperI==null;
+const cabSt=()=>CL.cab||(CL.cab={ m:"home", i:0 });
+/** その役に選べる人(CAP は先発11人、キッカーは GK を除く10人)。先頭の null = 任命なし(キッカーは自動) */
+const cabRoleOpts=(S,k)=>k==="kp"?cabKpOpts(S):[null].concat(S.sq.slice(k==="cap"?0:1,11));
+/** KP にできる先発(スタイルを持つ人) */
+const cabKpOpts=S=>S.sq.slice(0,11).filter(id=>styleOfCard(CARDS[id]));
+/** 陣形 f にしたときの見込み(写しで回す)。入る人・出る人 */
+function cabFormPreview(S,f){
+  const T=Object.assign({},S,{ sq:S.sq.slice(), layout:{} }); formAuto(T,f);
+  const a=S.sq.slice(0,11), b=T.sq.slice(0,11);
+  return { inn:b.filter(id=>!a.includes(id)), out:a.filter(id=>!b.includes(id)), moved:b.filter((id,i)=>a.includes(id)&&a.indexOf(id)!==i).length, ovr:teamOvr(T) };
+}
+function cabEnter(m){
+  const S=CL.S, C=cabSt(); if(m==="kp"){ m="set"; C.r=0; C.wd=0; }   // KP は SET PLAY のホイールの先頭
+  C.m=m; const j=CAB_MENU.findIndex(x=>x[0]===m); if(j>=0)C.i=j;
+  if(m==="form"){ C.f=Math.max(0,SQ_FORMS.indexOf(S.form)); C.auto=null; }
+  if(m==="set"){ C.r=C.r||0; C.set=Object.assign({ cap:null, pk:null, fk:null, ck:null },S.roles||{},{ kp:S.kp||null }); }
+}
+/** 十字 */
+function cabKey(k){
+  const S=CL.S, C=cabSt(), d=k==="left"||k==="up"?-1:1, cyc=(n,v)=>(v+n)%n;
+  if(C.m==="home")C.i=cyc(CAB_MENU.length,C.i+d);
+  else if(C.m==="form"){ if(k==="left"||k==="right"){ C.f=cyc(SQ_FORMS.length,C.f+d); C.auto=SQ_FORMS[C.f]===S.form?null:cabFormPreview(S,SQ_FORMS[C.f]); } else return; }
+  else if(C.m==="tags"){ const n=cabTagItems(S).length; if(!n||!(k==="up"||k==="down"))return; C.t=cyc(n,(C.t||0)+d); C.wd=n>1?d:0; }
+  else if(C.m==="set"){
+    if(k==="up"||k==="down"){ C.r=cyc(CAB_ROWS.length,C.r+d); C.wd=d; }
+    else { const kd=CAB_ROWS[C.r], o=cabRoleOpts(S,kd), cur=o.indexOf(C.set[kd]); C.set[kd]=o[cyc(o.length,(cur<0?0:cur)+d)]; }
+  } else return;
+  sndUi("tap"); showClub(true);
+}
+/** 赤(決定) */
+function cabOk(){
+  const S=CL.S, C=cabSt();
+  if(C.m==="home"){ if(CAB_MENU[C.i][0]!=="home"){ cabEnter(CAB_MENU[C.i][0]); sndUi("tap"); showClub(true); } return; }
+  if(C.m==="form"){ const f=SQ_FORMS[C.f]; if(f!==S.form){ formAuto(S,f); CL.sqSel=null; persist(S); } C.auto=null; }
+  else if(C.m==="tags"){ C.m="home"; sndUi("tap"); showClub(true); return; }
+  else if(C.m==="set"){ const out=[]; for(const k of ROLE_KINDS)if((S.roles||{})[k]!==C.set[k])out.push(...setRole(S,k,C.set[k]));
+    const kpNew=C.set.kp&&C.set.kp!==S.kp; if(kpNew)S.kp=C.set.kp;
+    persist(S); if(out.length)setTimeout(()=>infoBar(out),0);
+    if(kpNew&&rareOn(S,S.kp)){ C.m="home"; sndUi("ok"); showClub(true); cutIn(CARDS[S.kp],"H"); return; } }
+  C.m="home"; sndUi("ok"); showClub(true);
+}
+/** 青(戻る) */
+function cabBack(){ const C=cabSt(); if(C.m!=="home"){ C.m="home"; sndUi("tap"); showClub(true); } else goTab("home"); }
+/** 黄(KP)。KP の選び直しへ。もう一度で戻る */
+function cabKp(){ const C=cabSt(); if(C.m==="set"&&C.r===0)C.m="home"; else if(C.m==="set"){ const n=CAB_ROWS.length, o=((0-C.r)%n+n)%n; C.wd=o===1?1:o===n-1?-1:0; C.r=0; } else cabEnter("kp"); sndUi("tap"); showClub(true); }
+/** 盤面の選手を押したとき(KP・SET PLAY の間は候補にする)。扱ったら true */
+function cabPickCard(id){
+  if(!cabOn())return false; const S=CL.S, C=cabSt(), on=S.sq.indexOf(id)<11;
+  if(C.m==="set"){ const kd=CAB_ROWS[C.r]; if(cabRoleOpts(S,kd).includes(id)){ C.set[kd]=id; sndUi("tap"); } showClub(true); return true; }
+  return false;
+}
+function cabRadar(S){
+  const G=S.g.graph, R=TUNING.grow.graph, gv={}; for(const a in G)gv[a]=G[a]/R.max;
+  const allG=graphGoldN(S)>=3, pw=teamAxisPower(S), pv={}; for(const a in pw)pv[a]=pw[a]/STAT_MAX;
+  return radarSvg([{ v:pv, color:"#cfd3da", fill:"#cfd3da", op:0.25 },{ v:gv, color:allG?'#e8b11c':teamColor(myTeam(S)), op:allG?0.55:0.35 }],{ gold:S.g.gold, cls:"cab-radar"+(allG?' gold':'') });
+}
+const cabMk=(S,k,id)=>{ const c=id&&CARDS[id]; if(!c)return ''; if(k==="kp"){ const st=styleOfCard(c); return st?rankChip(myStyleRank(S,st,id)):''; } const mk=k==="cap"?CAP_MARK[capApt(c)]:kickMark(S,id,k); return '<em class="mk m'+mk+'">'+mk+'</em>'; };
+/** 縦に回るホイール(SET PLAY・TAGS)。n 個のうち cur が真ん中。d … 前の描画から回った向き(回る動きに使う)。cell(j,o) で中身 */
+function cabWheel(n,cur,d,cell,cls,rowCls){
+  const tf=o=>'translateY('+(o*38)+'px) rotateX('+(-o*38)+'deg) scale('+(1-Math.abs(o)*0.1).toFixed(2)+')', op=o=>[1,0.45,0][Math.min(2,Math.abs(o))];
+  let h='';
+  for(let j=0;j<n;j++){ let o=((j-cur)%n+n)%n; if(o>n/2)o-=n; const p=n>2?o+d:o;
+    h+='<div class="wi'+(o===0?' cur':'')+(rowCls?rowCls(j):'')+'" style="--tf:'+tf(o)+';--op:'+op(o)+';--ptf:'+tf(p)+';--pop:'+op(p)+';z-index:'+(3-Math.min(3,Math.abs(o)))+'">'+cell(j,o)+'</div>'; }
+  return '<div class="cab-wheel'+(cls||'')+(d&&n>2?' pre':'')+'">'+h+'</div>';
+}
+const CAB_WHEN={ start:"先発のとき", sub:"途中から出たとき", final:"決勝", hot:"絶好調のとき", cold:"不調以下のとき" };
+/**
+ * SQUAD の TAGS の中身(→docs/61 §61.3)。{ name, cls, cat, who, desc, left, g:[{ who, when, add:{能力:量} }], mul:[{ lb, v:{能力:倍率} | txt }] }
+ * 能力の上乗せは試合と同じ量(TUNING.tag.stat。1つの能力の合計は statCap まで)
+ */
+function cabTagItems(S){
+  const T=TUNING.tag, xi=S.sq.slice(0,11), out=[];
+  const grp=(L,whoOf)=>{ const g=[]; for(const x of L||[]){ const w=whoOf(x), wh=x.when||"", o=g.find(y=>y.who===w&&y.when===wh)||(g.push({ who:w, when:wh, add:{} }),g[g.length-1]);
+    for(const k of x.st)o.add[k]=(o.add[k]||0)+(x.neg?-1:1)*T.stat[x.k]; } return g; };
+  if(S.tset&&titleOf(S.tset)&&TITLE_FX[S.tset])out.push({ name:titleOf(S.tset).name, cls:'up ttl mgr', cat:'監督称号', desc:TITLE_FX[S.tset].desc, g:[], mul:[] });
+  for(const t of teamTagsView(S)){
+    if(t.combo){ const id=t.id.slice(3), C=COMBOS[id], c=activeCombos(S).find(x=>x.id===id); if(!C)continue;
+      out.push({ name:C.name, cls:'up cmb', cat:C.special?'特別なコンビ':'コンビ', who:c?c.ids.map(x=>nameOf(CARDS[x])).join("・"):'', desc:'メンバーがそろってピッチにいるあいだ', g:[], mul:[{ lb:COMBO_FX[C.eff][0], txt:'×'+(1+comboK(C)).toFixed(1) }] }); continue; }
+    const D=TAGS[t.id]; if(!D)continue;
+    out.push({ name:D.name, cls:(D.pol<0?'dn':'up')+(t.title?' ttl':''), cat:t.title?(D.sub==="nation"?'国の称号':'クラブの称号'):'チーム', left:t.left, desc:t.desc||D.desc,
+      g:grp(D.stat,x=>TAG_WHO[x.who||"all"]), mul:[] });
+  }
+  for(const id of xi){ const U=TAGS["u_"+id]; if(!U)continue; const nm=nameOf(CARDS[id]), mv={};
+    if(U.ufx)for(const x of U.ufx)for(const k of x.st)mv[k]=(mv[k]||1)+T.stat[x.k]*T.uniqK;
+    out.push({ name:U.name, cls:'up unq', cat:'固有', who:CARDS[id].no+' '+nm, desc:(U.desc||"").replace(/^[^:]*: /,""), g:grp(U.ustat,()=>nm), mul:Object.keys(mv).length?[{ lb:'試合の中の効き', v:mv }]:[] }); }
+  for(const n of nearCombos(S)){ const C=COMBOS[n.id], known=S.coll[n.miss]||comboSeen(S,n.id);
+    out.push({ name:C.name, cls:'up cmb near', cat:'あと1人', who:C.ids.map(id=>id!==n.miss?nameOf(CARDS[id]):known?nameOf(CARDS[id])+(S.sq.includes(id)?'(控え)':''):'?').join("・"),
+      desc:'そろうと: '+COMBO_FX[C.eff][0], g:[], mul:[{ lb:COMBO_FX[C.eff][0], txt:'×'+(1+comboK(C)).toFixed(1) }] }); }
+  return out;
+}
+/** TAGS の効き目の札: 誰に・いつ、6つの能力の上乗せ(赤 = 上がる・グレー = 下がる)、試合の中の倍率 */
+function cabTagInfo(x){
+  const cell=(k,v,f)=>'<span class="'+(v>0&&f!=="x"||f==="x"&&v>1?'u':v<0?'d':'z')+'"><small>'+STAT_LABEL[k]+'</small>'+(f==="x"?(v?'×'+v.toFixed(2):'–'):v?(v>0?'+':'')+v:'–')+'</span>';
+  const T=TUNING.tag;
+  return '<div class="cab-ti"><i class="plt">DESCRIPTION</i>'+(x.who?'<p class="tw">'+x.who+(x.left?'<i>'+x.left+'</i>':'')+'</p>':x.left?'<p class="tw"><i>'+x.left+'</i></p>':'')+
+    (x.desc?'<p class="td">'+x.desc+'</p>':'')+
+    x.g.map(g=>'<div class="tg6"><b>'+g.who+(g.when?' ・ '+CAB_WHEN[g.when]:'')+'</b><div class="ps">'+STATS.map(k=>cell(k,g.add[k]?Math.max(-T.statCap,Math.min(T.statCap,g.add[k])):0)).join("")+'</div></div>').join("")+
+    x.mul.map(m=>m.v?'<div class="tg6"><b>'+m.lb+'</b><div class="ps">'+STATS.map(k=>cell(k,m.v[k]||0,"x")).join("")+'</div></div>':'<p class="tm"><b>'+m.lb+'</b><em>'+m.txt+'</em></p>').join("")+'</div>';
+}
+/** SET PLAY の選手の簡易情報: 名前・向き不向き・OVR(カードの数値)と6つの能力。base を渡すと差を色で */
+function cabPlInfo(S,k,id,base,cls,lbl){
+  const c=id&&growCard(S,CARDS[id]), b=base&&growCard(S,CARDS[base]);
+  const pl=lbl?'<i class="plt">'+lbl+'</i>':'';
+  if(!c)return '<div class="cab-pi '+cls+' none">'+pl+'<b class="pn">'+(k==="cap"?'未任命':'自動')+'</b></div>';
+  const cmp=(v,w)=>b&&id!==base?(v>w+0.05?' u':v<w-0.05?' d':''):'', tot=statTotal(c);
+  return '<div class="cab-pi '+cls+'">'+pl+'<div class="ph">'+cabMk(S,k,id)+'<b class="pn">'+nameOf(CARDS[id])+(k==="kp"&&styleOfCard(CARDS[id])?'<small class="pst">'+styleOfCard(CARDS[id]).name+'</small>':'')+'</b><span class="po'+cmp(tot,b?statTotal(b):0)+'"><small>OVR</small>'+Math.round(tot)+'</span></div>'+
+    '<div class="ps">'+STATS.map(s=>'<span class="'+cmp(c[s],b?b[s]:0)+'"><small>'+STAT_LABEL[s]+'</small>'+Math.round(c[s])+'</span>').join("")+'</div></div>';
+}
+/** 陣形を選んでいる間の OVR の見込み: 上がるなら赤い ▲、下がるならグレーの ▼(→docs/61 §61.3) */
+function cabOvrDelta(S,C){
+  if(C.m!=="form"||!C.auto)return "";
+  const d=Math.round((C.auto.ovr-teamOvr(S))*10)/10; if(!d)return "";
+  return '<i class="dv '+(d>0?'u':'d')+'">'+(d>0?'▲':'▼')+Math.abs(d).toFixed(1)+'</i>';
+}
+function cabViewHtml(S,C){
+  let r='';
+  if(C.m==="home"){
+    // チームシート: 陣形・KP・セットプレイ。札を押すとその設定へ
+    const R=S.roles||{}, kc=S.kp&&CARDS[S.kp], kst=kc?styleOfCard(kc):null;
+    r='<button class="cab-pl pl-kp" data-act="cabgo" data-v="kp"><i class="plt">KEY PLAYER</i><b>'+(kc?nameOf(kc):'—')+'</b>'+(kst?'<span>'+kst.name+' '+rankChip(myStyleRank(S,kst,S.kp))+'</span>':'')+'</button>'+
+      '<button class="cab-pl pl-set" data-act="cabgo" data-v="set"><i class="plt">SET PLAY</i>'+ROLE_KINDS.map(k=>{ const c=R[k]&&CARDS[R[k]]; return '<span><small>'+ROLE_LABEL[k]+'</small><em>'+(c?nameOf(c):'—')+'</em></span>'; }).join("")+'</button>'+
+      '<button class="cab-pl pl-form" data-act="cabgo" data-v="form"><i class="plt">FORMATION</i><b>'+S.form+'</b></button>'+
+      // チームの称号(クラブ・国)。押すと TAGS のその札へ
+      (()=>{ const L=cabTagItems(S), ttl=L.map((x,j)=>[x,j]).filter(([x])=>/の称号$/.test(x.cat)); if(!ttl.length)return '';
+        return '<button class="cab-pl pl-ttl" data-act="cabttl" data-v="'+ttl[0][1]+'"><i class="plt">TITLE</i><span>'+ttl.map(([x])=>tagSpan(x)).join("")+'</span></button>'; })();
+  } else if(C.m==="form"){
+    const f=SQ_FORMS[C.f], F=FORMS[f];
+    // 見本の図の左右の中段に ◀ ▶、名前は図の下(→docs/61 §61.3)
+    r='<div class="cab-fbox"><button class="ar" data-act="cabk" data-k="left" aria-label="前の陣形"></button>'+
+      '<div class="cab-fmini" data-act="cabok" role="button" aria-label="この陣形にする" style="aspect-ratio:'+TUNING.play.boardAspect+'"><u class="fm fr"></u><u class="fm hl"></u><u class="fm pa t"></u><u class="fm pa b"></u><u class="fm ga t"></u><u class="fm ga b"></u><u class="fm cc"></u>'+F.map((p,i)=>{ const q=sqPos(p[0],p[1],i===0); return '<i style="left:'+q.l.toFixed(1)+'%;top:'+q.t.toFixed(1)+'%"></i>'; }).join("")+
+      // 入れ替わる選手は図の上に浮かせる(図の大きさを変えない)
+      (C.auto&&C.auto.inn.length?'<div class="cab-auto"><i class="plt">CHANGE</i>'+C.auto.inn.map((x,j)=>'<p><i class="in">IN</i>'+nameOf(CARDS[x])+'<i class="out">OUT</i>'+nameOf(CARDS[C.auto.out[j]])+'</p>').join("")+'</div>':'')+'</div>'+
+      '<button class="ar r" data-act="cabk" data-k="right" aria-label="次の陣形"></button></div>'+
+      '<button class="cab-fname'+(f===S.form?' now':'')+'" data-act="cabok">'+f+'</button>';
+  } else if(C.m==="set"){
+    // 縦に回るホイール(→docs/61 §61.3)。真ん中が選んでいる役。上下の十字・縦のはらい・ホイールで回す
+    const d=C.wd||0; C.wd=0;
+    r=cabWheel(CAB_ROWS.length,C.r,d,(j,o)=>{ const k=CAB_ROWS[j], id=C.set[k], c=id&&CARDS[id];
+      const nm=cabMk(S,k,id)+'<span>'+(c?nameOf(c):k==="cap"?'未任命':'自動')+'</span>';
+      return o===0?'<b class="lb">'+CAB_LABEL[k]+'</b><button class="ar" data-act="cabsr" data-v="'+j+'" data-k="left" aria-label="前の選手"></button><span class="nm">'+nm+'</span><button class="ar r" data-act="cabsr" data-v="'+j+'" data-k="right" aria-label="次の選手"></button>'
+        :'<button class="row" data-act="cabrow" data-v="'+j+'"><b class="lb">'+CAB_LABEL[k]+'</b><span class="nm">'+nm+'</span></button>'; },'',
+      j=>(CAB_ROWS[j]==="kp"?' kp':'')+(C.set[CAB_ROWS[j]]!==cabCur(S,CAB_ROWS[j])?' chg':''));
+    // 上に今の選手、下に切り替え先の選手(6つの能力と OVR。切り替え先は今より上なら赤・下ならグレー)
+    const kd=CAB_ROWS[C.r], now=cabCur(S,kd), nx=C.set[kd]||null;
+    r=cabPlInfo(S,kd,now,null,'now','NOW')+r+cabPlInfo(S,kd,nx,now,'nx'+(nx===now?' same':''),'NEXT');
+  } else if(C.m==="tags"){
+    // 縦に回るホイールでタグを選び、下に効き目(誰に・6つの能力の上乗せ・試合の中の倍率)
+    const L=cabTagItems(S);
+    if(!L.length)r='<p class="cab-none">—</p>';
+    else { const t=Math.min(C.t||0,L.length-1), d=C.wd||0; C.t=t; C.wd=0;
+      r=cabWheel(L.length,t,d,(j,o)=>{ const x=L[j];
+        return o===0?'<span class="nm">'+tagSpan(x)+'<small class="tc">'+x.cat+'</small></span>':'<button class="row" data-act="cabtrow" data-v="'+j+'"><span class="nm"><b class="tn">'+x.name+'</b><small class="tc">'+x.cat+'</small></span></button>'; },' tw')+cabTagInfo(L[t]); }
+  }
+  return '<button class="cab-l" data-act="ggopen" aria-label="OVR の内訳を開く"><span class="cab-rd">'+cabRadar(S)+'</span>'+
+    '<span class="cab-ovr"><small>OVR</small><b>'+teamOvr(S).toFixed(1)+'</b>'+cabOvrDelta(S,C)+'</span></button><div class="cab-r m-'+C.m+'">'+r+'</div>';
+}
+function squadCabHtml(){
+  const S=CL.S, C=cabSt(); fillLayout(S);
+  const on=S.sq.slice(0,11), bench=S.sq.slice(11);
+  const gh=C.m==="form"?FORMS[SQ_FORMS[C.f]].map((p,i)=>{ const q=sqPos(p[0],p[1],i===0); return '<i class="cab-gh" style="left:'+q.l.toFixed(2)+'%;top:'+q.t.toFixed(2)+'%"></i>'; }).join(""):'';
+  const out=C.m==="form"&&C.auto?C.auto.out:[];
+  // ヘッダにメニュー(→docs/61 §61.3)。映像の下は試合と同じ KP の帯
+  // 上は HOME と同じヘッダ、その下に小さなタブ(→docs/61 §61.3)
+  return '<div class="cab-disp">'+homeHeadHtml()+
+    '<nav class="subtabs cab-menu">'+CAB_MENU.map(([k,l],j)=>'<button class="'+(C.m===k?'on':'')+(C.m==="home"&&C.i===j&&k!=="home"?' cur':'')+'" data-act="cabgo" data-v="'+k+'">'+l+'</button>').join("")+'</nav>'+
+    '<div class="cab-view">'+cabViewHtml(S,C)+'</div>'+
+    '</div><div class="cab-deck"><div class="sq-3col sq-2col">'+
+    '<div class="sq-pitch'+(C.m==="set"&&C.r===0?' kpmode':C.m==="set"?' setmode':'')+'" id="sqPitch">'+
+    '<i class="pm half"></i><i class="pm circ"></i><i class="pm pa top"></i><i class="pm pa bot"></i><i class="pm ga top"></i><i class="pm ga bot"></i>'+
+    (CL.noLinks?'':sqLinksSvg())+gh+on.map((id,i)=>sqTokenHtml(id,i,true).replace('class="sqc ','class="sqc '+
+      (C.m==="set"&&C.r===0&&!styleOfCard(CARDS[id])?'dim ':'')+(C.m==="set"&&C.set[CAB_ROWS[C.r]]===id?'cand ':'')+(out.includes(id)?'aout ':''))).join("")+
+    '</div><div class="sq-side"><div class="sq-bench"><span class="lbl">SUB</span>'+bench.map((id,j)=>sqTokenHtml(id,11+j,false).replace('class="sqc ','class="sqc '+(C.m==="form"&&C.auto&&C.auto.inn.includes(id)?'ain ':''))).join("")+'</div></div></div></div>'+
+    cabPadHtml();
+}
+/** 試合と同じ操作の台(見た目は #pad の決まりを build.py が #cpad に写す) */
+function cabPadHtml(){
+  return '<div id="cpad"><div class="cross">'+
+    '<button class="btn tac up" data-act="cabk" data-k="up" aria-label="上"></button><button class="btn tac lf" data-act="cabk" data-k="left" aria-label="左"></button>'+
+    '<button class="btn tac md" data-act="none" tabindex="-1" aria-hidden="true"></button>'+
+    '<button class="btn tac rt" data-act="cabk" data-k="right" aria-label="右"></button><button class="btn tac dn" data-act="cabk" data-k="down" aria-label="下"></button></div>'+
+    '<div class="mid"><button class="btn btn-kp'+(cabSt().m==="set"&&cabSt().r===0?' on':'')+'" data-act="cabkp">KP</button></div>'+
+    '<div class="act"><button class="btn btn-shoot" data-act="cabok" aria-label="決定">OK</button><button class="btn btn-keeper" data-act="cabback" aria-label="戻る">BACK</button></div></div>';
+}
+/** 盤面の大きさを試合と同じ式で(→docs/61。board.js の fitBoard) */
+function cabFit(){
+  const m=document.querySelector("#club .cl-main.cabm"); if(!m)return;
+  const dk=m.querySelector(".cab-deck"), p=m.querySelector(".sq-pitch"), sd=m.querySelector(".sq-side"); if(!dk||!p||!sd)return;
+  const P=TUNING.play, bw=TUNING.view.cabBench, top=TUNING.view.cabTop, dw=dk.clientWidth, dh=dk.clientHeight-top;
+  const w=Math.min(dw-2*bw,Math.round(dh*P.boardAspect)), bh=Math.min(dh,Math.round(w/P.boardAspect));
+  const set=(el,o)=>{ for(const k in o)el.style.setProperty(k,o[k],"important"); };   // SQUAD の盤面の決まり(幅・比率)より強く
+  set(p,{ width:w+"px", height:bh+"px", "margin-left":Math.round((dw-w-bw)/2)+"px", "margin-top":top+"px", "aspect-ratio":"auto" });   // 盤面と控えをひとまとめに中央へ(試合と同じ位置)
+  set(sd,{ width:bw+"px", "flex-basis":bw+"px", height:bh+"px", "margin-top":top+"px" });
+}
+window.addEventListener("resize",()=>cabFit());
+/** SET PLAY のホイール: 回る動きを始め、縦のはらいとマウスのホイールで回す */
+function cabWheelBind(){
+  const w=document.querySelector("#club .cab-wheel"); if(!w)return;
+  if(w.classList.contains("pre"))requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove("pre")));
+  let y0=null;
+  w.addEventListener("touchstart",e=>{ y0=e.touches[0].clientY; },{ passive:true });
+  w.addEventListener("touchend",e=>{ if(y0==null)return; const dy=e.changedTouches[0].clientY-y0; y0=null; if(Math.abs(dy)>24)cabKey(dy<0?"down":"up"); },{ passive:true });
+  w.addEventListener("wheel",e=>{ e.preventDefault(); if(Math.abs(e.deltaY)>4)cabKey(e.deltaY>0?"down":"up"); },{ passive:false });
+}
+window.addEventListener("keydown",e=>{
+  if(!document.querySelector("#club.on .cl-main.cabm")||document.querySelector("#club .kmodal")||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return;
+  const k={ ArrowUp:"up", ArrowDown:"down", ArrowLeft:"left", ArrowRight:"right" }[e.key];
+  if(k){ e.preventDefault(); cabKey(k); } else if(e.key==="Enter"){ e.preventDefault(); cabOk(); } else if(e.key==="Escape"||e.key==="Backspace"){ e.preventDefault(); cabBack(); }
+});
 /** 選手を選ぶ。2人目で入れ替え(→pool.js moveSquad)。任命の枠を選んでいるときは、その役に任命する */
 function sqPick(id){
   const S=CL.S;
+  if(cabPickCard(id))return;
   if(CL.roleSel){
     if(S.sq.indexOf(id)<11){ const m=setRole(S,CL.roleSel,id); CL.roleSel=null; persist(S); showClub(true); infoBar(m); return; }
     showClub(true); return;
@@ -19085,9 +19635,10 @@ function clubHtml(){
   if(CL.paperI!=null)return paperHtml(CL.paperI);
   if(CL.flow==="prep"&&!CL.S.termOver)return prepHtml();
   // フッターのタブの画面には、どれも HOME と同じヘッダ(HOME と SQUAD は自分で出す。→docs/14 §14.105)
-  const body=CL.tab==="squad"?squadHtml():CL.tab==="cards"?homeHeadHtml()+collectionHtml():CL.tab==="season"?homeHeadHtml()+seasonHtml()
+  const cab=CL.tab==="squad";
+  const body=cab?squadCabHtml():CL.tab==="cards"?homeHeadHtml()+collectionHtml():CL.tab==="season"?homeHeadHtml()+seasonHtml()
     :CL.tab==="club"?homeHeadHtml()+clubTabHtml():CL.tab==="mgr"?homeHeadHtml()+managerTabHtml():homeHtml();
-  return '<div class="cl-main tab-'+CL.tab+'">'+body+'</div>'+tabbarHtml()+
+  return '<div class="cl-main tab-'+CL.tab+(cab?' cabm':'')+'">'+body+'</div>'+(cab?'':tabbarHtml())+
     (CL.tab==="cards"&&CL.sel&&CARDS[CL.sel]?cardModalHtml(CL.sel,CL.kList||[]):'')+(CL.tab==="squad"&&CL.ggOpen?ggModalHtml():'')+(CL.tab==="squad"&&CL.kpOpen?kpModalHtml():'')+(CL.tab==="season"?(CL.brView?bracketModalHtml():'')+(CL.oppView?oppViewModalHtml()+(CL.oppSel?oppCardModalHtml():''):''):'')+(CL.tab==="squad"&&CL.tagsOpen?tagsModalHtml():'')+(CL.tab==="squad"&&CL.sqSel&&!CL.kpOpen&&!CL.ggOpen&&!CL.tagsOpen?sqModalHtml():'')+(CL.mrepOpen&&CL.S.mrep?mrepModalHtml():'')+(CL.trepOpen&&CL.S.tend?trepModalHtml():'')+(CL.confirm?confirmHtml():'');
 }
 
@@ -19151,7 +19702,7 @@ function onClubClick(e){
     if(CL.nxSpin)CL.nxSpin(run); else run(); return; }
   if(act==="comm")CL.chat=null;
   if(act==="sub"){ CL.sub[b.dataset.k]=b.dataset.v; if(b.dataset.v!=="set")CL.set=false; showClub(); return; }   // 中のタブ(→docs/60 U2)
-  if(act==="tab"){ CL.tab=b.dataset.v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); return; }
+  if(act==="tab"){ CL.cab=null; CL.tab=b.dataset.v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); return; }
   if(act==="secpick"){ chooseSec(S,b.dataset.v); CL.secOpen=false; CL.msg=[secOf(S).name+"「"+SEC_LINES[secOf(S).id].hello+"」"]; save(); showClub(true); return; }
   if(act==="secopen"){ CL.secOpen=true; showClub(true); return; }
   if(act==="tutgo"){ tutMatchStart(); return; }
@@ -19176,6 +19727,15 @@ function onClubClick(e){
   if(act==="scoopans"){ const out=scoopAnswer(S,+b.dataset.i); CL.msg=out; save(); showClub(true); return; }
   if(act==="fulltable"){ CL.fullTable=!CL.fullTable; showClub(true); return; }
   if(act==="none")return;
+  if(act==="cabk"){ cabKey(b.dataset.k); return; }   // SQUAD の筐体(→docs/61)
+  if(act==="cabok"){ cabOk(); return; }
+  if(act==="cabback"){ cabBack(); return; }
+  if(act==="cabkp"){ cabKp(); return; }
+  if(act==="cabgo"){ const C=cabSt(), v=b.dataset.v; if(C.m===v)return; cabEnter(v); sndUi("tap"); showClub(true); return; }   // タブは切り替えだけ(押し直しで閉じない)
+  if(act==="cabttl"){ cabEnter("tags"); cabSt().t=+b.dataset.v; cabSt().wd=0; sndUi("tap"); showClub(true); return; }
+  if(act==="cabtrow"){ const C=cabSt(), n=cabTagItems(S).length, v=+b.dataset.v, o=((v-(C.t||0))%n+n)%n; C.wd=n>2&&o===1?1:n>2&&o===n-1?-1:0; C.t=v; sndUi("tap"); showClub(true); return; }
+  if(act==="cabrow"){ const C=cabSt(), n=CAB_ROWS.length, v=+b.dataset.v, o=((v-C.r)%n+n)%n; C.wd=o===1?1:o===n-1?-1:0; C.r=v; sndUi("tap"); showClub(true); return; }
+  if(act==="cabsr"){ const C=cabSt(); C.r=+b.dataset.v; cabKey(b.dataset.k); return; }
   if(act==="htopen"){ CL.htOpen=!CL.htOpen; showClub(true); return; }
   if(act==="htset"){ CL.htOpen=true; if(!toggleHt(S,b.dataset.v))CL.msg=["ハーフタイムの指示は "+TUNING.ht.max+" つまで"]; save(); showClub(true); return; }
   if(act==="mab"){ if(!toggleMab(S,b.dataset.v))CL.msg=["チームスタイルは "+TUNING.mab.max+" つまで"]; save(); showClub(true); return; }
@@ -19307,7 +19867,7 @@ function onClubClick(e){
     showClub(true);
   }
   else if(act==="sqpick")sqPick(b.dataset.id);
-  else if(act==="sqform"){ setForm(S,b.dataset.v); CL.sqSel=null; save(); showClub(true); }
+  else if(act==="sqform"){ formAuto(S,b.dataset.v); CL.sqSel=null; save(); showClub(true); }
   else if(act==="sqauto"){ autoSquad(S); CL.sqSel=null; CL.msg=[]; save(); showClub(true); sndUi("ok"); }
   else if(act==="sqrole"){ const k=b.dataset.v; CL.sqSel=null; CL.roleMsg=null; let ib=null;
     if(CL.roleSel===k){ if(S.roles[k])ib=setRole(S,k,null); CL.roleSel=null; save(); }   // もう一度押すと解く
@@ -19357,7 +19917,7 @@ function onClubClick(e){
 /** 監督室の <select>(フォーメーションのプルダウンなど)。data-chg に名前 */
 function onClubChange(e){
   const t=e.target; if(!t||!t.dataset||!t.dataset.chg)return;
-  if(t.dataset.chg==="sqform"){ setForm(CL.S,t.value); CL.sqSel=null; persist(CL.S); showClub(true); }
+  if(t.dataset.chg==="sqform"){ formAuto(CL.S,t.value); CL.sqSel=null; persist(CL.S); showClub(true); }
 }
 
 /**
@@ -19401,8 +19961,8 @@ const TUT_CLUB=[
     ["#club .cl-main.prep","④ TACTICS です。チームスタイルとハーフタイムの指示を選んで、KICK OFF へ進みます。"] ] },
   { id:"squad", when:()=>CL.tab==="squad"&&!CL.flow, steps:[
     ["#sqPitch","SQUAD です。カードを指で引っ張ると、並びを入れ替えたり位置を動かしたりできます。"],
-    ["#club [data-act=sqauto]","迷ったら最適配置。今の陣形のまま、いちばん合う並びにします。"],
-    ["#club [data-act=kpopen]","キープレイヤー(KP)もここで決めます。試合で発動するスタイルが変わります。"] ] },
+    ["#club .cab-menu","陣形・KP・セットプレイ・タグはここから。十字で選んで、赤いボタンで決定。青で戻ります。陣形を変えると、その陣形でいちばん合う並びになります。"],
+    ["#cpad .btn-kp","黄色の KP を押してから盤面の選手を押すと、キープレイヤーの候補になります。試合と同じ操作です。"] ] },
   { id:"cards", when:()=>CL.tab==="cards"&&!CL.flow, steps:[
     ["#club .card.coll","CARDS です。試合のあとに引いたカードがここに集まります。押すと大きく見られます。"] ] },
   { id:"season", when:()=>CL.tab==="season"&&!CL.flow, steps:[

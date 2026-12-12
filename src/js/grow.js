@@ -1190,7 +1190,7 @@ function tagsAfterMatch(S,fx,res,out){
 function teamTagsView(S){
   const v=[], g=S.g||{};
   for(const t of g.tags||[]){ const T=TAGS[t.id]; if(!T)continue;
-    v.push({ id:t.id, title:T.kind==="title", left:t.n!=null?t.n+"試合":T.endOn==="win"?"勝つまで":T.endOn==="lose"?"負けるまで":T.kind==="title"?"任期中":"" }); }
+    v.push({ id:t.id, title:T.kind==="title", left:t.n!=null?t.n+"試合":T.endOn==="win"?"勝つまで":T.endOn==="lose"?"負けるまで":"" }); }   // 称号は期限を出さない(任期中 = 実質ずっと。→docs/61 §61.3)
   v.sort((a,b)=>(b.title?1:0)-(a.title?1:0));   // 称号を先に
   const B=S.biz&&S.biz.boost, fac={};
   if(B)for(const e in B)if(B[e]>0&&SP_FAC_TAG[e]){ const id=SP_FAC_TAG[e], f=fac[id]||(fac[id]={ n:0, eff:[] });

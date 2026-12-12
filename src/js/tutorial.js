@@ -39,8 +39,8 @@ const TUT_CLUB=[
     ["#club .cl-main.prep","④ TACTICS です。チームスタイルとハーフタイムの指示を選んで、KICK OFF へ進みます。"] ] },
   { id:"squad", when:()=>CL.tab==="squad"&&!CL.flow, steps:[
     ["#sqPitch","SQUAD です。カードを指で引っ張ると、並びを入れ替えたり位置を動かしたりできます。"],
-    ["#club [data-act=sqauto]","迷ったら最適配置。今の陣形のまま、いちばん合う並びにします。"],
-    ["#club [data-act=kpopen]","キープレイヤー(KP)もここで決めます。試合で発動するスタイルが変わります。"] ] },
+    ["#club .cab-menu","陣形・KP・セットプレイ・タグはここから。十字で選んで、赤いボタンで決定。青で戻ります。陣形を変えると、その陣形でいちばん合う並びになります。"],
+    ["#cpad .btn-kp","黄色の KP を押してから盤面の選手を押すと、キープレイヤーの候補になります。試合と同じ操作です。"] ] },
   { id:"cards", when:()=>CL.tab==="cards"&&!CL.flow, steps:[
     ["#club .card.coll","CARDS です。試合のあとに引いたカードがここに集まります。押すと大きく見られます。"] ] },
   { id:"season", when:()=>CL.tab==="season"&&!CL.flow, steps:[

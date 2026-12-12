@@ -223,7 +223,7 @@ function showClub(keepScroll){
   if(typeof tutCheck==="function")tutCheck();   // 初めての場面なら秘書が案内する(→docs/36)
   briefCheck();   // 準備の段に入ったら秘書のブリーフィング(→docs/46)
   msBind();       // HOME の試合の帯(→docs/45 §45.16)
-  fitMid();
+  fitMid(); cabFit(); cabWheelBind();
   const bd=el.querySelector("#secBrief.dock:not(.still)"); if(bd)bd.addEventListener("animationend",()=>fitMid(),{ once:true });   // のびきってから測り直す
   cuRun(el);      // 数字の数え上げ(→docs/60 U6)
   swipeBind();    // 指でめくる(→docs/60 U8)
@@ -231,7 +231,7 @@ function showClub(keepScroll){
 /** CLUB と MANAGER の小さなタブの並び(→docs/60 U2)。めくる順もこれ */
 const SUB_KEYS={ club:["club","fac","sp","tro"], mgr:["pro","rec","rv","note","set"] };
 /** 下のタブへ移る(押したときと同じ) */
-function goTab(v){ CL.tab=v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); }
+function goTab(v){ CL.cab=null; CL.tab=v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); }
 /** 左右のはらいで、小さなタブ → 下のタブの順にめくる(→docs/60 U8)。盤面・カード・新聞・試合のパネルなど、はらう操作が決まっている所と横に流せる所は除く */
 const swHScroll=t=>{ for(let n=t;n&&n.id!=="club";n=n.parentElement){ if(n.scrollWidth>n.clientWidth+2){ const o=getComputedStyle(n).overflowX; if(o==="auto"||o==="scroll")return true; } } return false; };
 function swipeBind(){
@@ -239,7 +239,7 @@ function swipeBind(){
   const W=TUNING.view.swipe; let s=null;
   el.addEventListener("touchstart",e=>{ s=null; const t=e.target;
     if(e.touches.length!==1||CL.flow||el.querySelector(".kmodal")||document.querySelector("#tut.on"))return;
-    if(t.closest(".sq-pitch,.sq-bench,.paper-wrap,.nx-row,.cm-board,.kmodal,input,textarea,select,.subtabs,.tabbar")||swHScroll(t))return;
+    if(t.closest(".sq-pitch,.sq-bench,.paper-wrap,.nx-row,.cm-board,.cabm,.kmodal,input,textarea,select,.subtabs,.tabbar")||swHScroll(t))return;
     s={ x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now() }; },{ passive:true });
   el.addEventListener("touchend",e=>{ if(!s)return; const c=e.changedTouches[0], dx=c.clientX-s.x, dy=c.clientY-s.y, dt=Date.now()-s.t; s=null;
     if(dt>W.ms||Math.abs(dx)<W.dx||Math.abs(dx)<Math.abs(dy)*W.ratio)return;
@@ -254,7 +254,7 @@ function swipeTab(d){
 }
 /** 盤面の画面の中段(→docs/14 §14.223)。上段と盤面のあいだが空くほど、レーダーを大きく(mb1)・タグを中段に並べる(mb2)。はみ出す段はつけない */
 function fitMid(){
-  const m=document.querySelector("#club .cl-main.tab-squad,#club .cl-main.prep"); if(!m)return;
+  const m=document.querySelector("#club .cl-main.tab-squad:not(.cabm),#club .cl-main.prep"); if(!m)return;
   const p=m.querySelector(".sq-pitch"); if(p){ p.style.height=""; p.style.aspectRatio=""; }   // のばした盤面は測り直す前に戻す
   m.classList.remove("mb1","mb2"); const over=()=>m.scrollHeight>m.clientHeight+1;
   if(over())return;
@@ -904,6 +904,12 @@ function sqTagLineHtml(S){
 }
 /** タグの一覧(SQUAD)。称号・コンビ(あと1人の組も)・先発の固有。持っていない・見たことのない相手は「?」 */
 function tagsModalHtml(){
+  return '<div class="kmodal mid" data-act="tagsclose"><div class="kmod-box tgm-box" data-act="none">'+
+    '<header class="km-head"><span></span><b>TAGS</b><small></small><span></span><button class="km-x" data-act="tagsclose" aria-label="閉じる">×</button></header>'+
+    '<div class="tgm">'+tagsBodyHtml()+'</div></div></div>';
+}
+/** タグの一覧の中身(フロートと SQUAD の筐体の TAGS で共通) */
+function tagsBodyHtml(){
   const S=CL.S, v=sqTagList(S), xi=S.sq.slice(0,11);
   const row=(t,d,w)=>'<div class="tgm-row">'+tagSpan(t)+'<div><p>'+d+'</p>'+(w?'<small>'+w+'</small>':'')+'</div></div>';
   const ttl=v.filter(t=>/ttl/.test(t.cls)), cmb=v.filter(t=>/cmb/.test(t.cls));
@@ -915,9 +921,7 @@ function tagsModalHtml(){
   if(ttl.length)h+='<h4>TITLE</h4>'+ttl.map(t=>row(t,t.desc,t.who)).join("");
   if(cmb.length||near.length)h+='<h4>COMBO</h4>'+cmb.map(t=>row(t,t.desc,t.who)).join("")+near.join("");
   if(unq.length)h+='<h4>UNIQUE</h4>'+unq.join("");
-  return '<div class="kmodal mid" data-act="tagsclose"><div class="kmod-box tgm-box" data-act="none">'+
-    '<header class="km-head"><span></span><b>TAGS</b><small></small><span></span><button class="km-x" data-act="tagsclose" aria-label="閉じる">×</button></header>'+
-    '<div class="tgm">'+h+'</div></div></div>';
+  return h;
 }
 function squadHtml(){
   const S=CL.S, G0=TUNING.grow;
@@ -1028,9 +1032,227 @@ function sqRolesHtml(){
         :'<span class="nm auto">'+(k==="cap"?'未任命':'自動')+'</span>')+'</span>'+
       (c&&!on?'<small>SUB</small>':'')+'</button>'; }).join("")+'</div>';
 }
+/* ---- SQUAD の筐体(上にディスプレイ、下に盤面と試合と同じ操作の台。→docs/61) ----
+ * 十字 = カーソル(中央は使わない)・赤 = 決定・青 = 戻る(ふだんの表示では HOME へ)・黄 = KP。ディスプレイの項目は指でも押せる */
+const CAB_MENU=[["home","SQUAD"],["form","FORMATION"],["set","SET PLAY"],["tags","TAGS"]];
+/** SET PLAY のホイールの役。KP もここで選ぶ(→docs/61 §61.3) */
+const CAB_ROWS=["kp","cap","pk","fk","ck"], CAB_LABEL=Object.assign({ kp:"KP" },ROLE_LABEL);
+const cabCur=(S,k)=>k==="kp"?S.kp||null:(S.roles||{})[k]||null;
+/** 陣形を変えたら、その陣形で最適配置に並べ直す(→docs/61 §61.3) */
+function formAuto(S,f){ if(!setForm(S,f))return false; autoSquad(S); return true; }
+const cabOn=()=>CL.tab==="squad"&&!CL.flow&&CL.paperI==null;
+const cabSt=()=>CL.cab||(CL.cab={ m:"home", i:0 });
+/** その役に選べる人(CAP は先発11人、キッカーは GK を除く10人)。先頭の null = 任命なし(キッカーは自動) */
+const cabRoleOpts=(S,k)=>k==="kp"?cabKpOpts(S):[null].concat(S.sq.slice(k==="cap"?0:1,11));
+/** KP にできる先発(スタイルを持つ人) */
+const cabKpOpts=S=>S.sq.slice(0,11).filter(id=>styleOfCard(CARDS[id]));
+/** 陣形 f にしたときの見込み(写しで回す)。入る人・出る人 */
+function cabFormPreview(S,f){
+  const T=Object.assign({},S,{ sq:S.sq.slice(), layout:{} }); formAuto(T,f);
+  const a=S.sq.slice(0,11), b=T.sq.slice(0,11);
+  return { inn:b.filter(id=>!a.includes(id)), out:a.filter(id=>!b.includes(id)), moved:b.filter((id,i)=>a.includes(id)&&a.indexOf(id)!==i).length, ovr:teamOvr(T) };
+}
+function cabEnter(m){
+  const S=CL.S, C=cabSt(); if(m==="kp"){ m="set"; C.r=0; C.wd=0; }   // KP は SET PLAY のホイールの先頭
+  C.m=m; const j=CAB_MENU.findIndex(x=>x[0]===m); if(j>=0)C.i=j;
+  if(m==="form"){ C.f=Math.max(0,SQ_FORMS.indexOf(S.form)); C.auto=null; }
+  if(m==="set"){ C.r=C.r||0; C.set=Object.assign({ cap:null, pk:null, fk:null, ck:null },S.roles||{},{ kp:S.kp||null }); }
+}
+/** 十字 */
+function cabKey(k){
+  const S=CL.S, C=cabSt(), d=k==="left"||k==="up"?-1:1, cyc=(n,v)=>(v+n)%n;
+  if(C.m==="home")C.i=cyc(CAB_MENU.length,C.i+d);
+  else if(C.m==="form"){ if(k==="left"||k==="right"){ C.f=cyc(SQ_FORMS.length,C.f+d); C.auto=SQ_FORMS[C.f]===S.form?null:cabFormPreview(S,SQ_FORMS[C.f]); } else return; }
+  else if(C.m==="tags"){ const n=cabTagItems(S).length; if(!n||!(k==="up"||k==="down"))return; C.t=cyc(n,(C.t||0)+d); C.wd=n>1?d:0; }
+  else if(C.m==="set"){
+    if(k==="up"||k==="down"){ C.r=cyc(CAB_ROWS.length,C.r+d); C.wd=d; }
+    else { const kd=CAB_ROWS[C.r], o=cabRoleOpts(S,kd), cur=o.indexOf(C.set[kd]); C.set[kd]=o[cyc(o.length,(cur<0?0:cur)+d)]; }
+  } else return;
+  sndUi("tap"); showClub(true);
+}
+/** 赤(決定) */
+function cabOk(){
+  const S=CL.S, C=cabSt();
+  if(C.m==="home"){ if(CAB_MENU[C.i][0]!=="home"){ cabEnter(CAB_MENU[C.i][0]); sndUi("tap"); showClub(true); } return; }
+  if(C.m==="form"){ const f=SQ_FORMS[C.f]; if(f!==S.form){ formAuto(S,f); CL.sqSel=null; persist(S); } C.auto=null; }
+  else if(C.m==="tags"){ C.m="home"; sndUi("tap"); showClub(true); return; }
+  else if(C.m==="set"){ const out=[]; for(const k of ROLE_KINDS)if((S.roles||{})[k]!==C.set[k])out.push(...setRole(S,k,C.set[k]));
+    const kpNew=C.set.kp&&C.set.kp!==S.kp; if(kpNew)S.kp=C.set.kp;
+    persist(S); if(out.length)setTimeout(()=>infoBar(out),0);
+    if(kpNew&&rareOn(S,S.kp)){ C.m="home"; sndUi("ok"); showClub(true); cutIn(CARDS[S.kp],"H"); return; } }
+  C.m="home"; sndUi("ok"); showClub(true);
+}
+/** 青(戻る) */
+function cabBack(){ const C=cabSt(); if(C.m!=="home"){ C.m="home"; sndUi("tap"); showClub(true); } else goTab("home"); }
+/** 黄(KP)。KP の選び直しへ。もう一度で戻る */
+function cabKp(){ const C=cabSt(); if(C.m==="set"&&C.r===0)C.m="home"; else if(C.m==="set"){ const n=CAB_ROWS.length, o=((0-C.r)%n+n)%n; C.wd=o===1?1:o===n-1?-1:0; C.r=0; } else cabEnter("kp"); sndUi("tap"); showClub(true); }
+/** 盤面の選手を押したとき(KP・SET PLAY の間は候補にする)。扱ったら true */
+function cabPickCard(id){
+  if(!cabOn())return false; const S=CL.S, C=cabSt(), on=S.sq.indexOf(id)<11;
+  if(C.m==="set"){ const kd=CAB_ROWS[C.r]; if(cabRoleOpts(S,kd).includes(id)){ C.set[kd]=id; sndUi("tap"); } showClub(true); return true; }
+  return false;
+}
+function cabRadar(S){
+  const G=S.g.graph, R=TUNING.grow.graph, gv={}; for(const a in G)gv[a]=G[a]/R.max;
+  const allG=graphGoldN(S)>=3, pw=teamAxisPower(S), pv={}; for(const a in pw)pv[a]=pw[a]/STAT_MAX;
+  return radarSvg([{ v:pv, color:"#cfd3da", fill:"#cfd3da", op:0.25 },{ v:gv, color:allG?'#e8b11c':teamColor(myTeam(S)), op:allG?0.55:0.35 }],{ gold:S.g.gold, cls:"cab-radar"+(allG?' gold':'') });
+}
+const cabMk=(S,k,id)=>{ const c=id&&CARDS[id]; if(!c)return ''; if(k==="kp"){ const st=styleOfCard(c); return st?rankChip(myStyleRank(S,st,id)):''; } const mk=k==="cap"?CAP_MARK[capApt(c)]:kickMark(S,id,k); return '<em class="mk m'+mk+'">'+mk+'</em>'; };
+/** 縦に回るホイール(SET PLAY・TAGS)。n 個のうち cur が真ん中。d … 前の描画から回った向き(回る動きに使う)。cell(j,o) で中身 */
+function cabWheel(n,cur,d,cell,cls,rowCls){
+  const tf=o=>'translateY('+(o*38)+'px) rotateX('+(-o*38)+'deg) scale('+(1-Math.abs(o)*0.1).toFixed(2)+')', op=o=>[1,0.45,0][Math.min(2,Math.abs(o))];
+  let h='';
+  for(let j=0;j<n;j++){ let o=((j-cur)%n+n)%n; if(o>n/2)o-=n; const p=n>2?o+d:o;
+    h+='<div class="wi'+(o===0?' cur':'')+(rowCls?rowCls(j):'')+'" style="--tf:'+tf(o)+';--op:'+op(o)+';--ptf:'+tf(p)+';--pop:'+op(p)+';z-index:'+(3-Math.min(3,Math.abs(o)))+'">'+cell(j,o)+'</div>'; }
+  return '<div class="cab-wheel'+(cls||'')+(d&&n>2?' pre':'')+'">'+h+'</div>';
+}
+const CAB_WHEN={ start:"先発のとき", sub:"途中から出たとき", final:"決勝", hot:"絶好調のとき", cold:"不調以下のとき" };
+/**
+ * SQUAD の TAGS の中身(→docs/61 §61.3)。{ name, cls, cat, who, desc, left, g:[{ who, when, add:{能力:量} }], mul:[{ lb, v:{能力:倍率} | txt }] }
+ * 能力の上乗せは試合と同じ量(TUNING.tag.stat。1つの能力の合計は statCap まで)
+ */
+function cabTagItems(S){
+  const T=TUNING.tag, xi=S.sq.slice(0,11), out=[];
+  const grp=(L,whoOf)=>{ const g=[]; for(const x of L||[]){ const w=whoOf(x), wh=x.when||"", o=g.find(y=>y.who===w&&y.when===wh)||(g.push({ who:w, when:wh, add:{} }),g[g.length-1]);
+    for(const k of x.st)o.add[k]=(o.add[k]||0)+(x.neg?-1:1)*T.stat[x.k]; } return g; };
+  if(S.tset&&titleOf(S.tset)&&TITLE_FX[S.tset])out.push({ name:titleOf(S.tset).name, cls:'up ttl mgr', cat:'監督称号', desc:TITLE_FX[S.tset].desc, g:[], mul:[] });
+  for(const t of teamTagsView(S)){
+    if(t.combo){ const id=t.id.slice(3), C=COMBOS[id], c=activeCombos(S).find(x=>x.id===id); if(!C)continue;
+      out.push({ name:C.name, cls:'up cmb', cat:C.special?'特別なコンビ':'コンビ', who:c?c.ids.map(x=>nameOf(CARDS[x])).join("・"):'', desc:'メンバーがそろってピッチにいるあいだ', g:[], mul:[{ lb:COMBO_FX[C.eff][0], txt:'×'+(1+comboK(C)).toFixed(1) }] }); continue; }
+    const D=TAGS[t.id]; if(!D)continue;
+    out.push({ name:D.name, cls:(D.pol<0?'dn':'up')+(t.title?' ttl':''), cat:t.title?(D.sub==="nation"?'国の称号':'クラブの称号'):'チーム', left:t.left, desc:t.desc||D.desc,
+      g:grp(D.stat,x=>TAG_WHO[x.who||"all"]), mul:[] });
+  }
+  for(const id of xi){ const U=TAGS["u_"+id]; if(!U)continue; const nm=nameOf(CARDS[id]), mv={};
+    if(U.ufx)for(const x of U.ufx)for(const k of x.st)mv[k]=(mv[k]||1)+T.stat[x.k]*T.uniqK;
+    out.push({ name:U.name, cls:'up unq', cat:'固有', who:CARDS[id].no+' '+nm, desc:(U.desc||"").replace(/^[^:]*: /,""), g:grp(U.ustat,()=>nm), mul:Object.keys(mv).length?[{ lb:'試合の中の効き', v:mv }]:[] }); }
+  for(const n of nearCombos(S)){ const C=COMBOS[n.id], known=S.coll[n.miss]||comboSeen(S,n.id);
+    out.push({ name:C.name, cls:'up cmb near', cat:'あと1人', who:C.ids.map(id=>id!==n.miss?nameOf(CARDS[id]):known?nameOf(CARDS[id])+(S.sq.includes(id)?'(控え)':''):'?').join("・"),
+      desc:'そろうと: '+COMBO_FX[C.eff][0], g:[], mul:[{ lb:COMBO_FX[C.eff][0], txt:'×'+(1+comboK(C)).toFixed(1) }] }); }
+  return out;
+}
+/** TAGS の効き目の札: 誰に・いつ、6つの能力の上乗せ(赤 = 上がる・グレー = 下がる)、試合の中の倍率 */
+function cabTagInfo(x){
+  const cell=(k,v,f)=>'<span class="'+(v>0&&f!=="x"||f==="x"&&v>1?'u':v<0?'d':'z')+'"><small>'+STAT_LABEL[k]+'</small>'+(f==="x"?(v?'×'+v.toFixed(2):'–'):v?(v>0?'+':'')+v:'–')+'</span>';
+  const T=TUNING.tag;
+  return '<div class="cab-ti"><i class="plt">DESCRIPTION</i>'+(x.who?'<p class="tw">'+x.who+(x.left?'<i>'+x.left+'</i>':'')+'</p>':x.left?'<p class="tw"><i>'+x.left+'</i></p>':'')+
+    (x.desc?'<p class="td">'+x.desc+'</p>':'')+
+    x.g.map(g=>'<div class="tg6"><b>'+g.who+(g.when?' ・ '+CAB_WHEN[g.when]:'')+'</b><div class="ps">'+STATS.map(k=>cell(k,g.add[k]?Math.max(-T.statCap,Math.min(T.statCap,g.add[k])):0)).join("")+'</div></div>').join("")+
+    x.mul.map(m=>m.v?'<div class="tg6"><b>'+m.lb+'</b><div class="ps">'+STATS.map(k=>cell(k,m.v[k]||0,"x")).join("")+'</div></div>':'<p class="tm"><b>'+m.lb+'</b><em>'+m.txt+'</em></p>').join("")+'</div>';
+}
+/** SET PLAY の選手の簡易情報: 名前・向き不向き・OVR(カードの数値)と6つの能力。base を渡すと差を色で */
+function cabPlInfo(S,k,id,base,cls,lbl){
+  const c=id&&growCard(S,CARDS[id]), b=base&&growCard(S,CARDS[base]);
+  const pl=lbl?'<i class="plt">'+lbl+'</i>':'';
+  if(!c)return '<div class="cab-pi '+cls+' none">'+pl+'<b class="pn">'+(k==="cap"?'未任命':'自動')+'</b></div>';
+  const cmp=(v,w)=>b&&id!==base?(v>w+0.05?' u':v<w-0.05?' d':''):'', tot=statTotal(c);
+  return '<div class="cab-pi '+cls+'">'+pl+'<div class="ph">'+cabMk(S,k,id)+'<b class="pn">'+nameOf(CARDS[id])+(k==="kp"&&styleOfCard(CARDS[id])?'<small class="pst">'+styleOfCard(CARDS[id]).name+'</small>':'')+'</b><span class="po'+cmp(tot,b?statTotal(b):0)+'"><small>OVR</small>'+Math.round(tot)+'</span></div>'+
+    '<div class="ps">'+STATS.map(s=>'<span class="'+cmp(c[s],b?b[s]:0)+'"><small>'+STAT_LABEL[s]+'</small>'+Math.round(c[s])+'</span>').join("")+'</div></div>';
+}
+/** 陣形を選んでいる間の OVR の見込み: 上がるなら赤い ▲、下がるならグレーの ▼(→docs/61 §61.3) */
+function cabOvrDelta(S,C){
+  if(C.m!=="form"||!C.auto)return "";
+  const d=Math.round((C.auto.ovr-teamOvr(S))*10)/10; if(!d)return "";
+  return '<i class="dv '+(d>0?'u':'d')+'">'+(d>0?'▲':'▼')+Math.abs(d).toFixed(1)+'</i>';
+}
+function cabViewHtml(S,C){
+  let r='';
+  if(C.m==="home"){
+    // チームシート: 陣形・KP・セットプレイ。札を押すとその設定へ
+    const R=S.roles||{}, kc=S.kp&&CARDS[S.kp], kst=kc?styleOfCard(kc):null;
+    r='<button class="cab-pl pl-kp" data-act="cabgo" data-v="kp"><i class="plt">KEY PLAYER</i><b>'+(kc?nameOf(kc):'—')+'</b>'+(kst?'<span>'+kst.name+' '+rankChip(myStyleRank(S,kst,S.kp))+'</span>':'')+'</button>'+
+      '<button class="cab-pl pl-set" data-act="cabgo" data-v="set"><i class="plt">SET PLAY</i>'+ROLE_KINDS.map(k=>{ const c=R[k]&&CARDS[R[k]]; return '<span><small>'+ROLE_LABEL[k]+'</small><em>'+(c?nameOf(c):'—')+'</em></span>'; }).join("")+'</button>'+
+      '<button class="cab-pl pl-form" data-act="cabgo" data-v="form"><i class="plt">FORMATION</i><b>'+S.form+'</b></button>'+
+      // チームの称号(クラブ・国)。押すと TAGS のその札へ
+      (()=>{ const L=cabTagItems(S), ttl=L.map((x,j)=>[x,j]).filter(([x])=>/の称号$/.test(x.cat)); if(!ttl.length)return '';
+        return '<button class="cab-pl pl-ttl" data-act="cabttl" data-v="'+ttl[0][1]+'"><i class="plt">TITLE</i><span>'+ttl.map(([x])=>tagSpan(x)).join("")+'</span></button>'; })();
+  } else if(C.m==="form"){
+    const f=SQ_FORMS[C.f], F=FORMS[f];
+    // 見本の図の左右の中段に ◀ ▶、名前は図の下(→docs/61 §61.3)
+    r='<div class="cab-fbox"><button class="ar" data-act="cabk" data-k="left" aria-label="前の陣形"></button>'+
+      '<div class="cab-fmini" data-act="cabok" role="button" aria-label="この陣形にする" style="aspect-ratio:'+TUNING.play.boardAspect+'"><u class="fm fr"></u><u class="fm hl"></u><u class="fm pa t"></u><u class="fm pa b"></u><u class="fm ga t"></u><u class="fm ga b"></u><u class="fm cc"></u>'+F.map((p,i)=>{ const q=sqPos(p[0],p[1],i===0); return '<i style="left:'+q.l.toFixed(1)+'%;top:'+q.t.toFixed(1)+'%"></i>'; }).join("")+
+      // 入れ替わる選手は図の上に浮かせる(図の大きさを変えない)
+      (C.auto&&C.auto.inn.length?'<div class="cab-auto"><i class="plt">CHANGE</i>'+C.auto.inn.map((x,j)=>'<p><i class="in">IN</i>'+nameOf(CARDS[x])+'<i class="out">OUT</i>'+nameOf(CARDS[C.auto.out[j]])+'</p>').join("")+'</div>':'')+'</div>'+
+      '<button class="ar r" data-act="cabk" data-k="right" aria-label="次の陣形"></button></div>'+
+      '<button class="cab-fname'+(f===S.form?' now':'')+'" data-act="cabok">'+f+'</button>';
+  } else if(C.m==="set"){
+    // 縦に回るホイール(→docs/61 §61.3)。真ん中が選んでいる役。上下の十字・縦のはらい・ホイールで回す
+    const d=C.wd||0; C.wd=0;
+    r=cabWheel(CAB_ROWS.length,C.r,d,(j,o)=>{ const k=CAB_ROWS[j], id=C.set[k], c=id&&CARDS[id];
+      const nm=cabMk(S,k,id)+'<span>'+(c?nameOf(c):k==="cap"?'未任命':'自動')+'</span>';
+      return o===0?'<b class="lb">'+CAB_LABEL[k]+'</b><button class="ar" data-act="cabsr" data-v="'+j+'" data-k="left" aria-label="前の選手"></button><span class="nm">'+nm+'</span><button class="ar r" data-act="cabsr" data-v="'+j+'" data-k="right" aria-label="次の選手"></button>'
+        :'<button class="row" data-act="cabrow" data-v="'+j+'"><b class="lb">'+CAB_LABEL[k]+'</b><span class="nm">'+nm+'</span></button>'; },'',
+      j=>(CAB_ROWS[j]==="kp"?' kp':'')+(C.set[CAB_ROWS[j]]!==cabCur(S,CAB_ROWS[j])?' chg':''));
+    // 上に今の選手、下に切り替え先の選手(6つの能力と OVR。切り替え先は今より上なら赤・下ならグレー)
+    const kd=CAB_ROWS[C.r], now=cabCur(S,kd), nx=C.set[kd]||null;
+    r=cabPlInfo(S,kd,now,null,'now','NOW')+r+cabPlInfo(S,kd,nx,now,'nx'+(nx===now?' same':''),'NEXT');
+  } else if(C.m==="tags"){
+    // 縦に回るホイールでタグを選び、下に効き目(誰に・6つの能力の上乗せ・試合の中の倍率)
+    const L=cabTagItems(S);
+    if(!L.length)r='<p class="cab-none">—</p>';
+    else { const t=Math.min(C.t||0,L.length-1), d=C.wd||0; C.t=t; C.wd=0;
+      r=cabWheel(L.length,t,d,(j,o)=>{ const x=L[j];
+        return o===0?'<span class="nm">'+tagSpan(x)+'<small class="tc">'+x.cat+'</small></span>':'<button class="row" data-act="cabtrow" data-v="'+j+'"><span class="nm"><b class="tn">'+x.name+'</b><small class="tc">'+x.cat+'</small></span></button>'; },' tw')+cabTagInfo(L[t]); }
+  }
+  return '<button class="cab-l" data-act="ggopen" aria-label="OVR の内訳を開く"><span class="cab-rd">'+cabRadar(S)+'</span>'+
+    '<span class="cab-ovr"><small>OVR</small><b>'+teamOvr(S).toFixed(1)+'</b>'+cabOvrDelta(S,C)+'</span></button><div class="cab-r m-'+C.m+'">'+r+'</div>';
+}
+function squadCabHtml(){
+  const S=CL.S, C=cabSt(); fillLayout(S);
+  const on=S.sq.slice(0,11), bench=S.sq.slice(11);
+  const gh=C.m==="form"?FORMS[SQ_FORMS[C.f]].map((p,i)=>{ const q=sqPos(p[0],p[1],i===0); return '<i class="cab-gh" style="left:'+q.l.toFixed(2)+'%;top:'+q.t.toFixed(2)+'%"></i>'; }).join(""):'';
+  const out=C.m==="form"&&C.auto?C.auto.out:[];
+  // ヘッダにメニュー(→docs/61 §61.3)。映像の下は試合と同じ KP の帯
+  // 上は HOME と同じヘッダ、その下に小さなタブ(→docs/61 §61.3)
+  return '<div class="cab-disp">'+homeHeadHtml()+
+    '<nav class="subtabs cab-menu">'+CAB_MENU.map(([k,l],j)=>'<button class="'+(C.m===k?'on':'')+(C.m==="home"&&C.i===j&&k!=="home"?' cur':'')+'" data-act="cabgo" data-v="'+k+'">'+l+'</button>').join("")+'</nav>'+
+    '<div class="cab-view">'+cabViewHtml(S,C)+'</div>'+
+    '</div><div class="cab-deck"><div class="sq-3col sq-2col">'+
+    '<div class="sq-pitch'+(C.m==="set"&&C.r===0?' kpmode':C.m==="set"?' setmode':'')+'" id="sqPitch">'+
+    '<i class="pm half"></i><i class="pm circ"></i><i class="pm pa top"></i><i class="pm pa bot"></i><i class="pm ga top"></i><i class="pm ga bot"></i>'+
+    (CL.noLinks?'':sqLinksSvg())+gh+on.map((id,i)=>sqTokenHtml(id,i,true).replace('class="sqc ','class="sqc '+
+      (C.m==="set"&&C.r===0&&!styleOfCard(CARDS[id])?'dim ':'')+(C.m==="set"&&C.set[CAB_ROWS[C.r]]===id?'cand ':'')+(out.includes(id)?'aout ':''))).join("")+
+    '</div><div class="sq-side"><div class="sq-bench"><span class="lbl">SUB</span>'+bench.map((id,j)=>sqTokenHtml(id,11+j,false).replace('class="sqc ','class="sqc '+(C.m==="form"&&C.auto&&C.auto.inn.includes(id)?'ain ':''))).join("")+'</div></div></div></div>'+
+    cabPadHtml();
+}
+/** 試合と同じ操作の台(見た目は #pad の決まりを build.py が #cpad に写す) */
+function cabPadHtml(){
+  return '<div id="cpad"><div class="cross">'+
+    '<button class="btn tac up" data-act="cabk" data-k="up" aria-label="上"></button><button class="btn tac lf" data-act="cabk" data-k="left" aria-label="左"></button>'+
+    '<button class="btn tac md" data-act="none" tabindex="-1" aria-hidden="true"></button>'+
+    '<button class="btn tac rt" data-act="cabk" data-k="right" aria-label="右"></button><button class="btn tac dn" data-act="cabk" data-k="down" aria-label="下"></button></div>'+
+    '<div class="mid"><button class="btn btn-kp'+(cabSt().m==="set"&&cabSt().r===0?' on':'')+'" data-act="cabkp">KP</button></div>'+
+    '<div class="act"><button class="btn btn-shoot" data-act="cabok" aria-label="決定">OK</button><button class="btn btn-keeper" data-act="cabback" aria-label="戻る">BACK</button></div></div>';
+}
+/** 盤面の大きさを試合と同じ式で(→docs/61。board.js の fitBoard) */
+function cabFit(){
+  const m=document.querySelector("#club .cl-main.cabm"); if(!m)return;
+  const dk=m.querySelector(".cab-deck"), p=m.querySelector(".sq-pitch"), sd=m.querySelector(".sq-side"); if(!dk||!p||!sd)return;
+  const P=TUNING.play, bw=TUNING.view.cabBench, top=TUNING.view.cabTop, dw=dk.clientWidth, dh=dk.clientHeight-top;
+  const w=Math.min(dw-2*bw,Math.round(dh*P.boardAspect)), bh=Math.min(dh,Math.round(w/P.boardAspect));
+  const set=(el,o)=>{ for(const k in o)el.style.setProperty(k,o[k],"important"); };   // SQUAD の盤面の決まり(幅・比率)より強く
+  set(p,{ width:w+"px", height:bh+"px", "margin-left":Math.round((dw-w-bw)/2)+"px", "margin-top":top+"px", "aspect-ratio":"auto" });   // 盤面と控えをひとまとめに中央へ(試合と同じ位置)
+  set(sd,{ width:bw+"px", "flex-basis":bw+"px", height:bh+"px", "margin-top":top+"px" });
+}
+window.addEventListener("resize",()=>cabFit());
+/** SET PLAY のホイール: 回る動きを始め、縦のはらいとマウスのホイールで回す */
+function cabWheelBind(){
+  const w=document.querySelector("#club .cab-wheel"); if(!w)return;
+  if(w.classList.contains("pre"))requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove("pre")));
+  let y0=null;
+  w.addEventListener("touchstart",e=>{ y0=e.touches[0].clientY; },{ passive:true });
+  w.addEventListener("touchend",e=>{ if(y0==null)return; const dy=e.changedTouches[0].clientY-y0; y0=null; if(Math.abs(dy)>24)cabKey(dy<0?"down":"up"); },{ passive:true });
+  w.addEventListener("wheel",e=>{ e.preventDefault(); if(Math.abs(e.deltaY)>4)cabKey(e.deltaY>0?"down":"up"); },{ passive:false });
+}
+window.addEventListener("keydown",e=>{
+  if(!document.querySelector("#club.on .cl-main.cabm")||document.querySelector("#club .kmodal")||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return;
+  const k={ ArrowUp:"up", ArrowDown:"down", ArrowLeft:"left", ArrowRight:"right" }[e.key];
+  if(k){ e.preventDefault(); cabKey(k); } else if(e.key==="Enter"){ e.preventDefault(); cabOk(); } else if(e.key==="Escape"||e.key==="Backspace"){ e.preventDefault(); cabBack(); }
+});
 /** 選手を選ぶ。2人目で入れ替え(→pool.js moveSquad)。任命の枠を選んでいるときは、その役に任命する */
 function sqPick(id){
   const S=CL.S;
+  if(cabPickCard(id))return;
   if(CL.roleSel){
     if(S.sq.indexOf(id)<11){ const m=setRole(S,CL.roleSel,id); CL.roleSel=null; persist(S); showClub(true); infoBar(m); return; }
     showClub(true); return;
@@ -2737,9 +2959,10 @@ function clubHtml(){
   if(CL.paperI!=null)return paperHtml(CL.paperI);
   if(CL.flow==="prep"&&!CL.S.termOver)return prepHtml();
   // フッターのタブの画面には、どれも HOME と同じヘッダ(HOME と SQUAD は自分で出す。→docs/14 §14.105)
-  const body=CL.tab==="squad"?squadHtml():CL.tab==="cards"?homeHeadHtml()+collectionHtml():CL.tab==="season"?homeHeadHtml()+seasonHtml()
+  const cab=CL.tab==="squad";
+  const body=cab?squadCabHtml():CL.tab==="cards"?homeHeadHtml()+collectionHtml():CL.tab==="season"?homeHeadHtml()+seasonHtml()
     :CL.tab==="club"?homeHeadHtml()+clubTabHtml():CL.tab==="mgr"?homeHeadHtml()+managerTabHtml():homeHtml();
-  return '<div class="cl-main tab-'+CL.tab+'">'+body+'</div>'+tabbarHtml()+
+  return '<div class="cl-main tab-'+CL.tab+(cab?' cabm':'')+'">'+body+'</div>'+(cab?'':tabbarHtml())+
     (CL.tab==="cards"&&CL.sel&&CARDS[CL.sel]?cardModalHtml(CL.sel,CL.kList||[]):'')+(CL.tab==="squad"&&CL.ggOpen?ggModalHtml():'')+(CL.tab==="squad"&&CL.kpOpen?kpModalHtml():'')+(CL.tab==="season"?(CL.brView?bracketModalHtml():'')+(CL.oppView?oppViewModalHtml()+(CL.oppSel?oppCardModalHtml():''):''):'')+(CL.tab==="squad"&&CL.tagsOpen?tagsModalHtml():'')+(CL.tab==="squad"&&CL.sqSel&&!CL.kpOpen&&!CL.ggOpen&&!CL.tagsOpen?sqModalHtml():'')+(CL.mrepOpen&&CL.S.mrep?mrepModalHtml():'')+(CL.trepOpen&&CL.S.tend?trepModalHtml():'')+(CL.confirm?confirmHtml():'');
 }
 
@@ -2803,7 +3026,7 @@ function onClubClick(e){
     if(CL.nxSpin)CL.nxSpin(run); else run(); return; }
   if(act==="comm")CL.chat=null;
   if(act==="sub"){ CL.sub[b.dataset.k]=b.dataset.v; if(b.dataset.v!=="set")CL.set=false; showClub(); return; }   // 中のタブ(→docs/60 U2)
-  if(act==="tab"){ CL.tab=b.dataset.v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); return; }
+  if(act==="tab"){ CL.cab=null; CL.tab=b.dataset.v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); return; }
   if(act==="secpick"){ chooseSec(S,b.dataset.v); CL.secOpen=false; CL.msg=[secOf(S).name+"「"+SEC_LINES[secOf(S).id].hello+"」"]; save(); showClub(true); return; }
   if(act==="secopen"){ CL.secOpen=true; showClub(true); return; }
   if(act==="tutgo"){ tutMatchStart(); return; }
@@ -2828,6 +3051,15 @@ function onClubClick(e){
   if(act==="scoopans"){ const out=scoopAnswer(S,+b.dataset.i); CL.msg=out; save(); showClub(true); return; }
   if(act==="fulltable"){ CL.fullTable=!CL.fullTable; showClub(true); return; }
   if(act==="none")return;
+  if(act==="cabk"){ cabKey(b.dataset.k); return; }   // SQUAD の筐体(→docs/61)
+  if(act==="cabok"){ cabOk(); return; }
+  if(act==="cabback"){ cabBack(); return; }
+  if(act==="cabkp"){ cabKp(); return; }
+  if(act==="cabgo"){ const C=cabSt(), v=b.dataset.v; if(C.m===v)return; cabEnter(v); sndUi("tap"); showClub(true); return; }   // タブは切り替えだけ(押し直しで閉じない)
+  if(act==="cabttl"){ cabEnter("tags"); cabSt().t=+b.dataset.v; cabSt().wd=0; sndUi("tap"); showClub(true); return; }
+  if(act==="cabtrow"){ const C=cabSt(), n=cabTagItems(S).length, v=+b.dataset.v, o=((v-(C.t||0))%n+n)%n; C.wd=n>2&&o===1?1:n>2&&o===n-1?-1:0; C.t=v; sndUi("tap"); showClub(true); return; }
+  if(act==="cabrow"){ const C=cabSt(), n=CAB_ROWS.length, v=+b.dataset.v, o=((v-C.r)%n+n)%n; C.wd=o===1?1:o===n-1?-1:0; C.r=v; sndUi("tap"); showClub(true); return; }
+  if(act==="cabsr"){ const C=cabSt(); C.r=+b.dataset.v; cabKey(b.dataset.k); return; }
   if(act==="htopen"){ CL.htOpen=!CL.htOpen; showClub(true); return; }
   if(act==="htset"){ CL.htOpen=true; if(!toggleHt(S,b.dataset.v))CL.msg=["ハーフタイムの指示は "+TUNING.ht.max+" つまで"]; save(); showClub(true); return; }
   if(act==="mab"){ if(!toggleMab(S,b.dataset.v))CL.msg=["チームスタイルは "+TUNING.mab.max+" つまで"]; save(); showClub(true); return; }
@@ -2959,7 +3191,7 @@ function onClubClick(e){
     showClub(true);
   }
   else if(act==="sqpick")sqPick(b.dataset.id);
-  else if(act==="sqform"){ setForm(S,b.dataset.v); CL.sqSel=null; save(); showClub(true); }
+  else if(act==="sqform"){ formAuto(S,b.dataset.v); CL.sqSel=null; save(); showClub(true); }
   else if(act==="sqauto"){ autoSquad(S); CL.sqSel=null; CL.msg=[]; save(); showClub(true); sndUi("ok"); }
   else if(act==="sqrole"){ const k=b.dataset.v; CL.sqSel=null; CL.roleMsg=null; let ib=null;
     if(CL.roleSel===k){ if(S.roles[k])ib=setRole(S,k,null); CL.roleSel=null; save(); }   // もう一度押すと解く
@@ -3009,5 +3241,5 @@ function onClubClick(e){
 /** 監督室の <select>(フォーメーションのプルダウンなど)。data-chg に名前 */
 function onClubChange(e){
   const t=e.target; if(!t||!t.dataset||!t.dataset.chg)return;
-  if(t.dataset.chg==="sqform"){ setForm(CL.S,t.value); CL.sqSel=null; persist(CL.S); showClub(true); }
+  if(t.dataset.chg==="sqform"){ formAuto(CL.S,t.value); CL.sqSel=null; persist(CL.S); showClub(true); }
 }

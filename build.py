@@ -44,6 +44,19 @@ def _join(sub, names):
     return "\n\n".join((SRC / sub / n).read_text(encoding="utf-8").strip() for n in names)
 
 
+def _cab_pad(css):
+    """試合の操作の台(#pad)の決まりを、監督室の筐体の台(#cpad)にも写す(→docs/61)。同じ見た目を1か所で直せるように"""
+    import re
+    def dup(m):
+        sel, body = m.group(1), m.group(2)
+        clean = re.sub(r"/\*.*?\*/", "", sel, flags=re.S)
+        parts = [p for p in clean.split(",") if re.search(r"#pad(?![\w-])", p)]
+        if not parts:
+            return m.group(0)
+        return m.group(0) + ",".join(re.sub(r"#pad(?![\w-])", "#cpad", p.strip()) for p in parts) + "{" + body + "}"
+    return re.sub(r"([^{}]+)\{([^{}]*)\}", dup, css)
+
+
 def _font_css():
     """src/assets/fonts の woff2 を base64 で埋め込む(外へ取りに行かない。オフラインで動く)"""
     import base64
@@ -109,7 +122,7 @@ def assemble(real=False):
     for mark in ("/*__CSS__*/", "/*__JS__*/"):
         if html.count(mark) != 1:
             sys.exit("ERROR: src/index.html に %s が1つだけ必要です" % mark)
-    html = html.replace("/*__CSS__*/", _font_css() + "\n\n" + _join("css", CSS_FILES))
+    html = html.replace("/*__CSS__*/", _font_css() + "\n\n" + _cab_pad(_join("css", CSS_FILES)))
     js = _join("js", JS_FILES[:-1]) + "\n\n" + (_pack_js() + "\n\n" if real else "") + _join("js", JS_FILES[-1:])
     if real:   # 電話で読み込む用に、実名と絵を1つにまとめたパックも書き出す(Git管理外。→docs/42 §42.3)
         out = ROOT / "packs" / "out" / "wcc_f-pack.local.json"

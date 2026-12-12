@@ -12,11 +12,11 @@ const LONG_MS=420;                           // これだけ動かさずに押�
 const LIFT_PX=34;                            // ドラッグ中、カードを指より上に出す量(動いた量に合わせて徐々に)
 const DRAG_PX=12;                            // 盤面のカードは、これ以上動かしたらドラッグ(指ブレで位置が変わらないように →docs/14)
 
-// 盤面の % 座標 [左, 上]。端のカードが切れないよう内側に寄せる(SQUAD の盤面と同じ考え方 →clubui.js sqPos)
-const bdPos=(h,x)=>[9+x*0.82, 93-h*86];
-function bdInv(cx,cy){
+// 盤面の % 座標 [左, 上]。横は端のカードが切れないよう内側に寄せる。縦は SQUAD と同じ折れ線(キーパーだけ別の目盛り。clubui.js の SQ_Y / SQ_GK →docs/60 §60.7)
+const bdPos=(h,x,gk)=>[9+x*0.82, sqT(h,gk)];
+function bdInv(cx,cy,gk){
   const r=BD.board.getBoundingClientRect();
-  return { x:((cx-r.left)/r.width*100-9)/0.82, h:(93-(cy-r.top)/r.height*100)/86 };
+  return { x:((cx-r.left)/r.width*100-9)/0.82, h:sqH((cy-r.top)/r.height*100,gk) };
 }
 const aptClass=a=>a>=TUNING.apt.own?"a0":a>=TUNING.apt.group?"a1":"a2";
 
@@ -39,11 +39,12 @@ function initBoard(){
   BD.bench=document.getElementById("bench");
   // ペナルティエリアを判定と同じ値から引く(自陣 h≦1-boxH / 敵陣 h≧boxH / 左右は中央 ±boxX)
   const O=TUNING.rule, lf=bdPos(0,50-O.boxX)[0], rt=100-bdPos(0,50+O.boxX)[0];
-  const depth=100-bdPos(1-O.boxH,0)[1];       // 自陣のエリアの奥行き(下の端から)
+  // 奥行き: 自陣はキーパーの目盛り(キーパーが出られる端と線がそろう)、敵陣はほかの選手の目盛り
+  const depth={ paOwn:100-bdPos(1-O.boxH,0,true)[1], paOpp:bdPos(O.boxH,0)[1] };
   for(const id of ["paOwn","paOpp"]){
     const el=document.getElementById(id);
     el.style.left=lf+"%"; el.style.right=rt+"%";
-    el.style.height="calc("+depth+"% - 6px)";
+    el.style.height="calc("+depth[id]+"% - 6px)";
   }
   fitBoard();
   window.addEventListener("resize",fitBoard);
@@ -113,7 +114,7 @@ function syncBoard(M){
     const el=BD.map.get(p.id);
     if(!el)continue;
     if(!(BD.drag&&BD.drag.id===p.id&&!BD.drag.bench)){
-      const [l,t]=bdPos(p.h,p.ux!=null?p.ux:p.x);   // 盤面は監督が置いた位置(特性で開く・絞るのは試合の中の立ち位置。→docs/32 §32.13)
+      const [l,t]=bdPos(p.h,p.ux!=null?p.ux:p.x,p.gk);   // 盤面は監督が置いた位置(特性で開く・絞るのは試合の中の立ち位置。→docs/32 §32.13)
       el.style.left=l+"%"; el.style.top=t+"%";
       setCardLook(el,p.gk?"GK":posAt(p.h,p.ux!=null?p.ux:p.x),p.apt);   // 表記は SQUAD と同じ細かいポジション(見た目だけ。→docs/17・docs/54 A5)
     }
@@ -150,8 +151,8 @@ function bindFieldDrag(el,id,gk){
     if(!d.moved&&dist<DRAG_PX)return;
     if(!d.moved){ d.moved=true; clearTimeout(d.timer); hideInfo(); bdAptOn(id); }   // 動かし始めたら適性の色(→docs/14 §14.14)
     const lift=Math.min(LIFT_PX,(dist-DRAG_PX)*1.2);
-    const raw=bdInv(e.clientX-d.gx,e.clientY-d.gy-lift), q=clampPos(gk,raw.h,raw.x), h=q.h, x=q.x;
-    const [l,t]=bdPos(h,x);
+    const raw=bdInv(e.clientX-d.gx,e.clientY-d.gy-lift,gk), q=clampPos(gk,raw.h,raw.x), h=q.h, x=q.x;
+    const [l,t]=bdPos(h,x,gk);
     el.style.left=l+"%"; el.style.top=t+"%";
     const role=gk?"GK":posAt(h,x);   // 細かいポジション(→docs/17)
     setCardLook(el,role,aptOf(CARDS[id],role));
