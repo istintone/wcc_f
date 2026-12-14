@@ -184,13 +184,15 @@ function trainDesc(o){
  * 金色が3つ(各対に1つ)そろうと黄金期: golden 試合のあいだ全員が絶好調 */
 const graphCap=S=>{ const R=TUNING.grow.graph; return R.cap+(S.biz?R.capFac[S.biz.fac.tact||0]||0:0); };
 const graphGoldN=S=>Object.keys(S.g.gold).filter(a=>S.g.gold[a]).length;
+/** 成長グラフに足す。返すのは実際に動いた量。伸ばす練習で軸が下がることはなく、対角が削られるのは伸びたぶんまで(反作用。→docs/15) */
 function graphAdd(S,a,v){
   const R=TUNING.grow.graph, g=S.g.graph, gold=S.g.gold, b=AXIS_PAIR[a], cap=graphCap(S);
-  if(gold[a]||!v)return;
-  if(v<0){ g[a]=Math.max(0,g[a]+v); return; }
-  g[a]=Math.min(gold[b]?cap-R.max:R.max,g[a]+v);
-  const over=g[a]+g[b]-cap;
-  if(over>0)g[b]=Math.max(0,g[b]-over);
+  if(gold[a]||!v)return 0;
+  if(v<0){ const o=g[a]; g[a]=Math.max(0,g[a]+v); return g[a]-o; }
+  const o=g[a]; g[a]=Math.max(o,Math.min(gold[b]?cap-R.max:R.max,g[a]+v));
+  const gain=g[a]-o, over=Math.min(gain,g[a]+g[b]-cap);
+  if(over>0&&!gold[b])g[b]=Math.max(0,g[b]-over);
+  return gain;
 }
 /** 練習で伸ばした軸のうち、練習の前から MAX だったものが限界突破するか見る。3つそろえば黄金期 */
 function graphBreak(S,axes,out){
@@ -305,8 +307,10 @@ function doTraining(S,i,intensity){
         linkExp(S,xi[a],xi[b],e.link*k*linkBonusK(xi[a],xi[b]),linkCap(xi[a],xi[b]));
     }
     if(e.set)S.g.set=Math.min(G0.set.max,S.g.set+G0.set.per*e.set*k*(tsetOf(S,"setK")||1)*mtK(S,"set"));
-    for(const a of t.down)graphAdd(S,a,-R.down*k);
-    for(const a of t.up)graphAdd(S,a,(all?R.upAll:R.up)*k*gk);
+    // 上げてから下げる。下がるのは伸びたぶんの反作用なので、伸びた割合だけ(MAX でもう伸びなければ下がらない)
+    const want=t.up.length*(all?R.upAll:R.up)*k*gk, got=[...t.up].reduce((s,a)=>s+graphAdd(S,a,(all?R.upAll:R.up)*k*gk),0);
+    const ratio=want>0?Math.max(0,Math.min(1,got/want)):0;
+    for(const a of t.down)graphAdd(S,a,-R.down*k*ratio);
     ups=[...t.up];
     // ハーフタイムの指示を身につける(称号のレア訓練を unlock 回。任期の中だけ。→docs/26 §26.5)
     if(!o.ev&&titleTrainPool(S).includes(o.sp)){ const c=S.g.htc||(S.g.htc={}), n=c[o.sp]=(c[o.sp]||0)+1;
@@ -320,7 +324,7 @@ function doTraining(S,i,intensity){
   }
   graphBreak(S,ups.filter(a=>maxed.includes(a)),out);
   if(N.fat[lv]>0)out.push("疲労 +"+Math.round(N.fat[lv]*100)+"%(試合はそのぶん消耗した状態で始まる)");
-  S.g.step="comm"; S.g.cn=0; S.g.done=[]; S.g.scouted=false;
+  S.g.step="comm"; S.g.cn=0; S.g.done=[]; S.g.scouted=false; S.g.repRead=false;
   return out;
 }
 
@@ -339,7 +343,7 @@ function doRest(S){
     if(g.mot<G0.mot.start&&g.mot>=1&&rng()<G0.rest.motUp){ g.mot++; up++; }
   }
   out.push("休養: 疲労が抜けた"+(up?"("+up+"人の調子が戻った)":""));
-  S.g.step="comm"; S.g.cn=0; S.g.done=[]; S.g.scouted=false;
+  S.g.step="comm"; S.g.cn=0; S.g.done=[]; S.g.scouted=false; S.g.repRead=false;
   return out;
 }
 
@@ -928,10 +932,11 @@ function secFollow(S,drops,ups,out,salt,plus){
 }
 
 /** チーム力 = 先発11人の、育成を反映した能力の合計の平均(→docs/09 第2弾)。任期の始めからの伸びを見せる */
-/* OVR = 選手 + 成長(→docs/14 §14.129)。選手 = 先発11人の6能力の合計の平均(teamPower)、成長 = 成長グラフ6軸の合計 ÷ ovrDiv(最大 +約20)。
- * 表示の物差し。試合の強さの計算は変えない */
-const graphOvr=g=>g?["O","D","R","C","S","P"].reduce((s,a)=>s+(+g[a]||0),0)/TUNING.grow.graph.ovrDiv:0;
-const teamOvr=S=>teamPower(S)+graphOvr(S.g&&S.g.graph);
+/* OVR = 選手 + 成長(→docs/14 §14.129)。選手 = 先発11人の6能力の合計の平均(teamPower)、
+ * 成長 = 試合で全員の能力に乗る成長グラフの上乗せ(engine.js の graphStatBonus)の6能力の合計(最大 +30)。
+ * レーダーの軸の力と同じ数字から出す(→docs/62 §62.6)。gold … 金色の軸(グラフが gold を持たないときに渡す) */
+const graphOvr=(g,gold)=>{ if(!g)return 0; const b=graphStatBonus(gold&&!g.gold?Object.assign({},g,{ gold }):g); return STATS.reduce((s,k)=>s+(b[k]||0),0); };
+const teamOvr=S=>teamPower(S)+graphOvr(S.g&&S.g.graph,S.g&&S.g.gold);
 function teamPower(S){
   const xi=S.sq.slice(0,11); let t=0;
   for(const id of xi){ const c=growCard(S,CARDS[id]); t+=STATS.reduce((a,k)=>a+c[k],0); }

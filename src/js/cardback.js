@@ -71,15 +71,15 @@ function radarSvg(sets,opts){
   for(const s of sets){
     const pts=RADAR_AX.map((a,i)=>pt(i,R*Math.max(0.04,Math.min(1,s.v[a]||0))).map(n=>n.toFixed(1)).join(",")).join(" ");
     const lt=lightColor(s.color);   // 白など明るいチームの色は、白い地で見えないので濃い灰色に(→docs/14 §14.164)
-    g+='<polygon points="'+pts+'" fill="'+(lt?"#8b919a":(s.fill||s.color))+'" fill-opacity="'+(s.op!=null?s.op:0.35)+'" stroke="'+(lt?"#3c4048":s.color)+'" stroke-width="1.4"/>';
+    g+='<polygon'+(s.cls?' class="'+s.cls+'"':'')+' points="'+pts+'" fill="'+(lt?"#8b919a":(s.fill||s.color))+'" fill-opacity="'+(s.op!=null?s.op:0.35)+'" stroke="'+(lt?"#3c4048":s.color)+'" stroke-width="1.4"/>';
   }
   // 金の軸は、中心から頂点への線を金で光らせる(多角形の上に。→docs/14 §14.224)
-  if(opts.gold)g+=RADAR_AX.map((a,i)=>{ if(!opts.gold[a])return ""; const p=pt(i,R); return '<line class="rd-gl" x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#e8b11c" stroke-width="1.6" stroke-linecap="round"/>'; }).join("");
+  if(opts.gold&&!opts.noGl)g+=RADAR_AX.map((a,i)=>{ if(!opts.gold[a])return ""; const p=pt(i,R); return '<line class="rd-gl" x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#e8b11c" stroke-width="1.6" stroke-linecap="round"/>'; }).join("");
   // 項目名(→docs/45 §45.13): 英字の斜体で濃い灰。金の軸 = 金の字・練習で伸びる軸 = 赤の字・下がる軸 = 薄い灰の字
   const lab=(x,y,t,fill,size,cls)=>'<text'+(cls?' class="'+cls+'"':'')+' x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" font-weight="800" font-style="italic" fill="'+fill+'">'+t+'</text>';
   if(opts.labels!==false)g+=RADAR_AX.map((a,i)=>{ const p=pt(i,R+8.5), x=p[0].toFixed(1), cls=opts.hl&&opts.hl[a]?'h'+opts.hl[a]:opts.gold&&opts.gold[a]?'gd':'';
     const fill=cls==='hu'?'#d0102f':cls==='hd'?'#a9a59e':cls==='gd'?'#a87a12':'#3d404a';
-    return '<g class="rd-lb'+(cls?' '+cls:'')+'">'+lab(x,(p[1]+3.3).toFixed(1),AXIS_ABBR[a],fill,9.4,'')+
+    return '<g class="rd-lb'+(cls?' '+cls:'')+(opts.lbCls?opts.lbCls(a):'')+'">'+lab(x,(p[1]+3.3).toFixed(1),AXIS_ABBR[a],fill,9.4,'')+
       (opts.vals&&opts.vals[a]!=null?lab(x,(p[1]+12.5).toFixed(1),opts.vals[a].toFixed(1),'#fff',7.8,'vv'):'')+
       (opts.delta&&opts.delta[a]?lab(x,(p[1]+12.5).toFixed(1),(opts.delta[a]>0?'+':'')+opts.delta[a].toFixed(1),opts.delta[a]>0?'#ff3552':'#b9b4ab',7.8,'dv '+(opts.delta[a]>0?'u':'d')):'')+'</g>'; }).join("");
   return '<svg class="radar'+(opts.cls?' '+opts.cls:'')+'" viewBox="-8 -4 116 '+(opts.vals||opts.delta?116:108)+'">'+g+'</svg>';

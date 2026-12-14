@@ -115,6 +115,8 @@ function settingsHtml(){
     // 音: 効果音と BGM を別々に(→docs/14 第4弾)
     '<h4>音</h4><div class="tabs"><button class="tab'+(SND.on?' on':'')+'" data-act="sndtoggle">効果音 '+(SND.on?'あり':'なし')+'</button>'+
       '<button class="tab'+(BGM.on?' on':'')+'" data-act="bgmtoggle">BGM '+(BGM.on?'あり':'なし')+'</button></div>'+
+    // 秘書のおすすめ(準備の ◆ と黄色の ADVICE)。準備の画面から移した(→docs/61 §61.2)
+    '<h4>秘書</h4><div class="tabs"><button class="tab'+(S.briefOff?'':' on')+'" data-act="brieftg">おすすめ '+(S.briefOff?'なし':'あり')+'</button></div>'+
     // テーマの選択は出さない(ホワイト × レッドだけ。→docs/14 §14.145)
     '<h4>実名パック</h4>'+
     '<p class="dim">'+(packActive()?'読み込み済み(名前 '+Object.keys(PACK.names).length+'人 ・ 絵 '+Object.keys(PACK.art).length+'人)。この端末の中だけで使っている'

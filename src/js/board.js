@@ -22,7 +22,7 @@ const aptClass=a=>a>=TUNING.apt.own?"a0":a>=TUNING.apt.group?"a1":"a2";
 
 function mkCard(card){
   const el=document.createElement("div");
-  el.className="cd "+card.pos.toLowerCase();
+  el.className="cd "+card.pos.toLowerCase()+" r-"+rarCls(card.rar||"B");   // レアリティは準備の札と同じ地(→docs/62 §62.8)
   el.dataset.id=card.id;
   el.dataset.no=card.no;
   el.innerHTML='<i class="rl">'+card.no+'.'+card.pos+'</i><i class="no">'+Math.round(statTotal(card))+'</i>'+   // ヘッダは「背番号.ポジション」、本体はカードの数値(→docs/14 §14.189)
@@ -57,7 +57,8 @@ function fitBoard(){
   const dh=deck.clientHeight, dw=deck.clientWidth; if(!dh||!dw)return;
   // ピッチは縦長の比率を保つ(筐体の盤面と同じ)。**ピッチを画面の中央に**: 左にも控えの列と同じ幅の余白を取る(→docs/14 §14.96)
   // 高さは比率で決めて上に寄せ、下に空いた分は十字・SHOOT の置き場にする
-  const bw=BD.bench?BD.bench.offsetWidth:52, w=Math.min(dw-2*bw,Math.round(dh*P.boardAspect)), bh=Math.min(dh,Math.round(w/P.boardAspect));
+  const ah=dh-(parseFloat(getComputedStyle(deck).paddingTop)||0)-P.boardFoot;   // 上の余白と、下の天板の縁のぶんを除いた高さ(準備の cabFit と同じ)
+  const bw=BD.bench?BD.bench.offsetWidth:52, w=Math.min(dw-2*bw,Math.round(ah*P.boardAspect)), bh=Math.min(ah,Math.round(w/P.boardAspect));
   BD.board.style.flex="0 0 "+w+"px"; BD.board.style.height=bh+"px"; BD.board.style.marginLeft=bw+"px";
   if(BD.bench)BD.bench.style.height=bh+"px";
   const k=clamp(Math.min(dh/P.cardRef,w/(P.cardRef*P.boardAspect)),P.cardMin,P.cardMax);

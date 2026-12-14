@@ -27,16 +27,19 @@ const TUT_CLUB=[
   { id:"mission", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .et-mis"), steps:[
     ["#club .et-mis","オーナーからの指令です。達成すると年俸が上がり、失敗すると下がります。"] ] },
   { id:"train", when:()=>CL.flow==="prep"&&CL.S.g.step==="train", steps:[
-    ["#club .ints","① 練習です。まず強さを選びます。強いほど伸びますが、疲れもたまります。疲れたら休養も。"],
-    ["#club .trs","次に練習を選んで決めます。グラフは、どの能力が伸びるかの見込みです。"] ] },
+    ["#club .cab-r.m-tr","① 練習です。右で練習量を選んで、赤で決定。次に練習の種類を選びます。"],
+    ["#club .pg-dots","左の窓は十字の左右で切り替わります。盤面の選手を押すと、その選手の様子が出ます。"],
+    ["#club .cab-steps .cta","決まったら、右上で次の段へ進みます。"],
+    ["#club .tr-meter","GROWTH が伸びしろ、STAMINA が体力の減りです。強いほど伸びますが、疲れもたまります。疲れたら休養も。"],
+    ["#cpad .btn-kp","黄色の ADVICE で、わたしのおすすめに合わせられます。"] ] },
   { id:"comm", when:()=>CL.flow==="prep"&&CL.S.g.step!=="train"&&!CL.scout&&!CL.strat, steps:[
-    ["#club .tabs.t4","② COACHING です。個人練習・ミーティング・ラウンジ・メディカルの4つから、残りの回数だけ選手と話せます。"],
-    ["#club .cm-board","話した選手は、やる気や連携、能力の伸び方が変わります。吹き出しの印は、話したがっている選手です。"] ] },
+    ["#club .cab-r.m-tr","② COACHING です。個人練習・ミーティング・ラウンジ・メディカルから選んで、残りの回数だけ選手と話せます。"],
+    ["#club .cab-deck","盤面の選手を押すと話せます。吹き出しの印は、話したがっている選手です。"] ] },
   { id:"scout", when:()=>CL.flow==="prep"&&CL.scout, steps:[
-    ["#club .srep","③ 視察です。わたしが相手を調べた報告書です。親密度が上がると、黒塗りのところも読めるようになります。"],
-    ["#club .sr-pitch","予想布陣とメンバーの選手を押すと、相手の選手のカードが見られます。"] ] },
+    ["#club .sc-ovr","③ 視察です。両チームの力の比べです。レーダーの赤い項目は、こちらが上回っている軸です。"],
+    ["#club .sc-doc","わたしが相手を調べたレポートです。押すと開きます。親密度が上がると、黒塗りのところも読めるようになります。"] ] },
   { id:"strat", when:()=>CL.flow==="prep"&&CL.strat, steps:[
-    ["#club .cl-main.prep","④ TACTICS です。チームスタイルとハーフタイムの指示を選んで、KICK OFF へ進みます。"] ] },
+    ["#club .m-tc","④ TACTICS です。チームスタイルとハーフタイムの指示は、札を押して選びます。整ったら KICK OFF です。"] ] },
   { id:"squad", when:()=>CL.tab==="squad"&&!CL.flow, steps:[
     ["#sqPitch","SQUAD です。カードを指で引っ張ると、並びを入れ替えたり位置を動かしたりできます。"],
     ["#club .cab-menu","陣形・KP・セットプレイ・タグはここから。十字で選んで、赤いボタンで決定。青で戻ります。陣形を変えると、その陣形でいちばん合う並びになります。"],
