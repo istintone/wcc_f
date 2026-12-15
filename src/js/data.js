@@ -419,7 +419,7 @@ const TUNING={
   //   manH … 手前での選手の高さ / goalH … ゴールの高さ / standH … スタジアムの段ごとの奥のスタンドの高さ
   //   wallV … 奥の壁(広告の帯の下の端)の奥行き(0 = 奥のタッチライン。負は外側)/ boardH … 広告の帯の高さ / boardNLv … 帯の枠の数(スタジアムの段ごと)/ boardLed … LED になる段 / boardRot … LED のパートナーの枠が入れ替わる間(ms。→docs/35)
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
-  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800,   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, sayMs:7000, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -748,6 +748,9 @@ const FORMS={
   "9.5番":[[0.05,50],[0.25,85],[0.2,62],[0.2,38],[0.25,15],[0.415,64],[0.415,36],[0.61,80],[0.61,20],[0.595,50],[0.86,50]],
   "4-2-3-1ロー":[[0.05,50],[0.27,85],[0.2,62],[0.2,38],[0.27,15],[0.37,64],[0.37,36],[0.565,50],[0.7,82],[0.83,50],[0.7,18]]
 };
+/** 陣形の画面での名前。セーブデータは FORMS のキーのままなので、表示だけ英語にする(→docs/62 §62.15) */
+const FORM_LABEL={ "4-4-2ダイヤ":"4-4-2 DIAMOND", "ゼロトップ":"FALSE NINE", "4-3-3アシメ":"4-3-3 ASYM", "9.5番":"No.9.5", "4-2-3-1ロー":"4-2-3-1 LOW" };
+const formName=f=>FORM_LABEL[f]||f;
 
 /**
  * 選手カード(仮データ・すべて架空)。

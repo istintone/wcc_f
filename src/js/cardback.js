@@ -65,16 +65,16 @@ function radarSvg(sets,opts){
   // 紙になじむ形(→docs/45 §45.13): 六角形の中は真ん中が白く外へ薄い灰、外の輪は少し濃い線、頂点を通る細い円(WCCF の外周)
   let g='<defs><radialGradient id="rdg" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9d4cb"/></radialGradient></defs>'+
     '<circle class="rd-ring" cx="'+cx+'" cy="'+cy+'" r="'+(R+3)+'" fill="none" stroke="#121318" stroke-opacity=".28" stroke-width=".6"/>'+
-    '<polygon class="rd-bg" points="'+ring(1)+'" fill="url(#rdg)" stroke="#121318" stroke-opacity=".45" stroke-width="1.1"/>'+
+    '<polygon class="rd-bg" points="'+ring(1)+'" fill="url(#rdg)" stroke="#121318" stroke-opacity=".45" stroke-width=".7"/>'+
     '<g class="rd-grid" fill="none" stroke="#121318" stroke-opacity=".12" stroke-width=".6">'+[0.75,0.5,0.25].map(k=>'<polygon points="'+ring(k)+'"/>').join("")+
     RADAR_AX.map((_,i)=>{ const p=pt(i,R); return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>'; }).join("")+'</g>';
   for(const s of sets){
     const pts=RADAR_AX.map((a,i)=>pt(i,R*Math.max(0.04,Math.min(1,s.v[a]||0))).map(n=>n.toFixed(1)).join(",")).join(" ");
     const lt=lightColor(s.color);   // 白など明るいチームの色は、白い地で見えないので濃い灰色に(→docs/14 §14.164)
-    g+='<polygon'+(s.cls?' class="'+s.cls+'"':'')+' points="'+pts+'" fill="'+(lt?"#8b919a":(s.fill||s.color))+'" fill-opacity="'+(s.op!=null?s.op:0.35)+'" stroke="'+(lt?"#3c4048":s.color)+'" stroke-width="1.4"/>';
+    g+='<polygon'+(s.cls?' class="'+s.cls+'"':'')+' points="'+pts+'" fill="'+(lt?"#8b919a":(s.fill||s.color))+'" fill-opacity="'+(s.op!=null?s.op:0.35)+'" stroke="'+(lt?"#3c4048":s.color)+'" stroke-width=".8" stroke-linejoin="round"/>';
   }
   // 金の軸は、中心から頂点への線を金で光らせる(多角形の上に。→docs/14 §14.224)
-  if(opts.gold&&!opts.noGl)g+=RADAR_AX.map((a,i)=>{ if(!opts.gold[a])return ""; const p=pt(i,R); return '<line class="rd-gl" x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#e8b11c" stroke-width="1.6" stroke-linecap="round"/>'; }).join("");
+  if(opts.gold&&!opts.noGl)g+=RADAR_AX.map((a,i)=>{ if(!opts.gold[a])return ""; const p=pt(i,R); return '<line class="rd-gl" x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#e8b11c" stroke-width=".9" stroke-linecap="round"/>'; }).join("");
   // 項目名(→docs/45 §45.13): 英字の斜体で濃い灰。金の軸 = 金の字・練習で伸びる軸 = 赤の字・下がる軸 = 薄い灰の字
   const lab=(x,y,t,fill,size,cls)=>'<text'+(cls?' class="'+cls+'"':'')+' x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" font-weight="800" font-style="italic" fill="'+fill+'">'+t+'</text>';
   if(opts.labels!==false)g+=RADAR_AX.map((a,i)=>{ const p=pt(i,R+8.5), x=p[0].toFixed(1), cls=opts.hl&&opts.hl[a]?'h'+opts.hl[a]:opts.gold&&opts.gold[a]?'gd':'';

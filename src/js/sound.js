@@ -84,6 +84,7 @@ function sndUi(kind){
   if(!sndOk())return;
   const t=now();
   if(kind==="ok"){ tone("triangle",880,t,0.08,0.18); tone("triangle",1320,t+0.07,0.12,0.18); }
+  else if(kind==="pop")tone("sine",620,t,0.07,0.10,880);   // 会話が1つ届いた
   else if(kind==="ng")tone("square",300,t,0.12,0.06,180);
   else tone("square",1400,t,0.035,0.05);
 }

@@ -85,7 +85,7 @@ function sideHtml(T,side,kpId){
   return '<div class="vs-wrap '+side+'">'+(art?'<img class="vs-art" src="'+art+'" alt="">':'')+'<div class="vs-side '+side+'" style="--tc:'+T.color+'">'+
     '<div class="vs-em">'+emblemSvg(T,74)+'</div>'+
     '<div class="vs-info"><b>'+teamNameOf(T)+'</b>'+
-      '<small>'+(T.tier?"★".repeat(T.tier)+"☆".repeat(5-T.tier)+" ・ ":"")+T.form+'</small>'+
+      '<small>'+(T.tier?"★".repeat(T.tier)+"☆".repeat(5-T.tier)+" ・ ":"")+formName(T.form)+'</small>'+
       (kp?'<div class="vs-kp"><i>KP</i>'+nameOf(kp)+'<em>'+(st?st.name:"")+'</em></div>':'')+
       (side==="away"&&T.id?'<div class="vs-coach">相手監督: '+TUNING.coach.pers[T.pers||persOfClub(T.id)].name+'型</div>':'')+   // 性格(→docs/13 §13.5)
       (side==="home"&&CL.S&&CL.S.biz&&CL.S.biz.sp?'<div class="vs-sp" style="--spc:'+spColors(CL.S.biz.sp)[0]+'">'+spLogoSvg(CL.S.biz.sp,true)+'</div>':'')+   // スポンサーのロゴ(→docs/35)
@@ -230,10 +230,13 @@ function lockerSay(sp,res){
  * ロッカールームの背景(→docs/14 §14.24)。部屋の絵ではなく「身内だけの場所」の空気を出す:
  * チームの色を沈めた地 / エンブレムを互い違いに敷いた壁(会見の背景板の柄)/ 右に大きな盾 / 斜めのスラッシュ / 縁に「関係者以外立入禁止」のテープ
  */
-function lockerBgHtml(team){
+function emblemTileUri(team){
   const one=(x,y)=>emblemSvg(team,30).replace('<svg class="emb-svg"','<svg x="'+x+'" y="'+y+'"');
   const tile='<svg xmlns="http://www.w3.org/2000/svg" width="116" height="100" viewBox="0 0 116 100">'+one(10,6)+one(68,56)+'</svg>';
-  const uri="url('data:image/svg+xml;charset=utf-8,"+encodeURIComponent(tile).replace(/'/g,"%27")+"')";
+  return "url('data:image/svg+xml;charset=utf-8,"+encodeURIComponent(tile).replace(/'/g,"%27")+"')";
+}
+function lockerBgHtml(team){
+  const uri=emblemTileUri(team);
   const ab=String(team.short||"").toUpperCase(), tape=(ab+' · PLAYERS & STAFF ONLY · ').repeat(8);
   return '<div class="lk-room" style="--lk-c:'+teamColor(team)+';--lk-emb:'+uri+'">'+
     '<div class="lk-tile"></div><div class="lk-slash"></div>'+

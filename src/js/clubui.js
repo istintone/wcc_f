@@ -851,9 +851,9 @@ function squadHtml(){
   let h=homeHeadHtml()+'<section class="sq-top"><button class="tf-g sq-gbtn" data-act="ggopen" aria-label="OVR の内訳を開く">'+
       radarSvg([{ v:pv, color:"#cfd3da", fill:"#cfd3da", op:0.25 },{ v:gv, color:allG?'#e8b11c':teamColor(myTeam(S)), op:allG?0.55:0.35 }],{ gold:S.g.gold, cls:"tf-radar"+(allG?' gold':'') })+
       '</button>'+   // 育成・選手の見方は出さない(→docs/45 §45.13)
-    teamInfoHtml({ team:myTeam(S), name:myTeam(S).name, sub:S.form+' ・ 監督 '+(S.mgr?S.mgr.name:''), ovr:teamOvr(S), kc, st:kst, rk:krk, tags:[], noHead:true,   // タグは盤面の上の1行へ(→docs/23 §23.15)
+    teamInfoHtml({ team:myTeam(S), name:myTeam(S).name, sub:formName(S.form)+' ・ 監督 '+(S.mgr?S.mgr.name:''), ovr:teamOvr(S), kc, st:kst, rk:krk, tags:[], noHead:true,   // タグは盤面の上の1行へ(→docs/23 §23.15)
       // KP の設定と最適配置は上段のチームの情報の下に(盤面の下の端を準備の画面とそろえるため、控えの列の下から移した。→docs/45 §45.12)
-      act:'<div class="ti-act"><select class="sq-formsel ti-form" data-chg="sqform" aria-label="フォーメーション">'+SQ_FORMS.map(f=>'<option value="'+f+'"'+(S.form===f?' selected':'')+'>'+f+'</option>').join("")+'</select><button class="sq-mb" data-act="kpopen">KP 設定</button><button class="sq-mb" data-act="sqauto">最適配置</button></div>' })+'</section>';
+      act:'<div class="ti-act"><select class="sq-formsel ti-form" data-chg="sqform" aria-label="FORMATION">'+SQ_FORMS.map(f=>'<option value="'+f+'"'+(S.form===f?' selected':'')+'>'+formName(f)+'</option>').join("")+'</select><button class="sq-mb" data-act="kpopen">KP 設定</button><button class="sq-mb" data-act="sqauto">最適配置</button></div>' })+'</section>';
   // 2列: 左にピッチ、右に控え(SUB)とその下に任命(ORDER)。ピッチはチーム練習・個別指導の盤面と同じ大きさ(→docs/14 §14.89)
   h+=sqTagLineHtml(S)+'<div class="sq-3col sq-2col">'+
     '<div class="sq-pitch" id="sqPitch">'+
@@ -950,8 +950,8 @@ function sqRolesHtml(){
 }
 /* ---- SQUAD の筐体(上にディスプレイ、下に盤面と試合と同じ操作の台。→docs/61) ----
  * 十字 = カーソル(中央は使わない)・赤 = 決定・青 = 戻る(ふだんの表示では HOME へ)・黄 = KP。ディスプレイの項目は指でも押せる */
-const CAB_MENU=[["home","SQUAD"],["form","FORMATION"],["set","SET PLAY"],["tags","TAGS"]];
-/** SET PLAY のホイールの役。KP もここで選ぶ(→docs/61 §61.3) */
+const CAB_MENU=[["home","SQUAD"],["form","FORMATION"],["set","ORDER"],["tags","TAGS"]];
+/** ORDER のホイールの役。KP もここで選ぶ(→docs/61 §61.3) */
 const CAB_ROWS=["kp","cap","pk","fk","ck"], CAB_LABEL=Object.assign({ kp:"KP" },ROLE_LABEL);
 const cabCur=(S,k)=>k==="kp"?S.kp||null:(S.roles||{})[k]||null;
 /** 陣形を変えたら、その陣形で最適配置に並べ直す(→docs/61 §61.3) */
@@ -969,14 +969,27 @@ function cabFormPreview(S,f){
   return { inn:b.filter(id=>!a.includes(id)), out:a.filter(id=>!b.includes(id)), moved:b.filter((id,i)=>a.includes(id)&&a.indexOf(id)!==i).length, ovr:teamOvr(T) };
 }
 function cabEnter(m){
-  const S=CL.S, C=cabSt(); if(m==="kp"){ m="set"; C.r=0; C.wd=0; }   // KP は SET PLAY のホイールの先頭
+  const S=CL.S, C=cabSt(); if(m==="kp"||m==="cap"){ C.r=CAB_ROWS.indexOf(m); C.wd=0; m="set"; }   // KP とキャプテンは ORDER のホイールのその行へ
   C.m=m; const j=CAB_MENU.findIndex(x=>x[0]===m); if(j>=0)C.i=j;
   if(m==="form"){ C.f=Math.max(0,SQ_FORMS.indexOf(S.form)); C.auto=null; }
   if(m==="set"){ C.r=C.r||0; C.set=Object.assign({ cap:null, pk:null, fk:null, ck:null },S.roles||{},{ kp:S.kp||null }); }
 }
+/** FORMATION の点(見本の図の白い点・盤面の行き先の輪)の今の場所(親に対する%)。動いている途中ならその途中の場所 */
+const FORM_DOTS=[".cab-fmini>i",".sq-pitch .cab-gh"];
+function formDots(){ return FORM_DOTS.map(q=>[...document.querySelectorAll("#club "+q)].map(e=>{ const c=getComputedStyle(e), p=e.offsetParent; return p&&p.clientWidth?[parseFloat(c.left)/p.clientWidth*100,parseFloat(c.top)/p.clientHeight*100]:null; })); }
+/** 前の点から新しい点へ滑らせる。動く距離の合計が短くなる組み合わせにして、点どうしの交差を減らす(→docs/62 §62.16) */
+function formMove(old){
+  if(!old||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  FORM_DOTS.forEach((q,g)=>{
+    const els=[...document.querySelectorAll("#club "+q)], a=old[g]; if(!els.length||a.length!==els.length||a.some(p=>!p))return;
+    const to=els.map(e=>[parseFloat(e.style.left),parseFloat(e.style.top)]), m=els.map((_,i)=>i), D=(i,j)=>Math.pow(a[i][0]-to[j][0],2)+Math.pow(a[i][1]-to[j][1],2);
+    for(let go=true,n=0;go&&n<20;n++){ go=false; for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++)if(D(m[i],j)+D(m[j],i)<D(m[i],i)+D(m[j],j)-1e-6){ const t=m[i]; m[i]=m[j]; m[j]=t; go=true; } }
+    els.forEach((e,i)=>{ const p=a[m[i]]; e.animate([{ left:p[0]+"%", top:p[1]+"%" },{ left:to[i][0]+"%", top:to[i][1]+"%" }],{ duration:TUNING.view.formMs, easing:"cubic-bezier(.25,.9,.3,1)" }); });
+  });
+}
 /** 十字 */
 function cabKey(k){
-  const S=CL.S, C=cabSt(), d=k==="left"||k==="up"?-1:1, cyc=(n,v)=>(v+n)%n;
+  const S=CL.S, C=cabSt(), dots=C.m==="form"?formDots():null, d=k==="left"||k==="up"?-1:1, cyc=(n,v)=>(v+n)%n;
   if(C.m==="home")C.i=cyc(CAB_MENU.length,C.i+d);
   else if(C.m==="form"){ if(k==="left"||k==="right"){ C.f=cyc(SQ_FORMS.length,C.f+d); C.auto=SQ_FORMS[C.f]===S.form?null:cabFormPreview(S,SQ_FORMS[C.f]); } else return; }
   else if(C.m==="tags"){ const n=cabTagItems(S).length; if(!n||!(k==="up"||k==="down"))return; const v=wStep(n,C.t||0,d); if(v===(C.t||0))return; C.t=v; C.wd=n>1?d:0; }
@@ -984,7 +997,7 @@ function cabKey(k){
     if(k==="up"||k==="down"){ const v=wStep(CAB_ROWS.length,C.r,d); if(v===C.r)return; C.r=v; C.wd=d; }
     else { const kd=CAB_ROWS[C.r], o=cabRoleOpts(S,kd), cur=o.indexOf(C.set[kd]); C.set[kd]=o[cyc(o.length,(cur<0?0:cur)+d)]; }
   } else return;
-  sndUi("tap"); showClub(true);
+  sndUi("tap"); showClub(true); formMove(dots);
 }
 /** 赤(決定) */
 function cabOk(){
@@ -1002,7 +1015,7 @@ function cabOk(){
 function cabBack(){ const C=cabSt(); if(C.m!=="home"){ C.m="home"; sndUi("tap"); showClub(true); } else goTab("home"); }
 /** 黄(KP)。KP の選び直しへ。もう一度で戻る */
 function cabKp(){ const C=cabSt(); if(C.m==="set"&&C.r===0)C.m="home"; else if(C.m==="set"){ C.wd=wDir(CAB_ROWS.length,C.r,0); C.r=0; } else cabEnter("kp"); sndUi("tap"); showClub(true); }
-/** 盤面の選手を押したとき(KP・SET PLAY の間は候補にする)。扱ったら true */
+/** 盤面の選手を押したとき(KP・ORDER の間は候補にする)。扱ったら true */
 function cabPickCard(id){
   if(!cabOn())return false; const S=CL.S, C=cabSt(), on=S.sq.indexOf(id)<11;
   if(C.m==="set"){ const kd=CAB_ROWS[C.r]; if(cabRoleOpts(S,kd).includes(id)){ C.set[kd]=id; sndUi("tap"); } showClub(true); return true; }
@@ -1017,7 +1030,7 @@ function cabRadar(S){
 const cabGraphLayer=(S,v)=>graphGoldN(S)>=3?{ v, color:'#e8b11c', op:0.55 }:{ v, color:teamColor(myTeam(S)), op:0.35 };
 const cabGoldCls=S=>graphGoldN(S)>=3?' gold':'';
 const cabMk=(S,k,id)=>{ const c=id&&CARDS[id]; if(!c)return ''; if(k==="kp"){ const st=styleOfCard(c); return st?rankChip(myStyleRank(S,st,id)):''; } const mk=k==="cap"?CAP_MARK[capApt(c)]:kickMark(S,id,k); return '<em class="mk m'+mk+'">'+mk+'</em>'; };
-/** 縦に回るホイール(SET PLAY・TAGS)。n 個のうち cur が真ん中。d … 前の描画から回った向き(回る動きに使う)。cell(j,o) で中身 */
+/** 縦に回るホイール(ORDER・TAGS)。n 個のうち cur が真ん中。d … 前の描画から回った向き(回る動きに使う)。cell(j,o) で中身 */
 /** ホイールの送り。項目が少ない(TUNING.view.cabWrap 以下)ときは端で止め、多いときは回る */
 const cabWrapOk=n=>n>TUNING.view.cabWrap;
 const wStep=(n,c,d)=>cabWrapOk(n)?(c+d+n)%n:Math.max(0,Math.min(n-1,c+d));
@@ -1066,22 +1079,37 @@ function cabTagInfo(x){
     x.g.map(g=>'<div class="tg6"><b>'+g.who+(g.when?' ・ '+CAB_WHEN[g.when]:'')+'</b><div class="ps">'+STATS.map(k=>cell(k,g.add[k]?Math.max(-T.statCap,Math.min(T.statCap,g.add[k])):0)).join("")+'</div></div>').join("")+
     x.mul.map(m=>m.v?'<div class="tg6"><b>'+m.lb+'</b><div class="ps">'+STATS.map(k=>cell(k,m.v[k]||0,"x")).join("")+'</div></div>':'<p class="tm"><b>'+m.lb+'</b><em>'+m.txt+'</em></p>').join("")+'</div></div>';
 }
-/** SET PLAY の選手の簡易情報: 名前・向き不向き・OVR(カードの数値)と6つの能力。base を渡すと差を色で */
+/** ORDER の選手の簡易情報: 名前・向き不向き・OVR(カードの数値)と6つの能力。base を渡すと差を色で */
 function cabPlInfo(S,k,id,base,cls,lbl){
   const c=id&&growCard(S,CARDS[id]), b=base&&growCard(S,CARDS[base]);
   const pl=lbl?'<i class="plt">'+lbl+'</i>':'';
   if(!c)return '<div class="cab-pi '+cls+' none">'+pl+'<b class="pn">'+(k==="cap"?'未任命':'自動')+'</b></div>';
   const cmp=(v,w)=>b&&id!==base?(v>w+0.05?' u':v<w-0.05?' d':''):'', tot=statTotal(c);
-  return '<div class="cab-pi '+cls+'">'+pl+'<div class="ph">'+cabMk(S,k,id)+'<b class="pn">'+nameOf(CARDS[id])+(k==="kp"&&styleOfCard(CARDS[id])?'<small class="pst">'+styleOfCard(CARDS[id]).name+'</small>':'')+'</b><span class="po'+cmp(tot,b?statTotal(b):0)+'"><small>OVR</small>'+Math.round(tot)+'</span></div>'+
+  return '<div class="cab-pi '+cls+'">'+hartHtml(CARDS[id])+pl+'<div class="ph"><b class="pn">'+cabMk(S,k,id)+nameOf(CARDS[id])+(k==="kp"&&styleOfCard(CARDS[id])?'<small class="pst">'+styleOfCard(CARDS[id]).name+'</small>':'')+'</b><span class="po'+cmp(tot,b?statTotal(b):0)+'"><small>OVR</small>'+Math.round(tot)+'</span></div>'+
     '<div class="ps">'+STATS.map(s=>'<span class="'+cmp(c[s],b?b[s]:0)+'"><small>'+STAT_LABEL[s]+'</small>'+Math.round(c[s])+'</span>').join("")+'</div></div>';
 }
+/** 絵の上の透明な余白を詰める(低い姿勢の絵でも頭の高さがそろう)。値は幅に対する%、絵ごとに1度だけ測る */
+const ART_TOP={};
+function artLift(im){
+  const k=im.getAttribute("src"); if(ART_TOP[k]==null){
+    const w=50, h=Math.max(1,Math.round(w*im.naturalHeight/im.naturalWidth)), cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+    let y=0; try{ const g=cv.getContext("2d"); g.drawImage(im,0,0,w,h); const d=g.getImageData(0,0,w,h).data;
+      const row=j=>{ let n=0; for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>128)n++; return n; }; while(y<h&&row(y)<3)y++; if(y>=h)y=0; }catch(e){ y=0; }
+    ART_TOP[k]=Math.round(y/w*100); }
+  im.style.marginTop="-"+ART_TOP[k]+"%";
+}
+const hartHtml=c=>{ const a=c&&artSrc(c,"play"); return a?'<u class="hart"><img src="'+a+'" alt="" onload="artLift(this)"'+(ART_TOP[a]!=null?' style="margin-top:-'+ART_TOP[a]+'%"':'')+'></u>':''; };
 function cabViewHtml(S,C){
   let r='';
   if(C.m==="home"){
     // チームシート: 陣形・KP・セットプレイ。札を押すとその設定へ
     const R=S.roles||{}, kc=S.kp&&CARDS[S.kp], kst=kc?styleOfCard(kc):null;
-    r='<button class="cab-pl pl-kp" data-act="cabgo" data-v="kp"><i class="plt">KEY PLAYER</i><b>'+(kc?nameOf(kc):'—')+'</b>'+(kst?'<span>'+kst.name+' '+rankChip(myStyleRank(S,kst,S.kp))+'</span>':'')+'</button>'+
-      '<button class="cab-pl pl-set" data-act="cabgo" data-v="set"><i class="plt">SET PLAY</i><div class="g4">'+ROLE_KINDS.map(k=>{ const c=R[k]&&CARDS[R[k]]; return '<span><small>'+ROLE_LABEL[k]+'</small><em>'+(c?nameOf(c):'—')+'</em></span>'; }).join("")+'</div></button>'+
+    // KEY PLAYER とキャプテンは、カードと同じプレイの絵を帯から飛び出させる(→docs/62 §62.14)
+    const cc=R.cap&&CARDS[R.cap], hero=(cls,v,lb,c,none,sub,mk)=>{ 
+      return '<button class="cab-pl pl-kp pl-hero '+cls+'" data-act="cabgo" data-v="'+v+'">'+hartHtml(c)+'<i class="plt">'+lb+'</i><b>'+(mk||'')+(c?nameOf(c):none)+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</button>'; };
+    r=hero('h-kp','kp','KEY PLAYER',kc,'—',kst?kst.name+' '+rankChip(myStyleRank(S,kst,S.kp)):'')+
+      hero('h-cap','cap','CAPTAIN',cc,'未任命','',cc?cabMk(S,"cap",R.cap):'')+
+      '<button class="cab-pl pl-set" data-act="cabgo" data-v="set"><div class="g4">'+ROLE_KINDS.filter(k=>k!=="cap").map(k=>{ const c=R[k]&&CARDS[R[k]]; return '<span><small>'+ROLE_LABEL[k]+'</small><em>'+(c?nameOf(c):'—')+'</em></span>'; }).join("")+'</div></button>'+
       // チームの称号(クラブ・国)。押すと TAGS のその札へ
       (()=>{ const L=cabTagItems(S), ttl=L.map((x,j)=>[x,j]).filter(([x])=>/の称号$/.test(x.cat)); if(!ttl.length)return '';
         return '<button class="cab-pl pl-ttl" data-act="cabttl" data-v="'+ttl[0][1]+'"><i class="plt">TITLE</i><span>'+ttl.map(([x])=>tagSpan(x)).join("")+'</span></button>'; })();
@@ -1112,11 +1140,11 @@ function cabViewHtml(S,C){
       r=cabWheel(L.length,t,d,(j,o)=>{ const x=L[j];
         return o===0?'<span class="nm">'+tagSpan(x)+'<small class="tc">'+x.cat+'</small></span>':'<button class="row" data-act="cabtrow" data-v="'+j+'"><span class="nm"><b class="tn">'+x.name+'</b><small class="tc">'+x.cat+'</small></span></button>'; },' tw')+cabTagInfo(L[t]); }
   }
-  return '<button class="cab-l" data-act="ggopen" aria-label="OVR の内訳を開く"><span class="cab-rd">'+cabRadar(S)+'</span></button><div class="cab-r m-'+C.m+'">'+r+'</div>'+
+  return '<button class="cab-l" data-act="ggopen" aria-label="OVR の内訳を開く"><b class="rd-ttl">TEAM SPEC</b><span class="cab-rd">'+cabRadar(S)+'</span></button><div class="cab-r m-'+C.m+'">'+r+'</div>'+
     // 下の帯の右は陣形。FORMATION では選んでいる陣形(押すと決める)、ほかでは今の陣形(押すと FORMATION へ)
     cabFootHtml(teamOvr(S),C.m==="form"&&C.auto?Math.round((C.auto.ovr-teamOvr(S))*10)/10:0,C.m==="form"
-      ?'<button class="ft-fm'+(SQ_FORMS[C.f]===S.form?' now':'')+'" data-act="cabok"><small>FORMATION</small><b>'+SQ_FORMS[C.f]+'</b></button>'
-      :'<button class="ft-fm now" data-act="cabgo" data-v="form"><small>FORMATION</small><b>'+S.form+'</b></button>',"ggopen");
+      ?'<button class="ft-fm'+(SQ_FORMS[C.f]===S.form?' now':'')+'" data-act="cabok"><small>FORMATION</small><b'+(formName(SQ_FORMS[C.f]).length>11?' class="lg"':'')+'>'+formName(SQ_FORMS[C.f])+'</b></button>'
+      :'<button class="ft-fm now" data-act="cabgo" data-v="form"><small>FORMATION</small><b'+(formName(S.form).length>11?' class="lg"':'')+'>'+formName(S.form)+'</b></button>',"ggopen");
 }
 function squadCabHtml(){
   const S=CL.S, C=cabSt(); fillLayout(S);
@@ -1182,6 +1210,7 @@ function trOk(){
 function trAdvice(){
   const S=CL.S, T=trSt(), R=cabRec(S);
   if(T.lv===0&&R.rest)return ()=>{ T.wd=wDir(TR_M0.length,T.m,3); T.m=3; sndUi("tap"); showClub(true); };
+  if(T.lv===0&&R.train!=null)return ()=>{ sndUi("tap"); showClub(true); };   // 練習量を選ぶ間は話すだけ
   if(T.lv===1&&R.train!=null)return ()=>{ const n=trainOptions(S).length; T.wd=wDir(n,CL.trSel||0,R.train); CL.trSel=R.train; sndUi("tap"); showClub(true); };
   return false;
 }
@@ -1272,7 +1301,7 @@ function cabStepBar(no,cta){
   const back=i=>i+1<no&&(i===2||(i===1&&commLeft(CL.S)>0));
   const pips=TR_STEPS.map((t,i)=>'<button class="pip'+(i+1===no?' on':'')+(i+1<no?' done':'')+'" '+(back(i)?'data-act="stepto" data-v="'+(i+1)+'"':'data-act="none" tabindex="-1"')+' aria-label="'+t+'">'+(i+1<no?'✓':i+1)+'</button>').join("");
   const nx=TR_STEPS[no]||"KICK OFF";
-  return prepHudHtml()+'<nav class="cab-steps"><span class="pips">'+pips+'</span><b class="now">'+TR_STEPS[no-1]+'</b>'+
+  return prepHudHtml()+'<nav class="cab-steps"><span class="pips">'+pips+'</span><b class="now">'+TR_STEPS[no-1]+'</b>'+(no===3?'':'<button class="say-sw'+(CL.S.briefOff?'':' on')+'" data-act="brieftg" role="switch" aria-checked="'+!CL.S.briefOff+'" aria-label="秘書のおすすめ">'+secAv(CL.S)+'<i><u></u></i></button>')+
     '<button class="cta'+(cta.on?' on':'')+(cta.hot?' hot':'')+(cta.arm?' arm':'')+'" data-act="'+(cta.on?cta.act:'none')+'"'+(cta.on?'':' disabled')+'>'+nx+'<i>›</i></button></nav>';
 }
 /* ---- コーチングの筐体(→docs/61 §61.5) ----
@@ -1280,17 +1309,48 @@ function cabStepBar(no,cta){
 const CM_KINDS=Object.keys(COMM_UI), CM_EN={ ind:"PERSONAL", meet:"MEETING", lounge:"LOUNGE", talk:"MEDICAL" };
 const cmSt=()=>CL.cm||(CL.cm={ wd:0, a:0 });
 const cmTalking=()=>!!(CL.chat||(COMM_UI[CL.comm]&&CL.pick.length===COMM_UI[CL.comm].n));
+/* ---- 会話が順番に届く(→docs/62 §62.19): 相手の「…」→ 言葉 → 次の人。返事の候補は最後。押すか十字・赤で残りを一度に出す ---- */
+let chT=0;
+const chItems=()=>[...document.querySelectorAll("#club .cabm .cm-view .ch-log>.cm:not(.typ),#club .cabm .cm-view .ch-acts")];
+function chBind(){
+  clearTimeout(chT);
+  const v=document.querySelector("#club .cabm .cab-view.cm-view:not(.mvo)"); if(!v||!cmTalking()){ CL.chR=null; return; }
+  const k=CL.cmKey+":"+CL.S.g.cn, n=chItems().length;
+  if(!CL.chR||CL.chR.k!==k)CL.chR={ k, n:CL.chat?CL.chat.who.length:0 };   // 答えたあとは、選手の最初の言葉はもう出ている
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)CL.chR.n=n;
+  if(CL.chR.n>=n)return;
+  v.addEventListener("click",chSkip);
+  chItems().forEach((e,i)=>e.classList.toggle("wait",i>=CL.chR.n));
+  chStep(true);
+}
+/** 次の1つ。相手の言葉の前は「…」を出しておく */
+function chStep(first){
+  const R=CL.chR, V=TUNING.view.chat, e=R&&chItems()[R.n]; if(!e)return;
+  const log=e.closest(".ch-log"), me=e.classList.contains("me"), acts=e.classList.contains("ch-acts"), end=()=>{ log.scrollTop=log.scrollHeight; };
+  let ty=null;
+  const show=()=>{ if(!e.isConnected||CL.chR!==R)return; if(ty)ty.remove(); e.classList.remove("wait"); e.classList.add("pop"); R.n++; end(); if(!acts)sndUi("pop"); chStep(); };
+  if(me||acts){ chT=setTimeout(show,me?V.me:V.act); return; }
+  chT=setTimeout(()=>{ if(!e.isConnected||CL.chR!==R)return;
+    ty=e.cloneNode(true); ty.classList.remove("wait"); ty.classList.add("typ"); ty.setAttribute("aria-hidden","true"); ty.querySelector("p").innerHTML="<i></i><i></i><i></i>"; log.insertBefore(ty,e); end();
+    chT=setTimeout(show,Math.min(V.max,V.type+V.per*e.querySelector("p").textContent.length)); },first?V.first:V.gap);
+}
+/** 残りを一度に出す。まだ途中だったら true */
+function chSkip(){
+  const R=CL.chR, L=chItems(); if(!R||R.n>=L.length)return false;
+  clearTimeout(chT); R.n=L.length; document.querySelectorAll("#club .cabm .cm.typ").forEach(x=>x.remove()); L.forEach(x=>x.classList.remove("wait"));
+  const g=document.querySelector("#club .cabm .ch-log"); if(g)g.scrollTop=g.scrollHeight; return true;
+}
 function cmActs(){ return [...document.querySelectorAll("#club .cabm .ch-acts button")]; }
 function cmKey(k){
   const S=CL.S, M=cmSt();
-  if(cmTalking()){ const n=cmActs().length; if(n<2)return; M.a=M.a<0?0:(M.a+(k==="up"||k==="left"?-1:1)+n)%n; sndUi("tap"); showClub(true); return; }   // 最初は枠なし。十字を押すと出る
+  if(cmTalking()){ if(chSkip())return; const n=cmActs().length; if(n<2)return; M.a=M.a<0?0:(M.a+(k==="up"||k==="left"?-1:1)+n)%n; sndUi("tap"); showClub(true); return; }   // 最初は枠なし。十字を押すと出る
   if(k==="left"||k==="right"){ ipLR(k); return; }
   if(!commLeft(S))return;
   const n=CM_KINDS.length, d=k==="up"?-1:1, c=Math.max(0,CM_KINDS.indexOf(CL.comm)), v=wStep(n,c,d); if(v===c)return;
   CL.comm=CM_KINDS[v]; CL.pick=[]; M.wd=d; sndUi("tap"); showClub(true);
 }
 function cmOk(){
-  if(cmTalking()){ const M=cmSt(), bs=cmActs(); if(M.a<0){ if(bs.length>1){ M.a=0; sndUi("tap"); showClub(true); return; } M.a=0; } const b=bs[M.a]; if(b)onClubClick({ target:b }); return; }
+  if(cmTalking()){ if(chSkip())return; const M=cmSt(), bs=cmActs(); if(M.a<0){ if(bs.length>1){ M.a=0; sndUi("tap"); showClub(true); return; } M.a=0; } const b=bs[M.a]; if(b)onClubClick({ target:b }); return; }
   if(!commLeft(CL.S)){ const b=document.createElement("button"); b.dataset.act="strat"; onClubClick({ target:b }); }
 }
 function cmBack(){
@@ -1306,7 +1366,27 @@ function cmAdvice(){
   return ()=>{ const n=CM_KINDS.length; cmSt().wd=wDir(n,Math.max(0,CM_KINDS.indexOf(CL.comm)),CM_KINDS.indexOf(R.comm)); CL.comm=R.comm; CL.pick=[]; sndUi("tap"); showClub(true); };
 }
 /** ディスプレイの下の帯: 左に OVR、右にその段の数字(練習のメーター・残りの回数)。→docs/62 §62.12 */
-const cabFootHtml=(ovr,d,r,act)=>'<div class="cab-foot"><span class="fo"'+(act?' data-act="'+act+'"':'')+'><small>'+(d?'<i class="dv '+(d>0?'u':'d')+'">'+(d>0?'▲':'▼')+Math.abs(d).toFixed(1)+'</i>':'')+'OVR</small><b>'+ovr.toFixed(1)+'</b></span><div class="fr">'+r+'</div></div>';
+const cabFootHtml=(ovr,d,r,act)=>'<div class="cab-foot"><span class="fo"'+(act?' data-act="'+act+'"':'')+'><small>'+(d?'<i class="dv '+(d>0?'u':'d')+'">'+(d>0?'▲':'▼')+Math.abs(d).toFixed(1)+'</i>':'')+'OVR</small><b>'+ovr.toFixed(1)+'</b></span><div class="fr">'+r+'</div></div>'+cabSayHtml();
+/** コーチングの残りの回数の吹き出し。残りは「…」入り、使ったぶんは輪郭だけ。次に使う1つは「…」が動く(→docs/62 §62.18) */
+const cmBud=(on,next)=>'<svg class="bud'+(on?' on':'')+(next?' nx':'')+'" viewBox="0 0 34 26" aria-hidden="true"><path d="M6 2h24.5a2 2 0 0 1 2 2.4l-2.3 12a2 2 0 0 1-2 1.6H14l-6.5 6 1-6H4a2 2 0 0 1-2-2.4l2-12A2 2 0 0 1 6 2z"/>'+(on?'<circle cx="11.5" cy="10" r="2"/><circle cx="17.5" cy="10" r="2"/><circle cx="23.5" cy="10" r="2"/>':'')+'</svg>';
+/* ---- 秘書のひと言: おすすめがあるとき、ディスプレイの下の端に顔つきで出て、しばらくで引っ込む。ADVICE でもう一度話す(→docs/62 §62.18) ---- */
+function cabSayOf(){
+  const S=CL.S; if(!S||!S.g||S.briefOff||CL.flow!=="prep"||CL.tab!=="home"||CL.scout||CL.mu||cmTalking()||(CL.strat&&tcSt().open))return null;
+  if(!CL.strat&&S.g.step!=="train"&&!commLeft(S))return null;
+  const B=briefOf(S); return B&&B.t&&Object.keys(B.rec||{}).length?{ k:S.played+":"+briefStep(S)+":"+B.t, t:B.t }:null;
+}
+/** もう一度話してもらう(次に描くときに出る) */
+const cabSayAgain=()=>{ CL.say=null; };
+function cabSayHtml(){
+  const B=cabSayOf(), now=Date.now(); if(!B)return "";
+  const first=!CL.say||CL.say.k!==B.k; if(first)CL.say={ k:B.k, until:now+TUNING.view.sayMs };
+  if(CL.say.until<=now)return "";
+  return '<button class="cab-say'+(first?' in':'')+'" data-act="sayclose">'+secAv(CL.S)+'<span><small>'+secOf(CL.S).name+'</small><b>'+B.t+'</b></span></button>';
+}
+/** 時間が来たら(押したら)引っ込める */
+function cabSayOut(){ const e=document.querySelector("#club .cab-say"); if(CL.say)CL.say.until=0; if(e){ e.classList.remove("in"); e.classList.add("out"); setTimeout(()=>e.remove(),220); } }
+let cabSayT=0;
+function cabSayBind(){ clearTimeout(cabSayT); if(CL.say&&document.querySelector("#club .cab-say"))cabSayT=setTimeout(cabSayOut,Math.max(0,CL.say.until-Date.now())); }
 function commCabHtml(){
   const S=CL.S, M=cmSt(), left=commLeft(S), max=TUNING.grow.comm.max, BRF=(!S.briefOff&&briefOf(S)||{}).rec||{};
   if(!CL.comm&&left){ CL.comm=BRF.comm||"ind"; CL.pick=[]; }
@@ -1317,7 +1397,7 @@ function commCabHtml(){
     const key=(CL.chat?"r":"q")+CL.pick.join(); if(CL.cmKey!==key){ CL.cmKey=key; M.a=-1; }
     // 返事の候補はチャットの流れの最後に(右に別の板を作らない)
     const at=ch.lastIndexOf('</div><div class="ch-acts">'), body=at<0?ch:ch.slice(0,at)+'<div class="ch-acts" data-cur="'+M.a+'">'+ch.slice(at+27,-6)+'</div></div>';
-    view='<div class="cab-view cm-view talk">'+body+'</div>';
+    view='<div class="cab-view cm-view talk"><i class="ch-bg" style="background-image:'+emblemTileUri(myTeam(S))+'"></i>'+body+'</div>';   // チームのロゴを互い違いに敷く(ロッカールームと同じ柄。→docs/62 §62.19)
   }else{
     CL.cmKey=null;
     const G=S.g.graph, R=TUNING.grow.graph, cur={}; for(const a in G)cur[a]=G[a]/R.max;
@@ -1325,13 +1405,13 @@ function commCabHtml(){
     M.wd=0;
     // 左: 情報の窓(TEAM / GROWTH / 選手)。GROWTH の吹き出しは選んでいる種類の話
     const sign=id=>!!(left&&CL.comm&&commSign(S,id,CL.comm));
-    const l=ipHtml(S,{ team:()=>'<div class="cab-l pg-tm"><span class="cab-rd">'+rd+'</span></div>', growth:()=>ipGrowthHtml(S,{ sign }) },{ sign });
+    const l=ipHtml(S,{ team:()=>'<div class="cab-l pg-tm"><b class="rd-ttl">TEAM SPEC</b><span class="cab-rd">'+rd+'</span></div>', growth:()=>ipGrowthHtml(S,{ sign }) },{ sign });
     // 右: 残りの回数と、4つの種類のボタン(→docs/62 §62.3)
-    const btn=k=>{ const sg=left&&Object.keys(S.g.pl).some(id=>commSign(S,id,k)), rec=BRF.comm===k;
-      return '<button class="to'+(k===CL.comm&&left?' cur':'')+'" data-act="cmrow" data-v="'+CM_KINDS.indexOf(k)+'"'+(left?'':' disabled')+'><b>'+COMM_LABEL[k]+'</b>'+(sg?'<em class="sg">'+BUB+'</em>':'')+(rec?'<i class="rec">◆</i>':'')+'<small>'+commFacHtml(S,k)+'</small></button>'; };
+    const btn=k=>{ const sg=left&&Object.keys(S.g.pl).some(id=>commSign(S,id,k));
+      return '<button class="to'+(k===CL.comm&&left?' cur':'')+'" data-act="cmrow" data-v="'+CM_KINDS.indexOf(k)+'"'+(left?'':' disabled')+'><b>'+COMM_LABEL[k]+'</b>'+(sg?'<em class="sg">'+BUB+'</em>':'')+'<small>'+commFacHtml(S,k)+'</small></button>'; };
     view='<div class="cab-view tr-view">'+l+
       '<div class="cab-r m-tr"><div class="tr-opts cm-opts'+(left?'':' spent')+'">'+CM_KINDS.map(btn).join("")+'</div></div>'+
-      cabFootHtml(teamOvr(S),0,'<div class="cm-rest'+(left?'':' out')+'"><span class="n">あと<b>'+left+'</b>回</span><span class="cm-dots">'+Array.from({ length:max },(_,i)=>'<u class="'+(i<left?'on':'')+'"></u>').join("")+'</span></div>')+'</div>';
+      cabFootHtml(teamOvr(S),0,'<div class="cm-rest'+(left?'':' out')+'"><small>TALK</small><span class="cm-buds" role="img" aria-label="残り'+left+'回">'+Array.from({ length:max },(_,i)=>cmBud(i<left,i===left-1)).join("")+'</span></div>')+'</div>';
   }
   // 盤面: 種類ごとの札(★・吹き出し・ラウンジの関係)。話している間と、回数が尽きたら押せない
   const first=CL.comm==="lounge"&&CL.pick.length?CL.pick[0]:null, pickable=left&&!talking;
@@ -1343,7 +1423,7 @@ function commCabHtml(){
   return '<div class="cab-disp">'+cabStepBar(2,{ act:"strat", on:true, hot:!left, arm:!!CL.armPlay })+view+'</div>'+cabBoardHtml(o,'cm-pitch',links)+cabAdvicePad(cmAdvice());
 }
 function trainCabHtml(){
-  const S=CL.S, T=trSt(), fx=CL.fx, comp=COMPS[fx.comp], opts=trainOptions(S), BRF=(!S.briefOff&&briefOf(S)||{}).rec||{};
+  const S=CL.S, T=trSt(), fx=CL.fx, comp=COMPS[fx.comp], opts=trainOptions(S);
   const rest=T.lv===0&&T.m===3, sel=T.lv===1&&CL.trSel!=null&&opts[CL.trSel];
   const pv=sel?trainPreview(S,CL.trSel,CL.int):null, G=S.g.graph, R=TUNING.grow.graph, cur={}, aft={}, hl={}, delta={};
   for(const a in G){ cur[a]=G[a]/R.max; if(pv){ aft[a]=pv.graph[a]/R.max; const dd=pv.graph[a]-G[a]; if(Math.abs(dd)>=0.05){ hl[a]=dd>0?"u":"d"; delta[a]=dd; } } }
@@ -1362,10 +1442,10 @@ function trainCabHtml(){
   const [n,c]=trCur(S,T), d=T.wd||0; T.wd=0;
   let r;
   if(T.lv===0){
-    r='<div class="tr-opts">'+TR_M0.map((lb,j)=>'<button class="to'+(j===3?' rs':'')+(j===T.m?' cur':'')+(j===3&&BRF.rest?' rec':'')+'" data-act="'+(j===T.m?'cabok':'trrow')+'" data-v="'+j+'"><b>'+lb+'</b>'+(j===3&&BRF.rest?'<i class="rec">◆</i>':'')+'<small>'+TR_M0E[j]+'</small></button>').join("")+'</div>';
+    r='<div class="tr-opts">'+TR_M0.map((lb,j)=>'<button class="to'+(j===3?' rs':'')+(j===T.m?' cur':'')+'" data-act="'+(j===T.m?'cabok':'trrow')+'" data-v="'+j+'"><b>'+lb+'</b>'+'<small>'+TR_M0E[j]+'</small></button>').join("")+'</div>';
   } else {
-    const cell=(j,o)=>{ const x=opts[j], st=htStars(S,x.sp), lb=trainLabel(x), sub=!x.ev&&st?st:x.sp<0&&!x.ev?AXIS_ABBR[PARAM_AXIS[x.param]]:'', cls=(x.sp>=0?' sp':'')+(x.ev?' ev':'')+(BRF.train===j?' rec':'');
-      const inner='<span class="nm'+cls+'"><b class="tn">'+lb+'</b>'+(cls.includes('rec')?'<i class="rec">◆</i>':'')+'<small class="tc">'+sub+'</small></span>';
+    const cell=(j,o)=>{ const x=opts[j], st=htStars(S,x.sp), lb=trainLabel(x), sub=!x.ev&&st?st:x.sp<0&&!x.ev?AXIS_ABBR[PARAM_AXIS[x.param]]:'', cls=(x.sp>=0?' sp':'')+(x.ev?' ev':'');
+      const inner='<span class="nm'+cls+'"><b class="tn">'+lb+'</b>'+'<small class="tc">'+sub+'</small></span>';
       return o===0?'<button class="row" data-act="cabok">'+inner+'</button>':'<button class="row" data-act="trrow" data-v="'+j+'">'+inner+'</button>'; };
     r='<button class="cab-crumb" data-act="cabback"><i>'+TR_M0[TR_INT.indexOf(CL.int)]+'</i></button>'+cabWheel(n,c,d,cell,' trw');
   }
@@ -1375,7 +1455,7 @@ function trainCabHtml(){
   const meter='<div class="tr-meter lv'+(iNow<0?'r':iNow)+'">'+bar('g',"GROWTH",pg,kr,iNow<0?'—':'×'+N.k[iNow].toFixed(1))+
     (iNow<0?'<div class="mt s rec"><small>STAMINA</small><span class="bar"><u style="--f:0%;--t:100%"></u></span><b>RECOVER</b></div>':bar('s',"STAMINA",ps,fr,fr?'−'+Math.round(N.fat[iNow]*100)+'%':'±0'))+'</div>';
   // 左: 情報の窓(→docs/62 §62.2)
-  const tm=()=>'<div class="cab-l pg-tm"><span class="cab-rd">'+rd+'</span></div>';
+  const tm=()=>'<div class="cab-l pg-tm"><b class="rd-ttl">TEAM SPEC</b><span class="cab-rd">'+rd+'</span></div>';
   const l=ipHtml(S,{ team:tm, growth:()=>ipGrowthHtml(S,{ gain:gainOf }) },{ gain:gainOf }), pl=ipSt().pl;
   // 盤面: 練習の種類を選んでいる間は伸び方の ▲。押すと情報の窓がその選手。疲れの見込みで電池(休養は回復の見込み)
   if(rest){ const Tt=JSON.parse(JSON.stringify(S)); doRest(Tt); CL.batTo={}; CL.fatTo={}; CL.motTo={}; for(const id in S.g.pl){ const b=Tt.g.pl[id]||S.g.pl[id]; CL.batTo[id]=batteryOf(b); CL.fatTo[id]=b.fat||0; CL.motTo[id]=b.mot; } }
@@ -1390,7 +1470,7 @@ function trainCabHtml(){
 /** 準備の筐体の操作(練習・コーチング・視察・戦略方針) */
 function prepCab(){
   if(CL.flow!=="prep"||!CL.S||!CL.S.g)return null;
-  const adv=f=>()=>{ const g=f(); if(g)g(); };
+  const adv=f=>()=>{ const g=f(); if(g){ cabSayAgain(); g(); } };
   if(CL.S.g.step==="train")return { k:trKey, ok:trOk, back:trBack, kp:adv(trAdvice) };
   if(CL.scout&&CL.scoutRep){ const close=()=>cabAct("screpclose"), sc=k=>{ const e=document.querySelector("#club .cab-rep .cr-body"); if(e)e.scrollBy({ top:(k==="up"||k==="left"?-1:1)*e.clientHeight*0.6, behavior:"smooth" }); };
     return { k:sc, ok:close, back:close, kp:close }; }   // レポートを開いている間は十字で送り、どれかで閉じる
@@ -1419,11 +1499,11 @@ function scoutCabHtml(){
   // 自分を塗りで下に、相手は太い線で上に重ねる(相手が隠れないように)
   const rd=radarSvg([{ v:nv(R.mpw), color:cM, fill:cM, op:0.35 },{ v:nv(R.opw), color:cO, fill:cO, op:0.1, cls:"op" }],{ hl, cls:"cab-radar sc-radar", lbCls:syc });
   const vd=R.ovM>=R.ovO+2?["up","LEAD"]:R.ovO>=R.ovM+2?["dn","BEHIND"]:["ev","EVEN"];
-  const r='<div class="cab-pl pl-kp"><i class="plt">KEY PLAYER</i><b>'+(R.kc?nameOf(R.kc):'—')+'</b>'+(R.st?'<span>'+R.st.name+' '+rankChip(R.rk)+'</span>':'')+'</div>'+
+  const r='<div class="cab-pl pl-kp pl-hero h-op">'+hartHtml(R.kc)+'<i class="plt">KEY PLAYER</i><b>'+(R.kc?nameOf(R.kc):'—')+'</b>'+(R.st?'<span>'+R.st.name+' '+rankChip(R.rk)+'</span>':'')+'</div>'+
     // 秘書のスカウティングレポートがディスプレイに届く(試合ごとに最初の1回だけ届く動き)。押すと画面いっぱいに開く
     (()=>{ const key=S.term+":"+S.played+":"+fx.opp, first=CL.repArr!==key; CL.repArr=key;
-      return '<button class="sc-doc'+(first?' arrive':'')+(S.g.repRead?'':' unread')+'" data-act="screp"><i class="plt">REPORT</i><span class="pp"><small>WCC F ・ SCOUTING DEPARTMENT</small><b>SCOUTING REPORT</b><em>'+teamNameOf(t)+'</em>'+
-        '<i class="stp">CONFIDENTIAL</i></span><span class="fr">FROM <b>'+secOf(S).name+'</b></span></button>'; })();
+      return '<button class="sc-doc'+(first?' arrive':'')+(S.g.repRead?'':' unread')+'" data-act="screp"><i class="plt">REPORT</i><span class="pp"><small>WCC F ・ SCOUTING DEPT.</small><b>SCOUTING REPORT</b><em>'+teamNameOf(t)+'</em>'+
+        '<i class="em">'+emblemSvg(t,34)+'</i><i class="stp">CONFIDENTIAL</i></span><span class="fr">FROM <b>'+secOf(S).name+'</b></span></button>'; })();
   // 盤面は自分のチーム(筐体に並んでいるのは自分の選手)。上回る軸を得意にする先発を光らせる
   const bestAx=id=>{ const p=axisPowerOf([growCard(S,CARDS[id])]); return Object.keys(p).sort((a,b)=>p[b]-p[a])[0]; };
   const strong=S.sq.slice(1,11).filter(id=>hl[bestAx(id)]==="u");
@@ -1490,7 +1570,7 @@ function tacticsCabHtml(){
   const extra=(id,row)=>{ const L=S.mab.set.filter(k=>mabWho(S,k).includes(id)); return L.length?row('STYLE','<span class="tx">'+L.map(k=>MAB.find(x=>x.id===k).name).join(" ・ ")+'</span>'):''; };
   const ipl=ipSt().pl;
   return '<div class="cab-disp">'+cabStepBar(4,{ act:"play", on:true, hot:T.c===3 })+
-    '<div class="cab-view tr-view tc-view">'+ipHtml(S,{ team:()=>'<div class="cab-l pg-tm"><span class="cab-rd">'+cabRadar(S)+'</span></div>', cond:()=>ipCondHtml(S) },{ extra })+
+    '<div class="cab-view tr-view tc-view">'+ipHtml(S,{ team:()=>'<div class="cab-l pg-tm"><b class="rd-ttl">TEAM SPEC</b><span class="cab-rd">'+cabRadar(S)+'</span></div>', cond:()=>ipCondHtml(S) },{ extra })+
     '<div class="cab-r m-tc">'+r+'</div>'+cabFootHtml(teamOvr(S),0,ko)+'</div></div>'+cabBoardHtml(id=>({ act:"ippl", hi:ipl?id===ipl:fx.length<11&&fx.includes(id) }),'tr-pitch')+cabAdvicePad(tcAdvice());
 }
 /** 試合前のマッチアップ(ディスプレイの中。→docs/61 §61.9): 両チームの帯が左右から入り、真ん中に2つのレーダーと VS。赤かタッチで試合へ */
@@ -1498,9 +1578,9 @@ function muCabHtml(){
   const S=CL.S, fx=CL.fx, t=Object.assign({ id:fx.opp },TEAMS[fx.opp]), me=myTeam(S), def=oppDefOf(S,fx), R=scoutReport(S,fx,def);
   const nv=pw=>{ const v={}; for(const a in pw)v[a]=pw[a]/STAT_MAX; return v; };
   const mk=S.kp&&CARDS[S.kp], ms=mk?styleOfCard(mk):null, art=c=>c&&typeof artSrc==="function"?artSrc(c,"play"):null;
-  const band=(side,T,kc,st,rk,extra)=>'<div class="mu-band '+side+'" style="--tc:'+teamColor(T)+'">'+(art(kc)?'<img class="mu-art" src="'+art(kc)+'" alt="">':'')+
-    '<i class="mu-em">'+emblemSvg(T,34)+'</i><div class="mu-inf"><b>'+teamNameOf(T)+'</b><small>'+(T.tier?"★".repeat(T.tier)+' ・ ':'')+(T.form||S.form)+(extra||'')+'</small>'+
-    (kc?'<span class="mu-kp"><i>KP</i>'+nameOf(kc)+(st?'<em>'+st.name+'</em>'+rankChip(rk):'')+'</span>':'')+'</div></div>';
+  const band=(side,T,kc,st,rk,extra)=>'<div class="mu-band '+side+'" style="--tc:'+teamColor(T)+'">'+(art(kc)?'<span class="mu-clip"><img class="mu-art" src="'+art(kc)+'" alt=""></span>':'')+
+    '<i class="mu-em">'+emblemSvg(T,34)+'</i><div class="mu-inf"><b'+(teamNameOf(T).length>8?' class="lg"':'')+'>'+teamNameOf(T)+'</b><small>'+(T.tier?"★".repeat(T.tier)+' ・ ':'')+formName(T.form||S.form)+(extra||'')+'</small>'+
+    (kc?'<span class="mu-kp"><i>KP</i>'+nameOf(kc)+'</span>'+(st?'<span class="mu-kp"><em>'+st.name+'</em>'+rankChip(rk)+'</span>':''):'')+'</div></div>';
   const meC=teamColor(me);   // 両チームともチームカラー(金色にはしない)
   const rd=(v,c,o,cls)=>'<div class="mu-rd '+cls+'">'+radarSvg([{ v, color:c, op:0.35 }],{ cls:"cab-radar" })+'<p><b>'+o.toFixed(1)+'</b><small>OVR</small></p></div>';
   const view='<div class="cab-view mu-view" data-act="mugo">'+
@@ -1520,7 +1600,7 @@ function tcFloatHtml(){
   const slots='<div class="tf-slots'+(T.shake?' shake':'')+'">'+Array.from({ length:max },(_,j)=>{ const id=set[j];
     return id?'<button class="tf-slot on" data-act="tcoff" data-v="'+id+'"><b>'+name(id)+'</b>'+sub(id)+'<u>×</u></button>':'<span class="tf-slot">—</span>'; }).join("")+'</div>';
   const list='<div class="tf-list">'+L.map((id,j)=>'<button class="tf-it'+(set.includes(id)?' on':'')+(T.i===j?' cur':'')+'" data-act="tcon" data-i="'+j+'">'+
-    '<span class="tf-h"><i class="ck">'+(set.includes(id)?'●':'○')+'</i><b>'+name(id)+'</b>'+(rm===id?'<i class="rec">◆</i>':'')+sub(id)+'</span>'+(desc(id)?'<span class="tf-d">'+desc(id)+'</span>':'')+'</button>').join("")+'</div>';
+    '<span class="tf-h"><i class="ck">'+(set.includes(id)?'●':'○')+'</i><b>'+name(id)+'</b>'+sub(id)+'</span>'+(desc(id)?'<span class="tf-d">'+desc(id)+'</span>':'')+'</button>').join("")+'</div>';
   const foot=m==="rec"&&set.length?'<p class="tf-n">全部合う <b>'+fragCount(S,set).all+'</b>人</p>':'';
   return '<div class="cab-rep tc-float"><header><b>'+TC_TABS.find(x=>x[0]===m)[1]+'</b><em class="cnt">'+set.length+'/'+max+'</em><button class="km-x" data-act="tcclose" aria-label="閉じる">×</button></header>'+
     '<div class="cr-body">'+slots+foot+list+'</div></div>';
@@ -1537,10 +1617,11 @@ function mabWho(S,k){
 }
 /** 秘書のおすすめ(準備の段ごと)。秘書のアドバイスを切っていれば空 */
 const cabRec=S=>(!S.briefOff&&briefOf(S)||{}).rec||{};
-/** 準備の操作の台。黄色は ADVICE(秘書のおすすめ ◆ へ飛ぶ)。おすすめが無いときは押せない */
+/** 準備の操作の台。黄色は ADVICE(秘書がもう一度話し、おすすめへ飛ぶ)。おすすめが無いときは押せない */
 const cabAdvicePad=f=>cabPadHtml(!f,"ADVICE","cabkp");
-/** SET PLAY のホイール: 回る動きを始め、縦のはらいとマウスのホイールで回す */
+/** ORDER のホイール: 回る動きを始め、縦のはらいとマウスのホイールで回す */
 function cabWheelBind(){
+  cabSayBind(); chBind();
   const lg=document.querySelector("#club .cabm .ch-log"); if(lg)lg.scrollTop=lg.scrollHeight;   // コーチングの会話は最後の言葉を見せる
   const tc=document.querySelector("#club .tf-list .cur"); if(tc)tc.scrollIntoView({ block:"nearest" });   // 戦略方針のフロートはカーソルを見える所に
   const w=document.querySelector("#club .cab-wheel"); if(!w)return;
@@ -2096,7 +2177,7 @@ function nextTileHtml(){
       '<span class="vs">VS</span>'+
       '<div class="op">'+emblemSvg(t,46)+'<b>'+t.short+'</b></div></div>'+
     '<p class="nx-opp">'+teamNameOf(t)+' <span>'+"★".repeat(tierOf(fx.opp))+'</span></p>'+
-    '<p class="nx-meta">KP '+nameOf(kp)+(st?' ・ '+st.name:'')+' ・ '+t.form+
+    '<p class="nx-meta">KP '+nameOf(kp)+(st?' ・ '+st.name:'')+' ・ '+formName(t.form)+
       (fx.kind==="friendly"?"":fx.home?" ・ HOME":" ・ AWAY")+(fx.agg?' ・ 第1試合 '+fx.agg[0]+'-'+fx.agg[1]:fx.ko?' ・ KNOCK OUT':'')+'</p>'+
     (fx.missed?'<p class="nx-meta dim">'+(TROPHY_SHORT[fx.missed]||compNm(fx.missed))+' の枠 ・ '+(({ "条件を満たしていない":"条件未達" })[fx.why]||fx.why)+'</p>':'')+
     '</section>';
@@ -2398,7 +2479,7 @@ function scoutRepModalHtml(inline,fx0){
       '<header class="sr-top"><small>WCC F ・ SCOUTING DEPARTMENT</small><h2>SCOUTING REPORT</h2><i class="sr-stamp">CONFIDENTIAL</i></header>'+
       '<dl class="sr-meta"><dt>対戦相手</dt><dd>'+emblemSvg(Object.assign({ id:fx.opp },t),18)+'<b>'+teamNameOf(t)+'</b> <span class="sr-tier">'+"★".repeat(R.tier)+'</span></dd>'+
         (en?'<dt>大会</dt><dd>'+en.name+(en.round?' ・ '+en.round:'')+' ・ GAME '+fx.no+'</dd>':'')+
-        '<dt>陣形・監督</dt><dd>'+t.form+' ・ '+R.pers.name+'型</dd>'+
+        '<dt>陣形・監督</dt><dd>'+formName(t.form)+' ・ '+R.pers.name+'型</dd>'+
         // 相手監督のチームスタイルは 07 相手監督へ移した(→docs/34 §34.3)
         '<dt>作成</dt><dd>'+se.name+'(監督付き秘書)</dd></dl>'+
       no(["01","総合評価"])+
@@ -3345,7 +3426,7 @@ function onClubClick(e){
   if(act==="news"){ CL.paperI=S.paper.length-1; CL.ppPg=0; S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); showClub(); return; }   // 最新号の1面から開く
   if(act==="brief"){ briefShow(); return; }
   if(act==="cupneed"){ const id=b.dataset.v; infoBar([compNm(id)+" ・ 出場条件: "+(ENTRY_NEED[id]||"条件なし(日程どおりに出場)")]); return; }   // 大会の札を押すと出場条件(→docs/45 §45.17)
-  if(act==="brieftg"){ S.briefOff=!S.briefOff; save(); showClub(true); return; }   // 秘書のアドバイスを出さない(→docs/46)
+  if(act==="brieftg"){ S.briefOff=!S.briefOff; cabSayAgain(); save(); showClub(true); return; }   // 秘書のアドバイスを出さない(→docs/46)
   if(act==="paperclose"){ CL.paperI=null; CL.ppPg=0; showClub(); return; }
   if(act==="scoop"){ const [t,n]=b.dataset.v.split(":").map(Number), a=(S.paper||[]).find(x=>x.term===t&&x.no===n);   // 秘書に調べてもらう(→docs/38)
     if(a&&scoopAsk(S,a.scoop)){ save(); infoBar(["🔎 "+secOf(S).name+" が調べてくれる(次の試合のあとに報告)"]); } showClub(true); return; }
@@ -3365,6 +3446,7 @@ function onClubClick(e){
   if(act==="cabk"){ cabKey(b.dataset.k); return; }   // SQUAD の筐体(→docs/61)
   if(act==="cabok"){ cabOk(); return; }
   if(act==="cabback"){ cabBack(); return; }
+  if(act==="sayclose"){ cabSayOut(); return; }
   if(act==="cabkp"){ cabKp(); return; }
   if(act==="cabgo"){ const C=cabSt(), v=b.dataset.v; if(C.m===v)return; cabEnter(v); sndUi("tap"); showClub(true); return; }   // タブは切り替えだけ(押し直しで閉じない)
   if(act==="cabttl"){ cabEnter("tags"); cabSt().t=+b.dataset.v; cabSt().wd=0; sndUi("tap"); showClub(true); return; }
