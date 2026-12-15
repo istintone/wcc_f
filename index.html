@@ -3147,7 +3147,7 @@ body[class] #pad .tac.md{font-size:0!important;color:transparent!important}body[
 #insTags i[data-k="kp"] small{margin-left:6px;font-size:10.5px;color:#e9c76b;letter-spacing:.04em}
 /* ヘッダ(→docs/14 §14.101): 左にマッチアップ・中央にエンブレムと得点・右にタイムと倍速。操作パネルと同じ白い紙にドット */
 body[class] #hud{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:0 8px!important;
-  background:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.3px) 0 0/6px 6px,linear-gradient(180deg,#faf8f4,#ece7df)!important;
+  background:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1.3px) 0 0/6px 6px,linear-gradient(180deg,#faf8f4,#ece7df)!important;
   border-bottom:3px solid #c8102e!important;box-shadow:0 2px 0 #111,0 3.5px 0 #e9c76b,0 6px 12px rgba(0,0,0,.25)!important}
 body[class] #hud .mu{min-width:0;justify-self:start}
 body[class] #hudComp{display:block;max-width:100%;white-space:normal;line-height:1.15;font-family:var(--f-num),sans-serif;font-style:italic;font-weight:800;font-size:10px;letter-spacing:.06em;color:#c8102e;
@@ -3227,7 +3227,7 @@ body[class] #pad .mid{bottom:calc(env(safe-area-inset-bottom) + 55px)!important}
 .ptags .t.fm{color:#b8860b;background:#fff;box-shadow:inset 0 0 0 1px #bdb6aa}
 .ptags .t.fm.bad{color:#c8102e}
 /* ヘッダの地に TOP と同じ薄いドット(→docs/14 §14.105) */
-body[class] #club .chd{background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.3px),linear-gradient(180deg,#fff,#f4f1ec)!important;background-size:6px 6px,auto!important}
+body[class] #club .chd{background-image:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1.3px),linear-gradient(180deg,#fff,#f4f1ec)!important;background-size:6px 6px,auto!important}
 body.th-bk #club .chd{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.3px),linear-gradient(180deg,rgba(10,13,23,.96),rgba(10,13,23,.82))!important}
 /* ヘッダのドットは上へ行くほど淡く(→docs/14 §14.106) */
 body[class] #club .chd{position:relative;isolation:isolate;background-image:linear-gradient(180deg,#fff,#f4f1ec)!important;background-size:auto!important}
@@ -6876,7 +6876,7 @@ body.th-wl #deck::before{content:"";position:absolute;left:0;right:0;top:0;heigh
   background:linear-gradient(90deg,#8e0b20,var(--w-red) 20%,#ff4d64 50%,var(--w-red) 80%,#8e0b20);box-shadow:0 0 8px #ff3d5a,0 -3px 18px rgba(255,40,70,.6),0 4px 16px rgba(200,16,46,.35)}
 body.th-wl #deck{box-shadow:inset 0 10px 14px -8px rgba(0,0,0,.45)}
 /* 準備のヘッダーも試合のヘッダーと同じ地(ドット)と下の線(→theme.css の body[class] #hud) */
-#club .cabm .cab-disp>.cab-hud{background:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.3px) 0 0/6px 6px,linear-gradient(180deg,#faf8f4,#ece7df)!important;
+#club .cabm .cab-disp>.cab-hud{background:radial-gradient(rgba(0,0,0,.04) 1px,transparent 1.3px) 0 0/6px 6px,linear-gradient(180deg,#faf8f4,#ece7df)!important;
   border-bottom:3px solid #c8102e!important;box-shadow:0 2px 0 #111,0 3.5px 0 #e9c76b,0 6px 12px rgba(0,0,0,.25)!important;position:relative;z-index:1}
 /* ==== 操作盤の台: 内側の上の角は丸く、画面の端から突き出た厚みを見せる(→docs/62 §62.7) ====
  * 内側の縁に暗い赤の側面(厚み)、その外に盤面へ落ちる影と、側面ににじむ赤い光 */
@@ -6914,6 +6914,7 @@ body.th-wl #bench .cd,#club .cabm .cab-deck .sq-side .sqc{box-shadow:0 0 0 2px r
 @media (max-height:700px){ #club .cabm .cab-disp{height:calc(149px + clamp(130px,25dvh,200px))} }
 /* 準備の盤面のピッチを、試合のピッチと同じ絵に(芝の縞8本・外の白線・ハーフウェイ・両端のペナルティエリア。センターサークルとゴールエリアは無し) */
 body.th-wl #club .cabm .cab-deck .sq-pitch{background:repeating-linear-gradient(180deg,var(--pitch1) 0 12.5%,var(--pitch2) 12.5% 25%)!important;border-radius:0!important}
+body.th-wl #club .cabm .cab-deck .sq-pitch::before{display:none}   /* 前の絵の外枠。下の外の白線と二重になる */
 body.th-wl #club .cabm .cab-deck .sq-pitch::after{content:"";position:absolute;inset:6px;border:2px solid var(--chalk);pointer-events:none;z-index:0}
 body.th-wl #club .cabm .cab-deck .sq-pitch .pm{border-color:var(--chalk);border-width:2px}
 body.th-wl #club .cabm .cab-deck .sq-pitch .pm.half{left:6px;right:6px;border-width:2px 0 0}
@@ -7018,6 +7019,205 @@ body.th-wl #deck .cd .no{margin-top:1px}
 #club .cabm .pg-av .av-h.dn{background:#8a8e97}
 #club .cabm .pg-av .gr.av{grid-template-columns:20px minmax(0,1fr) 40px}
 #club .cabm .pg-av .av-v{font-style:italic;font-family:var(--f-num);font-weight:900;font-size:12px;text-align:right;padding-right:4px;color:var(--w-red)}
+/* SQUAD も準備と同じ紙の窓に(→docs/62 §62.10): ヘッダはほかのタブと同じ、メニューは手順の帯と同じ黒い帯 */
+body.th-wl #club .cabm.tab-squad .cab-menu{flex:0 0 34px;box-sizing:border-box;align-items:stretch;gap:0;padding:0 6px;margin-top:0!important;background:var(--w-black)!important;border-top:3px solid var(--w-red)}
+body.th-wl #club .cabm.tab-squad .cab-menu button{height:auto;font-family:var(--f-num);font-style:italic;font-weight:900;font-size:11px;letter-spacing:.06em;color:#8a8e97}
+body.th-wl #club .cabm.tab-squad .cab-menu button.on{color:#fff;background:var(--w-red);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+body.th-wl #club .cabm.tab-squad .cab-menu button.on::after{display:none}
+body.th-wl #club .cabm.tab-squad .cab-menu button.cur{color:#fff}
+body.th-wl #club .cabm.tab-squad .cab-menu button.cur::after{left:12px;right:12px;height:2px;background:#fff}
+/* 紙の上の文字の色(暗い地の色のままだと見えない) */
+#club .cabm.tab-squad .pl-set small,#club .cabm.tab-squad .cab-pi .ps small,#club .cabm.tab-squad .cab-pi .po small{color:#8a8e97}
+#club .cabm.tab-squad .cab-pi.none .pn,#club .cabm.tab-squad .cab-none{color:#8a8e97}
+#club .cabm.tab-squad .cab-pi .pst,#club .cabm.tab-squad .cab-pl.pl-kp span{color:#5c616b}
+#club .cabm.tab-squad .cab-r .cab-fname{color:#15171c} #club .cabm.tab-squad .cab-r .cab-fname.now{color:var(--w-red)}
+#club .cabm.tab-squad .cab-wheel .wi.chg .nm span{color:var(--w-red)}
+#club .cabm.tab-squad .cab-wheel.tw .tc{color:#8a8e97}
+#club .cabm.tab-squad .cab-ti{background:#fff;box-shadow:inset 0 0 0 1px #d9d5cd;color:#15171c}
+#club .cabm.tab-squad .cab-ti .tw,#club .cabm.tab-squad .cab-ti .td{color:#3a3d45}
+#club .cabm.tab-squad .cab-wheel .lb{color:#8a8e97} #club .cabm.tab-squad .cab-wheel .wi.cur .lb{color:var(--w-red)}
+#club .cabm.tab-squad .cab-wheel .wi.kp .lb{color:#a8801f}
+/* 読み取り面の絵(clubui.js の pitchPrintHtml。→docs/62 §62.11): 縞・白線・ポジションの字を1枚に。前の線は出さない */
+.pzp{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pzp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pzp .g0{fill:#217c46} .pzp .g1{fill:#1c7040} .pzp .g0.dk{fill:#1c6c3d} .pzp .g1.dk{fill:#186136}
+.pzp .ln{fill:none;stroke:rgba(255,255,255,.6);stroke-width:2} .pzp .ln *{vector-effect:non-scaling-stroke}
+.pzp b{position:absolute;left:0;right:0;margin-top:9px;height:14px;text-align:center;font-family:var(--f-num);font-weight:700;font-size:15px;line-height:14px;letter-spacing:.06em;color:rgba(3,34,16,.72);transform:scaleX(1.3)}
+/* GK は置き場所の枠(キーパーの札より少し大きく。下の線は枠の下に隠す) */
+.pzp i{position:absolute;font-style:normal;left:50%;bottom:0;width:60px;margin-left:-30px;background:#4a9160;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.pzp i b{margin-top:2px;height:12px;font-size:11px;line-height:12px}
+#boardLines,#board>.pa,#club .cabm .cab-deck .sq-pitch>.pm,body.th-wl #club .cabm .cab-deck .sq-pitch::after{display:none!important}
+/* 盤面の内側の影(沈み)は絵の上に */
+.pzp::after{content:"";position:absolute;inset:0;box-shadow:inset 0 5px 10px rgba(0,0,0,.45),inset 4px 0 8px rgba(0,0,0,.25)}
+/* ==== 斜めに段をつけた帯の並び・下の帯(→docs/62 §62.12) ==== */
+#club .cabm.cpaper .cab-view:has(>.cab-foot){grid-template-rows:auto minmax(0,1fr) 32px;grid-template-areas:"d r" "l r" "f f";padding-bottom:0;
+  background:linear-gradient(104deg,transparent 0 61%,rgba(200,16,46,.06) 61% 69%,transparent 69% 72%,rgba(200,16,46,.06) 72% 74%,transparent 74%),repeating-linear-gradient(0deg,rgba(0,0,0,.022) 0 1px,transparent 1px 4px),#fbfaf7}
+#club .cabm.cpaper .cab-view:has(>.cab-foot) .cab-r{margin-right:-10px;clip-path:inset(-6px 0 -6px -24px)}
+#club .cabm .cab-view:has(>.cab-foot) .tr-opts{justify-content:center;gap:6px}
+#club .cabm .cab-view:has(>.cab-foot) .tr-opts .to{position:relative;flex:0 1 34px;padding:0 14px 0 16px;background:none!important;box-shadow:none!important;color:#fff;transition:margin .16s cubic-bezier(.2,.9,.3,1.3)}
+#club .cabm .tr-opts .to:nth-child(1){margin-left:34px} #club .cabm .tr-opts .to:nth-child(2){margin-left:24px} #club .cabm .tr-opts .to:nth-child(3){margin-left:14px} #club .cabm .tr-opts .to:nth-child(4){margin-left:4px}
+#club .cabm .tr-opts .to::before,#club .cabm.cpaper .cab-wheel.fl .wi::before{content:"";position:absolute;inset:0 -24px 0 0;z-index:-1;transform:skewX(-14deg);background:linear-gradient(180deg,#2b2e37,#15171c 55%,#0c0d11);border-left:4px solid #5a5e69;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+#club .cabm .tr-opts .to{z-index:0} #club .cabm .tr-opts .to b{font-size:13px}
+#club .cabm .tr-opts .to small,#club .cabm .tr-opts .to small .flv{color:#a5a9b3} #club .cabm .tr-opts .to small{font-size:10.5px} #club .cabm .tr-opts .to small .flv.up{color:#f5c542}
+#club .cabm .tr-opts .to .sg .bub{fill:#ff4a62!important} #club .cabm .tr-opts .to .rec{color:#f5c542;font-size:10px}
+#club .cabm .tr-opts .to b,#club .cabm .tr-opts .to small{white-space:nowrap}
+#club .cabm .tr-opts .to.rs::before{border-left-color:#2f9e5a}
+/* 選んでいる帯は赤く、左へ飛び出して光る */
+#club .cabm .tr-opts .to.cur{z-index:2;transform:translateX(-12px)}
+#club .cabm .tr-opts .to.cur b{font-size:13.5px} #club .cabm .tr-opts .to.cur small,#club .cabm .tr-opts .to.cur small .flv{color:#fff}
+#club .cabm .tr-opts .to.cur .sg .bub{fill:#fff!important} #club .cabm .tr-opts .to.cur .sg .bub .dt{fill:var(--w-red)}
+#club .cabm .tr-opts .to.cur::before,#club .cabm.cpaper .cab-wheel.fl .wi.cur::before{inset:-2px -24px -2px 0;border-left:5px solid #fff;
+  background:linear-gradient(100deg,transparent 0 35%,rgba(255,255,255,.4) 48%,transparent 60%) 120% 0/260% 100% no-repeat,linear-gradient(180deg,#ff3d58,#d7132f 50%,#a30c22);box-shadow:-3px 0 0 var(--w-red),0 0 12px rgba(255,40,70,.6),0 3px 0 rgba(0,0,0,.3);animation:barSh 2.6s ease-in-out infinite}
+#club .cabm .tr-opts .to.rs.cur::before{background:linear-gradient(180deg,#42bf74,#23894b 50%,#17683a);box-shadow:-3px 0 0 #23894b,0 0 12px rgba(60,200,110,.55),0 3px 0 rgba(0,0,0,.3)}
+@keyframes barSh{0%,55%{background-position:120% 0,0 0}100%{background-position:-60% 0,0 0}}
+@media (prefers-reduced-motion:reduce){#club .cabm .tr-opts .to.cur::before,#club .cabm.cpaper .cab-wheel.fl .wi.cur::before{animation:none}}
+/* 練習の種類: 同じ帯を斜めに送る */
+#club .cabm.cpaper .cab-wheel.fl{perspective:none;margin-left:-14px;padding-left:14px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent)}
+#club .cabm.cpaper .cab-wheel.fl::before{display:none}
+#club .cabm.cpaper .cab-wheel.fl .wi{left:36px;height:33px;margin-top:-16px;background:none;box-shadow:none;color:#fff}
+#club .cabm.cpaper .cab-wheel.fl .wi.cur{left:24px;height:36px;margin-top:-18px;background:none;box-shadow:none}
+#club .cabm.cpaper .cab-wheel.fl .nm{padding:0 var(--pr,14px) 0 14px}
+#club .cabm.cpaper .cab-wheel.fl .wi .tn,#club .cabm.cpaper .cab-wheel.fl .wi:not(.cur) .tn,#club .cabm.cpaper .cab-wheel.fl .ev .tn{color:#fff}
+#club .cabm.cpaper .cab-wheel.fl .wi:not(.cur) .sp .tn{color:#7cc4f5} #club .cabm.cpaper .cab-wheel.fl .wi.cur .sp .tn{color:#fff}
+#club .cabm.cpaper .cab-wheel.fl .tc{color:#a5a9b3} #club .cabm.cpaper .cab-wheel.fl .wi.cur .tc{color:#fff}
+/* 下の帯: 左の赤い板に OVR、右に段の数字 */
+#club .cabm .cab-foot{grid-area:f;position:relative;display:grid;grid-template-columns:46% minmax(0,1fr);gap:0;align-items:stretch;margin:0 -10px 0 -8px;overflow:hidden;border-radius:0 0 5px 5px;
+  background:repeating-linear-gradient(104deg,rgba(255,255,255,.035) 0 3px,transparent 3px 9px),linear-gradient(180deg,#23262e,#0d0e12);box-shadow:inset 0 3px 0 var(--w-red);color:#fff}
+#club .cabm .cab-foot .fo{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:3px 14px 0 6px;font-family:var(--f-num);font-style:italic}
+#club .cabm .cab-foot .fo::before{content:"";position:absolute;inset:0 0 0 -20px;z-index:-1;transform:skewX(-14deg);background:linear-gradient(180deg,#f0283f,#b30e27);border-right:3px solid #fff;box-shadow:5px 0 0 var(--w-red)}
+#club .cabm .cab-foot .fo small{font-size:12px;font-weight:900;letter-spacing:.08em}
+#club .cabm .cab-foot .fo b{font-size:30px;font-weight:900;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#club .cabm .cab-foot .fo .dv{font-style:italic;font-size:12px;font-weight:900;color:#ffe36a} #club .cabm .cab-foot .fo .dv.d{color:rgba(255,255,255,.75)}
+#club .cabm .cab-foot .fr{display:flex;flex-direction:column;justify-content:center;padding:3px 12px 0 16px;min-width:0}
+#club .cabm.cpaper .cab-foot .tr-meter{padding:0;gap:3px;background:none;box-shadow:none}
+#club .cabm .cab-foot .tr-meter .mt{grid-template-columns:46px 1fr 46px;margin:0;font-family:var(--f-num)} #club .cabm .cab-foot .tr-meter .mt small{font:italic 900 10px/1.2 var(--f-num)!important;letter-spacing:.06em}
+#club .cabm.cpaper .cab-foot .tr-meter small{color:#b9bdc7} #club .cabm.cpaper .cab-foot .tr-meter b{color:#fff}
+#club .cabm.cpaper .cab-foot .tr-meter .bar{height:9px;background:#3a3d46} #club .cabm.cpaper .cab-foot .tr-meter .s.rec b{color:#69d68f}
+#club .cabm.cpaper .cab-foot .tr-meter .bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 7px,#14161b 7px 9px)}
+#club .cabm.cpaper .cab-foot .tr-meter.lv2 .g b{color:#ff8b9b}
+/* 残りの回数: 大きな数字と、そのぶん灯る札 */
+#club .cabm .cm-rest{display:flex;align-items:center;gap:10px}
+#club .cabm .cm-rest .n{flex:0 0 auto;font-size:11px;font-weight:900;white-space:nowrap} #club .cabm .cm-rest .n b{margin:0 3px;font-family:var(--f-num);font-style:italic;font-size:22px;font-weight:900;line-height:1;vertical-align:-2px;color:#ffe36a}
+#club .cabm.cpaper .cm-rest .cm-dots{flex:1;display:flex;gap:5px} #club .cabm.cpaper .cm-rest .cm-dots u{flex:1 1 0;width:auto;height:15px;transform:skewX(-14deg);background:none;box-shadow:inset 0 0 0 2px #4a4e59}
+#club .cabm.cpaper .cm-rest .cm-dots u.on{background:linear-gradient(180deg,#ffe98a,#f0b81e);box-shadow:0 0 8px rgba(255,205,60,.55)}
+#club .cabm .cm-rest.out .n b{color:#7b7f8a}
+@media (max-height:740px){#club .cabm .cab-view:has(>.cab-foot) .pg-tm .cab-radar{transform:translateY(-7px) scale(.86)}}
+/* OVR の数字は帯の上の線から少し飛び出す大きさ。「OVR」の字と下端をそろえる */
+#club .cabm .cab-foot{overflow:visible;clip-path:inset(-24px 0 0 0 round 0 0 5px 5px);z-index:1}
+#club .cabm .cab-foot .fo{align-items:flex-end;justify-content:center;gap:5px;padding:0 12px 6px 4px}
+#club .cabm .cab-foot .fo b{height:24px;line-height:24px;font-size:34px;letter-spacing:-.01em;-webkit-text-stroke:3.5px #c8102e;paint-order:stroke fill;text-shadow:none}
+#club .cabm .cab-foot .fo small{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:12px;line-height:9px;height:auto}
+#club .cabm .cab-foot .fo .dv{margin:0;line-height:10px;font-size:11px}
+/* 作戦: セット済みのものを載せた斜めの帯。KICK OFF は下の帯の右に */
+#club .cabm.cpaper .cab-view.tc-view{padding-top:8px}
+#club .cabm .cab-view:has(>.cab-foot) .cab-r.m-tc{justify-content:center;gap:7px}
+#club .cabm.cpaper .m-tc .tc-pl{position:relative;z-index:0;flex:0 1 54px;min-height:0;width:auto;padding:5px 8px 4px 20px!important;justify-content:center;gap:3px;background:none!important;box-shadow:none!important;color:#fff}
+#club .cabm .m-tc .tc-pl:nth-child(1){margin-left:32px} #club .cabm .m-tc .tc-pl:nth-child(2){margin-left:17px} #club .cabm .m-tc .tc-pl:nth-child(3){margin-left:2px}
+#club .cabm .m-tc .tc-pl::before{content:"";position:absolute;inset:0 -24px 0 0;z-index:-1;transform:skewX(-14deg);background:linear-gradient(180deg,#2b2e37,#15171c 55%,#0c0d11);border-left:4px solid #5a5e69;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+#club .cabm .m-tc .tc-pl .plt{position:static;padding:0;background:none;clip-path:none;font-size:11px!important;line-height:11px;color:#ff5a70}
+#club .cabm .m-tc .tc-pl .tcs{display:flex;flex-wrap:wrap;gap:1px 8px;width:100%}
+#club .cabm.cpaper .m-tc .tcp{padding:0;background:none;box-shadow:none;color:#fff;line-height:15px} #club .cabm .m-tc .tcp b{font-size:11px;line-height:15px;color:#fff}
+#club .cabm.cpaper .m-tc .tcp .rk{background:none;color:#f5c542;padding:0 0 0 3px;font-size:11px}
+#club .cabm.cpaper .m-tc .tcp.none{width:26px;height:9px;margin:3px 0;font-size:0;transform:skewX(-14deg);box-shadow:inset 0 0 0 1.5px #5a5e69}
+#club .cabm .m-tc .tc-pl.cur{z-index:2;transform:translateX(-10px)}
+#club .cabm .m-tc .tc-pl.cur::before{inset:-2px -24px -2px 0;border-left:5px solid #fff;background:linear-gradient(100deg,transparent 0 35%,rgba(255,255,255,.4) 48%,transparent 60%) 120% 0/260% 100% no-repeat,linear-gradient(180deg,#ff3d58,#d7132f 50%,#a30c22);box-shadow:-3px 0 0 var(--w-red),0 0 12px rgba(255,40,70,.6),0 3px 0 rgba(0,0,0,.3);animation:barSh 2.6s ease-in-out infinite}
+#club .cabm .m-tc .tc-pl.cur .plt{color:#ffe36a} #club .cabm.cpaper .m-tc .tc-pl.cur .tcp .rk{color:#ffe36a} #club .cabm.cpaper .m-tc .tc-pl.cur .tcp.none{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+#club .cabm .cab-foot .fr:has(.cab-ko){padding:0}
+#club .cabm.cpaper .cab-foot .cab-ko,#club .cabm.cpaper .cab-foot .cab-ko.cur{flex:1;width:100%;height:auto;margin:3px 0 0;padding:0 0 0 10px;clip-path:none;background:none!important;font-size:18px;letter-spacing:.06em;color:#fff}
+#club .cabm.cpaper .cab-foot .cab-ko i{font-size:20px;color:#ffe36a}
+#club .cabm.cpaper .cab-foot .cab-ko.cur{color:#ffe36a;text-shadow:0 0 12px rgba(255,214,70,.75);animation:koGl 1.2s ease-in-out infinite}
+@keyframes koGl{50%{color:#fff;text-shadow:0 0 4px rgba(255,214,70,.3)}}
+@media (prefers-reduced-motion:reduce){#club .cabm .m-tc .tc-pl.cur::before,#club .cabm.cpaper .cab-foot .cab-ko.cur{animation:none}}
+#club .cabm .cab-foot .fo{padding-bottom:9px} #club .cabm .cab-foot .fo b{position:relative;bottom:5px}
+/* 作戦の帯: 左に名前を3行まで、右の端に見出し。名前が長いので右の列を少し広く */
+#club .cabm.cpaper .cab-view.tc-view{grid-template-columns:42% minmax(0,1fr)}
+#club .cabm.cpaper .m-tc .tc-pl{flex:0 1 52px;flex-direction:row;align-items:center;gap:4px;padding:2px 12px 2px 17px!important}
+#club .cabm .m-tc .tc-pl:nth-child(1){margin-left:28px} #club .cabm .m-tc .tc-pl:nth-child(2){margin-left:14px} #club .cabm .m-tc .tc-pl:nth-child(3){margin-left:0}
+#club .cabm .m-tc .tc-pl .tcs{order:1;flex:1 1 auto;width:auto;min-width:0;flex-direction:column;flex-wrap:nowrap;gap:0;align-items:flex-start}
+#club .cabm .m-tc .tc-pl .plt{order:2;flex:0 0 32px;width:min-content;font-size:10.5px!important;line-height:11px;letter-spacing:.02em!important;text-align:right;white-space:normal}
+#club .cabm.cpaper .m-tc .tcp{display:flex;align-items:center;max-width:100%;line-height:14.5px} #club .cabm .m-tc .tcp b{font-size:10.5px;line-height:14.5px;white-space:nowrap}
+#club .cabm.cpaper .m-tc .tcp.none{height:8px;margin:3.5px 0}
+@media (max-height:740px){#club .cabm .cab-view:has(>.cab-foot) .cab-r.m-tc{gap:5px} #club .cabm.cpaper .m-tc .tc-pl{flex-basis:46px}}
+#club .cabm .cab-foot .tr-meter .mt{height:12px} #club .cabm .cab-foot .tr-meter .mt b{line-height:12px;font-size:12px}
+#club .cabm .cab-foot{grid-template-rows:32px} #club .cabm .cab-foot .fo{height:32px;box-sizing:border-box;padding-bottom:12px} #club .cabm .cab-foot .fo b{bottom:auto;margin-bottom:2px}
+#club .cabm .cab-foot .fo small{gap:1px} #club .cabm .cab-foot .fo .dv{line-height:9px;font-size:10px}
+/* ==== 視察・SQUAD も同じ帯に。字の大きさは 見出し 10〜10.5・本文 13・数字 18〜22・OVR 34 の段でそろえる(→docs/62 §62.13) ==== */
+#club .cabm.cpaper .cab-wheel.fl .wi.cur .tn{font-size:13.5px}
+#club .cabm.cpaper .cab-view.sc-view,#club .cabm.cpaper.tab-squad .cab-view{grid-template-columns:43% minmax(0,1fr)} #club .cabm.cpaper.tab-squad .cab-view{padding-top:8px}
+#club .cabm.cpaper .m-sc .cab-pl,#club .cabm.cpaper .m-home .cab-pl{position:relative;z-index:0;display:flex!important;flex:0 1 48px;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;min-height:0;width:auto;padding:3px 12px 3px 18px!important;background:none!important;box-shadow:none!important;color:#fff}
+#club .cabm .m-sc .cab-pl::before,#club .cabm .m-home .cab-pl::before{content:"";position:absolute;inset:0 -24px 0 0;z-index:-1;transform:skewX(-14deg);background:linear-gradient(180deg,#2b2e37,#15171c 55%,#0c0d11);border-left:4px solid #5a5e69;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+#club .cabm .m-home .cab-pl:active::before{background:linear-gradient(180deg,#ff3d58,#a30c22);border-left-color:#fff}
+#club .cabm .m-home .cab-pl:nth-child(1){margin-left:28px} #club .cabm .m-home .cab-pl:nth-child(2){margin-left:14px} #club .cabm .m-home .cab-pl:nth-child(3){margin-left:0} #club .cabm .m-sc .cab-pl{margin-left:22px}
+#club .cabm .cab-view:has(>.cab-foot) .cab-r.m-home{gap:7px;overflow:visible}
+#club .cabm .m-sc .cab-pl .plt,#club .cabm .m-home .cab-pl .plt{order:3;position:static;flex:0 0 auto;width:min-content;margin-left:auto;padding:0;background:none;clip-path:none;font-size:10px!important;line-height:11px;letter-spacing:.02em;text-align:right;color:#ff5a70}
+#club .cabm .cab-view:has(>.cab-foot) .pl-kp .plt{color:#f5c542}
+#club .cabm .cab-view:has(>.cab-foot) .pl-kp{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-content:center;row-gap:1px}
+#club .cabm .cab-view:has(>.cab-foot) .pl-kp b{grid-area:1/1;font-size:13px} #club .cabm .cab-view:has(>.cab-foot) .pl-kp span{grid-area:2/1;margin:0;font-size:10px;color:#f5c542;overflow:hidden} #club .cabm .cab-view:has(>.cab-foot) .pl-kp .plt{grid-area:1/2/3/3;align-self:center}
+#club .cabm .m-home .pl-set{flex-wrap:nowrap} #club .cabm .m-home .pl-set .g4{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+#club .cabm.tab-squad .m-home .pl-set small{color:#a5a9b3} #club .cabm .m-home .pl-set em{font-size:11px}
+#club .cabm .m-home .pl-ttl span{min-width:0}
+/* 視察: 書類は紙のまま、帯の下に */
+#club .cabm .cab-view:has(>.cab-foot) .cab-r.m-sc{gap:8px} #club .cabm .cab-view:has(>.cab-foot) .m-sc .sc-doc{flex:0 1 112px;margin:0 10px 0 6px}
+#club .cabm .ft-vs{display:flex;align-items:baseline;gap:6px;font-family:var(--f-num);font-style:italic;font-weight:900;white-space:nowrap}
+#club .cabm .ft-vs i{font-size:11px;color:#8a8e97} #club .cabm .ft-vs small{font-size:12px} #club .cabm .ft-vs b{font-size:22px;line-height:1} #club .cabm .ft-vs em{margin-left:auto;padding:1px 8px;font-size:12px;letter-spacing:.06em;transform:skewX(-14deg);color:#fff;background:#4a4e59}
+#club .cabm .ft-vs em.v-up{background:var(--w-red)} #club .cabm .ft-vs em.v-ev{background:#a87a06}
+#club .cabm .ft-fm{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;padding:0;border:0;background:none;color:#fff;font-family:var(--f-num);font-style:italic;font-weight:900}
+#club .cabm .ft-fm small{font-size:11px;letter-spacing:.06em;color:#b9bdc7} #club .cabm .ft-fm b{font-size:20px;line-height:1;letter-spacing:.04em;color:#ffe36a} #club .cabm .ft-fm.now b{color:#fff}
+/* SET PLAY・TAGS の帯 */
+#club .cabm.cpaper.tab-squad .cab-wheel.fl .lb,#club .cabm.cpaper.tab-squad .cab-wheel.fl .wi.kp .lb{flex:0 0 30px;padding-left:12px;color:#a5a9b3} #club .cabm.cpaper.tab-squad .cab-wheel.fl .wi.cur .lb{color:#ffe36a}
+#club .cabm.cpaper.tab-squad .cab-wheel.fl .nm{padding-left:4px} #club .cabm.cpaper.tab-squad .cab-wheel.fl .wi.chg .nm span{color:#ffe36a}
+#club .cabm.cpaper.tab-squad .cab-wheel.fl .wi.cur .ar{background:#fff} #club .cabm.cpaper.tab-squad .cab-wheel.fl .wi.kp.cur{box-shadow:none}
+#club .cabm.cpaper.tab-squad .cab-wheel.fl .tc{color:#a5a9b3} #club .cabm.cpaper.tab-squad .cab-wheel.fl.tw .nm{padding-left:14px}
+#club .cabm .cab-view:has(>.cab-foot) .cab-r.m-set .cab-pi,#club .cabm .cab-view:has(>.cab-foot) .cab-r.m-tags .cab-ti{margin-right:10px}
+#club .cabm .cab-view:has(>.cab-foot) .cab-r.m-form{padding-right:10px}
+/* ---- 入れ替わり: 帯は右へ、窓は左へ。次の中身は両側から順に入る ---- */
+#club .cabm.stepin .cab-view,#club .cabm.stepback .cab-view{animation:none}
+#club .cabm .cab-disp{overflow:hidden;overflow:clip;overflow-clip-margin:30px}
+#club .cabm.cpaper .cab-disp>.cab-view.mvo{position:absolute!important;left:0;right:0;margin-top:0;z-index:4;pointer-events:none;background:none!important;box-shadow:none!important;overflow:hidden}
+#club .cabm.cpaper .cab-disp>.cab-view.mvi{overflow:hidden} #club .cabm .cab-view.mvo .cab-r,#club .cabm .cab-view.mvi .cab-r{clip-path:none!important}
+@keyframes mvInR{from{translate:115% 0}} @keyframes mvInL{from{translate:-115% 0}} @keyframes mvOutR{to{translate:125% 0}} @keyframes mvOutL{to{translate:-125% 0}}
+#club .cabm .mvo .cab-r>*,#club .cabm .mvo .tr-opts>*,#club .cabm .mvo .fr>*{animation:mvOutR .18s cubic-bezier(.5,0,.8,.5) var(--md,0s) both!important}
+#club .cabm .mvi .cab-r>*,#club .cabm .mvi .tr-opts>*,#club .cabm .mvi .fr>*{animation:mvInR .32s cubic-bezier(.15,.9,.25,1) var(--md,.18s) both}
+#club .cabm .mvo .cab-r>.tr-opts,#club .cabm .mvi .cab-r>.tr-opts,#club .cabm .mvo .cab-r>.cab-wheel,#club .cabm .mvi .cab-r>.cab-wheel{animation:none!important}
+#club .cabm .mvo .cab-wheel .wi{animation:mvOutR .18s cubic-bezier(.5,0,.8,.5) both} #club .cabm .mvi .cab-wheel .wi{animation:mvInR .34s cubic-bezier(.15,.9,.25,1) .2s both}
+#club .cabm .mvo :is(.tr-opts,.cab-r)>:nth-child(2){--md:.03s} #club .cabm .mvo :is(.tr-opts,.cab-r)>:nth-child(3){--md:.06s} #club .cabm .mvo :is(.tr-opts,.cab-r)>:nth-child(4){--md:.09s}
+#club .cabm .mvi :is(.tr-opts,.cab-r)>:nth-child(2){--md:.22s} #club .cabm .mvi :is(.tr-opts,.cab-r)>:nth-child(3){--md:.26s} #club .cabm .mvi :is(.tr-opts,.cab-r)>:nth-child(4){--md:.3s}
+#club .cabm .mvo.mva .cab-l,#club .cabm .mvo.mva .pg-dots,#club .cabm .mvo.mvf .fo{animation:mvOutL .2s cubic-bezier(.5,0,.8,.5) both}
+#club .cabm .mvi.mva .cab-l,#club .cabm .mvi.mva .pg-dots,#club .cabm .mvi.mvf .fo{animation:mvInL .34s cubic-bezier(.15,.9,.25,1) .18s both}
+#club .cabm .mvo:not(.mva) .cab-l,#club .cabm .mvo:not(.mva) .pg-dots,#club .cabm .mvo:not(.mvf) .fo{visibility:hidden}
+#club .cabm .mvo:not(.mvf) .cab-foot{background:none;box-shadow:none}
+#club .cabm .mvi.talk>*{animation:mvInR .34s cubic-bezier(.15,.9,.25,1) .18s both} #club .cabm .mvo.talk>*{animation:mvOutR .18s cubic-bezier(.5,0,.8,.5) both}
+/* 選ぶ帯の替わり目: 前の帯は引っ込み、次の帯が左へ飛び出す */
+@keyframes popIn{from{translate:12px 0}60%{translate:-5px 0}} @keyframes popOut{from{translate:-12px 0}}
+#club .cabm .popi{animation:popIn .22s ease-out} #club .cabm .popo{animation:popOut .18s ease-out}
+#club .cabm.cpaper .cab-wheel.fl::after{display:none!important}
+#club .cabm .sc-view .cab-lg{position:absolute;left:0;right:0;top:0;justify-content:flex-start;gap:4px} #club .cabm .sc-view .cab-lg i.op{margin-left:auto}
+#club .cabm.tab-squad .cab-ti small{color:#6b6f78}
+@media (max-height:740px){#club .cabm.tab-squad .cab-l .cab-radar{transform:translateY(-7px) scale(.86)}}
+#club .cabm.cpaper .m-set .cab-wheel.fl{--wp:34px} #club .cabm.cpaper .m-set .cab-wheel.fl .wi{height:28px;margin-top:-14px} #club .cabm.cpaper .m-set .cab-wheel.fl .wi.cur{height:32px;margin-top:-16px}
+@media (max-height:740px){#club .cabm.cpaper .m-tags .cab-wheel.tw{flex-basis:84px}}
+#club .cabm.cpaper .cab-view.mvi .cab-foot .fr>.cab-ko{animation:mvInR .32s cubic-bezier(.15,.9,.25,1) .18s both} #club .cabm.cpaper .cab-view.mvo .cab-foot .fr>.cab-ko{animation:mvOutR .18s cubic-bezier(.5,0,.8,.5) both}
+/* TAGS の説明: 選んだタグの下に続く黒い斜めの板(→docs/62 §62.13) */
+#club .cabm.cpaper.tab-squad .m-tags .cab-ti{position:relative;z-index:0;flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:3px;margin:0 0 8px;padding:7px 0 5px;overflow:visible;background:none;box-shadow:none;color:#fff}
+#club .cabm.tab-squad .m-tags .cab-ti::before{content:"";position:absolute;inset:0 -24px 0 12px;z-index:-1;transform:skewX(-14deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 3px,transparent 3px 9px),linear-gradient(180deg,#2b2e37,#15171c 45%,#0c0d11);border-left:4px solid var(--w-red);box-shadow:0 3px 0 rgba(0,0,0,.22)}
+#club .cabm.tab-squad .m-tags .cab-ti .plt{position:static;flex:0 0 auto;align-self:flex-start;margin-left:38px;padding:0;background:none;clip-path:none;font-size:10px!important;line-height:11px;letter-spacing:.06em;color:#ff5a70}
+#club .cabm.tab-squad .ti-in{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:5px;padding:0 12px 0 30px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+#club .cabm.tab-squad .ti-in::-webkit-scrollbar{display:none}
+#club .cabm.tab-squad .cab-ti .ti-in p{margin:0} #club .cabm.tab-squad .cab-ti .td{font-size:11px;line-height:1.5;color:#fff} #club .cabm.tab-squad .cab-ti .tw{font-size:11px;font-weight:800;color:#f5c542}
+#club .cabm.tab-squad .cab-ti .tg6 b{font-size:10px;color:#b9bdc7} #club .cabm.tab-squad .cab-ti .tg6 .ps{gap:3px}
+#club .cabm.tab-squad .cab-ti .ps span{padding:2px 0;background:rgba(255,255,255,.07);transform:skewX(-14deg);color:#7b7f8a;font-size:12px} #club .cabm.tab-squad .cab-ti .ps small{font-size:8.5px;color:#8a8e97}
+#club .cabm.tab-squad .cab-ti .ps span.u{color:#fff;background:var(--w-red)} #club .cabm.tab-squad .cab-ti .ps span.u small{color:#ffd9df} #club .cabm.tab-squad .cab-ti .ps span.d{color:#b9bdc7;background:#4a4e59}
+#club .cabm.tab-squad .cab-ti .tm b{color:#fff} #club .cabm.tab-squad .cab-ti .tm em{color:#ffe36a}
+#club .cabm.tab-squad .m-tags .cab-ti .plt{display:flex;align-items:center;gap:8px;width:auto;white-space:nowrap} #club .cabm.tab-squad .m-tags .cab-ti .plt em{padding:0 5px;font-style:normal;font-size:10px;line-height:13px;letter-spacing:0;color:#15171c;background:#f5c542}
+#club .cabm.tab-squad .ti-in{gap:2px} #club .cabm.tab-squad .cab-ti .td{line-height:1.4} #club .cabm.tab-squad .cab-ti .tg6 b{margin:0 0 1px;line-height:13px}
+#club .cabm.cpaper .m-tags .cab-wheel.tw{--wp:35px;flex:0 0 98px;min-height:0} #club .cabm.cpaper .m-tags .cab-wheel.tw .wi{height:29px;margin-top:-14px} #club .cabm.cpaper .m-tags .cab-wheel.tw .wi.cur{height:34px;margin-top:-17px}
+#club .cabm.cpaper .m-tags .cab-wheel.tw.at0 .wi{top:24px} #club .cabm.cpaper .m-tags .cab-wheel.tw.at0.atn{flex-basis:46px}
+#club .cabm.cpaper .m-tags .cab-wheel.tw.nowrap{-webkit-mask-image:linear-gradient(180deg,#000 90%,transparent);mask-image:linear-gradient(180deg,#000 90%,transparent)} #club .cabm.cpaper .m-tags .cab-wheel.tw.at0.atn{-webkit-mask-image:none;mask-image:none}
+#club .cabm .m-tags .cab-wheel.tw .wi.cur .tg:not(.ttl):not(.cmb):not(.unq){background:#15171c!important;color:#fff!important}
+@media (max-height:740px){#club .cabm.cpaper .m-tags .cab-wheel.tw{flex-basis:76px}}
+#club .cabm.cpaper .cab-view:has(>.cab-foot) .cab-r.m-tags{justify-content:center;gap:7px} #club .cabm.cpaper.tab-squad .m-tags .cab-ti{flex:0 1 auto;margin:0;padding-bottom:9px} #club .cabm.tab-squad .m-tags .cab-ti::before{right:-64px}
+#club .cabm .m-tags .cab-wheel.tw .tg>i{display:none}
+#club .cabm.cpaper.tab-squad .m-tags .cab-ti{padding-bottom:1px} #club .cabm.cpaper.tab-squad .m-tags .ti-in{padding-bottom:10px;-webkit-mask-image:linear-gradient(#000 calc(100% - 12px),transparent);mask-image:linear-gradient(#000 calc(100% - 12px),transparent)}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -7497,7 +7697,7 @@ const TUNING={
   //   manH … 手前での選手の高さ / goalH … ゴールの高さ / standH … スタジアムの段ごとの奥のスタンドの高さ
   //   wallV … 奥の壁(広告の帯の下の端)の奥行き(0 = 奥のタッチライン。負は外側)/ boardH … 広告の帯の高さ / boardNLv … 帯の枠の数(スタジアムの段ごと)/ boardLed … LED になる段 / boardRot … LED のパートナーの枠が入れ替わる間(ms。→docs/35)
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
-  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5,   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800,   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -17141,6 +17341,7 @@ function initBoard(){
     el.style.left=lf+"%"; el.style.right=rt+"%";
     el.style.height="calc("+depth[id]+"% - 6px)";
   }
+  document.getElementById("boardLines").insertAdjacentHTML("beforebegin",pitchPrintHtml());   // 読み取り面の印字(→docs/62 §62.11)
   fitBoard();
   window.addEventListener("resize",fitBoard);
 }
@@ -17270,7 +17471,7 @@ function bindFieldDrag(el,id,gk){
 function bdAptOn(id){
   bdAptOff();
   const p=G.M.home.players.find(q=>q.id===id), c=(p&&p.c)||G.M.home.bench.find(b=>b.id===id)||CARDS[id];
-  if(c)BD.board.insertAdjacentHTML("afterbegin",aptOverlaySvg(c,(h,x)=>bdPos(h,x)));
+  if(c)BD.board.querySelector(".pzp").insertAdjacentHTML("afterend",aptOverlaySvg(c,(h,x)=>bdPos(h,x)));
 }
 function bdAptOff(){ const o=BD.board&&BD.board.querySelector(".apt-ov"); if(o)o.remove(); }
 /* ---- 控えを盤面のカードに重ねて交代 ---- */
@@ -17551,8 +17752,10 @@ function showClub(keepScroll){
   const kb=el.querySelector(".kmod-box"), ky=kb?kb.scrollTop:0, oldM=kb?kb.closest(".kmodal"):null;
   CL.fx=nextFixture(CL.S,CL.W);
   if(CL.S&&CL.S.htNotice){ delete CL.S.htNotice; setTimeout(()=>infoBar(["💬 "+secOf(CL.S).name+"「ハーフタイムの指示は、これからは任期ごとにチーム練習で身につけるそうです。前に覚えた指示はいったんリセットですね。」"]),0); }   // →docs/26 §26.5
+  const mo=cabMoveOld(el);
   el.innerHTML=clubHtml();
   el.classList.add("on");
+  const cabMv=cabMove(el,mo);
   const main=el.querySelector(".cl-main");
   if(main)main.scrollTop=keepScroll?y:0;
   const kb2=el.querySelector(".kmod-box");
@@ -17565,7 +17768,7 @@ function showClub(keepScroll){
   if(el.querySelector(".paper-wrap"))ppBind(el.querySelector(".paper-wrap"));
   // 画面の切り替えに向き(→docs/33 §33.10 GC2): タブは並びの右へ行くと右から、準備の段は進むと右から・戻ると左から入る
   const vk=CL.flow==="prep"&&!CL.S.termOver?["p",CL.S.g.step==="train"?1:CL.strat?4:CL.scout?3:2]:["t",TABS.findIndex(t=>t[0]===CL.tab)+(SUB_KEYS[CL.tab]?SUB_KEYS[CL.tab].indexOf(CL.sub[CL.tab])*0.1:0)];   // 小さなタブも並びの向きに(→docs/60 U6)
-  if(main&&CL._vk&&(CL._vk[0]!==vk[0]?1:CL._vk[1]!==vk[1]))main.classList.add(CL._vk[0]!==vk[0]?(vk[0]==="p"?"sl-r":"sl-l"):vk[1]>CL._vk[1]?"sl-r":"sl-l");   /* タブ → 準備は右から、準備 → タブは左から(→docs/33 §33.15) */
+  if(main&&!cabMv&&CL._vk&&(CL._vk[0]!==vk[0]?1:CL._vk[1]!==vk[1]))main.classList.add(CL._vk[0]!==vk[0]?(vk[0]==="p"?"sl-r":"sl-l"):vk[1]>CL._vk[1]?"sl-r":"sl-l");   /* タブ → 準備は右から、準備 → タブは左から(→docs/33 §33.15) */
   CL._vk=vk;
   // モーダルは開いたときだけ下から出る(中を操作して描き直すたびには動かさない)
   if(kb2&&!CL._modal)kb2.closest(".kmodal").classList.add("enter");
@@ -17581,6 +17784,30 @@ function showClub(keepScroll){
   fitMid(); cabFit(); cabWheelBind();
   cuRun(el);      // 数字の数え上げ(→docs/60 U6)
   swipeBind();    // 指でめくる(→docs/60 U8)
+}
+/* ---- ディスプレイの入れ替わり(→docs/62 §62.13): 斜めの帯は右へ、情報の窓は左へはけて、次の中身が両側から入る ---- */
+/** いまの中身の名前: [段, 段の中の場所, 選んでいる帯]。ディスプレイの無い画面は null */
+function cabMoveKey(el){
+  const m=el.querySelector(".cl-main.cabm"), v=m&&m.querySelector(".cab-disp>.cab-view"); if(!v)return null;
+  const r=v.querySelector(".cab-r"), L=r?[...r.querySelectorAll(".tr-opts .to,.tc-pl")]:[];
+  const tab=(m.className.match(/tab-(\w+)/)||[])[1];
+  return { v, tab, sub:v.classList.contains("talk")?"talk":r?(r.querySelector(".trw")?"trw":r.className):"mu", cur:L.findIndex(b=>b.classList.contains("cur")), n:L.length };
+}
+const cabMoveOld=el=>{ const k=cabMoveKey(el); if(k){ k.top=k.v.offsetTop; k.h=k.v.offsetHeight; } return k; };
+/** 描き直したあとに動きを付ける。段か場所が変わったら true */
+function cabMove(el,o){
+  const k=cabMoveKey(el); if(!k||!o||matchMedia("(prefers-reduced-motion:reduce)").matches)return false;
+  const step=o.tab!==k.tab, sub=o.sub!==k.sub;
+  if(!step&&!sub){   // 同じ場所: 選ぶ帯が替わったら、前の帯は戻り、次の帯が飛び出す
+    if(o.n===k.n&&o.cur!==k.cur){ const L=k.v.querySelectorAll(".tr-opts .to,.tc-pl"); if(L[k.cur])L[k.cur].classList.add("popi"); if(L[o.cur])L[o.cur].classList.add("popo"); }
+    return false; }
+  const all=step||o.sub==="talk"||k.sub==="talk"||o.sub==="mu"||k.sub==="mu", g=o.v, c=all?" mva":"";
+  if(!o.v.querySelector(".cab-foot")||!k.v.querySelector(".cab-foot")){ g.classList.add("mvf"); k.v.classList.add("mvf"); }
+  k.v.className+=" mvi"+c; g.className=g.className.replace(/ mv[ia]\b/g,"")+" mvo"+c;
+  g.setAttribute("aria-hidden","true"); g.inert=true; g.style.top=k.v.offsetTop+"px"; g.style.height=o.h+"px";
+  g.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+  k.v.parentNode.appendChild(g); setTimeout(()=>g.remove(),TUNING.view.cabOut); setTimeout(()=>k.v.classList.remove("mvi","mva","mvf"),TUNING.view.cabIn);
+  return true;
 }
 /** CLUB と MANAGER の小さなタブの並び(→docs/60 U2)。めくる順もこれ */
 const SUB_KEYS={ club:["club","fac","sp","tro"], mgr:["pro","rec","rv","note","set"] };
@@ -17874,6 +18101,24 @@ const sqSeg=(Y,v,k)=>{ for(let i=1;i<Y.length;i++){ const p=Y[i-1], q=Y[i]; if(k
 const sqT=(h,gk)=>{ const [p,q]=sqSeg(gk?SQ_GK:SQ_Y,h,0); return p[1]+(h-p[0])*(q[1]-p[1])/(q[0]-p[0]); };
 const sqH=(t,gk)=>{ const [p,q]=sqSeg(gk?SQ_GK:SQ_Y,t,1); return p[0]+(t-p[1])*(q[0]-p[0])/(q[1]-p[1]); };
 const sqPos=(h,x,gk)=>({ l:7+x*0.86, t:sqT(h,gk) });
+/**
+ * 読み取り面の絵: 芝の縞・白線・FW/MF/DF/GK の字(準備・SQUAD・試合で同じ1枚。→docs/62 §62.11)。単位は盤面の高さ = 100。
+ * 帯の境目はポジションの判定、ペナルティエリアは反則の判定と同じ値。縞は帯の境目で必ず切り替える
+ */
+function pitchPrintHtml(){
+  const Z=TUNING.zone, O=TUNING.rule, W=TUNING.play.boardAspect*100, cx=W/2, m=1.8, n=v=>v.toFixed(2);
+  const e=[0,sqT(Z.fwH),sqT(Z.dfH),SQ_GK[1][1],100], cut=[3,3,3,1];   // 帯ごとの縞の数
+  let k=0, g=''; cut.forEach((c,i)=>{ const h=(e[i+1]-e[i])/c; for(let q=0;q<c;q++)g+='<rect class="g'+(k++%2)+(i%2?'':' dk')+'" x="0" y="'+n(e[i]+h*q)+'" width="'+n(W)+'" height="'+n(h+0.05)+'"/>'; });
+  // 実寸の比: ゴールエリアはペナルティエリアの 0.455 の幅・1/3 の奥行き、円の半径は 9.15m
+  const hw=(50-bdPos(0,50-O.boxX)[0])/100*W, top=bdPos(O.boxH,0)[1], bot=e[3], r=hw*9.15/20.16, ga=hw*0.455;
+  const sp=m+(top-m)*11/16.5, dx=Math.sqrt(Math.max(0,r*r-(top-sp)*(top-sp)));
+  const l='<rect x="'+m+'" y="'+m+'" width="'+n(W-2*m)+'" height="'+n(100-2*m)+'"/><path d="M'+m+' 50H'+n(W-m)+
+    'M'+n(cx-hw)+' '+m+'V'+n(top)+'H'+n(cx+hw)+'V'+m+'M'+n(cx-ga)+' '+m+'V'+n(m+(top-m)/3)+'H'+n(cx+ga)+'V'+m+
+    'M'+n(cx-dx)+' '+n(top)+'A'+n(r)+' '+n(r)+' 0 0 0 '+n(cx+dx)+' '+n(top)+
+    'M'+n(cx-hw)+' '+n(100-m)+'V'+n(bot)+'H'+n(cx+hw)+'V'+n(100-m)+'"/><circle cx="'+n(cx)+'" cy="50" r="'+n(r)+'"/>';
+  return '<div class="pzp" aria-hidden="true"><svg viewBox="0 0 '+n(W)+' 100" preserveAspectRatio="none">'+g+'<g class="ln">'+l+'</g></svg>'+
+    ["FW","MF","DF"].map((t,i)=>'<b style="top:'+n(e[i])+'%">'+t+'</b>').join("")+'<i style="top:'+n(bot-3.5)+'%"><b>GK</b></i></div>';
+}
 const sqInv=(l,t,gk)=>({ x:(l-7)/0.86, h:sqH(t,gk) });
 const APT_MARK=a=>a>=TUNING.apt.own?"◎":a>=TUNING.apt.group?"○":a>=TUNING.apt.near?"△":"×";
 /** 位置での役割と適性 */
@@ -18335,12 +18580,13 @@ const wStep=(n,c,d)=>cabWrapOk(n)?(c+d+n)%n:Math.max(0,Math.min(n-1,c+d));
 /** 押した行へ回るときの向き(隣なら ±1。動きに使う) */
 const wDir=(n,c,v)=>{ if(!cabWrapOk(n))return Math.abs(v-c)===1?v-c:0; const o=((v-c)%n+n)%n; return n>2&&o===1?1:n>2&&o===n-1?-1:0; };
 function cabWheel(n,cur,d,cell,cls,rowCls){
-  const tf=o=>'translateY('+(o*38)+'px) rotateX('+(-o*38)+'deg) scale('+(1-Math.abs(o)*0.1).toFixed(2)+')', op=o=>[1,0.45,0][Math.min(2,Math.abs(o))];
+// 斜めに段をつけた帯を送る(→docs/62 §62.12)
+  const tf=o=>'translate('+(-o*10)+'px,calc('+o+'*var(--wp,39px)))', op=o=>[1,1,0.8,0][Math.min(3,Math.abs(o))];
   let h='';
   const wrap=cabWrapOk(n);
   for(let j=0;j<n;j++){ let o=j-cur; if(wrap){ o=((j-cur)%n+n)%n; if(o>n/2)o-=n; } const p=n>2||!wrap?o+d:o;
-    h+='<div class="wi'+(o===0?' cur':'')+(rowCls?rowCls(j):'')+'" style="--tf:'+tf(o)+';--op:'+op(o)+';--ptf:'+tf(p)+';--pop:'+op(p)+';z-index:'+(3-Math.min(3,Math.abs(o)))+'">'+cell(j,o)+'</div>'; }
-  return '<div class="cab-wheel'+(cls||'')+(d&&(n>2||!wrap)?' pre':'')+(wrap?'':' nowrap')+(!wrap&&cur===0?' at0':'')+(!wrap&&cur===n-1?' atn':'')+'">'+h+'</div>';
+    h+='<div class="wi'+(o===0?' cur':'')+(rowCls?rowCls(j):'')+'" style="--tf:'+tf(o)+';--op:'+op(o)+';--ptf:'+tf(p)+';--pop:'+op(p)+';z-index:'+(3-Math.min(3,Math.abs(o)))+';--pr:'+Math.max(6,30-o*10)+'px'+'">'+cell(j,o)+'</div>'; }
+  return '<div class="cab-wheel fl'+(cls||'')+(d&&(n>2||!wrap)?' pre':'')+(wrap?'':' nowrap')+(!wrap&&cur===0?' at0':'')+(!wrap&&cur===n-1?' atn':'')+'">'+h+'</div>';
 }
 const CAB_WHEN={ start:"先発のとき", sub:"途中から出たとき", final:"決勝", hot:"絶好調のとき", cold:"不調以下のとき" };
 /**
@@ -18371,10 +18617,10 @@ function cabTagItems(S){
 function cabTagInfo(x){
   const cell=(k,v,f)=>'<span class="'+(v>0&&f!=="x"||f==="x"&&v>1?'u':v<0?'d':'z')+'"><small>'+STAT_LABEL[k]+'</small>'+(f==="x"?(v?'×'+v.toFixed(2):'–'):v?(v>0?'+':'')+v:'–')+'</span>';
   const T=TUNING.tag;
-  return '<div class="cab-ti"><i class="plt">DESCRIPTION</i>'+(x.who?'<p class="tw">'+x.who+(x.left?'<i>'+x.left+'</i>':'')+'</p>':x.left?'<p class="tw"><i>'+x.left+'</i></p>':'')+
+  return '<div class="cab-ti"><i class="plt">DESCRIPTION'+(x.left?'<em>'+x.left+'</em>':'')+'</i><div class="ti-in">'+(x.who?'<p class="tw">'+x.who+'</p>':'')+
     (x.desc?'<p class="td">'+x.desc+'</p>':'')+
     x.g.map(g=>'<div class="tg6"><b>'+g.who+(g.when?' ・ '+CAB_WHEN[g.when]:'')+'</b><div class="ps">'+STATS.map(k=>cell(k,g.add[k]?Math.max(-T.statCap,Math.min(T.statCap,g.add[k])):0)).join("")+'</div></div>').join("")+
-    x.mul.map(m=>m.v?'<div class="tg6"><b>'+m.lb+'</b><div class="ps">'+STATS.map(k=>cell(k,m.v[k]||0,"x")).join("")+'</div></div>':'<p class="tm"><b>'+m.lb+'</b><em>'+m.txt+'</em></p>').join("")+'</div>';
+    x.mul.map(m=>m.v?'<div class="tg6"><b>'+m.lb+'</b><div class="ps">'+STATS.map(k=>cell(k,m.v[k]||0,"x")).join("")+'</div></div>':'<p class="tm"><b>'+m.lb+'</b><em>'+m.txt+'</em></p>').join("")+'</div></div>';
 }
 /** SET PLAY の選手の簡易情報: 名前・向き不向き・OVR(カードの数値)と6つの能力。base を渡すと差を色で */
 function cabPlInfo(S,k,id,base,cls,lbl){
@@ -18385,20 +18631,13 @@ function cabPlInfo(S,k,id,base,cls,lbl){
   return '<div class="cab-pi '+cls+'">'+pl+'<div class="ph">'+cabMk(S,k,id)+'<b class="pn">'+nameOf(CARDS[id])+(k==="kp"&&styleOfCard(CARDS[id])?'<small class="pst">'+styleOfCard(CARDS[id]).name+'</small>':'')+'</b><span class="po'+cmp(tot,b?statTotal(b):0)+'"><small>OVR</small>'+Math.round(tot)+'</span></div>'+
     '<div class="ps">'+STATS.map(s=>'<span class="'+cmp(c[s],b?b[s]:0)+'"><small>'+STAT_LABEL[s]+'</small>'+Math.round(c[s])+'</span>').join("")+'</div></div>';
 }
-/** 陣形を選んでいる間の OVR の見込み: 上がるなら赤い ▲、下がるならグレーの ▼(→docs/61 §61.3) */
-function cabOvrDelta(S,C){
-  if(C.m!=="form"||!C.auto)return "";
-  const d=Math.round((C.auto.ovr-teamOvr(S))*10)/10; if(!d)return "";
-  return '<i class="dv '+(d>0?'u':'d')+'">'+(d>0?'▲':'▼')+Math.abs(d).toFixed(1)+'</i>';
-}
 function cabViewHtml(S,C){
   let r='';
   if(C.m==="home"){
     // チームシート: 陣形・KP・セットプレイ。札を押すとその設定へ
     const R=S.roles||{}, kc=S.kp&&CARDS[S.kp], kst=kc?styleOfCard(kc):null;
     r='<button class="cab-pl pl-kp" data-act="cabgo" data-v="kp"><i class="plt">KEY PLAYER</i><b>'+(kc?nameOf(kc):'—')+'</b>'+(kst?'<span>'+kst.name+' '+rankChip(myStyleRank(S,kst,S.kp))+'</span>':'')+'</button>'+
-      '<button class="cab-pl pl-set" data-act="cabgo" data-v="set"><i class="plt">SET PLAY</i>'+ROLE_KINDS.map(k=>{ const c=R[k]&&CARDS[R[k]]; return '<span><small>'+ROLE_LABEL[k]+'</small><em>'+(c?nameOf(c):'—')+'</em></span>'; }).join("")+'</button>'+
-      '<button class="cab-pl pl-form" data-act="cabgo" data-v="form"><i class="plt">FORMATION</i><b>'+S.form+'</b></button>'+
+      '<button class="cab-pl pl-set" data-act="cabgo" data-v="set"><i class="plt">SET PLAY</i><div class="g4">'+ROLE_KINDS.map(k=>{ const c=R[k]&&CARDS[R[k]]; return '<span><small>'+ROLE_LABEL[k]+'</small><em>'+(c?nameOf(c):'—')+'</em></span>'; }).join("")+'</div></button>'+
       // チームの称号(クラブ・国)。押すと TAGS のその札へ
       (()=>{ const L=cabTagItems(S), ttl=L.map((x,j)=>[x,j]).filter(([x])=>/の称号$/.test(x.cat)); if(!ttl.length)return '';
         return '<button class="cab-pl pl-ttl" data-act="cabttl" data-v="'+ttl[0][1]+'"><i class="plt">TITLE</i><span>'+ttl.map(([x])=>tagSpan(x)).join("")+'</span></button>'; })();
@@ -18409,8 +18648,7 @@ function cabViewHtml(S,C){
       '<div class="cab-fmini" data-act="cabok" role="button" aria-label="この陣形にする" style="aspect-ratio:'+TUNING.play.boardAspect+'"><u class="fm fr"></u><u class="fm hl"></u><u class="fm pa t"></u><u class="fm pa b"></u><u class="fm ga t"></u><u class="fm ga b"></u><u class="fm cc"></u>'+F.map((p,i)=>{ const q=sqPos(p[0],p[1],i===0); return '<i style="left:'+q.l.toFixed(1)+'%;top:'+q.t.toFixed(1)+'%"></i>'; }).join("")+
       // 入れ替わる選手は図の上に浮かせる(図の大きさを変えない)
       (C.auto&&C.auto.inn.length?'<div class="cab-auto"><i class="plt">CHANGE</i>'+C.auto.inn.map((x,j)=>'<p><i class="in">IN</i>'+nameOf(CARDS[x])+'<i class="out">OUT</i>'+nameOf(CARDS[C.auto.out[j]])+'</p>').join("")+'</div>':'')+'</div>'+
-      '<button class="ar r" data-act="cabk" data-k="right" aria-label="次の陣形"></button></div>'+
-      '<button class="cab-fname'+(f===S.form?' now':'')+'" data-act="cabok">'+f+'</button>';
+      '<button class="ar r" data-act="cabk" data-k="right" aria-label="次の陣形"></button></div>';
   } else if(C.m==="set"){
     // 縦に回るホイール(→docs/61 §61.3)。真ん中が選んでいる役。上下の十字・縦のはらい・ホイールで回す
     const d=C.wd||0; C.wd=0;
@@ -18430,8 +18668,11 @@ function cabViewHtml(S,C){
       r=cabWheel(L.length,t,d,(j,o)=>{ const x=L[j];
         return o===0?'<span class="nm">'+tagSpan(x)+'<small class="tc">'+x.cat+'</small></span>':'<button class="row" data-act="cabtrow" data-v="'+j+'"><span class="nm"><b class="tn">'+x.name+'</b><small class="tc">'+x.cat+'</small></span></button>'; },' tw')+cabTagInfo(L[t]); }
   }
-  return '<button class="cab-l" data-act="ggopen" aria-label="OVR の内訳を開く"><span class="cab-rd">'+cabRadar(S)+'</span>'+
-    '<span class="cab-ovr"><small>OVR</small><b>'+teamOvr(S).toFixed(1)+'</b>'+cabOvrDelta(S,C)+'</span></button><div class="cab-r m-'+C.m+'">'+r+'</div>';
+  return '<button class="cab-l" data-act="ggopen" aria-label="OVR の内訳を開く"><span class="cab-rd">'+cabRadar(S)+'</span></button><div class="cab-r m-'+C.m+'">'+r+'</div>'+
+    // 下の帯の右は陣形。FORMATION では選んでいる陣形(押すと決める)、ほかでは今の陣形(押すと FORMATION へ)
+    cabFootHtml(teamOvr(S),C.m==="form"&&C.auto?Math.round((C.auto.ovr-teamOvr(S))*10)/10:0,C.m==="form"
+      ?'<button class="ft-fm'+(SQ_FORMS[C.f]===S.form?' now':'')+'" data-act="cabok"><small>FORMATION</small><b>'+SQ_FORMS[C.f]+'</b></button>'
+      :'<button class="ft-fm now" data-act="cabgo" data-v="form"><small>FORMATION</small><b>'+S.form+'</b></button>',"ggopen");
 }
 function squadCabHtml(){
   const S=CL.S, C=cabSt(); fillLayout(S);
@@ -18445,7 +18686,7 @@ function squadCabHtml(){
     '<div class="cab-view">'+cabViewHtml(S,C)+'</div>'+
     '</div><div class="cab-deck"><div class="sq-3col sq-2col">'+
     '<div class="sq-pitch'+(C.m==="set"&&C.r===0?' kpmode':C.m==="set"?' setmode':'')+'" id="sqPitch">'+
-    '<i class="pm half"></i><i class="pm circ"></i><i class="pm pa top"></i><i class="pm pa bot"></i><i class="pm ga top"></i><i class="pm ga bot"></i>'+
+    '<i class="pm half"></i><i class="pm circ"></i><i class="pm pa top"></i><i class="pm pa bot"></i><i class="pm ga top"></i><i class="pm ga bot"></i>'+pitchPrintHtml()+
     (CL.noLinks?'':sqLinksSvg())+gh+on.map((id,i)=>sqTokenHtml(id,i,true).replace('class="sqc ','class="sqc '+
       (C.m==="set"&&C.r===0&&!styleOfCard(CARDS[id])?'dim ':'')+(C.m==="set"&&C.set[CAB_ROWS[C.r]]===id?'cand ':'')+(out.includes(id)?'aout ':''))).join("")+
     '</div><div class="sq-side"><div class="sq-bench"><span class="lbl">SUB</span>'+bench.map((id,j)=>sqTokenHtml(id,11+j,false).replace('class="sqc ','class="sqc '+(C.m==="form"&&C.auto&&C.auto.inn.includes(id)?'ain ':''))).join("")+'</div></div></div></div>'+
@@ -18510,7 +18751,7 @@ function trBack(){
 function cabBoardHtml(o,cls,extra){
   const S=CL.S, xi=S.sq.slice(0,11), bench=S.sq.slice(11); fillLayout(S);
   return '<div class="cab-deck"><div class="sq-3col sq-2col"><div class="sq-pitch cab-bp'+(cls?' '+cls:'')+'">'+
-    '<i class="pm half"></i><i class="pm circ"></i><i class="pm pa top"></i><i class="pm pa bot"></i><i class="pm ga top"></i><i class="pm ga bot"></i>'+(extra||'')+
+    '<i class="pm half"></i><i class="pm circ"></i><i class="pm pa top"></i><i class="pm pa bot"></i><i class="pm ga top"></i><i class="pm ga bot"></i>'+pitchPrintHtml()+(extra||'')+
     xi.map((id,i)=>sqTokenHtml(id,i,true,o(id))).join("")+'</div>'+
     '<div class="sq-side"><div class="sq-bench"><span class="lbl">SUB</span>'+bench.map((id,j)=>sqTokenHtml(id,11+j,false,o(id))).join("")+'</div></div></div></div>';
 }
@@ -18620,6 +18861,8 @@ function cmAdvice(){
   const S=CL.S, R=cabRec(S); if(cmTalking()||!commLeft(S)||!R.comm)return false;
   return ()=>{ const n=CM_KINDS.length; cmSt().wd=wDir(n,Math.max(0,CM_KINDS.indexOf(CL.comm)),CM_KINDS.indexOf(R.comm)); CL.comm=R.comm; CL.pick=[]; sndUi("tap"); showClub(true); };
 }
+/** ディスプレイの下の帯: 左に OVR、右にその段の数字(練習のメーター・残りの回数)。→docs/62 §62.12 */
+const cabFootHtml=(ovr,d,r,act)=>'<div class="cab-foot"><span class="fo"'+(act?' data-act="'+act+'"':'')+'><small>'+(d?'<i class="dv '+(d>0?'u':'d')+'">'+(d>0?'▲':'▼')+Math.abs(d).toFixed(1)+'</i>':'')+'OVR</small><b>'+ovr.toFixed(1)+'</b></span><div class="fr">'+r+'</div></div>';
 function commCabHtml(){
   const S=CL.S, M=cmSt(), left=commLeft(S), max=TUNING.grow.comm.max, BRF=(!S.briefOff&&briefOf(S)||{}).rec||{};
   if(!CL.comm&&left){ CL.comm=BRF.comm||"ind"; CL.pick=[]; }
@@ -18638,13 +18881,13 @@ function commCabHtml(){
     M.wd=0;
     // 左: 情報の窓(TEAM / GROWTH / 選手)。GROWTH の吹き出しは選んでいる種類の話
     const sign=id=>!!(left&&CL.comm&&commSign(S,id,CL.comm));
-    const l=ipHtml(S,{ team:()=>'<div class="cab-l pg-tm"><span class="cab-rd">'+rd+'</span><span class="cab-ovr"><small>OVR</small><b>'+teamOvr(S).toFixed(1)+'</b></span></div>', growth:()=>ipGrowthHtml(S,{ sign }) },{ sign });
+    const l=ipHtml(S,{ team:()=>'<div class="cab-l pg-tm"><span class="cab-rd">'+rd+'</span></div>', growth:()=>ipGrowthHtml(S,{ sign }) },{ sign });
     // 右: 残りの回数と、4つの種類のボタン(→docs/62 §62.3)
     const btn=k=>{ const sg=left&&Object.keys(S.g.pl).some(id=>commSign(S,id,k)), rec=BRF.comm===k;
       return '<button class="to'+(k===CL.comm&&left?' cur':'')+'" data-act="cmrow" data-v="'+CM_KINDS.indexOf(k)+'"'+(left?'':' disabled')+'><b>'+COMM_LABEL[k]+'</b>'+(sg?'<em class="sg">'+BUB+'</em>':'')+(rec?'<i class="rec">◆</i>':'')+'<small>'+commFacHtml(S,k)+'</small></button>'; };
     view='<div class="cab-view tr-view">'+l+
-      '<div class="cab-r m-tr"><div class="cm-left"><span class="cm-dots">'+Array.from({ length:max },(_,i)=>'<u class="'+(i<left?'on':'')+'"></u>').join("")+'</span></div>'+
-      '<div class="tr-opts cm-opts'+(left?'':' spent')+'">'+CM_KINDS.map(btn).join("")+'</div></div></div>';
+      '<div class="cab-r m-tr"><div class="tr-opts cm-opts'+(left?'':' spent')+'">'+CM_KINDS.map(btn).join("")+'</div></div>'+
+      cabFootHtml(teamOvr(S),0,'<div class="cm-rest'+(left?'':' out')+'"><span class="n">あと<b>'+left+'</b>回</span><span class="cm-dots">'+Array.from({ length:max },(_,i)=>'<u class="'+(i<left?'on':'')+'"></u>').join("")+'</span></div>')+'</div>';
   }
   // 盤面: 種類ごとの札(★・吹き出し・ラウンジの関係)。話している間と、回数が尽きたら押せない
   const first=CL.comm==="lounge"&&CL.pick.length?CL.pick[0]:null, pickable=left&&!talking;
@@ -18685,10 +18928,10 @@ function trainCabHtml(){
   // 練習量のメーター: 伸びしろ(GROWTH)と体力(STAMINA)。前の値から今の値へ伸び縮みする
   const fMax=Math.max(...N.fat), fr=iNow<0?0:N.fat[iNow]/fMax, pg=T.pg!=null?T.pg:kr, ps=T.ps!=null?T.ps:fr; T.pg=kr; T.ps=fr;
   const bar=(cls,lb,f,t,val)=>'<div class="mt '+cls+'"><small>'+lb+'</small><span class="bar"><u style="--f:'+(f*100).toFixed(0)+'%;--t:'+(t*100).toFixed(0)+'%"></u></span><b>'+val+'</b></div>';
-  r+='<div class="tr-meter lv'+(iNow<0?'r':iNow)+'">'+bar('g',"GROWTH",pg,kr,iNow<0?'—':'×'+N.k[iNow].toFixed(1))+
+  const meter='<div class="tr-meter lv'+(iNow<0?'r':iNow)+'">'+bar('g',"GROWTH",pg,kr,iNow<0?'—':'×'+N.k[iNow].toFixed(1))+
     (iNow<0?'<div class="mt s rec"><small>STAMINA</small><span class="bar"><u style="--f:0%;--t:100%"></u></span><b>RECOVER</b></div>':bar('s',"STAMINA",ps,fr,fr?'−'+Math.round(N.fat[iNow]*100)+'%':'±0'))+'</div>';
   // 左: 情報の窓(→docs/62 §62.2)
-  const tm=()=>'<div class="cab-l pg-tm"><span class="cab-rd">'+rd+'</span><span class="cab-ovr"><small>OVR</small><b>'+ovr.toFixed(1)+'</b>'+(dO?'<i class="dv '+(dO>0?'u':'d')+'">'+(dO>0?'▲':'▼')+Math.abs(dO).toFixed(1)+'</i>':'')+'</span></div>';
+  const tm=()=>'<div class="cab-l pg-tm"><span class="cab-rd">'+rd+'</span></div>';
   const l=ipHtml(S,{ team:tm, growth:()=>ipGrowthHtml(S,{ gain:gainOf }) },{ gain:gainOf }), pl=ipSt().pl;
   // 盤面: 練習の種類を選んでいる間は伸び方の ▲。押すと情報の窓がその選手。疲れの見込みで電池(休養は回復の見込み)
   if(rest){ const Tt=JSON.parse(JSON.stringify(S)); doRest(Tt); CL.batTo={}; CL.fatTo={}; CL.motTo={}; for(const id in S.g.pl){ const b=Tt.g.pl[id]||S.g.pl[id]; CL.batTo[id]=batteryOf(b); CL.fatTo[id]=b.fat||0; CL.motTo[id]=b.mot; } }
@@ -18698,7 +18941,7 @@ function trainCabHtml(){
   const ready=T.lv===1&&!!sel||rest;
   return '<div class="cab-disp">'+cabStepBar(1,{ act:"trnext", on:ready, hot:ready })+
     '<div class="cab-view tr-view">'+l+
-    '<div class="cab-r m-tr">'+r+'</div></div></div>'+board+cabAdvicePad(trAdvice());
+    '<div class="cab-r m-tr">'+r+'</div>'+cabFootHtml(ovr,dO,meter)+'</div></div>'+board+cabAdvicePad(trAdvice());
 }
 /** 準備の筐体の操作(練習・コーチング・視察・戦略方針) */
 function prepCab(){
@@ -18732,8 +18975,7 @@ function scoutCabHtml(){
   // 自分を塗りで下に、相手は太い線で上に重ねる(相手が隠れないように)
   const rd=radarSvg([{ v:nv(R.mpw), color:cM, fill:cM, op:0.35 },{ v:nv(R.opw), color:cO, fill:cO, op:0.1, cls:"op" }],{ hl, cls:"cab-radar sc-radar", lbCls:syc });
   const vd=R.ovM>=R.ovO+2?["up","LEAD"]:R.ovO>=R.ovM+2?["dn","BEHIND"]:["ev","EVEN"];
-  const r='<div class="cab-pl sc-ovr"><i class="plt">MATCH UP</i><span class="me"><small>'+myTeam(S).short+'</small><b>'+R.ovM.toFixed(1)+'</b></span><em>VS</em><span class="op"><small>'+t.short+'</small><b>'+R.ovO.toFixed(1)+'</b></span><i class="vd v-'+vd[0]+'">'+vd[1]+'</i></div>'+
-    '<div class="cab-pl pl-kp"><i class="plt">KEY PLAYER</i><b>'+(R.kc?nameOf(R.kc):'—')+'</b>'+(R.st?'<span>'+R.st.name+' '+rankChip(R.rk)+'</span>':'')+'</div>'+
+  const r='<div class="cab-pl pl-kp"><i class="plt">KEY PLAYER</i><b>'+(R.kc?nameOf(R.kc):'—')+'</b>'+(R.st?'<span>'+R.st.name+' '+rankChip(R.rk)+'</span>':'')+'</div>'+
     // 秘書のスカウティングレポートがディスプレイに届く(試合ごとに最初の1回だけ届く動き)。押すと画面いっぱいに開く
     (()=>{ const key=S.term+":"+S.played+":"+fx.opp, first=CL.repArr!==key; CL.repArr=key;
       return '<button class="sc-doc'+(first?' arrive':'')+(S.g.repRead?'':' unread')+'" data-act="screp"><i class="plt">REPORT</i><span class="pp"><small>WCC F ・ SCOUTING DEPARTMENT</small><b>SCOUTING REPORT</b><em>'+teamNameOf(t)+'</em>'+
@@ -18747,7 +18989,8 @@ function scoutCabHtml(){
       '<span class="cab-lg"><i class="me" style="background:'+cM+'"></i>'+myTeam(S).short+'<i class="op" style="background:'+cO+'"></i>'+t.short+'</span></button>';
   return '<div class="cab-disp">'+cabStepBar(3,{ act:"scoutgo", on:true, hot:!!S.g.repRead })+
     '<div class="cab-view tr-view sc-view">'+ipHtml(S,{ matchup:mu, adv:()=>ipAdvHtml(S,R,hl,bestAx) })+
-    '<div class="cab-r m-sc">'+r+'</div></div></div>'+board+cabPadHtml(false,"REPORT","screp");
+    '<div class="cab-r m-sc">'+r+'</div>'+
+    cabFootHtml(R.ovM,0,'<div class="ft-vs"><i>VS</i><small>'+t.short+'</small><b>'+R.ovO.toFixed(1)+'</b><em class="v-'+vd[0]+'">'+vd[1]+'</em></div>')+'</div></div>'+board+cabPadHtml(false,"REPORT","screp");
 }
 /* ---- 戦略方針の筐体(→docs/61 §61.7): ディスプレイはセット済みの札と KICK OFF。札を押すと、選ぶ一覧が画面いっぱいのフロートで開く ---- */
 const TC_TABS=[["style","TEAM STYLE"],["ht","HALF-TIME"],["rec","RECRUIT"]];
@@ -18795,16 +19038,16 @@ function tacticsCabHtml(){
   const pl=(j,lb,body)=>'<button class="cab-pl tc-pl'+(T.c===j?' cur':'')+'" data-act="tcgo" data-v="'+TC_TABS[j][0]+'"><i class="plt">'+lb+'</i><span class="tcs">'+body+'</span></button>';
   const r=pl(0,"TEAM STYLE",S.mab.set.map(mabChip).join("")+empty(TUNING.mab.max-S.mab.set.length))+
     pl(1,"HALF-TIME",S.ht.set.map(htChip).join("")+empty(TUNING.ht.max-S.ht.set.length))+
-    (hasRec?pl(2,"RECRUIT",fset.map(k=>'<span class="tcp"><b>'+fragLabel(k)+'</b><i class="rk">'+FRAG_NAME[fragSplit(k)[0]]+'</i></span>').join("")+empty(fn-fset.length)):'')+
-    '<button class="cab-ko'+(T.c===3?' cur':'')+'" data-act="play">KICK OFF<i>›</i></button>';
+    (hasRec?pl(2,"RECRUIT",fset.map(k=>'<span class="tcp"><b>'+fragLabel(k)+'</b><i class="rk">'+FRAG_NAME[fragSplit(k)[0]]+'</i></span>').join("")+empty(fn-fset.length)):'');
+  const ko='<button class="cab-ko'+(T.c===3?' cur':'')+'" data-act="play">KICK OFF<i>›</i></button>';
   // 盤面: いまのチームスタイルが効く先発を光らせる
   const fx=[...new Set(S.mab.set.flatMap(k=>mabWho(S,k)))];
   // 選手のページには、その選手に効くチームスタイル
   const extra=(id,row)=>{ const L=S.mab.set.filter(k=>mabWho(S,k).includes(id)); return L.length?row('STYLE','<span class="tx">'+L.map(k=>MAB.find(x=>x.id===k).name).join(" ・ ")+'</span>'):''; };
   const ipl=ipSt().pl;
   return '<div class="cab-disp">'+cabStepBar(4,{ act:"play", on:true, hot:T.c===3 })+
-    '<div class="cab-view tr-view tc-view">'+ipHtml(S,{ team:()=>'<div class="cab-l pg-tm"><span class="cab-rd">'+cabRadar(S)+'</span><span class="cab-ovr"><small>OVR</small><b>'+teamOvr(S).toFixed(1)+'</b></span></div>', cond:()=>ipCondHtml(S) },{ extra })+
-    '<div class="cab-r m-tc">'+r+'</div></div></div>'+cabBoardHtml(id=>({ act:"ippl", hi:ipl?id===ipl:fx.length<11&&fx.includes(id) }),'tr-pitch')+cabAdvicePad(tcAdvice());
+    '<div class="cab-view tr-view tc-view">'+ipHtml(S,{ team:()=>'<div class="cab-l pg-tm"><span class="cab-rd">'+cabRadar(S)+'</span></div>', cond:()=>ipCondHtml(S) },{ extra })+
+    '<div class="cab-r m-tc">'+r+'</div>'+cabFootHtml(teamOvr(S),0,ko)+'</div></div>'+cabBoardHtml(id=>({ act:"ippl", hi:ipl?id===ipl:fx.length<11&&fx.includes(id) }),'tr-pitch')+cabAdvicePad(tcAdvice());
 }
 /** 試合前のマッチアップ(ディスプレイの中。→docs/61 §61.9): 両チームの帯が左右から入り、真ん中に2つのレーダーと VS。赤かタッチで試合へ */
 function muCabHtml(){
@@ -18888,7 +19131,7 @@ function sqSwap(a,b){
   fillLayout(S); CL.sqSel=null; persist(S); sndUi&&sndUi("tap");
 }
 /** 動かしている選手の適性を、ピッチに薄く色で出す / 消す */
-function sqAptOn(pitch,id){ sqAptOff(pitch); pitch.insertAdjacentHTML("afterbegin",aptOverlaySvg(growCard(CL.S,CARDS[id]),(h,x)=>{ const p=sqPos(h,x); return [p.l,p.t]; })); }
+function sqAptOn(pitch,id){ sqAptOff(pitch); const z=pitch.querySelector(".pzp"); (z||pitch).insertAdjacentHTML(z?"afterend":"afterbegin",aptOverlaySvg(growCard(CL.S,CARDS[id]),(h,x)=>{ const p=sqPos(h,x); return [p.l,p.t]; })); }
 function sqLinkFocus(pitch,id){ const s=pitch.querySelector(".sq-links"); if(!s)return; s.classList.toggle("fx",!!id);
   s.querySelectorAll(".lk").forEach(l=>l.classList.toggle("hi",!!id&&(l.dataset.a===id||l.dataset.b===id))); }
 function sqAptOff(pitch){ const o=pitch.querySelector(".apt-ov"); if(o)o.remove(); }
@@ -20575,7 +20818,7 @@ function clubHtml(){
   const cab=CL.tab==="squad";
   const body=cab?squadCabHtml():CL.tab==="cards"?homeHeadHtml()+collectionHtml():CL.tab==="season"?homeHeadHtml()+seasonHtml()
     :CL.tab==="club"?homeHeadHtml()+clubTabHtml():CL.tab==="mgr"?homeHeadHtml()+managerTabHtml():homeHtml();
-  return '<div class="cl-main tab-'+CL.tab+(cab?' cabm':'')+'">'+body+'</div>'+(cab?'':tabbarHtml())+
+  return '<div class="cl-main tab-'+CL.tab+(cab?' cabm cpaper':'')+'">'+body+'</div>'+(cab?'':tabbarHtml())+
     (CL.tab==="cards"&&CL.sel&&CARDS[CL.sel]?cardModalHtml(CL.sel,CL.kList||[]):'')+(CL.tab==="squad"&&CL.ggOpen?ggModalHtml():'')+(CL.tab==="squad"&&CL.kpOpen?kpModalHtml():'')+(CL.tab==="season"?(CL.brView?bracketModalHtml():'')+(CL.oppView?oppViewModalHtml()+(CL.oppSel?oppCardModalHtml():''):''):'')+(CL.tab==="squad"&&CL.tagsOpen?tagsModalHtml():'')+(CL.tab==="squad"&&CL.sqSel&&!CL.kpOpen&&!CL.ggOpen&&!CL.tagsOpen?sqModalHtml():'')+(CL.mrepOpen&&CL.S.mrep?mrepModalHtml():'')+(CL.trepOpen&&CL.S.tend?trepModalHtml():'')+(CL.confirm?confirmHtml():'');
 }
 
@@ -20911,7 +21154,7 @@ const TUT_CLUB=[
     ["#club .cab-r.m-tr","② COACHING です。個人練習・ミーティング・ラウンジ・メディカルから選んで、残りの回数だけ選手と話せます。"],
     ["#club .cab-deck","盤面の選手を押すと話せます。吹き出しの印は、話したがっている選手です。"] ] },
   { id:"scout", when:()=>CL.flow==="prep"&&CL.scout, steps:[
-    ["#club .sc-ovr","③ 視察です。両チームの力の比べです。レーダーの赤い項目は、こちらが上回っている軸です。"],
+    ["#club .sc-view .cab-foot","③ 視察です。両チームの力の比べです。レーダーの赤い項目は、こちらが上回っている軸です。"],
     ["#club .sc-doc","わたしが相手を調べたレポートです。押すと開きます。親密度が上がると、黒塗りのところも読めるようになります。"] ] },
   { id:"strat", when:()=>CL.flow==="prep"&&CL.strat, steps:[
     ["#club .m-tc","④ TACTICS です。チームスタイルとハーフタイムの指示は、札を押して選びます。整ったら KICK OFF です。"] ] },

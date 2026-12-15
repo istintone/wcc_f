@@ -46,6 +46,7 @@ function initBoard(){
     el.style.left=lf+"%"; el.style.right=rt+"%";
     el.style.height="calc("+depth[id]+"% - 6px)";
   }
+  document.getElementById("boardLines").insertAdjacentHTML("beforebegin",pitchPrintHtml());   // 読み取り面の印字(→docs/62 §62.11)
   fitBoard();
   window.addEventListener("resize",fitBoard);
 }
@@ -175,7 +176,7 @@ function bindFieldDrag(el,id,gk){
 function bdAptOn(id){
   bdAptOff();
   const p=G.M.home.players.find(q=>q.id===id), c=(p&&p.c)||G.M.home.bench.find(b=>b.id===id)||CARDS[id];
-  if(c)BD.board.insertAdjacentHTML("afterbegin",aptOverlaySvg(c,(h,x)=>bdPos(h,x)));
+  if(c)BD.board.querySelector(".pzp").insertAdjacentHTML("afterend",aptOverlaySvg(c,(h,x)=>bdPos(h,x)));
 }
 function bdAptOff(){ const o=BD.board&&BD.board.querySelector(".apt-ov"); if(o)o.remove(); }
 /* ---- 控えを盤面のカードに重ねて交代 ---- */
