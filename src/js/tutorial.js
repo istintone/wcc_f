@@ -45,7 +45,7 @@ const TUT_CLUB=[
     ["#club .cab-menu","陣形・KP・セットプレイ・タグはここから。十字で選んで、赤いボタンで決定。青で戻ります。陣形を変えると、その陣形でいちばん合う並びになります。"],
     ["#cpad .btn-kp","黄色の KP を押してから盤面の選手を押すと、キープレイヤーの候補になります。試合と同じ操作です。"] ] },
   { id:"cards", when:()=>CL.tab==="cards"&&!CL.flow, steps:[
-    ["#club .card.coll","CARDS です。試合のあとに引いたカードがここに集まります。押すと大きく見られます。"] ] },
+    ["#club .alb","CARDS です。試合のあとに引いたカードがここに集まります。押すと大きく見られます。"] ] },
   { id:"season", when:()=>CL.tab==="season"&&!CL.flow, steps:[
     ["#club .cl-main","SEASON です。日程と順位、大会の勝ち上がりが見られます。相手のクラブを押すと、スカウティングレポートが開きます。"] ] },
   { id:"mgr", when:()=>CL.tab==="mgr"&&!CL.flow&&!!document.querySelector("#club .mgr-card"), steps:[

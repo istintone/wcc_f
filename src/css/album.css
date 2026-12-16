@@ -1,0 +1,72 @@
+/* =========================================================================
+   CARDS のアルバム(→docs/65 §65.11)。js/album.js の部品だけ。クラス名は alb- で始める
+   ========================================================================= */
+#club .alb{--al-dt:radial-gradient(rgba(255,255,255,.17) .9px,transparent 1.1px) 0 0/5px 5px;position:relative;display:flex;flex-direction:column;flex:1 0 auto;margin:-8px 0 -12px;color:var(--w-ink)}
+#club .alb button{font:inherit;color:inherit;margin:0;padding:0;border:0;background:none;cursor:pointer;box-sizing:border-box;min-height:0}
+
+/* ---- 見出しの札: 黒い1本の帯。選んだ札だけ赤い斜めの面が上下に出る ---- */
+#club .alb-ix{position:relative;z-index:2;display:flex;height:44px;margin:4px 4px 0;padding:0 0 0 6px}
+#club .alb-ix::before{content:"";position:absolute;inset:4px 48px 0 0;transform:skewX(-14.7deg);background:var(--al-dt),linear-gradient(180deg,#2b2d35,#131419 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 var(--w-gold),0 3px 6px rgba(40,25,15,.3)}
+#club .alb .alb-ix button{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:4px;padding-top:4px;color:#b4b7c0;font:italic 800 14px/1 var(--f-num);letter-spacing:.02em}
+#club .alb .alb-ix button:nth-child(1){flex-grow:.9} #club .alb .alb-ix button:nth-child(2){flex-grow:1.25} #club .alb .alb-ix button:nth-child(3){flex-grow:1.06}
+#club .alb-ix button+button:not(.on)::before{content:"";position:absolute;left:0;top:15px;bottom:11px;width:1px;background:rgba(255,255,255,.22);transform:skewX(-14.7deg)}
+#club .alb-ix button.on+button:not(.on):not(.alb-tr)::before{content:none}
+#club .alb .alb-ix button.on{color:#fff;font-weight:900;padding-top:0;text-shadow:0 1px 2px rgba(70,0,12,.6)}
+#club .alb-ix button.on::before{content:"";position:absolute;inset:0 -2px;transform:skewX(-14.7deg);background:var(--al-dt),linear-gradient(100deg,var(--w-red3),var(--w-red) 45%,var(--w-red2));border:solid #fff;border-width:0 3px;box-shadow:3px 0 0 var(--w-gold),-3px 0 0 var(--w-gold),0 3px 7px rgba(40,10,10,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+#club .alb-ix svg{position:relative;flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;opacity:.85} #club .alb-ix button.on svg{opacity:1}
+#club .alb-ix span{position:relative}
+/* 重なりをまとめてフラグメントに: 帯から離した別のキー。無いときは沈める */
+#club .alb .alb-ix .alb-tr{flex:0 0 42px;margin-left:12px;color:#fff}
+#club .alb-ix .alb-tr.alb-tr::before{content:"";position:absolute;inset:4px 0 0;width:auto;transform:skewX(-14.7deg);background:var(--al-dt),linear-gradient(180deg,#2b2d35,#131419 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 var(--w-red),0 3px 6px rgba(40,25,15,.3)}
+#club .alb-ix .alb-tr svg{width:21px;height:21px;stroke-width:1.8;stroke-linecap:round;opacity:1}
+#club .alb-ix .alb-tr em{position:absolute;right:-5px;top:-4px;min-width:20px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--w-gold2);color:#1d1500;font:900 13px/18px var(--f-num);letter-spacing:0;text-align:center;box-shadow:0 0 0 2px #f6f3ed}
+#club .alb-ix .alb-tr:active::before{filter:brightness(1.5)}
+#club .cfm .cf-dl dt{white-space:nowrap}
+#club .alb .alb-ix .alb-tr:disabled{opacity:1;cursor:default;color:#8f929b} #club .alb-ix .alb-tr:disabled::before{box-shadow:none;background:#d9d4c9} #club .alb-ix .alb-tr:disabled svg{stroke:#a8a294}
+
+/* ---- 紙のページ ---- */
+#club .alb-pg{position:relative;margin:8px 0 7px;background:radial-gradient(rgba(138,120,90,.2) .8px,transparent 1px) 0 0/5px 5px,#f6f1e7;box-shadow:0 1px 0 #cfc6b4,0 3px 0 #f4efe4,0 4px 0 #cfc6b4,0 6px 0 #f4efe4,0 7px 0 #cfc6b4,0 12px 18px rgba(50,35,20,.3)}
+#club .alb-bd{position:relative;display:flex;align-items:center;gap:10px;height:54px;padding:0 14px 0 12px;background:var(--w-black);color:#fff;overflow:hidden}
+#club .alb-bd::before{content:"";position:absolute;left:-30px;top:0;bottom:0;width:calc(70% + 30px);transform:skewX(-14.7deg);background:var(--al-dt),linear-gradient(100deg,color-mix(in srgb,var(--c) 45%,#000),color-mix(in srgb,var(--c) 86%,#000) 75%);border-right:4px solid #fff;box-shadow:4px 0 0 var(--w-gold)}
+#club .alb-bd>*{position:relative} #club .alb-em{flex:none;display:flex}
+#club .alb-nm{flex:0 1 54%;min-width:0} #club .alb-nm b{display:block;font-size:16px;line-height:21px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+#club .alb-nm small{display:block;font:italic 700 13px/15px var(--f-num);letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#club .alb-ct{margin-left:auto;font:italic 900 29px/1 var(--f-num);white-space:nowrap} #club .alb-ct i{margin-left:1px;font-size:16px;color:var(--w-gold2)}
+#club .alb-pg.full .alb-bd .alb-ct{color:var(--w-gold2)}
+#club .alb-rc{font:italic 900 22px/1 var(--f-num);color:var(--w-gold)} #club .alb-bd .alb-rc{color:#fff}
+#club .alb-wm{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) rotate(-10deg);opacity:.06;filter:grayscale(1);pointer-events:none}
+#club .alb-g{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:9px 9px 11px}
+#club .alb :is(.alb-g,.alb-ln)>.kc{width:100%}
+#club .alb-pk{aspect-ratio:5/7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;border:1px dashed #bdb29d;border-radius:5px;background:rgba(255,255,255,.5);box-shadow:inset 0 1px 4px rgba(80,60,30,.12)}
+#club .alb-pk img{width:50%;height:50%;object-fit:contain;filter:brightness(0);opacity:.16}
+#club .alb-pk b{font:italic 800 13px/1 var(--f-num);letter-spacing:.04em;color:#85795f}
+#club .alb-pg.alb-nx{animation:albNx .22s ease-out} #club .alb-pg.alb-pv{animation:albPv .22s ease-out}
+@keyframes albNx{from{transform:translateX(36px);opacity:.3}} @keyframes albPv{from{transform:translateX(-36px);opacity:.3}}
+@media (prefers-reduced-motion:reduce){#club .alb-pg.alb-nx,#club .alb-pg.alb-pv{animation:none}}
+
+/* ---- クラブの印 ---- */
+#club .alb-st{position:sticky;bottom:calc(var(--al-pb,12px)*-1);z-index:3;display:flex;gap:6px;margin:auto -12px 0;padding:8px 12px 8px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(180deg,transparent,rgba(246,243,237,.94) 12px)} #club .alb-st::-webkit-scrollbar{display:none}
+#club .alb .alb-st button{flex:0 0 46px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fffdf8;box-shadow:0 1px 3px rgba(50,35,20,.3)}
+#club .alb-st u{display:block;width:34px;height:4px;background:#ddd6c8} #club .alb-st u i{display:block;height:100%;background:var(--w-red)} #club .alb-st .full u i{background:var(--w-gold)}
+#club .alb .alb-st button.on{background:var(--w-black);box-shadow:0 0 0 2px var(--w-red)}
+
+/* ---- POSITION ---- */
+#club .alb-sb{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;height:50px;padding:0 9px;background:var(--w-black)}
+#club .alb-ps{flex:1;display:flex;gap:3px;height:36px;padding:0 4px}
+#club .alb .alb-ps button{--c:#d0102f;flex:1;transform:skewX(-14.7deg);background:#2a2c34;color:#c9ccd4;font:800 15px/36px var(--f-num);border-bottom:3px solid var(--c)} #club .alb .alb-ps .gk{--c:#c98a12} #club .alb .alb-ps .df{--c:#2468c8} #club .alb .alb-ps .mf{--c:#1f8a4c} #club .alb .alb-ps .fw{--c:#d8345a}
+#club .alb .alb-ps button.on{background:var(--c);color:#fff;font-weight:900}
+#club .alb .alb-so{flex:0 0 84px;height:36px;color:var(--w-gold2);font:italic 800 14px/36px var(--f-num);white-space:nowrap;text-align:right}
+#club .alb-no{padding:24px 12px}
+
+/* ---- RARITY ---- */
+#club .alb-rw>header{--a:#15161b;position:relative;display:flex;align-items:center;height:32px;padding:0 12px;overflow:hidden}
+#club .alb-rw>header::before{content:"";position:absolute;left:-20px;top:0;bottom:0;width:calc(62% + 20px);transform:skewX(-14.7deg);background:var(--al-dt),var(--a);border-right:3px solid #fff;box-shadow:6px 0 0 var(--w-red)}
+#club .alb-rw.r-A>header{--a:#6b1f7c} #club .alb-rw.r-L>header{--a:#8f6a14} #club .alb-rw.r-K>header{--a:#596273} #club .alb-rw.r-W>header{--a:#7b766c}
+#club .alb-rw>header>*{position:relative} #club .alb-rw>header span{color:#fff;font:italic 900 17px/1 var(--f-num);letter-spacing:.05em}
+#club .alb-rw .alb-ct{font-size:20px} #club .alb-rw .alb-ct i{font-size:13px;color:#7c766b}
+#club .alb-ln{display:flex;gap:6px;padding:8px 9px 12px;overflow-x:auto;scrollbar-width:none} #club .alb-ln::-webkit-scrollbar{display:none}
+#club .alb-ln>*{flex:0 0 81px} #club .alb .alb-ln>.kc{width:81px}
+#club .alb-rw:is(.r-A,.r-L,.r-K) .alb-ln>*{flex-basis:96px} #club .alb .alb-rw:is(.r-A,.r-L,.r-K) .alb-ln>.kc{width:96px}
+
+/* ---- COMBO ---- */
+#club .alb-cmb .cbview{margin:0!important;padding:9px}

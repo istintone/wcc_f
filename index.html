@@ -7503,18 +7503,18 @@ body.th-wl #club .dk-card .rec{display:flex;margin:0;padding:8px;border:0;backgr
 #club .stk b{display:block;height:17px;background:var(--w-black);color:#fff;font-size:11px;line-height:17px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden}
 #club .stk.face span{background:var(--dk-dw),linear-gradient(160deg,#5c6a8c,#1f2a44)} #club .stk.face img{left:-12px;top:-1px;width:112px;max-width:none}   /* 全身の絵を膝上で切る */
 /* 道のり: 大会のロゴを点線でつなぎ、攻略した所は優勝杯と金の線に */
-#club .rt{display:flex;margin-top:7px} #club .rt .nd{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;height:42px;font-style:normal}
-#club .rt .nd:not(:first-child)::before{content:"";position:absolute;right:calc(50% + var(--r,17px));width:calc(100% - var(--r,17px) - var(--l,17px));top:20px;border-top:3px dotted #b9b0a0}
-#club .rt .nd.on{--r:14px} #club .rt .nd.on+.nd{--l:14px} #club .rt .nd.two{--r:20px} #club .rt .nd.two+.nd{--l:20px} #club .rt .nd.cur{--r:22px} #club .rt .nd.cur+.nd{--l:22px}
-#club .mt .rt .nd.on{--r:19px} #club .mt .rt .nd.on+.nd{--l:19px}
- #club .rt .nd.on+.nd::before{border-top:3px solid var(--w-gold)}
-#club .rt .nd>svg{position:relative;flex:none} #club .rt .nd:not(.on,.cur)>:is(svg,img){filter:grayscale(1);opacity:.42}
-#club .rt .nd.two>:last-child{margin:14px 0 0 -10px} #club .rt .nd.two>:first-child{margin:-10px 0 0}
-#club .rt .nd:is(.on,.rdy)>svg{width:31px;height:40px;filter:drop-shadow(0 2px 2px rgba(90,55,0,.4))}
-#club .rt .nd.cur::after{content:"";position:absolute;left:50%;top:50%;box-sizing:border-box;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--w-red);border-radius:50%} #club .rt .nd.rdy::after{border-color:var(--w-gold);box-shadow:0 0 0 3px rgba(201,151,31,.25)}
-#club .rt .nd em{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#e9e5dc;color:#8a857c;font:italic 900 18px/1 var(--f-num)} #club .rt .nd.cur em{background:#fff;color:var(--w-red)} #club .rt .nd.on em{background:linear-gradient(135deg,#f0cf75,#c9971f);color:#fff;font-style:normal;font-size:16px}
-#club .rt .nd.pop>svg{animation:dkWin .8s .35s cubic-bezier(.2,1.5,.4,1) both} @keyframes dkWin{from{opacity:0;transform:rotateY(180deg) scale(.3)}60%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#club .rt .nd.pop>svg{animation:none}}
+#club .dk-route{display:flex;margin-top:7px} #club .dk-route .nd{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;height:42px;font-style:normal}
+#club .dk-route .nd:not(:first-child)::before{content:"";position:absolute;right:calc(50% + var(--r,17px));width:calc(100% - var(--r,17px) - var(--l,17px));top:20px;border-top:3px dotted #b9b0a0}
+#club .dk-route .nd.on{--r:14px} #club .dk-route .nd.on+.nd{--l:14px} #club .dk-route .nd.two{--r:20px} #club .dk-route .nd.two+.nd{--l:20px} #club .dk-route .nd.cur{--r:22px} #club .dk-route .nd.cur+.nd{--l:22px}
+#club .mt .dk-route .nd.on{--r:19px} #club .mt .dk-route .nd.on+.nd{--l:19px}
+ #club .dk-route .nd.on+.nd::before{border-top:3px solid var(--w-gold)}
+#club .dk-route .nd>svg{position:relative;flex:none} #club .dk-route .nd:not(.on,.cur)>:is(svg,img){filter:grayscale(1);opacity:.42}
+#club .dk-route .nd.two>:last-child{margin:14px 0 0 -10px} #club .dk-route .nd.two>:first-child{margin:-10px 0 0}
+#club .dk-route .nd:is(.on,.rdy)>svg{width:31px;height:40px;filter:drop-shadow(0 2px 2px rgba(90,55,0,.4))}
+#club .dk-route .nd.cur::after{content:"";position:absolute;left:50%;top:50%;box-sizing:border-box;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--w-red);border-radius:50%} #club .dk-route .nd.rdy::after{border-color:var(--w-gold);box-shadow:0 0 0 3px rgba(201,151,31,.25)}
+#club .dk-route .nd em{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#e9e5dc;color:#8a857c;font:italic 900 18px/1 var(--f-num)} #club .dk-route .nd.cur em{background:#fff;color:var(--w-red)} #club .dk-route .nd.on em{background:linear-gradient(135deg,#f0cf75,#c9971f);color:#fff;font-style:normal;font-size:16px}
+#club .dk-route .nd.pop>svg{animation:dkWin .8s .35s cubic-bezier(.2,1.5,.4,1) both} @keyframes dkWin{from{opacity:0;transform:rotateY(180deg) scale(.3)}60%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#club .dk-route .nd.pop>svg{animation:none}}
 #club .dk-rd{padding:12px 14px 14px;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2)} #club .dk-rd .nm{margin:0 0 4px;font-size:18px;line-height:26px} #club .dk-rd p{margin:10px 0 0;font-size:14px;line-height:22px} #club .dk-rd .nx{font-weight:800} #club .dk-rd .nx em{margin-right:8px;padding:1px 7px;background:var(--w-black);color:var(--w-gold2)!important;font:italic 800 12px/18px var(--f-num)}
 #club .dk-rd .btn{width:100%;margin-top:12px} #club .dk-rd ol{list-style:none;margin:8px 0 0;padding:0} #club .dk-rd li{padding:9px 0;border-top:1px solid #e4dfd6;font-size:14px} #club .dk-rd li.on{color:#9a7412} #club .dk-rd li.on b::after{content:" ★"}
 
@@ -7523,6 +7523,112 @@ body.th-wl #club .kmodal .kmod-box.dk-box{background:#f3f1ec!important;color:var
 body.th-wl #club .dk-box>:is(section,.card,.tile){margin:10px!important;color:var(--w-ink)}
 #club .dk-box .et-tag:not(.own){display:none}
 body.th-wl #club .dk-box>.km-head+:is(section,.tile)>h3{display:none}
+
+/* =========================================================================
+   CARDS のアルバム(→docs/65 §65.11)。js/album.js の部品だけ。クラス名は alb- で始める
+   ========================================================================= */
+#club .alb{--al-dt:radial-gradient(rgba(255,255,255,.17) .9px,transparent 1.1px) 0 0/5px 5px;position:relative;display:flex;flex-direction:column;flex:1 0 auto;margin:-8px 0 -12px;color:var(--w-ink)}
+#club .alb button{font:inherit;color:inherit;margin:0;padding:0;border:0;background:none;cursor:pointer;box-sizing:border-box;min-height:0}
+
+/* ---- 見出しの札: 黒い1本の帯。選んだ札だけ赤い斜めの面が上下に出る ---- */
+#club .alb-ix{position:relative;z-index:2;display:flex;height:44px;margin:4px 4px 0;padding:0 0 0 6px}
+#club .alb-ix::before{content:"";position:absolute;inset:4px 48px 0 0;transform:skewX(-14.7deg);background:var(--al-dt),linear-gradient(180deg,#2b2d35,#131419 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 var(--w-gold),0 3px 6px rgba(40,25,15,.3)}
+#club .alb .alb-ix button{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:4px;padding-top:4px;color:#b4b7c0;font:italic 800 14px/1 var(--f-num);letter-spacing:.02em}
+#club .alb .alb-ix button:nth-child(1){flex-grow:.9} #club .alb .alb-ix button:nth-child(2){flex-grow:1.25} #club .alb .alb-ix button:nth-child(3){flex-grow:1.06}
+#club .alb-ix button+button:not(.on)::before{content:"";position:absolute;left:0;top:15px;bottom:11px;width:1px;background:rgba(255,255,255,.22);transform:skewX(-14.7deg)}
+#club .alb-ix button.on+button:not(.on):not(.alb-tr)::before{content:none}
+#club .alb .alb-ix button.on{color:#fff;font-weight:900;padding-top:0;text-shadow:0 1px 2px rgba(70,0,12,.6)}
+#club .alb-ix button.on::before{content:"";position:absolute;inset:0 -2px;transform:skewX(-14.7deg);background:var(--al-dt),linear-gradient(100deg,var(--w-red3),var(--w-red) 45%,var(--w-red2));border:solid #fff;border-width:0 3px;box-shadow:3px 0 0 var(--w-gold),-3px 0 0 var(--w-gold),0 3px 7px rgba(40,10,10,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+#club .alb-ix svg{position:relative;flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;opacity:.85} #club .alb-ix button.on svg{opacity:1}
+#club .alb-ix span{position:relative}
+/* 重なりをまとめてフラグメントに: 帯から離した別のキー。無いときは沈める */
+#club .alb .alb-ix .alb-tr{flex:0 0 42px;margin-left:12px;color:#fff}
+#club .alb-ix .alb-tr.alb-tr::before{content:"";position:absolute;inset:4px 0 0;width:auto;transform:skewX(-14.7deg);background:var(--al-dt),linear-gradient(180deg,#2b2d35,#131419 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 var(--w-red),0 3px 6px rgba(40,25,15,.3)}
+#club .alb-ix .alb-tr svg{width:21px;height:21px;stroke-width:1.8;stroke-linecap:round;opacity:1}
+#club .alb-ix .alb-tr em{position:absolute;right:-5px;top:-4px;min-width:20px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--w-gold2);color:#1d1500;font:900 13px/18px var(--f-num);letter-spacing:0;text-align:center;box-shadow:0 0 0 2px #f6f3ed}
+#club .alb-ix .alb-tr:active::before{filter:brightness(1.5)}
+#club .cfm .cf-dl dt{white-space:nowrap}
+#club .alb .alb-ix .alb-tr:disabled{opacity:1;cursor:default;color:#8f929b} #club .alb-ix .alb-tr:disabled::before{box-shadow:none;background:#d9d4c9} #club .alb-ix .alb-tr:disabled svg{stroke:#a8a294}
+
+/* ---- 紙のページ ---- */
+#club .alb-pg{position:relative;margin:8px 0 7px;background:radial-gradient(rgba(138,120,90,.2) .8px,transparent 1px) 0 0/5px 5px,#f6f1e7;box-shadow:0 1px 0 #cfc6b4,0 3px 0 #f4efe4,0 4px 0 #cfc6b4,0 6px 0 #f4efe4,0 7px 0 #cfc6b4,0 12px 18px rgba(50,35,20,.3)}
+#club .alb-bd{position:relative;display:flex;align-items:center;gap:10px;height:54px;padding:0 14px 0 12px;background:var(--w-black);color:#fff;overflow:hidden}
+#club .alb-bd::before{content:"";position:absolute;left:-30px;top:0;bottom:0;width:calc(70% + 30px);transform:skewX(-14.7deg);background:var(--al-dt),linear-gradient(100deg,color-mix(in srgb,var(--c) 45%,#000),color-mix(in srgb,var(--c) 86%,#000) 75%);border-right:4px solid #fff;box-shadow:4px 0 0 var(--w-gold)}
+#club .alb-bd>*{position:relative} #club .alb-em{flex:none;display:flex}
+#club .alb-nm{flex:0 1 54%;min-width:0} #club .alb-nm b{display:block;font-size:16px;line-height:21px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+#club .alb-nm small{display:block;font:italic 700 13px/15px var(--f-num);letter-spacing:.06em;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#club .alb-ct{margin-left:auto;font:italic 900 29px/1 var(--f-num);white-space:nowrap} #club .alb-ct i{margin-left:1px;font-size:16px;color:var(--w-gold2)}
+#club .alb-pg.full .alb-bd .alb-ct{color:var(--w-gold2)}
+#club .alb-rc{font:italic 900 22px/1 var(--f-num);color:var(--w-gold)} #club .alb-bd .alb-rc{color:#fff}
+#club .alb-wm{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) rotate(-10deg);opacity:.06;filter:grayscale(1);pointer-events:none}
+#club .alb-g{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:9px 9px 11px}
+#club .alb :is(.alb-g,.alb-ln)>.kc{width:100%}
+#club .alb-pk{aspect-ratio:5/7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;border:1px dashed #bdb29d;border-radius:5px;background:rgba(255,255,255,.5);box-shadow:inset 0 1px 4px rgba(80,60,30,.12)}
+#club .alb-pk img{width:50%;height:50%;object-fit:contain;filter:brightness(0);opacity:.16}
+#club .alb-pk b{font:italic 800 13px/1 var(--f-num);letter-spacing:.04em;color:#85795f}
+#club .alb-pg.alb-nx{animation:albNx .22s ease-out} #club .alb-pg.alb-pv{animation:albPv .22s ease-out}
+@keyframes albNx{from{transform:translateX(36px);opacity:.3}} @keyframes albPv{from{transform:translateX(-36px);opacity:.3}}
+@media (prefers-reduced-motion:reduce){#club .alb-pg.alb-nx,#club .alb-pg.alb-pv{animation:none}}
+
+/* ---- クラブの印 ---- */
+#club .alb-st{position:sticky;bottom:calc(var(--al-pb,12px)*-1);z-index:3;display:flex;gap:6px;margin:auto -12px 0;padding:8px 12px 8px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(180deg,transparent,rgba(246,243,237,.94) 12px)} #club .alb-st::-webkit-scrollbar{display:none}
+#club .alb .alb-st button{flex:0 0 46px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fffdf8;box-shadow:0 1px 3px rgba(50,35,20,.3)}
+#club .alb-st u{display:block;width:34px;height:4px;background:#ddd6c8} #club .alb-st u i{display:block;height:100%;background:var(--w-red)} #club .alb-st .full u i{background:var(--w-gold)}
+#club .alb .alb-st button.on{background:var(--w-black);box-shadow:0 0 0 2px var(--w-red)}
+
+/* ---- POSITION ---- */
+#club .alb-sb{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;height:50px;padding:0 9px;background:var(--w-black)}
+#club .alb-ps{flex:1;display:flex;gap:3px;height:36px;padding:0 4px}
+#club .alb .alb-ps button{--c:#d0102f;flex:1;transform:skewX(-14.7deg);background:#2a2c34;color:#c9ccd4;font:800 15px/36px var(--f-num);border-bottom:3px solid var(--c)} #club .alb .alb-ps .gk{--c:#c98a12} #club .alb .alb-ps .df{--c:#2468c8} #club .alb .alb-ps .mf{--c:#1f8a4c} #club .alb .alb-ps .fw{--c:#d8345a}
+#club .alb .alb-ps button.on{background:var(--c);color:#fff;font-weight:900}
+#club .alb .alb-so{flex:0 0 84px;height:36px;color:var(--w-gold2);font:italic 800 14px/36px var(--f-num);white-space:nowrap;text-align:right}
+#club .alb-no{padding:24px 12px}
+
+/* ---- RARITY ---- */
+#club .alb-rw>header{--a:#15161b;position:relative;display:flex;align-items:center;height:32px;padding:0 12px;overflow:hidden}
+#club .alb-rw>header::before{content:"";position:absolute;left:-20px;top:0;bottom:0;width:calc(62% + 20px);transform:skewX(-14.7deg);background:var(--al-dt),var(--a);border-right:3px solid #fff;box-shadow:6px 0 0 var(--w-red)}
+#club .alb-rw.r-A>header{--a:#6b1f7c} #club .alb-rw.r-L>header{--a:#8f6a14} #club .alb-rw.r-K>header{--a:#596273} #club .alb-rw.r-W>header{--a:#7b766c}
+#club .alb-rw>header>*{position:relative} #club .alb-rw>header span{color:#fff;font:italic 900 17px/1 var(--f-num);letter-spacing:.05em}
+#club .alb-rw .alb-ct{font-size:20px} #club .alb-rw .alb-ct i{font-size:13px;color:#7c766b}
+#club .alb-ln{display:flex;gap:6px;padding:8px 9px 12px;overflow-x:auto;scrollbar-width:none} #club .alb-ln::-webkit-scrollbar{display:none}
+#club .alb-ln>*{flex:0 0 81px} #club .alb .alb-ln>.kc{width:81px}
+#club .alb-rw:is(.r-A,.r-L,.r-K) .alb-ln>*{flex-basis:96px} #club .alb .alb-rw:is(.r-A,.r-L,.r-K) .alb-ln>.kc{width:96px}
+
+/* ---- COMBO ---- */
+#club .alb-cmb .cbview{margin:0!important;padding:9px}
+
+/* =========================================================================
+   共通ヘッダー(→docs/65 §65.12)。地の形は js/clubui.js の HEAD_BG。クラス名は hd- で始める
+   ========================================================================= */
+body[class].th-wl #club .cl-main>.chd,body[class].th-wl #club .cabm .cab-disp>.chd{z-index:30;padding-right:8px!important;overflow:visible;gap:0!important;align-items:flex-start!important;border-bottom:0!important;background:linear-gradient(#15171c,#15171c) 0 0/100% var(--pt) no-repeat!important;pointer-events:none}
+body.th-wl #club .chd::after,body.th-wl #club .chd::before{content:none!important}
+#club .chd>.hd-bg{position:absolute;z-index:0;left:0;top:var(--pt,0px);width:100%;height:84px;overflow:hidden;filter:drop-shadow(0 3px 4px rgba(40,20,10,.26))}
+body.th-wl #club .chd>.emb-svg{position:absolute;z-index:2;left:6px;top:calc(var(--pt,0px) + 12px);width:60px;height:60px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+body.th-wl #club .chd>div:nth-child(3){position:relative;z-index:1;flex:0 0 116px;min-width:0;margin:8px 38px 0 58px}
+body.th-wl #club .chd>div:nth-child(3)>b{display:block;font-size:14px;line-height:20px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #000}
+body.th-wl #club .chd>div:nth-child(3)>b.n2{font-size:12px} body.th-wl #club .chd>div:nth-child(3)>b.n3{font-size:10.5px;letter-spacing:-.03em}
+body[class].th-wl #club .chd small.chd-mgr{width:94px;height:19px;pointer-events:auto}
+body.th-wl #club .chd .num{position:relative;z-index:1;margin-top:8px} body.th-wl #club .chd .num b{font-size:16.5px} #club .hd-sh{transform:translateX(-8px)}
+body.th-wl #club .chd .num small{letter-spacing:0} body.th-wl #club .chd .num b i{font-size:10.5px}
+body.th-wl #club .cl-main:not(.tab-home)>.chd{margin-bottom:10px!important}
+/* ロゴのボール: 黒い面は白、白い面は赤。どちらも端で切る */
+#club .hd-ball{position:absolute;z-index:0;top:var(--pt,0px);pointer-events:none}
+#club .hd-ball.k{left:0;width:200px;height:66px;clip-path:polygon(0 0,100% 0,168px 52px,158px 62px,142px 66px,0 66px);background:var(--logo-ball-w) 84px -18px/100px no-repeat;opacity:.36}
+#club .hd-ball.w{right:0;width:130px;height:49px;background:var(--w-red);-webkit-mask:var(--logo-ball-w) 38px -20px/100px no-repeat;mask:var(--logo-ball-w) 38px -20px/100px no-repeat;opacity:.3}
+/* 下にタブが続く画面(SQUAD・MANAGER): 黒い地を右の赤い線まで上げ、タブは左の帯の下から */
+body.th-wl #club .cl-main>.chd+.subtabs.subtabs{margin-top:calc(var(--s3)*-1 - 18px)!important;height:60px!important;padding-top:26px!important;top:-26px;box-sizing:border-box}
+body[class].th-wl #club .cabm.tab-squad .cab-menu.cab-menu{margin-top:18px!important}
+body.th-wl #club .tab-home>.chd+section{margin-top:12px}
+@media (max-height:700px){#club .cabm.tab-squad .cab-disp{height:calc(159px + clamp(130px,25dvh,200px))}}
+@media (max-width:374px){
+ #club .hd-ball.k{left:-20px}
+ #club .hd-sh{transform:translateX(-28px)}
+ body.th-wl #club .chd>.emb-svg{left:4px;width:52px;height:52px;top:calc(var(--pt,0px) + 14px)}
+ body.th-wl #club .chd>div:nth-child(3){flex-basis:106px;margin:8px 34px 0 46px}
+ body.th-wl #club .chd>div:nth-child(3)>b{font-size:12.5px} body.th-wl #club .chd>div:nth-child(3)>b.n2{font-size:11px} body.th-wl #club .chd>div:nth-child(3)>b.n3{font-size:9.5px}
+ body[class].th-wl #club .chd small.chd-mgr{width:88px}
+ body.th-wl #club .chd .num b{font-size:15px}
+}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -18234,6 +18340,7 @@ function showClub(keepScroll){
   if(kb2){ kb2.scrollTop=keepScroll?ky:0; if(CL.kTo){ const t=kb2.querySelector(CL.kTo); if(t)kb2.scrollTop=t.offsetTop-8; CL.kTo=null; } }
   const pitch=document.getElementById("sqPitch");
   if(pitch)sqBind(pitch);
+  if(CL.tab==="cards"&&!CL.flow)albBind(el);     // アルバムの横送り(→js/album.js)
   k3dBind();                                   // 大きなカード(→docs/14 §14.114)
   holdBind();                                  // 長押しのボタン(→docs/14 §14.124)
   if(el.querySelector(".paper-wrap"))ppBind(el.querySelector(".paper-wrap"));
@@ -19986,26 +20093,6 @@ function k3dBindOne(st){
     set(0,base(),true); shine(null,null); };
   st.addEventListener("pointerup",end); st.addEventListener("pointercancel",end);
 }
-/** コレクション(持っているカード全部。登録中のカードには印) */
-function collectionHtml(){
-  const S=CL.S, ids=Object.keys(S.coll);
-  const ord=r=>RAR_ORDER.indexOf(r), posOrd={ GK:0, DF:1, MF:2, FW:3 };
-  const by={ rar:(a,b)=>ord(CARDS[b].rar)-ord(CARDS[a].rar)||posOrd[CARDS[a].pos]-posOrd[CARDS[b].pos]||cnoCmp(a,b),
-    no:cnoCmp, tot:(a,b)=>statTotal(CARDS[b])-statTotal(CARDS[a])||cnoCmp(a,b) };
-  let h='<section class="card coll"><h3>CARDS</h3>'+
-    // 絞り込みと並べ替えを1段に。並べ替えは押すたびに切り替わる(→docs/14 第2弾)。COMBO は特別なコンビごとの並び(→docs/23 §23.15)
-    '<div class="cfrow"><div class="tabs t6">'+["ALL","GK","DF","MF","FW","COMBO"].map(k=>'<button class="tab'+(CL.cf===k?' on':'')+'" data-act="cf" data-v="'+k+'">'+
-      k+'</button>').join("")+'</div>'+
-    (CL.cf==="COMBO"?'':'<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"RARITY", no:"No.", tot:"TOTAL" })[CL.cs||"rar"]+'</button>')+'</div>'+
-    (()=>{ const d=ids.reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0); return d?'<button class="btn btn-lite frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':''; })();   // →docs/48
-  if(CL.cf==="COMBO")return h+comboViewHtml(S)+'</section>';
-  // 登録中のカードも並べて「登録中」の印を付ける(コレクションとして全部見えるように)
-  const list=ids.filter(id=>CL.cf==="ALL"||CARDS[id].pos===CL.cf).sort(by[CL.cs]||by.rar);
-  h+=list.length?'<div class="kgrid">'+list.map(id=>cardHtml(id,"s",(CL.sel===id?" on":"")+(S.sq.includes(id)?" insq":""))).join("")+'</div>'
-    :'<p class="dim">このポジションのカードはまだ無い。試合のあとに1枚ずつ出る</p>';
-  CL.kList=list;                               // フロート(cardModalHtml)の ‹ › で使う。フロートは監督室の外側に出す(clubHtml)
-  return h+'</section>';
-}
 /**
  * CARDS の COMBO: メンバーを1人でも持っている特別なコンビを、メンバーのカードを横に並べて(→docs/23 §23.15)。
  * 持っていない相手は「?」。そのコンビを見たことがあれば(自分で発動・相手で見た)、薄いカードで見せる。持っている人数の多い組から
@@ -20129,16 +20216,31 @@ function cuRun(el){
     n.textContent=p.toFixed(d); requestAnimationFrame(f);
   });
 }
+/** 共通ヘッダーの地(→docs/65 §65.12)。黒い車体・寝かせた赤い斜線・風の筋。左の形は px で決め、右は幅いっぱいに伸ばす */
+const HEAD_BG='<svg class="hd-bg" aria-hidden="true"><defs>'+
+  '<pattern id="hdDk" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#fff" opacity=".13"/></pattern>'+
+  '<pattern id="hdDw" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#000" opacity=".08"/></pattern>'+
+  '<linearGradient id="hdK" x2="0" y2="1"><stop stop-color="#32353f"/><stop offset=".6" stop-color="#14161b"/><stop offset="1" stop-color="#0b0c10"/></linearGradient>'+
+  '<linearGradient id="hdR" gradientUnits="userSpaceOnUse" x1="0" x2="390" y1="0" y2="0"><stop stop-color="#8c0920"/><stop offset=".42" stop-color="#d0102f"/><stop offset=".6" stop-color="#ff3552"/><stop offset="1" stop-color="#e01b3c"/></linearGradient>'+
+  '<linearGradient id="hdL" gradientUnits="userSpaceOnUse" x1="60" x2="165" y1="0" y2="0"><stop stop-color="#d0102f" stop-opacity="0"/><stop offset="1" stop-color="#ff3552"/></linearGradient>'+
+  '<linearGradient id="hdW" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>'+
+  '<linearGradient id="hdG" x1="1" x2="0"><stop stop-color="#15161b" stop-opacity="0"/><stop offset="1" stop-color="#15161b" stop-opacity=".17"/></linearGradient></defs>'+
+  '<rect width="100%" height="50" fill="#fff"/><rect width="100%" height="50" fill="url(#hdDw)"/><g class="hd-sh">'+
+  '<path d="M270 0H300L256 50H226z" fill="url(#hdG)"/>'+
+  '<path id="hdB" d="M-60 0H208L176 52Q167 66 150 66H-60z" fill="url(#hdK)"/><path d="M-60 0H208L176 52Q167 66 150 66H-60z" fill="url(#hdDk)"/>'+
+  '<path d="M180 0H190L148 66H138z" fill="url(#hdW)"/>'+
+  '<path d="M-60 58H141Q154 58 162 46L166 39.5H170L165.5 47Q157 61.5 142 61.5H-60z" fill="url(#hdL)"/>'+
+  '<path d="M208 0H233L205.5 44Q202 49.5 209 49.5H3000V53H212Q201 53 195 60Q183 74 163 74H-60V66H150Q167 66 176 52z" fill="url(#hdR)"/></g></svg>', HEAD_BALL='<i class="hd-ball k"></i><i class="hd-ball w"></i>';   // ロゴのボール(黒い面と白い面に1つずつ)
 function homeHeadHtml(){
   if(CL.S.ts&&CL.S.ts.pow0==null){ CL.S.ts.pow0=teamPower(CL.S); CL.S.ts.ax0=teamAxisPower(CL.S); }   // 任期の始め(または初めて見たとき)のチーム力と6軸(→docs/14 §14.111)
   const S=CL.S, C=TUNING.club, last=S.career.length?titleOf(S.career[S.career.length-1].title).name:null, nl=[...myTeam(S).name].length;   // 長いクラブ名は字を小さく(左の板の幅が決まっているため)
   // 2行目は1行に収まる分だけ(格・ランク・称号は CLUB にある。→docs/14 第2弾)
   const nd=teamOvr(S).toFixed(1).length+String(S.played).length+(+S.money).toFixed(0).length+(S.biz?(S.biz.fans/10000).toFixed(1).length:0);   // 数字の桁が増えたら字を少し小さく
-  return '<header class="chd'+(nd>12?' tight':'')+'">'+emblemSvg(myTeam(S),30)+'<div><b class="n'+(nl>11?3:nl>9?2:1)+'">'+myTeam(S).name+'</b><small class="chd-mgr"><span>'+(S.mgr?S.mgr.name+' 監督':'')+'</span>'+mgrTitleChip(S)+'</small></div>'+
+  return '<header class="chd'+(nd>12?' tight':'')+'">'+HEAD_BG+emblemSvg(myTeam(S),56)+'<div><b class="n'+(nl>10?3:nl>8?2:1)+'">'+myTeam(S).name+'</b><small class="chd-mgr"><span>'+(S.mgr?S.mgr.name:'')+'</span>'+mgrTitleChip(S)+'</small></div>'+
     '<div class="num pw"><small>OVR</small><b>'+cuSpan("ovr",teamOvr(S),1)+'</b></div>'+   // 合算値だけ。伸びの内訳は SQUAD の窓(→docs/14 §14.110)
     '<div class="num"><small>第'+S.term+'任期</small><b>'+S.played+'<i>/'+C.termLen+'</i></b></div>'+
     '<div class="num"><small>資金</small><b>'+cuSpan("money",S.money,0)+'<i>億</i></b></div>'+
-    (S.biz?'<div class="num"><small>サポーター</small><b>'+cuSpan("fans",S.biz.fans/10000,1)+'<i>万</i></b></div>':'')+'</header>';
+    (S.biz?'<div class="num"><small>サポーター</small><b>'+cuSpan("fans",S.biz.fans/10000,1)+'<i>万</i></b></div>':'')+''+HEAD_BALL+'</header>';
 }
 /** 次の試合のタイル。**タイル全体が押す面**で、中にボタンを置かない(pftb の決まり) */
 /* ---- HOME の試合のパネルを回す(→docs/45 §45.16) ----
@@ -21053,9 +21155,9 @@ function trepModalHtml(){
 function confirmHtml(){
   const S=CL.S, c=CL.confirm; if(!c)return "";
   return '<div class="kmodal mid cfm" data-act="cfno"><div class="kmod-box cf-box" data-act="none">'+
-    '<header class="cf-h"><small>INVESTMENT</small><b>'+c.title+'</b></header>'+
-    '<dl class="cf-dl"><dt>費用</dt><dd><b>'+c.cost+'億</b></dd><dt>資金</dt><dd>'+S.money.toFixed(0)+'億 → <b>'+(S.money-c.cost).toFixed(0)+'億</b></dd><dt>効果</dt><dd>'+c.eff+'</dd></dl>'+
-    '<div class="cf-act"><button class="btn btn-sub" data-act="cfno">やめる</button><button class="btn btn-main" data-act="'+c.act+'" data-v="'+c.v+'" data-ok="1">投資する</button></div>'+
+    '<header class="cf-h"><small>'+(c.tag||"INVESTMENT")+'</small><b>'+c.title+'</b></header>'+
+    '<dl class="cf-dl">'+(c.rows?c.rows.map(([t,d])=>'<dt>'+t+'</dt><dd>'+d+'</dd>').join(""):'<dt>費用</dt><dd><b>'+c.cost+'億</b></dd><dt>資金</dt><dd>'+S.money.toFixed(0)+'億 → <b>'+(S.money-c.cost).toFixed(0)+'億</b></dd><dt>効果</dt><dd>'+c.eff+'</dd>')+'</dl>'+
+    '<div class="cf-act"><button class="btn btn-sub" data-act="cfno">やめる</button><button class="btn btn-main" data-act="'+c.act+'" data-v="'+c.v+'" data-ok="1">'+(c.ok||"投資する")+'</button></div>'+
     '</div></div>';
 }
 function homeHtml(){
@@ -21494,6 +21596,8 @@ function onClubClick(e){
   }
   else if(act==="int"){ CL.int=+b.dataset.i; if(CL.int===-1)CL.trSel=null; showClub(true); }
   else if(act==="rest"){ CL.msg=doRest(S); CL.comm="ind"; CL.pick=[]; CL.int=1; save(); showClub(); }
+  else if(act==="alb"){ if(CL.alb===b.dataset.v)return; CL.alb=b.dataset.v; CL.sel=null; showClub(); }   // アルバムの見出し(→docs/65 §65.11)
+  else if(act==="albk"){ if(CL.albK===b.dataset.v)return; CL.albK=b.dataset.v; CL.sel=null; showClub(true); }
   else if(act==="cf"){ CL.cf=b.dataset.v; CL.sel=null; showClub(true); }
   else if(act==="cs"){ const o=["rar","no","tot"]; CL.cs=b.dataset.v==="next"?o[(o.indexOf(CL.cs||"rar")+1)%3]:b.dataset.v; showClub(true); }
   else if(act==="card"){ if(!b.dataset.id)return; const nx=b.dataset.id, nav=b.classList.contains("km-nav")||b.classList.contains("kn");
@@ -21520,7 +21624,9 @@ function onClubClick(e){
   else if(act==="rvgo"){ rvMatchStart(); }
   else if(act==="rvpast"){ const p=pastSelves(S).find(x=>x.term===+b.dataset.i); if(p){ CL.rvIn=p.R; CL.rvErr=null; } showClub(true); }   // 歴代の自分(→docs/59 §59.5)
   else if(act==="fragx"){ const key=fragExchange(S,b.dataset.id); if(key){ save(); infoBar(["🧩 フラグメント「"+FRAG_NAME[key.slice(0,key.indexOf(":"))]+" "+fragLabel(key)+"」を手に入れた"]); } showClub(true); }   // →docs/48
-  else if(act==="fragall"){ const L=fragExchangeAll(S); if(L.length){ save(); const c={}; L.forEach(k=>c[k]=(c[k]||0)+1);
+  else if(act==="fragask"){ const d=Object.values(S.coll).reduce((s,n)=>s+Math.max(0,n-1),0);   // CARDS のゴミ箱(→docs/65 §65.11)
+    if(d){ CL.confirm={ act:"fragall", v:"", tag:"CARDS", title:"重なりをフラグメントに", ok:"交換する", rows:[["重なり",'<b>'+d+'枚</b> → 0枚'],["入手",'フラグメント <b>+'+d+'個</b>']] }; showClub(true); } }
+  else if(act==="fragall"){ CL.confirm=null; const L=fragExchangeAll(S); if(L.length){ save(); const c={}; L.forEach(k=>c[k]=(c[k]||0)+1);
       infoBar(["🧩 フラグメントを "+L.length+"個 手に入れた"].concat(Object.keys(c).slice(0,4).map(k=>FRAG_NAME[k.slice(0,k.indexOf(":"))]+" "+fragLabel(k)+(c[k]>1?" ×"+c[k]:"")))); } showClub(true); }
   else if(act==="frag"){ fragToggle(S,b.dataset.v); save(); showClub(true); }
   else if(act==="fragopen"){ CL.fragOpen=!CL.fragOpen; showClub(true); }
@@ -21716,13 +21822,13 @@ function clubSubModalHtml(){
 
 /* ---- LEGEND STORY と MENTOR の台紙(→docs/65 §65.9)----
    左に主役のステッカー、右に道のり。道のりは大会のロゴを点線でつなぎ、攻略した所から優勝杯に替わる。押すと物語と条件が開く */
-const dkRoute=L=>'<div class="rt">'+L.map(x=>'<i class="nd '+x.c+'">'+x.h+'</i>').join("")+'</div>';
+const dkRoute=L=>'<div class="dk-route">'+L.map(x=>'<i class="nd '+x.c+'">'+x.h+'</i>').join("")+'</div>';
 const dkSticker=(img,nm,c)=>'<i class="stk '+(c||'')+'"><span>'+(img?'<img src="'+img+'" alt="">':'')+'</span><b>'+nm+'</b></i>';
 /** その STEP の大会。2つあるものは、もう勝った方があればそれを優勝杯に */
 const stepComp=(S,i)=>{ const C=STORY_STEPS[i].comps; return C.find(k=>S.titles.some(t=>trophyKey(t)===k||t.comp===k))||C[0]; };
 function storyRoute(id){
   const S=CL.S, n=storyStep(S,id), Z=S.story, P=CL._rt||(CL._rt={}), was=P[id];   // 進んだ直後の1回だけ、ロゴから優勝杯に替わる動き(場面の裏で描いたときは数えない)
-  if(was==null)P[id]=n; else if(was!==n)setTimeout(()=>{ if(document.querySelector("#club.on .rt .pop")&&!(typeof SC!=="undefined"&&SC.el&&/\bon\b/.test(SC.el.className)))P[id]=n; },1500);
+  if(was==null)P[id]=n; else if(was!==n)setTimeout(()=>{ if(document.querySelector("#club.on .dk-route .pop")&&!(typeof SC!=="undefined"&&SC.el&&/\bon\b/.test(SC.el.className)))P[id]=n; },1500);
   return dkRoute(STORY_STEPS.map((st,i)=>{
     const won=i<n||(i===n&&Z.ready), logos=st.comps.map(k=>compLogo(k,st.comps.length>1?24:32,true)).join("");
     return { c:(i<n?'on':i===n?'cur'+(Z.ready?' rdy':''):'')+(st.comps.length>1&&!won?' two':'')+(was!=null&&i<n&&i>=was?' pop':''), h:won?trophyIconSvg(stepComp(S,i),true):logos }; }));
@@ -21753,6 +21859,97 @@ function routeModalHtml(){
     tactician:'いま '+x.koWins+'回', factory:'いま '+x.dual+'人', master:'いま '+x.titles+'つ・'+Math.round(x.wr*100)+'%' }[t];
   return dkModal("MENTOR",'data-act="rtclose"','<section class="dk-rd"><b class="nm">'+M.name+'<small>'+TITLES.find(z=>z.id===t).name+'</small></b>'+(end?'<p>「もう教えることはない。あとは、君の手で掴め」</p>':'')+
     '<ol>'+M.ls.map((L,j)=>j>Z.step?'':'<li class="'+(j<Z.step?'on':'')+'"><b>LESSON '+(j+1)+' ・ '+L[0]+'</b>'+(j===Z.step?'<p>'+L[1]+'</p><p class="nx"><em>NEXT</em>'+L[2]+'('+now+')</p>':'')+'</li>').join("")+'</ol></section>');
+}
+
+/* =========================================================================
+   CARDS のアルバム(→docs/65 §65.11)。1ページ = 1クラブ、16枚のポケット。
+   見出しの札で CLUB / POSITION / RARITY / COMBO。カードの絵柄(cardHtml)は変えない。クラス名は alb- で始める
+   ========================================================================= */
+
+const ALB_TABS=[
+  ["club","CLUB",'<path d="M12 3l7.5 3v6c0 4.4-3.2 7.8-7.5 9.4C7.7 19.8 4.5 16.4 4.5 12V6z"/>'],
+  ["pos","POSITION",'<rect x="3.5" y="4" width="17" height="16"/><path d="M12 4v16"/><circle cx="12" cy="12" r="2.8"/>'],
+  ["rar","RARITY",'<path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 20l1.1-6-4.4-4.2 6-.8z"/>'],
+  ["cmb","COMBO",'<circle cx="7.5" cy="12" r="4"/><circle cx="16.5" cy="12" r="4"/>']];
+
+/** カードが入るページ。自分のクラブ = azr / ルーキーカード = rc / ほかはクラブの id。相手だけの選手は null */
+const albKey=c=>c.rc?"rc":c.id[0]==="h"?"azr":c.team||null;
+/** ページの一覧 [{ k, ids }]。歴代の名選手とルーキーは、1枚持つまでページごと見せない */
+function albPages(S){
+  const by={ azr:[] };
+  for(const id in CARDS){ const k=albKey(CARDS[id]); if(k)(by[k]||(by[k]=[])).push(id); }
+  return Object.keys(by).sort((a,b)=>(a==="rc")-(b==="rc")||(CARDS[by[a][0]].rar==="A")-(CARDS[by[b][0]].rar==="A"))
+    .filter(k=>(k!=="rc"&&CARDS[by[k][0]].rar!=="A")||by[k].some(id=>S.coll[id])).map(k=>({ k, ids:by[k].sort(cnoCmp) }));
+}
+/** ページの名前(自分のクラブは契約で付けた名前) */
+const albName=k=>k==="rc"?"ROOKIES":embEsc(k==="azr"?myTeam(CL.S).name:teamNameOf(TEAMS[k]));
+const albCard=id=>cardHtml(id,"s",(CL.sel===id?" on":"")+(CL.S.sq.includes(id)?" insq":""));
+const albEmb=(k,n)=>k==="rc"?'<b class="alb-rc">RC</b>':emblemSvg(TEAMS[k],n);
+/** まだ持っていないカード: 影と番号だけ(名前は出さない) */
+function albPocket(id){
+  const c=CARDS[id], src=artSrc(c,"play");
+  return '<div class="alb-pk">'+(src?'<img src="'+src+'" alt="">':'')+'<b>'+cardNoOf(c)+'</b></div>';
+}
+const albCount=(n,of)=>'<b class="alb-ct">'+n+(of!=null?'<i>/'+of+'</i>':'')+'</b>';
+const albGrid=h=>'<div class="alb-g">'+h+'</div>';
+
+function albClubHtml(S){
+  const P=albPages(S), last=S.last&&S.last.card&&CARDS[S.last.card];   // 初めて開くときは、最後に引いたカードのページから
+  if(!P.some(p=>p.k===CL.albK))CL.albK=last&&P.some(p=>p.k===albKey(last))?albKey(last):"azr";
+  const p=P.find(x=>x.k===CL.albK), own=p.ids.filter(id=>S.coll[id]), t=TEAMS[p.k], full=own.length===p.ids.length;
+  CL.kList=own;
+  return { page:'<div class="alb-bd" style="--c:'+(t?t.color:"#b8860b")+'"><span class="alb-em">'+albEmb(p.k,40)+'</span><div class="alb-nm"><b>'+albName(p.k)+'</b><small>'+(CARDS[p.ids[0]].season||CARD_SEASON)+'</small></div>'+albCount(own.length,p.ids.length)+'</div>'+
+      '<i class="alb-wm">'+albEmb(p.k,240)+'</i>'+albGrid(p.ids.map(id=>S.coll[id]?albCard(id):albPocket(id)).join("")),
+    foot:'<nav class="alb-st">'+P.map(x=>{ const n=x.ids.filter(id=>S.coll[id]).length, r=n/x.ids.length;
+      return '<button class="'+(x.k===p.k?'on':'')+(r===1?' full':'')+'" data-act="albk" data-v="'+x.k+'" aria-label="'+albName(x.k)+' '+n+'/'+x.ids.length+'">'+albEmb(x.k,30)+'<u><i style="width:'+Math.round(r*100)+'%"></i></u></button>'; }).join("")+'</nav>', full };
+}
+function albPosHtml(S){
+  const ord=r=>RAR_ORDER.indexOf(r), po={ GK:0, DF:1, MF:2, FW:3 };
+  const by={ rar:(a,b)=>ord(CARDS[b].rar)-ord(CARDS[a].rar)||po[CARDS[a].pos]-po[CARDS[b].pos]||cnoCmp(a,b),
+    no:cnoCmp, tot:(a,b)=>statTotal(CARDS[b])-statTotal(CARDS[a])||cnoCmp(a,b) };
+  const list=Object.keys(S.coll).filter(id=>CL.cf==="ALL"||CARDS[id].pos===CL.cf).sort(by[CL.cs]||by.rar);
+  CL.kList=list;
+  return '<div class="alb-sb"><div class="alb-ps">'+["ALL","GK","DF","MF","FW"].map(k=>'<button class="'+k.toLowerCase()+(CL.cf===k?' on':'')+'" data-act="cf" data-v="'+k+'">'+k+'</button>').join("")+'</div>'+
+    '<button class="alb-so" data-act="cs" data-v="next">↕ '+({ rar:"RARITY", no:"No.", tot:"TOTAL" })[CL.cs||"rar"]+'</button></div>'+
+    (list.length?albGrid(list.map(albCard).join("")):'<p class="dim alb-no">このポジションのカードはまだ無い</p>');
+}
+function albRarHtml(S){
+  const all=Object.keys(S.coll).sort((a,b)=>statTotal(CARDS[b])-statTotal(CARDS[a])||cnoCmp(a,b)), of={};
+  for(const id in CARDS)if(albKey(CARDS[id])){ const r=CARDS[id].rar||"B"; of[r]=(of[r]||0)+1; }
+  CL.kList=[];
+  return RAR_ORDER.slice().reverse().map(r=>{ const L=all.filter(id=>(CARDS[id].rar||"B")===r); if(!L.length&&r==="A")return "";
+    CL.kList.push(...L);
+    return '<div class="alb-rw r-'+r+'"><header><span>'+RAR_TAG[r]+'</span>'+albCount(L.length,of[r]||0)+'</header>'+
+      '<div class="alb-ln" data-r="'+r+'">'+(L.map(albCard).join("")||'<div class="alb-pk"><b>?</b></div>')+'</div></div>'; }).join("");
+}
+/** コレクション(下の CARDS タブ) */
+function collectionHtml(){
+  const S=CL.S, k=CL.alb||(CL.alb="club"), C=k==="club"?albClubHtml(S):null;
+  const dup=Object.keys(S.coll).reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0);
+  return '<section class="alb alb-'+k+'"><nav class="alb-ix">'+ALB_TABS.map(([v,l,ic])=>'<button class="'+(k===v?'on':'')+'" data-act="alb" data-v="'+v+'"><svg viewBox="0 0 24 24">'+ic+'</svg><span>'+l+'</span></button>').join("")+
+      // 重なりをまとめてフラグメントに(→docs/48)。印だけなので、押すと確かめる
+      '<button class="alb-tr" data-act="fragask"'+(dup?'':' disabled')+' aria-label="重なりをまとめてフラグメントに '+dup+'枚"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1.2 13h9.6L18 7M10 11v5.5M14 11v5.5"/></svg>'+(dup?'<em>'+(dup>99?"99+":dup)+'</em>':'')+'</button></nav>'+
+    '<div class="alb-pg'+(C&&C.full?' full':'')+'">'+(C?C.page:k==="pos"?albPosHtml(S):k==="rar"?albRarHtml(S):comboViewHtml(S))+'</div>'+
+    (C?C.foot:'')+'</section>';
+}
+/** ページをめくる(dir … 1 次 / -1 前) */
+function albTurn(dir){
+  const P=albPages(CL.S), i=P.findIndex(p=>p.k===CL.albK); CL.albK=P[(i+dir+P.length)%P.length].k; CL.albDir=dir; CL.sel=null; showClub(true);
+}
+/** 描き直したあと: 横に送った位置を戻し、選んだ印を見える所へ。左右にはじくとめくる */
+function albBind(el){
+  const st=el.querySelector(".alb-st"), pg=el.querySelector(".alb-pg"); if(!pg)return;
+  if(st){ const on=st.querySelector(".on"), max=st.scrollWidth-st.clientWidth;
+    const to=on?Math.max(0,Math.min(max,on.offsetLeft-(st.clientWidth-on.offsetWidth)/2)):0;
+    if(CL.albX==null)st.scrollLeft=to; else{ st.scrollLeft=CL.albX; if(CL.albX!==to)st.scrollTo({ left:to, behavior:"smooth" }); }
+    st.addEventListener("scroll",()=>{ CL.albX=st.scrollLeft; },{ passive:true }); }
+  const X=CL.albRX||(CL.albRX={});
+  el.querySelectorAll(".alb-ln").forEach(l=>{ l.scrollLeft=X[l.dataset.r]||0; l.addEventListener("scroll",()=>{ X[l.dataset.r]=l.scrollLeft; },{ passive:true }); });
+  if(CL.albDir){ pg.classList.add(CL.albDir>0?"alb-nx":"alb-pv"); CL.albDir=0; }
+  if(CL.alb==="club"){ let a=null;
+    pg.addEventListener("touchstart",e=>{ a=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null; },{ passive:true });
+    pg.addEventListener("touchend",e=>{ if(!a)return; const t=e.changedTouches[0], dx=t.clientX-a[0], dy=t.clientY-a[1]; a=null;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.8)albTurn(dx<0?1:-1); },{ passive:true }); }
 }
 
 /**
@@ -21802,7 +21999,7 @@ const TUT_CLUB=[
     ["#club .cab-menu","陣形・KP・セットプレイ・タグはここから。十字で選んで、赤いボタンで決定。青で戻ります。陣形を変えると、その陣形でいちばん合う並びになります。"],
     ["#cpad .btn-kp","黄色の KP を押してから盤面の選手を押すと、キープレイヤーの候補になります。試合と同じ操作です。"] ] },
   { id:"cards", when:()=>CL.tab==="cards"&&!CL.flow, steps:[
-    ["#club .card.coll","CARDS です。試合のあとに引いたカードがここに集まります。押すと大きく見られます。"] ] },
+    ["#club .alb","CARDS です。試合のあとに引いたカードがここに集まります。押すと大きく見られます。"] ] },
   { id:"season", when:()=>CL.tab==="season"&&!CL.flow, steps:[
     ["#club .cl-main","SEASON です。日程と順位、大会の勝ち上がりが見られます。相手のクラブを押すと、スカウティングレポートが開きます。"] ] },
   { id:"mgr", when:()=>CL.tab==="mgr"&&!CL.flow&&!!document.querySelector("#club .mgr-card"), steps:[

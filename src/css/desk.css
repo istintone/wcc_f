@@ -141,18 +141,18 @@ body.th-wl #club .dk-card .rec{display:flex;margin:0;padding:8px;border:0;backgr
 #club .stk b{display:block;height:17px;background:var(--w-black);color:#fff;font-size:11px;line-height:17px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden}
 #club .stk.face span{background:var(--dk-dw),linear-gradient(160deg,#5c6a8c,#1f2a44)} #club .stk.face img{left:-12px;top:-1px;width:112px;max-width:none}   /* 全身の絵を膝上で切る */
 /* 道のり: 大会のロゴを点線でつなぎ、攻略した所は優勝杯と金の線に */
-#club .rt{display:flex;margin-top:7px} #club .rt .nd{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;height:42px;font-style:normal}
-#club .rt .nd:not(:first-child)::before{content:"";position:absolute;right:calc(50% + var(--r,17px));width:calc(100% - var(--r,17px) - var(--l,17px));top:20px;border-top:3px dotted #b9b0a0}
-#club .rt .nd.on{--r:14px} #club .rt .nd.on+.nd{--l:14px} #club .rt .nd.two{--r:20px} #club .rt .nd.two+.nd{--l:20px} #club .rt .nd.cur{--r:22px} #club .rt .nd.cur+.nd{--l:22px}
-#club .mt .rt .nd.on{--r:19px} #club .mt .rt .nd.on+.nd{--l:19px}
- #club .rt .nd.on+.nd::before{border-top:3px solid var(--w-gold)}
-#club .rt .nd>svg{position:relative;flex:none} #club .rt .nd:not(.on,.cur)>:is(svg,img){filter:grayscale(1);opacity:.42}
-#club .rt .nd.two>:last-child{margin:14px 0 0 -10px} #club .rt .nd.two>:first-child{margin:-10px 0 0}
-#club .rt .nd:is(.on,.rdy)>svg{width:31px;height:40px;filter:drop-shadow(0 2px 2px rgba(90,55,0,.4))}
-#club .rt .nd.cur::after{content:"";position:absolute;left:50%;top:50%;box-sizing:border-box;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--w-red);border-radius:50%} #club .rt .nd.rdy::after{border-color:var(--w-gold);box-shadow:0 0 0 3px rgba(201,151,31,.25)}
-#club .rt .nd em{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#e9e5dc;color:#8a857c;font:italic 900 18px/1 var(--f-num)} #club .rt .nd.cur em{background:#fff;color:var(--w-red)} #club .rt .nd.on em{background:linear-gradient(135deg,#f0cf75,#c9971f);color:#fff;font-style:normal;font-size:16px}
-#club .rt .nd.pop>svg{animation:dkWin .8s .35s cubic-bezier(.2,1.5,.4,1) both} @keyframes dkWin{from{opacity:0;transform:rotateY(180deg) scale(.3)}60%{opacity:1}}
-@media (prefers-reduced-motion:reduce){#club .rt .nd.pop>svg{animation:none}}
+#club .dk-route{display:flex;margin-top:7px} #club .dk-route .nd{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;height:42px;font-style:normal}
+#club .dk-route .nd:not(:first-child)::before{content:"";position:absolute;right:calc(50% + var(--r,17px));width:calc(100% - var(--r,17px) - var(--l,17px));top:20px;border-top:3px dotted #b9b0a0}
+#club .dk-route .nd.on{--r:14px} #club .dk-route .nd.on+.nd{--l:14px} #club .dk-route .nd.two{--r:20px} #club .dk-route .nd.two+.nd{--l:20px} #club .dk-route .nd.cur{--r:22px} #club .dk-route .nd.cur+.nd{--l:22px}
+#club .mt .dk-route .nd.on{--r:19px} #club .mt .dk-route .nd.on+.nd{--l:19px}
+ #club .dk-route .nd.on+.nd::before{border-top:3px solid var(--w-gold)}
+#club .dk-route .nd>svg{position:relative;flex:none} #club .dk-route .nd:not(.on,.cur)>:is(svg,img){filter:grayscale(1);opacity:.42}
+#club .dk-route .nd.two>:last-child{margin:14px 0 0 -10px} #club .dk-route .nd.two>:first-child{margin:-10px 0 0}
+#club .dk-route .nd:is(.on,.rdy)>svg{width:31px;height:40px;filter:drop-shadow(0 2px 2px rgba(90,55,0,.4))}
+#club .dk-route .nd.cur::after{content:"";position:absolute;left:50%;top:50%;box-sizing:border-box;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--w-red);border-radius:50%} #club .dk-route .nd.rdy::after{border-color:var(--w-gold);box-shadow:0 0 0 3px rgba(201,151,31,.25)}
+#club .dk-route .nd em{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#e9e5dc;color:#8a857c;font:italic 900 18px/1 var(--f-num)} #club .dk-route .nd.cur em{background:#fff;color:var(--w-red)} #club .dk-route .nd.on em{background:linear-gradient(135deg,#f0cf75,#c9971f);color:#fff;font-style:normal;font-size:16px}
+#club .dk-route .nd.pop>svg{animation:dkWin .8s .35s cubic-bezier(.2,1.5,.4,1) both} @keyframes dkWin{from{opacity:0;transform:rotateY(180deg) scale(.3)}60%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#club .dk-route .nd.pop>svg{animation:none}}
 #club .dk-rd{padding:12px 14px 14px;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2)} #club .dk-rd .nm{margin:0 0 4px;font-size:18px;line-height:26px} #club .dk-rd p{margin:10px 0 0;font-size:14px;line-height:22px} #club .dk-rd .nx{font-weight:800} #club .dk-rd .nx em{margin-right:8px;padding:1px 7px;background:var(--w-black);color:var(--w-gold2)!important;font:italic 800 12px/18px var(--f-num)}
 #club .dk-rd .btn{width:100%;margin-top:12px} #club .dk-rd ol{list-style:none;margin:8px 0 0;padding:0} #club .dk-rd li{padding:9px 0;border-top:1px solid #e4dfd6;font-size:14px} #club .dk-rd li.on{color:#9a7412} #club .dk-rd li.on b::after{content:" ★"}
 

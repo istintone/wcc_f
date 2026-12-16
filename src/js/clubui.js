@@ -182,6 +182,7 @@ function showClub(keepScroll){
   if(kb2){ kb2.scrollTop=keepScroll?ky:0; if(CL.kTo){ const t=kb2.querySelector(CL.kTo); if(t)kb2.scrollTop=t.offsetTop-8; CL.kTo=null; } }
   const pitch=document.getElementById("sqPitch");
   if(pitch)sqBind(pitch);
+  if(CL.tab==="cards"&&!CL.flow)albBind(el);     // アルバムの横送り(→js/album.js)
   k3dBind();                                   // 大きなカード(→docs/14 §14.114)
   holdBind();                                  // 長押しのボタン(→docs/14 §14.124)
   if(el.querySelector(".paper-wrap"))ppBind(el.querySelector(".paper-wrap"));
@@ -1934,26 +1935,6 @@ function k3dBindOne(st){
     set(0,base(),true); shine(null,null); };
   st.addEventListener("pointerup",end); st.addEventListener("pointercancel",end);
 }
-/** コレクション(持っているカード全部。登録中のカードには印) */
-function collectionHtml(){
-  const S=CL.S, ids=Object.keys(S.coll);
-  const ord=r=>RAR_ORDER.indexOf(r), posOrd={ GK:0, DF:1, MF:2, FW:3 };
-  const by={ rar:(a,b)=>ord(CARDS[b].rar)-ord(CARDS[a].rar)||posOrd[CARDS[a].pos]-posOrd[CARDS[b].pos]||cnoCmp(a,b),
-    no:cnoCmp, tot:(a,b)=>statTotal(CARDS[b])-statTotal(CARDS[a])||cnoCmp(a,b) };
-  let h='<section class="card coll"><h3>CARDS</h3>'+
-    // 絞り込みと並べ替えを1段に。並べ替えは押すたびに切り替わる(→docs/14 第2弾)。COMBO は特別なコンビごとの並び(→docs/23 §23.15)
-    '<div class="cfrow"><div class="tabs t6">'+["ALL","GK","DF","MF","FW","COMBO"].map(k=>'<button class="tab'+(CL.cf===k?' on':'')+'" data-act="cf" data-v="'+k+'">'+
-      k+'</button>').join("")+'</div>'+
-    (CL.cf==="COMBO"?'':'<button class="tab sortb" data-act="cs" data-v="next">↕ '+({ rar:"RARITY", no:"No.", tot:"TOTAL" })[CL.cs||"rar"]+'</button>')+'</div>'+
-    (()=>{ const d=ids.reduce((s,id)=>s+Math.max(0,S.coll[id]-1),0); return d?'<button class="btn btn-lite frg-all" data-act="fragall">重なりをまとめてフラグメントに<small>'+d+'枚</small></button>':''; })();   // →docs/48
-  if(CL.cf==="COMBO")return h+comboViewHtml(S)+'</section>';
-  // 登録中のカードも並べて「登録中」の印を付ける(コレクションとして全部見えるように)
-  const list=ids.filter(id=>CL.cf==="ALL"||CARDS[id].pos===CL.cf).sort(by[CL.cs]||by.rar);
-  h+=list.length?'<div class="kgrid">'+list.map(id=>cardHtml(id,"s",(CL.sel===id?" on":"")+(S.sq.includes(id)?" insq":""))).join("")+'</div>'
-    :'<p class="dim">このポジションのカードはまだ無い。試合のあとに1枚ずつ出る</p>';
-  CL.kList=list;                               // フロート(cardModalHtml)の ‹ › で使う。フロートは監督室の外側に出す(clubHtml)
-  return h+'</section>';
-}
 /**
  * CARDS の COMBO: メンバーを1人でも持っている特別なコンビを、メンバーのカードを横に並べて(→docs/23 §23.15)。
  * 持っていない相手は「?」。そのコンビを見たことがあれば(自分で発動・相手で見た)、薄いカードで見せる。持っている人数の多い組から
@@ -2077,16 +2058,31 @@ function cuRun(el){
     n.textContent=p.toFixed(d); requestAnimationFrame(f);
   });
 }
+/** 共通ヘッダーの地(→docs/65 §65.12)。黒い車体・寝かせた赤い斜線・風の筋。左の形は px で決め、右は幅いっぱいに伸ばす */
+const HEAD_BG='<svg class="hd-bg" aria-hidden="true"><defs>'+
+  '<pattern id="hdDk" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#fff" opacity=".13"/></pattern>'+
+  '<pattern id="hdDw" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#000" opacity=".08"/></pattern>'+
+  '<linearGradient id="hdK" x2="0" y2="1"><stop stop-color="#32353f"/><stop offset=".6" stop-color="#14161b"/><stop offset="1" stop-color="#0b0c10"/></linearGradient>'+
+  '<linearGradient id="hdR" gradientUnits="userSpaceOnUse" x1="0" x2="390" y1="0" y2="0"><stop stop-color="#8c0920"/><stop offset=".42" stop-color="#d0102f"/><stop offset=".6" stop-color="#ff3552"/><stop offset="1" stop-color="#e01b3c"/></linearGradient>'+
+  '<linearGradient id="hdL" gradientUnits="userSpaceOnUse" x1="60" x2="165" y1="0" y2="0"><stop stop-color="#d0102f" stop-opacity="0"/><stop offset="1" stop-color="#ff3552"/></linearGradient>'+
+  '<linearGradient id="hdW" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>'+
+  '<linearGradient id="hdG" x1="1" x2="0"><stop stop-color="#15161b" stop-opacity="0"/><stop offset="1" stop-color="#15161b" stop-opacity=".17"/></linearGradient></defs>'+
+  '<rect width="100%" height="50" fill="#fff"/><rect width="100%" height="50" fill="url(#hdDw)"/><g class="hd-sh">'+
+  '<path d="M270 0H300L256 50H226z" fill="url(#hdG)"/>'+
+  '<path id="hdB" d="M-60 0H208L176 52Q167 66 150 66H-60z" fill="url(#hdK)"/><path d="M-60 0H208L176 52Q167 66 150 66H-60z" fill="url(#hdDk)"/>'+
+  '<path d="M180 0H190L148 66H138z" fill="url(#hdW)"/>'+
+  '<path d="M-60 58H141Q154 58 162 46L166 39.5H170L165.5 47Q157 61.5 142 61.5H-60z" fill="url(#hdL)"/>'+
+  '<path d="M208 0H233L205.5 44Q202 49.5 209 49.5H3000V53H212Q201 53 195 60Q183 74 163 74H-60V66H150Q167 66 176 52z" fill="url(#hdR)"/></g></svg>', HEAD_BALL='<i class="hd-ball k"></i><i class="hd-ball w"></i>';   // ロゴのボール(黒い面と白い面に1つずつ)
 function homeHeadHtml(){
   if(CL.S.ts&&CL.S.ts.pow0==null){ CL.S.ts.pow0=teamPower(CL.S); CL.S.ts.ax0=teamAxisPower(CL.S); }   // 任期の始め(または初めて見たとき)のチーム力と6軸(→docs/14 §14.111)
   const S=CL.S, C=TUNING.club, last=S.career.length?titleOf(S.career[S.career.length-1].title).name:null, nl=[...myTeam(S).name].length;   // 長いクラブ名は字を小さく(左の板の幅が決まっているため)
   // 2行目は1行に収まる分だけ(格・ランク・称号は CLUB にある。→docs/14 第2弾)
   const nd=teamOvr(S).toFixed(1).length+String(S.played).length+(+S.money).toFixed(0).length+(S.biz?(S.biz.fans/10000).toFixed(1).length:0);   // 数字の桁が増えたら字を少し小さく
-  return '<header class="chd'+(nd>12?' tight':'')+'">'+emblemSvg(myTeam(S),30)+'<div><b class="n'+(nl>11?3:nl>9?2:1)+'">'+myTeam(S).name+'</b><small class="chd-mgr"><span>'+(S.mgr?S.mgr.name+' 監督':'')+'</span>'+mgrTitleChip(S)+'</small></div>'+
+  return '<header class="chd'+(nd>12?' tight':'')+'">'+HEAD_BG+emblemSvg(myTeam(S),56)+'<div><b class="n'+(nl>10?3:nl>8?2:1)+'">'+myTeam(S).name+'</b><small class="chd-mgr"><span>'+(S.mgr?S.mgr.name:'')+'</span>'+mgrTitleChip(S)+'</small></div>'+
     '<div class="num pw"><small>OVR</small><b>'+cuSpan("ovr",teamOvr(S),1)+'</b></div>'+   // 合算値だけ。伸びの内訳は SQUAD の窓(→docs/14 §14.110)
     '<div class="num"><small>第'+S.term+'任期</small><b>'+S.played+'<i>/'+C.termLen+'</i></b></div>'+
     '<div class="num"><small>資金</small><b>'+cuSpan("money",S.money,0)+'<i>億</i></b></div>'+
-    (S.biz?'<div class="num"><small>サポーター</small><b>'+cuSpan("fans",S.biz.fans/10000,1)+'<i>万</i></b></div>':'')+'</header>';
+    (S.biz?'<div class="num"><small>サポーター</small><b>'+cuSpan("fans",S.biz.fans/10000,1)+'<i>万</i></b></div>':'')+''+HEAD_BALL+'</header>';
 }
 /** 次の試合のタイル。**タイル全体が押す面**で、中にボタンを置かない(pftb の決まり) */
 /* ---- HOME の試合のパネルを回す(→docs/45 §45.16) ----
@@ -3001,9 +2997,9 @@ function trepModalHtml(){
 function confirmHtml(){
   const S=CL.S, c=CL.confirm; if(!c)return "";
   return '<div class="kmodal mid cfm" data-act="cfno"><div class="kmod-box cf-box" data-act="none">'+
-    '<header class="cf-h"><small>INVESTMENT</small><b>'+c.title+'</b></header>'+
-    '<dl class="cf-dl"><dt>費用</dt><dd><b>'+c.cost+'億</b></dd><dt>資金</dt><dd>'+S.money.toFixed(0)+'億 → <b>'+(S.money-c.cost).toFixed(0)+'億</b></dd><dt>効果</dt><dd>'+c.eff+'</dd></dl>'+
-    '<div class="cf-act"><button class="btn btn-sub" data-act="cfno">やめる</button><button class="btn btn-main" data-act="'+c.act+'" data-v="'+c.v+'" data-ok="1">投資する</button></div>'+
+    '<header class="cf-h"><small>'+(c.tag||"INVESTMENT")+'</small><b>'+c.title+'</b></header>'+
+    '<dl class="cf-dl">'+(c.rows?c.rows.map(([t,d])=>'<dt>'+t+'</dt><dd>'+d+'</dd>').join(""):'<dt>費用</dt><dd><b>'+c.cost+'億</b></dd><dt>資金</dt><dd>'+S.money.toFixed(0)+'億 → <b>'+(S.money-c.cost).toFixed(0)+'億</b></dd><dt>効果</dt><dd>'+c.eff+'</dd>')+'</dl>'+
+    '<div class="cf-act"><button class="btn btn-sub" data-act="cfno">やめる</button><button class="btn btn-main" data-act="'+c.act+'" data-v="'+c.v+'" data-ok="1">'+(c.ok||"投資する")+'</button></div>'+
     '</div></div>';
 }
 function homeHtml(){
@@ -3442,6 +3438,8 @@ function onClubClick(e){
   }
   else if(act==="int"){ CL.int=+b.dataset.i; if(CL.int===-1)CL.trSel=null; showClub(true); }
   else if(act==="rest"){ CL.msg=doRest(S); CL.comm="ind"; CL.pick=[]; CL.int=1; save(); showClub(); }
+  else if(act==="alb"){ if(CL.alb===b.dataset.v)return; CL.alb=b.dataset.v; CL.sel=null; showClub(); }   // アルバムの見出し(→docs/65 §65.11)
+  else if(act==="albk"){ if(CL.albK===b.dataset.v)return; CL.albK=b.dataset.v; CL.sel=null; showClub(true); }
   else if(act==="cf"){ CL.cf=b.dataset.v; CL.sel=null; showClub(true); }
   else if(act==="cs"){ const o=["rar","no","tot"]; CL.cs=b.dataset.v==="next"?o[(o.indexOf(CL.cs||"rar")+1)%3]:b.dataset.v; showClub(true); }
   else if(act==="card"){ if(!b.dataset.id)return; const nx=b.dataset.id, nav=b.classList.contains("km-nav")||b.classList.contains("kn");
@@ -3468,7 +3466,9 @@ function onClubClick(e){
   else if(act==="rvgo"){ rvMatchStart(); }
   else if(act==="rvpast"){ const p=pastSelves(S).find(x=>x.term===+b.dataset.i); if(p){ CL.rvIn=p.R; CL.rvErr=null; } showClub(true); }   // 歴代の自分(→docs/59 §59.5)
   else if(act==="fragx"){ const key=fragExchange(S,b.dataset.id); if(key){ save(); infoBar(["🧩 フラグメント「"+FRAG_NAME[key.slice(0,key.indexOf(":"))]+" "+fragLabel(key)+"」を手に入れた"]); } showClub(true); }   // →docs/48
-  else if(act==="fragall"){ const L=fragExchangeAll(S); if(L.length){ save(); const c={}; L.forEach(k=>c[k]=(c[k]||0)+1);
+  else if(act==="fragask"){ const d=Object.values(S.coll).reduce((s,n)=>s+Math.max(0,n-1),0);   // CARDS のゴミ箱(→docs/65 §65.11)
+    if(d){ CL.confirm={ act:"fragall", v:"", tag:"CARDS", title:"重なりをフラグメントに", ok:"交換する", rows:[["重なり",'<b>'+d+'枚</b> → 0枚'],["入手",'フラグメント <b>+'+d+'個</b>']] }; showClub(true); } }
+  else if(act==="fragall"){ CL.confirm=null; const L=fragExchangeAll(S); if(L.length){ save(); const c={}; L.forEach(k=>c[k]=(c[k]||0)+1);
       infoBar(["🧩 フラグメントを "+L.length+"個 手に入れた"].concat(Object.keys(c).slice(0,4).map(k=>FRAG_NAME[k.slice(0,k.indexOf(":"))]+" "+fragLabel(k)+(c[k]>1?" ×"+c[k]:"")))); } showClub(true); }
   else if(act==="frag"){ fragToggle(S,b.dataset.v); save(); showClub(true); }
   else if(act==="fragopen"){ CL.fragOpen=!CL.fragOpen; showClub(true); }

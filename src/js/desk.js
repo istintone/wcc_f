@@ -126,13 +126,13 @@ function clubSubModalHtml(){
 
 /* ---- LEGEND STORY と MENTOR の台紙(→docs/65 §65.9)----
    左に主役のステッカー、右に道のり。道のりは大会のロゴを点線でつなぎ、攻略した所から優勝杯に替わる。押すと物語と条件が開く */
-const dkRoute=L=>'<div class="rt">'+L.map(x=>'<i class="nd '+x.c+'">'+x.h+'</i>').join("")+'</div>';
+const dkRoute=L=>'<div class="dk-route">'+L.map(x=>'<i class="nd '+x.c+'">'+x.h+'</i>').join("")+'</div>';
 const dkSticker=(img,nm,c)=>'<i class="stk '+(c||'')+'"><span>'+(img?'<img src="'+img+'" alt="">':'')+'</span><b>'+nm+'</b></i>';
 /** その STEP の大会。2つあるものは、もう勝った方があればそれを優勝杯に */
 const stepComp=(S,i)=>{ const C=STORY_STEPS[i].comps; return C.find(k=>S.titles.some(t=>trophyKey(t)===k||t.comp===k))||C[0]; };
 function storyRoute(id){
   const S=CL.S, n=storyStep(S,id), Z=S.story, P=CL._rt||(CL._rt={}), was=P[id];   // 進んだ直後の1回だけ、ロゴから優勝杯に替わる動き(場面の裏で描いたときは数えない)
-  if(was==null)P[id]=n; else if(was!==n)setTimeout(()=>{ if(document.querySelector("#club.on .rt .pop")&&!(typeof SC!=="undefined"&&SC.el&&/\bon\b/.test(SC.el.className)))P[id]=n; },1500);
+  if(was==null)P[id]=n; else if(was!==n)setTimeout(()=>{ if(document.querySelector("#club.on .dk-route .pop")&&!(typeof SC!=="undefined"&&SC.el&&/\bon\b/.test(SC.el.className)))P[id]=n; },1500);
   return dkRoute(STORY_STEPS.map((st,i)=>{
     const won=i<n||(i===n&&Z.ready), logos=st.comps.map(k=>compLogo(k,st.comps.length>1?24:32,true)).join("");
     return { c:(i<n?'on':i===n?'cur'+(Z.ready?' rdy':''):'')+(st.comps.length>1&&!won?' two':'')+(was!=null&&i<n&&i>=was?' pop':''), h:won?trophyIconSvg(stepComp(S,i),true):logos }; }));
