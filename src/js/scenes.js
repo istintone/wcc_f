@@ -244,26 +244,55 @@ function lockerBgHtml(team){
     '<div class="lk-tape l"><span>'+tape+'</span></div>'+
     '<div class="lk-glow"></div></div>';
 }
+/** 負けた試合の課題: 数字を両チームで並べ、下に次の練習 */
+function lockerNumHtml(I,H,A){
+  const sum=(I.a+I.b)||1;
+  return '<div class="lk-num"><div class="ln-v"><span><small>'+H.short+'</small><b>'+I.a+(I.u?'<em>'+I.u+'</em>':'')+'</b></span><i>'+I.lb+'</i><span class="op"><small>'+A.short+'</small><b>'+I.b+(I.u?'<em>'+I.u+'</em>':'')+'</b></span>'+
+    '<u><s style="width:'+Math.round(I.a/sum*100)+'%"></s></u></div><div class="ln-n"><small>NEXT</small><b>'+I.next+(I.rest?'':'<em>'+STAT_LABEL[I.p]+'</em>')+'</b></div></div>';
+}
+/** タグの増減: 選手の札に貼る・はがれる。1人に何枚も付くときは、下から重ねて貼る(見せるのは3枚まで、残りは +N) */
+const LK_TAG={ at:1.1, step:0.22 };   // 貼り始め・1枚ごとの間(秒)
+function lockerTagsHtml(who,team){
+  let n=0;
+  return '<b class="lk-h">TAGS</b><div class="lk-tags">'+who.map(w=>{
+    const on=w.tags.filter(t=>!t.off), off=w.tags.filter(t=>t.off), all=on.concat(off), show=all.slice(0,3), art=w.id&&artSrc(CARDS[w.id],"play"), k=show.length-1;
+    return '<div class="lt'+(on.length?'':' gone')+'" style="--x:'+k+'"><span class="lt-c">'+(w.id?(art?'<img src="'+art+'" alt="">':''):emblemSvg(team,46))+'<i>'+(w.id?nameOf(CARDS[w.id]):team.short)+'</i></span><span class="lt-t">'+
+      show.map((t,i)=>{ const L=[...t.name].length; return '<b class="'+(t.off?'off':t.bad?'bad':'')+(L>8?' ln':'')+' r'+(i%3)+'" style="--d:'+(LK_TAG.at+LK_TAG.step*n++).toFixed(2)+'s;font-size:'+(L>8?8.5:Math.min(11,62/L)).toFixed(1)+'px">'+t.name+'</b>'; }).join("")+
+      '</span>'+(all.length>3?'<em>+'+(all.length-3)+'</em>':'')+'</div>'; }).join("")+'</div>';
+}
+/** 収入の行を短く。{ money:HTML, rest:ほかの行 } */
+function lockerMoney(L){
+  const out=[], rest=[]; let m;
+  for(const x of L){
+    if((m=/^観客 (.+?万人)\(入場料 \+([\d.]+)億/.exec(x)))out.push('<span>観客 '+m[1]+'<b>+'+m[2]+'億</b></span>');
+    else if((m=/^スポンサー収入 \+([\d.]+)億/.exec(x)))out.push('<span>スポンサー<b>+'+m[1]+'億</b></span>');
+    else rest.push(x);
+  }
+  return { money:out.length?'<div class="lk-mo">'+out.join("")+'</div>':'', rest };
+}
 function sceneLocker(M,last,RT,go){
   const H=M.home, A=M.away, pso=M.pso, res=resOf(M);
   const gl0=last&&last.gl||[], gset=new Set(gl0);
-  const rl=(last&&last.lines||[]).filter(x=>!/^カード:/.test(x)&&!gset.has(x));
+  const mo=lockerMoney((last&&last.lines||[]).filter(x=>!/^カード:/.test(x)&&!gset.has(x))), rl=mo.rest, iss=lockerIssue(CL.S);
   const sps=lockerSpeakers(last,RT), said=new Set(sps.map(sp=>sp.line));
-  const gl=gl0.filter(x=>!said.has(x));                // 吹き出しで話した知らせは繰り返さない
+  const tm=tagMoves(CL.S,gl0.filter(x=>!said.has(x))), gl=tm.rest;                // 吹き出しで話した知らせは繰り返さない
   sceneShow("sc-lock",
     lockerBgHtml(H)+
     '<div class="lk-head"><b>LOCKER ROOM</b><small>'+H.short+' '+H.score+' - '+A.score+' '+A.short+(pso?' (PK '+pso[0]+'-'+pso[1]+')':'')+'</small></div>'+
-    '<div class="lk-sec">'+(typeof secAv==="function"?secAv(CL.S):'<i class="sec-ic">SEC</i>')+'<div><b class="sec-nm">'+secOf(CL.S).name+'</b><p>'+secSay(CL.S,res.toLowerCase())+'</p>'+
+    '<div class="lk-sec">'+(typeof secAv==="function"?secAv(CL.S):'<i class="sec-ic">SEC</i>')+'<div><b class="sec-nm">'+secOf(CL.S).name+'</b><p>'+(iss?iss.say+iss.ask:secSay(CL.S,res.toLowerCase()))+'</p>'+
       (rl.length?'<ul>'+rl.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+'</div></div>'+
+    (iss?lockerNumHtml(iss,H,A):'')+
     sps.map((sp,i)=>'<div class="lk-pl" style="animation-delay:'+(0.4+i*0.45)+'s">'+
       '<div class="lk-card">'+cardHtml(sp.id,"s")+'</div>'+
       '<div class="lk-say"><b>'+nameOf(CARDS[sp.id])+'</b><p>「'+lockerSay(sp,res)+'」</p>'+
         (sp.line?'<em class="hi">'+sp.line+'</em>':sp.r!=null?'<em>採点 '+rateTxt(sp.r)+'</em>':'')+'</div></div>').join("")+
+    (tm.who.length?lockerTagsHtml(tm.who,H):'')+
     (gl.length?'<ul class="lk-grow">'+gl.map((x,i)=>'<li style="animation-delay:'+(1.2+i*0.12)+'s"'+
-      (/覚醒|黄金|★5/.test(x)?' class="hi"':'')+'>'+x+'</li>').join("")+'</ul>':'')+
+      (/覚醒|黄金|★5/.test(x)?' class="hi"':'')+'>'+x+'</li>').join("")+'</ul>':'')+mo.money+
     '<div class="touch sm">TOUCH</div>',
     { next:go, lock:900 });
   setTimeout(()=>sndUi("ok"),200);
+  if(tm.who.length){ const el=SC.el.querySelector(".lk-tags"); el.querySelectorAll(".lt-t b").forEach((b,i)=>setTimeout(()=>{ if(el.isConnected)sndUi("pop"); },(LK_TAG.at+LK_TAG.step*i)*1000)); }
   if(gl0.some(x=>/覚醒|黄金|★5/.test(x)))setTimeout(()=>sndShimmer(true),900);
 }
 

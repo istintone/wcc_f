@@ -1467,5 +1467,21 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   T.played=1; check("試合が始まったら振り返らない",E.secRecall(T)===null);
   T.played=40; const ms=E.secMilestone(T); T.played=41; check("通算100試合の節目にひと言",typeof ms==="string"&&/100/.test(ms)&&E.secMilestone(T)===null,ms);
 }
+{ // ロッカールーム: 負けたあとの課題とタグの増減(→docs/63 §63.10)
+  console.log("\n■ ロッカールームの課題とタグ");
+  const S=E.newCareer(6301); E.worldOf(S); S.played=5;
+  const R={ no:5, hg:2, ag:3, pso:null, poss:44, sh:[11,20], on:[5,12], pass:[77,85] };
+  S.mrep=R; const I=E.lockerIssue(S);
+  check("負けて打たれたら、シュートの数字と守備練習",!!I&&I.p==="def"&&I.a===11&&I.b===20&&I.next==="守備練習",I&&I.say+I.ask);
+  check("のぞいただけで練習の候補は決まらない",!S.g.opts);
+  S.mrep=Object.assign({},R,{ hg:3 , ag:2 }); check("勝ちと引き分けでは課題を出さない",E.lockerIssue(S)===null&&(S.mrep=Object.assign({},R,{ hg:3 }),E.lockerIssue(S)===null));
+  S.mrep=Object.assign({},R,{ hg:3, pso:[2,4] }); check("PK 負けでは出す",!!E.lockerIssue(S));
+  S.mrep=R; S.sq.slice(0,5).forEach(id=>S.g.pl[id].fat=0.1); check("先発の疲れが多いと休養をすすめる",E.lockerIssue(S).rest===true);
+  S.mrep=Object.assign({},R,{ no:4 }); check("前の試合の数字では出さない",E.lockerIssue(S)===null);
+  const L=[];
+  E.addTeamTag(S,"slump",L); E.addTeamTag(S,"promo",L); L.push("成長の知らせ");
+  const V=E.tagMoves(S,L);
+  check("チームのタグの増減をまとめ、ほかの行は残す",V.who.length===1&&V.who[0].id===null&&V.who[0].tags.some(t=>t.name===E.TAGS.slump.name&&!t.off&&t.bad)&&V.rest.includes("成長の知らせ"),JSON.stringify(V));
+}
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);

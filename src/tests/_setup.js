@@ -7,7 +7,7 @@ const EXPORTS=["CALLS","TUNING","CARDS","RARE_KP","RARE_MOVES","rareOf","rareOfC
   "makeTeamDef","roleAt","posAt","baseRole","aptOf","matchMin","teamOf",
   "COMPS","CUP_IDS","SCHED","genWorld","newCareer","worldOf","nextFixture","fixtureMatch","declineCup","enterCup",
   "applyResult","newTerm","playerDef","TRAIN_SP","STATS","MOT_LABEL","LOUNGE_BEST",
-  "trainOptions","trainLabel","trainDesc","doTraining","doLounge","doMeeting","doIndTrain","doTalk","skipComm","loungeInfo","meetInfo",
+  "matchIssues","lockerIssue","tagMoves","trainOptions","trainLabel","trainDesc","doTraining","doLounge","doMeeting","doIndTrain","doTalk","skipComm","loungeInfo","meetInfo",
   "commLeft","teamFatigue","INT_LABEL",
   "POOL","RARITY","RAR_ORDER","REAL_IDS","PACK","uniqNames","linkLv","drawCard","payout","swapSquad","moveSquad","startSquad",
   "TITLES","titleOf","termFacts","followers","facLevel","endTerm","startNextTerm",

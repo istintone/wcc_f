@@ -22,7 +22,7 @@ function newMatch(homeDef,awayDef,seed,opts,meta){
   G.queue=[]; G.cur=null; G.hold=0; G.playing=false; G.rec=[]; endReplay();
   G.ins={}; G.kpMode=false; G.cutDone=false; G.ko=null; G.koHalf=false; G.koGoal=false; RV.koWait=false; G.calls={ cd:{}, rn:0, cut:false };
   viewKickoff();                                // 並び・ボール・カメラ・演出をキックオフのときに(→docs/29 §29.6)
-  BD.pendingIn.clear(); BD.kp=null;
+  BD.pendingIn.clear(); BD.kp=null; BD.goals.clear(); BD.sent=[];
   const M=G.M;
   $("hudH").textContent=M.home.short; $("hudA").textContent=M.away.short;
   $("hudHc").innerHTML=emblemSvg(M.home,22); $("hudAc").innerHTML=emblemSvg(M.away,22);
@@ -503,7 +503,7 @@ function startEvent(ev){
   if(ev.type==="foul"){
     sndWhistle(1);
     sayFoul(ev);
-    if(ev.card==="r"||ev.card==="yr"){ if(ev.side==="H")buildBoard(G.M); G.hold=P.cardHold; }
+    if(ev.card==="r"||ev.card==="yr"){ if(ev.side==="H"){ sentMark(ev.by); buildBoard(G.M); } G.hold=P.cardHold; }
     else G.hold=ev.card||ev.set!=="re"?P.foulHold:P.foulHold*0.5;
     syncBoard(G.M);
     return;
@@ -580,6 +580,7 @@ function endEvent(ev){
       '<b>GOAL!</b><i>'+nm(ev.by)+'</i><small>'+teamOf(G.M,ev.side).short+' ・ '+ev.min+(ev.at?"+":"'")+(nth?' ・ '+nth:'')+(ev.as?' ・ アシスト '+nm(ev.as):'')+'</small>';
     f.className="on gl"+(ev.side==="H"?" mine":""); G.flash=true;
     sndGoal(ev.side==="H");
+    if(ev.side==="H")goalMark(ev.by);   // 盤面の印(→docs/63 C2)
     G.hold=P.goalHold; G.koGoal=true;   // 次のキックオフの前は幕(→docs/29)
     if(G.speed===1&&G.rec.length)G.replay={ list:G.rec.slice(), i:0 };   // 倍速のときは流さない
     G.rec=[];
@@ -680,7 +681,8 @@ function frame(ts){
   if(G.playing&&!capOn())advance(dt*G.speed);
   // 監督室や場面に隠れている間は描かない(電池)。試合の画面が見えている間だけ
   const hidden=document.getElementById("club").classList.contains("on")||document.getElementById("scene").classList.contains("on");
-  if(!hidden)drawFrame(G,dt);
+  // 描画で1度つまずいても試合は止めない(→docs/63 A9): 選手の位置を捨てて、次のコマで並べ直す
+  if(!hidden)try{ drawFrame(G,dt); }catch(e){ RV.vis.clear(); RV.fx=[]; RV.trail=[]; if(!G.drawErr){ G.drawErr=true; console.error(e); } }
   // 攻め込むほど歓声が大きい(どちらのゴールに近いか)
   if(G.playing&&G.M&&G.M.ball)sndCrowdLevel(Math.max(0,(G.M.ball.h-0.62)/0.38));
   requestAnimationFrame(frame);

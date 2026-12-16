@@ -752,7 +752,7 @@ body.th-wl #club .pp-top .pp-dots>i.on{background:#fff}
 /* 見出しの網点の帯(文字の右に、右へ消えていく薄いグレーの網点)・下のメニューの選んでいるタブの網点(→docs/14 §14.216) */
 body.th-wl{--w-dotfade-gl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='10'%3E%3Cdefs%3E%3Cpattern id='p' width='5' height='5' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='2.5' cy='2.5' r='1.1' fill='%238a8781' fill-opacity='.5'/%3E%3C/pattern%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.8' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='400' height='10' fill='url%28%23g%29'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='400' height='10' fill='url%28%23p%29' mask='url%28%23m%29'/%3E%3C/svg%3E")}
 body.th-wl #club .tabbar button.on{background:radial-gradient(circle,rgba(255,255,255,.12) .9px,transparent 1.3px) 0 0/4px 4px,linear-gradient(180deg,rgba(208,16,47,.26),transparent 85%)}
-body.th-wl #club .card h3::after{content:"";flex:1 1 30px;align-self:center;min-width:30px;height:9px;margin-left:6px;
+body.th-wl #club .card h3::after,body.th-wl #club .sptile>h3::after{content:"";flex:1 1 30px;align-self:center;min-width:30px;height:9px;margin-left:6px;
   background:var(--w-dotfade-gl) left center/auto 100% no-repeat}
 
 /* 日程の勝ち負けの印・トロフィー棚・上の帯(→docs/14 §14.216)。勝ち = 赤の斜めの札・負け = 黒の線・分け = 灰(緑はやめた) */
@@ -2800,3 +2800,112 @@ body.th-wl #links .lk1{stroke:rgba(255,255,255,.32);stroke-width:1} body.th-wl #
 #club .cabm .cab-view:has(>.cab-foot) .cab-r.m-sc{overflow:visible}
 #club .cabm .m-sc .h-op::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 7px),linear-gradient(90deg,#15171c 35%,#4a4e59)}
 @media (max-height:740px){#club .cabm.cpaper .cab-view:has(>.cab-foot) .m-sc .pl-hero{flex-basis:60px} #club .cabm .m-sc .h-op .hart{top:-6px;width:98px}}
+#bench{scrollbar-width:none} #bench::-webkit-scrollbar{display:none}
+/* ==== ブラッシュアップ会議の第1弾(→docs/63) ==== */
+/* A1 斜めのボタンの枠: 影の線は斜めに切ると左右が消えるので、線の色の面に白い面を重ねる */
+body.th-wl #club :is(.tabs:not(.ints),.cfrow) .tab:not(.on){isolation:isolate;background:#cfcac1;box-shadow:none}
+body.th-wl #club :is(.tabs:not(.ints),.cfrow) .tab:not(.on)::before{content:"";position:absolute;inset:1px;z-index:-1;background:#fff;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+body.th-wl #club .cfrow{align-items:center} body.th-wl #club .cfrow .tabs{gap:4px} body.th-wl #club .cfrow .tab{height:40px;min-height:40px}
+body.th-wl #club .cfrow .tabs.t6{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(0,1.5fr)} body.th-wl #club .cfrow .sortb{width:88px;padding:0}
+/* A2 */
+body.th-wl #club .rv-in{align-items:stretch} body.th-wl #club .rv-in input{height:40px;box-sizing:border-box} body.th-wl #club .rv-in .btn{margin:0;height:40px}
+/* A3 */
+body.th-wl #club .sptile>h3{display:flex;align-items:center;gap:6px;margin-bottom:var(--s3)}
+body.th-wl #club .sptile>h3::before{content:"";align-self:stretch;width:4px;margin-right:2px;background:var(--w-red);transform:skewX(var(--skew,-12deg))}
+/* A4 HOME の間をそろえる */
+body.th-wl #club .tab-home>:is(.form-strip,.tile,.exp-tile,.sec){margin-top:0!important;margin-bottom:0!important}
+body.th-wl #club .form-strip{align-items:start} body.th-wl #club .form-strip small{line-height:12px}
+body.th-wl #club .form-strip>div>:is(span,b):not(.bat){display:flex;align-items:center;min-height:20px} body.th-wl #club .form-strip b{align-items:baseline!important} body.th-wl #club .form-strip .bat{margin-top:4px}
+/* A5 */
+body.th-wl #club .sec-ev>div{flex:1 1 0;min-width:0}
+/* A7 MVP の絵の頭が得点者の行にかからないように */
+#scene .res-mvp:has(.mvp-art){margin-top:16px}
+/* C2 盤面の印: 得点のボール・退場の空いた枠 */
+.cd .glm{position:absolute;left:calc(100% - 8px);top:-7px;z-index:3;display:flex;align-items:center;height:15px;border-radius:8px;background:#15171c;box-shadow:0 0 0 1.5px #fff,0 2px 4px rgba(0,0,0,.4);color:#fff}
+.cd .glm svg{width:15px;height:15px;fill:none;stroke:#15171c;stroke-width:1.8;stroke-linejoin:round;background:#fff;border-radius:50%} .cd .glm i{padding:0 5px 0 3px;font:italic 900 11px/15px var(--f-num)}
+#board.ht-on .cd .glm{display:none}
+.cd.booked .ycm{left:3px;top:17px;width:7px;height:10px;box-shadow:0 0 0 1px rgba(0,0,0,.35);transform:rotate(-8deg)}
+.cd-out{position:absolute;width:40px;height:52px;margin:-26px 0 0 -20px;box-sizing:border-box;border:1.5px dashed rgba(255,255,255,.55);border-radius:4px;background:rgba(0,0,0,.22);transform:scale(var(--k,1));pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.cd-out i{width:11px;height:15px;border-radius:1.5px;background:#e0122f;box-shadow:0 1px 3px rgba(0,0,0,.5);transform:rotate(8deg)} .cd-out u{max-width:38px;overflow:hidden;white-space:nowrap;text-decoration:none;font-size:8.5px;font-weight:800;color:rgba(255,255,255,.8)}
+/* ==== 第2弾 B案: 筐体の外の部品をそろえる(→docs/63 §63.9) ==== */
+body.th-wl #club .subtabs:not(.cab-menu){height:37px;border-top:3px solid var(--w-red);padding:0 6px;box-sizing:border-box}
+body.th-wl #club .subtabs:not(.cab-menu) button{height:34px}
+body.th-wl #club .subtabs:not(.cab-menu) button.on{background:var(--w-red);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+body.th-wl #club .subtabs:not(.cab-menu) button.on::after{display:none}
+/* 黒い縁のディスプレイ */
+#club .bz{position:relative;flex:none;margin:0 -8px;padding:6px;border-radius:12px;background:linear-gradient(180deg,#3a3d46,#15171c 12%,#0b0c10 88%,#2a2d35);box-shadow:0 0 0 1px #000,0 0 0 2px #4a4e59,0 6px 16px rgba(0,0,0,.28)}
+#club .bz::after{content:"";position:absolute;inset:6px;z-index:3;border-radius:7px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+body.th-wl #club .bz>.card.hero{margin:0!important;border-radius:7px;box-shadow:none;background:radial-gradient(ellipse at 20% 40%,#7c0f25,#22090f 60%,#0d0e12)}
+body.th-wl #club .bz>.card.hero .rec b{color:#ffe9a3;text-shadow:0 0 8px rgba(255,190,50,.55)}
+body.th-wl #club .bzh{overflow:hidden} body.th-wl #club .bzh>.nx-car{margin:0;overflow:hidden;padding:8px 0 4px;border-radius:7px 7px 0 0;background:radial-gradient(ellipse at 50% 40%,#5d0c1c,#1a0c12 66%,#0c0d11)}
+body.th-wl #club .bzh>.entry{margin:0!important;border-radius:7px 7px 0 0}
+body.th-wl #club .nx-acts .nx-btm{margin:0 12px}
+/* 下の段: 調子の帯と MATCH REPORT */
+body.th-wl #club .bzh .form-strip{margin:0;padding:8px 14px;background:#101117;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+body.th-wl #club .bzh .form-strip small{color:#8f94a0} body.th-wl #club .bzh .form-strip b{color:#ffe9a3;text-shadow:0 0 8px rgba(255,190,50,.5)}
+body.th-wl #club .bzh .form-strip .fm.l{background:#4a4e59} body.th-wl #club .bzh .form-strip .fm.d{background:#8f8a80}
+body.th-wl #club .bzh .form-strip .bat{filter:invert(1) hue-rotate(180deg) brightness(1.1)}
+body.th-wl #club .bzh .tile.mrep{width:100%;margin:0!important;border:0;border-radius:0 0 7px 7px;background:#0a0b0f;box-shadow:inset 0 1px 0 rgba(255,255,255,.1);color:#fff}
+body.th-wl #club .bzh .tile.mrep .nw-tag{background:var(--w-red)} body.th-wl #club .bzh .tile.mrep .nw-line{color:#fff} body.th-wl #club .bzh .tile.mrep>b{color:#ff5a70}
+/* CLUB のひと目の段 */
+#club .ck{position:relative;flex:none;display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2);overflow:hidden;color:var(--w-ink);text-align:left;cursor:pointer}
+#club .ck .lbx{font:italic 900 12px/1 var(--f-num);letter-spacing:.08em}
+#club .ck.st>:is(svg,img){display:block;width:100%;height:150px;margin:0;object-fit:cover}
+#club .ck.st .cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:baseline;gap:12px;padding:24px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff} #club .ck.st .cap>.lbx{margin-right:auto}
+#club .ck.st .cap span{font-size:12px;font-weight:700} #club .ck.st .cap span b{font:italic 900 17px/1 var(--f-num);margin:0 1px 0 5px}
+#club .ck2{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+#club .ck.sp{height:76px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;color:#fff;box-shadow:none} #club .ck.sp svg{height:32px;max-width:130px} #club .ck.sp .st5{font-size:11px;color:#ffe36a;letter-spacing:1px}
+#club .ck.sp.none{background:#e4dfd6;color:#8a857c}
+#club .ck.fc{height:76px;padding:9px 12px;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-content:center}
+#club .ck.fc span{display:flex;flex-direction:column;gap:3px;font-size:11px;line-height:14px;font-weight:800;color:#3a3d45} #club .ck.fc u{display:flex;gap:2px;text-decoration:none} #club .ck.fc u i{flex:1;height:5px;background:#dcd7ce;transform:skewX(-14deg)} #club .ck.fc u i.on{background:var(--w-red)}
+#club .ck.tr{padding:10px 12px 0} #club .ck.tr .rw{display:flex;align-items:flex-end;gap:8px;height:60px;padding:0 4px} #club .ck.tr .rw>svg{width:40px;height:52px;filter:drop-shadow(0 0 8px rgba(255,190,60,.6))} #club .ck.tr .rw>i{width:38px;display:flex;justify-content:center;color:#c9c3ba} #club .ck.tr .rw i svg{width:26px;height:34px}
+#club .ck.tr .sh{display:block;height:7px;margin:0 -12px;background:linear-gradient(#a8803a,#5b3f16)}
+/* ==== 第3弾 ロッカールーム(→docs/63 §63.10) ==== */
+/* 課題の数字 */
+.lk-num{position:relative;width:100%;max-width:360px;box-sizing:border-box;padding:6px;border-radius:11px;color:#fff;background:linear-gradient(180deg,#3a3d46,#15171c 12%,#0b0c10 88%,#2a2d35);box-shadow:0 0 0 1px #000,0 0 0 2px #4a4e59,0 6px 16px rgba(0,0,0,.4);animation:fadeIn .4s .45s both}
+.lk-num .ln-v{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 12px;padding:8px 14px 9px;border-radius:6px;text-align:center;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 40%,#5d0c1c,#1a0c12 66%,#0c0d11)}
+.lk-num small{display:block;font:italic 800 10px/1 var(--f-num);letter-spacing:.1em;color:#a5a9b3} .lk-num .ln-v b{display:block;margin-top:3px;font:italic 900 36px/1 var(--f-num)} .lk-num .ln-v b em{font-size:18px;margin-left:1px}
+.lk-num .op b{color:#ffe9a3;text-shadow:0 0 10px rgba(255,190,50,.6)} .lk-num .ln-v>i{font-style:normal;font-size:13px;font-weight:900}
+.lk-num u{grid-column:1/4;display:flex;height:5px;margin-top:8px;text-decoration:none;background:#ffcf5a;transform:skewX(-14deg)} .lk-num u s{background:#e0122f;box-shadow:2px 0 0 #0c0d11;animation:lkBar .7s .7s cubic-bezier(.2,.8,.3,1) backwards} @keyframes lkBar{from{width:50%}}
+.lk-num .ln-n{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 1px 8px} .lk-num .ln-n small{font-size:11px;color:#ff5a70}
+.lk-num .ln-n b{padding:4px 14px;font-size:12.5px;line-height:16px;font-weight:800;background:#d0102f;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)} .lk-num .ln-n em{margin-left:5px;font:italic 900 12px/1 var(--f-num)}
+/* タグを貼る・はがれる */
+.lk-h{position:relative;width:100%;max-width:360px;margin:2px 0 -4px;font:italic 900 13px/1 var(--f-num);letter-spacing:.1em;color:#ffe9a8}
+.lk-tags{position:relative;width:100%;max-width:360px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:start}
+.lk-tags .lt{position:relative;height:calc(106px + var(--x)*12px)} .lk-tags .lt-c{position:absolute;left:0;right:0;top:0;height:86px;overflow:hidden;border-radius:5px;background:linear-gradient(160deg,#39404f,#12141a);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.lk-tags .lt-c img{position:absolute;left:50%;top:10px;height:90px;max-width:none;transform:translateX(-50%);image-rendering:pixelated} .lk-tags .lt-c svg{position:absolute;inset:14px 0 0;margin:0 auto;width:44px;height:44px}
+.lk-tags .lt-c i{position:absolute;left:0;right:0;top:0;padding:2px 0;font-style:normal;font-size:9.5px;line-height:12px;font-weight:800;text-align:center;color:#fff;background:rgba(0,0,0,.6);white-space:nowrap;overflow:hidden}
+.lk-tags .gone .lt-c{filter:saturate(.35) brightness(.75)}
+.lk-tags .lt-t{position:absolute;left:-3px;right:-3px;bottom:8px;display:flex;flex-direction:column}
+.lk-tags .lt-t b{position:relative;display:flex;align-items:center;justify-content:center;height:21px;margin-top:-1px;text-align:center;line-height:1.1;font-weight:900;white-space:nowrap;color:#fff;background:#d0102f;box-shadow:0 2px 5px rgba(0,0,0,.5);--r:-4deg;transform:rotate(var(--r));animation:ltOn .3s var(--d) cubic-bezier(.3,1.5,.5,1) backwards}
+.lk-tags .lt-t b.r1{--r:3deg} .lk-tags .lt-t b.r2{--r:-2deg} .lk-tags .lt-t b.ln{white-space:normal;padding:0 3px} .lk-tags .lt-t b.bad{background:#2f4b8f}
+.lk-tags .lt-t b.off{color:#4a463f;background:#b9b4ab;transform-origin:0 0;transform:rotate(13deg) translate(4px,5px);border-top-left-radius:10px;animation:ltOff .5s var(--d) ease-in backwards}
+.lk-tags .lt>em{position:absolute;right:-4px;top:-5px;z-index:2;padding:0 5px;font:italic 900 11px/16px var(--f-num);color:#15171c;background:#ffe36a;border-radius:8px}
+@keyframes ltOn{from{opacity:0;transform:scale(1.9) rotate(8deg)}}
+@keyframes ltOff{from{color:#fff;background:#d0102f;transform:rotate(-4deg);border-top-left-radius:0}35%{color:#4a463f;background:#b9b4ab;transform:rotate(-2deg)}}
+.lk-mo{position:relative;display:flex;gap:16px;justify-content:center;font-size:11px;font-weight:700;color:#d9dce4;text-shadow:0 1px 2px #000;animation:fadeIn .4s 1s both} .lk-mo b{margin-left:4px;font:italic 900 14px/1 var(--f-num);color:#ffe9a3}
+@media (prefers-reduced-motion:reduce){.lk-tags .lt-t b,.lk-num u s{animation:none!important}}
+/* ==== 共通ヘッダー: どの画面も同じ帯。左は黒い斜めの板にクラブ、右は白地に数字(→docs/63 §63.11) ==== */
+body[class].th-wl #club .cl-main>.chd,body[class].th-wl #club .cabm .cab-disp>.chd{--pt:env(safe-area-inset-top,0px);height:calc(60px + var(--pt))!important;margin:0 -12px!important;padding:var(--pt) 12px 0!important;box-sizing:border-box;flex:none!important;display:flex;align-items:center!important;gap:6px!important;overflow:hidden;border-bottom:3px solid var(--w-red)!important;box-shadow:none!important}
+body[class].th-wl #club .cabm .cab-disp>.chd{margin:0!important}
+body.th-wl #club .chd::after{content:"";position:absolute;z-index:0;left:-20px;top:0;bottom:0;width:214px;transform:skewX(-14deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px),linear-gradient(180deg,#2b2e37,#15171c 55%,#0c0d11);border-right:4px solid var(--w-red)}
+body.th-wl #club .chd>.emb-svg{position:relative;z-index:1;flex:0 0 32px;width:32px;height:32px}
+body.th-wl #club .chd>div:nth-child(2){position:relative;z-index:1;flex:0 0 136px;margin-right:12px}
+body.th-wl #club .chd>div:nth-child(2)>b{display:block;font-size:14px;line-height:19px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} body.th-wl #club .chd>div:nth-child(2)>b.n2{font-size:12px} body.th-wl #club .chd>div:nth-child(2)>b.n3{font-size:10.5px;letter-spacing:-.02em}
+body[class].th-wl #club .chd small.chd-mgr{display:flex!important;align-items:center;gap:0;height:17px;font-size:11px;line-height:17px;overflow:hidden!important} body.th-wl #club .chd .chd-mgr>span{flex:0 1 auto;min-width:0;color:#b9bdc7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body[class].th-wl #club .chd small.chd-mgr .tg.mgr.mgr.mgr{flex:0 0 auto;height:16px!important;min-height:0!important;margin:0 0 0 4px!important;padding:0 7px 0 13px!important;font-size:10px!important;line-height:16px!important} body[class].th-wl #club .chd small.chd-mgr .tg.mgr.mgr.mgr b{font-size:10px!important;line-height:16px!important}
+body.th-wl #club .chd .num{flex:1 1 auto;white-space:nowrap} body.th-wl #club .chd .num small{font-size:9.5px;letter-spacing:.08em;overflow:visible} body.th-wl #club .chd .num b{font-size:18px}
+/* 下のタブは帯とつなげる(赤い線は帯の1本だけ) */
+body.th-wl #club .cl-main>.chd+.subtabs{margin-top:calc(var(--s3)*-1)!important;height:34px!important;border-top:0!important}
+body[class].th-wl #club .cabm.tab-squad .cab-menu{border-top:0!important}
+/* 数字は見出しと同じ左ぞろえ。桁が多いとき(.tight)と幅の狭い画面では字と板を詰める */
+body.th-wl #club .chd .num,body.th-wl #club .chd .num b{text-align:left}
+body.th-wl #club .chd.tight .num b{font-size:16px} body.th-wl #club .chd.tight .num b i{font-size:10px} body.th-wl #club .chd.tight .num small{letter-spacing:.02em}
+@media (max-width:379px){
+ body.th-wl #club .chd::after{width:192px}
+ body.th-wl #club .chd>.emb-svg{flex-basis:28px;width:28px;height:28px}
+ body.th-wl #club .chd>div:nth-child(2){flex-basis:118px;margin-right:12px}
+ body.th-wl #club .chd>div:nth-child(2)>b{font-size:12.5px} body.th-wl #club .chd>div:nth-child(2)>b.n2{font-size:11px} body.th-wl #club .chd>div:nth-child(2)>b.n3{font-size:9.5px}
+ body.th-wl #club .chd .num b{font-size:16px} body.th-wl #club .chd .num b i{font-size:10px} body.th-wl #club .chd .num small{font-size:9px;letter-spacing:0}
+ body.th-wl #club .chd.tight .num b{font-size:14.5px} body.th-wl #club .chd.tight .num b i{font-size:9px}
+}

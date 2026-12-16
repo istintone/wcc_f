@@ -6,7 +6,7 @@
    動かしているカードは指の少し上に出す(指で隠れないように)。
    ========================================================================= */
 
-const BD={ cards:null, bench:null, board:null, map:new Map(), drag:null, pendingIn:new Set(), kp:null };
+const BD={ cards:null, bench:null, board:null, map:new Map(), drag:null, pendingIn:new Set(), kp:null, goals:new Map(), sent:[] };
 const TAP_PX=7;                              // これ未満の動きはタップとみなす
 const LONG_MS=420;                           // これだけ動かさずに押していたら長押し
 const LIFT_PX=34;                            // ドラッグ中、カードを指より上に出す量(動いた量に合わせて徐々に)
@@ -65,12 +65,25 @@ function fitBoard(){
   const k=clamp(Math.min(dh/P.cardRef,w/(P.cardRef*P.boardAspect)),P.cardMin,P.cardMax);
   deck.style.setProperty("--k",k.toFixed(3));
 }
+/** 盤面に残す印(→docs/63 C2)。得点は見せ終わったぶんだけ数える(試合の計算は先に進んでいるため) */
+function goalMark(id){ BD.goals.set(id,(BD.goals.get(id)||0)+1); }
+function sentMark(id){ const el=BD.map.get(id); if(el)BD.sent.push({ id, l:el.style.left, t:el.style.top }); }
+function goalPin(el,id){
+  const n=BD.goals.get(id)||0; let g=el.querySelector(".glm");
+  if(!n){ if(g)g.remove(); return; }
+  if(!g){ g=document.createElement("b"); g.className="glm"; el.appendChild(g); }
+  if(g.dataset.n!==String(n)){ g.dataset.n=n; g.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO.ball+'</svg>'+(n>1?'<i>'+n+'</i>':''); }
+}
 function buildBoard(M){
   BD.cards.textContent=""; BD.bench.textContent=""; BD.map.clear(); BD.drag=null;
   for(const p of M.home.players){
     const el=mkCard(p.c);
     bindFieldDrag(el,p.id,p.gk);
     BD.cards.appendChild(el); BD.map.set(p.id,el);
+  }
+  for(const o of BD.sent){   // 退場した選手のいた場所に、空いた枠と赤い札
+    const e=document.createElement("div"); e.className="cd-out"; e.style.left=o.l; e.style.top=o.t;
+    e.innerHTML='<i></i><u>'+nameOf(CARDS[o.id])+'</u>'; BD.cards.prepend(e);
   }
   const lbl=document.createElement("span"); lbl.className="lbl"; lbl.textContent="SUB";
   BD.bench.appendChild(lbl);
@@ -84,7 +97,7 @@ function buildBoard(M){
   // 交代でピッチを出た選手は、SUB の列にグレーで残す(もう出られない。→docs/14 §14.95)。試合の記録の交代から読む
   for(const ev of M.events)if(ev.type==="sub"&&ev.side==="H"&&CARDS[ev.out]){
     const el=mkCard(CARDS[ev.out]); const s=el.querySelector(".stm"); if(s)s.remove();
-    el.classList.add("off"); el.title="交代で退いた"; BD.bench.appendChild(el);
+    el.classList.add("off"); el.title="交代で退いた"; goalPin(el,ev.out); BD.bench.appendChild(el);
   }
   syncBoard(M);
   fitBoard();
@@ -130,6 +143,7 @@ function syncBoard(M){
     for(const k of ["pk","fk","ck"])el.classList.toggle("is"+k,!!M.home.roles&&p.id===M.home.roles[k]);
     el.classList.toggle("booked",p.yc>0);
     el.classList.toggle("inj",!!p.inj);
+    goalPin(el,p.id);
   }
   drawLinks(M);
 }

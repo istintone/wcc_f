@@ -1858,6 +1858,48 @@ function noteSeen(S){
 
 /* ---- 選手の声(→docs/14 §14.79) ---- */
 /** 疲れている先発の数(電池が1つ以上減っている) */
+/**
+ * 試合の課題を数字で(→docs/63 D1)。重い順に [{ p:練習の軸, lb:数字の名前, a:自分, b:相手, u:単位, say:ロッカーでのひと言 }]。
+ * 準備のおすすめ(briefOf)・ロッカールーム・MATCH REPORT で同じ判定を使う。r … S.mrep
+ */
+function matchIssues(r){
+  if(!r)return [];
+  const out=[], rate=i=>r.sh[i]?Math.round(r.on[i]/r.sh[i]*100):0;
+  if(r.sh[0]>=8&&r.on[0]<=r.sh[0]*0.35)out.push({ p:"off", lb:"枠内率", a:rate(0), b:rate(1), u:"%", say:"シュート"+r.sh[0]+"本のうち、枠に飛んだのは"+r.on[0]+"本でした。" });
+  if(r.sh[1]>=r.sh[0]+4)out.push({ p:"def", lb:"シュート", a:r.sh[0], b:r.sh[1], u:"", say:"シュートを"+r.sh[1]+"本打たれました。" });
+  if(r.poss<=42)out.push({ p:"tec", lb:"支配率", a:r.poss, b:100-r.poss, u:"%", say:"ボールを持てたのは"+r.poss+"%でした。" });
+  return out;
+}
+/** 負けたあとにロッカーで言う課題と、次の準備のおすすめ。疲れた先発が多いときは休養(準備のおすすめと同じ順)。課題が無ければ null */
+function lockerIssue(S){
+  const r=S.mrep; if(!r||r.no!==S.played||S.termOver)return null;
+  const lost=r.hg<r.ag||(r.hg===r.ag&&!!r.pso&&r.pso[0]<r.pso[1]); if(!lost)return null;
+  const L=matchIssues(r); if(!L.length)return null;
+  if(tiredStarters(S)>=4)return Object.assign({}, L[0], { rest:true, next:"休養", ask:"疲れもたまっています。次は休養も考えませんか？" });
+  // 次の練習の候補をのぞくだけ(ここで決めてしまうと、あとから入る出来事の訓練が差し込めない)
+  const keep=S.g.opts, opts=trainOptions(S); S.g.opts=keep;
+  const i=L.find(x=>opts.some(o=>o.sp<0&&!o.ev&&o.param===x.p)); if(!i)return null;
+  return Object.assign({}, i, { next:TRAIN_NAME[i.p], ask:"次は"+TRAIN_NAME[i.p]+"で備えませんか？" });
+}
+/**
+ * 試合のあとの知らせの行から、タグの増減だけを選手ごとにまとめる(→docs/63 D2)。
+ * 返り値 { who:[{ id:選手(チームは null), tags:[{ name, off, bad }] }], rest:ほかの行 }
+ */
+function tagMoves(S,lines){
+  const ids=[...new Set(S.sq.concat(Object.keys(S.g.pl)))], byName=n=>ids.find(id=>CARDS[id]&&nameOf(CARDS[id])===n);
+  const bad=n=>Object.keys(TAGS).some(k=>TAGS[k].name===n&&TAGS[k].pol<0), who=[], rest=[];
+  const put=(id,name,off)=>{ let w=who.find(x=>x.id===id); if(!w)who.push(w={ id, tags:[] }); w.tags.push({ name, off, bad:bad(name) }); };
+  for(const x of lines){
+    let m, id;
+    if((m=/^🏷 チームに「(.+?)」$/.exec(x)))put(null,m[1],false);
+    else if((m=/^🏷 「(.+?)」が消えた$/.exec(x)))put(null,m[1],true);
+    else if((m=/^🏷 「(.+?)」が「(.+?)」に$/.exec(x))){ put(null,m[1],true); put(null,m[2],false); }
+    else if((m=/^🏷 (.+?) に「(.+?)」$/.exec(x))&&(id=byName(m[1])))put(id,m[2],false);
+    else if((m=/^🏷 (.+?) の「(.+?)」が消えた$/.exec(x))&&(id=byName(m[1])))put(id,m[2],true);
+    else rest.push(x);
+  }
+  return { who, rest };
+}
 const tiredStarters=S=>S.sq.slice(0,11).filter(id=>S.g.pl[id]&&S.g.pl[id].fat>=TUNING.grow.int.tiredSign).length;
 /** 電池の残り(3 = 満タン 〜 0 = 空)。疲れが深いほど減る(→docs/14 §14.81) */
 const batteryOf=g=>!g?3:g.fat>=0.14?0:g.fat>=0.08?1:g.fat>=TUNING.grow.int.tiredSign?2:3;
