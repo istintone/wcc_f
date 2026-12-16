@@ -12,18 +12,18 @@ const TUT_CLUB=[
     ["#club .card.offers","監督に、3つのクラブからオファーが届いています。地域も規模も違います。1つ選んで契約しましょう。"] ] },
   { id:"contract", setup:true, when:()=>!!document.querySelector("#club .card.contract"), steps:[
     ["#club .card.contract","クラブの名前・略称・色・エンブレムを決めて、契約です。"] ] },
-  { id:"home", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .tile.next"), steps:[
+  { id:"home", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .dk-t"), steps:[
     ["#club .chd","監督、ここがクラブの情報です。OVR はチームの強さ、資金は施設やスタジアムの改修に使えます。"],
-    ["#club .tile.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"],
-    ["#club .tile.next.now","次の試合です。「準備をはじめる」から TRAINING → COACHING → SCOUT → TACTICS と進めて、試合に入ります。"],
+    ["#club .dk-t.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"],
+    ["#club .dk-t.now","次の試合です。「準備をはじめる」から TRAINING → COACHING → SCOUT → TACTICS と進めて、試合に入ります。"],
     ["#club .tabbar","下のメニューで、選手の並び・カード・日程・クラブ・監督の画面を行き来できます。"],
     ["#club .tut-tile","まずは練習試合で、試合中の操作を覚えましょう。結果は記録に残りません。"] ] },
   { id:"sponsor", setup:true, when:()=>CL.tab==="home"&&!CL.flow&&!!document.querySelector("#club .sppick"), steps:[
     ["#club .sppick","スポンサーを1社選びます。試合のたびに収入が入り、ミッションを達成すると報酬の効果が始まります。"] ] },
-  { id:"entry", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .tile.entry"), steps:[
-    ["#club .tile.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"] ] },
-  { id:"tag", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .tt-row"), steps:[
-    ["#club .tt-row","TEAM の札は、いまのチームの状態です。試合を重ねると付いたり消えたりします。"] ] },
+  { id:"entry", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .dk-t.entry"), steps:[
+    ["#club .dk-t.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"] ] },
+  { id:"tag", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .dk-tags"), steps:[
+    ["#club .dk-tags","チケットに貼ってある札は、いまのチームの状態です。試合を重ねると付いたり消えたりします。"] ] },
   { id:"mission", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .et-mis"), steps:[
     ["#club .et-mis","オーナーからの指令です。達成すると年俸が上がり、失敗すると下がります。"] ] },
   { id:"train", when:()=>CL.flow==="prep"&&CL.S.g.step==="train", steps:[
@@ -51,7 +51,7 @@ const TUT_CLUB=[
   { id:"mgr", when:()=>CL.tab==="mgr"&&!CL.flow&&!!document.querySelector("#club .mgr-card"), steps:[
     ["#club .mgr-card","MANAGER です。監督の記録と歴代の任期、秘書や設定もここにあります。"] ] },
   { id:"club", when:()=>CL.tab==="club"&&!CL.flow, steps:[
-    ["#club .subtabs","CLUB です。クラブの成績・施設・スポンサー・トロフィーを、上で切り替えて見られます。"] ] } ];
+    ["#club .dk-card","CLUB です。クラブの成績がここにまとまっています。スタジアム・施設・スポンサー・トロフィーは、押すとくわしく見られます。"] ] } ];
 /** 練習試合の案内(→docs/36 §36.3)。try … その操作をすると次へ */
 const TUT_MATCH=[
   ["#cards","練習試合です。盤面のカードを指で引っ張ると、その位置で戦います。1人動かしてみましょう。","move"],
@@ -71,10 +71,10 @@ function tutCheck(){
   if(document.querySelector("#club .kmodal")||(typeof SC!=="undefined"&&SC.el&&/\bon\b/.test(SC.el.className))||CL.chat)return;
   const sc=TUT_CLUB.find(x=>!T.seen[x.id]&&(ready||x.setup)&&x.when());
   if(!sc)return;
-  setTimeout(()=>{ if(TUT.on||T.seen[sc.id]||!sc.when())return;
+  setTimeout(()=>{ if(TUT.on||T.seen[sc.id]||!sc.when()||(typeof SC!=="undefined"&&SC.el&&/\bon\b/.test(SC.el.className)))return;   // 待つ間にタイトルなどの場面が出ていたら、次の機会に
     T.seen[sc.id]=1;
     const st=sc.steps.filter(s=>!s[0]||document.querySelector(s[0]));
-    if(st.some(s=>s[0]==="#club .tile.entry"))T.seen.entry=1;   // HOME の案内でエントリーを話したら、あとで同じことを言わない
+    if(st.some(s=>s[0]==="#club .dk-t.entry"))T.seen.entry=1;   // HOME の案内でエントリーを話したら、あとで同じことを言わない
     persist(S);
     tutRun(st.map(s=>({ sel:s[0], text:s[1] })),sc.id,null); },450);   // 画面の入りの動きが済んでから
 }
@@ -139,7 +139,7 @@ function tutMatchStart(){
 function tutMatchEnd(){
   const S=CL.S; tutState(S).match=true; persist(S);
   showClub();
-  setTimeout(()=>{ if(!TUT.on)tutRun([{ sel:"#club .tile.next.now", text:"お疲れさまでした。本番は「準備をはじめる」から。結果は記録に残ります。" }].filter(s=>document.querySelector(s.sel)),"matchEnd",null); },500);   // 締めの一言(→docs/36 §36.5)
+  setTimeout(()=>{ if(!TUT.on)tutRun([{ sel:"#club .dk-t.now", text:"お疲れさまでした。本番は「準備をはじめる」から。結果は記録に残ります。" }].filter(s=>document.querySelector(s.sel)),"matchEnd",null); },500);   // 締めの一言(→docs/36 §36.5)
 }
 /** 練習試合のハーフタイム(→docs/36 §36.5)。案内の間は残り時間を止める */
 function tutHalftime(n){

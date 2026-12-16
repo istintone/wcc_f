@@ -1,0 +1,163 @@
+/* =========================================================================
+   監督の机(→docs/65 §65.8)。js/desk.js の部品だけ。紙の色・黒い帯・赤と金の斜線はここで決める
+   ========================================================================= */
+#club{--dk-pa:#fffefb;--dk-sk:-14.7deg;
+  --dk-dw:radial-gradient(rgba(255,255,255,.3) .9px,transparent 1.1px) 0 0/5px 5px;
+  --dk-gl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6'%3E%3Cpath d='M0 3Q2 0 4 3T8 3' fill='none' stroke='%23c9971f' stroke-width='.5' opacity='.3'/%3E%3C/svg%3E")}
+#club .dk-p{position:absolute;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;font-style:normal!important;margin:0;padding:0;border:0;border-radius:0;background:var(--dk-pa);color:var(--w-ink);font:inherit;text-align:left;box-sizing:border-box;cursor:pointer;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 0 0 .5px rgba(60,40,20,.25),0 2px 3px rgba(50,35,20,.2),0 9px 18px rgba(50,35,20,.2)}
+#club button.dk-p:active{filter:brightness(.95)}
+#club .dk-h{position:relative;flex:none;display:block;height:24px;overflow:hidden;color:#fff}
+#club .dk-h::before,#club .dk-h::after{content:"";position:absolute;top:0;bottom:0;transform:skewX(-20deg)}
+#club .dk-h::before{left:0;width:calc(100% - 58px);background:linear-gradient(90deg,var(--w-black) 60%,var(--w-black));transform-origin:0 0;border-left:12px solid var(--w-black);box-sizing:border-box}
+#club .dk-h::after{left:calc(100% - 54px);width:7px;background:var(--w-red);transform-origin:0 0}
+#club .dk-h span{position:relative;z-index:1;padding-left:11px;font:italic 900 15px/24px var(--f-num);letter-spacing:.06em}
+
+/* ---- 机と後ろの紙 ---- */
+#club .dk-desk{--pv:122px;position:relative;flex:none;margin:0 -12px;padding-top:var(--pv);overflow:hidden;overflow:clip;overflow-clip-margin:30px}
+#club .cl-main.tab-home{overflow-x:hidden}
+#club .dk-desk.no-n{--pv:112px} #club .dk-desk.has-o{--pv:128px} #club .dk-desk.has-r{--pv:126px} #club .dk-desk.has-r.has-o{--pv:142px} #club .dk-desk.roomy.roomy.roomy{--pv:clamp(196px,calc(100dvh - 570px),290px)} #club .dk-desk.bare{--pv:4px}
+#club .dk-desk>.dk-p{height:calc(var(--pv) + 60px)}
+#club .dk-blank{left:32%;width:60%;top:0;transform:rotate(-4.5deg);cursor:default}
+#club .bare .dk-blank{display:none}
+#club .dk-news{left:8px;top:2px;width:calc(50% + 40px);transform:rotate(-2.4deg);background:#f7d3c6;overflow:hidden}
+#club .dk-news .mast{position:absolute;left:9px;right:9px;top:4px;border-bottom:2px solid #1d1012;font:italic 900 27px/29px var(--f-num);letter-spacing:-.01em;color:#b30d27;white-space:nowrap}
+#club .dk-news .hl{position:absolute;left:9px;top:39px;width:45%;max-height:54px;overflow:hidden;font-size:13.5px;line-height:18px;font-weight:900;letter-spacing:-.02em;color:#1d1012;text-shadow:0 0 3px #f7d3c6,0 0 3px #f7d3c6}
+#club .dk-news .sc{position:absolute;left:9px;top:95px;padding:0 8px;background:#1d1012;color:#f7d3c6;font:italic 900 15px/18px var(--f-num)}
+#club .dk-news .ph{position:absolute;left:37%;right:-30px;top:35px;bottom:0;transform:skewX(var(--dk-sk));transform-origin:0 0;overflow:hidden;background:radial-gradient(rgba(181,82,60,.5) 1.2px,transparent 1.4px) 0 0/5px 5px,#eaa591}
+#club .dk-news .ph :is(img,svg){position:absolute;left:-4px;top:-2px;width:104px;height:auto;transform:skewX(14.7deg);transform-origin:0 0;image-rendering:pixelated;filter:grayscale(1) contrast(1.25) sepia(.3) drop-shadow(1.5px 1.5px 0 #fbe6dd) drop-shadow(-1.5px -1px 0 #fbe6dd)}
+#club .dk-news .ph :is(.stad-img,.stad-svg){left:-30px;width:210px;filter:grayscale(1) contrast(1.1) sepia(.4)}
+#club .dk-news.unread::after{content:"";position:absolute;right:calc(50% - 40px);top:11px;width:9px;height:9px;border-radius:50%;background:var(--w-red);box-shadow:0 0 0 2px #f7d3c6}
+#club .dk-rep,#club .dk-mis{right:5px;width:calc(50% - 8px)}
+#club .dk-rep{top:0;transform:rotate(1.2deg);width:calc(50% - 16px);right:10px}
+#club .dk-rep .rs{position:absolute;right:9px;top:0;font:italic 900 16px/24px var(--f-num)}
+#club .dk-rep .dk-h::before{width:calc(100% - 66px)} #club .dk-rep .dk-h::after{left:calc(100% - 62px)} #club .dk-rep .dk-h span{font-size:14px;letter-spacing:.03em}
+#club .dk-mis{top:8px;transform:rotate(2deg)} #club .has-r>.dk-mis{top:30px}
+#club .dk-mis>:not(.dk-h){margin-left:11px;margin-right:11px}
+#club .dk-mis .gl{display:block;margin-top:7px;font-size:14px;line-height:19px;font-weight:900;white-space:nowrap;letter-spacing:-.02em}
+#club .dk-mis .br{display:block;height:6px;margin-top:4px;background:#e4dfd6} #club .dk-mis .br u{display:block;height:100%;background:var(--w-red)} #club .dk-mis.done .br u{background:#1c8a50}
+#club .dk-mis .nm{display:block;margin-top:4px;font-size:11px;line-height:16px;font-weight:700;color:#5d5a55;white-space:nowrap} #club .dk-mis .nm b{font:italic 900 16px/16px var(--f-num);color:var(--w-ink)}
+#club .dk-mis .et-mis{display:block;margin-top:1px;font-size:11px;line-height:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .dk-mis .et-mis i{margin-right:5px;padding:0 4px;background:var(--w-red);color:#fff;font:italic 800 10.5px/14px var(--f-num)}
+#club .dk-mis .rw{display:none} #club .roomy .dk-mis .rw{display:block;margin-top:7px;font-size:11px;line-height:16px;font-weight:800;color:#9a7412}
+#club .roomy .dk-mis .gl{font-size:16px;line-height:22px;margin-top:14px} #club .roomy .dk-mis .et-mis{white-space:normal;margin-top:6px} #club .roomy .dk-mis .br{margin-top:8px}
+#club .roomy .dk-news .hl{font-size:17px;line-height:23px;max-height:92px} #club .roomy .dk-news .sc{top:140px;font-size:19px;line-height:23px} #club .roomy .dk-news .ph :is(img,svg):not(.stad-img,.stad-svg){width:176px;left:-22px;top:14px}
+#club .no-n>.dk-mis{width:calc(100% - 60px);right:26px}
+
+/* ---- チケット ---- */
+#club .nx-row{position:relative;z-index:1;isolation:isolate;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 14px 22px;margin-bottom:-16px}
+#club .nx-row::-webkit-scrollbar{display:none}
+#club .dk-t{position:relative;flex:0 0 var(--pw,362px);margin:0 3px;scroll-snap-align:center;filter:drop-shadow(0 1px 1px rgba(40,25,15,.35)) drop-shadow(0 7px 8px rgba(40,25,15,.26));color:var(--w-ink)}
+#club .dk-t:first-child{margin-left:0} #club .dk-t:last-child{margin-right:0}
+#club .dk-in{--ny:197px;position:relative;height:244px;border-radius:3px;overflow:hidden;background:var(--dk-pa);
+  -webkit-mask:radial-gradient(circle at 0 var(--ny),transparent 7px,#000 7.6px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% var(--ny),transparent 7px,#000 7.6px) 100% 0/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 var(--ny),transparent 7px,#000 7.6px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% var(--ny),transparent 7px,#000 7.6px) 100% 0/51% 100% no-repeat}
+#club .dk-in::after{content:"";position:absolute;inset:0;pointer-events:none;background:#2a2018;opacity:var(--dim,0)}
+#club .dk-hd{position:relative;display:flex;height:34px;background:var(--w-black);color:#fff;overflow:hidden}
+#club .dk-hd .l{position:relative;flex:0 0 68%;display:flex;align-items:center;gap:6px;padding:0 14px 0 12px;box-sizing:border-box;min-width:0}
+#club .dk-hd .l::before{content:"";position:absolute;z-index:0;left:-20px;right:0;top:0;bottom:0;transform:skewX(var(--dk-sk));background:var(--dk-dw),linear-gradient(100deg,var(--w-red3),var(--w-red) 50%,var(--w-red2));border-right:4px solid #fff;box-sizing:border-box}
+#club .dk-hd .l>*{position:relative;flex:none} #club .dk-hd .l b{flex:0 1 auto;min-width:0;font:italic 900 19px/1 var(--f-num);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:3px}
+#club .dk-hd .l.s b{font-size:15px;letter-spacing:.01em}
+#club .dk-hd .r{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;padding-right:12px}
+#club .dk-hd .r b{font:italic 900 16px/15px var(--f-num);letter-spacing:.05em} #club .dk-hd .r small{font:italic 700 11px/11px var(--f-num);letter-spacing:.02em;color:var(--w-gold2);white-space:nowrap}
+#club .dk-mu{position:relative;height:114px;overflow:hidden;background:radial-gradient(rgba(138,135,129,.28) .8px,transparent 1px) 0 0/5px 5px}
+#club .dk-mu .ca,#club .dk-mu .cb{position:absolute;top:0;bottom:0;transform:skewX(var(--dk-sk))}
+#club .dk-mu .ca{left:-30px;width:calc(37.5% + 30px);background:var(--dk-dw),linear-gradient(90deg,var(--cm),color-mix(in srgb,var(--cm) 74%,#fff));box-shadow:5px 0 0 #fff,9px 0 0 var(--w-gold)}
+#club .dk-mu .cb{right:-30px;width:calc(37.5% + 30px);background:var(--dk-dw),linear-gradient(270deg,var(--co),color-mix(in srgb,var(--co) 74%,#fff));box-shadow:-5px 0 0 #fff,-9px 0 0 var(--w-gold)}
+#club .dk-mu>img{position:absolute;top:1px;width:118px;height:auto;image-rendering:pixelated;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.2))}
+#club .dk-mu .dk-a{left:2px} #club .dk-mu .dk-b{right:2px;transform:scaleX(-1)}
+#club .dk-mu .tm{position:absolute;bottom:2px;display:flex;align-items:center;gap:4px} #club .dk-mu .tm.a{left:6px} #club .dk-mu .tm.b{right:6px}
+#club .dk-mu .tm b{font:italic 900 27px/30px var(--f-num);color:#fff;-webkit-text-stroke:4px var(--w-black);paint-order:stroke fill}
+#club .dk-mu .qq{position:absolute;right:11%;top:26px;font:italic 900 62px/62px var(--f-num);color:#fff;opacity:.75}
+#club .dk-mu .mid{position:absolute;left:50%;top:0;height:100%;width:110px;margin-left:-55px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+#club .dk-mu .mid .vs,#club .dk-mu .mid .sc{font:italic 900 52px/48px var(--f-num);letter-spacing:-.04em;color:var(--w-red);-webkit-text-stroke:5px var(--dk-pa);paint-order:stroke fill;text-shadow:3px 3px 0 var(--w-black);white-space:nowrap}
+#club .dk-mu .mid .sc{font-size:42px;line-height:42px;color:var(--w-ink);text-shadow:none} #club .dk-mu .mid .sc i{margin:0 3px;font-style:normal}
+#club .dk-mu .mid small{padding:0 6px;background:var(--w-black);color:#fff;font:italic 800 12px/17px var(--f-num);white-space:nowrap}
+/* チームのタグ: 自分の面の上に1列(選手の頭の上) */
+#club .dk-tags{position:absolute;z-index:3;right:calc(62.5% - 30px);top:4px;display:flex;gap:4px;filter:drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff) drop-shadow(0 1px #fff) drop-shadow(0 -1px #fff) drop-shadow(0 2px 2px rgba(20,15,10,.4))}
+body.th-wl #club .dk-tags .tg{min-height:20px;padding:0 7px 0 15px!important;flex:none;transform:rotate(-1.5deg)} body.th-wl #club .dk-tags .tg:nth-child(2){transform:rotate(1.2deg)}
+body.th-wl #club .dk-tags .tg::after{left:7px} body.th-wl #club .dk-tags .tg b{font-size:11px;letter-spacing:0} #club .dk-tags .tg i{display:none}
+#club .dk-if{display:flex;flex-direction:column;justify-content:center;height:49px;padding:0 10px;background:var(--dk-gl);text-align:center}
+#club .dk-if p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .dk-if .o{font-size:14px;line-height:20px;font-weight:800} #club .dk-if .o .st{font-style:normal;color:var(--w-gold)}
+#club .dk-if .m{font-size:11.5px;line-height:16px;font-weight:700;color:#5d5a55} #club .dk-if .m.fl{white-space:normal;font-family:var(--f-num);font-size:12.5px;letter-spacing:.03em}
+#club .dk-if .gs{display:grid;grid-template-columns:1fr 1fr;gap:20px} #club .dk-if .nx-gl{list-style:none;margin:0;padding:0} #club .dk-if .nx-gl li{font-size:11px;line-height:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .dk-if .nx-gl i{font:italic 800 12px/14px var(--f-num);color:var(--w-mute)}
+#club .dk-st{position:relative;display:flex;align-items:center;gap:18px;height:47px;padding:0 13px;background:#f4f0e7;border-top:1.5px dotted #a39c8f;box-sizing:border-box}
+#club .dk-st .bc{flex:none;width:46px;height:28px;margin-left:auto;background:linear-gradient(90deg,#15161b 2px,transparent 2px 4px,#15161b 4px 7px,transparent 7px 9px,#15161b 9px 10px,transparent 10px 13px,#15161b 13px 14px,transparent 14px 16px,#15161b 16px 19px,transparent 19px 20px,#15161b 20px 22px,transparent 22px 25px,#15161b 25px 26px,transparent 26px 28px,#15161b 28px 31px,transparent 31px 33px,#15161b 33px 34px,transparent 34px 37px,#15161b 37px 39px,transparent 39px 41px,#15161b 41px 42px,transparent 42px 44px,#15161b 44px)}
+body.th-wl #club .dk-st .form-strip{flex:1;display:flex;justify-content:space-between;gap:10px;margin:0;padding:0;background:none;box-shadow:none}
+#club .dk-st div>div,#club .dk-st>div:not(.form-strip),body.th-wl #club .dk-st .form-strip>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+body.th-wl #club .dk-st small{font:italic 800 11px/13px var(--f-num);letter-spacing:.08em;color:#77726a}
+body.th-wl #club .dk-st span{display:flex;gap:2px;min-height:20px} body.th-wl #club .dk-st b{font:italic 900 20px/20px var(--f-num);color:var(--w-ink)} body.th-wl #club .dk-st b em{font-style:italic;font-size:12px}
+body.th-wl #club .dk-st .fm,body.th-wl #club .dk-st .form-strip .fm.l{display:block;width:19px;height:19px;font:800 12px/19px var(--f-num);text-align:center;color:#fff;background:#8d909b}
+body.th-wl #club .dk-st .fm.fm.w{background:#1c8a50} body.th-wl #club .dk-st .fm.fm.d{background:#b3a98f}
+body.th-wl #club .dk-st .bat{margin:5px 0 0 4px;transform:scale(1.4);transform-origin:0 50%}
+/* エントリーの受付 */
+#club .dk-mu.en{background:var(--dk-dw),linear-gradient(100deg,#15161b,#2a2c35)} #club .dk-mu.en .ca{--cm:var(--w-red);width:calc(36% + 30px)}
+#club .dk-mu.en .lg{position:absolute;left:4%;top:9px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4))}
+#club .dk-mu.en .cup{position:absolute;left:43%;right:8px;top:0;bottom:0;display:flex;align-items:center;gap:12px;color:#fff} #club .dk-mu.en .cup svg{flex:none;width:58px;height:76px}
+#club .dk-mu.en .cup b{display:block;font-size:17px;line-height:24px;font-weight:900} #club .dk-mu.en .cup small{font-size:12px;line-height:17px;opacity:.85;display:block}
+
+/* ---- 秘書の端末 ---- */
+#club .dk-ph{flex:1 0 auto;margin:4px -6px 0;padding:7px;border-radius:24px;background:linear-gradient(100deg,#f4f5f8,#aeb2be 30%,#6c707e);box-shadow:0 0 0 1px #4a4d58,0 -1px 0 1px #fff inset,0 6px 18px rgba(50,35,20,.3)}
+#club .dk-ph:last-child{margin-bottom:-14px;padding-bottom:0;border-radius:24px 24px 0 0} #club .dk-ph:not(:last-child){flex:none}
+#club .dk-ph>.s{display:flex;flex-direction:column;height:100%;padding-bottom:12px;box-sizing:border-box;border-radius:18px;background:#eeebe4;overflow:hidden;box-shadow:0 0 0 4px #0c0d11} #club .dk-ph:last-child>.s{border-radius:18px 18px 0 0;padding-bottom:24px}
+#club .dk-ph header{flex:none;height:40px;padding:0 14px;background:var(--w-black);color:#fff;border-bottom:2px solid var(--w-red)}
+#club .dk-ph header b{display:flex;align-items:center;height:100%;font-size:15px;font-weight:800;letter-spacing:.04em}
+body.th-wl #club .dk-ph header .sec-tag{margin:0 0 0 auto;padding:0 9px;background:var(--w-red);color:#fff;font:italic 800 12px/20px var(--f-num);letter-spacing:.14em;box-shadow:none;clip-path:none}
+#club .dk-ph .ev-count{margin:8px 14px -4px;text-align:right}
+body.th-wl #club .dk-ph .sec{flex:none;display:flex;align-items:flex-start;gap:9px;margin:0!important;padding:11px 11px 0;border:0;background:none!important;box-shadow:none;clip-path:none} body.th-wl #club .dk-ph .sec::before,body.th-wl #club .dk-ph .sec::after{display:none}
+#club .dk-ph .sec>div{flex:1 1 0;min-width:0}
+body.th-wl #club .dk-ph .sec-av{width:46px;height:46px;margin:0;box-shadow:none;background:#cfd3dc}
+body.th-wl #club .dk-ph .sec>div>p:not(:empty,.lm-vs,.mt-who){width:fit-content;max-width:100%;box-sizing:border-box;margin:0;padding:10px 13px;border:0;border-radius:4px 14px 14px 14px;background:#fff;font-size:14px;line-height:21px;font-weight:700;color:var(--w-ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+#club .dk-ph .sec>div>p:empty{display:none} #club .dk-ph .sec>div>p+*{margin-top:8px} #club .dk-ph .stad-img,#club .dk-ph .stad-svg{display:block;width:100%;margin:8px 0 0;border-radius:10px}
+body.th-wl #club .dk-ph .sec-ch{margin-top:10px;gap:6px} body.th-wl #club .dk-ph .sec-ch .btn{min-height:44px;height:auto;padding-top:8px;padding-bottom:8px;font-size:14px}
+
+/* ---- CLUB の1ページ ---- */
+#club .dk-club{position:relative;flex:none;display:flex;flex-direction:column;margin:0 -12px;padding:6px 12px 10px}
+#club .dk-stad{position:relative;display:block;width:auto;height:214px;margin:0 -2px;padding:7px;background:#fff;transform:rotate(-1.5deg)} #club .dk-stad>:is(svg,img){display:block;width:100%;height:100%;object-fit:cover;border-radius:0;margin:0}
+#club .dk-stad .cap{position:absolute;left:7px;right:7px;top:7px;display:flex;align-items:baseline;gap:12px;padding:8px 12px 22px;background:linear-gradient(rgba(0,0,0,.65),transparent);color:#fff;font-size:12px;font-weight:700} #club .dk-stad .cap>b{margin-right:auto;font:italic 900 18px/1 var(--f-num);letter-spacing:.06em} #club .dk-stad .cap span b{margin:0 1px 0 5px;font:italic 900 18px/1 var(--f-num)}
+#club .dk-card{position:relative;margin:-58px 2px 0;border-radius:3px;overflow:hidden;background:var(--dk-pa);box-shadow:0 0 0 .5px rgba(60,40,20,.25),0 2px 3px rgba(50,35,20,.22),0 9px 18px rgba(50,35,20,.24)}
+#club .dk-card .t{position:relative;display:flex;align-items:center;height:106px;border-bottom:2px solid var(--w-black);overflow:hidden}
+#club .dk-card .t::before{content:"";position:absolute;left:-30px;width:calc(30% + 34px);top:0;bottom:0;transform:skewX(var(--dk-sk));background:var(--dk-dw),linear-gradient(100deg,var(--w-red3),var(--w-red) 50%,var(--w-red2));box-shadow:5px 0 0 #fff,9px 0 0 var(--w-gold)}
+#club .dk-card .em{position:relative;font-style:normal;flex:none;width:35%;padding-left:13px;box-sizing:border-box;line-height:0} #club .dk-card .t>div{flex:1;min-width:0;padding-left:8px}
+#club .dk-card .n{display:block;font-size:20px;line-height:27px;font-weight:900} #club .dk-card .n.s{font-size:16px} #club .dk-card small{font-size:12px;line-height:18px;font-weight:700;color:#5d5a55}
+#club .dk-card .ebtn{position:absolute;right:4px;top:4px}
+body.th-wl #club .dk-card .rec{display:flex;margin:0;padding:8px;border:0;background:var(--dk-gl)} body.th-wl #club .dk-card .rec>div{flex:1;text-align:center} body.th-wl #club .dk-card .rec b{display:block;font:italic 900 29px/31px var(--f-num);color:var(--w-ink);text-shadow:none}
+#club .dk-2{display:flex;align-items:flex-start;margin:18px -2px 22px} #club .dk-2>.dk-p{position:relative}
+#club .dk-fac{flex:0 0 58%;height:184px;transform:rotate(-1.2deg)} #club .dk-fac .dk-h{margin-bottom:8px} #club .dk-fac .dk-h::before{width:calc(100% - 92px)} #club .dk-fac .dk-h::after{left:calc(100% - 88px)}
+#club .dk-fac .f{display:flex;align-items:center;justify-content:space-between;height:36px;margin:0 24px 0 12px;border-bottom:1px solid #e4dfd6;font-size:13px;font-weight:800} #club .dk-fac .f:last-child{border:0}
+#club .dk-fac u{display:flex;gap:3px;text-decoration:none} #club .dk-fac u i{width:14px;height:8px;background:#e0dbd1;transform:skewX(-14deg)} #club .dk-fac u i.on{background:#1c8a50}
+#club .dk-sp{flex:1;display:block;height:164px;margin:8px 0 0 -10px;padding:5px 10px 0;transform:rotate(2deg)} #club .dk-sp .lb{display:block;padding-left:2px;font:italic 900 16px/24px var(--f-num);letter-spacing:.06em}
+#club .dk-sp .lg{font-style:normal;display:flex;align-items:center;justify-content:center;height:88px;margin-top:4px;background:#e4dfd6} #club .dk-sp .lg svg{width:86%;height:auto;max-height:60px} #club .dk-sp .st5{display:block;padding:8px 2px 0;font-size:15px;line-height:20px;letter-spacing:.06em;color:var(--w-gold)}
+#club .dk-club .cshelf.tr .rw{height:78px}
+
+/* ---- LEGEND STORY と MENTOR の台紙 ---- */
+#club .dk-rt{position:relative;flex:none;min-height:128px;margin:2px 0 4px;cursor:pointer}
+#club .dk-rt .pg{min-height:118px;margin:6px 0 0 10px;padding:0 10px 9px 100px;box-sizing:border-box;background:var(--dk-pa);color:var(--w-ink);box-shadow:0 0 0 .5px rgba(60,40,20,.25),0 2px 3px rgba(50,35,20,.2),0 8px 16px rgba(50,35,20,.2)}
+#club .dk-rt.ready .pg{box-shadow:0 0 0 2px var(--w-gold),0 8px 16px rgba(50,35,20,.2)}
+#club .dk-rt .dk-h{margin:0 -10px 0 -100px} #club .dk-rt .dk-h::before{width:calc(100% - 92px)} #club .dk-rt .dk-h::after{left:calc(100% - 88px);background:var(--w-gold)} #club .dk-rt .dk-h span{padding-left:100px;color:var(--w-gold2)}
+#club :is(.dk-rt,.dk-rd) .nm{display:block;font-size:16px;line-height:22px;margin-top:5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club :is(.dk-rt,.dk-rd) .nm small{margin-left:8px;font-size:12px;font-weight:700;color:#9a7412}
+#club .dk-rt .btn{width:100%;margin:9px 0 2px}
+#club .stk{position:absolute;left:0;top:0;width:98px;height:126px;padding:5px;box-sizing:border-box;background:#fff;transform:rotate(-4deg);font-style:normal;box-shadow:0 0 0 .5px rgba(60,40,20,.3),0 3px 8px rgba(50,35,20,.35)}
+#club .stk span{position:relative;display:block;height:99px;overflow:hidden;background:var(--dk-dw),linear-gradient(160deg,#f0cf75,#c9971f 60%,#8a5f14)} #club .stk img{position:absolute;left:-6px;top:1px;width:100px;height:auto;image-rendering:pixelated;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.25))}
+#club .stk b{display:block;height:17px;background:var(--w-black);color:#fff;font-size:11px;line-height:17px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden}
+#club .stk.face span{background:var(--dk-dw),linear-gradient(160deg,#5c6a8c,#1f2a44)} #club .stk.face img{left:-12px;top:-1px;width:112px;max-width:none}   /* 全身の絵を膝上で切る */
+/* 道のり: 大会のロゴを点線でつなぎ、攻略した所は優勝杯と金の線に */
+#club .rt{display:flex;margin-top:7px} #club .rt .nd{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;height:42px;font-style:normal}
+#club .rt .nd:not(:first-child)::before{content:"";position:absolute;right:calc(50% + var(--r,17px));width:calc(100% - var(--r,17px) - var(--l,17px));top:20px;border-top:3px dotted #b9b0a0}
+#club .rt .nd.on{--r:14px} #club .rt .nd.on+.nd{--l:14px} #club .rt .nd.two{--r:20px} #club .rt .nd.two+.nd{--l:20px} #club .rt .nd.cur{--r:22px} #club .rt .nd.cur+.nd{--l:22px}
+#club .mt .rt .nd.on{--r:19px} #club .mt .rt .nd.on+.nd{--l:19px}
+ #club .rt .nd.on+.nd::before{border-top:3px solid var(--w-gold)}
+#club .rt .nd>svg{position:relative;flex:none} #club .rt .nd:not(.on,.cur)>:is(svg,img){filter:grayscale(1);opacity:.42}
+#club .rt .nd.two>:last-child{margin:14px 0 0 -10px} #club .rt .nd.two>:first-child{margin:-10px 0 0}
+#club .rt .nd:is(.on,.rdy)>svg{width:31px;height:40px;filter:drop-shadow(0 2px 2px rgba(90,55,0,.4))}
+#club .rt .nd.cur::after{content:"";position:absolute;left:50%;top:50%;box-sizing:border-box;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--w-red);border-radius:50%} #club .rt .nd.rdy::after{border-color:var(--w-gold);box-shadow:0 0 0 3px rgba(201,151,31,.25)}
+#club .rt .nd em{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#e9e5dc;color:#8a857c;font:italic 900 18px/1 var(--f-num)} #club .rt .nd.cur em{background:#fff;color:var(--w-red)} #club .rt .nd.on em{background:linear-gradient(135deg,#f0cf75,#c9971f);color:#fff;font-style:normal;font-size:16px}
+#club .rt .nd.pop>svg{animation:dkWin .8s .35s cubic-bezier(.2,1.5,.4,1) both} @keyframes dkWin{from{opacity:0;transform:rotateY(180deg) scale(.3)}60%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#club .rt .nd.pop>svg{animation:none}}
+#club .dk-rd{padding:12px 14px 14px;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2)} #club .dk-rd .nm{margin:0 0 4px;font-size:18px;line-height:26px} #club .dk-rd p{margin:10px 0 0;font-size:14px;line-height:22px} #club .dk-rd .nx{font-weight:800} #club .dk-rd .nx em{margin-right:8px;padding:1px 7px;background:var(--w-black);color:var(--w-gold2)!important;font:italic 800 12px/18px var(--f-num)}
+#club .dk-rd .btn{width:100%;margin-top:12px} #club .dk-rd ol{list-style:none;margin:8px 0 0;padding:0} #club .dk-rd li{padding:9px 0;border-top:1px solid #e4dfd6;font-size:14px} #club .dk-rd li.on{color:#9a7412} #club .dk-rd li.on b::after{content:" ★"}
+
+/* ---- 紙を押して開いた中身 ---- */
+body.th-wl #club .kmodal .kmod-box.dk-box{background:#f3f1ec!important;color:var(--w-ink)} body.th-wl #club .dk-box :is(p,b,small):not(.km-head *,.btn *,.dim,.sp-bn *){color:inherit}
+body.th-wl #club .dk-box>:is(section,.card,.tile){margin:10px!important;color:var(--w-ink)}
+#club .dk-box .et-tag:not(.own){display:none}
+body.th-wl #club .dk-box>.km-head+:is(section,.tile)>h3{display:none}

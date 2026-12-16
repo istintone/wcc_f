@@ -410,7 +410,8 @@ function drawFrame(G,dt){
     }
     if(ev.vs){                               // 競った相手は競った場所へ寄る
       const cpt=ev.type==="pass"||ev.type==="cross"?b:a;
-      pin.set(ev.vs,[lerp(cpt[0],target[0],0.3)+(ev.side==="H"?0.022:-0.022),cpt[1]]);
+      const vg=TUNING.view.tact.on?TUNING.view.tact.duel:0.022;
+      pin.set(ev.vs,[lerp(cpt[0],target[0],0.3)+(ev.side==="H"?vg:-vg),cpt[1]]);
     }
   }else if(M.ball&&!RV.ko&&!RV.koWait){
     RV.kw=null;
@@ -451,6 +452,7 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
   RV.hist=RV.hist||[]; RV.hist.push([now,RV.sb[0],RV.sb[1]]);
   while(RV.hist.length>2&&now-RV.hist[0][0]>1500)RV.hist.shift();
   const ballAt=d=>{ const H=RV.hist; for(let i=H.length-1;i>=0;i--)if(now-H[i][0]>=d)return H[i]; return H[0]; };
+  const GL=new Map(), PR=new Map();   // 全員の目標(両チームぶんを出してから、味方と相手を見て直す。→docs/64)
   for(const T of [M.home,M.away]){
     const bu=RV.ball[0], bh=T.side==="H"?bu:1-bu;
     const bx=(T.side==="H"?RV.ball[1]:1-RV.ball[1])*100, att=atkSide===T.side;
@@ -467,9 +469,13 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
     }
     if(RV.ko&&!ev)for(const p of T.players)goals.set(p.id,koGoal(T,p,now));   // キックオフの前: 自陣の並びへ戻る(→docs/29)
     else roleMoves(T,goals,pin,att,pr,ev,holderId,now);
+    GL.set(T,goals); PR.set(T,pr);
+  }
+  if(TUNING.view.tact.on&&!(RV.ko&&!ev))tactMoves(M,GL,PR,pin,ev,atkSide,holderId,now);
+  for(const T of [M.home,M.away]){
     for(const p of T.players){
       seen.add(p.id);
-      const goal=goals.get(p.id);
+      const goal=GL.get(T).get(p.id);
       let st=RV.vis.get(p.id);
       if(!st||Array.isArray(st)){ st={ x:goal[0], y:goal[1], vx:0, vy:0, ph:Math.random()*6, face:T.side==="H"?1:-1 }; RV.vis.set(p.id,st); }
       // 走る・止まる: 速度と加速度で目標へ(スピードが高いほど速い)。ボールに絡む人(pin)は速く、ドリブルする人はボールに合わせる(→docs/29 §29.2)
@@ -487,6 +493,7 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
       list.push({ p, T, u:st.x, v:st.y, st });
     }
   }
+  if(TUNING.view.tact.on&&!(RV.celeb&&now<RV.celeb.until)&&!(ev&&ev.type==="shot"&&ev.sp==="fk"))keepApart(list,pin,Math.min(dt,60)*RV.spd);
   for(const id of RV.vis.keys())if(!seen.has(id))RV.vis.delete(id);
 
   // ---- 奥から順に: ゴール・選手・ボール(カメラの拡大・移動をかけて描く) ----
@@ -500,6 +507,7 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
   items.push({ v:RV.ball[1]+0.001, draw:()=>{ drawTrail(c,unit); drawBall(c,unit,lift); } });
   items.push({ v:0.5, draw:()=>{ drawGoal(c,0); drawGoal(c,1); } });
   items.sort((a,b)=>a.v-b.v).forEach(o=>o.draw());
+  if(TUNING.view.tact.on)for(const o of list.slice().sort((a,b)=>a.v-b.v))drawTag(c,o,unit);   // 背番号の札は全員の体より手前(→docs/64)
   c.setTransform(dpr,0,0,dpr,0,0);
 }
 /** キックオフの並び(→docs/29): ボールがセンターにあるときの隊列を自陣に収める。蹴る側の1人はセンタースポット、相手はサークルの外 */
@@ -568,6 +576,115 @@ function roleMoves(T,goals,pin,att,pr,ev,holderId,now){
     near.forEach((o,i)=>{ const g=goals.get(o.p.id), s=sup[i]; g[0]=lerp(g[0],clamp(s[0],0.03,0.97),K.sup); g[1]=lerp(g[1],clamp(s[1],0.04,0.96),K.sup); });
   }
 }
+/* ---- 戦術の動き(見た目だけ。→docs/64)----
+ * 両チームの目標が出そろってから、味方と相手を見て直す。エンジンの値は読むだけ。ボールに絡む人(pin)と GK は動かさない。
+ * 座標はチームのフレーム: h(0 = 自陣のゴール 〜 1 = 相手のゴール)・y(0〜1)。 */
+const tfOf=(T,g)=>T.side==="H"?[g[0],g[1]]:[1-g[0],1-g[1]];
+function tactMoves(M,GL,PR,pin,ev,atkSide,holderId,now){
+  if(RV.celeb&&now<RV.celeb.until)return;                                   // 得点のあとの集まりはそのまま
+  if(ev&&ev.type==="shot"&&(ev.sp==="pk"||ev.sp==="fk"))return;             // PK と直接 FK の並びもそのまま
+  const A=atkSide==="A"?M.away:M.home, D=A===M.home?M.away:M.home;
+  if(ev&&ev.type==="cross"&&ev.sp)cornerMoves(A,D,GL,pin,ev);
+  else if(atkSide){ attackMoves(A,D,GL.get(A),GL.get(D),pin); defendMoves(D,A,GL.get(D),GL.get(A),pin,PR.get(D)); }
+  spaceOut(M,GL,PR,pin,holderId);
+}
+/** 攻撃: 幅を取る・5つのレーン・裏を狙う・ゴール前の分担・残りの守備 */
+function attackMoves(T,D,G,GD,pin){
+  const K=TUNING.view.tact, L=new Map(), free=p=>!pin.has(p.id)&&!p.gk, fr=T.players.filter(free);
+  for(const p of T.players)L.set(p.id,tfOf(T,G.get(p.id)));
+  const [bh,by]=tfOf(T,RV.ball);
+  // 相手の最後のライン(T のフレーム。GK を除くいちばん深い人)= オフサイドの線
+  const line=Math.max(0.5,bh,...D.players.filter(p=>!p.gk).map(p=>tfOf(T,GD.get(p.id))[0]));
+  const sup=new Set(fr.map(p=>[p.id,Math.hypot(L.get(p.id)[0]-bh,L.get(p.id)[1]-by)]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(o=>o[0]));   // 三角形を作る2人は roleMoves のまま
+  const to=(p,h,y,k)=>{ const g=L.get(p.id); if(h!=null)g[0]=lerp(g[0],h,k); if(y!=null)g[1]=lerp(g[1],y,k); };
+  // 幅: 左右それぞれ、いちばん前の外の選手がタッチライン際。後ろの外の選手(SB)は内側のレーンへ。逆サイドの SB は絞って残る
+  const wideY=T.ins&&T.ins.center?K.wideIn:K.wide;
+  for(const s of [-1,1]){
+    const w=T.players.filter(p=>!p.gk&&(p.x-50)*s>K.wideX).sort((a,b)=>b.h-a.h); if(!w.length)continue;
+    const edge=0.5+s*wideY, near=(by-0.5)*s>0.1;
+    w.forEach((p,i)=>{ if(!free(p)||sup.has(p.id))return;
+      if(i===0)to(p,null,near&&w.length>1&&Math.abs(by-0.5)>0.3&&Math.abs(L.get(p.id)[0]-bh)<0.12?0.5+s*K.half:edge,K.wideK);   // ボールが同じ外にあれば内側へ入って道を空ける
+      else to(p,near?null:Math.min(L.get(p.id)[0],bh-K.restH),0.5+s*(near?K.half:K.tuck),K.wideK*0.8); });
+  }
+  // 残りの守備: CB と、いちばん後ろの中盤はボールより後ろ
+  const mid=fr.filter(p=>GROUP_OF[p.role]==="MF").sort((a,b)=>a.h-b.h)[0];
+  for(const p of fr){ const g=L.get(p.id);
+    if(p.role==="CB")g[0]=Math.min(g[0],Math.max(0.12,Math.min(K.restMax,bh-K.restH)));
+    else if(p===mid&&!sup.has(p.id))g[0]=Math.min(g[0],Math.max(0.2,bh-K.restH*0.6)); }
+  // ゴール前: サイドの深い所にボールがあれば、ニア・中央・ファー・こぼれ球(マイナスのパス)を分担
+  if(bh>K.boxH&&Math.abs(by-0.5)>K.boxY){
+    const s=by<0.5?-1:1, spots=[[0.945,0.5+s*0.07],[0.9,0.5-s*0.02],[0.935,0.5-s*0.13],[0.82,0.5+s*0.05]];
+    const c=fr.filter(p=>!sup.has(p.id)&&p!==mid&&p.role!=="CB"&&p.role!=="SB").sort((a,b)=>b.h-a.h||a.x-b.x);
+    for(const q of spots){ if(!c.length)break; let bi=0, bd=9; c.forEach((p,i)=>{ const g=L.get(p.id), d=Math.hypot(g[0]-q[0],(g[1]-q[1])*0.65); if(d<bd){ bd=d; bi=i; } });
+      to(c.splice(bi,1)[0],q[0],q[1],K.boxK); }
+  }else for(const p of fr)if(p.role==="CF"&&!sup.has(p.id)&&bh>0.35)to(p,line-0.012,null,K.pinK);   // CF は最後のラインに張りついて押し下げる
+  for(const p of fr){ const g=L.get(p.id); g[0]=Math.min(g[0],Math.max(line,bh)-0.004); }            // オフサイドの位置で待たない
+  for(const p of fr)G.set(p.id,tfOf(T,L.get(p.id)));
+}
+/** 守備: ボールの側へ全体で寄せる・3つの列の間を詰める・寄せとカバー・ゴール側に立つマーク */
+function defendMoves(T,A,G,GA,pin,pr){
+  const K=TUNING.view.tact, L=new Map(), fr=T.players.filter(p=>!pin.has(p.id)&&!p.gk), [bh,by]=tfOf(T,RV.ball);
+  for(const p of T.players)L.set(p.id,tfOf(T,G.get(p.id)));
+  const [first,second]=[...pr], grp=p=>GROUP_OF[p.role];
+  const df=fr.filter(p=>grp(p)==="DF"), dl=df.length?df.reduce((a,p)=>a+L.get(p.id)[0],0)/df.length:0.2;
+  for(const p of fr){ if(p.id===first)continue; const g=L.get(p.id);
+    g[1]=0.5+(g[1]-0.5)*K.narrow+(by-0.5)*K.slide;
+    if(p.stayK>=1){ const mx=dl+(grp(p)==="MF"?K.gapMF:grp(p)==="FW"?K.gapFW:9); if(g[0]>mx)g[0]=lerp(g[0],mx,K.compK); } }   // ロングカウンターの前線(stayK < 1)は残る
+  // マーク: 自陣では、空いている相手のゴール側に立つ(近い組から順に)
+  const mk=[], used=new Set([first,second]), got=new Set();
+  for(const q of A.players){ if(q.gk||pin.has(q.id))continue; const a=tfOf(T,GA.get(q.id)); if(a[0]>K.markH)continue;
+    for(const p of fr)if(grp(p)!=="FW"&&!used.has(p.id)){ const g=L.get(p.id), d=Math.hypot(g[0]-a[0],(g[1]-a[1])*0.65); if(d<K.markD)mk.push([d,p.id,q.id,a]); } }
+  mk.sort((a,b)=>a[0]-b[0]);
+  for(const [d,pi,qi,a] of mk){ if(used.has(pi)||got.has(qi))continue; used.add(pi); got.add(qi);
+    const g=L.get(pi), k=K.markK*clamp((K.markD-d)/(K.markD*0.5),0,1); g[0]=lerp(g[0],Math.max(0.03,a[0]-K.goalSide),k); g[1]=lerp(g[1],lerp(a[1],0.5,0.08),k); }
+  // 寄せ: 1人目は、ボールと自陣のゴールを結ぶ線の上で止まる
+  if(first&&fr.some(p=>p.id===first)){ const g=L.get(first), d=Math.hypot(bh,(by-0.5)*0.65)||1; g[0]=bh-bh/d*K.press; g[1]=by-(by-0.5)/d*K.press; }
+  // カバー: 2人目は、1人目の斜め後ろ(ボールと自陣のゴールの間)
+  if(second&&fr.some(p=>p.id===second)){ const g=L.get(second), d=Math.hypot(bh,(by-0.5)*0.65)||1; g[0]=lerp(g[0],Math.max(0.04,bh-bh/d*K.cover),K.coverK); g[1]=lerp(g[1],by-(by-0.5)/d*K.cover+(by<0.5?0.04:-0.04),K.coverK); }
+  // プレスの指示・型: もう1人が、保持者にいちばん近い味方へのパスコースに入る
+  if((T.ins&&T.ins.press)||T.style==="T11"||T.style==="T03"){
+    const q=A.players.filter(p=>!p.gk&&!pin.has(p.id)).map(p=>{ const a=tfOf(T,GA.get(p.id)); return [Math.hypot(a[0]-bh,(a[1]-by)*0.65),a]; }).sort((a,b)=>a[0]-b[0])[0];
+    if(q){ const t=[lerp(q[1][0],bh,0.4),lerp(q[1][1],by,0.4)], p=fr.filter(p=>p.id!==first&&p.id!==second&&grp(p)!=="DF").map(p=>[Math.hypot(L.get(p.id)[0]-t[0],L.get(p.id)[1]-t[1]),p]).sort((a,b)=>a[0]-b[0])[0];
+      if(p&&p[0]<0.3){ const g=L.get(p[1].id); g[0]=lerp(g[0],t[0],0.7); g[1]=lerp(g[1],t[1],0.7); } } }
+  for(const p of fr)G.set(p.id,tfOf(T,L.get(p.id)));
+}
+/** CK・FK のクロス: 攻撃はニア・中央・ファー・こぼれ球・カウンターへの備え、守備はゴール前のゾーンとマーク(前に1人残す) */
+function cornerMoves(A,D,GL,pin,ev){
+  const K=TUNING.view.tact, s=ev.from[1]<50?-1:1, GA=GL.get(A), GD=GL.get(D), pw=p=>(p.c.pow||0)+(p.role==="CB"?6:p.role==="CF"?5:p.role==="SB"?-8:0);
+  const at=A.players.filter(p=>!p.gk&&!pin.has(p.id)).sort((a,b)=>pw(b)-pw(a)||(a.id<b.id?-1:1)), spA=[], n=at.length;
+  K.ckAtk.forEach((q,i)=>{ const p=at[i]; if(!p)return; const y=0.5+s*q[1]; spA.push([q[0],y]); GA.set(p.id,tfOf(A,[q[0],y])); });
+  const df=D.players.filter(p=>!p.gk&&!pin.has(p.id)).sort((a,b)=>pw(b)-pw(a)||(a.id<b.id?-1:1));
+  const up=df.slice().sort((a,b)=>b.h-a.h)[0]; let i=0;
+  for(const p of df){ if(p===up){ GD.set(p.id,tfOf(D,[0.36,0.5])); continue; }
+    let h,y; if(i<K.ckZone.length){ h=K.ckZone[i][0]; y=0.5+s*K.ckZone[i][1]; }        // ゾーン: ゴールエリアの線
+    else{ const q=spA[(i-K.ckZone.length)%Math.max(1,Math.min(spA.length,7))]; h=q[0]+0.014; y=q[1]+(q[1]<0.5?0.015:-0.015); }   // マーク: 相手のゴール側
+    GD.set(p.id,tfOf(A,[h,y])); i++; }
+}
+/** 走っている途中のすれ違い: 体が重なる2人を、今の位置のまま少しずつよけさせる(じわっと。ボールに絡む人と GK は動かさない) */
+function keepApart(list,pin,dt){
+  const K=TUNING.view.tact, r=1-Math.exp(-dt/K.bumpMs), n=list.length;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+    const a=list[i], b=list[j], fa=pin.has(a.p.id)||a.p.gk, fb=pin.has(b.p.id)||b.p.gk; if(fa&&fb)continue;
+    const su=K.sepU*K.bump, sv=K.sepV*K.bump/depthS(a.st.y); let dx=(b.st.x-a.st.x)/su, dy=(b.st.y-a.st.y)/sv; const d=Math.hypot(dx,dy); if(d>=1)continue;
+    if(d<0.05){ dx=0.02; dy=a.p.id<b.p.id?0.05:-0.05; }
+    const l=Math.hypot(dx,dy), m=(1-d)*0.5*r, wa=fa?0:fb?2:1, wb=fb?0:fa?2:1;
+    a.st.x-=dx/l*m*su*wa; a.st.y-=dy/l*m*sv*wa; b.st.x+=dx/l*m*su*wb; b.st.y+=dy/l*m*sv*wb; }
+  for(const o of list){ o.st.x=clamp(o.st.x,0,1); o.st.y=clamp(o.st.y,0,1); o.u=o.st.x; o.v=o.st.y; }
+}
+/** 重なりをほどく: 近すぎる2人を少しずつ離す。味方どうしは広め、相手とは競り合いが見える近さ。寄せる1人と保持者の間は離さない */
+function spaceOut(M,GL,PR,pin,holderId){
+  const K=TUNING.view.tact, all=[], firsts=new Set([...PR.values()].map(s=>[...s][0]));
+  for(const T of [M.home,M.away])for(const p of T.players)all.push({ id:p.id, T, g:GL.get(T).get(p.id), fix:pin.has(p.id)||p.gk });
+  for(let n=0;n<K.sepN;n++)for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){
+    const a=all[i], b=all[j]; if(a.fix&&b.fix)continue;
+    if(a.T!==b.T&&((a.id===holderId&&firsts.has(b.id))||(b.id===holderId&&firsts.has(a.id))))continue;
+    const k=a.T===b.T?K.sepMate:K.sepOpp; let dx=(b.g[0]-a.g[0])/(K.sepU*k), sv=K.sepV*k/depthS(a.g[1]), dy=(b.g[1]-a.g[1])/sv, d=Math.hypot(dx,dy);   // 奥ほど画面の縦が縮むので広めに
+    if(d>=1)continue;
+    if(d<0.001){ dx=a.id<b.id?1:-1; dy=0.5; d=Math.hypot(dx,dy); }
+    const m=(1-Math.min(1,d))*0.5, wa=a.fix?0:b.fix?2:1, wb=b.fix?0:a.fix?2:1, ux=dx/d*m*K.sepU*k, uy=dy/d*m*sv;
+    a.g[0]-=ux*wa; a.g[1]-=uy*wa; b.g[0]+=ux*wb; b.g[1]+=uy*wb; }
+  for(const o of all)if(!o.fix){ o.g[0]=clamp(o.g[0],0.03,0.97); o.g[1]=clamp(o.g[1],0.025,0.975); }
+}
 /** 【仮】選手の立ち姿の絵(pftb の汎用選手。→docs/10 §10.9)。読み込んだ Image を使い回す */
 const RV_IMG={};
 function standImg(c){
@@ -575,6 +692,15 @@ function standImg(c){
   const src=artSrc(c,"play"); if(!src)return null;   // カードと同じ動きのある絵
   let im=RV_IMG[src]; if(!im){ im=RV_IMG[src]=new Image(); im.src=src; }
   return im.complete&&im.naturalWidth?im:null;
+}
+/** 足元の背番号の札とスタミナの線(立ち姿の絵があるときだけ。紙の板は胸に番号を描く) */
+function drawTag(c,o,unit){
+  const { p, T }=o; if(!standImg(p.c))return;
+  const [x,y,s]=proj(o.u,o.v), h=unit*s, tw=Math.max(10,h*0.5), th=Math.max(7,h*0.32);
+  c.fillStyle=p.gk?"#d9a521":T.color; c.fillRect(x-tw/2,y+2,tw,th);
+  c.font="800 "+Math.max(6,Math.round(th*0.85))+"px system-ui,sans-serif"; c.textAlign="center"; c.textBaseline="middle";
+  noText(c,p,x,y+2+th/2+0.5);
+  if(p.stam<TUNING.stam.tiredAt){ c.fillStyle="#ff7a6b"; c.fillRect(x-tw/2,y+2+th+1,tw*p.stam/TUNING.stam.tiredAt,2); }
 }
 /** 選手 = 立ち姿の絵(仮)。足元にチームの色の輪と背番号の札。絵が無いときは地面に立つ紙の板 */
 function drawMan(c,o,unit,holderId){
@@ -593,12 +719,8 @@ function drawMan(c,o,unit,holderId){
     const sq=1-0.035*Math.min(1,r)*Math.cos(2*(st.ph||0));
     c.save(); c.translate(x,y); c.rotate(lean); c.scale(face,sq);
     c.drawImage(im,-iw/2,-ih*0.97-bob/sq,iw,ih); c.restore();
-    const tw=Math.max(10,h*0.5), th=Math.max(7,h*0.32);
-    c.fillStyle=col; c.fillRect(x-tw/2,y+2,tw,th);
-    c.font="800 "+Math.max(6,Math.round(th*0.85))+"px system-ui,sans-serif"; c.textAlign="center"; c.textBaseline="middle";
-    noText(c,p,x,y+2+th/2+0.5);
     if(p.inj){ c.fillStyle="#c8102e"; c.fillRect(x+iw*0.3,y-ih*0.95,w*0.3,w*0.3); }
-    if(p.stam<TUNING.stam.tiredAt){ c.fillStyle="#ff7a6b"; c.fillRect(x-tw/2,y+2+th+1,tw*p.stam/TUNING.stam.tiredAt,2); }
+    if(!TUNING.view.tact.on)drawTag(c,o,unit);
     return;
   }
   c.fillStyle="rgba(0,0,0,.28)"; c.beginPath(); c.ellipse(x+w*0.18,y,w*0.62,h*0.12,0,0,Math.PI*2); c.fill();

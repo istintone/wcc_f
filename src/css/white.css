@@ -1128,18 +1128,6 @@ body.th-wl #club .ms-c.ms-more b{color:#fff;font-size:11px;letter-spacing:.08em}
 body.th-wl #club .ms-q{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;font-style:normal;font-weight:900;color:var(--w-mute);background:var(--t-paper2);border-radius:50%}
 /* 次の試合のパネルを回す(→docs/45 §45.16) */
 body.th-wl #club .nx-car{margin:0 -12px}
-body.th-wl #club .nx-row{isolation:isolate;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 24px 8px;align-items:stretch}
-body.th-wl #club .nx-row::-webkit-scrollbar{display:none}
-body.th-wl #club .nx-row>.nx-p{flex:0 0 calc(100% - 48px);scroll-snap-align:center;margin:0!important;will-change:transform;cursor:default}
-body.th-wl #club .nx-p.past .nx-band,body.th-wl #club .nx-p.fut .nx-band{background:var(--w-ink)!important}
-body.th-wl #club .nx-p.fut{background:#fbf9f3}
-body.th-wl #club .nx-p .nx-sc{font-family:var(--f-num);font-style:italic;font-weight:900;font-size:34px;color:var(--w-ink);padding:0 6px}
-body.th-wl #club .nx-p .nx-sc.r-W{color:var(--w-red)} body.th-wl #club .nx-p .nx-sc i{font-style:normal;margin:0 4px;color:var(--w-mute)}
-body.th-wl #club .nx-p .nx-res{text-align:center;margin:6px 0 0}
-body.th-wl #club .nx-p .nx-res .sd-res{display:inline-block;width:40px;height:22px;line-height:22px;font-size:var(--fs-m);color:#fff}
-body.th-wl #club .nx-p .nx-res .sd-res.W{background:linear-gradient(100deg,var(--w-red3),var(--w-red) 60%,var(--w-red2));clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
-body.th-wl #club .nx-p .nx-res .sd-res.L{background:#fff;color:var(--w-ink);box-shadow:inset 0 0 0 1.5px var(--w-ink);transform:skewX(-12deg)}
-body.th-wl #club .nx-p .nx-res .sd-res.D{background:#b9b4ab;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
 body.th-wl #club .nx-btm{margin:2px 12px 0}
 body.th-wl #club .nx-go.nx-btm{cursor:pointer}
 /* パネルの外に出した準備のボタン(nx-btm)も、パネルの中にあったときと同じ赤の帯(→docs/45 §45.16) */
@@ -1149,36 +1137,9 @@ body.th-wl #club .nx-car .nx-go span{display:block;padding:12px 0;font-weight:90
   clip-path:polygon(var(--w-cut) 0,100% 0,100% calc(100% - var(--w-cut)),calc(100% - var(--w-cut)) 100%,0 100%,0 var(--w-cut))}
 body.th-wl #club .nx-car .nx-go span::after{content:" ›"}
 /* 見出しの帯の大会の名前が長いときは1行で(…) */
-body.th-wl #club .nx-p .nx-band b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-body.th-wl #club .nx-p .nx-band em,body.th-wl #club .nx-p .nx-band i{white-space:nowrap;flex:none}
-body.th-wl #club .nx-p .nx-band b{font-size:var(--fs-m,13px)}
-body.th-wl #club .nx-p .nx-band em{font-size:var(--fs-xs,10.5px)!important;font-family:var(--f-num);font-weight:700;letter-spacing:.04em}
-body.th-wl #club .nx-p .nx-band b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}   /* 長い大会の名前は切らずに2行に(MATCHDAY・GAME は1行のまま) */
 /* となりのパネルが左右の端から少しのぞくように重ねて並べる(真ん中のパネルが手前) */
-body.th-wl #club .nx-row{gap:0!important;padding:4px 63px 10px!important}
-body.th-wl #club .nx-row>.nx-p{flex:0 0 calc(100% - 126px + 56px)!important;margin:0 -28px!important;position:relative}
-body.th-wl #club .nx-row>.nx-p{flex:0 0 var(--pw,320px)!important}   /* パネルの幅は帯の幅 − 70(msBind が決める) */
 /* 試合のあとのパネルの得点者(チームの下に最大3人) */
-body.th-wl #club .nx-p .nx-gl{list-style:none;margin:4px 0 0;padding:0;text-align:center}
-body.th-wl #club .nx-p .nx-gl li{font-size:var(--fs-xs,10.5px);font-weight:700;color:var(--w-ink2);line-height:1.35;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis}
-body.th-wl #club .nx-p .nx-gl li i{font-family:var(--f-num);font-style:italic;font-weight:800;color:var(--w-mute)}
-body.th-wl #club .nx-p .nx-vs{align-items:flex-start}
-body.th-wl #club .nx-p .nx-vs>.nx-sc,body.th-wl #club .nx-p .nx-vs>.vs{align-self:center}
-body.th-wl #club .nx-p .nx-band{margin-bottom:10px}
-body.th-wl #club .nx-p.past .nx-vs .me,body.th-wl #club .nx-p.past .nx-vs .op{flex-wrap:wrap;justify-content:center;min-width:0}
-body.th-wl #club .nx-p.past .nx-gl{flex:0 0 100%}
-body.th-wl #club .nx-p.past .nx-sc{font-size:30px;padding:0 2px}
 /* 試合のあとのパネル: チームは「エンブレムと3文字(横並び)→ 小さくチームの名前 → 得点者」の縦。スコアはエンブレムの高さ(→docs/45 §45.16) */
-body.th-wl #club .nx-p.past .nx-vs{display:flex!important;align-items:flex-start!important;justify-content:center;gap:4px}
-body.th-wl #club .nx-p.past .nx-vs .me,body.th-wl #club .nx-p.past .nx-vs .op{flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:1px;min-width:0}
-body.th-wl #club .nx-p.past .nx-vs .tm{display:flex;align-items:center;gap:6px}
-body.th-wl #club .nx-p.past .nx-vs .tn{font-size:var(--fs-xs,10.5px);color:var(--w-ink2);font-weight:700;white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis}
-body.th-wl #club .nx-p.past .nx-vs>.nx-sc{align-self:flex-start!important;flex:none;margin-top:8px;line-height:1;display:flex;flex-direction:column;align-items:center}
-body.th-wl #club .nx-p.past .nx-sc small{font-size:var(--fs-xs,10.5px);color:var(--w-mute);font-style:normal;margin-top:3px}
-body.th-wl #club .nx-p.past .nx-vs>.nx-sc{display:block!important;white-space:nowrap;text-align:center} body.th-wl #club .nx-p.past .nx-sc small{display:block}
-body.th-wl #club .nx-p.past .nx-sc .nx-res{display:block;margin:6px 0 0;font-style:normal;line-height:1}
-body.th-wl #club .nx-row>.nx-p{height:176px!important;box-sizing:border-box;overflow:hidden}   /* パネルの高さは固定(中身で変わらない。→docs/45 §45.16) */
-body.th-wl #club .nx-p .nx-meta.dim{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
 
 /* 大会の一覧の状態の札(→docs/45 §45.17)。押すと出場条件 */
 body.th-wl #club .tbl.cups .cp-st{display:inline-block;padding:2px 9px 1px;border:0;cursor:pointer;font:inherit;font-size:var(--fs-xs);font-weight:800;line-height:15px;white-space:nowrap;
@@ -1329,8 +1290,6 @@ body.th-wl #club .rv-tbl td:last-child{text-align:right;font-family:var(--f-num)
 body.th-wl #club .rv-tbl i{display:inline-block;width:8px;height:8px;margin-right:6px;vertical-align:1px}
 
 /* ---- レジェンドの軌跡(→docs/50): HOME の札・招待・MANAGER の一覧(黒と金) ---- */
-body.th-wl #club .story-tile{position:relative;display:flex;gap:10px;margin:10px 0;padding:10px 12px 12px;background:linear-gradient(135deg,#16181d,#2a2418);color:#f5efe0;box-shadow:var(--sh-1);border-left:4px solid var(--w-gold)}
-body.th-wl #club .story-tile.ready{box-shadow:0 0 0 2px var(--w-gold),var(--sh-1)}
 body.th-wl #club .st-pl{flex:none;width:64px;height:88px;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(201,151,31,.45),transparent 70%)}
 body.th-wl #club .st-pl img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;image-rendering:pixelated}
 body.th-wl #club .st-pl.sm{width:40px;height:52px}
@@ -1341,13 +1300,6 @@ body.th-wl #club .st-top{display:flex;align-items:center;justify-content:space-b
 body.th-wl #club .st-tag{font-style:italic;font-family:var(--f-num);font-weight:900;font-size:var(--fs-xs);letter-spacing:.14em;color:var(--w-gold)}
 body.th-wl #club .st-dots{display:inline-flex;gap:4px} body.th-wl #club .st-dots i{width:8px;height:8px;transform:rotate(45deg);background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(201,151,31,.6)}
 body.th-wl #club .st-dots i.on{background:var(--w-gold)}
-body.th-wl #club .story-tile b{display:block;margin-top:4px;font-size:var(--fs-l);font-weight:900}
-body.th-wl #club .story-tile b small{font-size:var(--fs-xs);font-weight:700;color:var(--w-gold);margin-left:4px}
-body.th-wl #club .st-pre{margin:4px 0 0;font-size:var(--fs-s);line-height:1.55;color:#ddd5c2}
-body.th-wl #club .st-mis,body.th-wl #club .st-cond{margin:6px 0 0;font-size:var(--fs-s);font-weight:700}
-body.th-wl #club .st-mis em,body.th-wl #club .st-cond em{font-style:italic;font-family:var(--f-num);font-weight:900;font-size:10px;letter-spacing:.12em;margin-right:6px;padding:1px 5px;background:var(--w-gold);color:#1a1200}
-body.th-wl #club .st-cond em{background:rgba(255,255,255,.15);color:#f5efe0}
-body.th-wl #club .story-tile .btn{width:100%;margin-top:8px}
 body.th-wl #club .story-inv .st-art{width:72px;height:96px;margin:6px 0;overflow:hidden} body.th-wl #club .story-inv .st-art img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;image-rendering:pixelated}
 body.th-wl #club .st-list{display:flex;flex-direction:column;gap:6px}
 body.th-wl #club .st-row{display:flex;align-items:center;gap:10px;padding:4px 8px 4px 4px;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2)}
@@ -1366,7 +1318,6 @@ body.th-wl #club .mt-face{flex:none;width:40px;height:40px;overflow:hidden;borde
 body.th-wl #club .mt-face img{width:100%;height:100%;object-fit:cover}
 body.th-wl #club .mt-who b{display:block;font-size:var(--fs-m)}
 body.th-wl #club .mt-who small{font-size:var(--fs-xs);color:var(--w-mute)}
-body.th-wl #club .story-tile.mt-tile .st-pl.mt-face{width:56px;height:56px;border-radius:50%}
 body.th-wl #club .st-dots i.cur{background:rgba(201,151,31,.45)}
 body.th-wl #club .st-flv{font-size:var(--fs-xs);color:var(--w-mute);margin:0 0 6px;font-style:italic}
 body.th-wl #club .st-unk i.ttl{width:auto;min-width:44px;padding:0 6px;font-family:inherit;font-size:12px;font-weight:800;color:#6d675b}
@@ -2837,29 +2788,14 @@ body.th-wl #club .subtabs:not(.cab-menu) button.on::after{display:none}
 #club .bz::after{content:"";position:absolute;inset:6px;z-index:3;border-radius:7px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
 body.th-wl #club .bz>.card.hero{margin:0!important;border-radius:7px;box-shadow:none;background:radial-gradient(ellipse at 20% 40%,#7c0f25,#22090f 60%,#0d0e12)}
 body.th-wl #club .bz>.card.hero .rec b{color:#ffe9a3;text-shadow:0 0 8px rgba(255,190,50,.55)}
-body.th-wl #club .bzh{overflow:hidden} body.th-wl #club .bzh>.nx-car{margin:0;overflow:hidden;padding:8px 0 4px;border-radius:7px 7px 0 0;background:radial-gradient(ellipse at 50% 40%,#5d0c1c,#1a0c12 66%,#0c0d11)}
-body.th-wl #club .bzh>.entry{margin:0!important;border-radius:7px 7px 0 0}
 body.th-wl #club .nx-acts .nx-btm{margin:0 12px}
 /* 下の段: 調子の帯と MATCH REPORT */
-body.th-wl #club .bzh .form-strip{margin:0;padding:8px 14px;background:#101117;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-body.th-wl #club .bzh .form-strip small{color:#8f94a0} body.th-wl #club .bzh .form-strip b{color:#ffe9a3;text-shadow:0 0 8px rgba(255,190,50,.5)}
-body.th-wl #club .bzh .form-strip .fm.l{background:#4a4e59} body.th-wl #club .bzh .form-strip .fm.d{background:#8f8a80}
-body.th-wl #club .bzh .form-strip .bat{filter:invert(1) hue-rotate(180deg) brightness(1.1)}
-body.th-wl #club .bzh .tile.mrep{width:100%;margin:0!important;border:0;border-radius:0 0 7px 7px;background:#0a0b0f;box-shadow:inset 0 1px 0 rgba(255,255,255,.1);color:#fff}
-body.th-wl #club .bzh .tile.mrep .nw-tag{background:var(--w-red)} body.th-wl #club .bzh .tile.mrep .nw-line{color:#fff} body.th-wl #club .bzh .tile.mrep>b{color:#ff5a70}
 /* CLUB のひと目の段 */
-#club .ck{position:relative;flex:none;display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2);overflow:hidden;color:var(--w-ink);text-align:left;cursor:pointer}
-#club .ck .lbx{font:italic 900 12px/1 var(--f-num);letter-spacing:.08em}
-#club .ck.st>:is(svg,img){display:block;width:100%;height:150px;margin:0;object-fit:cover}
-#club .ck.st .cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:baseline;gap:12px;padding:24px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff} #club .ck.st .cap>.lbx{margin-right:auto}
-#club .ck.st .cap span{font-size:12px;font-weight:700} #club .ck.st .cap span b{font:italic 900 17px/1 var(--f-num);margin:0 1px 0 5px}
-#club .ck2{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
-#club .ck.sp{height:76px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;color:#fff;box-shadow:none} #club .ck.sp svg{height:32px;max-width:130px} #club .ck.sp .st5{font-size:11px;color:#ffe36a;letter-spacing:1px}
-#club .ck.sp.none{background:#e4dfd6;color:#8a857c}
-#club .ck.fc{height:76px;padding:9px 12px;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;align-content:center}
-#club .ck.fc span{display:flex;flex-direction:column;gap:3px;font-size:11px;line-height:14px;font-weight:800;color:#3a3d45} #club .ck.fc u{display:flex;gap:2px;text-decoration:none} #club .ck.fc u i{flex:1;height:5px;background:#dcd7ce;transform:skewX(-14deg)} #club .ck.fc u i.on{background:var(--w-red)}
-#club .ck.tr{padding:10px 12px 0} #club .ck.tr .rw{display:flex;align-items:flex-end;gap:8px;height:60px;padding:0 4px} #club .ck.tr .rw>svg{width:40px;height:52px;filter:drop-shadow(0 0 8px rgba(255,190,60,.6))} #club .ck.tr .rw>i{width:38px;display:flex;justify-content:center;color:#c9c3ba} #club .ck.tr .rw i svg{width:26px;height:34px}
-#club .ck.tr .sh{display:block;height:7px;margin:0 -12px;background:linear-gradient(#a8803a,#5b3f16)}
+#club .cshelf{position:relative;flex:none;display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2);overflow:hidden;color:var(--w-ink);text-align:left;cursor:pointer}
+#club .cshelf .lbx{font:italic 900 12px/1 var(--f-num);letter-spacing:.08em}
+#club .cshelf.st>:is(svg,img){display:block;width:100%;height:150px;margin:0;object-fit:cover}
+#club .cshelf.tr{padding:10px 12px 0} #club .cshelf.tr .rw{display:flex;align-items:flex-end;gap:8px;height:60px;padding:0 4px} #club .cshelf.tr .rw>svg{width:40px;height:52px;filter:drop-shadow(0 0 8px rgba(255,190,60,.6))} #club .cshelf.tr .rw>i{width:38px;display:flex;justify-content:center;color:#c9c3ba} #club .cshelf.tr .rw i svg{width:26px;height:34px}
+#club .cshelf.tr .sh{display:block;height:7px;margin:0 -12px;background:linear-gradient(#a8803a,#5b3f16)}
 /* ==== 第3弾 ロッカールーム(→docs/63 §63.10) ==== */
 /* 課題の数字 */
 .lk-num{position:relative;width:100%;max-width:360px;box-sizing:border-box;padding:6px;border-radius:11px;color:#fff;background:linear-gradient(180deg,#3a3d46,#15171c 12%,#0b0c10 88%,#2a2d35);box-shadow:0 0 0 1px #000,0 0 0 2px #4a4e59,0 6px 16px rgba(0,0,0,.4);animation:fadeIn .4s .45s both}
@@ -2909,3 +2845,5 @@ body.th-wl #club .chd.tight .num b{font-size:16px} body.th-wl #club .chd.tight .
  body.th-wl #club .chd .num b{font-size:16px} body.th-wl #club .chd .num b i{font-size:10px} body.th-wl #club .chd .num small{font-size:9px;letter-spacing:0}
  body.th-wl #club .chd.tight .num b{font-size:14.5px} body.th-wl #club .chd.tight .num b i{font-size:9px}
 }
+/* 戦略方針の札: 中の行を板の斜めの線に沿わせる(下の行ほど左から) */
+#club .cabm .m-tc .tcs>.tcp:nth-last-child(2){margin-left:3.6px} #club .cabm .m-tc .tcs>.tcp:nth-last-child(3){margin-left:7.2px} #club .cabm .m-tc .tcs>.tcp:only-child{margin-left:3.6px}

@@ -442,6 +442,16 @@ const TUNING={
     //   fx … 足元の演出: dustMs 砂埃の長さ / dustCd 同じ人の砂埃の間隔 / skidMs スライディングの跡の長さ / netMs ネットの揺れの長さ / netAmp 揺れの大きさ(u)
     cam:{ z0:1.08, z1:1.22, zoneU:0.28, yFollow:0.4, tau:700 },
     fx:{ dustMs:520, dustCd:650, skidMs:1600, netMs:1400, netAmp:0.02 },
+    // 戦術の動き(見た目だけ。→docs/64)。座標はチームのフレーム(h 0〜1・中央からの横のずれ 0〜0.5)
+    //   wide・wideIn … 幅を取る人の横(中央突破の指示のとき wideIn)/ wideX … 外の選手とみなす横 / half・tuck … 内側のレーン・逆サイドの SB の絞り / wideK … 寄る強さ
+    //   restH・restMax … 残りの守備がボールから下がる深さ・上がる限度 / boxH・boxY・boxK … ゴール前の分担を始めるボールの高さ・横・強さ / pinK … CF が最後のラインに張る強さ
+    //   narrow・slide … 守備の横の縮み・ボール側への寄せ / gapMF・gapFW・compK … 最終ラインから中盤・前線までの幅と詰める強さ / cover・coverK … カバーの距離と強さ
+    //   markH・markD・markK・goalSide … マークする深さ・届く距離・強さ・ゴール側に立つ幅 / ckAtk・ckZone … CK の攻撃の持ち場・守備のゾーン([h, ニア側が正の横])
+    //   sepU・sepV・sepMate・sepOpp・sepN … 重なりをほどく距離(画面の u・v)・味方と相手の倍率・くり返し / press・duel … 寄せる1人・競る相手が止まる距離 / bump・bumpMs … すれ違うときによける距離(sep の倍率)と速さ
+    tact:{ on:true, wide:0.42, wideIn:0.34, wideX:18, half:0.21, tuck:0.16, wideK:0.65, restH:0.14, restMax:0.56, boxH:0.74, boxY:0.2, boxK:0.7, pinK:0.6,
+      narrow:0.8, slide:0.22, gapMF:0.17, gapFW:0.34, compK:0.6, cover:0.08, coverK:0.65, markH:0.4, markD:0.16, markK:0.6, goalSide:0.022,
+      ckAtk:[[0.945,0.07],[0.91,-0.01],[0.94,-0.1],[0.9,0.08],[0.82,0.03],[0.8,-0.17],[0.55,0.12],[0.5,-0.12]], ckZone:[[0.955,0.055],[0.96,0],[0.955,-0.06]],
+      sepU:0.05, sepV:0.075, sepMate:1.3, sepOpp:1, sepN:8, press:0.045, duel:0.036, bump:0.95, bumpMs:150 },
     // セットプレー(→docs/29 §29.6): pre … 蹴る前に帯を出して並びを見せる時間(ms)/ zoom … そのときのカメラの寄りの上乗せ / wallM … 壁までの距離(m)/ wallN … 壁の人数
     sp:{ pre:900, zoom:0.08, wallM:9.15, wallN:4 },
     // キックオフの前(→docs/29): wipeMs … 得点のあとの幕 / beat … 幕が明けてから笛まで(実時間の ms)/ mine・opp … 幕の色(こちらの得点・失点)/ h0・squeeze … 隊列の h0 より前を縮めて自陣に収める / ownH … いちばん前 / circH・circX … 相手がセンターサークルの外に立つ
