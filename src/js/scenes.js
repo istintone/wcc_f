@@ -113,32 +113,10 @@ function sndCrowdBurst(){ if(sndOk())noiseBurst(now(),1.6,0.22,"bandpass",600,90
 
 /* ---- 結果(→docs/07 §7.12): スコア・得点者・チームの数字・採点・MVP ---- */
 /**
- * リーグの最終節の昇格・降格・残留の帯(→docs/19・docs/14 §14.67)。
- * 昇格 = 金の文字と金の縁の「Congratulations! Go to Next Division!」、降格 = 同じ形でグレー、残留 = 小さく控えめ
- */
-function divBannerHtml(x){
-  const rest=x.slice(2), div=(rest.match(/(Premier|1st|2nd) Div/)||[""])[0];
-  if(/^⬆/.test(x))return '<div class="res-div up"><b>Congratulations!</b><span>Go to Next Division!</span><small>次の周から '+div+'</small></div>';
-  if(/^⬇/.test(x))return '<div class="res-div down"><b>Relegated…</b><span>Back to '+div+'</span><small>次の周は '+div+'</small></div>';
-  return '<div class="res-div stay"><b>'+rest+'</b></div>';
-}
-function goalsOf(M,side){
-  return M.events.filter(e=>e.type==="shot"&&e.res==="goal"&&e.side===side)
-    .map(e=>'<li><i>'+(e.at?e.min+"+":e.min+"'")+'</i>'+nm(e.by)+(e.sp==="pk"?" (PK)":e.sp==="fk"?" (FK)":"")+'</li>').join("");
-}
-/**
  * 試合の記録(→docs/07 §7.12): カード(警告・2枚目の警告で退場・一発退場)と交代を、チームごとに時間の順に。
  * 交代は ▲ 入った選手 / ▼ 出た選手。退場した選手の名前には線を引く
  */
 const evMin=e=>e.at?(e.half===1?"45+":"90+"):e.min+"'";
-function matchLogOf(M,side){
-  const L=M.events.filter(e=>e.side===side&&((e.type==="foul"&&e.card)||e.type==="sub"));
-  return L.map(e=>{
-    if(e.type==="sub")return '<li class="rl-sub"><i>'+evMin(e)+'</i><span><b class="in">▲ '+nm(e.in)+'</b><s class="out">▼ '+nm(e.out)+'</s></span></li>';
-    const k=e.card==="y"?["y",""]:e.card==="yr"?["yr","退場(警告2枚)"]:["r","一発退場"];
-    return '<li class="rl-cd '+k[0]+'"><i>'+evMin(e)+'</i><span><em class="ck '+k[0]+'"></em><b>'+nm(e.by)+'</b>'+(k[1]?'<small>'+k[1]+'</small>':'')+'</span></li>';
-  }).join("");
-}
 const POS_ORD={ GK:0, DF:1, MF:2, FW:3 };
 /** 採点の色: 7.5 以上は金、5.5 以下は青 */
 const rateCls=r=>r>=7.5?"hi":r<=5.5?"lo":"";
@@ -151,45 +129,6 @@ function resStatsHtml(M,ST){
   return '<div class="res-st" style="--hc:'+teamColor(M.home)+';--ac:'+teamColor(M.away)+'">'+rows.map(([l,k,u])=>{
     const h=ST.H[k], a=ST.A[k], sh=h+a?Math.round(h/(h+a)*100):50;
     return '<div><b>'+h+u+'</b><span><i>'+l+'</i><em style="--p:'+sh+'%"></em></span><b>'+a+u+'</b></div>'; }).join("")+'</div>';
-}
-function sceneResult(M,last,go){
-  bgmPlay("club");
-  const H=M.home, A=M.away, pso=M.pso, res=resOf(M), RT=matchRatings(M), ST=matchStats(M);
-  const mvp=RT.mvp?RT.list.find(x=>x.id===RT.mvp):null;
-  const stHtml=resStatsHtml(M,ST);
-  // 採点は両チーム(左に自チーム・右に相手。→docs/14)
-  const side=sd=>RT.list.filter(x=>x.side===sd).sort((x,y)=>POS_ORD[CARDS[x.id].pos]-POS_ORD[CARDS[y.id].pos]||y.r-x.r);
-  const rtCol=(sd,T)=>'<div class="col"><h4 style="--tc:'+teamColor(T)+'">'+T.short+'</h4>'+side(sd).map(x=>{ const c=CARDS[x.id];
-    return '<span class="'+(x.id===RT.mvp?'mvp':'')+'"><i class="pos '+c.pos.toLowerCase()+'">'+c.pos+'</i><b>'+nameOf(c)+
-      (x.g?'<u>'+"⚽".repeat(Math.min(3,x.g))+'</u>':'')+'</b><em class="'+rateCls(x.r)+'">'+rateTxt(x.r)+'</em></span>'; }).join("")+'</div>';
-  const rtHtml='<div class="res-rt two">'+rtCol("H",H)+rtCol("A",A)+'</div>';
-  const lgH=matchLogOf(M,"H"), lgA=matchLogOf(M,"A");
-  const logHtml=lgH||lgA?'<div class="res-log"><h4>カード ・ 交代</h4><div class="rl-cols"><ul>'+lgH+'</ul><ul class="a">'+lgA+'</ul></div></div>':'';
-  const mv=mvp?'<div class="res-mvp">'+(artSrc(CARDS[mvp.id],"play")?'<img class="mvp-art" src="'+artSrc(CARDS[mvp.id],"play")+'" alt="">':'')+
-      '<i>MVP</i><b>'+nameOf(CARDS[mvp.id])+'</b><em>'+rateTxt(mvp.r)+'</em><small>'+(mvp.side==="H"?H.short:A.short)+'</small></div>':'';
-  sceneShow("sc-res r-"+res.toLowerCase(),
-    '<div class="res-mark">'+(typeof LOGO_IMG!=="undefined"&&LOGO_IMG.ball?'<img src="'+LOGO_IMG.ball+'" alt="">':logoMarkSvg(300,"wm"))+'</div>'+   // 透かしは TOP のロゴのボール(→docs/14 §14.171)
-    '<div class="res-word">'+res+'</div>'+
-    '<div class="res-score">'+
-      '<div class="rs">'+emblemSvg(H,40)+'<b>'+H.short+'</b></div>'+
-      '<div class="rn"><b class="cnt" data-v="'+H.score+'">0</b><i>-</i><b class="cnt" data-v="'+A.score+'">0</b></div>'+
-      '<div class="rs">'+emblemSvg(A,40)+'<b>'+A.short+'</b></div></div>'+
-    (pso?'<div class="res-pso">PK '+pso[0]+' - '+pso[1]+'</div>':'')+
-    // リーグの最終節: 昇格・降格・残留の知らせ(→docs/19)
-    ((last&&last.lines||[]).filter(x=>/^(⬆|⬇|🛡|➡) /.test(x)).map(divBannerHtml).join(""))+
-    '<div class="res-goals"><ul>'+goalsOf(M,"H")+'</ul><ul class="a">'+goalsOf(M,"A")+'</ul></div>'+
-    mv+                                            // MVP は上の段(得点者の下。→docs/14)
-    stHtml+logHtml+rtHtml+
-    '<div class="touch sm">TOUCH</div>',
-    { next:()=>go(RT), lock:1400 });
-  // スコアのカウントアップ
-  SC.el.querySelectorAll(".cnt").forEach(el=>{
-    const v=+el.dataset.v; let i=0;
-    const tick=()=>{ el.textContent=i; if(i<v){ i++; setTimeout(tick,260); } };
-    setTimeout(tick,500);
-  });
-  sndCrowd(false);
-  if(res==="WIN")setTimeout(sndFanfare,300); else if(res==="LOSE")setTimeout(sndLose,300); else setTimeout(()=>sndUi("ok"),300);
 }
 
 /* ---- ロッカールーム(→docs/07 §7.12・docs/08 §8.11): 秘書のまとめ + 目立った選手1〜2人の一言 + 成長 ---- */
@@ -244,22 +183,7 @@ function lockerBgHtml(team){
     '<div class="lk-tape l"><span>'+tape+'</span></div>'+
     '<div class="lk-glow"></div></div>';
 }
-/** 負けた試合の課題: 数字を両チームで並べ、下に次の練習 */
-function lockerNumHtml(I,H,A){
-  const sum=(I.a+I.b)||1;
-  return '<div class="lk-num"><div class="ln-v"><span><small>'+H.short+'</small><b>'+I.a+(I.u?'<em>'+I.u+'</em>':'')+'</b></span><i>'+I.lb+'</i><span class="op"><small>'+A.short+'</small><b>'+I.b+(I.u?'<em>'+I.u+'</em>':'')+'</b></span>'+
-    '<u><s style="width:'+Math.round(I.a/sum*100)+'%"></s></u></div><div class="ln-n"><small>NEXT</small><b>'+I.next+(I.rest?'':'<em>'+STAT_LABEL[I.p]+'</em>')+'</b></div></div>';
-}
 /** タグの増減: 選手の札に貼る・はがれる。1人に何枚も付くときは、下から重ねて貼る(見せるのは3枚まで、残りは +N) */
-const LK_TAG={ at:1.1, step:0.22 };   // 貼り始め・1枚ごとの間(秒)
-function lockerTagsHtml(who,team){
-  let n=0;
-  return '<b class="lk-h">TAGS</b><div class="lk-tags">'+who.map(w=>{
-    const on=w.tags.filter(t=>!t.off), off=w.tags.filter(t=>t.off), all=on.concat(off), show=all.slice(0,3), art=w.id&&artSrc(CARDS[w.id],"play"), k=show.length-1;
-    return '<div class="lt'+(on.length?'':' gone')+'" style="--x:'+k+'"><span class="lt-c">'+(w.id?(art?'<img src="'+art+'" alt="">':''):emblemSvg(team,46))+'<i>'+(w.id?nameOf(CARDS[w.id]):team.short)+'</i></span><span class="lt-t">'+
-      show.map((t,i)=>{ const L=[...t.name].length; return '<b class="'+(t.off?'off':t.bad?'bad':'')+(L>8?' ln':'')+' r'+(i%3)+'" style="--d:'+(LK_TAG.at+LK_TAG.step*n++).toFixed(2)+'s;font-size:'+(L>8?8.5:Math.min(11,62/L)).toFixed(1)+'px">'+t.name+'</b>'; }).join("")+
-      '</span>'+(all.length>3?'<em>+'+(all.length-3)+'</em>':'')+'</div>'; }).join("")+'</div>';
-}
 /** 収入の行を短く。{ money:HTML, rest:ほかの行 } */
 function lockerMoney(L){
   const out=[], rest=[]; let m;
@@ -269,31 +193,6 @@ function lockerMoney(L){
     else rest.push(x);
   }
   return { money:out.length?'<div class="lk-mo">'+out.join("")+'</div>':'', rest };
-}
-function sceneLocker(M,last,RT,go){
-  const H=M.home, A=M.away, pso=M.pso, res=resOf(M);
-  const gl0=last&&last.gl||[], gset=new Set(gl0);
-  const mo=lockerMoney((last&&last.lines||[]).filter(x=>!/^カード:/.test(x)&&!gset.has(x))), rl=mo.rest, iss=lockerIssue(CL.S);
-  const sps=lockerSpeakers(last,RT), said=new Set(sps.map(sp=>sp.line));
-  const tm=tagMoves(CL.S,gl0.filter(x=>!said.has(x))), gl=tm.rest;                // 吹き出しで話した知らせは繰り返さない
-  sceneShow("sc-lock",
-    lockerBgHtml(H)+
-    '<div class="lk-head"><b>LOCKER ROOM</b><small>'+H.short+' '+H.score+' - '+A.score+' '+A.short+(pso?' (PK '+pso[0]+'-'+pso[1]+')':'')+'</small></div>'+
-    '<div class="lk-sec">'+(typeof secAv==="function"?secAv(CL.S):'<i class="sec-ic">SEC</i>')+'<div><b class="sec-nm">'+secOf(CL.S).name+'</b><p>'+(iss?iss.say+iss.ask:secSay(CL.S,res.toLowerCase()))+'</p>'+
-      (rl.length?'<ul>'+rl.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+'</div></div>'+
-    (iss?lockerNumHtml(iss,H,A):'')+
-    sps.map((sp,i)=>'<div class="lk-pl" style="animation-delay:'+(0.4+i*0.45)+'s">'+
-      '<div class="lk-card">'+cardHtml(sp.id,"s")+'</div>'+
-      '<div class="lk-say"><b>'+nameOf(CARDS[sp.id])+'</b><p>「'+lockerSay(sp,res)+'」</p>'+
-        (sp.line?'<em class="hi">'+sp.line+'</em>':sp.r!=null?'<em>採点 '+rateTxt(sp.r)+'</em>':'')+'</div></div>').join("")+
-    (tm.who.length?lockerTagsHtml(tm.who,H):'')+
-    (gl.length?'<ul class="lk-grow">'+gl.map((x,i)=>'<li style="animation-delay:'+(1.2+i*0.12)+'s"'+
-      (/覚醒|黄金|★5/.test(x)?' class="hi"':'')+'>'+x+'</li>').join("")+'</ul>':'')+mo.money+
-    '<div class="touch sm">TOUCH</div>',
-    { next:go, lock:900 });
-  setTimeout(()=>sndUi("ok"),200);
-  if(tm.who.length){ const el=SC.el.querySelector(".lk-tags"); el.querySelectorAll(".lt-t b").forEach((b,i)=>setTimeout(()=>{ if(el.isConnected)sndUi("pop"); },(LK_TAG.at+LK_TAG.step*i)*1000)); }
-  if(gl0.some(x=>/覚醒|黄金|★5/.test(x)))setTimeout(()=>sndShimmer(true),900);
 }
 
 /* ---- 優勝のウイニングショット(→docs/08 §8.11)。大会の優勝すべてで、ロッカールームの代わりに出す ---- */

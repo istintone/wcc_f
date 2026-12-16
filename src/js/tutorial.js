@@ -65,7 +65,7 @@ const TUT={ on:false, steps:null, i:0, done:null, wait:null, id:null };
 const tutState=S=>S.tut||(S.tut={ seen:{}, off:false, match:false });
 /** showClub のたびに呼ぶ。初めての場面なら案内を出す */
 function tutCheck(){
-  const S=CL.S; if(!S||TUT.on)return;
+  const S=CL.S; if(!S||TUT.on||CL.am)return;
   const T=tutState(S); if(T.off||S.termOver||(S.sec&&!S.sec.chosen))return;
   const ready=!!(S.mgr&&S.club&&S.biz&&S.biz.sp);   // 登録が済む前は setup の場面だけ(→docs/36 §36.6)
   if(document.querySelector("#club .kmodal")||(typeof SC!=="undefined"&&SC.el&&/\bon\b/.test(SC.el.className))||CL.chat)return;

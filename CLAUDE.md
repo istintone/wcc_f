@@ -46,6 +46,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | 試合前のマッチアップ(両チームの色の面・VS)を変える | `src/css/matchup.css` と `clubui.js` の `muCabHtml`(クラス名は `mq-` で始める)。正本は docs/65 §65.13 |
 | 盤面の芝・ライン・置き場所(SQUAD・準備・試合で共通)を変える | `src/js/turf.js` と `src/css/turf.css`。`cabFit` と `fitBoard` では計算しない。正本は docs/65 §65.15 |
 | 幕間(HOME→準備・準備→マッチアップ・マッチアップ→試合の白い画面)を変える | `src/js/interlude.js` と `src/css/interlude.css`。長さは `TUNING.view.itl`。正本は docs/65 §65.16 |
+| 試合のあと(RESULT・STATS・MVP・ロッカールームのページと、盤面に浮かぶ採点・タグ)を変える | `src/js/aftermatch.js` と `src/css/aftermatch.css`(クラス名は `am-` で始める)。秒数は `TUNING.view.am`。正本は docs/66 |
 | 共通ヘッダー(黒と赤の斜めの帯)を変える | `src/css/head.css` と `clubui.js` の `HEAD_BG` / `homeHeadHtml`。正本は docs/65 §65.12 |
 | CARDS のアルバム(クラブのページ・見出しの札)を変える | `src/js/album.js` と `src/css/album.css`(クラス名は `alb-` で始める)。カードの絵柄は `clubui.js` の `cardHtml`。正本は docs/65 §65.11 |
 | 本家との対応表を直す | `tools/gen_kp_design.py` の `MAP` → 実行して docs/04 に書き出す(手で編集しない) |
@@ -75,7 +76,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | 称号・年俸・引き継ぎを変える | `term.js` の `TITLES` と `data.js` の `TUNING.term` → `clubtest.js`。正本は docs/05 §5.8 |
 | 実在クラブ・選手を直す・足す | `tools/squads.local.txt`(実名・Git管理外)→ `python tools/gen_cards.py` → `src/js/realcards.js`(偽名・生成物)と `packs/real.local.json`。**realcards.js は手で編集しない**  オールタイムレジェンド(伝説のチーム)は `tools/legends.local.txt` → 同じ `gen_cards.py` → `LEGEND_CLUBS` / `LEGEND_ROWS`(レアリティ A。正本は docs/43) ルーキーカード(RC)は `tools/rookies.local.txt` → `ROOKIE_ROWS`(正本は docs/43 §43.7) |
 | 場面(タイトル・対戦カード・結果・カード排出)を変える | `src/js/scenes.js`(描画)と `base.css` の末尾。設計の正本は docs/07 |
-| 試合のあと(採点・チームの数字・ロッカールーム・優勝の撮影・排出の予兆・リプレイ)を変える | 採点は `engine.js` の `matchRatings` と `TUNING.rate` → `enginetest.js` の ⑨。場面は `scenes.js`、話す選手の知らせは `grow.js` の `newsOf`、リプレイは `main.js` の `stepReplay`。正本は docs/07 §7.12 |
+| 試合のあと(採点の計算・ロッカールームの言葉・優勝の撮影・排出の予兆・リプレイ)を変える | 採点は `engine.js` の `matchRatings` と `TUNING.rate` → `enginetest.js` の ⑨。場面は `scenes.js`、話す選手の知らせは `grow.js` の `newsOf`、リプレイは `main.js` の `stepReplay`。正本は docs/07 §7.12 |
 | HOME の直近の試合・クラブ新聞(見出し・ゴシップ)を変える | 文の型と記事は `paper.js`、数は `TUNING.paper`、紙面は `clubui.js` の `lastHtml` / `paperHtml`。正本は docs/07 §7.13 |
 | コミュニケーションのチャット(吹き出し)を変える | `clubui.js` の `commChatHtml` / `chatResult` と `theme.css` の「チャット」。正本は docs/07 §7.14。会話の言葉(場面の話しかけ・監督の言葉・返事・相談)は `talks.js`、場面と相談の仕組みは `grow.js` の `voiceScene` / `worryOf` / `doConsult`(正本は docs/39) |
 | 実在選手に似せた絵(シグネチャー)を足す・取り込む | 絵の置き場は `assets/art/signature/<クラブid>/<カードid>_<名前>.png`(Git管理外。**公開しない**)→ `python tools/gen_signature_art.py` → `packs/sig.local.json` → `build.py --real`。進み具合は `python tools/gen_art_checklist.py` → `tools/art_checklist.local.html`(実名と絵の見本つき)。ゲームの側は `PACK.art` と `clubui.js` の `artSrc`。正本は docs/42 |
@@ -93,7 +94,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | 見た目の決まり(ネオンのデザインシステム: 地・パネル・ボタン・タブ・アイコン・書体)を変える | `src/css/neon.css`(既定の th-bk にだけ掛かる。トークンは先頭の `--n-*` と `--fs-*`)、アイコンは `clubui.js` の `TAB_ICON`、書体は build.py の `FONTS`(英字と数字は `--f-num` に通す。カードだけは Oswald のまま)。地の透かしは `LOGO_IMG.wm`(`tools/gen_logo.py`)。正本は docs/14 §14.18・§14.19。**既定のホワイト × レッドは `src/css/white.css`**(`body.th-wl` にだけ掛かる。部品の名前は同じ。正本は §14.21) |
 | テーマ(色)を足す・変える | `src/css/theme.css` の先頭のトークン(`--t-*`)の組。名前は `settings.js` の `THEMES`。**既定は暗い地の `th-bk`**(th-wr の形 + 暗い色の組。白を直に書いた部品は theme.css の末尾で直す)。設計の正本は docs/07 §7.8 |
 | カードの見た目を変える | `clubui.js` の `cardHtml`(構成)と `theme.css` の「カード」(意匠) |
-| 音を変える | `src/js/sound.js`(Web Audio で合成。音声ファイルは持たない)。BGM は末尾の `BGM_TRACKS`(曲)と `bgmPlay`(どこで鳴らすかは `showClub` / `newMatch` / `sceneResult` / タイトル)。正本は docs/14 §14.9 |
+| 音を変える | `src/js/sound.js`(Web Audio で合成。音声ファイルは持たない)。BGM は末尾の `BGM_TRACKS`(曲)と `bgmPlay`(どこで鳴らすかは `showClub` / `newMatch` / タイトル)。正本は docs/14 §14.9 |
 | データの一覧を見る(手元だけ。実名入り) | カードのデザインの見本(レア度の並び・ATLE をチームごと・押すと大きいカードと裏)は `python build.py --real` → `python tools/gen_card_gallery.py` → `tools/card_gallery.local.html`、タグとコンビは `node tools/gen_tag_list.js` → `tools/tag_list.local.html`、相手チームと試合の外の出来事は `node tools/gen_world_lists.js [たね]` → `tools/team_list.local.html` / `tools/event_list.local.html`(どれも `.csv` も出る。公開しない) |
 | 公開用を作る | `python build.py --dist` → `dist/`(index.html・manifest・sw.js・アイコン)。実名は入らない |
 | 公開する(外に出る操作。決めたときだけ) | `python tools/publish.py` → https://istintone.github.io/wcc_f/ |

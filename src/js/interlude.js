@@ -9,9 +9,12 @@ const itlOff=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 const itlWait=ms=>new Promise(r=>{ const t=setTimeout(done,ms); function done(){ clearTimeout(t); ITL.skip=null; r(); } ITL.skip=done; });
 /** 幕を、いまのディスプレイ(ヘッダーの下からベゼルの下端まで。準備と試合で同じ場所)に重ねる */
 function itlShow(cls){
-  const d=document.querySelector("#club .cab-disp"), h=d&&d.querySelector(".cab-hud"); if(!h)return false;
-  const D=d.getBoundingClientRect(), H=h.getBoundingClientRect(), el=document.createElement("div");
-  el.id="itl"; el.className=cls||""; el.style.cssText="left:"+(D.left+7)+"px;top:"+(H.bottom+6)+"px;width:"+(D.width-14)+"px;height:"+(D.bottom-12-H.bottom-6)+"px";
+  const on=document.querySelector("#club.on"), d=on&&on.querySelector(".cab-disp"), h=d&&d.querySelector(".cab-hud"), q=e=>e.getBoundingClientRect(), el=document.createElement("div"); let R;
+  if(h){ const D=q(d), H=q(h); R=[D.left+7,H.bottom+6,D.width-14,D.bottom-12-H.bottom-6]; }
+  else if(on)return false;
+  else{ const V=q(document.getElementById("viewWrap")), K=q(document.getElementById("ticker")); R=[V.left,V.top,V.width,K.bottom-V.top]; }   // 試合の台(→docs/66)
+  if(!(R[2]>0&&R[3]>0))return false;
+  el.id="itl"; el.className=cls||""; el.style.cssText="left:"+R[0]+"px;top:"+R[1]+"px;width:"+R[2]+"px;height:"+R[3]+"px";
   el.innerHTML='<b class="l">'+itlMark()+'</b><b class="r">'+itlMark()+'</b>';
   el.addEventListener("pointerdown",e=>{ e.stopPropagation(); if(ITL.skip)ITL.skip(); });
   if(ITL.el)ITL.el.remove(); document.body.appendChild(ITL.el=el); return true;
@@ -20,6 +23,11 @@ function itlEnd(){ if(ITL.el)ITL.el.remove(); ITL.el=null; ITL.on=false; ITL.ski
 /** 途中で何が起きても操作不能にならないように、最後は必ず片づける */
 async function itlRun(f){ ITL.on=true; try{ await f(); }finally{ itlEnd(); } }
 
+/** 白くなってから go で中身を替え、幕を薄くして見せる(試合のあと。→docs/66) */
+function itlSwap(go){
+  if(itlOff()||!itlShow("fin")){ go(); return; }
+  const T=TUNING.view.itl; itlRun(async()=>{ await itlWait(T.fade+T.hold); go(); ITL.el.className="fade"; ITL.on=false; await itlWait(T.fade); });
+}
 /** HOME → 準備。準備の画面は白い幕の下にもう用意してある。go … 準備の画面を描く */
 function itlPrep(go){
   CL._vk=null; go(); if(itlOff()||!itlShow("in"))return;

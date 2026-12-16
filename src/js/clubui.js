@@ -202,6 +202,7 @@ function showClub(keepScroll){
   briefCheck();   // 準備の段に入ったら秘書のブリーフィング(→docs/46)
   msBind();       // HOME の試合の帯(→docs/45 §45.16)
   fitMid(); cabFit(); cabWheelBind();
+  if(CL.am&&!ITL.on)amPaint(true);   // 試合のあとの途中で描き直されたら、いまのページを入れ直す(→docs/66)
   cuRun(el);      // 数字の数え上げ(→docs/60 U6)
   swipeBind();    // 指でめくる(→docs/60 U8)
 }
@@ -399,7 +400,7 @@ function briefOf(S){
 /** 準備の段に入ったとき(描き終わりから)。同じ試合の準備の中では、1つの段で自動に出すのは1回。練習の段は先に結果の行を知らせの帯で流す */
 function briefCheck(){
   const S=CL.S;
-  if(CL.flow!=="prep"||!S||S.termOver)return;
+  if(CL.flow!=="prep"||!S||S.termOver||CL.am)return;
   const st=briefStep(S);
   if(st===1&&CL.msg&&CL.msg.length){ const L=CL.msg.slice(); CL.msg=[]; infoBar(L); }   // 練習の段は前の試合の結果の行を知らせの帯で流す(アドバイスは段の上に常にある)
 }
@@ -1425,6 +1426,7 @@ function trainCabHtml(){
 }
 /** 準備の筐体の操作(練習・コーチング・視察・戦略方針) */
 function prepCab(){
+  if(CL.am)return amCab();   // 試合のあと(→docs/66)
   if(CL.flow!=="prep"||!CL.S||!CL.S.g)return null;
   const adv=f=>()=>{ const g=f(); if(g){ cabSayAgain(); g(); } };
   if(CL.S.g.step==="train")return { k:trKey, ok:trOk, back:trBack, kp:adv(trAdvice) };
@@ -2921,10 +2923,12 @@ function matchReportData(S,M,L,RT){
   const shots=M.events.filter(e=>e.type==="shot").map(e=>[e.min,e.side,e.by,e.res,e.sp||""]);
   const sk={}; for(const e of M.events)if(e.side==="H"&&e.sk)sk[e.sk]=(sk[e.sk]||0)+1;
   const mine=RT.list.filter(x=>x.side==="H").sort((a,b)=>b.r-a.r);
+  const rts=sd=>RT.list.filter(x=>x.side===sd&&CARDS[x.id]).sort((x,y)=>POS_ORD[CARDS[x.id].pos]-POS_ORD[CARDS[y.id].pos]||y.r-x.r).map(x=>[x.id,x.r,x.g]);
   const pr=(T)=>T.st.pass?Math.round(T.st.passOk/T.st.pass*100):0;
   return { no:S.played, comp:L.comp, label:L.label||"", opp:L.opp, hg:L.hg, ag:L.ag, pso:L.pso||null,
     poss:all?Math.round(H.st.steps/all*100):50, sh:[H.st.shots,A.st.shots], on:[H.st.onT,A.st.onT], pass:[pr(H),pr(A)],
     shots:shots.filter(x=>x[3]==="goal").concat(shots.filter(x=>x[3]!=="goal")).slice(0,16).sort((a,b)=>a[0]-b[0]), sk:Object.entries(sk).sort((a,b)=>b[1]-a[1]).slice(0,4), best:mine.slice(0,3).map(x=>[x.id,x.r]), low:mine.length?[mine[mine.length-1].id,mine[mine.length-1].r]:null,
+    rt:{ H:rts("H"), A:rts("A"), mvp:RT.mvp },   // 両チームの採点(→docs/66)
     kpCh:M.events.filter(e=>e.type==="kp"&&e.side==="H").length };
 }
 /** 次への課題: 数字から1〜2つ */
@@ -2949,9 +2953,10 @@ function mrepModalHtml(){
     no(["01","数字"])+'<table class="sr-ax mr-ax"><thead><tr><th></th><th>'+myTeam(S).short+'</th><th></th><th>'+t.short+'</th></tr></thead><tbody>'+
       bar("支配率",r.poss,100-r.poss,"%")+bar("シュート",r.sh[0],r.sh[1])+bar("枠内",r.on[0],r.on[1])+bar("パス成功",r.pass[0],r.pass[1],"%")+'</tbody></table>'+
     no(["02","シュートの記録"])+(shots?'<ol class="mr-shots">'+shots+'</ol>':'<p class="dim">シュートなし</p>')+
-    no(["03","効いたもの"])+'<ul class="sr-key">'+r.best.map((b,i)=>'<li><i>'+(i?'':'MVP')+'</i><b>'+nm(b[0])+'</b><span>採点 '+b[1].toFixed(1)+'</span></li>').join("")+
+    (r.rt?no(["03","採点"])+'<div class="mr-rt">'+["H","A"].map(k=>'<ul>'+r.rt[k].map(x=>CARDS[x[0]]?'<li><i>'+CARDS[x[0]].pos+'</i><span>'+nm(x[0])+(x[2]?'<small>'+x[2]+'得点</small>':'')+'</span><b class="'+amCls({ id:x[0], r:x[1] },r.rt.mvp)+'">'+rateTxt(x[1])+'</b></li>':'').join("")+'</ul>').join("")+'</div>':'')+
+    no([r.rt?"04":"03","効いたもの"])+'<ul class="sr-key">'+r.best.map((b,i)=>'<li><i>'+(i?'':'MVP')+'</i><b>'+nm(b[0])+'</b><span>採点 '+b[1].toFixed(1)+'</span></li>').join("")+
       r.sk.map(s=>'<li><i>SK</i><b>'+s[0]+'</b><span>'+s[1]+'回</span></li>').join("")+'</ul>'+
-    no(["04","次への課題"])+'<ol class="sr-notes">'+mrepAdvice(r).map(x=>'<li>'+x+'</li>').join("")+'</ol>'+
+    no([r.rt?"05":"04","次への課題"])+'<ol class="sr-notes">'+mrepAdvice(r).map(x=>'<li>'+x+'</li>').join("")+'</ol>'+
     '<footer class="sr-sign"><small>以上、ご報告いたします。</small><div><span>報告者</span><b>'+se.name+'</b><i class="sr-hanko">'+se.name.slice(0,2)+'</i></div></footer>'+
     '</article></div></div>';
 }
@@ -3212,6 +3217,7 @@ function tabbarHtml(){
     (TAB_ICON[k]?'<svg class="ico" viewBox="0 0 24 24">'+TAB_ICON[k]+'</svg>':'<i>'+ic+'</i>')+'<span>'+l+'</span></button>').join("")+'</nav>';   // SQUAD に兆しの点は出さない(→docs/14 §14.14)
 }
 function clubHtml(){
+  if(CL.am)return amHtml();   // 試合のあと(→docs/66)
   if(CL.paperI!=null)return paperHtml(CL.paperI);
   if(CL.flow==="prep"&&!CL.S.termOver)return prepHtml();
   // フッターのタブの画面には、どれも HOME と同じヘッダ(HOME と SQUAD は自分で出す。→docs/14 §14.105)
@@ -3262,15 +3268,13 @@ function finishFixture(M){
   if(L)addArticle(CL.S,makeArticle(CL.S,M,L,matchRatings(M)));   // クラブ新聞の記事(→docs/07 §7.13)
   if(L)CL.S.mrep=matchReportData(CL.S,M,L,RT0);   // MATCH REPORT の材料(→docs/34 §34.10)
   persist(CL.S);
-  // 結果 → ロッカールーム(大会の優勝なら撮影)→ カード(→docs/07 §7.12)
-  sceneResult(M,L,RT=>{
-    const done=()=>{ sceneHide(); showClub(); };
-    // 任期の最後の試合のあとは、カードの次に授賞式(→docs/37 §37.4)
-    const hof=()=>{ const S=CL.S, h=S.tend&&S.tend.hof; if(h&&h.length&&!S.tend.hofShown){ S.tend.hofShown=true; persist(S); sceneHof(h,done); } else done(); };   // 殿堂入りの式(→docs/56)
-    const aw=()=>{ const S=CL.S; if(S.tAwards&&S.tAwards.length&&!S.tAwShown){ S.tAwShown=true; persist(S); sceneAwards(S.tAwards,hof); } else hof(); };
-    const card=()=>{ if(L&&L.card)sceneCard(L.card,L.cardNew,aw); else aw(); };
-    if(L&&L.lines.some(x=>/^🏆 /.test(x)))sceneTrophy(M,L,card); else sceneLocker(M,L,RT,card);
-  });
+  // 結果 → ロッカールーム(大会の優勝なら撮影)→ カード(→docs/66)
+  const done=()=>{ sceneHide(); showClub(); };
+  // 任期の最後の試合のあとは、カードの次に授賞式(→docs/37 §37.4)
+  const hof=()=>{ const S=CL.S, h=S.tend&&S.tend.hof; if(h&&h.length&&!S.tend.hofShown){ S.tend.hofShown=true; persist(S); sceneHof(h,done); } else done(); };   // 殿堂入りの式(→docs/56)
+  const aw=()=>{ const S=CL.S; if(S.tAwards&&S.tAwards.length&&!S.tAwShown){ S.tAwShown=true; persist(S); sceneAwards(S.tAwards,hof); } else hof(); };
+  const card=()=>{ if(L&&L.card)sceneCard(L.card,L.cardNew,aw); else aw(); };
+  amStart(M,L,RT0,card,L.lines.some(x=>/^🏆 /.test(x))?()=>sceneTrophy(M,L,card):null);
 }
 function onClubClick(e){
   if(ITL.on)return;   // 幕間のあいだは操作を受けない(→docs/65 §65.16)
@@ -3280,6 +3284,7 @@ function onClubClick(e){
   if(act!=="reset")CL.armReset=false;
   if(act!=="strat")CL.armPlay=false;
   if(onSettingsClick(act,b))return;
+  if(act==="amnext"){ amNext(); return; }   // 試合のあとのディスプレイ(→docs/66)
   if(act==="nxgo"){ const v=b.dataset.v, run=()=>{ const t=document.createElement("button"); t.dataset.act=v; onClubClick({ target:t }); };   // 次の試合のパネルまで回してから(→docs/45 §45.16)
     if(CL.nxSpin)CL.nxSpin(run); else run(); return; }
   if(act==="comm")CL.chat=null;
