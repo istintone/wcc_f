@@ -576,11 +576,10 @@ body.tut-on #secBrief{visibility:hidden}   /* 案内の間は準備のアドバ�
 @keyframes tutBlink{50%{opacity:.35}}
 #tut .tut-skip{position:absolute;top:-30px;right:0;border:0;background:rgba(0,0,0,.65);color:#fff;font-family:var(--f-num);font-weight:800;font-size:12px;letter-spacing:.12em;padding:5px 12px;cursor:pointer}
 #tut.top .tut-skip{top:auto;bottom:-30px}
-body.th-wl #club .tut-tile{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px;background:#fff;border-left:5px solid #ffd23f;box-shadow:var(--w-sh)}
+body.th-wl #club .tut-tile{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;padding:12px;background:#fff;border-left:5px solid #ffd23f;box-shadow:var(--w-sh)}
 body.th-wl #club .tut-tile small{display:block;font-family:var(--f-num);font-weight:800;letter-spacing:.14em;font-size:var(--fs-xs,10.5px);color:#c8102e}
 body.th-wl #club .tut-tile b{font-size:var(--fs-l,15px);font-weight:800}
-body.th-wl #club .tut-tile .btn{margin:0;height:40px;padding:0 14px;width:auto}
-body.th-wl #club .tut-tile .btn-sub{grid-column:1/-1;height:30px;font-size:var(--fs-s,12px);justify-self:start;border:0;background:none;color:var(--w-mute);padding:0}
+body.th-wl #club .tut-tile>div{grid-column:1/-1} body.th-wl #club .tut-tile .btn{margin:0;height:42px;min-height:0;padding:0 10px;width:auto;font-size:14px}
 @media (prefers-reduced-motion:reduce){#tut .tut-hole,#tut .tut-ft u,#tut .tut-say{animation:none}}
 /* 試合の盤面と控えを1枚の芝の台に(→docs/33 §33.16)。左の余白をなくしてピッチとベンチをくっつけ、まとめて中央に。
    控えはタッチラインの外のベンチ(少し暗い芝・点線のテクニカルエリア)。台のまわりは金属の縁 */
@@ -2335,15 +2334,6 @@ body.th-wl #deck,#club .cabm .cab-deck{
   background:radial-gradient(120% 60% at 50% 0%,rgba(0,0,0,.16),transparent 60%),linear-gradient(180deg,#d9d6d0 0%,#f3f1ec 30%,#fbfaf7 70%,#ecE9e3 100%)!important}
 body.th-wl #deck::after,#club .cabm .cab-deck::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,#e0213f 0 2px,#1b1d23 2px 100%);box-shadow:0 -2px 6px rgba(0,0,0,.25)}
-/* 枠: ピッチは左・上・下、控えは右・上・下に黒い縁(2つで1つの枠)。内側の影で沈ませる */
-body.th-wl #board,body.th-wl #club .cabm .cab-deck .sq-pitch{
-  box-shadow:inset 0 5px 10px rgba(0,0,0,.45),inset 4px 0 8px rgba(0,0,0,.25),
-    0 -7px 0 #15171c,-7px 0 0 #15171c,0 7px 0 #15171c,-7px -7px 0 #15171c,-7px 7px 0 #15171c,
-    0 -8px 0 #3a3d45,-8px 0 0 #3a3d45,0 8px 0 #3a3d45,-8px -8px 0 #3a3d45,-8px 8px 0 #3a3d45,-4px 10px 16px rgba(0,0,0,.35)!important}
-body.th-wl #bench,body.th-wl #club .cabm .cab-deck .sq-side{
-  box-shadow:inset 0 5px 10px rgba(0,0,0,.5),inset 3px 0 0 #15171c,
-    0 -7px 0 #15171c,7px 0 0 #15171c,0 7px 0 #15171c,7px -7px 0 #15171c,7px 7px 0 #15171c,
-    0 -8px 0 #3a3d45,8px 0 0 #3a3d45,0 8px 0 #3a3d45,8px -8px 0 #3a3d45,8px 8px 0 #3a3d45,4px 10px 16px rgba(0,0,0,.35)!important}
 /* 控えの差し込み口: 札のまわりに暗い溝 */
 body.th-wl #bench .cd,#club .cabm .cab-deck .sq-side .sqc{box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.12)}
 /* 準備と試合で、ヘッダー・ディスプレイの下端・盤面の位置をそろえる(準備から試合へそのままつながる。→docs/62 §62.8)
@@ -2351,15 +2341,6 @@ body.th-wl #bench .cd,#club .cabm .cab-deck .sq-side .sqc{box-shadow:0 0 0 2px r
 #club .cabm .cab-disp>.cab-hud{flex:0 0 46px;height:46px}
 #club .cabm .cab-disp{height:calc(149px + clamp(150px,28dvh,260px))}
 @media (max-height:700px){ #club .cabm .cab-disp{height:calc(149px + clamp(130px,25dvh,200px))} }
-/* 準備の盤面のピッチを、試合のピッチと同じ絵に(芝の縞8本・外の白線・ハーフウェイ・両端のペナルティエリア。センターサークルとゴールエリアは無し) */
-body.th-wl #club .cabm .cab-deck .sq-pitch{background:repeating-linear-gradient(180deg,var(--pitch1) 0 12.5%,var(--pitch2) 12.5% 25%)!important;border-radius:0!important}
-body.th-wl #club .cabm .cab-deck .sq-pitch::before{display:none}   /* 前の絵の外枠。下の外の白線と二重になる */
-body.th-wl #club .cabm .cab-deck .sq-pitch::after{content:"";position:absolute;inset:6px;border:2px solid var(--chalk);pointer-events:none;z-index:0}
-body.th-wl #club .cabm .cab-deck .sq-pitch .pm{border-color:var(--chalk);border-width:2px}
-body.th-wl #club .cabm .cab-deck .sq-pitch .pm.half{left:6px;right:6px;border-width:2px 0 0}
-body.th-wl #club .cabm .cab-deck .sq-pitch .pm.circ,body.th-wl #club .cabm .cab-deck .sq-pitch .pm.ga{display:none}
-body.th-wl #club .cabm .cab-deck .sq-pitch .pm.pa{left:25.5%;right:26%;height:14%}
-body.th-wl #club .cabm .cab-deck .sq-pitch .pm.pa.top{top:6px} body.th-wl #club .cabm .cab-deck .sq-pitch .pm.pa.bot{bottom:6px}
 /* 試合の札を準備(育成)の札と同じ見た目に: 角・影・書体・字の大きさ・レアリティの地。体力のゲージは試合のまま、タグと調子は出さない(→docs/62 §62.8) */
 body.th-wl #deck .cd{border-radius:2px!important;width:44px;height:53px}
 body.th-wl #board .cd{box-shadow:0 2px 0 rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.25)}
@@ -2370,8 +2351,6 @@ body.th-wl #deck .cd.r-K{background:linear-gradient(135deg,#fff 0%,#f4ecd8 45%,#
 body.th-wl #deck .cd.r-L{background:linear-gradient(135deg,#1a1a1a,#3a3226);color:#f3cf6a}
 body.th-wl #bench .cd{height:53px;flex:0 0 53px}
 body.th-wl #deck .cd .mtm{display:none}
-/* 天板は黒(ベゼルと同じ黒でまとめる。上はモニターの陰でさらに暗く) */
-body.th-wl #deck,#club .cabm .cab-deck{background:radial-gradient(120% 50% at 50% 0%,rgba(0,0,0,.5),transparent 60%),linear-gradient(180deg,#14161c 0%,#1c1f26 50%,#23262e 100%)!important}
 /* 準備・SQUAD の札の体力: 試合の札と同じゲージ(札の下の段いっぱい)。調子の札は札の右下の角の外に貼る(→docs/62 §62.8) */
 body.th-wl #club .sqc .stm{position:absolute;left:3px;right:3px;bottom:2px;height:5px;z-index:2;display:block;text-decoration:none;background:rgba(0,0,0,.45);border-radius:2px;overflow:hidden}
 body.th-wl #club .sqc .stm em{position:absolute;left:0;top:0;bottom:0;background:var(--good,#2fae5a);border-radius:2px}
@@ -2476,18 +2455,6 @@ body.th-wl #club .cabm.tab-squad .cab-menu button.cur::after{left:12px;right:12p
 #club .cabm.tab-squad .cab-ti .tw,#club .cabm.tab-squad .cab-ti .td{color:#3a3d45}
 #club .cabm.tab-squad .cab-wheel .lb{color:#8a8e97} #club .cabm.tab-squad .cab-wheel .wi.cur .lb{color:var(--w-red)}
 #club .cabm.tab-squad .cab-wheel .wi.kp .lb{color:#a8801f}
-/* 読み取り面の絵(clubui.js の pitchPrintHtml。→docs/62 §62.11): 縞・白線・ポジションの字を1枚に。前の線は出さない */
-.pzp{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.pzp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pzp .g0{fill:#217c46} .pzp .g1{fill:#1c7040} .pzp .g0.dk{fill:#1c6c3d} .pzp .g1.dk{fill:#186136}
-.pzp .ln{fill:none;stroke:rgba(255,255,255,.6);stroke-width:2} .pzp .ln *{vector-effect:non-scaling-stroke}
-.pzp b{position:absolute;left:0;right:0;margin-top:9px;height:14px;text-align:center;font-family:var(--f-num);font-weight:700;font-size:15px;line-height:14px;letter-spacing:.06em;color:rgba(3,34,16,.72);transform:scaleX(1.3)}
-/* GK は置き場所の枠(キーパーの札より少し大きく。下の線は枠の下に隠す) */
-.pzp i{position:absolute;font-style:normal;left:50%;bottom:0;width:60px;margin-left:-30px;background:#4a9160;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.pzp i b{margin-top:2px;height:12px;font-size:11px;line-height:12px}
-#boardLines,#board>.pa,#club .cabm .cab-deck .sq-pitch>.pm,body.th-wl #club .cabm .cab-deck .sq-pitch::after{display:none!important}
-/* 盤面の内側の影(沈み)は絵の上に */
-.pzp::after{content:"";position:absolute;inset:0;box-shadow:inset 0 5px 10px rgba(0,0,0,.45),inset 4px 0 8px rgba(0,0,0,.25)}
 /* ==== 斜めに段をつけた帯の並び・下の帯(→docs/62 §62.12) ==== */
 #club .cabm.cpaper .cab-view:has(>.cab-foot){grid-template-rows:auto minmax(0,1fr) 32px;grid-template-areas:"d r" "l r" "f f";padding-bottom:0;
   background:linear-gradient(104deg,transparent 0 61%,rgba(200,16,46,.06) 61% 69%,transparent 69% 72%,rgba(200,16,46,.06) 72% 74%,transparent 74%),repeating-linear-gradient(0deg,rgba(0,0,0,.022) 0 1px,transparent 1px 4px),#fbfaf7}

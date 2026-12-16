@@ -11,22 +11,37 @@ const dkHead=t=>'<b class="dk-h"><span>'+t+'</span></b>';
 function dkPaperHtml(){
   const S=CL.S, P=S.paper||[], a=P[P.length-1]; if(!a)return "";
   const art=dkArt(a.photo), tp=a.topic||"match", score=(tp==="match"||tp==="cup")&&a.hg!=null;
-  return '<button class="dk-p dk-news'+(S.paperSeen!==paperKey(a)?' unread':'')+'" data-act="news"><i class="ph">'+(art?'<img src="'+art+'" alt="">':a.stadLv?stadiumSvg(a.stadLv):'')+'</i>'+
+  return '<button class="dk-p dk-news'+(S.paperSeen!==paperKey(a)?' unread':'')+'" data-act="news"><i class="ph">'+(art?'<img src="'+art+'" alt="">':a.stadLv?stadiumSvg(a.stadLv):'<span class="em">'+emblemSvg(myTeam(S),96)+'</span>')+'</i>'+
     '<b class="mast">'+embEsc(S.club?S.club.short:"AZR")+' SPORT</b><span class="hl">'+a.head+'</span>'+(score?'<b class="sc">'+a.hg+' - '+a.ag+'</b>':'')+'</button>';
 }
 function dkRepHtml(){
   const S=CL.S, r=S.mrep; if(!r||r.no!==S.played||!TEAMS[r.opp])return "";
   return '<button class="dk-p dk-rep" data-act="mrep">'+dkHead("MATCH REPORT")+'<b class="rs">'+r.hg+' - '+r.ag+'</b></button>';
 }
+/** 紙を大きく見せるとき(roomy)に下半分へ出す、自分の前後の順位。低い画面では3行か、出さない(→docs/65 §65.14) */
+function dkTabHtml(){
+  const L=CL.S.league; if(!L||!L.table)return "";
+  const o=sortTable(L.table), mi=o.indexOf("me"); if(mi<0)return "";
+  const a=clamp(mi-2,0,Math.max(0,o.length-5)), b=clamp(mi-1,a,a+2);
+  return '<span class="tb">'+o.slice(a,a+5).map((id,k)=>{ const i=a+k; return '<i class="'+(id==="me"?'me':'')+(i<b||i>b+2?' x':'')+'"><b>'+(i+1)+'</b><span>'+clubName(id)+'</span><b>'+L.table[id].pts+'</b></i>'; }).join("")+'</span>';
+}
+/** 目標の無い任期(クラブオファーより前のセーブ)で、CLUB MISSION の場所に置く紙。この場所を空けると、後ろの紙の白い所がそのまま見える(→docs/65 §65.14) */
+function dkRecHtml(){
+  const S=CL.S, R=S.rec||{}, len=TUNING.club.termLen, n=Math.min(len,S.played||0);
+  return '<button class="dk-p dk-mis dk-rec" data-act="tab" data-v="season">'+dkHead("TERM RECORD")+
+    '<b class="gl">'+(R.w||0)+'勝 '+(R.d||0)+'分 '+(R.l||0)+'敗</b><i class="br"><u style="width:'+(n/len*100).toFixed(1)+'%"></u></i>'+
+    '<span class="nm"><b>'+n+'</b> / '+len+'試合 ・ 賞金 '+Math.round((S.ts&&S.ts.prize)||0)+'億</span>'+
+    '<span class="l5">得点 <b>'+(R.gf||0)+'</b> ・ 失点 <b>'+(R.ga||0)+'</b></span>'+dkTabHtml()+'</button>';
+}
 /** クラブからの目標(→docs/14 §14.193)。くわしい数字は押して開いた先の expTileHtml */
 function dkMisHtml(){
-  const S=CL.S, cp=S.cprof; if(!cp||cp.legacy||S.termOver)return "";
+  const S=CL.S, cp=S.cprof; if(!cp||cp.legacy||!cp.target)return dkRecHtml();
   const got=S.ts.prize||0, ok=got>=cp.target, pay=S.pay!=null?S.pay:TUNING.term.pay0;
   return '<button class="dk-p dk-mis'+(ok?' done':'')+'" data-act="misopen">'+dkHead("CLUB MISSION")+
     '<b class="gl">任期中に賞金 '+cp.target+'億</b><i class="br"><u style="width:'+Math.min(100,got/cp.target*100).toFixed(1)+'%"></u></i>'+
     '<span class="nm"><b>'+Math.round(got)+'</b> / '+cp.target+'億 ・ '+(ok?'達成':'残り '+Math.max(0,TUNING.club.termLen-S.played)+'試合')+'</span>'+
     (S.mis?'<span class="et-mis"><i>OWNER</i>'+S.mis.text+'</span>':'')+
-    '<span class="rw">'+(ok?'':'達成で ')+'年俸 +'+Math.round(misUp(pay)*100)+'%'+(ok?'':' / 未達で −'+Math.round(misDn(pay)*100)+'%')+'</span></button>';
+    '<span class="rw">'+(ok?'':'達成で ')+'年俸 +'+Math.round(misUp(pay)*100)+'%'+(ok?'':' / 未達で −'+Math.round(misDn(pay)*100)+'%')+'</span>'+dkTabHtml()+'</button>';
 }
 /** 机。roomy … 下に何も無いときは、後ろの紙を大きく見せる */
 function dkDeskHtml(tickets,now,roomy){
@@ -46,7 +61,7 @@ function dkTicket(o){
   const S=CL.S, me=myTeam(S), t=o.opp&&TEAMS[o.opp], op=t?Object.assign({ id:o.opp },t):null, cm=COMPS[o.comp]||{}, nm=compNm(o.comp);
   const col=op?muColors(S,{ opp:o.opp }):[teamColor(me),"#9b978f"], a=dkArt(S.kp), b=t?dkArt(t.kp):null;
   return '<section class="dk-t '+o.cls+'"><div class="dk-in" style="--cm:'+col[0]+';--co:'+col[1]+'">'+dkBand(cm,o.comp,nm,o.no,o.round)+
-    '<div class="dk-mu"><i class="ca"></i><i class="cb"></i>'+(a?'<img class="dk-a" src="'+a+'" alt="">':'')+(b?'<img class="dk-b" src="'+b+'" alt="">':'')+
+    '<div class="dk-mu"><i class="ca"><i class="dk-wm">'+emblemSvg(me,150)+'</i></i><i class="cb">'+(op?'<i class="dk-wm">'+emblemSvg(op,150)+'</i>':'')+'</i>'+(a?'<img class="dk-a" src="'+a+'" alt="">':'')+(b?'<img class="dk-b" src="'+b+'" alt="">':'')+
       '<div class="tm a">'+emblemSvg(me,36)+'<b>'+embEsc(me.short)+'</b></div>'+(op?'<div class="tm b"><b>'+op.short+'</b>'+emblemSvg(op,36)+'</div>':'<i class="qq">?</i>')+
       '<div class="mid">'+o.mid+'</div>'+(o.cls==="now"?teamTagsHtml():'')+'</div>'+
     '<div class="dk-if">'+o.info+'</div><div class="dk-st">'+o.stub+'<i class="bc"></i></div></div>'+'</section>';
@@ -115,7 +130,7 @@ function clubInfoHtml(){
   return '<div class="dk-club">'+
     go("fac","dk-stad",stadiumSvg(Z.stad)+'<span class="cap"><b>STADIUM</b><span>収容<b>'+(stadOf(S).cap/10000).toFixed(1)+'</b>万人</span><span>ファン<b>'+(Z.fans/10000).toFixed(1)+'</b>万人</span></span>')+card+
     '<div class="dk-2">'+go("fac","dk-fac",dkHead("FACILITIES")+FAC_KEYS.map(k=>'<span class="f">'+FAC_INFO[k].name+'<u>'+Array.from({ length:mx },(_,i)=>'<i class="'+(i<Z.fac[k]?'on':'')+'"></i>').join("")+'</u></span>').join(""))+
-      go("sp","dk-sp",'<b class="lb">SPONSOR</b>'+(sp?'<i class="lg" style="background:'+spColors(sp)[0]+'">'+spLogoSvg(sp,true)+'</i><span class="st5">'+spStars(sp.rank)+'</span>':'<i class="lg"></i>'))+'</div>'+
+      go("sp","dk-sp",'<b class="lb">SPONSOR</b>'+(sp?'<i class="lg" style="background:'+spColors(sp)[0]+'">'+spLogoSvg(sp,true)+'</i><span class="st5">'+spStars(sp.rank)+'</span>':'<i class="lg no">未契約</i>'))+'</div>'+
     '<button class="cshelf tr" data-act="sub" data-k="club" data-v="tro">'+trophyDefs()+'<b class="lbx">TROPHIES</b><span class="rw">'+won.map(k=>trophyIconSvg(k,true)).join("")+rest.map(k=>'<i>'+trophyIconSvg(k,false)+'</i>').join("")+'</span><span class="sh"></span></button></div>';
 }
 /** 紙を押して開く中身。閉じると CLUB のページへ戻る */

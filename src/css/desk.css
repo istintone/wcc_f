@@ -41,6 +41,14 @@
 #club .dk-mis .rw{display:none} #club .roomy .dk-mis .rw{display:block;margin-top:7px;font-size:11px;line-height:16px;font-weight:800;color:#9a7412}
 #club .roomy .dk-mis .gl{font-size:16px;line-height:22px;margin-top:14px} #club .roomy .dk-mis .et-mis{white-space:normal;margin-top:6px} #club .roomy .dk-mis .br{margin-top:8px}
 #club .roomy .dk-news .hl{font-size:17px;line-height:23px;max-height:92px} #club .roomy .dk-news .sc{top:140px;font-size:19px;line-height:23px} #club .roomy .dk-news .ph :is(img,svg):not(.stad-img,.stad-svg){width:176px;left:-22px;top:14px}
+#club .dk-rec .l5{display:block;font-size:11px;line-height:17px;font-weight:700;color:#5d5a55;white-space:nowrap} #club .dk-rec .l5 b{font:italic 900 15px/17px var(--f-num);color:var(--w-ink)}
+#club .roomy .dk-rec .l5{margin-top:6px} #club .dk-news .ph .em{position:absolute;left:18px;top:8px} #club .dk-news .ph .em :is(img,svg){position:static;width:76px} #club .roomy .dk-news .ph .em :is(img,svg):not(.stad-img,.stad-svg){width:104px}
+#club .dk-mis .tb{display:none}
+@media(min-height:785px){ #club .roomy:not(.has-o) .dk-mis .tb{display:block} }
+@media(min-height:825px){ #club .roomy .dk-mis .tb{display:block} }
+#club .dk-mis .tb{margin-top:7px;padding-top:4px;border-top:2px solid var(--w-ink)} #club .dk-mis .tb i{display:flex;align-items:center;gap:6px;height:20px;padding:0 4px;font-style:normal;font-size:11.5px;font-weight:700;color:#5d5a55}
+#club .dk-mis .tb i b{flex:none;width:16px;text-align:center;font:italic 900 14px/20px var(--f-num)} #club .dk-mis .tb i span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .dk-mis .tb .me{background:var(--w-red);color:#fff}
+#club .has-o .dk-mis .tb .x{display:none} @media(max-height:824px){ #club .dk-mis .tb .x{display:none} }
 #club .no-n>.dk-mis{width:calc(100% - 60px);right:26px}
 
 /* ---- チケット ---- */
@@ -63,6 +71,10 @@
 #club .dk-mu .ca,#club .dk-mu .cb{position:absolute;top:0;bottom:0;transform:skewX(var(--dk-sk))}
 #club .dk-mu .ca{left:-30px;width:calc(37.5% + 30px);background:var(--dk-dw),linear-gradient(90deg,var(--cm),color-mix(in srgb,var(--cm) 74%,#fff));box-shadow:5px 0 0 #fff,9px 0 0 var(--w-gold)}
 #club .dk-mu .cb{right:-30px;width:calc(37.5% + 30px);background:var(--dk-dw),linear-gradient(270deg,var(--co),color-mix(in srgb,var(--co) 74%,#fff));box-shadow:-5px 0 0 #fff,-9px 0 0 var(--w-gold)}
+/* 面の地に、抑えた色のエンブレム(試合前のマッチアップと同じ。→docs/65 §65.13) */
+#club .dk-mu :is(.ca,.cb){overflow:hidden}
+#club .dk-mu .dk-wm{position:absolute;top:50%;width:146px;height:146px;margin-top:-73px;transform:skewX(14.7deg) rotate(-8deg);opacity:.3;filter:saturate(.35) brightness(1.15)} #club .dk-mu .dk-wm svg{display:block;width:100%;height:100%}
+#club .dk-mu .ca .dk-wm{right:-14px} #club .dk-mu .cb .dk-wm{left:-14px}
 #club .dk-mu>img{position:absolute;top:1px;width:118px;height:auto;image-rendering:pixelated;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.2))}
 #club .dk-mu .dk-a{left:2px} #club .dk-mu .dk-b{right:2px;transform:scaleX(-1)}
 #club .dk-mu .tm{position:absolute;bottom:2px;display:flex;align-items:center;gap:4px} #club .dk-mu .tm.a{left:6px} #club .dk-mu .tm.b{right:6px}
@@ -126,7 +138,7 @@ body.th-wl #club .dk-card .rec{display:flex;margin:0;padding:8px;border:0;backgr
 #club .dk-fac .f{display:flex;align-items:center;justify-content:space-between;height:36px;margin:0 24px 0 12px;border-bottom:1px solid #e4dfd6;font-size:13px;font-weight:800} #club .dk-fac .f:last-child{border:0}
 #club .dk-fac u{display:flex;gap:3px;text-decoration:none} #club .dk-fac u i{width:14px;height:8px;background:#e0dbd1;transform:skewX(-14deg)} #club .dk-fac u i.on{background:#1c8a50}
 #club .dk-sp{flex:1;display:block;height:164px;margin:8px 0 0 -10px;padding:5px 10px 0;transform:rotate(2deg)} #club .dk-sp .lb{display:block;padding-left:2px;font:italic 900 16px/24px var(--f-num);letter-spacing:.06em}
-#club .dk-sp .lg{font-style:normal;display:flex;align-items:center;justify-content:center;height:88px;margin-top:4px;background:#e4dfd6} #club .dk-sp .lg svg{width:86%;height:auto;max-height:60px} #club .dk-sp .st5{display:block;padding:8px 2px 0;font-size:15px;line-height:20px;letter-spacing:.06em;color:var(--w-gold)}
+#club .dk-sp .lg{font-style:normal;display:flex;align-items:center;justify-content:center;height:88px;margin-top:4px;background:#e4dfd6} #club .dk-sp .lg.no{font-size:14px;font-weight:900;color:#5d5a55} #club .dk-sp .lg svg{width:86%;height:auto;max-height:60px} #club .dk-sp .st5{display:block;padding:8px 2px 0;font-size:15px;line-height:20px;letter-spacing:.06em;color:var(--w-gold)}
 #club .dk-club .cshelf.tr .rw{height:78px}
 
 /* ---- LEGEND STORY と MENTOR の台紙 ---- */

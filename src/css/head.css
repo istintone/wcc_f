@@ -20,7 +20,6 @@ body.th-wl #club .cl-main:not(.tab-home)>.chd{margin-bottom:10px!important}
 body.th-wl #club .cl-main>.chd+.subtabs.subtabs{margin-top:calc(var(--s3)*-1 - 18px)!important;height:60px!important;padding-top:26px!important;top:-26px;box-sizing:border-box}
 body[class].th-wl #club .cabm.tab-squad .cab-menu.cab-menu{margin-top:18px!important}
 body.th-wl #club .tab-home>.chd+section{margin-top:12px}
-@media (max-height:700px){#club .cabm.tab-squad .cab-disp{height:calc(159px + clamp(130px,25dvh,200px))}}
 @media (max-width:374px){
  #club .hd-ball.k{left:-20px}
  #club .hd-sh{transform:translateX(-28px)}

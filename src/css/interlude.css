@@ -1,0 +1,15 @@
+/* ==== 幕間(→docs/65 §65.16)。クラス名は itl で始める。白い画面の中央に薄いロゴだけ。動く飾りは足さない ==== */
+#itl{position:fixed;z-index:55;overflow:hidden;border-radius:5px;cursor:pointer;box-shadow:0 0 0 6px #14161c,-7px 0 0 #14161c,7px 0 0 #14161c}
+#itl>b{position:absolute;inset:0;display:block} #itl>b.l{clip-path:polygon(0 0,58.2% 0,38.2% 100%,0 100%)} #itl>b.r{clip-path:polygon(58% 0,100% 0,100% 100%,38% 100%)}
+.itl-g{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(0deg,rgba(0,0,0,.022) 0 1px,transparent 1px 4px),#fbfaf7;box-shadow:inset 0 0 24px rgba(0,0,0,.08)}
+.itl-g img{display:block;height:66%;width:auto;opacity:.2}
+#itl.in img,#itl.fin img{animation:itlLg .5s ease-out both} #itl.fin{animation:itlIn .22s ease-out both} #itl.fade{opacity:0;transition:opacity .26s ease-in}
+#itl.fade,#itl.open{box-shadow:none} #itl.open{pointer-events:none} #itl.open>b.l{transform:translateX(-101%);transition:transform .42s cubic-bezier(.6,0,.3,1)} #itl.open>b.r{transform:translateX(101%);transition:transform .42s cubic-bezier(.6,0,.3,1)}
+@keyframes itlLg{from{opacity:0;transform:scale(.96)}} @keyframes itlIn{from{opacity:0}}
+/* マッチアップの下の幕: 両チームの面が入りきるまでと、左右へはけたあとに見える */
+.mq-v>.itl-g{border-radius:inherit;animation:itlHide 0s .62s forwards} .mq-v.out>.itl-g{animation:none} @keyframes itlHide{to{visibility:hidden}}
+.mq-v.out{pointer-events:none} .mq-v.out .mq-cam{animation:none}
+.mq-v.out :is(.mq-h,.mq-pl,.mq-nm,.mq-ov).l{animation:itlL .38s cubic-bezier(.6,0,.8,.4) forwards} .mq-v.out :is(.mq-h,.mq-pl,.mq-nm,.mq-ov).r{animation:itlR .38s cubic-bezier(.6,0,.8,.4) forwards}
+.mq-v.out .mq-vs b,.mq-v.out .mq-sl,.mq-v.out .mq-nt{animation:itlOut .14s ease-in forwards} .mq-v.out .mq-tp{animation:itlDn .3s ease-in forwards}
+@keyframes itlL{from{transform:none}to{transform:translateX(-430px)}} @keyframes itlR{from{transform:none}to{transform:translateX(430px)}} @keyframes itlOut{to{opacity:0}} @keyframes itlDn{to{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.mq-v>.itl-g{visibility:hidden;animation:none}}

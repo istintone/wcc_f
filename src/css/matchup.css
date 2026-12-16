@@ -1,0 +1,42 @@
+/* =========================================================================
+   試合前のマッチアップ(→docs/65 §65.13)。js/clubui.js の muCabHtml。クラス名は mq- で始める
+   ========================================================================= */
+#club .cabm.cpaper .cab-disp>.cab-view.mq-v{position:relative;display:block;padding:0;overflow:hidden;background:#0c0d11;cursor:pointer}
+.mq{position:absolute;inset:0;overflow:hidden;border-radius:inherit;color:#fff} .mq *{box-sizing:border-box} .mq i{font-style:normal}
+.mq-cam{position:absolute;inset:0;animation:mqShake .32s .62s both}
+
+/* ---- 両チームの色の面・エンブレム・風の線 ---- */
+.mq-h{position:absolute;inset:0;overflow:hidden} .mq-h::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.15) 1px,transparent 1.3px) 0 0/6px 6px}
+.mq-h.l{clip-path:polygon(0 0,58% 0,38% 100%,0 100%);background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 40%,#000),color-mix(in srgb,var(--c1) 92%,#000) 62%);animation:mqL .45s cubic-bezier(.2,1,.3,1) .1s both}
+.mq-h.r{clip-path:polygon(58% 0,100% 0,100% 100%,38% 100%);background:linear-gradient(240deg,color-mix(in srgb,var(--c2) 40%,#000),color-mix(in srgb,var(--c2) 92%,#000) 62%);animation:mqR .45s cubic-bezier(.2,1,.3,1) .1s both}
+.mq-em{position:absolute;top:50%;width:74%;aspect-ratio:1;transform:translateY(-54%) rotate(-8deg);opacity:.2;filter:saturate(.35) brightness(1.15)} .mq-em svg{display:block;width:100%;height:100%}
+.mq-h.l .mq-em{left:-12%} .mq-h.r .mq-em{right:-12%}
+.mq-ln{position:absolute;inset:0 -400px;opacity:.45;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent) 0 18%/150px 2px,linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent) 0 37%/195px 1px,linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent) 30px 58%/130px 3px,linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent) 0 74%/195px 1px,linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent) 60px 88%/78px 2px;background-repeat:repeat-x;animation:mqFlow 1.5s linear infinite}
+.mq-h.r .mq-ln{animation-direction:reverse}
+.mq-sl{position:absolute;inset:0;background:#fff;clip-path:polygon(57% 0,59.5% 0,39.5% 100%,37% 100%);animation:mqCut .3s ease-out .45s both} .mq-sl::after{content:"";position:absolute;inset:0;background:var(--w-gold);clip-path:polygon(59% 0,59.5% 0,39.5% 100%,39% 100%)}
+
+/* ---- キープレイヤー ---- */
+.mq-pl{position:absolute;bottom:34px;height:72%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))} .mq-pl img{display:block;height:100%;width:auto;max-width:none;image-rendering:pixelated;transform-origin:50% 100%;animation:mqBob 2.4s ease-in-out 1.2s infinite} .mq-pl.r img{scale:-1 1;animation-delay:1.8s}
+.mq-pl.l{left:-7%;animation:mqPL .5s cubic-bezier(.15,1,.3,1) .3s both} .mq-pl.r{right:-8%;animation:mqPR .5s cubic-bezier(.15,1,.3,1) .3s both}
+
+/* ---- チーム名・OVR・VS ---- */
+.mq-nm{position:absolute;z-index:3;top:8px;display:flex;align-items:flex-start;gap:7px;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.4)} .mq-nm>svg{flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.mq-nm b{display:block;font:italic 900 16px/19px var(--f-num);white-space:nowrap} .mq-nm b.lg{font-size:12.5px} .mq-nm small{display:block;font-size:10.5px;line-height:14px;font-weight:800;white-space:nowrap;color:rgba(255,255,255,.9)}
+.mq-nm .st{margin-right:4px;font-size:9px;letter-spacing:-.08em;color:var(--w-gold2)}
+.mq-nm span{display:flex;align-items:center;gap:4px;font-size:11px;line-height:16px;font-weight:800;white-space:nowrap} .mq-nm span i{padding:0 4px;background:#e9c76b;color:#2a1d00;font:900 10px/12px var(--f-num);text-shadow:none} .mq-nm em{font-style:normal;color:#ffe9a8} .mq-nm em.lg{font-size:9.5px;letter-spacing:-.04em}
+.mq-nm.l{left:9px;animation:mqPL .4s ease-out .5s both} .mq-nm.r{right:9px;flex-direction:row-reverse;text-align:right;animation:mqPR .4s ease-out .5s both} .mq-nm.r span{justify-content:flex-end}
+.mq-ov{position:absolute;z-index:3;bottom:45px;paint-order:stroke fill;animation:mqUp .35s ease-out .9s both} .mq-ov b{display:block;font:italic 900 32px/30px var(--f-num);-webkit-text-stroke:5px #111216;paint-order:stroke fill} .mq-ov small{display:block;font:italic 800 11px/12px var(--f-num);letter-spacing:.1em;-webkit-text-stroke:3px #111216;paint-order:stroke fill} .mq-ov.l{left:10px} .mq-ov.r{right:10px;text-align:right}
+.mq-vs{position:absolute;z-index:4;left:48%;top:50%;transform:translate(-50%,-50%) rotate(-6deg)} .mq-vs b{display:block;padding-right:6px;font:italic 900 70px/60px var(--f-num);letter-spacing:-.05em;-webkit-text-stroke:7px #111216;paint-order:stroke fill;filter:drop-shadow(4px 4px 0 var(--w-red));animation:mqVs .34s cubic-bezier(.2,1.5,.4,1) .55s both}
+.mq-vs u{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(255,255,255,.75) 0 2deg,transparent 2deg 13deg);-webkit-mask:radial-gradient(transparent 22%,#000 30%,transparent 66%);mask:radial-gradient(transparent 22%,#000 30%,transparent 66%);animation:mqBurst .6s ease-out .64s}
+.mq-nt{position:absolute;z-index:4;left:48%;top:calc(50% + 35px);margin:0;padding:0 9px;transform:translateX(-50%) skewX(-14.7deg);background:var(--w-red);font:900 12px/18px var(--f-num);letter-spacing:.06em;white-space:nowrap;animation:mqFade .3s 1s both}
+.mq-fl{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none;animation:mqFlash .35s ease-out .64s}
+
+/* ---- 6軸の比べ合い ---- */
+.mq-tp{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;height:42px;padding:0 4px 3px;background:#0e0f13;border-top:3px solid var(--w-red);animation:mqUp .35s ease-out .8s both} .mq-tp div{flex:1;padding-top:2px;text-align:center} .mq-tp div+div{border-left:1px solid rgba(255,255,255,.12)}
+.mq-tp small{display:block;font:italic 800 11px/13px var(--f-num);letter-spacing:.06em;color:#a4a8b2} .mq-tp p{display:flex;align-items:center;justify-content:center;gap:5px;margin:0} .mq-tp b{font:italic 800 17px/19px var(--f-num);color:#6f737e} .mq-tp b.w{color:#fff} .mq-tp p i{width:1px;height:12px;background:rgba(255,255,255,.35);transform:skewX(-14.7deg)}
+@media (max-height:740px){.mq-vs b{font-size:56px;line-height:48px} .mq-nt{top:calc(50% + 28px)} .mq-pl{height:68%} .mq-ov b{font-size:26px;line-height:25px}}
+
+@keyframes mqL{from{transform:translateX(-100%)}} @keyframes mqR{from{transform:translateX(100%)}} @keyframes mqPL{from{transform:translateX(-140%);opacity:0}} @keyframes mqPR{from{transform:translateX(140%);opacity:0}} @keyframes mqVs{from{transform:scale(4);opacity:0}}
+@keyframes mqFlash{from{opacity:.7}to{opacity:0}} @keyframes mqCut{from{transform:translateY(-100%)}} @keyframes mqUp{from{transform:translateY(24px);opacity:0}} @keyframes mqFade{from{opacity:0}} @keyframes mqBurst{from{transform:scale(.3);opacity:1}to{transform:scale(1.9);opacity:0}}
+@keyframes mqFlow{to{transform:translateX(390px)}} @keyframes mqBob{50%{transform:translateY(-4px) scale(1.015)}} @keyframes mqShake{0%,100%{transform:none}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,1px)}}
+@media (prefers-reduced-motion:reduce){.mq,.mq *,.mq *::before{animation:none!important}}

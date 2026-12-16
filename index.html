@@ -5081,11 +5081,10 @@ body.tut-on #secBrief{visibility:hidden}   /* 案内の間は準備のアドバ�
 @keyframes tutBlink{50%{opacity:.35}}
 #tut .tut-skip{position:absolute;top:-30px;right:0;border:0;background:rgba(0,0,0,.65);color:#fff;font-family:var(--f-num);font-weight:800;font-size:12px;letter-spacing:.12em;padding:5px 12px;cursor:pointer}
 #tut.top .tut-skip{top:auto;bottom:-30px}
-body.th-wl #club .tut-tile{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:12px;background:#fff;border-left:5px solid #ffd23f;box-shadow:var(--w-sh)}
+body.th-wl #club .tut-tile{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;padding:12px;background:#fff;border-left:5px solid #ffd23f;box-shadow:var(--w-sh)}
 body.th-wl #club .tut-tile small{display:block;font-family:var(--f-num);font-weight:800;letter-spacing:.14em;font-size:var(--fs-xs,10.5px);color:#c8102e}
 body.th-wl #club .tut-tile b{font-size:var(--fs-l,15px);font-weight:800}
-body.th-wl #club .tut-tile .btn{margin:0;height:40px;padding:0 14px;width:auto}
-body.th-wl #club .tut-tile .btn-sub{grid-column:1/-1;height:30px;font-size:var(--fs-s,12px);justify-self:start;border:0;background:none;color:var(--w-mute);padding:0}
+body.th-wl #club .tut-tile>div{grid-column:1/-1} body.th-wl #club .tut-tile .btn{margin:0;height:42px;min-height:0;padding:0 10px;width:auto;font-size:14px}
 @media (prefers-reduced-motion:reduce){#tut .tut-hole,#tut .tut-ft u,#tut .tut-say{animation:none}}
 /* 試合の盤面と控えを1枚の芝の台に(→docs/33 §33.16)。左の余白をなくしてピッチとベンチをくっつけ、まとめて中央に。
    控えはタッチラインの外のベンチ(少し暗い芝・点線のテクニカルエリア)。台のまわりは金属の縁 */
@@ -6847,15 +6846,6 @@ body.th-wl #deck,#club .cabm .cab-deck{
   background:radial-gradient(120% 60% at 50% 0%,rgba(0,0,0,.16),transparent 60%),linear-gradient(180deg,#d9d6d0 0%,#f3f1ec 30%,#fbfaf7 70%,#ecE9e3 100%)!important}
 body.th-wl #deck::after,#club .cabm .cab-deck::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,#e0213f 0 2px,#1b1d23 2px 100%);box-shadow:0 -2px 6px rgba(0,0,0,.25)}
-/* 枠: ピッチは左・上・下、控えは右・上・下に黒い縁(2つで1つの枠)。内側の影で沈ませる */
-body.th-wl #board,body.th-wl #club .cabm .cab-deck .sq-pitch{
-  box-shadow:inset 0 5px 10px rgba(0,0,0,.45),inset 4px 0 8px rgba(0,0,0,.25),
-    0 -7px 0 #15171c,-7px 0 0 #15171c,0 7px 0 #15171c,-7px -7px 0 #15171c,-7px 7px 0 #15171c,
-    0 -8px 0 #3a3d45,-8px 0 0 #3a3d45,0 8px 0 #3a3d45,-8px -8px 0 #3a3d45,-8px 8px 0 #3a3d45,-4px 10px 16px rgba(0,0,0,.35)!important}
-body.th-wl #bench,body.th-wl #club .cabm .cab-deck .sq-side{
-  box-shadow:inset 0 5px 10px rgba(0,0,0,.5),inset 3px 0 0 #15171c,
-    0 -7px 0 #15171c,7px 0 0 #15171c,0 7px 0 #15171c,7px -7px 0 #15171c,7px 7px 0 #15171c,
-    0 -8px 0 #3a3d45,8px 0 0 #3a3d45,0 8px 0 #3a3d45,8px -8px 0 #3a3d45,8px 8px 0 #3a3d45,4px 10px 16px rgba(0,0,0,.35)!important}
 /* 控えの差し込み口: 札のまわりに暗い溝 */
 body.th-wl #bench .cd,#club .cabm .cab-deck .sq-side .sqc{box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.12)}
 /* 準備と試合で、ヘッダー・ディスプレイの下端・盤面の位置をそろえる(準備から試合へそのままつながる。→docs/62 §62.8)
@@ -6863,15 +6853,6 @@ body.th-wl #bench .cd,#club .cabm .cab-deck .sq-side .sqc{box-shadow:0 0 0 2px r
 #club .cabm .cab-disp>.cab-hud{flex:0 0 46px;height:46px}
 #club .cabm .cab-disp{height:calc(149px + clamp(150px,28dvh,260px))}
 @media (max-height:700px){ #club .cabm .cab-disp{height:calc(149px + clamp(130px,25dvh,200px))} }
-/* 準備の盤面のピッチを、試合のピッチと同じ絵に(芝の縞8本・外の白線・ハーフウェイ・両端のペナルティエリア。センターサークルとゴールエリアは無し) */
-body.th-wl #club .cabm .cab-deck .sq-pitch{background:repeating-linear-gradient(180deg,var(--pitch1) 0 12.5%,var(--pitch2) 12.5% 25%)!important;border-radius:0!important}
-body.th-wl #club .cabm .cab-deck .sq-pitch::before{display:none}   /* 前の絵の外枠。下の外の白線と二重になる */
-body.th-wl #club .cabm .cab-deck .sq-pitch::after{content:"";position:absolute;inset:6px;border:2px solid var(--chalk);pointer-events:none;z-index:0}
-body.th-wl #club .cabm .cab-deck .sq-pitch .pm{border-color:var(--chalk);border-width:2px}
-body.th-wl #club .cabm .cab-deck .sq-pitch .pm.half{left:6px;right:6px;border-width:2px 0 0}
-body.th-wl #club .cabm .cab-deck .sq-pitch .pm.circ,body.th-wl #club .cabm .cab-deck .sq-pitch .pm.ga{display:none}
-body.th-wl #club .cabm .cab-deck .sq-pitch .pm.pa{left:25.5%;right:26%;height:14%}
-body.th-wl #club .cabm .cab-deck .sq-pitch .pm.pa.top{top:6px} body.th-wl #club .cabm .cab-deck .sq-pitch .pm.pa.bot{bottom:6px}
 /* 試合の札を準備(育成)の札と同じ見た目に: 角・影・書体・字の大きさ・レアリティの地。体力のゲージは試合のまま、タグと調子は出さない(→docs/62 §62.8) */
 body.th-wl #deck .cd{border-radius:2px!important;width:44px;height:53px}
 body.th-wl #board .cd{box-shadow:0 2px 0 rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.25)}
@@ -6882,8 +6863,6 @@ body.th-wl #deck .cd.r-K{background:linear-gradient(135deg,#fff 0%,#f4ecd8 45%,#
 body.th-wl #deck .cd.r-L{background:linear-gradient(135deg,#1a1a1a,#3a3226);color:#f3cf6a}
 body.th-wl #bench .cd{height:53px;flex:0 0 53px}
 body.th-wl #deck .cd .mtm{display:none}
-/* 天板は黒(ベゼルと同じ黒でまとめる。上はモニターの陰でさらに暗く) */
-body.th-wl #deck,#club .cabm .cab-deck{background:radial-gradient(120% 50% at 50% 0%,rgba(0,0,0,.5),transparent 60%),linear-gradient(180deg,#14161c 0%,#1c1f26 50%,#23262e 100%)!important}
 /* 準備・SQUAD の札の体力: 試合の札と同じゲージ(札の下の段いっぱい)。調子の札は札の右下の角の外に貼る(→docs/62 §62.8) */
 body.th-wl #club .sqc .stm{position:absolute;left:3px;right:3px;bottom:2px;height:5px;z-index:2;display:block;text-decoration:none;background:rgba(0,0,0,.45);border-radius:2px;overflow:hidden}
 body.th-wl #club .sqc .stm em{position:absolute;left:0;top:0;bottom:0;background:var(--good,#2fae5a);border-radius:2px}
@@ -6988,18 +6967,6 @@ body.th-wl #club .cabm.tab-squad .cab-menu button.cur::after{left:12px;right:12p
 #club .cabm.tab-squad .cab-ti .tw,#club .cabm.tab-squad .cab-ti .td{color:#3a3d45}
 #club .cabm.tab-squad .cab-wheel .lb{color:#8a8e97} #club .cabm.tab-squad .cab-wheel .wi.cur .lb{color:var(--w-red)}
 #club .cabm.tab-squad .cab-wheel .wi.kp .lb{color:#a8801f}
-/* 読み取り面の絵(clubui.js の pitchPrintHtml。→docs/62 §62.11): 縞・白線・ポジションの字を1枚に。前の線は出さない */
-.pzp{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.pzp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pzp .g0{fill:#217c46} .pzp .g1{fill:#1c7040} .pzp .g0.dk{fill:#1c6c3d} .pzp .g1.dk{fill:#186136}
-.pzp .ln{fill:none;stroke:rgba(255,255,255,.6);stroke-width:2} .pzp .ln *{vector-effect:non-scaling-stroke}
-.pzp b{position:absolute;left:0;right:0;margin-top:9px;height:14px;text-align:center;font-family:var(--f-num);font-weight:700;font-size:15px;line-height:14px;letter-spacing:.06em;color:rgba(3,34,16,.72);transform:scaleX(1.3)}
-/* GK は置き場所の枠(キーパーの札より少し大きく。下の線は枠の下に隠す) */
-.pzp i{position:absolute;font-style:normal;left:50%;bottom:0;width:60px;margin-left:-30px;background:#4a9160;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.pzp i b{margin-top:2px;height:12px;font-size:11px;line-height:12px}
-#boardLines,#board>.pa,#club .cabm .cab-deck .sq-pitch>.pm,body.th-wl #club .cabm .cab-deck .sq-pitch::after{display:none!important}
-/* 盤面の内側の影(沈み)は絵の上に */
-.pzp::after{content:"";position:absolute;inset:0;box-shadow:inset 0 5px 10px rgba(0,0,0,.45),inset 4px 0 8px rgba(0,0,0,.25)}
 /* ==== 斜めに段をつけた帯の並び・下の帯(→docs/62 §62.12) ==== */
 #club .cabm.cpaper .cab-view:has(>.cab-foot){grid-template-rows:auto minmax(0,1fr) 32px;grid-template-areas:"d r" "l r" "f f";padding-bottom:0;
   background:linear-gradient(104deg,transparent 0 61%,rgba(200,16,46,.06) 61% 69%,transparent 69% 72%,rgba(200,16,46,.06) 72% 74%,transparent 74%),repeating-linear-gradient(0deg,rgba(0,0,0,.022) 0 1px,transparent 1px 4px),#fbfaf7}
@@ -7403,6 +7370,14 @@ body.th-wl #club .chd.tight .num b{font-size:16px} body.th-wl #club .chd.tight .
 #club .dk-mis .rw{display:none} #club .roomy .dk-mis .rw{display:block;margin-top:7px;font-size:11px;line-height:16px;font-weight:800;color:#9a7412}
 #club .roomy .dk-mis .gl{font-size:16px;line-height:22px;margin-top:14px} #club .roomy .dk-mis .et-mis{white-space:normal;margin-top:6px} #club .roomy .dk-mis .br{margin-top:8px}
 #club .roomy .dk-news .hl{font-size:17px;line-height:23px;max-height:92px} #club .roomy .dk-news .sc{top:140px;font-size:19px;line-height:23px} #club .roomy .dk-news .ph :is(img,svg):not(.stad-img,.stad-svg){width:176px;left:-22px;top:14px}
+#club .dk-rec .l5{display:block;font-size:11px;line-height:17px;font-weight:700;color:#5d5a55;white-space:nowrap} #club .dk-rec .l5 b{font:italic 900 15px/17px var(--f-num);color:var(--w-ink)}
+#club .roomy .dk-rec .l5{margin-top:6px} #club .dk-news .ph .em{position:absolute;left:18px;top:8px} #club .dk-news .ph .em :is(img,svg){position:static;width:76px} #club .roomy .dk-news .ph .em :is(img,svg):not(.stad-img,.stad-svg){width:104px}
+#club .dk-mis .tb{display:none}
+@media(min-height:785px){ #club .roomy:not(.has-o) .dk-mis .tb{display:block} }
+@media(min-height:825px){ #club .roomy .dk-mis .tb{display:block} }
+#club .dk-mis .tb{margin-top:7px;padding-top:4px;border-top:2px solid var(--w-ink)} #club .dk-mis .tb i{display:flex;align-items:center;gap:6px;height:20px;padding:0 4px;font-style:normal;font-size:11.5px;font-weight:700;color:#5d5a55}
+#club .dk-mis .tb i b{flex:none;width:16px;text-align:center;font:italic 900 14px/20px var(--f-num)} #club .dk-mis .tb i span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .dk-mis .tb .me{background:var(--w-red);color:#fff}
+#club .has-o .dk-mis .tb .x{display:none} @media(max-height:824px){ #club .dk-mis .tb .x{display:none} }
 #club .no-n>.dk-mis{width:calc(100% - 60px);right:26px}
 
 /* ---- チケット ---- */
@@ -7425,6 +7400,10 @@ body.th-wl #club .chd.tight .num b{font-size:16px} body.th-wl #club .chd.tight .
 #club .dk-mu .ca,#club .dk-mu .cb{position:absolute;top:0;bottom:0;transform:skewX(var(--dk-sk))}
 #club .dk-mu .ca{left:-30px;width:calc(37.5% + 30px);background:var(--dk-dw),linear-gradient(90deg,var(--cm),color-mix(in srgb,var(--cm) 74%,#fff));box-shadow:5px 0 0 #fff,9px 0 0 var(--w-gold)}
 #club .dk-mu .cb{right:-30px;width:calc(37.5% + 30px);background:var(--dk-dw),linear-gradient(270deg,var(--co),color-mix(in srgb,var(--co) 74%,#fff));box-shadow:-5px 0 0 #fff,-9px 0 0 var(--w-gold)}
+/* 面の地に、抑えた色のエンブレム(試合前のマッチアップと同じ。→docs/65 §65.13) */
+#club .dk-mu :is(.ca,.cb){overflow:hidden}
+#club .dk-mu .dk-wm{position:absolute;top:50%;width:146px;height:146px;margin-top:-73px;transform:skewX(14.7deg) rotate(-8deg);opacity:.3;filter:saturate(.35) brightness(1.15)} #club .dk-mu .dk-wm svg{display:block;width:100%;height:100%}
+#club .dk-mu .ca .dk-wm{right:-14px} #club .dk-mu .cb .dk-wm{left:-14px}
 #club .dk-mu>img{position:absolute;top:1px;width:118px;height:auto;image-rendering:pixelated;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.2))}
 #club .dk-mu .dk-a{left:2px} #club .dk-mu .dk-b{right:2px;transform:scaleX(-1)}
 #club .dk-mu .tm{position:absolute;bottom:2px;display:flex;align-items:center;gap:4px} #club .dk-mu .tm.a{left:6px} #club .dk-mu .tm.b{right:6px}
@@ -7488,7 +7467,7 @@ body.th-wl #club .dk-card .rec{display:flex;margin:0;padding:8px;border:0;backgr
 #club .dk-fac .f{display:flex;align-items:center;justify-content:space-between;height:36px;margin:0 24px 0 12px;border-bottom:1px solid #e4dfd6;font-size:13px;font-weight:800} #club .dk-fac .f:last-child{border:0}
 #club .dk-fac u{display:flex;gap:3px;text-decoration:none} #club .dk-fac u i{width:14px;height:8px;background:#e0dbd1;transform:skewX(-14deg)} #club .dk-fac u i.on{background:#1c8a50}
 #club .dk-sp{flex:1;display:block;height:164px;margin:8px 0 0 -10px;padding:5px 10px 0;transform:rotate(2deg)} #club .dk-sp .lb{display:block;padding-left:2px;font:italic 900 16px/24px var(--f-num);letter-spacing:.06em}
-#club .dk-sp .lg{font-style:normal;display:flex;align-items:center;justify-content:center;height:88px;margin-top:4px;background:#e4dfd6} #club .dk-sp .lg svg{width:86%;height:auto;max-height:60px} #club .dk-sp .st5{display:block;padding:8px 2px 0;font-size:15px;line-height:20px;letter-spacing:.06em;color:var(--w-gold)}
+#club .dk-sp .lg{font-style:normal;display:flex;align-items:center;justify-content:center;height:88px;margin-top:4px;background:#e4dfd6} #club .dk-sp .lg.no{font-size:14px;font-weight:900;color:#5d5a55} #club .dk-sp .lg svg{width:86%;height:auto;max-height:60px} #club .dk-sp .st5{display:block;padding:8px 2px 0;font-size:15px;line-height:20px;letter-spacing:.06em;color:var(--w-gold)}
 #club .dk-club .cshelf.tr .rw{height:78px}
 
 /* ---- LEGEND STORY と MENTOR の台紙 ---- */
@@ -7619,7 +7598,6 @@ body.th-wl #club .cl-main:not(.tab-home)>.chd{margin-bottom:10px!important}
 body.th-wl #club .cl-main>.chd+.subtabs.subtabs{margin-top:calc(var(--s3)*-1 - 18px)!important;height:60px!important;padding-top:26px!important;top:-26px;box-sizing:border-box}
 body[class].th-wl #club .cabm.tab-squad .cab-menu.cab-menu{margin-top:18px!important}
 body.th-wl #club .tab-home>.chd+section{margin-top:12px}
-@media (max-height:700px){#club .cabm.tab-squad .cab-disp{height:calc(159px + clamp(130px,25dvh,200px))}}
 @media (max-width:374px){
  #club .hd-ball.k{left:-20px}
  #club .hd-sh{transform:translateX(-28px)}
@@ -7629,6 +7607,92 @@ body.th-wl #club .tab-home>.chd+section{margin-top:12px}
  body[class].th-wl #club .chd small.chd-mgr{width:88px}
  body.th-wl #club .chd .num b{font-size:15px}
 }
+
+/* =========================================================================
+   試合前のマッチアップ(→docs/65 §65.13)。js/clubui.js の muCabHtml。クラス名は mq- で始める
+   ========================================================================= */
+#club .cabm.cpaper .cab-disp>.cab-view.mq-v{position:relative;display:block;padding:0;overflow:hidden;background:#0c0d11;cursor:pointer}
+.mq{position:absolute;inset:0;overflow:hidden;border-radius:inherit;color:#fff} .mq *{box-sizing:border-box} .mq i{font-style:normal}
+.mq-cam{position:absolute;inset:0;animation:mqShake .32s .62s both}
+
+/* ---- 両チームの色の面・エンブレム・風の線 ---- */
+.mq-h{position:absolute;inset:0;overflow:hidden} .mq-h::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.15) 1px,transparent 1.3px) 0 0/6px 6px}
+.mq-h.l{clip-path:polygon(0 0,58% 0,38% 100%,0 100%);background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 40%,#000),color-mix(in srgb,var(--c1) 92%,#000) 62%);animation:mqL .45s cubic-bezier(.2,1,.3,1) .1s both}
+.mq-h.r{clip-path:polygon(58% 0,100% 0,100% 100%,38% 100%);background:linear-gradient(240deg,color-mix(in srgb,var(--c2) 40%,#000),color-mix(in srgb,var(--c2) 92%,#000) 62%);animation:mqR .45s cubic-bezier(.2,1,.3,1) .1s both}
+.mq-em{position:absolute;top:50%;width:74%;aspect-ratio:1;transform:translateY(-54%) rotate(-8deg);opacity:.2;filter:saturate(.35) brightness(1.15)} .mq-em svg{display:block;width:100%;height:100%}
+.mq-h.l .mq-em{left:-12%} .mq-h.r .mq-em{right:-12%}
+.mq-ln{position:absolute;inset:0 -400px;opacity:.45;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent) 0 18%/150px 2px,linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent) 0 37%/195px 1px,linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent) 30px 58%/130px 3px,linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent) 0 74%/195px 1px,linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent) 60px 88%/78px 2px;background-repeat:repeat-x;animation:mqFlow 1.5s linear infinite}
+.mq-h.r .mq-ln{animation-direction:reverse}
+.mq-sl{position:absolute;inset:0;background:#fff;clip-path:polygon(57% 0,59.5% 0,39.5% 100%,37% 100%);animation:mqCut .3s ease-out .45s both} .mq-sl::after{content:"";position:absolute;inset:0;background:var(--w-gold);clip-path:polygon(59% 0,59.5% 0,39.5% 100%,39% 100%)}
+
+/* ---- キープレイヤー ---- */
+.mq-pl{position:absolute;bottom:34px;height:72%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))} .mq-pl img{display:block;height:100%;width:auto;max-width:none;image-rendering:pixelated;transform-origin:50% 100%;animation:mqBob 2.4s ease-in-out 1.2s infinite} .mq-pl.r img{scale:-1 1;animation-delay:1.8s}
+.mq-pl.l{left:-7%;animation:mqPL .5s cubic-bezier(.15,1,.3,1) .3s both} .mq-pl.r{right:-8%;animation:mqPR .5s cubic-bezier(.15,1,.3,1) .3s both}
+
+/* ---- チーム名・OVR・VS ---- */
+.mq-nm{position:absolute;z-index:3;top:8px;display:flex;align-items:flex-start;gap:7px;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.4)} .mq-nm>svg{flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.mq-nm b{display:block;font:italic 900 16px/19px var(--f-num);white-space:nowrap} .mq-nm b.lg{font-size:12.5px} .mq-nm small{display:block;font-size:10.5px;line-height:14px;font-weight:800;white-space:nowrap;color:rgba(255,255,255,.9)}
+.mq-nm .st{margin-right:4px;font-size:9px;letter-spacing:-.08em;color:var(--w-gold2)}
+.mq-nm span{display:flex;align-items:center;gap:4px;font-size:11px;line-height:16px;font-weight:800;white-space:nowrap} .mq-nm span i{padding:0 4px;background:#e9c76b;color:#2a1d00;font:900 10px/12px var(--f-num);text-shadow:none} .mq-nm em{font-style:normal;color:#ffe9a8} .mq-nm em.lg{font-size:9.5px;letter-spacing:-.04em}
+.mq-nm.l{left:9px;animation:mqPL .4s ease-out .5s both} .mq-nm.r{right:9px;flex-direction:row-reverse;text-align:right;animation:mqPR .4s ease-out .5s both} .mq-nm.r span{justify-content:flex-end}
+.mq-ov{position:absolute;z-index:3;bottom:45px;paint-order:stroke fill;animation:mqUp .35s ease-out .9s both} .mq-ov b{display:block;font:italic 900 32px/30px var(--f-num);-webkit-text-stroke:5px #111216;paint-order:stroke fill} .mq-ov small{display:block;font:italic 800 11px/12px var(--f-num);letter-spacing:.1em;-webkit-text-stroke:3px #111216;paint-order:stroke fill} .mq-ov.l{left:10px} .mq-ov.r{right:10px;text-align:right}
+.mq-vs{position:absolute;z-index:4;left:48%;top:50%;transform:translate(-50%,-50%) rotate(-6deg)} .mq-vs b{display:block;padding-right:6px;font:italic 900 70px/60px var(--f-num);letter-spacing:-.05em;-webkit-text-stroke:7px #111216;paint-order:stroke fill;filter:drop-shadow(4px 4px 0 var(--w-red));animation:mqVs .34s cubic-bezier(.2,1.5,.4,1) .55s both}
+.mq-vs u{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px;border-radius:50%;opacity:0;background:repeating-conic-gradient(rgba(255,255,255,.75) 0 2deg,transparent 2deg 13deg);-webkit-mask:radial-gradient(transparent 22%,#000 30%,transparent 66%);mask:radial-gradient(transparent 22%,#000 30%,transparent 66%);animation:mqBurst .6s ease-out .64s}
+.mq-nt{position:absolute;z-index:4;left:48%;top:calc(50% + 35px);margin:0;padding:0 9px;transform:translateX(-50%) skewX(-14.7deg);background:var(--w-red);font:900 12px/18px var(--f-num);letter-spacing:.06em;white-space:nowrap;animation:mqFade .3s 1s both}
+.mq-fl{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none;animation:mqFlash .35s ease-out .64s}
+
+/* ---- 6軸の比べ合い ---- */
+.mq-tp{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;height:42px;padding:0 4px 3px;background:#0e0f13;border-top:3px solid var(--w-red);animation:mqUp .35s ease-out .8s both} .mq-tp div{flex:1;padding-top:2px;text-align:center} .mq-tp div+div{border-left:1px solid rgba(255,255,255,.12)}
+.mq-tp small{display:block;font:italic 800 11px/13px var(--f-num);letter-spacing:.06em;color:#a4a8b2} .mq-tp p{display:flex;align-items:center;justify-content:center;gap:5px;margin:0} .mq-tp b{font:italic 800 17px/19px var(--f-num);color:#6f737e} .mq-tp b.w{color:#fff} .mq-tp p i{width:1px;height:12px;background:rgba(255,255,255,.35);transform:skewX(-14.7deg)}
+@media (max-height:740px){.mq-vs b{font-size:56px;line-height:48px} .mq-nt{top:calc(50% + 28px)} .mq-pl{height:68%} .mq-ov b{font-size:26px;line-height:25px}}
+
+@keyframes mqL{from{transform:translateX(-100%)}} @keyframes mqR{from{transform:translateX(100%)}} @keyframes mqPL{from{transform:translateX(-140%);opacity:0}} @keyframes mqPR{from{transform:translateX(140%);opacity:0}} @keyframes mqVs{from{transform:scale(4);opacity:0}}
+@keyframes mqFlash{from{opacity:.7}to{opacity:0}} @keyframes mqCut{from{transform:translateY(-100%)}} @keyframes mqUp{from{transform:translateY(24px);opacity:0}} @keyframes mqFade{from{opacity:0}} @keyframes mqBurst{from{transform:scale(.3);opacity:1}to{transform:scale(1.9);opacity:0}}
+@keyframes mqFlow{to{transform:translateX(390px)}} @keyframes mqBob{50%{transform:translateY(-4px) scale(1.015)}} @keyframes mqShake{0%,100%{transform:none}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,1px)}}
+@media (prefers-reduced-motion:reduce){.mq,.mq *,.mq *::before{animation:none!important}}
+
+/* ==== 盤面の芝(→docs/65 §65.15)。SQUAD・準備・試合の台に同じ絵を敷く(src/js/turf.js)。盤面と控えは枠も地も持たず、この上に札だけを置く ==== */
+:root{--tf-line:#c3bf6c}
+.turf{position:absolute;left:0;top:0;display:block;pointer-events:none;z-index:0}
+.turf .f{fill:#66722d} .turf .s{fill:#556122} .turf .z{fill:#2c3808;opacity:.26} .turf .o{fill:#26300a;opacity:.4} .turf .g{fill:#a9a65a;opacity:.85}
+.turf .l{fill:none;stroke:var(--tf-line);stroke-width:1.6;opacity:.85} .turf .l .t{stroke-width:1.3;stroke-dasharray:5 4;opacity:.75}
+.turf text{font-family:var(--f-num);font-style:normal} .turf .p{fill:var(--tf-line);opacity:.62;font-weight:700;text-anchor:middle;letter-spacing:.08em}
+.turf .n{fill:var(--tf-line);opacity:.85;font-weight:800;font-style:italic}
+body.th-wl #deck,body.th-wl #club .cabm .cab-deck{background:#4a561d!important;overflow:hidden}
+body.th-wl #deck #board,body.th-wl #club .cabm .cab-deck .sq-2col .sq-pitch{position:relative;background:none!important;border:0!important;box-shadow:none!important}
+body.th-wl #deck #bench,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side{background:none!important;box-shadow:none!important}
+body.th-wl #deck #bench::before,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side .sq-bench::before{display:none}
+body.th-wl #deck #bench .lbl,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side .sq-bench .lbl{position:absolute;left:0;right:6px;top:4px!important;height:12px!important;margin:0!important;padding:0!important;font:700 9px/12px var(--f-num)!important;letter-spacing:.24em!important;text-align:center;color:var(--tf-line)!important;text-shadow:none}
+/* 控えの札: 上から同じ間隔で */
+body.th-wl #deck #bench,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side{padding:0!important}
+body.th-wl #deck #bench,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side .sq-bench{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;padding:26px 6px 10px 0!important;box-sizing:border-box}
+body.th-wl #deck #bench .cd,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side .sq-bench .sqc{flex:0 0 53px!important;margin:0!important;align-self:center!important}
+body.th-wl #deck #bench .cd{transform:none!important}
+#club .cabm .cab-deck .sq-3col{position:relative;z-index:1}
+@media (max-height:700px){ body.th-wl #club .cabm.tab-squad .cab-menu.cab-menu{flex-basis:28px!important;height:28px!important} body.th-wl #club .cabm.tab-squad .cab-disp>.cab-view{margin-top:2px!important} }
+body.th-wl #club .cabm .cab-deck .sq-2col .sq-pitch::before,body.th-wl #club .cabm .cab-deck .sq-2col .sq-pitch::after{display:none!important}
+/* ハーフタイム: 盤面の四角だけでなく、芝の全体を沈める */
+.turf{transition:filter .4s} body.ht-board #deck .turf{filter:brightness(.55) saturate(.85)} body.th-wl #deck #board.ht-open::after,body.th-wl #deck #board.ht-on::after{background:none}
+/* KP の札の金の縁は、準備と試合で同じ */
+body.th-wl #deck #board:not(.kpmode) .cd.iskp{box-shadow:0 0 0 2px var(--t-gold,#c9a13b),0 3px 10px rgba(0,0,0,.3)}
+/* FORMATION の小さな図も同じ芝の色に */
+#club .cabm .cab-fmini.cab-fmini{background:repeating-linear-gradient(90deg,#66722d 0 7.14%,#556122 7.14% 14.28%)!important} #club .cabm .cab-fmini.cab-fmini .fm{border-color:var(--tf-line)!important}
+
+/* ==== 幕間(→docs/65 §65.16)。クラス名は itl で始める。白い画面の中央に薄いロゴだけ。動く飾りは足さない ==== */
+#itl{position:fixed;z-index:55;overflow:hidden;border-radius:5px;cursor:pointer;box-shadow:0 0 0 6px #14161c,-7px 0 0 #14161c,7px 0 0 #14161c}
+#itl>b{position:absolute;inset:0;display:block} #itl>b.l{clip-path:polygon(0 0,58.2% 0,38.2% 100%,0 100%)} #itl>b.r{clip-path:polygon(58% 0,100% 0,100% 100%,38% 100%)}
+.itl-g{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(0deg,rgba(0,0,0,.022) 0 1px,transparent 1px 4px),#fbfaf7;box-shadow:inset 0 0 24px rgba(0,0,0,.08)}
+.itl-g img{display:block;height:66%;width:auto;opacity:.2}
+#itl.in img,#itl.fin img{animation:itlLg .5s ease-out both} #itl.fin{animation:itlIn .22s ease-out both} #itl.fade{opacity:0;transition:opacity .26s ease-in}
+#itl.fade,#itl.open{box-shadow:none} #itl.open{pointer-events:none} #itl.open>b.l{transform:translateX(-101%);transition:transform .42s cubic-bezier(.6,0,.3,1)} #itl.open>b.r{transform:translateX(101%);transition:transform .42s cubic-bezier(.6,0,.3,1)}
+@keyframes itlLg{from{opacity:0;transform:scale(.96)}} @keyframes itlIn{from{opacity:0}}
+/* マッチアップの下の幕: 両チームの面が入りきるまでと、左右へはけたあとに見える */
+.mq-v>.itl-g{border-radius:inherit;animation:itlHide 0s .62s forwards} .mq-v.out>.itl-g{animation:none} @keyframes itlHide{to{visibility:hidden}}
+.mq-v.out{pointer-events:none} .mq-v.out .mq-cam{animation:none}
+.mq-v.out :is(.mq-h,.mq-pl,.mq-nm,.mq-ov).l{animation:itlL .38s cubic-bezier(.6,0,.8,.4) forwards} .mq-v.out :is(.mq-h,.mq-pl,.mq-nm,.mq-ov).r{animation:itlR .38s cubic-bezier(.6,0,.8,.4) forwards}
+.mq-v.out .mq-vs b,.mq-v.out .mq-sl,.mq-v.out .mq-nt{animation:itlOut .14s ease-in forwards} .mq-v.out .mq-tp{animation:itlDn .3s ease-in forwards}
+@keyframes itlL{from{transform:none}to{transform:translateX(-430px)}} @keyframes itlR{from{transform:none}to{transform:translateX(430px)}} @keyframes itlOut{to{opacity:0}} @keyframes itlDn{to{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.mq-v>.itl-g{visibility:hidden;animation:none}}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -7647,7 +7711,7 @@ body:not(.th-wl)>*{opacity:0!important}
   <div id="ticker">&nbsp;</div>
   <div id="deck">
     <div id="insTags"><i data-k="center">中央突破</i><i data-k="counter">カウンター</i><i data-k="side"></i><i data-k="press">プレッシング</i><i data-k="keeper">GKハイポジション</i><i data-k="shoot">シュートを狙え！</i></div>
-    <div id="board"><div id="boardLines"></div><div id="paOwn" class="pa"></div><div id="paOpp" class="pa"></div><svg id="links"></svg><div id="cards"></div></div>
+    <div id="board"><i class="pzp"></i><svg id="links"></svg><div id="cards"></div></div>
     <div id="bench"></div>
     <div id="info"><div id="infoBody"></div>
       <div class="row"><button id="infoKp" class="btn"></button><button id="infoClose" class="btn xb" aria-label="閉じる">×</button></div>
@@ -8108,7 +8172,7 @@ const TUNING={
   //   manH … 手前での選手の高さ / goalH … ゴールの高さ / standH … スタジアムの段ごとの奥のスタンドの高さ
   //   wallV … 奥の壁(広告の帯の下の端)の奥行き(0 = 奥のタッチライン。負は外側)/ boardH … 広告の帯の高さ / boardNLv … 帯の枠の数(スタジアムの段ごと)/ boardLed … LED になる段 / boardRot … LED のパートナーの枠が入れ替わる間(ms。→docs/35)
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
-  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, sayMs:7000, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, itl:{ fade:260, hold:750, out:380, open:420 }, sayMs:7000, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -8149,8 +8213,7 @@ const TUNING={
   //   replayN … リプレイで流し直す、得点までのボールの動きの数 / replaySlow … リプレイの速さ(1 = 通常)/ replayEnd … 終わりの間
   play:{ stepMs:620, shotMs:520, kickMs:450, goalHold:1900, shotHold:420, foulHold:800, cardHold:1500, psoHold:650,
     replayN:5, replaySlow:0.5, replayEnd:600,
-    // 盤面のカードの大きさ(→docs/07 §7.11): 盤面の高さ ÷ cardRef の倍率を cardMin〜cardMax に収める(小さい画面で重ならないように)
-    cardRef:400, cardMin:0.7, cardMax:1.12, boardAspect:0.7, boardFoot:18,   // boardAspect … 盤面のピッチの 幅 ÷ 高さ の上限(縦長を保つ)。boardFoot … 盤面の下に空ける高さ(天板の手前の縁にキーパーが隠れないように。→docs/62 §62.8)
+    boardAspect:0.7, boardFoot:18,   // boardAspect … 盤面のピッチの 幅 ÷ 高さ の上限(縦長を保つ)。boardFoot … 盤面の下に空ける高さ(天板の手前の縁にキーパーが隠れないように。→docs/62 §62.8)
     // 試合の区切りの字幕(→docs/07 §7.11)。本家と同じく、数秒で自動で進む(ミリ秒)
     capKick:3200, capHalf:4200, capEnd:2400, capOff:300 }   // capOff … 字幕が閉じる動きの長さ(ms。CSS の capOff と合わせる)
 };
@@ -11581,6 +11644,8 @@ function migrate(S){
   if(S.mgr===undefined)S.mgr=null;                 // 監督ライセンスは次に開いたときに登録する
   if(S.club===undefined)S.club=S.played>0||S.term>1?defaultClub():null;   // 途中の任期は今までのクラブのまま
   if(!S.biz){ S.biz=newBiz(); S.biz.earn=Math.max(0,S.money-(S.money0||0)); }   // それまでの賞金は稼いだ額に数える
+  { const B=newBiz(); S.biz={ ...B, ...S.biz, boostRank:S.biz.boostRank }; S.biz.fac={ ...B.fac, ...S.biz.fac }; if(!TUNING.biz.stad[S.biz.stad-1])S.biz.stad=1; }   // 欠けた項目は初めの値で
+  if(S.mrep)S.mrep={ label:"", pso:null, poss:50, sh:[0,0], on:[0,0], pass:[0,0], shots:[], sk:[], best:[], low:null, kpCh:0, ...S.mrep };
   if(!S.biz.boostRank||(S.biz.sp&&!S.biz.sp.ind)){ S.biz.boost={}; S.biz.boostRank={}; S.biz.sp=null; S.biz.offers=null; }   // 前の形のスポンサーは選び直す
   if(!S.biz.sp&&!S.biz.offers&&!S.termOver)spRenew(S);
   return S;
@@ -17896,10 +17961,10 @@ const LIFT_PX=34;                            // ドラッグ中、カードを�
 const DRAG_PX=12;                            // 盤面のカードは、これ以上動かしたらドラッグ(指ブレで位置が変わらないように →docs/14)
 
 // 盤面の % 座標 [左, 上]。横は端のカードが切れないよう内側に寄せる。縦は SQUAD と同じ折れ線(キーパーだけ別の目盛り。clubui.js の SQ_Y / SQ_GK →docs/60 §60.7)
-const bdPos=(h,x,gk)=>[9+x*0.82, sqT(h,gk)];
+const bdPos=(h,x,gk)=>[SQ_X[0]+x*SQ_X[1], sqT(h,gk)];
 function bdInv(cx,cy,gk){
   const r=BD.board.getBoundingClientRect();
-  return { x:((cx-r.left)/r.width*100-9)/0.82, h:sqH((cy-r.top)/r.height*100,gk) };
+  return { x:((cx-r.left)/r.width*100-SQ_X[0])/SQ_X[1], h:sqH((cy-r.top)/r.height*100,gk) };
 }
 const aptClass=a=>a>=TUNING.apt.own?"a0":a>=TUNING.apt.group?"a1":"a2";
 
@@ -17920,33 +17985,18 @@ function initBoard(){
   BD.board=document.getElementById("board");
   BD.cards=document.getElementById("cards");
   BD.bench=document.getElementById("bench");
-  // ペナルティエリアを判定と同じ値から引く(自陣 h≦1-boxH / 敵陣 h≧boxH / 左右は中央 ±boxX)
-  const O=TUNING.rule, lf=bdPos(0,50-O.boxX)[0], rt=100-bdPos(0,50+O.boxX)[0];
-  // 奥行き: 自陣はキーパーの目盛り(キーパーが出られる端と線がそろう)、敵陣はほかの選手の目盛り
-  const depth={ paOwn:100-bdPos(1-O.boxH,0,true)[1], paOpp:bdPos(O.boxH,0)[1] };
-  for(const id of ["paOwn","paOpp"]){
-    const el=document.getElementById(id);
-    el.style.left=lf+"%"; el.style.right=rt+"%";
-    el.style.height="calc("+depth[id]+"% - 6px)";
-  }
-  document.getElementById("boardLines").insertAdjacentHTML("beforebegin",pitchPrintHtml());   // 読み取り面の印字(→docs/62 §62.11)
   fitBoard();
   window.addEventListener("resize",fitBoard);
 }
 
-/** 画面の大きさに合わせて、盤面と控えのカードの倍率(--k)を決める。盤面の高さが基準より低いほど小さく */
+/** 盤面と控えの場所・芝の絵。準備・SQUAD(clubui.js の cabFit)と同じ計算・同じ絵(→docs/65 §65.15)。札の大きさも同じで、画面によって変えない */
 function fitBoard(){
-  const P=TUNING.play, deck=document.getElementById("deck");
-  if(!BD.board||!deck)return;
-  const dh=deck.clientHeight, dw=deck.clientWidth; if(!dh||!dw)return;
-  // ピッチは縦長の比率を保つ(筐体の盤面と同じ)。**ピッチを画面の中央に**: 左にも控えの列と同じ幅の余白を取る(→docs/14 §14.96)
-  // 高さは比率で決めて上に寄せ、下に空いた分は十字・SHOOT の置き場にする
-  const ah=dh-(parseFloat(getComputedStyle(deck).paddingTop)||0)-P.boardFoot;   // 上の余白と、下の天板の縁のぶんを除いた高さ(準備の cabFit と同じ)
-  const bw=BD.bench?BD.bench.offsetWidth:52, w=Math.min(dw-2*bw,Math.round(ah*P.boardAspect)), bh=Math.min(ah,Math.round(w/P.boardAspect));
-  BD.board.style.flex="0 0 "+w+"px"; BD.board.style.height=bh+"px"; BD.board.style.marginLeft=bw+"px";
-  if(BD.bench)BD.bench.style.height=bh+"px";
-  const k=clamp(Math.min(dh/P.cardRef,w/(P.cardRef*P.boardAspect)),P.cardMin,P.cardMax);
-  deck.style.setProperty("--k",k.toFixed(3));
+  const deck=document.getElementById("deck"); if(!BD.board||!deck||!deck.clientHeight||!deck.clientWidth)return;
+  const B=deckBox(deck.clientWidth,deck.clientHeight), P=(el,o)=>{ if(el)for(const k in o)el.style.setProperty(k,o[k],"important"); };
+  deckTurf(deck,B,"tm");
+  P(deck,{ "padding-top":B.y+"px", "justify-content":"flex-start", "align-items":"flex-start" });
+  P(BD.board,{ flex:"0 0 "+B.w+"px", width:B.w+"px", height:B.h+"px", "margin-left":B.x+"px" });
+  P(BD.bench,{ flex:"0 0 "+B.bw+"px", width:B.bw+"px", height:B.h+"px" });
 }
 /** 盤面に残す印(→docs/63 C2)。得点は見せ終わったぶんだけ数える(試合の計算は先に進んでいるため) */
 function goalMark(id){ BD.goals.set(id,(BD.goals.get(id)||0)+1); }
@@ -18329,7 +18379,7 @@ function showClub(keepScroll){
   const kb=el.querySelector(".kmod-box"), ky=kb?kb.scrollTop:0, oldM=kb?kb.closest(".kmodal"):null;
   CL.fx=nextFixture(CL.S,CL.W);
   if(CL.S&&CL.S.htNotice){ delete CL.S.htNotice; setTimeout(()=>infoBar(["💬 "+secOf(CL.S).name+"「ハーフタイムの指示は、これからは任期ごとにチーム練習で身につけるそうです。前に覚えた指示はいったんリセットですね。」"]),0); }   // →docs/26 §26.5
-  const mo=cabMoveOld(el);
+  const mo=ITL.on?null:cabMoveOld(el);   // 幕間の下で替わるときは、前の中身をはけさせない
   el.innerHTML=clubHtml();
   el.classList.add("on");
   const cabMv=cabMove(el,mo);
@@ -18676,26 +18726,9 @@ const SQ_Y=[[0,96],[0.14,79.5],[0.36,61],[0.68,28],[1,6]], SQ_GK=[[0,97],[0.15,8
 const sqSeg=(Y,v,k)=>{ for(let i=1;i<Y.length;i++){ const p=Y[i-1], q=Y[i]; if(k===0?v<=q[0]:v>=q[1])return [p,q]; } return Y.slice(-2); };
 const sqT=(h,gk)=>{ const [p,q]=sqSeg(gk?SQ_GK:SQ_Y,h,0); return p[1]+(h-p[0])*(q[1]-p[1])/(q[0]-p[0]); };
 const sqH=(t,gk)=>{ const [p,q]=sqSeg(gk?SQ_GK:SQ_Y,t,1); return p[0]+(t-p[1])*(q[0]-p[0])/(q[1]-p[1]); };
-const sqPos=(h,x,gk)=>({ l:7+x*0.86, t:sqT(h,gk) });
-/**
- * 読み取り面の絵: 芝の縞・白線・FW/MF/DF/GK の字(準備・SQUAD・試合で同じ1枚。→docs/62 §62.11)。単位は盤面の高さ = 100。
- * 帯の境目はポジションの判定、ペナルティエリアは反則の判定と同じ値。縞は帯の境目で必ず切り替える
- */
-function pitchPrintHtml(){
-  const Z=TUNING.zone, O=TUNING.rule, W=TUNING.play.boardAspect*100, cx=W/2, m=1.8, n=v=>v.toFixed(2);
-  const e=[0,sqT(Z.fwH),sqT(Z.dfH),SQ_GK[1][1],100], cut=[3,3,3,1];   // 帯ごとの縞の数
-  let k=0, g=''; cut.forEach((c,i)=>{ const h=(e[i+1]-e[i])/c; for(let q=0;q<c;q++)g+='<rect class="g'+(k++%2)+(i%2?'':' dk')+'" x="0" y="'+n(e[i]+h*q)+'" width="'+n(W)+'" height="'+n(h+0.05)+'"/>'; });
-  // 実寸の比: ゴールエリアはペナルティエリアの 0.455 の幅・1/3 の奥行き、円の半径は 9.15m
-  const hw=(50-bdPos(0,50-O.boxX)[0])/100*W, top=bdPos(O.boxH,0)[1], bot=e[3], r=hw*9.15/20.16, ga=hw*0.455;
-  const sp=m+(top-m)*11/16.5, dx=Math.sqrt(Math.max(0,r*r-(top-sp)*(top-sp)));
-  const l='<rect x="'+m+'" y="'+m+'" width="'+n(W-2*m)+'" height="'+n(100-2*m)+'"/><path d="M'+m+' 50H'+n(W-m)+
-    'M'+n(cx-hw)+' '+m+'V'+n(top)+'H'+n(cx+hw)+'V'+m+'M'+n(cx-ga)+' '+m+'V'+n(m+(top-m)/3)+'H'+n(cx+ga)+'V'+m+
-    'M'+n(cx-dx)+' '+n(top)+'A'+n(r)+' '+n(r)+' 0 0 0 '+n(cx+dx)+' '+n(top)+
-    'M'+n(cx-hw)+' '+n(100-m)+'V'+n(bot)+'H'+n(cx+hw)+'V'+n(100-m)+'"/><circle cx="'+n(cx)+'" cy="50" r="'+n(r)+'"/>';
-  return '<div class="pzp" aria-hidden="true"><svg viewBox="0 0 '+n(W)+' 100" preserveAspectRatio="none">'+g+'<g class="ln">'+l+'</g></svg>'+
-    ["FW","MF","DF"].map((t,i)=>'<b style="top:'+n(e[i])+'%">'+t+'</b>').join("")+'<i style="top:'+n(bot-3.5)+'%"><b>GK</b></i></div>';
-}
-const sqInv=(l,t,gk)=>({ x:(l-7)/0.86, h:sqH(t,gk) });
+const SQ_X=[9,0.82];   // 横の目盛り [左端 %, 1あたり]。準備・SQUAD・試合で同じ(→docs/65 §65.15)
+const sqPos=(h,x,gk)=>({ l:SQ_X[0]+x*SQ_X[1], t:sqT(h,gk) });
+const sqInv=(l,t,gk)=>({ x:(l-SQ_X[0])/SQ_X[1], h:sqH(t,gk) });
 const APT_MARK=a=>a>=TUNING.apt.own?"◎":a>=TUNING.apt.group?"○":a>=TUNING.apt.near?"△":"×";
 /** 位置での役割と適性 */
 function sqRole(id,i,h,x){
@@ -19290,7 +19323,7 @@ function squadCabHtml(){
     '<div class="cab-view">'+cabViewHtml(S,C)+'</div>'+
     '</div><div class="cab-deck"><div class="sq-3col sq-2col">'+
     '<div class="sq-pitch'+(C.m==="set"&&C.r===0?' kpmode':C.m==="set"?' setmode':'')+'" id="sqPitch">'+
-    '<i class="pm half"></i><i class="pm circ"></i><i class="pm pa top"></i><i class="pm pa bot"></i><i class="pm ga top"></i><i class="pm ga bot"></i>'+pitchPrintHtml()+
+    '<i class="pzp"></i>'+
     (CL.noLinks?'':sqLinksSvg())+gh+on.map((id,i)=>sqTokenHtml(id,i,true).replace('class="sqc ','class="sqc '+
       (C.m==="set"&&C.r===0&&!styleOfCard(CARDS[id])?'dim ':'')+(C.m==="set"&&C.set[CAB_ROWS[C.r]]===id?'cand ':'')+(out.includes(id)?'aout ':''))).join("")+
     '</div><div class="sq-side"><div class="sq-bench"><span class="lbl">SUB</span>'+bench.map((id,j)=>sqTokenHtml(id,11+j,false).replace('class="sqc ','class="sqc '+(C.m==="form"&&C.auto&&C.auto.inn.includes(id)?'ain ':''))).join("")+'</div></div></div></div>'+
@@ -19309,11 +19342,10 @@ function cabPadHtml(noKp,kpLabel,kpAct){
 function cabFit(){
   const m=document.querySelector("#club .cl-main.cabm"); if(!m)return;
   const dk=m.querySelector(".cab-deck"), p=m.querySelector(".sq-pitch"), sd=m.querySelector(".sq-side"); if(!dk||!p||!sd)return;
-  const P=TUNING.play, bw=TUNING.view.cabBench, top=TUNING.view.cabTop, dw=dk.clientWidth, dh=dk.clientHeight-top-P.boardFoot;
-  const w=Math.min(dw-2*bw,Math.round(dh*P.boardAspect)), bh=Math.min(dh,Math.round(w/P.boardAspect));
+  const B=deckBox(dk.clientWidth,dk.clientHeight); deckTurf(dk,B,"tc");   // 試合(fitBoard)と同じ計算・同じ絵(→docs/65 §65.15)
   const set=(el,o)=>{ for(const k in o)el.style.setProperty(k,o[k],"important"); };   // SQUAD の盤面の決まり(幅・比率)より強く
-  set(p,{ width:w+"px", height:bh+"px", "margin-left":Math.round((dw-w-bw)/2)+"px", "margin-top":top+"px", "aspect-ratio":"auto" });   // 盤面と控えをひとまとめに中央へ(試合と同じ位置)
-  set(sd,{ width:bw+"px", "flex-basis":bw+"px", height:bh+"px", "margin-top":top+"px" });
+  set(p,{ width:B.w+"px", height:B.h+"px", "margin-left":B.x+"px", "margin-top":B.y+"px", "aspect-ratio":"auto" });
+  set(sd,{ width:B.bw+"px", "flex-basis":B.bw+"px", height:B.h+"px", "margin-top":B.y+"px" });
 }
 window.addEventListener("resize",()=>cabFit());
 /* ---- チーム練習の筐体(→docs/61 §61.4) ----
@@ -19356,7 +19388,7 @@ function trBack(){
 function cabBoardHtml(o,cls,extra){
   const S=CL.S, xi=S.sq.slice(0,11), bench=S.sq.slice(11); fillLayout(S);
   return '<div class="cab-deck"><div class="sq-3col sq-2col"><div class="sq-pitch cab-bp'+(cls?' '+cls:'')+'">'+
-    '<i class="pm half"></i><i class="pm circ"></i><i class="pm pa top"></i><i class="pm pa bot"></i><i class="pm ga top"></i><i class="pm ga bot"></i>'+pitchPrintHtml()+(extra||'')+
+    '<i class="pzp"></i>'+(extra||'')+
     xi.map((id,i)=>sqTokenHtml(id,i,true,o(id))).join("")+'</div>'+
     '<div class="sq-side"><div class="sq-bench"><span class="lbl">SUB</span>'+bench.map((id,j)=>sqTokenHtml(id,11+j,false,o(id))).join("")+'</div></div></div></div>';
 }
@@ -19705,21 +19737,25 @@ function tacticsCabHtml(){
     '<div class="cab-view tr-view tc-view">'+ipHtml(S,{ team:()=>'<div class="cab-l pg-tm"><b class="rd-ttl">TEAM SPEC</b><span class="cab-rd">'+cabRadar(S)+'</span></div>', cond:()=>ipCondHtml(S) },{ extra })+
     '<div class="cab-r m-tc">'+r+'</div>'+cabFootHtml(teamOvr(S),0,ko)+'</div></div>'+cabBoardHtml(id=>({ act:"ippl", hi:ipl?id===ipl:fx.length<11&&fx.includes(id) }),'tr-pitch')+cabAdvicePad(tcAdvice());
 }
-/** 試合前のマッチアップ(ディスプレイの中。→docs/61 §61.9): 両チームの帯が左右から入り、真ん中に2つのレーダーと VS。赤かタッチで試合へ */
+/**
+ * 試合前のマッチアップ(ディスプレイの中。→docs/61 §61.9・docs/65 §65.13): 両チームの色の面がぶつかり、KP が向き合って VS。
+ * 下の帯で6軸の戦力を比べる(上回る側を明るく)。赤かタッチで試合へ。見た目は css/matchup.css(mq-)
+ */
 function muCabHtml(){
-  const S=CL.S, fx=CL.fx, t=Object.assign({ id:fx.opp },TEAMS[fx.opp]), me=myTeam(S), def=oppDefOf(S,fx), R=scoutReport(S,fx,def);
-  const nv=pw=>{ const v={}; for(const a in pw)v[a]=pw[a]/STAT_MAX; return v; };
-  const mk=S.kp&&CARDS[S.kp], ms=mk?styleOfCard(mk):null, art=c=>c&&typeof artSrc==="function"?artSrc(c,"play"):null;
-  const band=(side,T,kc,st,rk,extra)=>'<div class="mu-band '+side+'" style="--tc:'+teamColor(T)+'">'+(art(kc)?'<span class="mu-clip"><img class="mu-art" src="'+art(kc)+'" alt=""></span>':'')+
-    '<i class="mu-em">'+emblemSvg(T,34)+'</i><div class="mu-inf"><b'+(teamNameOf(T).length>8?' class="lg"':'')+'>'+teamNameOf(T)+'</b><small>'+(T.tier?"★".repeat(T.tier)+' ・ ':'')+formName(T.form||S.form)+(extra||'')+'</small>'+
-    (kc?'<span class="mu-kp"><i>KP</i>'+nameOf(kc)+'</span>'+(st?'<span class="mu-kp"><em>'+st.name+'</em>'+rankChip(rk)+'</span>':''):'')+'</div></div>';
-  const meC=teamColor(me);   // 両チームともチームカラー(金色にはしない)
-  const rd=(v,c,o,cls)=>'<div class="mu-rd '+cls+'">'+radarSvg([{ v, color:c, op:0.35 }],{ cls:"cab-radar" })+'<p><b>'+o.toFixed(1)+'</b><small>OVR</small></p></div>';
-  const view='<div class="cab-view mu-view" data-act="mugo">'+
-    band("home",me,mk,ms,mk&&ms?myStyleRank(S,ms,S.kp):null)+
-    '<div class="mu-mid">'+rd(nv(R.mpw),meC,R.ovM,"me")+'<div class="mu-vs">VS</div>'+rd(nv(R.opw),teamColor(t),R.ovO,"op")+'</div>'+
-    band("away",t,R.kc,R.st,R.rk,' ・ '+R.pers.name+'型')+
-    (fx.agg?'<p class="mu-note">第1試合 '+fx.agg[0]+' - '+fx.agg[1]+'</p>':fx.ko?'<p class="mu-note">KNOCK OUT MATCH</p>':'')+'</div>';
+  const S=CL.S, fx=CL.fx, t=Object.assign({ id:fx.opp },TEAMS[fx.opp]), me=myTeam(S), def=oppDefOf(S,fx), R=scoutReport(S,fx,def), C=muColors(S,fx).map(c=>lightColor(c)?"#8b8f98":c);   // 白いクラブは灰に(白い字と線が沈むため)
+  const mk=S.kp&&CARDS[S.kp], ms=mk?styleOfCard(mk):null, art=c=>c?artSrc(c,"play"):null;
+  const half=(k,T)=>'<div class="mq-h '+k+'"><i class="mq-em">'+emblemSvg(T,230)+'</i><i class="mq-ln"></i></div>';
+  const pl=(k,c)=>art(c)?'<div class="mq-pl '+k+'"><img src="'+art(c)+'" alt=""></div>':'';
+  const info=(k,T,c,st,rk,sub)=>'<div class="mq-nm '+k+'">'+emblemSvg(T,32)+'<div><b'+(teamNameOf(T).length>8?' class="lg"':'')+'>'+teamNameOf(T)+'</b><small>'+sub+'</small>'+
+    (c?'<span><i>KP</i>'+nameOf(c)+'</span>'+(st?'<span><em'+(st.name.length>8?' class="lg"':'')+'>'+st.name+'</em>'+rankChip(rk)+'</span>':''):'')+'</div></div>';
+  const ovr=(k,v)=>'<div class="mq-ov '+k+'"><small>OVR</small><b>'+v.toFixed(1)+'</b></div>';
+  const note=fx.agg?'第1試合 '+fx.agg[0]+' - '+fx.agg[1]:fx.ko?'KNOCK OUT MATCH':'';
+  const view='<div class="cab-view mq-v" data-act="mugo">'+itlMark()+'<div class="mq" style="--c1:'+C[0]+';--c2:'+C[1]+'"><div class="mq-cam">'+half("l",me)+half("r",t)+'<i class="mq-sl"></i>'+pl("l",mk)+pl("r",R.kc)+'</div>'+
+    info("l",me,mk,ms,mk&&ms?myStyleRank(S,ms,S.kp):null,formName(S.form))+
+    info("r",t,R.kc,R.st,R.rk,(t.tier?'<i class="st">'+"★".repeat(t.tier)+'</i>':'')+formName(t.form||S.form)+' '+R.pers.name+'型')+
+    ovr("l",R.ovM)+ovr("r",R.ovO)+'<div class="mq-vs"><u></u><b>VS</b></div>'+(note?'<p class="mq-nt">'+note+'</p>':'')+
+    '<div class="mq-tp">'+RADAR_AX.map(a=>{ const x=Math.round(R.mpw[a]), y=Math.round(R.opw[a]);
+      return '<div><small>'+AXIS_ABBR[a]+'</small><p><b'+(x>=y?' class="w"':'')+'>'+x+'</b><i></i><b'+(y>=x?' class="w"':'')+'>'+y+'</b></p></div>'; }).join("")+'</div><i class="mq-fl"></i></div></div>';
   return '<div class="cab-disp">'+prepHudHtml()+view+'</div>'+cabBoardHtml(id=>({ act:"none", hi:S.sq.indexOf(id)<11 }),'mu-pitch')+cabPadHtml(true);
 }
 /** 戦略方針のフロート: 上にセット中の枠(押すと外す)、下に選べる一覧(押すと入れる/外す) */
@@ -21108,7 +21144,8 @@ function mrepAdvice(r){
   return out.slice(0,2);
 }
 function mrepModalHtml(){
-  const S=CL.S, r=S.mrep, se=secOf(S), t=TEAMS[r.opp]; if(!r||!t)return "";
+  const S=CL.S, se=secOf(S), t=S.mrep&&TEAMS[S.mrep.opp]; if(!t)return "";
+  const r=S.mrep;
   const no=n=>'<h4><i>'+n[0]+'</i>'+n[1]+'</h4>', nm=id=>CARDS[id]?nameOf(CARDS[id]):"";
   const bar=(l,a,b,u)=>{ const sum=(a+b)||1; return '<tr><th>'+l+'</th><td class="me"><u style="width:'+(a/sum*100).toFixed(0)+'%"></u><b>'+a+(u||'')+'</b></td><td class="mk"></td><td class="op"><u style="width:'+(b/sum*100).toFixed(0)+'%"></u><b>'+b+(u||'')+'</b></td></tr>'; };
   const resJa={ goal:"ゴール", save:"セーブ", miss:"枠外", block:"ブロック", post:"ポスト" };
@@ -21444,6 +21481,7 @@ function finishFixture(M){
   });
 }
 function onClubClick(e){
+  if(ITL.on)return;   // 幕間のあいだは操作を受けない(→docs/65 §65.16)
   const b=e.target.closest("[data-act]");
   if(!b||b.disabled)return;
   const act=b.dataset.act, S=CL.S, save=()=>persist(S);
@@ -21556,7 +21594,7 @@ function onClubClick(e){
   if(act==="skipslot"){ const r=skipSlot(S,CL.W); if(r){ save(); showClub(true); infoBar(r); } return; }
   if(act==="go"){ CL.flow="prep"; CL.comm=null; CL.pick=[]; CL.chat=null;
     // コーチングを使い切ったか、一度視察まで進んでいれば、視察から再開する(→docs/61 §61.6)
-    CL.scout=S.g.step!=="train"&&(S.g.scouted||!commLeft(S)); CL.strat=false; showClub(); return; }
+    CL.scout=S.g.step!=="train"&&(S.g.scouted||!commLeft(S)); CL.strat=false; itlPrep(()=>showClub()); return; }
   if(act==="home"){ CL.cabStep=null; CL.mu=false; CL.flow=null; CL.tab="home"; CL.strat=false; CL.scout=false; CL.oppSel=null; showClub(); return; }
   if(act==="strat"){
     if(commLeft(S)>0&&!CL.armPlay){ CL.armPlay=true; showClub(true); return; }   // 残りがあるときは2度押しで確かめる(→docs/14)
@@ -21581,8 +21619,8 @@ function onClubClick(e){
   if(act==="screpclose"){ CL.scoutRep=false; showClub(true); return; }
   if(act==="stepto"){ const v=+b.dataset.v; if(v===2&&!commLeft(S))return; CL.scoutRep=false; CL.oppSel=null; CL.mabOpen=false; CL.htOpen=false; CL.strat=false; CL.scout=v===3; showClub(); return; }   // 段のタブで戻る(→docs/14 §14.227)
   if(act==="stratback"){ CL.strat=false; CL.scout=true; CL.mabOpen=false; CL.htOpen=false; showClub(); return; }
-  if(act==="play"&&CL.flow==="prep"&&!CL.mu){ CL.mu=true; CL.tc=null; sndUi("ok"); setTimeout(()=>sndCrowdBurst(),420); showClub(true); return; }   // 試合前のマッチアップはディスプレイの中で(→docs/61 §61.9)
-  if(act==="mugo"){ CL.mu=false; CL.strat=false; CL.scout=false; startFixture(true); return; }
+  if(act==="play"&&CL.flow==="prep"&&!CL.mu){ CL.tc=null; sndUi("ok"); itlMatchup(()=>{ CL.mu=true; setTimeout(()=>sndCrowdBurst(),420); showClub(true); }); return; }   // 試合前のマッチアップはディスプレイの中で(→docs/61 §61.9)
+  if(act==="mugo"){ sndUi("ok"); itlMatch(()=>{ CL.mu=false; CL.strat=false; CL.scout=false; startFixture(true); }); return; }
   if(act==="muback"){ CL.mu=false; sndUi("tap"); showClub(true); return; }
   if(act==="play"){ CL.mu=false; CL.strat=false; CL.scout=false; CL.mabOpen=false; CL.htOpen=false; startFixture(); }
   else if(act==="decline"){ const nm=COMPS[CL.fx.comp].name; declineCup(S,CL.fx.comp); save(); showClub(true); infoBar([nm+" は棄権した。この大会の枠はフレンドリーマッチになる"]); }
@@ -21695,6 +21733,95 @@ function onClubChange(e){
 }
 
 /* =========================================================================
+   盤面の芝(→docs/65 §65.15)。SQUAD・準備の4段・マッチアップ・試合で、置き場所も絵もここの1つだけを使う。
+   deckBox … 盤面と控えの場所 / deckTurf … 台いっぱいの芝・ライン・ポジションの字・ゲーム名の絵
+   ========================================================================= */
+
+/** 台の大きさから、ピッチ(x・y・w・h)と控え(幅 bw)の場所を決める。**ピッチの中心を画面の中心に**(操作盤の十字とボタンのあいだ)。控えは右の余白に入れる */
+function deckBox(dw,dh){
+  const P=TUNING.play, bw=TUNING.view.cabBench, y=TUNING.view.cabTop, ah=dh-y-P.boardFoot;
+  const w=Math.min(dw-2*bw,Math.round(ah*P.boardAspect)), h=Math.min(ah,Math.round(w/P.boardAspect));
+  return { x:Math.round((dw-w)/2), y, w, h, bw, dw, dh };
+}
+/** 台の芝の絵。縞はタッチラインの外までそのまま続く。帯の境目はポジションの判定、ペナルティエリアは反則の判定と同じ値。id … 絵の中の名前の頭(2つの台が同時に文書にあるため) */
+function deckTurfSvg(B,id){
+  const Z=TUNING.zone, O=TUNING.rule, n=v=>v.toFixed(1), u=B.h/100, W=B.w, cx=B.x+W/2, m=1.8*u;
+  const L=B.x+m, R=B.x+W-m, T=B.y+m, E=B.y+B.h-m, Y=p=>B.y+p*u;
+  const band=[sqT(Z.fwH),sqT(Z.dfH)], sw=(R-L)/14;
+  let g='';
+  for(let i=-Math.ceil(L/sw);L+i*sw<B.dw;i++)if(i&1)g+='<rect class="s" x="'+n(L+i*sw)+'" y="0" width="'+n(sw)+'" height="'+B.dh+'"/>';
+  // 帯の濃淡: FW と DF は暗く、MF は明るく。いちばん外はさらに一段暗く
+  g+='<rect class="z" x="'+n(L)+'" y="'+n(T)+'" width="'+n(R-L)+'" height="'+n(Y(band[0])-T)+'"/><rect class="z" x="'+n(L)+'" y="'+n(Y(band[1]))+'" width="'+n(R-L)+'" height="'+n(E-Y(band[1]))+'"/>';
+  g+='<path class="o" fill-rule="evenodd" d="M0 0H'+B.dw+'V'+B.dh+'H0ZM'+n(L)+' '+n(T)+'V'+n(E)+'H'+n(R)+'V'+n(T)+'Z"/>';
+  // 実寸の比: ゴールエリアはペナルティエリアの 0.455 の幅・1/3 の奥行き、円の半径は 9.15m
+  const hw=(50-bdPos(0,50-O.boxX)[0])/100*W, top=Y(bdPos(O.boxH,0)[1]), bot=Y(SQ_GK[1][1]), r=hw*9.15/20.16, ga=hw*0.455, c=1.6*u;
+  const arc=(y,edge,s)=>{ const sp=edge+(y-edge)*11/16.5, dx=Math.sqrt(Math.max(0,r*r-(y-sp)*(y-sp))); return 'M'+n(cx-dx)+' '+n(y)+'A'+n(r)+' '+n(r)+' 0 0 '+s+' '+n(cx+dx)+' '+n(y); };
+  const box=(y0,y1,h)=>'M'+n(cx-h)+' '+n(y0)+'V'+n(y1)+'H'+n(cx+h)+'V'+n(y0);
+  const gw=ga*0.62, gl=(x,y,s)=>'<rect class="g" x="'+n(cx-gw)+'" y="'+n(y)+'" width="'+n(gw*2)+'" height="'+n(s)+'"/>';
+  const ln='<rect x="'+n(L)+'" y="'+n(T)+'" width="'+n(R-L)+'" height="'+n(E-T)+'"/><path d="M'+n(L)+' '+n(Y(50))+'H'+n(R)+box(T,top,hw)+box(T,T+(top-T)/3,ga)+arc(top,T,0)+box(E,bot,hw)+box(E,E-(E-bot)/3,ga)+arc(bot,E,1)+
+    'M'+n(L)+' '+n(T+c)+'A'+n(c)+' '+n(c)+' 0 0 0 '+n(L+c)+' '+n(T)+'M'+n(R-c)+' '+n(T)+'A'+n(c)+' '+n(c)+' 0 0 0 '+n(R)+' '+n(T+c)+
+    'M'+n(L)+' '+n(E-c)+'A'+n(c)+' '+n(c)+' 0 0 1 '+n(L+c)+' '+n(E)+'M'+n(R-c)+' '+n(E)+'A'+n(c)+' '+n(c)+' 0 0 1 '+n(R)+' '+n(E-c)+'"/><circle cx="'+n(cx)+'" cy="'+n(Y(50))+'" r="'+n(r)+'"/>';
+  const tx=[["FW",0],["MF",band[0]],["DF",band[1]]].map(([t,p])=>'<text class="p" x="'+n(cx)+'" y="'+n(Math.max(T,Y(p))+5.2*u)+'" font-size="'+n(4.2*u)+'">'+t+'</text>').join("");
+  // ゲーム名: 左のタッチラインの外の上寄り。下から上へ読む
+  const fs=Math.min(3.5*u,L*0.5), nx=L/2+fs*0.36;
+  const nm='<text class="n" transform="translate('+n(nx)+' '+n(T)+') rotate(-90)" font-size="'+n(fs)+'" textLength="'+n(52*u)+'" lengthAdjust="spacing" text-anchor="end">WORLD CHAMPION CLUBS FOOTBALLERS</text>';
+  const bx=B.x+W+1, by=B.y+18, bh=B.h-20;
+  return '<svg class="turf" width="'+B.dw+'" height="'+B.dh+'" viewBox="0 0 '+B.dw+' '+B.dh+'" aria-hidden="true"><defs>'+
+    '<pattern id="'+id+'b" width="9" height="11" patternUnits="userSpaceOnUse"><path d="M1 3v-2M4 8v-2.4M7 5v-2M2.6 10.6v-1.8M8 10v-2" stroke="#fff" stroke-opacity=".05" stroke-width=".9"/><path d="M2.5 5.5v-2M5.6 3v-2M6.4 10.4v-2" stroke="#000" stroke-opacity=".09" stroke-width=".9"/></pattern>'+
+    '<linearGradient id="'+id+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".09" stop-color="#000" stop-opacity=".14"/><stop offset=".3" stop-color="#000" stop-opacity="0"/></linearGradient></defs>'+
+    '<rect class="f" width="'+B.dw+'" height="'+B.dh+'"/>'+g+'<rect width="'+B.dw+'" height="'+B.dh+'" fill="url(#'+id+'b)"/>'+gl(0,T-1.5*u,1.5*u)+gl(0,E,1.5*u)+
+    '<g class="l">'+ln+'<rect class="t" x="'+n(bx)+'" y="'+n(by)+'" width="'+n(B.bw-8)+'" height="'+n(bh)+'"/></g>'+tx+nm+'<rect width="'+B.dw+'" height="'+B.dh+'" fill="url(#'+id+'s)"/></svg>';
+}
+/** 台に芝を敷く。大きさが変わったときだけ描き直す */
+const TURF_C={};
+function deckTurf(deck,B,id){
+  const k=[B.dw,B.dh].join("x"), old=deck.querySelector(":scope>.turf"); if(old&&old.dataset.k===k)return;
+  const c=TURF_C[id]&&TURF_C[id].k===k?TURF_C[id]:(TURF_C[id]={ k, h:deckTurfSvg(B,id) });
+  if(old)old.remove();
+  deck.insertAdjacentHTML("afterbegin",c.h); deck.firstElementChild.dataset.k=k;
+}
+
+/* =========================================================================
+   幕間(→docs/65 §65.16)。ディスプレイが白い画面になり、中央に薄いロゴだけが出る。
+   HOME → 準備 / 準備 → マッチアップ / マッチアップ → 試合。幕間のあいだは操作を受けず、ディスプレイを押すと早送り
+   ========================================================================= */
+const ITL={ on:false, el:null, skip:null };
+const itlMark=()=>'<i class="itl-g"><img src="'+LOGO_IMG.black+'" alt=""></i>';
+const itlOff=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+/** ms だけ待つ。幕を押すと残りを飛ばす */
+const itlWait=ms=>new Promise(r=>{ const t=setTimeout(done,ms); function done(){ clearTimeout(t); ITL.skip=null; r(); } ITL.skip=done; });
+/** 幕を、いまのディスプレイ(ヘッダーの下からベゼルの下端まで。準備と試合で同じ場所)に重ねる */
+function itlShow(cls){
+  const d=document.querySelector("#club .cab-disp"), h=d&&d.querySelector(".cab-hud"); if(!h)return false;
+  const D=d.getBoundingClientRect(), H=h.getBoundingClientRect(), el=document.createElement("div");
+  el.id="itl"; el.className=cls||""; el.style.cssText="left:"+(D.left+7)+"px;top:"+(H.bottom+6)+"px;width:"+(D.width-14)+"px;height:"+(D.bottom-12-H.bottom-6)+"px";
+  el.innerHTML='<b class="l">'+itlMark()+'</b><b class="r">'+itlMark()+'</b>';
+  el.addEventListener("pointerdown",e=>{ e.stopPropagation(); if(ITL.skip)ITL.skip(); });
+  if(ITL.el)ITL.el.remove(); document.body.appendChild(ITL.el=el); return true;
+}
+function itlEnd(){ if(ITL.el)ITL.el.remove(); ITL.el=null; ITL.on=false; ITL.skip=null; }
+/** 途中で何が起きても操作不能にならないように、最後は必ず片づける */
+async function itlRun(f){ ITL.on=true; try{ await f(); }finally{ itlEnd(); } }
+
+/** HOME → 準備。準備の画面は白い幕の下にもう用意してある。go … 準備の画面を描く */
+function itlPrep(go){
+  CL._vk=null; go(); if(itlOff()||!itlShow("in"))return;
+  const T=TUNING.view.itl; itlRun(async()=>{ await itlWait(T.hold); ITL.el.className="fade"; await itlWait(T.fade); });
+}
+/** 準備 → マッチアップ。白くなってから、両チームの面が左右から入ってくる。go … マッチアップを描く */
+function itlMatchup(go){
+  if(itlOff()||!itlShow("fin")){ go(); return; }
+  const T=TUNING.view.itl; itlRun(async()=>{ await itlWait(T.fade+T.hold); go(); });
+}
+/** マッチアップ → 試合。両チームの面が左右へはけて幕間が現れ、左右に開くと試合。go … 試合を作る(キックオフの字はここから) */
+function itlMatch(go){
+  const m=document.querySelector("#club .mq"); if(itlOff()||!m){ go(); return; }
+  const T=TUNING.view.itl; itlRun(async()=>{
+    m.parentNode.classList.add("out"); await itlWait(T.out); if(!itlShow()){ go(); return; }
+    await itlWait(T.hold); go(); ITL.el.className="open"; ITL.on=false; await itlWait(T.open); });
+}
+
+/* =========================================================================
    監督の机(→docs/65 §65.8)。HOME の紙の重なり・試合のチケット・秘書の端末と、CLUB の1ページ。
    白い土台・ヘッダー・ボタン・フッターは今のまま。ここで作るのは、その上に置く紙と端末だけ
    ========================================================================= */
@@ -21707,22 +21834,37 @@ const dkHead=t=>'<b class="dk-h"><span>'+t+'</span></b>';
 function dkPaperHtml(){
   const S=CL.S, P=S.paper||[], a=P[P.length-1]; if(!a)return "";
   const art=dkArt(a.photo), tp=a.topic||"match", score=(tp==="match"||tp==="cup")&&a.hg!=null;
-  return '<button class="dk-p dk-news'+(S.paperSeen!==paperKey(a)?' unread':'')+'" data-act="news"><i class="ph">'+(art?'<img src="'+art+'" alt="">':a.stadLv?stadiumSvg(a.stadLv):'')+'</i>'+
+  return '<button class="dk-p dk-news'+(S.paperSeen!==paperKey(a)?' unread':'')+'" data-act="news"><i class="ph">'+(art?'<img src="'+art+'" alt="">':a.stadLv?stadiumSvg(a.stadLv):'<span class="em">'+emblemSvg(myTeam(S),96)+'</span>')+'</i>'+
     '<b class="mast">'+embEsc(S.club?S.club.short:"AZR")+' SPORT</b><span class="hl">'+a.head+'</span>'+(score?'<b class="sc">'+a.hg+' - '+a.ag+'</b>':'')+'</button>';
 }
 function dkRepHtml(){
   const S=CL.S, r=S.mrep; if(!r||r.no!==S.played||!TEAMS[r.opp])return "";
   return '<button class="dk-p dk-rep" data-act="mrep">'+dkHead("MATCH REPORT")+'<b class="rs">'+r.hg+' - '+r.ag+'</b></button>';
 }
+/** 紙を大きく見せるとき(roomy)に下半分へ出す、自分の前後の順位。低い画面では3行か、出さない(→docs/65 §65.14) */
+function dkTabHtml(){
+  const L=CL.S.league; if(!L||!L.table)return "";
+  const o=sortTable(L.table), mi=o.indexOf("me"); if(mi<0)return "";
+  const a=clamp(mi-2,0,Math.max(0,o.length-5)), b=clamp(mi-1,a,a+2);
+  return '<span class="tb">'+o.slice(a,a+5).map((id,k)=>{ const i=a+k; return '<i class="'+(id==="me"?'me':'')+(i<b||i>b+2?' x':'')+'"><b>'+(i+1)+'</b><span>'+clubName(id)+'</span><b>'+L.table[id].pts+'</b></i>'; }).join("")+'</span>';
+}
+/** 目標の無い任期(クラブオファーより前のセーブ)で、CLUB MISSION の場所に置く紙。この場所を空けると、後ろの紙の白い所がそのまま見える(→docs/65 §65.14) */
+function dkRecHtml(){
+  const S=CL.S, R=S.rec||{}, len=TUNING.club.termLen, n=Math.min(len,S.played||0);
+  return '<button class="dk-p dk-mis dk-rec" data-act="tab" data-v="season">'+dkHead("TERM RECORD")+
+    '<b class="gl">'+(R.w||0)+'勝 '+(R.d||0)+'分 '+(R.l||0)+'敗</b><i class="br"><u style="width:'+(n/len*100).toFixed(1)+'%"></u></i>'+
+    '<span class="nm"><b>'+n+'</b> / '+len+'試合 ・ 賞金 '+Math.round((S.ts&&S.ts.prize)||0)+'億</span>'+
+    '<span class="l5">得点 <b>'+(R.gf||0)+'</b> ・ 失点 <b>'+(R.ga||0)+'</b></span>'+dkTabHtml()+'</button>';
+}
 /** クラブからの目標(→docs/14 §14.193)。くわしい数字は押して開いた先の expTileHtml */
 function dkMisHtml(){
-  const S=CL.S, cp=S.cprof; if(!cp||cp.legacy||S.termOver)return "";
+  const S=CL.S, cp=S.cprof; if(!cp||cp.legacy||!cp.target)return dkRecHtml();
   const got=S.ts.prize||0, ok=got>=cp.target, pay=S.pay!=null?S.pay:TUNING.term.pay0;
   return '<button class="dk-p dk-mis'+(ok?' done':'')+'" data-act="misopen">'+dkHead("CLUB MISSION")+
     '<b class="gl">任期中に賞金 '+cp.target+'億</b><i class="br"><u style="width:'+Math.min(100,got/cp.target*100).toFixed(1)+'%"></u></i>'+
     '<span class="nm"><b>'+Math.round(got)+'</b> / '+cp.target+'億 ・ '+(ok?'達成':'残り '+Math.max(0,TUNING.club.termLen-S.played)+'試合')+'</span>'+
     (S.mis?'<span class="et-mis"><i>OWNER</i>'+S.mis.text+'</span>':'')+
-    '<span class="rw">'+(ok?'':'達成で ')+'年俸 +'+Math.round(misUp(pay)*100)+'%'+(ok?'':' / 未達で −'+Math.round(misDn(pay)*100)+'%')+'</span></button>';
+    '<span class="rw">'+(ok?'':'達成で ')+'年俸 +'+Math.round(misUp(pay)*100)+'%'+(ok?'':' / 未達で −'+Math.round(misDn(pay)*100)+'%')+'</span>'+dkTabHtml()+'</button>';
 }
 /** 机。roomy … 下に何も無いときは、後ろの紙を大きく見せる */
 function dkDeskHtml(tickets,now,roomy){
@@ -21742,7 +21884,7 @@ function dkTicket(o){
   const S=CL.S, me=myTeam(S), t=o.opp&&TEAMS[o.opp], op=t?Object.assign({ id:o.opp },t):null, cm=COMPS[o.comp]||{}, nm=compNm(o.comp);
   const col=op?muColors(S,{ opp:o.opp }):[teamColor(me),"#9b978f"], a=dkArt(S.kp), b=t?dkArt(t.kp):null;
   return '<section class="dk-t '+o.cls+'"><div class="dk-in" style="--cm:'+col[0]+';--co:'+col[1]+'">'+dkBand(cm,o.comp,nm,o.no,o.round)+
-    '<div class="dk-mu"><i class="ca"></i><i class="cb"></i>'+(a?'<img class="dk-a" src="'+a+'" alt="">':'')+(b?'<img class="dk-b" src="'+b+'" alt="">':'')+
+    '<div class="dk-mu"><i class="ca"><i class="dk-wm">'+emblemSvg(me,150)+'</i></i><i class="cb">'+(op?'<i class="dk-wm">'+emblemSvg(op,150)+'</i>':'')+'</i>'+(a?'<img class="dk-a" src="'+a+'" alt="">':'')+(b?'<img class="dk-b" src="'+b+'" alt="">':'')+
       '<div class="tm a">'+emblemSvg(me,36)+'<b>'+embEsc(me.short)+'</b></div>'+(op?'<div class="tm b"><b>'+op.short+'</b>'+emblemSvg(op,36)+'</div>':'<i class="qq">?</i>')+
       '<div class="mid">'+o.mid+'</div>'+(o.cls==="now"?teamTagsHtml():'')+'</div>'+
     '<div class="dk-if">'+o.info+'</div><div class="dk-st">'+o.stub+'<i class="bc"></i></div></div>'+'</section>';
@@ -21811,7 +21953,7 @@ function clubInfoHtml(){
   return '<div class="dk-club">'+
     go("fac","dk-stad",stadiumSvg(Z.stad)+'<span class="cap"><b>STADIUM</b><span>収容<b>'+(stadOf(S).cap/10000).toFixed(1)+'</b>万人</span><span>ファン<b>'+(Z.fans/10000).toFixed(1)+'</b>万人</span></span>')+card+
     '<div class="dk-2">'+go("fac","dk-fac",dkHead("FACILITIES")+FAC_KEYS.map(k=>'<span class="f">'+FAC_INFO[k].name+'<u>'+Array.from({ length:mx },(_,i)=>'<i class="'+(i<Z.fac[k]?'on':'')+'"></i>').join("")+'</u></span>').join(""))+
-      go("sp","dk-sp",'<b class="lb">SPONSOR</b>'+(sp?'<i class="lg" style="background:'+spColors(sp)[0]+'">'+spLogoSvg(sp,true)+'</i><span class="st5">'+spStars(sp.rank)+'</span>':'<i class="lg"></i>'))+'</div>'+
+      go("sp","dk-sp",'<b class="lb">SPONSOR</b>'+(sp?'<i class="lg" style="background:'+spColors(sp)[0]+'">'+spLogoSvg(sp,true)+'</i><span class="st5">'+spStars(sp.rank)+'</span>':'<i class="lg no">未契約</i>'))+'</div>'+
     '<button class="cshelf tr" data-act="sub" data-k="club" data-v="tro">'+trophyDefs()+'<b class="lbx">TROPHIES</b><span class="rw">'+won.map(k=>trophyIconSvg(k,true)).join("")+rest.map(k=>'<i>'+trophyIconSvg(k,false)+'</i>').join("")+'</span><span class="sh"></span></button></div>';
 }
 /** 紙を押して開く中身。閉じると CLUB のページへ戻る */

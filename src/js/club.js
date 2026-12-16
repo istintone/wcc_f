@@ -715,6 +715,8 @@ function migrate(S){
   if(S.mgr===undefined)S.mgr=null;                 // 監督ライセンスは次に開いたときに登録する
   if(S.club===undefined)S.club=S.played>0||S.term>1?defaultClub():null;   // 途中の任期は今までのクラブのまま
   if(!S.biz){ S.biz=newBiz(); S.biz.earn=Math.max(0,S.money-(S.money0||0)); }   // それまでの賞金は稼いだ額に数える
+  { const B=newBiz(); S.biz={ ...B, ...S.biz, boostRank:S.biz.boostRank }; S.biz.fac={ ...B.fac, ...S.biz.fac }; if(!TUNING.biz.stad[S.biz.stad-1])S.biz.stad=1; }   // 欠けた項目は初めの値で
+  if(S.mrep)S.mrep={ label:"", pso:null, poss:50, sh:[0,0], on:[0,0], pass:[0,0], shots:[], sk:[], best:[], low:null, kpCh:0, ...S.mrep };
   if(!S.biz.boostRank||(S.biz.sp&&!S.biz.sp.ind)){ S.biz.boost={}; S.biz.boostRank={}; S.biz.sp=null; S.biz.offers=null; }   // 前の形のスポンサーは選び直す
   if(!S.biz.sp&&!S.biz.offers&&!S.termOver)spRenew(S);
   return S;

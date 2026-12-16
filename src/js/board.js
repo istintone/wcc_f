@@ -13,10 +13,10 @@ const LIFT_PX=34;                            // ドラッグ中、カードを�
 const DRAG_PX=12;                            // 盤面のカードは、これ以上動かしたらドラッグ(指ブレで位置が変わらないように →docs/14)
 
 // 盤面の % 座標 [左, 上]。横は端のカードが切れないよう内側に寄せる。縦は SQUAD と同じ折れ線(キーパーだけ別の目盛り。clubui.js の SQ_Y / SQ_GK →docs/60 §60.7)
-const bdPos=(h,x,gk)=>[9+x*0.82, sqT(h,gk)];
+const bdPos=(h,x,gk)=>[SQ_X[0]+x*SQ_X[1], sqT(h,gk)];
 function bdInv(cx,cy,gk){
   const r=BD.board.getBoundingClientRect();
-  return { x:((cx-r.left)/r.width*100-9)/0.82, h:sqH((cy-r.top)/r.height*100,gk) };
+  return { x:((cx-r.left)/r.width*100-SQ_X[0])/SQ_X[1], h:sqH((cy-r.top)/r.height*100,gk) };
 }
 const aptClass=a=>a>=TUNING.apt.own?"a0":a>=TUNING.apt.group?"a1":"a2";
 
@@ -37,33 +37,18 @@ function initBoard(){
   BD.board=document.getElementById("board");
   BD.cards=document.getElementById("cards");
   BD.bench=document.getElementById("bench");
-  // ペナルティエリアを判定と同じ値から引く(自陣 h≦1-boxH / 敵陣 h≧boxH / 左右は中央 ±boxX)
-  const O=TUNING.rule, lf=bdPos(0,50-O.boxX)[0], rt=100-bdPos(0,50+O.boxX)[0];
-  // 奥行き: 自陣はキーパーの目盛り(キーパーが出られる端と線がそろう)、敵陣はほかの選手の目盛り
-  const depth={ paOwn:100-bdPos(1-O.boxH,0,true)[1], paOpp:bdPos(O.boxH,0)[1] };
-  for(const id of ["paOwn","paOpp"]){
-    const el=document.getElementById(id);
-    el.style.left=lf+"%"; el.style.right=rt+"%";
-    el.style.height="calc("+depth[id]+"% - 6px)";
-  }
-  document.getElementById("boardLines").insertAdjacentHTML("beforebegin",pitchPrintHtml());   // 読み取り面の印字(→docs/62 §62.11)
   fitBoard();
   window.addEventListener("resize",fitBoard);
 }
 
-/** 画面の大きさに合わせて、盤面と控えのカードの倍率(--k)を決める。盤面の高さが基準より低いほど小さく */
+/** 盤面と控えの場所・芝の絵。準備・SQUAD(clubui.js の cabFit)と同じ計算・同じ絵(→docs/65 §65.15)。札の大きさも同じで、画面によって変えない */
 function fitBoard(){
-  const P=TUNING.play, deck=document.getElementById("deck");
-  if(!BD.board||!deck)return;
-  const dh=deck.clientHeight, dw=deck.clientWidth; if(!dh||!dw)return;
-  // ピッチは縦長の比率を保つ(筐体の盤面と同じ)。**ピッチを画面の中央に**: 左にも控えの列と同じ幅の余白を取る(→docs/14 §14.96)
-  // 高さは比率で決めて上に寄せ、下に空いた分は十字・SHOOT の置き場にする
-  const ah=dh-(parseFloat(getComputedStyle(deck).paddingTop)||0)-P.boardFoot;   // 上の余白と、下の天板の縁のぶんを除いた高さ(準備の cabFit と同じ)
-  const bw=BD.bench?BD.bench.offsetWidth:52, w=Math.min(dw-2*bw,Math.round(ah*P.boardAspect)), bh=Math.min(ah,Math.round(w/P.boardAspect));
-  BD.board.style.flex="0 0 "+w+"px"; BD.board.style.height=bh+"px"; BD.board.style.marginLeft=bw+"px";
-  if(BD.bench)BD.bench.style.height=bh+"px";
-  const k=clamp(Math.min(dh/P.cardRef,w/(P.cardRef*P.boardAspect)),P.cardMin,P.cardMax);
-  deck.style.setProperty("--k",k.toFixed(3));
+  const deck=document.getElementById("deck"); if(!BD.board||!deck||!deck.clientHeight||!deck.clientWidth)return;
+  const B=deckBox(deck.clientWidth,deck.clientHeight), P=(el,o)=>{ if(el)for(const k in o)el.style.setProperty(k,o[k],"important"); };
+  deckTurf(deck,B,"tm");
+  P(deck,{ "padding-top":B.y+"px", "justify-content":"flex-start", "align-items":"flex-start" });
+  P(BD.board,{ flex:"0 0 "+B.w+"px", width:B.w+"px", height:B.h+"px", "margin-left":B.x+"px" });
+  P(BD.bench,{ flex:"0 0 "+B.bw+"px", width:B.bw+"px", height:B.h+"px" });
 }
 /** 盤面に残す印(→docs/63 C2)。得点は見せ終わったぶんだけ数える(試合の計算は先に進んでいるため) */
 function goalMark(id){ BD.goals.set(id,(BD.goals.get(id)||0)+1); }

@@ -1,0 +1,26 @@
+/* ==== 盤面の芝(→docs/65 §65.15)。SQUAD・準備・試合の台に同じ絵を敷く(src/js/turf.js)。盤面と控えは枠も地も持たず、この上に札だけを置く ==== */
+:root{--tf-line:#c3bf6c}
+.turf{position:absolute;left:0;top:0;display:block;pointer-events:none;z-index:0}
+.turf .f{fill:#66722d} .turf .s{fill:#556122} .turf .z{fill:#2c3808;opacity:.26} .turf .o{fill:#26300a;opacity:.4} .turf .g{fill:#a9a65a;opacity:.85}
+.turf .l{fill:none;stroke:var(--tf-line);stroke-width:1.6;opacity:.85} .turf .l .t{stroke-width:1.3;stroke-dasharray:5 4;opacity:.75}
+.turf text{font-family:var(--f-num);font-style:normal} .turf .p{fill:var(--tf-line);opacity:.62;font-weight:700;text-anchor:middle;letter-spacing:.08em}
+.turf .n{fill:var(--tf-line);opacity:.85;font-weight:800;font-style:italic}
+body.th-wl #deck,body.th-wl #club .cabm .cab-deck{background:#4a561d!important;overflow:hidden}
+body.th-wl #deck #board,body.th-wl #club .cabm .cab-deck .sq-2col .sq-pitch{position:relative;background:none!important;border:0!important;box-shadow:none!important}
+body.th-wl #deck #bench,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side{background:none!important;box-shadow:none!important}
+body.th-wl #deck #bench::before,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side .sq-bench::before{display:none}
+body.th-wl #deck #bench .lbl,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side .sq-bench .lbl{position:absolute;left:0;right:6px;top:4px!important;height:12px!important;margin:0!important;padding:0!important;font:700 9px/12px var(--f-num)!important;letter-spacing:.24em!important;text-align:center;color:var(--tf-line)!important;text-shadow:none}
+/* 控えの札: 上から同じ間隔で */
+body.th-wl #deck #bench,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side{padding:0!important}
+body.th-wl #deck #bench,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side .sq-bench{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;padding:26px 6px 10px 0!important;box-sizing:border-box}
+body.th-wl #deck #bench .cd,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side .sq-bench .sqc{flex:0 0 53px!important;margin:0!important;align-self:center!important}
+body.th-wl #deck #bench .cd{transform:none!important}
+#club .cabm .cab-deck .sq-3col{position:relative;z-index:1}
+@media (max-height:700px){ body.th-wl #club .cabm.tab-squad .cab-menu.cab-menu{flex-basis:28px!important;height:28px!important} body.th-wl #club .cabm.tab-squad .cab-disp>.cab-view{margin-top:2px!important} }
+body.th-wl #club .cabm .cab-deck .sq-2col .sq-pitch::before,body.th-wl #club .cabm .cab-deck .sq-2col .sq-pitch::after{display:none!important}
+/* ハーフタイム: 盤面の四角だけでなく、芝の全体を沈める */
+.turf{transition:filter .4s} body.ht-board #deck .turf{filter:brightness(.55) saturate(.85)} body.th-wl #deck #board.ht-open::after,body.th-wl #deck #board.ht-on::after{background:none}
+/* KP の札の金の縁は、準備と試合で同じ */
+body.th-wl #deck #board:not(.kpmode) .cd.iskp{box-shadow:0 0 0 2px var(--t-gold,#c9a13b),0 3px 10px rgba(0,0,0,.3)}
+/* FORMATION の小さな図も同じ芝の色に */
+#club .cabm .cab-fmini.cab-fmini{background:repeating-linear-gradient(90deg,#66722d 0 7.14%,#556122 7.14% 14.28%)!important} #club .cabm .cab-fmini.cab-fmini .fm{border-color:var(--tf-line)!important}
