@@ -84,13 +84,16 @@
 #club .dk-mu .mid .vs,#club .dk-mu .mid .sc{font:italic 900 52px/48px var(--f-num);letter-spacing:-.04em;color:var(--w-red);-webkit-text-stroke:5px var(--dk-pa);paint-order:stroke fill;text-shadow:3px 3px 0 var(--w-black);white-space:nowrap}
 #club .dk-mu .mid .sc{font-size:42px;line-height:42px;color:var(--w-ink);text-shadow:none} #club .dk-mu .mid .sc i{margin:0 3px;font-style:normal}
 #club .dk-mu .mid small{padding:0 6px;background:var(--w-black);color:#fff;font:italic 800 12px/17px var(--f-num);white-space:nowrap}
-/* チームのタグ: 自分の面の上に1列(選手の頭の上) */
-#club .dk-tags{position:absolute;z-index:3;right:calc(62.5% - 30px);top:4px;display:flex;gap:4px;filter:drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff) drop-shadow(0 1px #fff) drop-shadow(0 -1px #fff) drop-shadow(0 2px 2px rgba(20,15,10,.4))}
-body.th-wl #club .dk-tags .tg{min-height:20px;padding:0 7px 0 15px!important;flex:none;transform:rotate(-1.5deg)} body.th-wl #club .dk-tags .tg:nth-child(2){transform:rotate(1.2deg)}
-body.th-wl #club .dk-tags .tg::after{left:7px} body.th-wl #club .dk-tags .tg b{font-size:11px;letter-spacing:0} #club .dk-tags .tg i{display:none}
+/* チームのタグ: 下の段の左の白い所へ、穴を横一列にそろえ、同じ角度で右下へぶら下げる */
+#club .dk-tags{position:absolute;z-index:3;left:12px;top:-9px;filter:drop-shadow(0 1.5px 1.5px rgba(20,15,10,.35))}
+body.th-wl #club .dk-tags .tg{position:absolute;left:0;top:0;min-height:0;height:17px;padding:0 8px 0 16px!important;max-width:116px;transform:rotate(30deg);transform-origin:9px 50%}
+body.th-wl #club .dk-tags .tg:nth-child(2){left:38px} body.th-wl #club .dk-tags .tg:nth-child(3){left:76px} body.th-wl #club .dk-tags .tg:nth-child(4){left:114px}
+body.th-wl #club .dk-tags .tg::after{left:7px} body.th-wl #club .dk-tags .tg b{font-size:11px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .dk-tags .tg i{display:none}
 #club .dk-if{display:flex;flex-direction:column;justify-content:center;height:49px;padding:0 10px;background:var(--dk-gl);text-align:center}
 #club .dk-if p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .dk-if .o{font-size:14px;line-height:20px;font-weight:800} #club .dk-if .o .st{font-style:normal;color:var(--w-gold)}
 #club .dk-if .m{font-size:11.5px;line-height:16px;font-weight:700;color:#5d5a55} #club .dk-if .m.fl{white-space:normal;font-family:var(--f-num);font-size:12.5px;letter-spacing:.03em}
+#club .dk-if.tgd{position:relative;align-items:flex-end} #club .dk-if.tgd .op{max-width:calc(100% - 168px);text-align:right}
+#club .dk-if .op .o{line-height:18px} #club .dk-if .op .m{font-size:11px;line-height:14px} #club .dk-if .op .m .st{font-style:normal;color:var(--w-gold)}
 #club .dk-if .gs{display:grid;grid-template-columns:1fr 1fr;gap:20px} #club .dk-if .nx-gl{list-style:none;margin:0;padding:0} #club .dk-if .nx-gl li{font-size:11px;line-height:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .dk-if .nx-gl i{font:italic 800 12px/14px var(--f-num);color:var(--w-mute)}
 #club .dk-st{position:relative;display:flex;align-items:center;gap:18px;height:47px;padding:0 13px;background:#f4f0e7;border-top:1.5px dotted #a39c8f;box-sizing:border-box}
 #club .dk-st .bc{flex:none;width:46px;height:28px;margin-left:auto;background:linear-gradient(90deg,#15161b 2px,transparent 2px 4px,#15161b 4px 7px,transparent 7px 9px,#15161b 9px 10px,transparent 10px 13px,#15161b 13px 14px,transparent 14px 16px,#15161b 16px 19px,transparent 19px 20px,#15161b 20px 22px,transparent 22px 25px,#15161b 25px 26px,transparent 26px 28px,#15161b 28px 31px,transparent 31px 33px,#15161b 33px 34px,transparent 34px 37px,#15161b 37px 39px,transparent 39px 41px,#15161b 41px 42px,transparent 42px 44px,#15161b 44px)}
@@ -111,9 +114,12 @@ body.th-wl #club .dk-st .bat{margin:5px 0 0 4px;transform:scale(1.4);transform-o
 #club .dk-ph{flex:1 0 auto;margin:4px -6px 0;padding:7px;border-radius:24px;background:linear-gradient(100deg,#f4f5f8,#aeb2be 30%,#6c707e);box-shadow:0 0 0 1px #4a4d58,0 -1px 0 1px #fff inset,0 6px 18px rgba(50,35,20,.3)}
 #club .dk-ph:last-child{margin-bottom:-14px;padding-bottom:0;border-radius:24px 24px 0 0} #club .dk-ph:not(:last-child){flex:none}
 #club .dk-ph>.s{display:flex;flex-direction:column;height:100%;padding-bottom:12px;box-sizing:border-box;border-radius:18px;background:#eeebe4;overflow:hidden;box-shadow:0 0 0 4px #0c0d11} #club .dk-ph:last-child>.s{border-radius:18px 18px 0 0;padding-bottom:24px}
-#club .dk-ph header{flex:none;height:40px;padding:0 14px;background:var(--w-black);color:#fff;border-bottom:2px solid var(--w-red)}
-#club .dk-ph header b{display:flex;align-items:center;height:100%;font-size:15px;font-weight:800;letter-spacing:.04em}
-body.th-wl #club .dk-ph header .sec-tag{margin:0 0 0 auto;padding:0 9px;background:var(--w-red);color:#fff;font:italic 800 12px/20px var(--f-num);letter-spacing:.14em;box-shadow:none;clip-path:none}
+#club .dk-ph header{flex:none;display:flex;align-items:center;gap:9px;height:40px;padding:0 14px;background:var(--w-black);color:#fff;border-bottom:2px solid var(--w-red)}
+#club .dk-ph header>:is(svg,img){flex:none;width:24px;height:24px} #club .dk-ph header b{font:italic 900 17px/1 var(--f-num);letter-spacing:.06em}
+body.th-wl #club .dk-ph .sec.sec .sec-nm{padding:0;border:0;background:none;box-shadow:none;min-height:17px;margin:0 0 4px 2px;font-size:12px;line-height:17px;letter-spacing:.02em;color:#5d5a55!important}
+body.th-wl #club .dk-ph .sec.sec .tk-rx{align-items:flex-start;gap:9px;max-width:none} body.th-wl #club .dk-ph .sec.sec .tk-rx:has(.rx-av){margin-left:-55px} body.th-wl #club .dk-ph .sec.sec .tk-rx .rx-av{width:46px;height:46px}
+body.th-wl #club .dk-ph .sec.sec .tk-rx p{margin:0;padding:10px 13px;border:0;border-radius:4px 14px 14px 14px;font-size:14px;line-height:21px;font-weight:700;color:var(--w-ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+body.th-wl #club .dk-ph .sec.sec .tk-rx small{margin:0 0 4px 2px;font-size:12px;line-height:17px;font-weight:800;color:#5d5a55}
 #club .dk-ph .ev-count{margin:8px 14px -4px;text-align:right}
 body.th-wl #club .dk-ph .sec{flex:none;display:flex;align-items:flex-start;gap:9px;margin:0!important;padding:11px 11px 0;border:0;background:none!important;box-shadow:none;clip-path:none} body.th-wl #club .dk-ph .sec::before,body.th-wl #club .dk-ph .sec::after{display:none}
 #club .dk-ph .sec>div{flex:1 1 0;min-width:0}

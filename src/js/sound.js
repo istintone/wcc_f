@@ -136,6 +136,24 @@ function sndFlip(){
   if(!sndOk())return;
   noiseBurst(now(),0.25,0.22,"highpass",900,5000,0.8);
 }
+/** 新聞をばさっと広げる・たたむ。a … ばさっと鳴る時 / b … 机に置く音の時(0 なら無し)。どちらも秒 */
+function sndPaper(a,b){
+  if(!sndOk())return;
+  const t=now(); noiseBurst(t,0.16,0.07,"highpass",2200,4200,0.6);
+  noiseBurst(t+a,0.2,0.26,"bandpass",1500,3800,0.6); noiseBurst(t+a+0.13,0.12,0.12,"highpass",2600,1600,0.7);
+  if(b)noiseBurst(t+b,0.09,0.14,"lowpass",900,300,0.7);
+}
+/** パネルがくるっと回る */
+function sndFlip(){
+  if(!sndOk())return;
+  const t=now(); noiseBurst(t,0.26,0.13,"bandpass",500,2400,0.8); noiseBurst(t+0.42,0.05,0.22,"lowpass",700,260,0.7);
+}
+/** 半券をミシン目で切る */
+function sndTear(){
+  if(!sndOk())return;
+  const t=now(); for(let i=0;i<7;i++)noiseBurst(t+i*0.03,0.035,0.14+i*0.015,"bandpass",2600+i*260,3600+i*260,0.8);
+  noiseBurst(t+0.22,0.12,0.12,"highpass",3000,1800,0.7);
+}
 /** キラキラ(ワールドクラス・レジェンドのカード、覚醒) */
 function sndShimmer(big){
   if(!sndOk())return;

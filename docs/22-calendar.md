@@ -13,10 +13,10 @@
 
 ## 22.2 画面
 
-- HOME: 次がフレンドリー(出ないカップの枠)なら、試合の札の下に「この枠は休んで節を進める」
+- HOME: 次がフレンドリー(出ないカップの枠)なら、秘書の端末に「今週は休みにしよう」(→docs/65 §65.22)
 - SEASON の日程: 試合番号はリーグと出場するカップにだけ振る。飛ばせる枠は「・」と「休んで節を進められる」
 - 任期終了の画面: 「途中のリーグとカップは任期の終わりで打ち切り」
 
 ## 22.3 実装
 
-`club.js` の `skipSlot`(枠を進め、周を越えたら `endCycle`)/ `upcoming`(試合番号)、`term.js` の `endTerm`(指令の打ち切り)、`clubui.js` の `nextTileHtml`(フレンドリーの札の「節をスキップ」)。テストは `clubtest.js` ④ の「日程」
+`club.js` の `skipSlot`(枠を進め、周を越えたら `endCycle`)/ `upcoming`(試合番号)、`term.js` の `endTerm`(指令の打ち切り)、`ticket.js` の `tkRestHtml`。テストは `clubtest.js` ④ の「日程」

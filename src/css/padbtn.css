@@ -23,11 +23,15 @@ body[class].th-wl #pad .btn-kp{--f:linear-gradient(200deg,#fff3b8,#ffd84e 42%,#e
 body[class].th-wl #pad .btn-shoot{--f:linear-gradient(200deg,#ff7a86,#e8202e 42%,#b80f20);--s1:#7d0a18;--s2:#6a0713;--s3:#560510}
 body[class].th-wl #pad .btn-keeper{--f:linear-gradient(200deg,#8d919e,#565a66 42%,#3a3d47);--s1:#2c2e36;--s2:#24262d;--s3:#1d1e24}
 body[class].th-wl #pad .mid .btn-kp,body[class].th-wl #pad .btn-shoot,body[class].th-wl #pad .btn-keeper{transform:none!important;background:var(--f)!important;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 1px rgba(255,255,255,.5),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 4px #14151a,-3px 4px 5px 4px rgba(0,0,0,.35)!important}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 1px rgba(255,255,255,.5),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 3px #14151a,-3px 4px 4px 2px rgba(0,0,0,.35)!important}
 body[class].th-wl #pad .mid .btn-kp.on,body[class].th-wl #pad .btn-shoot.armed,body[class].th-wl #pad .btn-keeper.on{--f:linear-gradient(200deg,#fff0a8,#ffc93a 42%,#f29a00);--s1:#8f6410;--s2:#6f4b08;--s3:#573a05;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 2px 1px rgba(255,255,255,.6),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 4px #14151a,-1px 1px 12px 7px rgba(255,190,40,.95)!important}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 2px 1px rgba(255,255,255,.6),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 3px #14151a,-1px 1px 12px 7px rgba(255,190,40,.95)!important}
 body[class].th-wl #pad .mid .btn-kp:active,body[class].th-wl #pad .btn-shoot:active,body[class].th-wl #pad .btn-keeper:active{transform:translate(-2px,2px)!important;
-  box-shadow:inset 0 2px 5px rgba(0,0,0,.45),-1px 1px 0 var(--s3),.5px -.5px 0 4px #14151a!important}
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.45),-1px 1px 0 var(--s3),.5px -.5px 0 3px #14151a!important}
 /* 点いたときの古い印(白い輪郭・右上の点の大きさ)を打ち消す */
 body[class].th-wl #pad .tac,body[class].th-wl #pad .btn-keeper{outline:none!important}
 body[class].th-wl #pad .tac.md::before,body[class].th-wl #pad .tac::after{width:auto!important;height:auto!important;animation:none!important}
+/* 3つの丸のあいだを 6px ほど、盤の左右の縁から 8px ほど・下の縁から 4px ほど空ける(オーナー 12-17)。丸は 36px、押せる範囲は ::before で 42px */
+body[class].th-wl #pad .act{gap:19px!important} body[class].th-wl #pad .mid{right:38px!important}
+body[class].th-wl #pad .mid .btn-kp,body[class].th-wl #pad .btn-shoot,body[class].th-wl #pad .btn-keeper{position:relative;width:36px!important;height:36px!important;left:1.5px;top:1px} body[class].th-wl #pad .mid .btn-kp{left:0;top:-2px}
+body[class].th-wl #pad .mid .btn-kp::before,body[class].th-wl #pad .btn-shoot::before,body[class].th-wl #pad .btn-keeper::before{content:""!important;display:block!important;position:absolute;inset:-3px;border-radius:50%;background:none!important;box-shadow:none!important;border:0!important}

@@ -1,0 +1,42 @@
+/* =========================================================================
+   ハーフタイムのパネル(→docs/65 §65.24)。js/halftime.js の部品だけ。表も裏も、ピッチが透ける同じ暗いガラス
+   ========================================================================= */
+#cap.ht .ht-st.wide{top:36px;bottom:9px;align-items:stretch}
+#cap.ht .hf{width:min(95%,430px);perspective:1100px;pointer-events:auto}
+#cap.ht .hf-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(var(--rot,0deg));transition:transform .62s cubic-bezier(.35,.1,.25,1.18)}
+#cap.ht .hf-s{position:absolute;inset:0;width:auto!important;box-sizing:border-box;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:6px}
+#cap.ht .hf-f{display:flex;align-items:flex-start;padding-top:6px!important;cursor:pointer} #cap.ht .hf-f>.hs-w{flex:1;min-width:0} #cap.ht .hf.back .hf-f{pointer-events:none}
+#cap.ht .ht-st .hf-f .res-st{animation:none;opacity:1} #cap.ht .ht-st .hf-f .res-st span{gap:1px} #cap.ht .ht-st .hf-f .res-st span i{font-size:11px;line-height:12px;opacity:1}
+#cap.ht .hf-b{transform:rotateY(180deg);display:flex;flex-direction:column;padding:6px 0 0!important;pointer-events:none}
+#cap.ht .hf.back .hf-b{pointer-events:auto}
+#cap.ht .ht-st.wide .hf-s h5{flex:none;box-sizing:border-box;height:24px;margin:0 0 5px;padding:0;line-height:23px}
+@media(min-height:761px){ #cap.ht .ht-st.wide .hf-f .res-st{gap:5px} #cap.ht .ht-st.wide .hf-f .hs-ev{margin-top:7px} }
+#cap.ht .hf b{margin:0;text-shadow:none;-webkit-text-fill-color:currentColor;background:none}
+/* 返すボタン。表も裏も右上の同じ場所 */
+#cap.ht .hf-tb{position:absolute;right:0;top:0;z-index:1;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 20px;border:0;border-radius:0;cursor:pointer;background:var(--w-red,#d0102f);color:#fff;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
+#cap.ht .hf-tb b{font:italic 900 14px/1 var(--f-num);letter-spacing:.06em;color:inherit} #cap.ht .hf-tb i{font:900 15px/1 sans-serif}
+/* 3つの指示 */
+#cap.ht .hf-g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 10px 10px}
+#cap.ht .hf-c{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;margin:0;padding:14px 5px 10px;border:1px solid rgba(255,255,255,.34);border-radius:5px;cursor:pointer;color:#fff;background:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,.07))}
+#cap.ht .hf-c>b{font:900 15.5px/21px var(--f-jp,inherit);font-style:normal;letter-spacing:0;color:#fff;text-align:center;word-break:auto-phrase;text-wrap:balance}
+#cap.ht .hf-fx{display:flex;flex-direction:column;align-items:center;gap:3px} #cap.ht .hf-fx i{font:italic 900 14px/16px var(--f-num);letter-spacing:.03em;white-space:nowrap}
+#cap.ht .hf-fx em{font-style:normal;font-size:11px} #cap.ht .hf-fx .u{color:#ffd76a} #cap.ht .hf-fx .d{color:#cfd5e2}
+#cap.ht .hf-c.on{background:radial-gradient(rgba(255,255,255,.25) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(rgba(255,58,86,.94),rgba(179,13,39,.94));border-color:#ffd76a;box-shadow:0 0 0 1px #ffd76a}
+#cap.ht .hf-c.on .d{color:#ffd5db}
+#cap.ht .hf-c:active{transform:scale(.97)}
+/* 右上の「後半へ」。時計と速さのボタンの場所に出る */
+body.ht-board #hud .clk>:not(#hfGo){display:none!important}
+#hfGo{display:none;align-items:center;justify-content:center;gap:6px;width:84px;height:30px;margin:0;padding:0;border:0;border-radius:0;cursor:pointer;color:#fff;font-size:15px;font-weight:900;white-space:nowrap;
+  background:radial-gradient(rgba(255,255,255,.25) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(100deg,#b30d27,#e01638 50%,#ff3a56);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+#hfGo i{font:900 20px/1 var(--f-num)} body.ht-board #hfGo{display:flex}
+/* 終わったあと、選んだ指示を盤面の札の続きに出す */
+#board .ht-band>*{white-space:nowrap} #board .ht-band:has(em) b{display:none}
+#board .ht-band em{margin-left:-5px;padding:3px 13px 3px 14px;background:#fff;color:#d0102f;font-style:normal;font-weight:900;font-size:12px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+/* 低い画面: 見出しは盤面の札と裏の帯に任せ、パネルを上まで広げる */
+@media(max-height:760px){
+  body[class] #cap.ht>b{display:none} #cap.ht .ht-st.wide{top:5px;bottom:7px}
+  #cap.ht .hf-tb{height:24px} #cap.ht .hf-tb::after{content:"";position:absolute;inset:0 0 -12px}
+  #cap.ht .hf-f .hs-ev li:nth-child(n+3){display:none} #cap.ht .hf-f .hs-ev{margin-top:2px;padding-top:2px}
+  #cap.ht .ht-st.wide .hf-s h5{margin-bottom:1px} #cap.ht .hf-g{padding:5px 9px 8px} #cap.ht .hf-c{padding:8px 4px 6px} #cap.ht .hf-c>b{font-size:14px;line-height:18px} #cap.ht .hf-fx{gap:1px} #cap.ht .hf-fx i{font-size:13px;line-height:15px}
+}
+@media(prefers-reduced-motion:reduce){ #cap.ht .hf-in{transition:none} }

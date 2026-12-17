@@ -60,12 +60,14 @@ const dkModal=(t,close,h)=>'<div class="kmodal" '+close+'><div class="kmod-box d
 function dkTicket(o){
   const S=CL.S, me=myTeam(S), t=o.opp&&TEAMS[o.opp], op=t?Object.assign({ id:o.opp },t):null, cm=COMPS[o.comp]||{}, nm=compNm(o.comp);
   const col=op?muColors(S,{ opp:o.opp }):[teamColor(me),"#9b978f"], a=dkArt(S.kp), b=t?dkArt(t.kp):null;
-  return '<section class="dk-t '+o.cls+'"><div class="dk-in" style="--cm:'+col[0]+';--co:'+col[1]+'">'+dkBand(cm,o.comp,nm,o.no,o.round)+
+  return '<section class="dk-t '+o.cls+'" data-act="tkgo"><div class="dk-in" style="--cm:'+col[0]+';--co:'+col[1]+'">'+dkBand(cm,o.comp,nm,o.no,o.round)+
     '<div class="dk-mu"><i class="ca"><i class="dk-wm">'+emblemSvg(me,150)+'</i></i><i class="cb">'+(op?'<i class="dk-wm">'+emblemSvg(op,150)+'</i>':'')+'</i>'+(a?'<img class="dk-a" src="'+a+'" alt="">':'')+(b?'<img class="dk-b" src="'+b+'" alt="">':'')+
       '<div class="tm a">'+emblemSvg(me,36)+'<b>'+embEsc(me.short)+'</b></div>'+(op?'<div class="tm b"><b>'+op.short+'</b>'+emblemSvg(op,36)+'</div>':'<i class="qq">?</i>')+
-      '<div class="mid">'+o.mid+'</div>'+(o.cls==="now"?teamTagsHtml():'')+'</div>'+
-    '<div class="dk-if">'+o.info+'</div><div class="dk-st">'+o.stub+'<i class="bc"></i></div></div>'+'</section>';
+      '<div class="mid">'+o.mid+'</div>'+'</div>'+
+    (o.cls==="now"?dkIfNow(o.info):'<div class="dk-if">'+o.info+'</div>')+'<div class="dk-st">'+o.stub+'<i class="bc"></i></div>'+(o.cls==="now"?tkStubHtml():'')+'</div></section>';
 }
+/** 次の試合の情報の段: 左の白い所にチームのタグ、右(相手の面の下)に相手の情報。タグが無いときは真ん中にそろえる(→docs/65 §65.10) */
+const dkIfNow=info=>{ const tg=teamTagsHtml(); return '<div class="dk-if'+(tg?' tgd':'')+'">'+tg+'<div class="op">'+info+'</div></div>'; };
 const dkBand=(cm,id,nm,no,round)=>'<header class="dk-hd"><div class="l'+(nm.length>15?' s':'')+'">'+(cm.grade&&cm.grade!=="-"?gradeTag(cm.grade):'')+compLogo(id,24,true)+'<b>'+nm+'</b></div><div class="r"><b>GAME '+no+'</b>'+(round?'<small>'+round+'</small>':'')+'</div></header>';
 const dkStars=id=>'<i class="st">'+"★".repeat(tierOf(id))+'</i>';
 const dkHA=(comp,home)=>comp==="FR"?'FRIENDLY':home?'HOME':'AWAY';
@@ -88,35 +90,29 @@ function dkFut(r){
 function dkNow(fx){
   const t=TEAMS[fx.opp], kp=CARDS[t.kp], st=styleOfCard(kp), miss=fx.missed?(TROPHY_SHORT[fx.missed]||compNm(fx.missed))+' '+(({ "条件を満たしていない":"条件未達" })[fx.why]||fx.why):'';
   return dkTicket({ cls:"now", comp:fx.comp, round:schedRound(compEn(fx).round)||miss, no:fx.no, opp:fx.opp, mid:'<b class="vs">VS</b>'+(fx.agg?'<small>1ST LEG '+fx.agg[0]+'-'+fx.agg[1]+'</small>':''),
-    info:'<p class="o">'+teamNameOf(t)+' '+dkStars(fx.opp)+'</p><p class="m">KP '+nameOf(kp)+(st?' ・ '+st.name:'')+' ・ '+formName(t.form)+
-      (fx.kind==="friendly"?"":fx.home?" ・ HOME":" ・ AWAY")+(!fx.agg&&fx.ko?' ・ KNOCK OUT':'')+'</p>', stub:formStripHtml() });
+    info:'<p class="o">'+teamNameOf(t)+'</p><p class="m">KP '+nameOf(kp)+(st?'・'+st.name:'')+'</p><p class="m">'+dkStars(fx.opp)+' '+formName(t.form)+
+      (fx.kind==="friendly"?"":fx.home?" HOME":" AWAY")+(!fx.agg&&fx.ko?' KO':'')+'</p>', stub:formStripHtml() });
 }
 /** カップの1戦目の前(→docs/20 §20.4): エントリーの受付のチケット */
 function dkEntry(fx){
   const comp=COMPS[fx.comp], st=comp.stages;
   const flow=st.map(x=>compEn({ comp:fx.comp, label:x[1].replace(/ 第\d試合$/,"") }).round).filter((x,i,a)=>a.indexOf(x)===i).join(" → ");
-  return '<section class="dk-t now entry"><div class="dk-in">'+dkBand(comp,fx.comp,compNm(fx.comp),fx.no,"ENTRY")+
-    '<div class="dk-mu en"><i class="ca"></i><span class="lg">'+compLogo(fx.comp,96,true)+'</span><div class="cup">'+trophyIconSvg(fx.comp,true)+'<div><b>全'+st.length+'試合</b><small>組み合わせは<br>エントリーで発表</small></div></div>'+teamTagsHtml()+'</div>'+
-    '<div class="dk-if"><p class="m fl">'+flow+'</p></div><div class="dk-st">'+formStripHtml()+'<i class="bc"></i></div></div></section>';
+  return '<section class="dk-t now entry" data-act="tkgo"><div class="dk-in">'+dkBand(comp,fx.comp,compNm(fx.comp),fx.no,"ENTRY")+
+    '<div class="dk-mu en"><i class="ca"></i><span class="lg">'+compLogo(fx.comp,96,true)+'</span><div class="cup">'+trophyIconSvg(fx.comp,true)+'<div><b>全'+st.length+'試合</b><small>組み合わせは<br>エントリーで発表</small></div></div></div>'+
+    dkIfNow('<p class="m fl">'+flow+'</p>')+'<div class="dk-st">'+formStripHtml()+'<i class="bc"></i></div>'+tkStubHtml()+'</div></section>';
 }
-/** 机と、その下の準備のボタン */
+/** 机。準備へは、次の試合のチケットの半券を切って入る(→docs/65 §65.22) */
 function nextTileHtml(roomy){
-  const S=CL.S, fx=CL.fx, go=S.g.step==="train"?"準備をはじめる":"準備のつづき", entry=fx.ask&&S.g.step==="train";   // エントリーか棄権を選ぶまで準備に入れない
-  const fr=fx.kind==="friendly"&&fx.missed&&S.g.step==="train";   // フレンドリー: 節を飛ばせる(→docs/22)
-  const past=(S.history||[]).slice(-4).map(dkPast), fut=upcoming(S,5).slice(1).map(dkFut), two=(a,b)=>'<div class="nx-go2 nx-btm">'+a+b+'</div>';
-  return dkDeskHtml(past.join("")+(entry?dkEntry(fx):dkNow(fx))+fut.join(""),past.length,roomy)+'<div class="nx-car nx-acts">'+
-    (entry?two('<button class="go" data-act="nxgo" data-v="cupenter">エントリー</button>','<button class="sk" data-act="nxgo" data-v="decline">棄権</button>')
-      :fr?two('<button class="go" data-act="nxgo" data-v="go">'+go+'</button>','<button class="sk" data-act="nxgo" data-v="skipslot">スキップ</button>')
-      :'<div class="nx-go nx-btm" data-act="nxgo" data-v="go"><span>'+go+'</span></div>')+'</div>';
+  const S=CL.S, fx=CL.fx, past=(S.history||[]).slice(-4).map(dkPast), fut=upcoming(S,5).slice(1).map(dkFut);
+  return dkDeskHtml(past.join("")+(tkAsk()?dkEntry(fx):dkNow(fx))+fut.join(""),past.length,roomy);   // 大会に出るかを答えるまで準備に入れない
 }
 
 /* ---- 秘書の端末 ----
-   伝えることがあるときだけ出す(→secNeeded)。中身は今までの秘書の札と同じもので、並べ方だけチャットにする。いちばん上の札の名前と種類は、端末の上の帯へ移す */
+   伝えることがあるときだけ出す(→secNeeded)。中身は今までの秘書の札と同じもので、並べ方だけチャットにする。
+   何人かから同時に届くので、端末はチームのグループチャット。帯はチャットの名前で、話している人の名前は吹き出しの上に出す(→docs/65 §65.23) */
 function dkPhoneHtml(h){
   if(!h)return "";
-  let bar="";
-  h=h.replace(/<b class="sec-nm">([\s\S]*?)<\/b>/,(_,x)=>{ bar=x; return ""; }).replace(/<p>「([^「」]*)」<\/p>/g,"<p>$1</p>");
-  return '<div class="dk-ph"><div class="s"><header><b>'+(bar||secOf(CL.S).name)+'</b></header>'+h+'</div></div>';
+  return '<div class="dk-ph"><div class="s"><header>'+emblemSvg(myTeam(CL.S),24)+'<b>TEAM CHAT</b></header>'+h.replace(/<p>「([^「」]*)」<\/p>/g,"<p>$1</p>")+'</div></div>';
 }
 
 /* ---- CLUB: 1ページ。紙を押すと、くわしい中身が開く ---- */

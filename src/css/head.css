@@ -3,7 +3,7 @@
    ========================================================================= */
 body[class].th-wl #club .cl-main>.chd,body[class].th-wl #club .cabm .cab-disp>.chd{z-index:30;padding-right:8px!important;overflow:visible;gap:0!important;align-items:flex-start!important;border-bottom:0!important;background:linear-gradient(#15171c,#15171c) 0 0/100% var(--pt) no-repeat!important;pointer-events:none}
 body.th-wl #club .chd::after,body.th-wl #club .chd::before{content:none!important}
-#club .chd>.hd-bg{position:absolute;z-index:0;left:0;top:var(--pt,0px);width:100%;height:84px;overflow:hidden;filter:drop-shadow(0 3px 4px rgba(40,20,10,.26))}
+#club .chd>.hd-bg{position:absolute;z-index:0;left:0;top:var(--pt,0px);width:100%;height:84px;overflow:visible;filter:drop-shadow(0 3px 4px rgba(40,20,10,.26))}
 body.th-wl #club .chd>.emb-svg{position:absolute;z-index:2;left:6px;top:calc(var(--pt,0px) + 12px);width:60px;height:60px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
 body.th-wl #club .chd>div:nth-child(3){position:relative;z-index:1;flex:0 0 116px;min-width:0;margin:8px 38px 0 58px}
 body.th-wl #club .chd>div:nth-child(3)>b{display:block;font-size:14px;line-height:20px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #000}
@@ -14,10 +14,10 @@ body.th-wl #club .chd .num small{letter-spacing:0} body.th-wl #club .chd .num b 
 body.th-wl #club .cl-main:not(.tab-home)>.chd{margin-bottom:10px!important}
 /* ロゴのボール: 黒い面は白、白い面は赤。どちらも端で切る */
 #club .hd-ball{position:absolute;z-index:0;top:var(--pt,0px);pointer-events:none}
-#club .hd-ball.k{left:0;width:200px;height:66px;clip-path:polygon(0 0,100% 0,168px 52px,158px 62px,142px 66px,0 66px);background:var(--logo-ball-w) 84px -18px/100px no-repeat;opacity:.36}
-#club .hd-ball.w{right:0;width:130px;height:49px;background:var(--w-red);-webkit-mask:var(--logo-ball-w) 38px -20px/100px no-repeat;mask:var(--logo-ball-w) 38px -20px/100px no-repeat;opacity:.3}
+#club .hd-ball.k{left:0;width:200px;height:61px;clip-path:polygon(0 0,100% 0,157px 61px,0 61px);background:var(--logo-ball-w) 84px -18px/100px no-repeat;opacity:.36}
+#club .hd-ball.w{right:0;width:130px;height:43px;clip-path:polygon(0 0,100% 0,100% 37px,108px 37px,101px 43px,0 43px);background:var(--w-red);-webkit-mask:var(--logo-ball-w) 38px -20px/100px no-repeat;mask:var(--logo-ball-w) 38px -20px/100px no-repeat;opacity:.3}
 /* 下にタブが続く画面(SQUAD・MANAGER): 黒い地を右の赤い線まで上げ、タブは左の帯の下から */
-body.th-wl #club .cl-main>.chd+.subtabs.subtabs{margin-top:calc(var(--s3)*-1 - 18px)!important;height:60px!important;padding-top:26px!important;top:-26px;box-sizing:border-box}
+body.th-wl #club .cl-main>.chd+.subtabs.subtabs{margin-top:calc(var(--s3)*-1 - 28px)!important;height:70px!important;padding-top:36px!important;top:-26px;box-sizing:border-box}
 body[class].th-wl #club .cabm.tab-squad .cab-menu.cab-menu{margin-top:18px!important}
 body.th-wl #club .tab-home>.chd+section{margin-top:12px}
 @media (max-width:374px){

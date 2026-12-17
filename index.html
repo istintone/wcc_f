@@ -4055,29 +4055,6 @@ body.th-wr #scene.sc-title .touch{animation:fadeIn .4s 1.3s both,blink 1.1s 1.7s
 #board .ht-band b{background:#111216;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 #board .ht-band span{background:#d0102f;margin-left:-5px;padding-left:12px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 #board.ht-fade::after,#board.ht-fade .ht-ly,#board.ht-fade .ht-band{opacity:0;transition:opacity .4s}
-/* 付箋(画面のいちばん上。盤面の縁や SUB の枠にも乗る) */
-#htNotes{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
-#htNotes .hn{position:absolute;pointer-events:auto;width:auto;min-width:96px;min-height:0;margin:0;text-align:left;border:0;border-radius:0;padding:4px 8px 4px;display:flex;flex-direction:column;justify-content:space-between;
-  background:#ffef3a;color:#222;box-shadow:0 5px 12px rgba(0,0,0,.5);transform:rotate(var(--r));transform-origin:30% 0;
-  transition:transform .18s,box-shadow .18s,background .18s,left .35s,top .35s;animation:hnStick .3s var(--d,0ms) cubic-bezier(.2,1.4,.4,1) backwards}
-#htNotes .hn::after{content:"";position:absolute;right:0;bottom:0;border-width:0 0 9px 9px;border-style:solid;border-color:transparent transparent #e2d24a transparent}
-#htNotes .hn b{font-size:11.5px;font-weight:900;color:#222;line-height:1.25;white-space:nowrap}
-#htNotes .hn span{display:flex;gap:0 6px;margin-top:2px}
-#htNotes .hn i{font-family:var(--f-num),sans-serif;font-style:italic;font-size:10px;font-weight:800;letter-spacing:.03em;line-height:1.25;white-space:nowrap}
-#htNotes .hn i.up{color:#1d5fd0} #htNotes .hn i.dn{color:#d0102f}
-#htNotes .hn.on{background:#fff;transform:rotate(0) translateY(-4px) scale(1.06);box-shadow:0 0 0 3px #d0102f,0 10px 18px rgba(0,0,0,.4)}
-#htNotes .hn.on b{color:#d0102f}
-#htNotes .hn.on::after{border-color:transparent transparent #e8e2d6 transparent}
-#htNotes .hn.go{min-width:0;padding:5px 12px;background:#111216;box-shadow:0 4px 8px rgba(0,0,0,.45)}
-#htNotes .hn.go b{color:#fff;font-family:var(--f-num),sans-serif;font-style:italic;font-weight:800;font-size:13px;letter-spacing:.12em;text-align:center}
-#htNotes .hn.go::after{border-color:transparent transparent #333 transparent}
-#htNotes.done .hn{pointer-events:none}
-#htNotes .hn.peel{animation:hnPeel .6s ease-in forwards}
-#htNotes .hn.keep{width:auto;min-height:0;padding:3px 9px;transform:rotate(-2deg) scale(.9);transform-origin:0 0}
-#htNotes .hn.keep span{display:none}
-#htNotes.fade .hn{opacity:0;transition:opacity .4s}
-@keyframes hnStick{0%{opacity:0;transform:rotate(var(--r)) translateY(-12px) scale(1.3)}60%{opacity:1;transform:rotate(var(--r)) scale(.96)}100%{transform:rotate(var(--r)) scale(1)}}
-@keyframes hnPeel{0%{transform:rotate(var(--r))}35%{transform:rotate(calc(var(--r) + 12deg)) translate(4px,-6px) scale(1.02)}100%{opacity:0;transform:rotate(calc(var(--r) + 38deg)) translate(26px,140px) scale(.9)}}
 /* ハーフタイムの下半分は戦術ボード: 余白も暗くし、操作の台は左右の画面外へ(→docs/14 §14.229) */
 #pad .cross,#pad .mid,#pad .act{transition:transform .38s cubic-bezier(.5,0,.2,1),opacity .3s}#cpad .cross,#cpad .mid,#cpad .act{transition:transform .38s cubic-bezier(.5,0,.2,1),opacity .3s}
 body.ht-board #pad .cross{transform:translateX(-115%);opacity:0;pointer-events:none}body.ht-board #cpad .cross{transform:translateX(-115%);opacity:0;pointer-events:none}
@@ -5598,15 +5575,6 @@ body.th-wl #club .ms-c.ms-more{background:var(--w-ink);cursor:pointer}
 body.th-wl #club .ms-c.ms-more b{color:#fff;font-size:11px;letter-spacing:.08em} body.th-wl #club .ms-c.ms-more i{color:var(--w-gold2);font-size:22px;font-style:normal}
 body.th-wl #club .ms-q{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;font-style:normal;font-weight:900;color:var(--w-mute);background:var(--t-paper2);border-radius:50%}
 /* 次の試合のパネルを回す(→docs/45 §45.16) */
-body.th-wl #club .nx-car{margin:0 -12px}
-body.th-wl #club .nx-btm{margin:2px 12px 0}
-body.th-wl #club .nx-go.nx-btm{cursor:pointer}
-/* パネルの外に出した準備のボタン(nx-btm)も、パネルの中にあったときと同じ赤の帯(→docs/45 §45.16) */
-body.th-wl #club .nx-car .nx-go{margin:6px 12px 0;text-align:center}
-body.th-wl #club .nx-car .nx-go span{display:block;padding:12px 0;font-weight:900;color:#fff;font-size:var(--fs-l);letter-spacing:.08em;
-  background:var(--logo-ball-w,none) right -14px center/76px no-repeat,var(--w-dotfade-w) right center/cover no-repeat,linear-gradient(100deg,var(--w-red3),var(--w-red) 45%,var(--w-red2))!important;
-  clip-path:polygon(var(--w-cut) 0,100% 0,100% calc(100% - var(--w-cut)),calc(100% - var(--w-cut)) 100%,0 100%,0 var(--w-cut))}
-body.th-wl #club .nx-car .nx-go span::after{content:" ›"}
 /* 見出しの帯の大会の名前が長いときは1行で(…) */
 /* となりのパネルが左右の端から少しのぞくように重ねて並べる(真ん中のパネルが手前) */
 /* 試合のあとのパネルの得点者(チームの下に最大3人) */
@@ -5631,15 +5599,6 @@ body.th-wl #club .sched .sd-comp .cup-logo{vertical-align:-5px;margin:0 3px 0 1p
 body.th-wl #club .sched .sd-comp .cup-logo{flex:none;display:inline-block;min-width:20px}   /* 長い大会名に押し縮められないように */
 /* 対戦カードの帯の大会のロゴ(→docs/45 §45.18) */
 body.th-wl #scene .vs-band .cup-logo{flex:none;vertical-align:middle;margin:0 6px 0 4px;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
-/* スキップ(副)も「準備をはじめる」と同じ形: 赤の面の 1.5px 内側に白の面を同じ形で重ねて線にする(角を切ると線が切れるため)。右端に薄いグレーの網点 */
-body.th-wl #club .nx-go2 .sk{position:relative;isolation:isolate;border:0!important;box-shadow:none!important;background:var(--w-red)!important;color:var(--w-red)!important;
-  clip-path:polygon(var(--w-cut) 0,100% 0,100% calc(100% - var(--w-cut)),calc(100% - var(--w-cut)) 100%,0 100%,0 var(--w-cut))!important}
-body.th-wl #club .nx-go2 .sk::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--w-dotfade-g) right center/cover no-repeat,#fff;
-  clip-path:polygon(calc(var(--w-cut) - .6px) 0,100% 0,100% calc(100% - var(--w-cut) + .6px),calc(100% - var(--w-cut) + .6px) 100%,0 100%,0 calc(var(--w-cut) - .6px))}
-body.th-wl #club .nx-go2 .sk:active::before{background:#fdecef}
-/* 「準備をはじめる」と同じ平行四辺形(左右の辺が斜め) */
-body.th-wl #club .nx-go2 .sk{clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)!important}
-body.th-wl #club .nx-go2 .sk::before{inset:1.6px 2.6px;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
 
 /* ---- 浮く画面の帯をそろえる(A: 白い帯・上に赤い線・右に赤い角の ×。→docs/45 §45.19)
    並び: 前後の矢印(あるとき)→ 英字の題 → 小さい補足 → 何番目か(ct)→ ×。帯は上に貼り付き、中身を流しても残る ---- */
@@ -7171,7 +7130,9 @@ body.th-wl #club .cabm.tab-squad .cab-menu button.cur::after{left:12px;right:12p
 #club .cabm .cm-view .cm.typ p i{width:5px;height:5px;border-radius:50%;background:#8a8f99;animation:budDot .9s ease-in-out infinite} #club .cabm .cm-view .cm.typ p i:nth-child(2){animation-delay:.12s} #club .cabm .cm-view .cm.typ p i:nth-child(3){animation-delay:.24s}
 #club .cabm .cm-view .ch-bg{position:absolute;inset:0;z-index:1;pointer-events:none;background-size:104px 90px;background-position:50% 0;transform:rotate(-8deg) scale(1.3);opacity:.13;filter:saturate(.55)} #club .cabm .cm-view .chat-sheet{z-index:2}
 /* 視察の書類: 判子の上に相手のエンブレム */
-#club .cabm .sc-doc .pp .em{position:absolute;right:9px;top:10px;width:34px;height:34px;transform:rotate(0deg);pointer-events:none} #club .cabm .sc-doc .pp .em svg{display:block;width:100%;height:100%}
+#club .cabm .sc-doc .pp .em{position:absolute;left:8px;top:50%;width:34px;height:34px;margin-top:-17px;pointer-events:none} #club .cabm .sc-doc .pp .em svg{display:block;width:100%;height:100%}
+/* 届いたレポート: エンブレムは左、CONFIDENTIAL の判は右の中段 */
+#club .cabm .sc-doc .pp{padding:4px 6px 4px 49px} #club .cabm .sc-doc .pp b{width:min-content;font-size:15px;line-height:1.02} #club .cabm .sc-doc .pp small{flex:none;font-size:7px;letter-spacing:.04em} #club .cabm .sc-doc .pp em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25} #club .cabm .sc-doc .stp{right:4px;top:45%;bottom:auto;padding:1px 3px;font-size:8.5px;letter-spacing:.06em;transform:translateY(-50%) rotate(-10deg)}
 /* 試合前のマッチアップ: 帯はそれぞれの側の半分あたりまで。KP は2段にし、選手の絵は帯の形の中に収める(→docs/62 §62.20) */
 #club .cabm .mu-band{width:56%;height:66px;box-sizing:border-box} #club .cabm .mu-band.home{margin-right:0;align-self:flex-start;padding-right:20px} #club .cabm .mu-band.away{margin-left:0;align-self:flex-end;padding-left:20px}
 #club .cabm .mu-band .mu-inf{gap:1px}
@@ -7225,7 +7186,7 @@ body.th-wl #club .subtabs:not(.cab-menu) button.on::after{display:none}
 #club .bz::after{content:"";position:absolute;inset:6px;z-index:3;border-radius:7px;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
 body.th-wl #club .bz>.card.hero{margin:0!important;border-radius:7px;box-shadow:none;background:radial-gradient(ellipse at 20% 40%,#7c0f25,#22090f 60%,#0d0e12)}
 body.th-wl #club .bz>.card.hero .rec b{color:#ffe9a3;text-shadow:0 0 8px rgba(255,190,50,.55)}
-body.th-wl #club .nx-acts .nx-btm{margin:0 12px}
+
 /* 下の段: 調子の帯と MATCH REPORT */
 /* CLUB のひと目の段 */
 #club .cshelf{position:relative;flex:none;display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px var(--w-line2);overflow:hidden;color:var(--w-ink);text-align:left;cursor:pointer}
@@ -7371,13 +7332,16 @@ body.th-wl #club .chd.tight .num b{font-size:16px} body.th-wl #club .chd.tight .
 #club .dk-mu .mid .vs,#club .dk-mu .mid .sc{font:italic 900 52px/48px var(--f-num);letter-spacing:-.04em;color:var(--w-red);-webkit-text-stroke:5px var(--dk-pa);paint-order:stroke fill;text-shadow:3px 3px 0 var(--w-black);white-space:nowrap}
 #club .dk-mu .mid .sc{font-size:42px;line-height:42px;color:var(--w-ink);text-shadow:none} #club .dk-mu .mid .sc i{margin:0 3px;font-style:normal}
 #club .dk-mu .mid small{padding:0 6px;background:var(--w-black);color:#fff;font:italic 800 12px/17px var(--f-num);white-space:nowrap}
-/* チームのタグ: 自分の面の上に1列(選手の頭の上) */
-#club .dk-tags{position:absolute;z-index:3;right:calc(62.5% - 30px);top:4px;display:flex;gap:4px;filter:drop-shadow(1px 0 #fff) drop-shadow(-1px 0 #fff) drop-shadow(0 1px #fff) drop-shadow(0 -1px #fff) drop-shadow(0 2px 2px rgba(20,15,10,.4))}
-body.th-wl #club .dk-tags .tg{min-height:20px;padding:0 7px 0 15px!important;flex:none;transform:rotate(-1.5deg)} body.th-wl #club .dk-tags .tg:nth-child(2){transform:rotate(1.2deg)}
-body.th-wl #club .dk-tags .tg::after{left:7px} body.th-wl #club .dk-tags .tg b{font-size:11px;letter-spacing:0} #club .dk-tags .tg i{display:none}
+/* チームのタグ: 下の段の左の白い所へ、穴を横一列にそろえ、同じ角度で右下へぶら下げる */
+#club .dk-tags{position:absolute;z-index:3;left:12px;top:-9px;filter:drop-shadow(0 1.5px 1.5px rgba(20,15,10,.35))}
+body.th-wl #club .dk-tags .tg{position:absolute;left:0;top:0;min-height:0;height:17px;padding:0 8px 0 16px!important;max-width:116px;transform:rotate(30deg);transform-origin:9px 50%}
+body.th-wl #club .dk-tags .tg:nth-child(2){left:38px} body.th-wl #club .dk-tags .tg:nth-child(3){left:76px} body.th-wl #club .dk-tags .tg:nth-child(4){left:114px}
+body.th-wl #club .dk-tags .tg::after{left:7px} body.th-wl #club .dk-tags .tg b{font-size:11px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .dk-tags .tg i{display:none}
 #club .dk-if{display:flex;flex-direction:column;justify-content:center;height:49px;padding:0 10px;background:var(--dk-gl);text-align:center}
 #club .dk-if p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .dk-if .o{font-size:14px;line-height:20px;font-weight:800} #club .dk-if .o .st{font-style:normal;color:var(--w-gold)}
 #club .dk-if .m{font-size:11.5px;line-height:16px;font-weight:700;color:#5d5a55} #club .dk-if .m.fl{white-space:normal;font-family:var(--f-num);font-size:12.5px;letter-spacing:.03em}
+#club .dk-if.tgd{position:relative;align-items:flex-end} #club .dk-if.tgd .op{max-width:calc(100% - 168px);text-align:right}
+#club .dk-if .op .o{line-height:18px} #club .dk-if .op .m{font-size:11px;line-height:14px} #club .dk-if .op .m .st{font-style:normal;color:var(--w-gold)}
 #club .dk-if .gs{display:grid;grid-template-columns:1fr 1fr;gap:20px} #club .dk-if .nx-gl{list-style:none;margin:0;padding:0} #club .dk-if .nx-gl li{font-size:11px;line-height:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .dk-if .nx-gl i{font:italic 800 12px/14px var(--f-num);color:var(--w-mute)}
 #club .dk-st{position:relative;display:flex;align-items:center;gap:18px;height:47px;padding:0 13px;background:#f4f0e7;border-top:1.5px dotted #a39c8f;box-sizing:border-box}
 #club .dk-st .bc{flex:none;width:46px;height:28px;margin-left:auto;background:linear-gradient(90deg,#15161b 2px,transparent 2px 4px,#15161b 4px 7px,transparent 7px 9px,#15161b 9px 10px,transparent 10px 13px,#15161b 13px 14px,transparent 14px 16px,#15161b 16px 19px,transparent 19px 20px,#15161b 20px 22px,transparent 22px 25px,#15161b 25px 26px,transparent 26px 28px,#15161b 28px 31px,transparent 31px 33px,#15161b 33px 34px,transparent 34px 37px,#15161b 37px 39px,transparent 39px 41px,#15161b 41px 42px,transparent 42px 44px,#15161b 44px)}
@@ -7398,9 +7362,12 @@ body.th-wl #club .dk-st .bat{margin:5px 0 0 4px;transform:scale(1.4);transform-o
 #club .dk-ph{flex:1 0 auto;margin:4px -6px 0;padding:7px;border-radius:24px;background:linear-gradient(100deg,#f4f5f8,#aeb2be 30%,#6c707e);box-shadow:0 0 0 1px #4a4d58,0 -1px 0 1px #fff inset,0 6px 18px rgba(50,35,20,.3)}
 #club .dk-ph:last-child{margin-bottom:-14px;padding-bottom:0;border-radius:24px 24px 0 0} #club .dk-ph:not(:last-child){flex:none}
 #club .dk-ph>.s{display:flex;flex-direction:column;height:100%;padding-bottom:12px;box-sizing:border-box;border-radius:18px;background:#eeebe4;overflow:hidden;box-shadow:0 0 0 4px #0c0d11} #club .dk-ph:last-child>.s{border-radius:18px 18px 0 0;padding-bottom:24px}
-#club .dk-ph header{flex:none;height:40px;padding:0 14px;background:var(--w-black);color:#fff;border-bottom:2px solid var(--w-red)}
-#club .dk-ph header b{display:flex;align-items:center;height:100%;font-size:15px;font-weight:800;letter-spacing:.04em}
-body.th-wl #club .dk-ph header .sec-tag{margin:0 0 0 auto;padding:0 9px;background:var(--w-red);color:#fff;font:italic 800 12px/20px var(--f-num);letter-spacing:.14em;box-shadow:none;clip-path:none}
+#club .dk-ph header{flex:none;display:flex;align-items:center;gap:9px;height:40px;padding:0 14px;background:var(--w-black);color:#fff;border-bottom:2px solid var(--w-red)}
+#club .dk-ph header>:is(svg,img){flex:none;width:24px;height:24px} #club .dk-ph header b{font:italic 900 17px/1 var(--f-num);letter-spacing:.06em}
+body.th-wl #club .dk-ph .sec.sec .sec-nm{padding:0;border:0;background:none;box-shadow:none;min-height:17px;margin:0 0 4px 2px;font-size:12px;line-height:17px;letter-spacing:.02em;color:#5d5a55!important}
+body.th-wl #club .dk-ph .sec.sec .tk-rx{align-items:flex-start;gap:9px;max-width:none} body.th-wl #club .dk-ph .sec.sec .tk-rx:has(.rx-av){margin-left:-55px} body.th-wl #club .dk-ph .sec.sec .tk-rx .rx-av{width:46px;height:46px}
+body.th-wl #club .dk-ph .sec.sec .tk-rx p{margin:0;padding:10px 13px;border:0;border-radius:4px 14px 14px 14px;font-size:14px;line-height:21px;font-weight:700;color:var(--w-ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+body.th-wl #club .dk-ph .sec.sec .tk-rx small{margin:0 0 4px 2px;font-size:12px;line-height:17px;font-weight:800;color:#5d5a55}
 #club .dk-ph .ev-count{margin:8px 14px -4px;text-align:right}
 body.th-wl #club .dk-ph .sec{flex:none;display:flex;align-items:flex-start;gap:9px;margin:0!important;padding:11px 11px 0;border:0;background:none!important;box-shadow:none;clip-path:none} body.th-wl #club .dk-ph .sec::before,body.th-wl #club .dk-ph .sec::after{display:none}
 #club .dk-ph .sec>div{flex:1 1 0;min-width:0}
@@ -7539,7 +7506,7 @@ body.th-wl #club .dk-box>.km-head+:is(section,.tile)>h3{display:none}
    ========================================================================= */
 body[class].th-wl #club .cl-main>.chd,body[class].th-wl #club .cabm .cab-disp>.chd{z-index:30;padding-right:8px!important;overflow:visible;gap:0!important;align-items:flex-start!important;border-bottom:0!important;background:linear-gradient(#15171c,#15171c) 0 0/100% var(--pt) no-repeat!important;pointer-events:none}
 body.th-wl #club .chd::after,body.th-wl #club .chd::before{content:none!important}
-#club .chd>.hd-bg{position:absolute;z-index:0;left:0;top:var(--pt,0px);width:100%;height:84px;overflow:hidden;filter:drop-shadow(0 3px 4px rgba(40,20,10,.26))}
+#club .chd>.hd-bg{position:absolute;z-index:0;left:0;top:var(--pt,0px);width:100%;height:84px;overflow:visible;filter:drop-shadow(0 3px 4px rgba(40,20,10,.26))}
 body.th-wl #club .chd>.emb-svg{position:absolute;z-index:2;left:6px;top:calc(var(--pt,0px) + 12px);width:60px;height:60px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
 body.th-wl #club .chd>div:nth-child(3){position:relative;z-index:1;flex:0 0 116px;min-width:0;margin:8px 38px 0 58px}
 body.th-wl #club .chd>div:nth-child(3)>b{display:block;font-size:14px;line-height:20px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #000}
@@ -7550,10 +7517,10 @@ body.th-wl #club .chd .num small{letter-spacing:0} body.th-wl #club .chd .num b 
 body.th-wl #club .cl-main:not(.tab-home)>.chd{margin-bottom:10px!important}
 /* ロゴのボール: 黒い面は白、白い面は赤。どちらも端で切る */
 #club .hd-ball{position:absolute;z-index:0;top:var(--pt,0px);pointer-events:none}
-#club .hd-ball.k{left:0;width:200px;height:66px;clip-path:polygon(0 0,100% 0,168px 52px,158px 62px,142px 66px,0 66px);background:var(--logo-ball-w) 84px -18px/100px no-repeat;opacity:.36}
-#club .hd-ball.w{right:0;width:130px;height:49px;background:var(--w-red);-webkit-mask:var(--logo-ball-w) 38px -20px/100px no-repeat;mask:var(--logo-ball-w) 38px -20px/100px no-repeat;opacity:.3}
+#club .hd-ball.k{left:0;width:200px;height:61px;clip-path:polygon(0 0,100% 0,157px 61px,0 61px);background:var(--logo-ball-w) 84px -18px/100px no-repeat;opacity:.36}
+#club .hd-ball.w{right:0;width:130px;height:43px;clip-path:polygon(0 0,100% 0,100% 37px,108px 37px,101px 43px,0 43px);background:var(--w-red);-webkit-mask:var(--logo-ball-w) 38px -20px/100px no-repeat;mask:var(--logo-ball-w) 38px -20px/100px no-repeat;opacity:.3}
 /* 下にタブが続く画面(SQUAD・MANAGER): 黒い地を右の赤い線まで上げ、タブは左の帯の下から */
-body.th-wl #club .cl-main>.chd+.subtabs.subtabs{margin-top:calc(var(--s3)*-1 - 18px)!important;height:60px!important;padding-top:26px!important;top:-26px;box-sizing:border-box}
+body.th-wl #club .cl-main>.chd+.subtabs.subtabs{margin-top:calc(var(--s3)*-1 - 28px)!important;height:70px!important;padding-top:36px!important;top:-26px;box-sizing:border-box}
 body[class].th-wl #club .cabm.tab-squad .cab-menu.cab-menu{margin-top:18px!important}
 body.th-wl #club .tab-home>.chd+section{margin-top:12px}
 @media (max-width:374px){
@@ -7644,6 +7611,18 @@ body.th-wl #deck #board:not(.kpmode) .cd.iskp{box-shadow:0 0 0 2px var(--t-gold,
 .cab-hm i{position:absolute;left:16px;top:26px;width:21px;height:34px;background:linear-gradient(160deg,#6fe06a,#2fb63c 38%,#179029);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 1px rgba(255,255,255,.5),1px 1px 0 #0d6a1c,2px 2px 0 #0c6219,3px 3px 0 #0a5515,1.5px 1.5px 0 4px #14151a,2px 4px 5px 4px rgba(0,0,0,.35)}
 .cab-hm:active i{transform:translate(2px,2px);box-shadow:inset 0 2px 5px rgba(0,40,8,.55),1px 1px 0 #084a11,-.5px -.5px 0 4px #14151a}
 #club .cabm #cpad .cab-hm.bye{transform:translateX(-90px);opacity:0;pointer-events:none} #club .cabm.rep-open .cab-hm{display:none}
+/* 光の帯の段(→docs/65 §65.20。tools/gen_ledbar.py の生成物): 上から、ベゼルの溝 / 光る管 4px / 一段下がった受け 6px / 盤面へ落ちる影。両端 48px は1段折れて 6px 下がる */
+body.th-wl #deck,#club .cabm.cpaper{--lel:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2238%22%3E%3Cdefs%3E%3ClinearGradient id=%22d%22%3E%3Cstop stop-color=%22%23140005%22 stop-opacity=%22.5%22/%3E%3Cstop offset=%221%22 stop-color=%22%23140005%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpolygon fill=%22%230c0d11%22 points=%220,9 0,18.5 17.5,18.5 18.97,18.42 20.38,18.17 21.73,17.77 23.02,17.2 24.25,16.47 25.42,15.57 25.58,15.43 26.75,14.53 27.98,13.8 29.27,13.23 30.62,12.83 32.03,12.58 33.5,12.5 48,12.5 48,9%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.4%22 points=%220,15 17.5,15 18.97,14.92 20.38,14.67 21.73,14.27 23.02,13.7 24.25,12.97 25.42,12.07 25.58,11.93 26.75,11.03 27.98,10.3 29.27,9.73 30.62,9.33 32.03,9.08 33.5,9 48,9 48,10 33.5,10 32.03,10.08 30.62,10.33 29.27,10.73 27.98,11.3 26.75,12.03 25.58,12.93 25.42,13.07 24.25,13.97 23.02,14.7 21.73,15.27 20.38,15.67 18.97,15.92 17.5,16 0,16%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.331%22 points=%220,14 17.5,14 18.97,13.92 20.38,13.67 21.73,13.27 23.02,12.7 24.25,11.97 25.42,11.07 25.58,10.93 26.75,10.03 27.98,9.3 29.27,8.73 30.62,8.33 32.03,8.08 33.5,8 48,8 48,9 33.5,9 32.03,9.08 30.62,9.33 29.27,9.73 27.98,10.3 26.75,11.03 25.58,11.93 25.42,12.07 24.25,12.97 23.02,13.7 21.73,14.27 20.38,14.67 18.97,14.92 17.5,15 0,15%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.268%22 points=%220,13 17.5,13 18.97,12.92 20.38,12.67 21.73,12.27 23.02,11.7 24.25,10.97 25.42,10.07 25.58,9.93 26.75,9.03 27.98,8.3 29.27,7.73 30.62,7.33 32.03,7.08 33.5,7 48,7 48,8 33.5,8 32.03,8.08 30.62,8.33 29.27,8.73 27.98,9.3 26.75,10.03 25.58,10.93 25.42,11.07 24.25,11.97 23.02,12.7 21.73,13.27 20.38,13.67 18.97,13.92 17.5,14 0,14%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.209%22 points=%220,12 17.5,12 18.97,11.92 20.38,11.67 21.73,11.27 23.02,10.7 24.25,9.97 25.42,9.07 25.58,8.93 26.75,8.03 27.98,7.3 29.27,6.73 30.62,6.33 32.03,6.08 33.5,6 48,6 48,7 33.5,7 32.03,7.08 30.62,7.33 29.27,7.73 27.98,8.3 26.75,9.03 25.58,9.93 25.42,10.07 24.25,10.97 23.02,11.7 21.73,12.27 20.38,12.67 18.97,12.92 17.5,13 0,13%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.156%22 points=%220,11 17.5,11 18.97,10.92 20.38,10.67 21.73,10.27 23.02,9.7 24.25,8.97 25.42,8.07 25.58,7.93 26.75,7.03 27.98,6.3 29.27,5.73 30.62,5.33 32.03,5.08 33.5,5 48,5 48,6 33.5,6 32.03,6.08 30.62,6.33 29.27,6.73 27.98,7.3 26.75,8.03 25.58,8.93 25.42,9.07 24.25,9.97 23.02,10.7 21.73,11.27 20.38,11.67 18.97,11.92 17.5,12 0,12%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.109%22 points=%220,10 17.5,10 18.97,9.92 20.38,9.67 21.73,9.27 23.02,8.7 24.25,7.97 25.42,7.07 25.58,6.93 26.75,6.03 27.98,5.3 29.27,4.73 30.62,4.33 32.03,4.08 33.5,4 48,4 48,5 33.5,5 32.03,5.08 30.62,5.33 29.27,5.73 27.98,6.3 26.75,7.03 25.58,7.93 25.42,8.07 24.25,8.97 23.02,9.7 21.73,10.27 20.38,10.67 18.97,10.92 17.5,11 0,11%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.069%22 points=%220,9 17.5,9 18.97,8.92 20.38,8.67 21.73,8.27 23.02,7.7 24.25,6.97 25.42,6.07 25.58,5.93 26.75,5.03 27.98,4.3 29.27,3.73 30.62,3.33 32.03,3.08 33.5,3 48,3 48,4 33.5,4 32.03,4.08 30.62,4.33 29.27,4.73 27.98,5.3 26.75,6.03 25.58,6.93 25.42,7.07 24.25,7.97 23.02,8.7 21.73,9.27 20.38,9.67 18.97,9.92 17.5,10 0,10%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.036%22 points=%220,8 17.5,8 18.97,7.92 20.38,7.67 21.73,7.27 23.02,6.7 24.25,5.97 25.42,5.07 25.58,4.93 26.75,4.03 27.98,3.3 29.27,2.73 30.62,2.33 32.03,2.08 33.5,2 48,2 48,3 33.5,3 32.03,3.08 30.62,3.33 29.27,3.73 27.98,4.3 26.75,5.03 25.58,5.93 25.42,6.07 24.25,6.97 23.02,7.7 21.73,8.27 20.38,8.67 18.97,8.92 17.5,9 0,9%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.012%22 points=%220,7 17.5,7 18.97,6.92 20.38,6.67 21.73,6.27 23.02,5.7 24.25,4.97 25.42,4.07 25.58,3.93 26.75,3.03 27.98,2.3 29.27,1.73 30.62,1.33 32.03,1.08 33.5,1 48,1 48,2 33.5,2 32.03,2.08 30.62,2.33 29.27,2.73 27.98,3.3 26.75,4.03 25.58,4.93 25.42,5.07 24.25,5.97 23.02,6.7 21.73,7.27 20.38,7.67 18.97,7.92 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%2341444e%22 points=%220,16 17.5,16 18.97,15.92 20.38,15.67 21.73,15.27 23.02,14.7 24.25,13.97 25.42,13.07 25.58,12.93 26.75,12.03 27.98,11.3 29.27,10.73 30.62,10.33 32.03,10.08 33.5,10 48,10 48,12 33.5,12 32.03,12.08 30.62,12.33 29.27,12.73 27.98,13.3 26.75,14.03 25.58,14.93 25.42,15.07 24.25,15.97 23.02,16.7 21.73,17.27 20.38,17.67 18.97,17.92 17.5,18 0,18%22/%3E%3Cpolygon fill=%22%23050608%22 points=%220,17 17.5,17 18.97,16.92 20.38,16.67 21.73,16.27 23.02,15.7 24.25,14.97 25.42,14.07 25.58,13.93 26.75,13.03 27.98,12.3 29.27,11.73 30.62,11.33 32.03,11.08 33.5,11 48,11 48,13 33.5,13 32.03,13.08 30.62,13.33 29.27,13.73 27.98,14.3 26.75,15.03 25.58,15.93 25.42,16.07 24.25,16.97 23.02,17.7 21.73,18.27 20.38,18.67 18.97,18.92 17.5,19 0,19%22/%3E%3Cpolygon fill=%22%23ffb3bd%22 points=%220,18 17.5,18 18.97,17.92 20.38,17.67 21.73,17.27 23.02,16.7 24.25,15.97 25.42,15.07 25.58,14.93 26.75,14.03 27.98,13.3 29.27,12.73 30.62,12.33 32.03,12.08 33.5,12 48,12 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%23ff3f5a%22 points=%220,19 17.5,19 18.97,18.92 20.38,18.67 21.73,18.27 23.02,17.7 24.25,16.97 25.42,16.07 25.58,15.93 26.75,15.03 27.98,14.3 29.27,13.73 30.62,13.33 32.03,13.08 33.5,13 48,13 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%23e0213f%22 points=%220,20 17.5,20 18.97,19.92 20.38,19.67 21.73,19.27 23.02,18.7 24.25,17.97 25.42,17.07 25.58,16.93 26.75,16.03 27.98,15.3 29.27,14.73 30.62,14.33 32.03,14.08 33.5,14 48,14 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%23a50e25%22 points=%220,21 17.5,21 18.97,20.92 20.38,20.67 21.73,20.27 23.02,19.7 24.25,18.97 25.42,18.07 25.58,17.93 26.75,17.03 27.98,16.3 29.27,15.73 30.62,15.33 32.03,15.08 33.5,15 48,15 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%2322030a%22 points=%220,22 17.5,22 18.97,21.92 20.38,21.67 21.73,21.27 23.02,20.7 24.25,19.97 25.42,19.07 25.58,18.93 26.75,18.03 27.98,17.3 29.27,16.73 30.62,16.33 32.03,16.08 33.5,16 48,16 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%238d6670%22 points=%220,23 17.5,23 18.97,22.92 20.38,22.67 21.73,22.27 23.02,21.7 24.25,20.97 25.42,20.07 25.58,19.93 26.75,19.03 27.98,18.3 29.27,17.73 30.62,17.33 32.03,17.08 33.5,17 48,17 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%2343343b%22 points=%220,24 17.5,24 18.97,23.92 20.38,23.67 21.73,23.27 23.02,22.7 24.25,21.97 25.42,21.07 25.58,20.93 26.75,20.03 27.98,19.3 29.27,18.73 30.62,18.33 32.03,18.08 33.5,18 48,18 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%23333138%22 points=%220,25 17.5,25 18.97,24.92 20.38,24.67 21.73,24.27 23.02,23.7 24.25,22.97 25.42,22.07 25.58,21.93 26.75,21.03 27.98,20.3 29.27,19.73 30.62,19.33 32.03,19.08 33.5,19 48,19 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%2324262e%22 points=%220,26 17.5,26 18.97,25.92 20.38,25.67 21.73,25.27 23.02,24.7 24.25,23.97 25.42,23.07 25.58,22.93 26.75,22.03 27.98,21.3 29.27,20.73 30.62,20.33 32.03,20.08 33.5,20 48,20 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%23050608%22 points=%220,27 17.5,27 18.97,26.92 20.38,26.67 21.73,26.27 23.02,25.7 24.25,24.97 25.42,24.07 25.58,23.93 26.75,23.03 27.98,22.3 29.27,21.73 30.62,21.33 32.03,21.08 33.5,21 48,21 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22url(%23d)%22 points=%220,18 17.5,18 18.97,17.92 20.38,17.67 21.73,17.27 23.02,16.7 24.25,15.97 25.42,15.07 25.58,14.93 26.75,14.03 27.98,13.3 29.27,12.73 30.62,12.33 32.03,12.08 33.5,12 48,12 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill-opacity=%220.5%22 points=%220,28 17.5,28 18.97,27.92 20.38,27.67 21.73,27.27 23.02,26.7 24.25,25.97 25.42,25.07 25.58,24.93 26.75,24.03 27.98,23.3 29.27,22.73 30.62,22.33 32.03,22.08 33.5,22 48,22 48,23 33.5,23 32.03,23.08 30.62,23.33 29.27,23.73 27.98,24.3 26.75,25.03 25.58,25.93 25.42,26.07 24.25,26.97 23.02,27.7 21.73,28.27 20.38,28.67 18.97,28.92 17.5,29 0,29%22/%3E%3Cpolygon fill-opacity=%220.431%22 points=%220,29 17.5,29 18.97,28.92 20.38,28.67 21.73,28.27 23.02,27.7 24.25,26.97 25.42,26.07 25.58,25.93 26.75,25.03 27.98,24.3 29.27,23.73 30.62,23.33 32.03,23.08 33.5,23 48,23 48,24 33.5,24 32.03,24.08 30.62,24.33 29.27,24.73 27.98,25.3 26.75,26.03 25.58,26.93 25.42,27.07 24.25,27.97 23.02,28.7 21.73,29.27 20.38,29.67 18.97,29.92 17.5,30 0,30%22/%3E%3Cpolygon fill-opacity=%220.366%22 points=%220,30 17.5,30 18.97,29.92 20.38,29.67 21.73,29.27 23.02,28.7 24.25,27.97 25.42,27.07 25.58,26.93 26.75,26.03 27.98,25.3 29.27,24.73 30.62,24.33 32.03,24.08 33.5,24 48,24 48,25 33.5,25 32.03,25.08 30.62,25.33 29.27,25.73 27.98,26.3 26.75,27.03 25.58,27.93 25.42,28.07 24.25,28.97 23.02,29.7 21.73,30.27 20.38,30.67 18.97,30.92 17.5,31 0,31%22/%3E%3Cpolygon fill-opacity=%220.303%22 points=%220,31 17.5,31 18.97,30.92 20.38,30.67 21.73,30.27 23.02,29.7 24.25,28.97 25.42,28.07 25.58,27.93 26.75,27.03 27.98,26.3 29.27,25.73 30.62,25.33 32.03,25.08 33.5,25 48,25 48,26 33.5,26 32.03,26.08 30.62,26.33 29.27,26.73 27.98,27.3 26.75,28.03 25.58,28.93 25.42,29.07 24.25,29.97 23.02,30.7 21.73,31.27 20.38,31.67 18.97,31.92 17.5,32 0,32%22/%3E%3Cpolygon fill-opacity=%220.245%22 points=%220,32 17.5,32 18.97,31.92 20.38,31.67 21.73,31.27 23.02,30.7 24.25,29.97 25.42,29.07 25.58,28.93 26.75,28.03 27.98,27.3 29.27,26.73 30.62,26.33 32.03,26.08 33.5,26 48,26 48,27 33.5,27 32.03,27.08 30.62,27.33 29.27,27.73 27.98,28.3 26.75,29.03 25.58,29.93 25.42,30.07 24.25,30.97 23.02,31.7 21.73,32.27 20.38,32.67 18.97,32.92 17.5,33 0,33%22/%3E%3Cpolygon fill-opacity=%220.189%22 points=%220,33 17.5,33 18.97,32.92 20.38,32.67 21.73,32.27 23.02,31.7 24.25,30.97 25.42,30.07 25.58,29.93 26.75,29.03 27.98,28.3 29.27,27.73 30.62,27.33 32.03,27.08 33.5,27 48,27 48,28 33.5,28 32.03,28.08 30.62,28.33 29.27,28.73 27.98,29.3 26.75,30.03 25.58,30.93 25.42,31.07 24.25,31.97 23.02,32.7 21.73,33.27 20.38,33.67 18.97,33.92 17.5,34 0,34%22/%3E%3Cpolygon fill-opacity=%220.139%22 points=%220,34 17.5,34 18.97,33.92 20.38,33.67 21.73,33.27 23.02,32.7 24.25,31.97 25.42,31.07 25.58,30.93 26.75,30.03 27.98,29.3 29.27,28.73 30.62,28.33 32.03,28.08 33.5,28 48,28 48,29 33.5,29 32.03,29.08 30.62,29.33 29.27,29.73 27.98,30.3 26.75,31.03 25.58,31.93 25.42,32.07 24.25,32.97 23.02,33.7 21.73,34.27 20.38,34.67 18.97,34.92 17.5,35 0,35%22/%3E%3Cpolygon fill-opacity=%220.093%22 points=%220,35 17.5,35 18.97,34.92 20.38,34.67 21.73,34.27 23.02,33.7 24.25,32.97 25.42,32.07 25.58,31.93 26.75,31.03 27.98,30.3 29.27,29.73 30.62,29.33 32.03,29.08 33.5,29 48,29 48,30 33.5,30 32.03,30.08 30.62,30.33 29.27,30.73 27.98,31.3 26.75,32.03 25.58,32.93 25.42,33.07 24.25,33.97 23.02,34.7 21.73,35.27 20.38,35.67 18.97,35.92 17.5,36 0,36%22/%3E%3Cpolygon fill-opacity=%220.053%22 points=%220,36 17.5,36 18.97,35.92 20.38,35.67 21.73,35.27 23.02,34.7 24.25,33.97 25.42,33.07 25.58,32.93 26.75,32.03 27.98,31.3 29.27,30.73 30.62,30.33 32.03,30.08 33.5,30 48,30 48,31 33.5,31 32.03,31.08 30.62,31.33 29.27,31.73 27.98,32.3 26.75,33.03 25.58,33.93 25.42,34.07 24.25,34.97 23.02,35.7 21.73,36.27 20.38,36.67 18.97,36.92 17.5,37 0,37%22/%3E%3Cpolygon fill-opacity=%220.02%22 points=%220,37 17.5,37 18.97,36.92 20.38,36.67 21.73,36.27 23.02,35.7 24.25,34.97 25.42,34.07 25.58,33.93 26.75,33.03 27.98,32.3 29.27,31.73 30.62,31.33 32.03,31.08 33.5,31 48,31 48,32 33.5,32 32.03,32.08 30.62,32.33 29.27,32.73 27.98,33.3 26.75,34.03 25.58,34.93 25.42,35.07 24.25,35.97 23.02,36.7 21.73,37.27 20.38,37.67 18.97,37.92 17.5,38 0,38%22/%3E%3C/g%3E%3C/svg%3E");--ler:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2238%22%3E%3Cdefs%3E%3ClinearGradient id=%22d%22%3E%3Cstop stop-color=%22%23140005%22 stop-opacity=%22.5%22/%3E%3Cstop offset=%221%22 stop-color=%22%23140005%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform=%22matrix(-1 0 0 1 48 0)%22%3E%3Cpolygon fill=%22%230c0d11%22 points=%220,9 0,18.5 17.5,18.5 18.97,18.42 20.38,18.17 21.73,17.77 23.02,17.2 24.25,16.47 25.42,15.57 25.58,15.43 26.75,14.53 27.98,13.8 29.27,13.23 30.62,12.83 32.03,12.58 33.5,12.5 48,12.5 48,9%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.4%22 points=%220,15 17.5,15 18.97,14.92 20.38,14.67 21.73,14.27 23.02,13.7 24.25,12.97 25.42,12.07 25.58,11.93 26.75,11.03 27.98,10.3 29.27,9.73 30.62,9.33 32.03,9.08 33.5,9 48,9 48,10 33.5,10 32.03,10.08 30.62,10.33 29.27,10.73 27.98,11.3 26.75,12.03 25.58,12.93 25.42,13.07 24.25,13.97 23.02,14.7 21.73,15.27 20.38,15.67 18.97,15.92 17.5,16 0,16%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.331%22 points=%220,14 17.5,14 18.97,13.92 20.38,13.67 21.73,13.27 23.02,12.7 24.25,11.97 25.42,11.07 25.58,10.93 26.75,10.03 27.98,9.3 29.27,8.73 30.62,8.33 32.03,8.08 33.5,8 48,8 48,9 33.5,9 32.03,9.08 30.62,9.33 29.27,9.73 27.98,10.3 26.75,11.03 25.58,11.93 25.42,12.07 24.25,12.97 23.02,13.7 21.73,14.27 20.38,14.67 18.97,14.92 17.5,15 0,15%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.268%22 points=%220,13 17.5,13 18.97,12.92 20.38,12.67 21.73,12.27 23.02,11.7 24.25,10.97 25.42,10.07 25.58,9.93 26.75,9.03 27.98,8.3 29.27,7.73 30.62,7.33 32.03,7.08 33.5,7 48,7 48,8 33.5,8 32.03,8.08 30.62,8.33 29.27,8.73 27.98,9.3 26.75,10.03 25.58,10.93 25.42,11.07 24.25,11.97 23.02,12.7 21.73,13.27 20.38,13.67 18.97,13.92 17.5,14 0,14%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.209%22 points=%220,12 17.5,12 18.97,11.92 20.38,11.67 21.73,11.27 23.02,10.7 24.25,9.97 25.42,9.07 25.58,8.93 26.75,8.03 27.98,7.3 29.27,6.73 30.62,6.33 32.03,6.08 33.5,6 48,6 48,7 33.5,7 32.03,7.08 30.62,7.33 29.27,7.73 27.98,8.3 26.75,9.03 25.58,9.93 25.42,10.07 24.25,10.97 23.02,11.7 21.73,12.27 20.38,12.67 18.97,12.92 17.5,13 0,13%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.156%22 points=%220,11 17.5,11 18.97,10.92 20.38,10.67 21.73,10.27 23.02,9.7 24.25,8.97 25.42,8.07 25.58,7.93 26.75,7.03 27.98,6.3 29.27,5.73 30.62,5.33 32.03,5.08 33.5,5 48,5 48,6 33.5,6 32.03,6.08 30.62,6.33 29.27,6.73 27.98,7.3 26.75,8.03 25.58,8.93 25.42,9.07 24.25,9.97 23.02,10.7 21.73,11.27 20.38,11.67 18.97,11.92 17.5,12 0,12%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.109%22 points=%220,10 17.5,10 18.97,9.92 20.38,9.67 21.73,9.27 23.02,8.7 24.25,7.97 25.42,7.07 25.58,6.93 26.75,6.03 27.98,5.3 29.27,4.73 30.62,4.33 32.03,4.08 33.5,4 48,4 48,5 33.5,5 32.03,5.08 30.62,5.33 29.27,5.73 27.98,6.3 26.75,7.03 25.58,7.93 25.42,8.07 24.25,8.97 23.02,9.7 21.73,10.27 20.38,10.67 18.97,10.92 17.5,11 0,11%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.069%22 points=%220,9 17.5,9 18.97,8.92 20.38,8.67 21.73,8.27 23.02,7.7 24.25,6.97 25.42,6.07 25.58,5.93 26.75,5.03 27.98,4.3 29.27,3.73 30.62,3.33 32.03,3.08 33.5,3 48,3 48,4 33.5,4 32.03,4.08 30.62,4.33 29.27,4.73 27.98,5.3 26.75,6.03 25.58,6.93 25.42,7.07 24.25,7.97 23.02,8.7 21.73,9.27 20.38,9.67 18.97,9.92 17.5,10 0,10%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.036%22 points=%220,8 17.5,8 18.97,7.92 20.38,7.67 21.73,7.27 23.02,6.7 24.25,5.97 25.42,5.07 25.58,4.93 26.75,4.03 27.98,3.3 29.27,2.73 30.62,2.33 32.03,2.08 33.5,2 48,2 48,3 33.5,3 32.03,3.08 30.62,3.33 29.27,3.73 27.98,4.3 26.75,5.03 25.58,5.93 25.42,6.07 24.25,6.97 23.02,7.7 21.73,8.27 20.38,8.67 18.97,8.92 17.5,9 0,9%22/%3E%3Cpolygon fill=%22%23ff3d5a%22 fill-opacity=%220.012%22 points=%220,7 17.5,7 18.97,6.92 20.38,6.67 21.73,6.27 23.02,5.7 24.25,4.97 25.42,4.07 25.58,3.93 26.75,3.03 27.98,2.3 29.27,1.73 30.62,1.33 32.03,1.08 33.5,1 48,1 48,2 33.5,2 32.03,2.08 30.62,2.33 29.27,2.73 27.98,3.3 26.75,4.03 25.58,4.93 25.42,5.07 24.25,5.97 23.02,6.7 21.73,7.27 20.38,7.67 18.97,7.92 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%2341444e%22 points=%220,16 17.5,16 18.97,15.92 20.38,15.67 21.73,15.27 23.02,14.7 24.25,13.97 25.42,13.07 25.58,12.93 26.75,12.03 27.98,11.3 29.27,10.73 30.62,10.33 32.03,10.08 33.5,10 48,10 48,12 33.5,12 32.03,12.08 30.62,12.33 29.27,12.73 27.98,13.3 26.75,14.03 25.58,14.93 25.42,15.07 24.25,15.97 23.02,16.7 21.73,17.27 20.38,17.67 18.97,17.92 17.5,18 0,18%22/%3E%3Cpolygon fill=%22%23050608%22 points=%220,17 17.5,17 18.97,16.92 20.38,16.67 21.73,16.27 23.02,15.7 24.25,14.97 25.42,14.07 25.58,13.93 26.75,13.03 27.98,12.3 29.27,11.73 30.62,11.33 32.03,11.08 33.5,11 48,11 48,13 33.5,13 32.03,13.08 30.62,13.33 29.27,13.73 27.98,14.3 26.75,15.03 25.58,15.93 25.42,16.07 24.25,16.97 23.02,17.7 21.73,18.27 20.38,18.67 18.97,18.92 17.5,19 0,19%22/%3E%3Cpolygon fill=%22%23ffb3bd%22 points=%220,18 17.5,18 18.97,17.92 20.38,17.67 21.73,17.27 23.02,16.7 24.25,15.97 25.42,15.07 25.58,14.93 26.75,14.03 27.98,13.3 29.27,12.73 30.62,12.33 32.03,12.08 33.5,12 48,12 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%23ff3f5a%22 points=%220,19 17.5,19 18.97,18.92 20.38,18.67 21.73,18.27 23.02,17.7 24.25,16.97 25.42,16.07 25.58,15.93 26.75,15.03 27.98,14.3 29.27,13.73 30.62,13.33 32.03,13.08 33.5,13 48,13 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%23e0213f%22 points=%220,20 17.5,20 18.97,19.92 20.38,19.67 21.73,19.27 23.02,18.7 24.25,17.97 25.42,17.07 25.58,16.93 26.75,16.03 27.98,15.3 29.27,14.73 30.62,14.33 32.03,14.08 33.5,14 48,14 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%23a50e25%22 points=%220,21 17.5,21 18.97,20.92 20.38,20.67 21.73,20.27 23.02,19.7 24.25,18.97 25.42,18.07 25.58,17.93 26.75,17.03 27.98,16.3 29.27,15.73 30.62,15.33 32.03,15.08 33.5,15 48,15 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%2322030a%22 points=%220,22 17.5,22 18.97,21.92 20.38,21.67 21.73,21.27 23.02,20.7 24.25,19.97 25.42,19.07 25.58,18.93 26.75,18.03 27.98,17.3 29.27,16.73 30.62,16.33 32.03,16.08 33.5,16 48,16 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%238d6670%22 points=%220,23 17.5,23 18.97,22.92 20.38,22.67 21.73,22.27 23.02,21.7 24.25,20.97 25.42,20.07 25.58,19.93 26.75,19.03 27.98,18.3 29.27,17.73 30.62,17.33 32.03,17.08 33.5,17 48,17 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%2343343b%22 points=%220,24 17.5,24 18.97,23.92 20.38,23.67 21.73,23.27 23.02,22.7 24.25,21.97 25.42,21.07 25.58,20.93 26.75,20.03 27.98,19.3 29.27,18.73 30.62,18.33 32.03,18.08 33.5,18 48,18 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%23333138%22 points=%220,25 17.5,25 18.97,24.92 20.38,24.67 21.73,24.27 23.02,23.7 24.25,22.97 25.42,22.07 25.58,21.93 26.75,21.03 27.98,20.3 29.27,19.73 30.62,19.33 32.03,19.08 33.5,19 48,19 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%2324262e%22 points=%220,26 17.5,26 18.97,25.92 20.38,25.67 21.73,25.27 23.02,24.7 24.25,23.97 25.42,23.07 25.58,22.93 26.75,22.03 27.98,21.3 29.27,20.73 30.62,20.33 32.03,20.08 33.5,20 48,20 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22%23050608%22 points=%220,27 17.5,27 18.97,26.92 20.38,26.67 21.73,26.27 23.02,25.7 24.25,24.97 25.42,24.07 25.58,23.93 26.75,23.03 27.98,22.3 29.27,21.73 30.62,21.33 32.03,21.08 33.5,21 48,21 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill=%22url(%23d)%22 points=%220,18 17.5,18 18.97,17.92 20.38,17.67 21.73,17.27 23.02,16.7 24.25,15.97 25.42,15.07 25.58,14.93 26.75,14.03 27.98,13.3 29.27,12.73 30.62,12.33 32.03,12.08 33.5,12 48,12 48,22 33.5,22 32.03,22.08 30.62,22.33 29.27,22.73 27.98,23.3 26.75,24.03 25.58,24.93 25.42,25.07 24.25,25.97 23.02,26.7 21.73,27.27 20.38,27.67 18.97,27.92 17.5,28 0,28%22/%3E%3Cpolygon fill-opacity=%220.5%22 points=%220,28 17.5,28 18.97,27.92 20.38,27.67 21.73,27.27 23.02,26.7 24.25,25.97 25.42,25.07 25.58,24.93 26.75,24.03 27.98,23.3 29.27,22.73 30.62,22.33 32.03,22.08 33.5,22 48,22 48,23 33.5,23 32.03,23.08 30.62,23.33 29.27,23.73 27.98,24.3 26.75,25.03 25.58,25.93 25.42,26.07 24.25,26.97 23.02,27.7 21.73,28.27 20.38,28.67 18.97,28.92 17.5,29 0,29%22/%3E%3Cpolygon fill-opacity=%220.431%22 points=%220,29 17.5,29 18.97,28.92 20.38,28.67 21.73,28.27 23.02,27.7 24.25,26.97 25.42,26.07 25.58,25.93 26.75,25.03 27.98,24.3 29.27,23.73 30.62,23.33 32.03,23.08 33.5,23 48,23 48,24 33.5,24 32.03,24.08 30.62,24.33 29.27,24.73 27.98,25.3 26.75,26.03 25.58,26.93 25.42,27.07 24.25,27.97 23.02,28.7 21.73,29.27 20.38,29.67 18.97,29.92 17.5,30 0,30%22/%3E%3Cpolygon fill-opacity=%220.366%22 points=%220,30 17.5,30 18.97,29.92 20.38,29.67 21.73,29.27 23.02,28.7 24.25,27.97 25.42,27.07 25.58,26.93 26.75,26.03 27.98,25.3 29.27,24.73 30.62,24.33 32.03,24.08 33.5,24 48,24 48,25 33.5,25 32.03,25.08 30.62,25.33 29.27,25.73 27.98,26.3 26.75,27.03 25.58,27.93 25.42,28.07 24.25,28.97 23.02,29.7 21.73,30.27 20.38,30.67 18.97,30.92 17.5,31 0,31%22/%3E%3Cpolygon fill-opacity=%220.303%22 points=%220,31 17.5,31 18.97,30.92 20.38,30.67 21.73,30.27 23.02,29.7 24.25,28.97 25.42,28.07 25.58,27.93 26.75,27.03 27.98,26.3 29.27,25.73 30.62,25.33 32.03,25.08 33.5,25 48,25 48,26 33.5,26 32.03,26.08 30.62,26.33 29.27,26.73 27.98,27.3 26.75,28.03 25.58,28.93 25.42,29.07 24.25,29.97 23.02,30.7 21.73,31.27 20.38,31.67 18.97,31.92 17.5,32 0,32%22/%3E%3Cpolygon fill-opacity=%220.245%22 points=%220,32 17.5,32 18.97,31.92 20.38,31.67 21.73,31.27 23.02,30.7 24.25,29.97 25.42,29.07 25.58,28.93 26.75,28.03 27.98,27.3 29.27,26.73 30.62,26.33 32.03,26.08 33.5,26 48,26 48,27 33.5,27 32.03,27.08 30.62,27.33 29.27,27.73 27.98,28.3 26.75,29.03 25.58,29.93 25.42,30.07 24.25,30.97 23.02,31.7 21.73,32.27 20.38,32.67 18.97,32.92 17.5,33 0,33%22/%3E%3Cpolygon fill-opacity=%220.189%22 points=%220,33 17.5,33 18.97,32.92 20.38,32.67 21.73,32.27 23.02,31.7 24.25,30.97 25.42,30.07 25.58,29.93 26.75,29.03 27.98,28.3 29.27,27.73 30.62,27.33 32.03,27.08 33.5,27 48,27 48,28 33.5,28 32.03,28.08 30.62,28.33 29.27,28.73 27.98,29.3 26.75,30.03 25.58,30.93 25.42,31.07 24.25,31.97 23.02,32.7 21.73,33.27 20.38,33.67 18.97,33.92 17.5,34 0,34%22/%3E%3Cpolygon fill-opacity=%220.139%22 points=%220,34 17.5,34 18.97,33.92 20.38,33.67 21.73,33.27 23.02,32.7 24.25,31.97 25.42,31.07 25.58,30.93 26.75,30.03 27.98,29.3 29.27,28.73 30.62,28.33 32.03,28.08 33.5,28 48,28 48,29 33.5,29 32.03,29.08 30.62,29.33 29.27,29.73 27.98,30.3 26.75,31.03 25.58,31.93 25.42,32.07 24.25,32.97 23.02,33.7 21.73,34.27 20.38,34.67 18.97,34.92 17.5,35 0,35%22/%3E%3Cpolygon fill-opacity=%220.093%22 points=%220,35 17.5,35 18.97,34.92 20.38,34.67 21.73,34.27 23.02,33.7 24.25,32.97 25.42,32.07 25.58,31.93 26.75,31.03 27.98,30.3 29.27,29.73 30.62,29.33 32.03,29.08 33.5,29 48,29 48,30 33.5,30 32.03,30.08 30.62,30.33 29.27,30.73 27.98,31.3 26.75,32.03 25.58,32.93 25.42,33.07 24.25,33.97 23.02,34.7 21.73,35.27 20.38,35.67 18.97,35.92 17.5,36 0,36%22/%3E%3Cpolygon fill-opacity=%220.053%22 points=%220,36 17.5,36 18.97,35.92 20.38,35.67 21.73,35.27 23.02,34.7 24.25,33.97 25.42,33.07 25.58,32.93 26.75,32.03 27.98,31.3 29.27,30.73 30.62,30.33 32.03,30.08 33.5,30 48,30 48,31 33.5,31 32.03,31.08 30.62,31.33 29.27,31.73 27.98,32.3 26.75,33.03 25.58,33.93 25.42,34.07 24.25,34.97 23.02,35.7 21.73,36.27 20.38,36.67 18.97,36.92 17.5,37 0,37%22/%3E%3Cpolygon fill-opacity=%220.02%22 points=%220,37 17.5,37 18.97,36.92 20.38,36.67 21.73,36.27 23.02,35.7 24.25,34.97 25.42,34.07 25.58,33.93 26.75,33.03 27.98,32.3 29.27,31.73 30.62,31.33 32.03,31.08 33.5,31 48,31 48,32 33.5,32 32.03,32.08 30.62,32.33 29.27,32.73 27.98,33.3 26.75,34.03 25.58,34.93 25.42,35.07 24.25,35.97 23.02,36.7 21.73,37.27 20.38,37.67 18.97,37.92 17.5,38 0,38%22/%3E%3C/g%3E%3C/svg%3E");--lem:linear-gradient(180deg,transparent 0px 1px,rgba(255,61,90,0.012) 1px 2px,rgba(255,61,90,0.036) 2px 3px,rgba(255,61,90,0.069) 3px 4px,rgba(255,61,90,0.109) 4px 5px,rgba(255,61,90,0.156) 5px 6px,rgba(255,61,90,0.209) 6px 7px,rgba(255,61,90,0.268) 7px 8px,rgba(255,61,90,0.331) 8px 9px,rgba(255,61,90,0.4) 9px 10px,#41444e 10px 11px,#050608 11px 12px,#ffb3bd 12px 13px,#ff3f5a 13px 14px,#e0213f 14px 15px,#a50e25 15px 16px,#22030a 16px 17px,#8d6670 17px 18px,#43343b 18px 19px,#333138 19px 20px,#24262e 20px 21px,#050608 21px 22px,rgba(0,0,0,0.5) 22px 23px,rgba(0,0,0,0.431) 23px 24px,rgba(0,0,0,0.366) 24px 25px,rgba(0,0,0,0.303) 25px 26px,rgba(0,0,0,0.245) 26px 27px,rgba(0,0,0,0.189) 27px 28px,rgba(0,0,0,0.139) 28px 29px,rgba(0,0,0,0.093) 29px 30px,rgba(0,0,0,0.053) 30px 31px,rgba(0,0,0,0.02) 31px 32px,transparent 32px 38px)}
+body.th-wl #deck::before,#club .cabm.cpaper.cabm .cab-disp::after{height:38px;box-shadow:none;background:var(--lel),var(--ler),var(--lem);background-position:0 0,100% 0,48px 0;background-size:48px 38px,48px 38px,calc(100% - 96px) 38px;background-repeat:no-repeat}
+body.th-wl #deck::before{top:-12px} #club .cabm.cpaper.cabm .cab-disp::after{bottom:-26px;pointer-events:none}
+#club .cabm.cpaper.cabm:is(.stepin,.stepback) .cab-disp::after{background:var(--lel),var(--ler),linear-gradient(90deg,transparent 40%,#fff 50%,transparent 60%),var(--lem);background-size:48px 38px,48px 38px,250% 4px,calc(100% - 96px) 38px;background-repeat:no-repeat;background-position:0 0,100% 0,0 12px,48px 0;animation-name:ledRun2}
+@keyframes ledRun2{from{background-position:0 0,100% 0,100% 12px,48px 0}}
+body.th-wl #deck{box-shadow:0 -1px 0 #050608,0 -2px 0 #41444e;overflow:clip;overflow-clip-margin:12px}   /* 帯の上側は盤面の外へ出る。切り取りの余白が効かないブラウザでも溝は残る */
+body.th-wl #deck #bench .lbl,body.th-wl #club .cabm .cab-deck .sq-2col .sq-side .sq-bench .lbl{top:7px!important} body.th-wl #deck #insTags{top:19px!important}
+/* ヘッダーの下の線も同じ光の管に(→docs/65 §65.20)。両端は下のバーと上下逆に、D だけ上がる */
+body.th-wl #hud,#club .cabm.cabm .cab-disp>.cab-hud{position:relative;z-index:1;overflow:visible;box-shadow:none!important}
+body.th-wl #hud::after,#club .cabm.cabm .cab-disp>.cab-hud::after{content:"";position:absolute;left:0;right:0;top:36px;height:21px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2221%22%3E%3Cdefs%3E%3ClinearGradient id=%22d%22%3E%3Cstop stop-color=%22%23140005%22 stop-opacity=%22.5%22/%3E%3Cstop offset=%221%22 stop-color=%22%23140005%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpolygon fill=%22%23191b22%22 points=%220,0.5 17.5,0.5 18.97,0.58 20.38,0.83 21.73,1.23 23.02,1.8 24.25,2.53 25.42,3.43 25.58,3.57 26.75,4.47 27.98,5.2 29.27,5.77 30.62,6.17 32.03,6.42 33.5,6.5 48,6.5 48,14 0,14%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.42)%22 points=%220,8 17.5,8 18.97,8.08 20.38,8.33 21.73,8.73 23.02,9.3 24.25,10.03 25.42,10.93 25.58,11.07 26.75,11.97 27.98,12.7 29.27,13.27 30.62,13.67 32.03,13.92 33.5,14 48,14 48,15 33.5,15 32.03,14.92 30.62,14.67 29.27,14.27 27.98,13.7 26.75,12.97 25.58,12.07 25.42,11.93 24.25,11.03 23.02,10.3 21.73,9.73 20.38,9.33 18.97,9.08 17.5,9 0,9%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.328)%22 points=%220,9 17.5,9 18.97,9.08 20.38,9.33 21.73,9.73 23.02,10.3 24.25,11.03 25.42,11.93 25.58,12.07 26.75,12.97 27.98,13.7 29.27,14.27 30.62,14.67 32.03,14.92 33.5,15 48,15 48,16 33.5,16 32.03,15.92 30.62,15.67 29.27,15.27 27.98,14.7 26.75,13.97 25.58,13.07 25.42,12.93 24.25,12.03 23.02,11.3 21.73,10.73 20.38,10.33 18.97,10.08 17.5,10 0,10%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.245)%22 points=%220,10 17.5,10 18.97,10.08 20.38,10.33 21.73,10.73 23.02,11.3 24.25,12.03 25.42,12.93 25.58,13.07 26.75,13.97 27.98,14.7 29.27,15.27 30.62,15.67 32.03,15.92 33.5,16 48,16 48,17 33.5,17 32.03,16.92 30.62,16.67 29.27,16.27 27.98,15.7 26.75,14.97 25.58,14.07 25.42,13.93 24.25,13.03 23.02,12.3 21.73,11.73 20.38,11.33 18.97,11.08 17.5,11 0,11%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.172)%22 points=%220,11 17.5,11 18.97,11.08 20.38,11.33 21.73,11.73 23.02,12.3 24.25,13.03 25.42,13.93 25.58,14.07 26.75,14.97 27.98,15.7 29.27,16.27 30.62,16.67 32.03,16.92 33.5,17 48,17 48,18 33.5,18 32.03,17.92 30.62,17.67 29.27,17.27 27.98,16.7 26.75,15.97 25.58,15.07 25.42,14.93 24.25,14.03 23.02,13.3 21.73,12.73 20.38,12.33 18.97,12.08 17.5,12 0,12%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.108)%22 points=%220,12 17.5,12 18.97,12.08 20.38,12.33 21.73,12.73 23.02,13.3 24.25,14.03 25.42,14.93 25.58,15.07 26.75,15.97 27.98,16.7 29.27,17.27 30.62,17.67 32.03,17.92 33.5,18 48,18 48,19 33.5,19 32.03,18.92 30.62,18.67 29.27,18.27 27.98,17.7 26.75,16.97 25.58,16.07 25.42,15.93 24.25,15.03 23.02,14.3 21.73,13.73 20.38,13.33 18.97,13.08 17.5,13 0,13%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.0566)%22 points=%220,13 17.5,13 18.97,13.08 20.38,13.33 21.73,13.73 23.02,14.3 24.25,15.03 25.42,15.93 25.58,16.07 26.75,16.97 27.98,17.7 29.27,18.27 30.62,18.67 32.03,18.92 33.5,19 48,19 48,20 33.5,20 32.03,19.92 30.62,19.67 29.27,19.27 27.98,18.7 26.75,17.97 25.58,17.07 25.42,16.93 24.25,16.03 23.02,15.3 21.73,14.73 20.38,14.33 18.97,14.08 17.5,14 0,14%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.0187)%22 points=%220,14 17.5,14 18.97,14.08 20.38,14.33 21.73,14.73 23.02,15.3 24.25,16.03 25.42,16.93 25.58,17.07 26.75,17.97 27.98,18.7 29.27,19.27 30.62,19.67 32.03,19.92 33.5,20 48,20 48,21 33.5,21 32.03,20.92 30.62,20.67 29.27,20.27 27.98,19.7 26.75,18.97 25.58,18.07 25.42,17.93 24.25,17.03 23.02,16.3 21.73,15.73 20.38,15.33 18.97,15.08 17.5,15 0,15%22/%3E%3Cpolygon fill=%22%23050608%22 points=%220,0 17.5,0 18.97,0.08 20.38,0.33 21.73,0.73 23.02,1.3 24.25,2.03 25.42,2.93 25.58,3.07 26.75,3.97 27.98,4.7 29.27,5.27 30.62,5.67 32.03,5.92 33.5,6 48,6 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%23ffb3bd%22 points=%220,1 17.5,1 18.97,1.08 20.38,1.33 21.73,1.73 23.02,2.3 24.25,3.03 25.42,3.93 25.58,4.07 26.75,4.97 27.98,5.7 29.27,6.27 30.62,6.67 32.03,6.92 33.5,7 48,7 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%23ff3f5a%22 points=%220,2 17.5,2 18.97,2.08 20.38,2.33 21.73,2.73 23.02,3.3 24.25,4.03 25.42,4.93 25.58,5.07 26.75,5.97 27.98,6.7 29.27,7.27 30.62,7.67 32.03,7.92 33.5,8 48,8 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%23e0213f%22 points=%220,3 17.5,3 18.97,3.08 20.38,3.33 21.73,3.73 23.02,4.3 24.25,5.03 25.42,5.93 25.58,6.07 26.75,6.97 27.98,7.7 29.27,8.27 30.62,8.67 32.03,8.92 33.5,9 48,9 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%23a50e25%22 points=%220,4 17.5,4 18.97,4.08 20.38,4.33 21.73,4.73 23.02,5.3 24.25,6.03 25.42,6.93 25.58,7.07 26.75,7.97 27.98,8.7 29.27,9.27 30.62,9.67 32.03,9.92 33.5,10 48,10 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%2322030a%22 points=%220,5 17.5,5 18.97,5.08 20.38,5.33 21.73,5.73 23.02,6.3 24.25,7.03 25.42,7.93 25.58,8.07 26.75,8.97 27.98,9.7 29.27,10.27 30.62,10.67 32.03,10.92 33.5,11 48,11 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%238d6670%22 points=%220,6 17.5,6 18.97,6.08 20.38,6.33 21.73,6.73 23.02,7.3 24.25,8.03 25.42,8.93 25.58,9.07 26.75,9.97 27.98,10.7 29.27,11.27 30.62,11.67 32.03,11.92 33.5,12 48,12 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%2324262e%22 points=%220,7 17.5,7 18.97,7.08 20.38,7.33 21.73,7.73 23.02,8.3 24.25,9.03 25.42,9.93 25.58,10.07 26.75,10.97 27.98,11.7 29.27,12.27 30.62,12.67 32.03,12.92 33.5,13 48,13 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22url(%23d)%22 points=%220,1 17.5,1 18.97,1.08 20.38,1.33 21.73,1.73 23.02,2.3 24.25,3.03 25.42,3.93 25.58,4.07 26.75,4.97 27.98,5.7 29.27,6.27 30.62,6.67 32.03,6.92 33.5,7 48,7 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3C/g%3E%3C/svg%3E") 0 0/48px 21px no-repeat,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2248%22 height=%2221%22%3E%3Cdefs%3E%3ClinearGradient id=%22d%22%3E%3Cstop stop-color=%22%23140005%22 stop-opacity=%22.5%22/%3E%3Cstop offset=%221%22 stop-color=%22%23140005%22 stop-opacity=%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform=%22matrix(-1 0 0 1 48 0)%22%3E%3Cpolygon fill=%22%23191b22%22 points=%220,0.5 17.5,0.5 18.97,0.58 20.38,0.83 21.73,1.23 23.02,1.8 24.25,2.53 25.42,3.43 25.58,3.57 26.75,4.47 27.98,5.2 29.27,5.77 30.62,6.17 32.03,6.42 33.5,6.5 48,6.5 48,14 0,14%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.42)%22 points=%220,8 17.5,8 18.97,8.08 20.38,8.33 21.73,8.73 23.02,9.3 24.25,10.03 25.42,10.93 25.58,11.07 26.75,11.97 27.98,12.7 29.27,13.27 30.62,13.67 32.03,13.92 33.5,14 48,14 48,15 33.5,15 32.03,14.92 30.62,14.67 29.27,14.27 27.98,13.7 26.75,12.97 25.58,12.07 25.42,11.93 24.25,11.03 23.02,10.3 21.73,9.73 20.38,9.33 18.97,9.08 17.5,9 0,9%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.328)%22 points=%220,9 17.5,9 18.97,9.08 20.38,9.33 21.73,9.73 23.02,10.3 24.25,11.03 25.42,11.93 25.58,12.07 26.75,12.97 27.98,13.7 29.27,14.27 30.62,14.67 32.03,14.92 33.5,15 48,15 48,16 33.5,16 32.03,15.92 30.62,15.67 29.27,15.27 27.98,14.7 26.75,13.97 25.58,13.07 25.42,12.93 24.25,12.03 23.02,11.3 21.73,10.73 20.38,10.33 18.97,10.08 17.5,10 0,10%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.245)%22 points=%220,10 17.5,10 18.97,10.08 20.38,10.33 21.73,10.73 23.02,11.3 24.25,12.03 25.42,12.93 25.58,13.07 26.75,13.97 27.98,14.7 29.27,15.27 30.62,15.67 32.03,15.92 33.5,16 48,16 48,17 33.5,17 32.03,16.92 30.62,16.67 29.27,16.27 27.98,15.7 26.75,14.97 25.58,14.07 25.42,13.93 24.25,13.03 23.02,12.3 21.73,11.73 20.38,11.33 18.97,11.08 17.5,11 0,11%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.172)%22 points=%220,11 17.5,11 18.97,11.08 20.38,11.33 21.73,11.73 23.02,12.3 24.25,13.03 25.42,13.93 25.58,14.07 26.75,14.97 27.98,15.7 29.27,16.27 30.62,16.67 32.03,16.92 33.5,17 48,17 48,18 33.5,18 32.03,17.92 30.62,17.67 29.27,17.27 27.98,16.7 26.75,15.97 25.58,15.07 25.42,14.93 24.25,14.03 23.02,13.3 21.73,12.73 20.38,12.33 18.97,12.08 17.5,12 0,12%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.108)%22 points=%220,12 17.5,12 18.97,12.08 20.38,12.33 21.73,12.73 23.02,13.3 24.25,14.03 25.42,14.93 25.58,15.07 26.75,15.97 27.98,16.7 29.27,17.27 30.62,17.67 32.03,17.92 33.5,18 48,18 48,19 33.5,19 32.03,18.92 30.62,18.67 29.27,18.27 27.98,17.7 26.75,16.97 25.58,16.07 25.42,15.93 24.25,15.03 23.02,14.3 21.73,13.73 20.38,13.33 18.97,13.08 17.5,13 0,13%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.0566)%22 points=%220,13 17.5,13 18.97,13.08 20.38,13.33 21.73,13.73 23.02,14.3 24.25,15.03 25.42,15.93 25.58,16.07 26.75,16.97 27.98,17.7 29.27,18.27 30.62,18.67 32.03,18.92 33.5,19 48,19 48,20 33.5,20 32.03,19.92 30.62,19.67 29.27,19.27 27.98,18.7 26.75,17.97 25.58,17.07 25.42,16.93 24.25,16.03 23.02,15.3 21.73,14.73 20.38,14.33 18.97,14.08 17.5,14 0,14%22/%3E%3Cpolygon fill=%22rgba(255,61,90,0.0187)%22 points=%220,14 17.5,14 18.97,14.08 20.38,14.33 21.73,14.73 23.02,15.3 24.25,16.03 25.42,16.93 25.58,17.07 26.75,17.97 27.98,18.7 29.27,19.27 30.62,19.67 32.03,19.92 33.5,20 48,20 48,21 33.5,21 32.03,20.92 30.62,20.67 29.27,20.27 27.98,19.7 26.75,18.97 25.58,18.07 25.42,17.93 24.25,17.03 23.02,16.3 21.73,15.73 20.38,15.33 18.97,15.08 17.5,15 0,15%22/%3E%3Cpolygon fill=%22%23050608%22 points=%220,0 17.5,0 18.97,0.08 20.38,0.33 21.73,0.73 23.02,1.3 24.25,2.03 25.42,2.93 25.58,3.07 26.75,3.97 27.98,4.7 29.27,5.27 30.62,5.67 32.03,5.92 33.5,6 48,6 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%23ffb3bd%22 points=%220,1 17.5,1 18.97,1.08 20.38,1.33 21.73,1.73 23.02,2.3 24.25,3.03 25.42,3.93 25.58,4.07 26.75,4.97 27.98,5.7 29.27,6.27 30.62,6.67 32.03,6.92 33.5,7 48,7 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%23ff3f5a%22 points=%220,2 17.5,2 18.97,2.08 20.38,2.33 21.73,2.73 23.02,3.3 24.25,4.03 25.42,4.93 25.58,5.07 26.75,5.97 27.98,6.7 29.27,7.27 30.62,7.67 32.03,7.92 33.5,8 48,8 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%23e0213f%22 points=%220,3 17.5,3 18.97,3.08 20.38,3.33 21.73,3.73 23.02,4.3 24.25,5.03 25.42,5.93 25.58,6.07 26.75,6.97 27.98,7.7 29.27,8.27 30.62,8.67 32.03,8.92 33.5,9 48,9 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%23a50e25%22 points=%220,4 17.5,4 18.97,4.08 20.38,4.33 21.73,4.73 23.02,5.3 24.25,6.03 25.42,6.93 25.58,7.07 26.75,7.97 27.98,8.7 29.27,9.27 30.62,9.67 32.03,9.92 33.5,10 48,10 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%2322030a%22 points=%220,5 17.5,5 18.97,5.08 20.38,5.33 21.73,5.73 23.02,6.3 24.25,7.03 25.42,7.93 25.58,8.07 26.75,8.97 27.98,9.7 29.27,10.27 30.62,10.67 32.03,10.92 33.5,11 48,11 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%238d6670%22 points=%220,6 17.5,6 18.97,6.08 20.38,6.33 21.73,6.73 23.02,7.3 24.25,8.03 25.42,8.93 25.58,9.07 26.75,9.97 27.98,10.7 29.27,11.27 30.62,11.67 32.03,11.92 33.5,12 48,12 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22%2324262e%22 points=%220,7 17.5,7 18.97,7.08 20.38,7.33 21.73,7.73 23.02,8.3 24.25,9.03 25.42,9.93 25.58,10.07 26.75,10.97 27.98,11.7 29.27,12.27 30.62,12.67 32.03,12.92 33.5,13 48,13 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3Cpolygon fill=%22url(%23d)%22 points=%220,1 17.5,1 18.97,1.08 20.38,1.33 21.73,1.73 23.02,2.3 24.25,3.03 25.42,3.93 25.58,4.07 26.75,4.97 27.98,5.7 29.27,6.27 30.62,6.67 32.03,6.92 33.5,7 48,7 48,14 33.5,14 32.03,13.92 30.62,13.67 29.27,13.27 27.98,12.7 26.75,11.97 25.58,11.07 25.42,10.93 24.25,10.03 23.02,9.3 21.73,8.73 20.38,8.33 18.97,8.08 17.5,8 0,8%22/%3E%3C/g%3E%3C/svg%3E") 100% 0/48px 21px no-repeat,linear-gradient(180deg,transparent 0 6px,#050608 6px 7px,#ffb3bd 7px 8px,#ff3f5a 8px 9px,#e0213f 9px 10px,#a50e25 10px 11px,#22030a 11px 12px,#8d6670 12px 13px,#24262e 13px 14px,rgba(255,61,90,0.42) 14px 15px,rgba(255,61,90,0.328) 15px 16px,rgba(255,61,90,0.245) 16px 17px,rgba(255,61,90,0.172) 17px 18px,rgba(255,61,90,0.108) 18px 19px,rgba(255,61,90,0.0566) 19px 20px,rgba(255,61,90,0.0187) 20px 21px) 48px 0/calc(100% - 96px) 21px no-repeat}
+body.th-wl #hud :is(.clk,.mu),#club .cabm.cabm .cab-disp>.cab-hud :is(.clk,.mu){transform:translateY(-3px)}
 
 /* ==== 幕間(→docs/65 §65.16)。クラス名は itl で始める。白い画面の中央に薄いロゴだけ。動く飾りは足さない ==== */
 #itl{position:fixed;z-index:55;overflow:hidden;border-radius:5px;cursor:pointer;box-shadow:0 0 0 6px #14161c,-7px 0 0 #14161c,7px 0 0 #14161c}
@@ -7750,17 +7729,21 @@ body[class].th-wl #pad .btn-kp{--f:linear-gradient(200deg,#fff3b8,#ffd84e 42%,#e
 body[class].th-wl #pad .btn-shoot{--f:linear-gradient(200deg,#ff7a86,#e8202e 42%,#b80f20);--s1:#7d0a18;--s2:#6a0713;--s3:#560510}body[class].th-wl #cpad .btn-shoot{--f:linear-gradient(200deg,#ff7a86,#e8202e 42%,#b80f20);--s1:#7d0a18;--s2:#6a0713;--s3:#560510}
 body[class].th-wl #pad .btn-keeper{--f:linear-gradient(200deg,#8d919e,#565a66 42%,#3a3d47);--s1:#2c2e36;--s2:#24262d;--s3:#1d1e24}body[class].th-wl #cpad .btn-keeper{--f:linear-gradient(200deg,#8d919e,#565a66 42%,#3a3d47);--s1:#2c2e36;--s2:#24262d;--s3:#1d1e24}
 body[class].th-wl #pad .mid .btn-kp,body[class].th-wl #pad .btn-shoot,body[class].th-wl #pad .btn-keeper{transform:none!important;background:var(--f)!important;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 1px rgba(255,255,255,.5),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 4px #14151a,-3px 4px 5px 4px rgba(0,0,0,.35)!important}body[class].th-wl #cpad .mid .btn-kp,body[class].th-wl #cpad .btn-shoot,body[class].th-wl #cpad .btn-keeper{transform:none!important;background:var(--f)!important;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 1px rgba(255,255,255,.5),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 4px #14151a,-3px 4px 5px 4px rgba(0,0,0,.35)!important}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 1px rgba(255,255,255,.5),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 3px #14151a,-3px 4px 4px 2px rgba(0,0,0,.35)!important}body[class].th-wl #cpad .mid .btn-kp,body[class].th-wl #cpad .btn-shoot,body[class].th-wl #cpad .btn-keeper{transform:none!important;background:var(--f)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 1px rgba(255,255,255,.5),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 3px #14151a,-3px 4px 4px 2px rgba(0,0,0,.35)!important}
 body[class].th-wl #pad .mid .btn-kp.on,body[class].th-wl #pad .btn-shoot.armed,body[class].th-wl #pad .btn-keeper.on{--f:linear-gradient(200deg,#fff0a8,#ffc93a 42%,#f29a00);--s1:#8f6410;--s2:#6f4b08;--s3:#573a05;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 2px 1px rgba(255,255,255,.6),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 4px #14151a,-1px 1px 12px 7px rgba(255,190,40,.95)!important}body[class].th-wl #cpad .mid .btn-kp.on,body[class].th-wl #cpad .btn-shoot.armed,body[class].th-wl #cpad .btn-keeper.on{--f:linear-gradient(200deg,#fff0a8,#ffc93a 42%,#f29a00);--s1:#8f6410;--s2:#6f4b08;--s3:#573a05;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 2px 1px rgba(255,255,255,.6),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 4px #14151a,-1px 1px 12px 7px rgba(255,190,40,.95)!important}
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 2px 1px rgba(255,255,255,.6),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 3px #14151a,-1px 1px 12px 7px rgba(255,190,40,.95)!important}body[class].th-wl #cpad .mid .btn-kp.on,body[class].th-wl #cpad .btn-shoot.armed,body[class].th-wl #cpad .btn-keeper.on{--f:linear-gradient(200deg,#fff0a8,#ffc93a 42%,#f29a00);--s1:#8f6410;--s2:#6f4b08;--s3:#573a05;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 2px 1px rgba(255,255,255,.6),-1px 1px 0 var(--s1),-2px 2px 0 var(--s2),-3px 3px 0 var(--s3),-1.5px 1.5px 0 3px #14151a,-1px 1px 12px 7px rgba(255,190,40,.95)!important}
 body[class].th-wl #pad .mid .btn-kp:active,body[class].th-wl #pad .btn-shoot:active,body[class].th-wl #pad .btn-keeper:active{transform:translate(-2px,2px)!important;
-  box-shadow:inset 0 2px 5px rgba(0,0,0,.45),-1px 1px 0 var(--s3),.5px -.5px 0 4px #14151a!important}body[class].th-wl #cpad .mid .btn-kp:active,body[class].th-wl #cpad .btn-shoot:active,body[class].th-wl #cpad .btn-keeper:active{transform:translate(-2px,2px)!important;
-  box-shadow:inset 0 2px 5px rgba(0,0,0,.45),-1px 1px 0 var(--s3),.5px -.5px 0 4px #14151a!important}
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.45),-1px 1px 0 var(--s3),.5px -.5px 0 3px #14151a!important}body[class].th-wl #cpad .mid .btn-kp:active,body[class].th-wl #cpad .btn-shoot:active,body[class].th-wl #cpad .btn-keeper:active{transform:translate(-2px,2px)!important;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.45),-1px 1px 0 var(--s3),.5px -.5px 0 3px #14151a!important}
 /* 点いたときの古い印(白い輪郭・右上の点の大きさ)を打ち消す */
 body[class].th-wl #pad .tac,body[class].th-wl #pad .btn-keeper{outline:none!important}body[class].th-wl #cpad .tac,body[class].th-wl #cpad .btn-keeper{outline:none!important}
 body[class].th-wl #pad .tac.md::before,body[class].th-wl #pad .tac::after{width:auto!important;height:auto!important;animation:none!important}body[class].th-wl #cpad .tac.md::before,body[class].th-wl #cpad .tac::after{width:auto!important;height:auto!important;animation:none!important}
+/* 3つの丸のあいだを 6px ほど、盤の左右の縁から 8px ほど・下の縁から 4px ほど空ける(オーナー 12-17)。丸は 36px、押せる範囲は ::before で 42px */
+body[class].th-wl #pad .act{gap:19px!important}body[class].th-wl #cpad .act{gap:19px!important} body[class].th-wl #pad .mid{right:38px!important}body[class].th-wl #cpad .mid{right:38px!important}
+body[class].th-wl #pad .mid .btn-kp,body[class].th-wl #pad .btn-shoot,body[class].th-wl #pad .btn-keeper{position:relative;width:36px!important;height:36px!important;left:1.5px;top:1px}body[class].th-wl #cpad .mid .btn-kp,body[class].th-wl #cpad .btn-shoot,body[class].th-wl #cpad .btn-keeper{position:relative;width:36px!important;height:36px!important;left:1.5px;top:1px} body[class].th-wl #pad .mid .btn-kp{left:0;top:-2px}body[class].th-wl #cpad .mid .btn-kp{left:0;top:-2px}
+body[class].th-wl #pad .mid .btn-kp::before,body[class].th-wl #pad .btn-shoot::before,body[class].th-wl #pad .btn-keeper::before{content:""!important;display:block!important;position:absolute;inset:-3px;border-radius:50%;background:none!important;box-shadow:none!important;border:0!important}body[class].th-wl #cpad .mid .btn-kp::before,body[class].th-wl #cpad .btn-shoot::before,body[class].th-wl #cpad .btn-keeper::before{content:""!important;display:block!important;position:absolute;inset:-3px;border-radius:50%;background:none!important;box-shadow:none!important;border:0!important}
 
 /* INFO の帯(→docs/68)。寸法・地・札・行送りは試合の LIVE(theme.css と white.css の #ticker)と同じ。違えたら両方直す */
 #club .cabm.cpaper .cab-disp:has(>.cab-info)>.cab-view{border-radius:5px 5px 0 0}
@@ -7819,6 +7802,74 @@ body[class].th-wl #pad .tac.md::before,body[class].th-wl #pad .tac::after{width:
   #club .cabm.cpaper.cabm .m-tc:has(.tc-pl:nth-child(3)) .tcs{gap:0} #club .cabm.cpaper.cabm .m-tc:has(.tc-pl:nth-child(3)) .tcp{line-height:12px;height:12px;margin-top:0;margin-bottom:0} #club .cabm.cpaper.cabm .m-tc:has(.tc-pl:nth-child(3)) .tcp :is(b,i){font-size:11px;line-height:12px}
   #club .cabm.cpaper .cm-buds{gap:5px;padding-right:0} #club .cabm.cpaper .cm-buds .bud{width:29px;height:22px}
 }
+
+/* 新聞を机から取り出して広げる・たたんで戻す(→docs/65 §65.19) */
+#club>.ppo-bg{display:contents}
+body.th-wl #club>.paper-wrap.ppo{display:block;overflow:hidden;padding:0!important;background:none!important;backdrop-filter:none;z-index:90}
+.ppo-v{position:absolute;inset:0;background:rgba(8,10,16,.82)}
+.ppo-c{position:absolute;will-change:transform}
+body.th-wl #club .ppo .ppo-c>.pp-sheet{position:absolute;inset:0;transition:none;box-shadow:0 14px 26px rgba(0,0,0,.35)}
+.ppo-d{position:absolute;will-change:transform} #club .ppo-d>.dk-news{position:absolute;left:0;top:0;width:100%;height:100%;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+#club .ppo-in :is(.pp-top,.pp-arw){animation:ppoIn .2s ease-out both} @keyframes ppoIn{from{opacity:0}}
+
+/* =========================================================================
+   チケットの半券(→docs/65 §65.22)。js/ticket.js の部品だけ
+   ========================================================================= */
+#club .dk-t.now{height:290px;cursor:pointer} #club .dk-t.now .dk-in{height:290px} #club .dk-t.now.torn .dk-in{height:244px}
+#club .dk-t:not(.now){cursor:pointer}
+#club .tk-st{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:46px;margin:0;padding:0 16px;border:0;border-radius:0;box-sizing:border-box;cursor:pointer;color:#fff;
+  background:radial-gradient(rgba(255,255,255,.28) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(100deg,var(--w-red3),var(--w-red) 50%,var(--w-red2))}
+#club .tk-st::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:repeating-linear-gradient(90deg,var(--dk-pa) 0 6px,transparent 6px 10px)}   /* ミシン目 */
+#club .tk-st small{flex:0 0 74px;text-align:left;font:italic 800 12px/1 var(--f-num);letter-spacing:.1em;white-space:nowrap;color:inherit;opacity:.85}
+#club .tk-st b{font-size:16px;font-weight:900;letter-spacing:.04em;white-space:nowrap} #club .tk-st i{flex:0 0 74px;text-align:right;font:900 22px/1 var(--f-num)}
+#club .tk-st:active{filter:brightness(.9)}
+#club .tk-st.wait{background:#e6e1d7;color:#77726a} #club .tk-st.wait b{font-size:14px;letter-spacing:0} #club .tk-st.wait :is(small,i){flex-basis:50px;opacity:1}
+/* 切れて落ちる半券・差し替わるチケットの写し */
+#club>.tk-fly{position:fixed;z-index:80;pointer-events:none;will-change:transform;transform-origin:0 0} #club>.tk-fly>.dk-t{margin:0;width:100%}
+#club .tk-stamp{position:absolute;z-index:200;right:26px;top:62px;padding:3px 14px;border:4px solid var(--w-red);background:rgba(255,255,255,.9);color:var(--w-red);font:italic 900 34px/38px var(--f-num);letter-spacing:.06em}
+
+/* =========================================================================
+   ハーフタイムのパネル(→docs/65 §65.24)。js/halftime.js の部品だけ。表も裏も、ピッチが透ける同じ暗いガラス
+   ========================================================================= */
+#cap.ht .ht-st.wide{top:36px;bottom:9px;align-items:stretch}
+#cap.ht .hf{width:min(95%,430px);perspective:1100px;pointer-events:auto}
+#cap.ht .hf-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(var(--rot,0deg));transition:transform .62s cubic-bezier(.35,.1,.25,1.18)}
+#cap.ht .hf-s{position:absolute;inset:0;width:auto!important;box-sizing:border-box;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:6px}
+#cap.ht .hf-f{display:flex;align-items:flex-start;padding-top:6px!important;cursor:pointer} #cap.ht .hf-f>.hs-w{flex:1;min-width:0} #cap.ht .hf.back .hf-f{pointer-events:none}
+#cap.ht .ht-st .hf-f .res-st{animation:none;opacity:1} #cap.ht .ht-st .hf-f .res-st span{gap:1px} #cap.ht .ht-st .hf-f .res-st span i{font-size:11px;line-height:12px;opacity:1}
+#cap.ht .hf-b{transform:rotateY(180deg);display:flex;flex-direction:column;padding:6px 0 0!important;pointer-events:none}
+#cap.ht .hf.back .hf-b{pointer-events:auto}
+#cap.ht .ht-st.wide .hf-s h5{flex:none;box-sizing:border-box;height:24px;margin:0 0 5px;padding:0;line-height:23px}
+@media(min-height:761px){ #cap.ht .ht-st.wide .hf-f .res-st{gap:5px} #cap.ht .ht-st.wide .hf-f .hs-ev{margin-top:7px} }
+#cap.ht .hf b{margin:0;text-shadow:none;-webkit-text-fill-color:currentColor;background:none}
+/* 返すボタン。表も裏も右上の同じ場所 */
+#cap.ht .hf-tb{position:absolute;right:0;top:0;z-index:1;display:flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 20px;border:0;border-radius:0;cursor:pointer;background:var(--w-red,#d0102f);color:#fff;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}
+#cap.ht .hf-tb b{font:italic 900 14px/1 var(--f-num);letter-spacing:.06em;color:inherit} #cap.ht .hf-tb i{font:900 15px/1 sans-serif}
+/* 3つの指示 */
+#cap.ht .hf-g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 10px 10px}
+#cap.ht .hf-c{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;margin:0;padding:14px 5px 10px;border:1px solid rgba(255,255,255,.34);border-radius:5px;cursor:pointer;color:#fff;background:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,.07))}
+#cap.ht .hf-c>b{font:900 15.5px/21px var(--f-jp,inherit);font-style:normal;letter-spacing:0;color:#fff;text-align:center;word-break:auto-phrase;text-wrap:balance}
+#cap.ht .hf-fx{display:flex;flex-direction:column;align-items:center;gap:3px} #cap.ht .hf-fx i{font:italic 900 14px/16px var(--f-num);letter-spacing:.03em;white-space:nowrap}
+#cap.ht .hf-fx em{font-style:normal;font-size:11px} #cap.ht .hf-fx .u{color:#ffd76a} #cap.ht .hf-fx .d{color:#cfd5e2}
+#cap.ht .hf-c.on{background:radial-gradient(rgba(255,255,255,.25) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(rgba(255,58,86,.94),rgba(179,13,39,.94));border-color:#ffd76a;box-shadow:0 0 0 1px #ffd76a}
+#cap.ht .hf-c.on .d{color:#ffd5db}
+#cap.ht .hf-c:active{transform:scale(.97)}
+/* 右上の「後半へ」。時計と速さのボタンの場所に出る */
+body.ht-board #hud .clk>:not(#hfGo){display:none!important}
+#hfGo{display:none;align-items:center;justify-content:center;gap:6px;width:84px;height:30px;margin:0;padding:0;border:0;border-radius:0;cursor:pointer;color:#fff;font-size:15px;font-weight:900;white-space:nowrap;
+  background:radial-gradient(rgba(255,255,255,.25) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(100deg,#b30d27,#e01638 50%,#ff3a56);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+#hfGo i{font:900 20px/1 var(--f-num)} body.ht-board #hfGo{display:flex}
+/* 終わったあと、選んだ指示を盤面の札の続きに出す */
+#board .ht-band>*{white-space:nowrap} #board .ht-band:has(em) b{display:none}
+#board .ht-band em{margin-left:-5px;padding:3px 13px 3px 14px;background:#fff;color:#d0102f;font-style:normal;font-weight:900;font-size:12px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+/* 低い画面: 見出しは盤面の札と裏の帯に任せ、パネルを上まで広げる */
+@media(max-height:760px){
+  body[class] #cap.ht>b{display:none} #cap.ht .ht-st.wide{top:5px;bottom:7px}
+  #cap.ht .hf-tb{height:24px} #cap.ht .hf-tb::after{content:"";position:absolute;inset:0 0 -12px}
+  #cap.ht .hf-f .hs-ev li:nth-child(n+3){display:none} #cap.ht .hf-f .hs-ev{margin-top:2px;padding-top:2px}
+  #cap.ht .ht-st.wide .hf-s h5{margin-bottom:1px} #cap.ht .hf-g{padding:5px 9px 8px} #cap.ht .hf-c{padding:8px 4px 6px} #cap.ht .hf-c>b{font-size:14px;line-height:18px} #cap.ht .hf-fx{gap:1px} #cap.ht .hf-fx i{font-size:13px;line-height:15px}
+}
+@media(prefers-reduced-motion:reduce){ #cap.ht .hf-in{transition:none} }
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -8246,7 +8297,7 @@ const TUNING={
   //   allK … 上がる軸がオフェンス・ディフェンスのときの力の倍率 / otherK … ほかの軸(受ける・追う・防ぐ・スタミナ・空中戦)の倍率
   //   downR … 下がる軸の効き(上がる軸に対する割合)/ basicK … 初めから使える指示の効き / graph … 後半のあいだ成長グラフに足す量(ランクが上がることがある。金色は変わらない)
   // unlock … 称号のレア訓練を何回で指示を身につけるか(任期の中だけ。→docs/26 §26.5)/ budget・stamMul・posMul・kMax … 指示の強さをそろえる物差し / stamK … 消耗の指示のスタミナの減り
-  ht:{ unlock:3, budget:1.2, stamMul:1.25, posMul:1.6, kMax:2, stamK:1.5, max:3, timer:15000, stickMs:160, keepMs:1400, allK:0.012, otherK:0.05, downR:0.6, basicK:0.5, graph:8 },
+  ht:{ unlock:3, budget:1.2, stamMul:1.25, posMul:1.6, kMax:2, stamK:1.5, max:3, timer:15000, flip:2600, keepMs:1400, allK:0.012, otherK:0.05, downR:0.6, basicK:0.5, graph:8 },
   // クラブ新聞(→docs/07 §7.13)。max … 残す記事の数 / recent … HOME に出す直近の試合の数
   paper:{ max:30, recent:5 },
   // 秘書(→docs/08 §8.7)。lv … 親密度の段の境目(他人行儀 → 打ち解けた → 信頼 → 右腕 → 相棒 → 最良のパートナー。右腕から上は 2026-12-09。→docs/53 §53.3)/ follow … 段ごとのフォローの率
@@ -8296,7 +8347,7 @@ const TUNING={
   //   manH … 手前での選手の高さ / goalH … ゴールの高さ / standH … スタジアムの段ごとの奥のスタンドの高さ
   //   wallV … 奥の壁(広告の帯の下の端)の奥行き(0 = 奥のタッチライン。負は外側)/ boardH … 広告の帯の高さ / boardNLv … 帯の枠の数(スタジアムの段ごと)/ boardLed … LED になる段 / boardRot … LED のパートナーの枠が入れ替わる間(ms。→docs/35)
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
-  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, itl:{ fade:260, hold:750, out:380, open:420 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, itl:{ fade:260, hold:750, out:380, open:420 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, tk:{ tear:560, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -13784,6 +13835,7 @@ const SEC_LV_LABEL=["他人行儀","打ち解けた","信頼","右腕","相棒",
 /** 秘書の言葉。値が [段0〜1, 段2〜3] の組なら親密度で替わる。{n} {c} は差し込み */
 const SEC_LINES={
   s0:{ hello:"白石です。今日から監督の秘書を務めます。よろしくお願いいたします。",
+    cupAsk:"{c} の受付が今日までです。どうしますか？", cupIn:"エントリーしてきました。初戦の相手は {o} です。", cupOut:"わかりました。空いた日に、{o} が練習試合を受けてくれました。", restAsk:"空いた日に練習試合を組みました。お休みにすることもできます。", restOk:"承知しました。今週はお休みです。次の相手は {o} です。", restCup:"承知しました。今週はお休みです。",
     welcome:["ようこそ、監督。まずは次の試合に向けて準備を始めましょう。","監督、今日もよろしくお願いします。準備を始めましょうか。"],
     next:["次の試合の準備を始めましょう。","監督、次の試合の準備をいたしましょう。私もお手伝いします。"],
     comm:"練習は済みました。コミュニケーションがあと {n} 回使えます。",
@@ -13802,6 +13854,7 @@ const SEC_LINES={
     lvup4:"監督の考えていること、言われる前に分かるようになってきました。……相棒、と呼んでもいいでしょうか。",
     lvup5:"監督の秘書でいられたこと、わたしの誇りです。どこまでも、ご一緒させてください。" },
   s1:{ hello:"ゾーイです！ 秘書として全力でサポートしますね、監督！",
+    cupAsk:"監督、{c} の受付、今日までですよ！ どうします？", cupIn:"エントリーしてきました！ 初戦の相手は {o} ですよ！", cupOut:"了解です！ 空いた日は {o} が練習試合を受けてくれました！", restAsk:"空いた日に練習試合を組んじゃいました！ お休みにしてもいいですよ！", restOk:"はーい、今週はお休みですね！ 次の相手は {o} です！", restCup:"はーい、今週はお休みですね！",
     welcome:["監督、はじめましょう！ まずは次の試合の準備から！","監督！ 今日もいっしょに頑張りましょう！"],
     next:["次の試合、準備していきましょう！","よーし監督、次もいっちゃいましょう！"],
     comm:"練習おわりました！ コミュニケーションはあと {n} 回できますよ！",
@@ -13820,6 +13873,7 @@ const SEC_LINES={
     lvup4:"ボスとわたし、もう最強の相棒ですよね！ 次はどこまで行っちゃいます？",
     lvup5:"ボスに出会えて、ほんとによかった！ わたし、世界一の秘書になれた気がします！" },
   s2:{ hello:"ハートマンです。データの整理と報告は任せてください。",
+    cupAsk:"{c} の受付は本日までです。ご判断を。", cupIn:"エントリー完了。初戦の相手は {o} です。", cupOut:"了解しました。空いた日程は {o} との練習試合に充てます。", restAsk:"空いた日程に練習試合を入れてあります。休養に充てることも可能です。", restOk:"了解。今週は休養に充てます。次の相手は {o} です。", restCup:"了解。今週は休養に充てます。",
     welcome:["監督。まずは次の試合の準備を。","監督、準備はできています。始めましょう。"],
     next:["次の試合の準備を。","次の相手の資料はまとめてあります。準備を始めましょう。"],
     comm:"練習は完了。コミュニケーションの残りは {n} 回です。",
@@ -13838,6 +13892,7 @@ const SEC_LINES={
     lvup4:"監督の判断は、もう説明がなくても読めます。……相棒、ということにしておきましょう。",
     lvup5:"データでは説明できない信頼、というものがあるようです。監督が、わたしの最良のパートナーです。" },
   s3:{ hello:"フィオナよ。ふふ、監督のお手伝い、のんびりやらせてもらいますね。",
+    cupAsk:"{c} の受付、今日までなの。どうしましょうか？", cupIn:"エントリーしてきたわ。初戦のお相手は {o} よ。", cupOut:"ええ、わかったわ。空いた日は {o} が練習試合を受けてくれたの。", restAsk:"空いた日に練習試合を組んでおいたわ。お休みにしてもいいのよ。", restOk:"ふふ、今週はお休みね。次のお相手は {o} よ。", restCup:"ふふ、今週はお休みね。",
     welcome:["あら監督、いらっしゃい。まずは次の試合の準備からね。","監督、今日も来てくれたのね。さ、準備しましょうか。"],
     next:["次の試合の準備、始めましょうか。","次の試合も、監督らしくいきましょうね。"],
     comm:"練習はおしまい。コミュニケーションはあと {n} 回できるわよ。",
@@ -20375,21 +20430,31 @@ function cuRun(el){
     n.textContent=p.toFixed(d); requestAnimationFrame(f);
   });
 }
-/** 共通ヘッダーの地(→docs/65 §65.12)。黒い車体・寝かせた赤い斜線・風の筋。左の形は px で決め、右は幅いっぱいに伸ばす */
-const HEAD_BG='<svg class="hd-bg" aria-hidden="true"><defs>'+
-  '<pattern id="hdDk" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#fff" opacity=".13"/></pattern>'+
-  '<pattern id="hdDw" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#000" opacity=".08"/></pattern>'+
-  '<linearGradient id="hdK" x2="0" y2="1"><stop stop-color="#32353f"/><stop offset=".6" stop-color="#14161b"/><stop offset="1" stop-color="#0b0c10"/></linearGradient>'+
-  '<linearGradient id="hdR" gradientUnits="userSpaceOnUse" x1="0" x2="390" y1="0" y2="0"><stop stop-color="#8c0920"/><stop offset=".42" stop-color="#d0102f"/><stop offset=".6" stop-color="#ff3552"/><stop offset="1" stop-color="#e01b3c"/></linearGradient>'+
-  '<linearGradient id="hdL" gradientUnits="userSpaceOnUse" x1="60" x2="165" y1="0" y2="0"><stop stop-color="#d0102f" stop-opacity="0"/><stop offset="1" stop-color="#ff3552"/></linearGradient>'+
-  '<linearGradient id="hdW" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>'+
-  '<linearGradient id="hdG" x1="1" x2="0"><stop stop-color="#15161b" stop-opacity="0"/><stop offset="1" stop-color="#15161b" stop-opacity=".17"/></linearGradient></defs>'+
-  '<rect width="100%" height="50" fill="#fff"/><rect width="100%" height="50" fill="url(#hdDw)"/><g class="hd-sh">'+
-  '<path d="M270 0H300L256 50H226z" fill="url(#hdG)"/>'+
-  '<path id="hdB" d="M-60 0H208L176 52Q167 66 150 66H-60z" fill="url(#hdK)"/><path d="M-60 0H208L176 52Q167 66 150 66H-60z" fill="url(#hdDk)"/>'+
-  '<path d="M180 0H190L148 66H138z" fill="url(#hdW)"/>'+
-  '<path d="M-60 58H141Q154 58 162 46L166 39.5H170L165.5 47Q157 61.5 142 61.5H-60z" fill="url(#hdL)"/>'+
-  '<path d="M208 0H233L205.5 44Q202 49.5 209 49.5H3000V53H212Q201 53 195 60Q183 74 163 74H-60V66H150Q167 66 176 52z" fill="url(#hdR)"/></g></svg>', HEAD_BALL='<i class="hd-ball k"></i><i class="hd-ball w"></i>';   // ロゴのボール(黒い面と白い面に1つずつ)
+/** 共通ヘッダーの地(→docs/65 §65.12・§65.21)。黒い車体の縁を光る管が走り、右へ枝分かれする。左の形は px で決め、右は幅いっぱいに伸ばし、右端で1段上がる。
+ *  管は、線を 1px ずつ下へずらした面を重ねて描く(盤面の上の光の帯 tools/gen_ledbar.py と同じ色) */
+const HEAD_BG=(()=>{
+  const C=["#050608","#ffb3bd","#ff3f5a","#e0213f","#a50e25","#22030a","#8d6670","#43343b","#333138","#24262e","#050608"], n=C.length;
+  const arc=(c,r)=>c.flatMap((v,i)=>{ if(!i||i===c.length-1)return [v];   // 角をガラス管のように丸める(r … 角の手前から曲がり始める長さ)
+    const to=w=>{ const d=Math.hypot(w[0]-v[0],w[1]-v[1]); return [v[0]+(w[0]-v[0])*r/d,v[1]+(w[1]-v[1])*r/d]; }, a=to(c[i-1]), b=to(c[i+1]);
+    return [0,1,2,3,4,5,6].map(k=>{ const t=k/6, u=1-t; return [0,1].map(q=>u*u*a[q]+2*u*t*v[q]+t*t*b[q]); }); });
+  const K=arc([[-60,62],[167,62],[258.5,-69]],15), R=[[172,44],[300,44]], E=arc([[-200,44],[-29,44],[-22,38],[1,38]],4.5);   // 黒い面の縁(画面の上へ抜ける)/ 白い面の下 / 右端(右から測る。幅 480 まで R と重なる)
+  // d だけ太らせた線。黒い面の縁は線に直角に(斜めでも管が細くならない)、ほかは真下へ
+  const off=(c,d)=>c===K?c.map((p,i)=>{ const a=c[Math.max(0,i-1)], b=c[Math.min(c.length-1,i+1)], l=Math.hypot(b[0]-a[0],b[1]-a[1]); return [p[0]-(b[1]-a[1])/l*d,p[1]+(b[0]-a[0])/l*d]; }):c.map(([x,y])=>[x,y+d]);
+  const pt=c=>c.map(p=>p.map(v=>+v.toFixed(2)).join(" ")).join("L"), P=(c,t,b,f)=>'<path d="M'+pt(off(c,t))+"L"+pt(off(c,b).reverse())+'z" '+f+'/>';
+  const bar=c=>C.map((k,i)=>P(c,i-1,n-1,'fill="'+k+'"')).join(""), glow=Array.from({ length:10 },(_,i)=>P(K,-2-i,-1-i,'fill="#ff3d5a" opacity="'+(0.42*Math.pow(1-i/10,1.6)).toFixed(3)+'"')).join("");
+  const body='d="M-60 0L'+pt(K.slice(0,-1))+'L210.3 0z"';
+  return '<svg class="hd-bg" aria-hidden="true"><defs>'+
+    '<pattern id="hdDk" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#fff" opacity=".13"/></pattern>'+
+    '<pattern id="hdDw" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#000" opacity=".08"/></pattern>'+
+    '<linearGradient id="hdK" x2="0" y2="1"><stop stop-color="#32353f"/><stop offset=".6" stop-color="#14161b"/><stop offset="1" stop-color="#0b0c10"/></linearGradient>'+
+    '<linearGradient id="hdW" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>'+
+    '<linearGradient id="hdG" x1="1" x2="0"><stop stop-color="#15161b" stop-opacity="0"/><stop offset="1" stop-color="#15161b" stop-opacity=".17"/></linearGradient>'+
+    '<linearGradient id="hdS" gradientUnits="userSpaceOnUse" x1="8" x2="90" y1="0" y2="0"><stop stop-color="#140005" stop-opacity=".6"/><stop offset="1" stop-color="#140005" stop-opacity="0"/></linearGradient>'+
+    '<linearGradient id="hdE" gradientUnits="userSpaceOnUse" x1="0" x2="-48" y1="0" y2="0"><stop stop-color="#140005" stop-opacity=".5"/><stop offset="1" stop-color="#140005" stop-opacity="0"/></linearGradient></defs>'+
+    '<rect width="100%" height="45" fill="#fff"/><rect width="100%" height="45" fill="url(#hdDw)"/>'+
+    '<g class="hd-sh"><path d="M262 0H292L261 44H231z" fill="url(#hdG)"/>'+bar(R)+'</g><svg x="100%" overflow="visible">'+bar(E)+P(E,0,n-1,'fill="url(#hdE)"')+'</svg>'+
+    '<g class="hd-sh"><path '+body+' fill="url(#hdK)"/><path '+body+' fill="url(#hdDk)"/><path d="M178 0H188L144.7 62H134.7z" fill="url(#hdW)"/>'+glow+bar(K)+P(K,0,n-1,'fill="url(#hdS)"')+'</g></svg>';
+})(), HEAD_BALL='<i class="hd-ball k"></i><i class="hd-ball w"></i>';   // ロゴのボール(黒い面と白い面に1つずつ)
 function homeHeadHtml(){
   if(CL.S.ts&&CL.S.ts.pow0==null){ CL.S.ts.pow0=teamPower(CL.S); CL.S.ts.ax0=teamAxisPower(CL.S); }   // 任期の始め(または初めて見たとき)のチーム力と6軸(→docs/14 §14.111)
   const S=CL.S, C=TUNING.club, last=S.career.length?titleOf(S.career[S.career.length-1].title).name:null, nl=[...myTeam(S).name].length;   // 長いクラブ名は字を小さく(左の板の幅が決まっているため)
@@ -20811,9 +20876,8 @@ function goldenLineHtml(S){ const t=(S.g.tags||[]).find(x=>x.id==="golden"); ret
 /** HOME のチームのタグ(→docs/23 §23.6)。押すと説明がインフォバーで出る */
 function teamTagsHtml(){
   const v=teamTagsView(CL.S).filter(t=>!t.title&&!t.combo); if(!v.length||CL.S.termOver)return "";   // チームの状態だけ。称号・コンビは SQUAD(→docs/23 §23.15)
-  // 次の試合のチケットの、自分の側の上に1列で貼る(→docs/65 §65.10)。選手の顔にかからない幅まで。入らない分は「ほか」。残りの試合数は押すと出る
-  const nm=t=>t.name.replace("施設充実","充実"), w=x=>x.length*11+25, MAX=innerWidth<380?148:168, all=v.reduce((a,t)=>a+w(nm(t)),0)<=MAX;
-  let n=all?v.length:1; if(!all)while(n<v.length-1&&v.slice(0,n+1).reduce((a,t)=>a+w(nm(t)),w("ほか9"))<=MAX)n++;
+  // 次の試合のチケットの、下の段の左の白い所へ、左上の穴から斜めにぶら下げる(→docs/65 §65.10)。3つまで、それより多い分は「ほか」。残りの試合数は押すと出る
+  const nm=t=>t.name.replace("施設充実","充実"), n=Math.min(3,v.length);
   const rest=v.slice(n), chip=t=>tagChip({ name:nm(t), cls:(t.pol<0?'dn':'up'), desc:t.desc, left:t.left });
   return '<div class="dk-tags">'+v.slice(0,n).map(chip).join("")+(rest.length?tagChip({ name:'ほか'+rest.length, cls:rest.some(t=>t.pol<0)?'dn':'up', desc:rest.map(t=>t.name+(t.left?'('+t.left+')':'')+' … '+t.desc).join(" ／ ") }):'')+'</div>';
 }
@@ -21340,7 +21404,7 @@ function homeHtml(){
   if(S.termOver)return homeHeadHtml()+termEndHtml();
   if(typeof storyInvite==="function")storyInvite(S); if(typeof mentorInvite==="function")mentorInvite(S);
   const top=(typeof tutTileHtml==="function"?tutTileHtml():'');
-  const ph=dkPhoneHtml(oneAtATime([storyInvHtml(),lmInviteHtml(),mentorInvHtml(),scoopRepHtml(),tagEventHtml(),traitPropHtml(),stadOfferHtml()])+scoopNudgeHtml()+playerVoiceHtml()+(secNeeded(S)?secHtml():''));
+  const ph=dkPhoneHtml(tkAsk()?(CL.alert?secHtml():'')+tkAskHtml():tkDoneNow(S)+oneAtATime([storyInvHtml(),lmInviteHtml(),mentorInvHtml(),scoopRepHtml(),tagEventHtml(),traitPropHtml(),stadOfferHtml()])+scoopNudgeHtml()+playerVoiceHtml()+(secNeeded(S)?secHtml():'')+tkRestHtml(S));   // 大会に出るかの問いは、ほかの知らせより先に
   const bot=storyTileHtml()+mentorTileHtml()+(S.biz&&S.biz.offers?(CL.spOpen?spPickHtml(false):spRenewBarHtml()):'');
   return homeHeadHtml()+nextTileHtml(!ph&&!bot)+top+bot+ph;   // 端末はいつも一番下
 }
@@ -21559,7 +21623,7 @@ function clubHtml(){
 
 /** 試合を始める。配置は前の試合の最後のまま */
 function startFixture(noScene){
-  CL.secDone=CL.tagDone=CL.stadDone=null;      // 答えた会話は、次の試合に入ったら下げる(→docs/14 §14.165・§14.197)
+  CL.secDone=CL.tagDone=CL.stadDone=CL.tkDone=null;      // 答えた会話は、次の試合に入ったら下げる(→docs/14 §14.165・§14.197)
   skipComm(CL.S);                              // 残りのコミュニケーションは使わない
   CL.flow=null; CL.tab="home";
   const fx=CL.fx, m=fixtureMatch(CL.S,fx), comp=COMPS[fx.comp];
@@ -21606,7 +21670,7 @@ function finishFixture(M){
   amStart(M,L,RT0,card,L.lines.some(x=>/^🏆 /.test(x))?()=>sceneTrophy(M,L,card):null);
 }
 function onClubClick(e){
-  if(ITL.on)return;   // 幕間のあいだは操作を受けない(→docs/65 §65.16)
+  if(ITL.on||TK.on)return;   // 幕間のあいだは操作を受けない(→docs/65 §65.16)
   const b=e.target.closest("[data-act]");
   if(!b||b.disabled)return;
   const act=b.dataset.act, S=CL.S, save=()=>persist(S);
@@ -21614,8 +21678,8 @@ function onClubClick(e){
   if(act!=="strat")CL.armPlay=false;
   if(onSettingsClick(act,b))return;
   if(act==="amnext"){ amNext(); return; }   // 試合のあとのディスプレイ(→docs/66)
-  if(act==="nxgo"){ const v=b.dataset.v, run=()=>{ const t=document.createElement("button"); t.dataset.act=v; onClubClick({ target:t }); };   // 次の試合のパネルまで回してから(→docs/45 §45.16)
-    if(CL.nxSpin)CL.nxSpin(run); else run(); return; }
+  if(act==="tkans"){ tkAnswer(b.dataset.v); return; }   // 秘書への返事(→docs/65 §65.22)
+  if(act==="tkgo"){ tkGo(()=>{ const t=document.createElement("button"); t.dataset.act="go"; TK.on=false; onClubClick({ target:t }); }); return; }   // 半券を切って準備へ
   if(act==="comm")CL.chat=null;
   if(act==="sub"){ CL.sub[b.dataset.k]=b.dataset.v; if(b.dataset.v!=="set")CL.set=false; showClub(b.dataset.k==="club"); return; }   // 中のタブ(→docs/60 U2)
   if(act==="tab"){ CL.cab=null; CL.sub.club="club"; CL.tab=b.dataset.v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); return; }
@@ -21633,11 +21697,11 @@ function onClubClick(e){
       document.querySelectorAll(".pp-pager [data-p]").forEach(x=>x.setAttribute("aria-current",+x.dataset.p===CL.paperPg)); } return; }   // 新聞の面をめくる(→docs/34)
   if(act==="ppnext"){ ppTurn(1); return; }
   if(act==="paper"){ CL.paperDir=+b.dataset.i>CL.paperI?"r":"l"; CL.paperI=+b.dataset.i; CL.ppPg=0; if(CL.paperI===S.paper.length-1){ S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); } showClub(); return; }
-  if(act==="news"){ CL.paperI=S.paper.length-1; CL.ppPg=0; S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); showClub(); return; }   // 最新号の1面から開く
+  if(act==="news"){ CL.paperI=S.paper.length-1; CL.ppPg=0; S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); ppoOpen(()=>showClub()); return; }   // 最新号の1面から開く。机から取り出して広げる(→docs/65 §65.19)
   if(act==="brief"){ briefShow(); return; }
   if(act==="cupneed"){ const id=b.dataset.v; infoBar([compNm(id)+" ・ 出場条件: "+(ENTRY_NEED[id]||"条件なし(日程どおりに出場)")]); return; }   // 大会の札を押すと出場条件(→docs/45 §45.17)
   if(act==="brieftg"){ S.briefOff=!S.briefOff; cabSayAgain(); save(); showClub(true); return; }   // 秘書のアドバイスを出さない(→docs/46)
-  if(act==="paperclose"){ CL.paperI=null; CL.ppPg=0; showClub(); return; }
+  if(act==="paperclose"){ CL.paperI=null; CL.ppPg=0; ppoClose(()=>showClub()); return; }
   if(act==="scoop"){ const [t,n]=b.dataset.v.split(":").map(Number), a=(S.paper||[]).find(x=>x.term===t&&x.no===n);   // 秘書に調べてもらう(→docs/38)
     if(a&&scoopAsk(S,a.scoop)){ save(); infoBar(["🔎 "+secOf(S).name+" が調べてくれる(次の試合のあとに報告)"]); } showClub(true); return; }
   if(act==="scoopans"){ const out=scoopAnswer(S,+b.dataset.i); CL.msg=out; save(); showClub(true); return; }
@@ -21714,10 +21778,8 @@ function onClubClick(e){
   if(act==="secev"){ const ei=S.sec.ev, ev=SEC_EVENTS[ei], i=+b.dataset.i;
     if(ev&&ev.ch[i])CL.secDone={ q:"「"+secEvQ(S,ev)+"」", a:ev.ch[i][0], rx:secEvRx(S,ei,i), who:secOf(S).name };
     const r=answerSecEvent(S,i); if(r){ CL.msg=[r.line].concat(r.up?[r.up]:[]); save(); } showClub(true); return; }
-  if(act==="cupenter"){ enterCup(S,CL.fx.comp); save(); showClub(true); infoBar(["🏆 "+COMPS[CL.fx.comp].name+" にエントリーした。組み合わせが決まった"]); return; }
   if(act==="tagtip"){ infoBar(["🏷 "+b.dataset.n+" ― "+b.dataset.d+(b.dataset.l?"(あと "+b.dataset.l+")":"")]); return; }
   if(act==="taginfo"){ const t=teamTagsView(S).find(x=>x.id===b.dataset.v); if(t)infoBar(["🏷 "+t.name+" ― "+t.desc+(t.left?"(あと "+t.left+")":"")]); return; }
-  if(act==="skipslot"){ const r=skipSlot(S,CL.W); if(r){ save(); showClub(true); infoBar(r); } return; }
   if(act==="go"){ CL.flow="prep"; CL.comm=null; CL.pick=[]; CL.chat=null;
     // コーチングを使い切ったか、一度視察まで進んでいれば、視察から再開する(→docs/61 §61.6)
     CL.scout=S.g.step!=="train"&&(S.g.scouted||!commLeft(S)); CL.strat=false; itlPrep(()=>showClub()); return; }
@@ -21749,7 +21811,6 @@ function onClubClick(e){
   if(act==="mugo"){ sndUi("ok"); itlMatch(()=>{ CL.mu=false; CL.strat=false; CL.scout=false; startFixture(true); }); return; }
   if(act==="muback"){ CL.mu=false; sndUi("tap"); showClub(true); return; }
   if(act==="play"){ CL.mu=false; CL.strat=false; CL.scout=false; CL.mabOpen=false; CL.htOpen=false; startFixture(); }
-  else if(act==="decline"){ const nm=COMPS[CL.fx.comp].name; declineCup(S,CL.fx.comp); save(); showClub(true); infoBar([nm+" は棄権した。この大会の枠はフレンドリーマッチになる"]); }
   else if(act==="term"){ startNextTerm(S,CL.W); CL.msg=[]; save(); showClub(); }
   else if(act==="train"){ const i=+b.dataset.i; CL.trSel=CL.trSel===i?null:i; showClub(true); }   // 選ぶだけ。決定は下のボタン(→docs/14)
   else if(act==="trgo"&&CL.trSel!=null){
@@ -22050,6 +22111,217 @@ function itlMatch(go){
 }
 
 /* =========================================================================
+   新聞を机から取り出して広げる・たたんで机へ戻す(→docs/65 §65.19)。
+   机の新聞を画面の左上へ引き抜く → 広げた1枚の紙面が、横からすっと差し込まれる。戻すときは逆。
+   見た目だけ。中身は先に描いてあるので、途中で押せば残りを飛ばせる
+   ========================================================================= */
+const PPO={ el:null, end:null };
+/** 机の新聞の場所。cut … 下のチケットに隠れている割合(%) */
+function ppoDesk(){
+  const n=document.querySelector("#club .dk-news"); if(!n)return null;
+  const r=n.getBoundingClientRect(), t=document.querySelector("#club .dk-t.now"), b=t?t.getBoundingClientRect().top:r.bottom;
+  return r.width>0&&b-r.top>20?{ n, w:n.offsetWidth, h:n.offsetHeight, x:r.left+r.width/2, y:r.top+r.height/2, cut:Math.max(0,(r.bottom-b)/r.height*100) }:null;
+}
+/** sheet … いま見ている面 / D … 机の場所 / open … 広げるか、たたむか / fin … 片づけ */
+function ppoPlay(sheet,D,open,fin){
+  const R=sheet.getBoundingClientRect(), w=R.width, h=R.height, ms=TUNING.view.ppo[open?"open":"close"];
+  const el=document.createElement("div"), pg=sheet.querySelector("article").outerHTML;
+  el.className="paper-wrap ppo"; el.dataset.act="none";
+  el.innerHTML='<i class="ppo-v"></i><div class="ppo-c" style="left:'+R.left+'px;top:'+R.top+'px;width:'+w+'px;height:'+h+'px;transform-origin:50% '+(innerHeight*0.45-R.top)+'px"><div class="pp-sheet">'+pg+'</div></div>'+
+    '<div class="ppo-d'+(D.n.closest(".roomy")?' roomy':'')+'" style="left:'+(D.x-D.w/2)+'px;top:'+(D.y-D.h/2)+'px;width:'+D.w+'px;height:'+D.h+'px">'+D.n.outerHTML+'</div>';
+  const q=s=>el.querySelector(s), T=(x,y,k,r)=>"translate3d("+x+"px,"+y+"px,0) scale("+k+") rotate("+r+"deg)";
+  // 1つの動きを、広げる向きで書く。たたむときは同じ道を逆に走らせる(行き過ぎの揺れ sw だけ省く)
+  const run=(e,k)=>e.animate(k.filter(f=>open||!f.sw).map(f=>{ const g=Object.assign({},f); delete g.sw; return g; }),{ duration:ms, fill:"both", direction:open?"normal":"reverse" });
+  const an=[
+    // 机の新聞: いったん手前に引っかかってから、左上へ一気に抜ける
+    run(q(".ppo-d"),[{ offset:0, transform:T(0,0,1,0), easing:"ease-out" },{ offset:0.1, transform:T(7,5,1.02,2), easing:"cubic-bezier(.5,0,.9,.6)" },{ offset:0.36, transform:T(-(D.x+D.w),-(D.y+D.h*0.5),1.35,-24) },{ offset:1, transform:T(-(D.x+D.w),-(D.y+D.h*0.5),1.35,-24) }]),
+    run(q(".ppo-d"),[{ offset:0, clipPath:"inset(-20% -20% "+D.cut+"% -20%)" },{ offset:0.1, clipPath:"inset(-20% -20% "+D.cut*0.9+"% -20%)" },{ offset:0.2, clipPath:"inset(-20% -20% -20% -20%)" },{ offset:1, clipPath:"inset(-20% -20% -20% -20%)" }]),
+    // 紙面: 左の外から、広げたまま差し込む
+    run(q(".ppo-c"),[{ offset:0, transform:T(-w*1.15,-h*0.04,1.04,-11) },{ offset:0.34, transform:T(-w*1.15,-h*0.04,1.04,-11), easing:"cubic-bezier(.15,.65,.3,1)" },{ offset:0.74, transform:T(10,3,1.01,1.6), sw:1, easing:"ease-in-out" },{ offset:0.89, transform:T(-2,0,1,-0.4), sw:1, easing:"ease-out" },{ offset:1, transform:T(0,0,1,0) }]),
+    run(q(".ppo-c"),[{ offset:0, opacity:0 },{ offset:0.34, opacity:0 },{ offset:0.52, opacity:1 },{ offset:1, opacity:1 }]),
+    run(q(".ppo-v"),[{ offset:0, opacity:0 },{ offset:0.2, opacity:0.15 },{ offset:0.62, opacity:1 },{ offset:1, opacity:1 }]) ];
+  D.n.style.visibility="hidden";
+  document.getElementById("club").appendChild(el);
+  sndPaper(open?ms*0.42/1000:0.04,open?0:ms*0.86/1000);
+  let done=false;
+  const end=()=>{ if(done)return; done=true; clearTimeout(tm); an.forEach(a=>a.cancel()); el.remove(); D.n.style.visibility=""; if(PPO.el===el){ PPO.el=null; PPO.end=null; } if(fin)fin(); }, tm=setTimeout(end,ms);
+  PPO.el=el; PPO.end=end;
+  for(const t of ["pointerdown","touchstart"])el.addEventListener(t,e=>e.stopPropagation(),{ passive:true });
+  el.addEventListener("click",e=>{ e.stopPropagation(); end(); });
+}
+/** 机から取り出して広げる。go … 新聞の画面を描く */
+function ppoOpen(go){
+  if(PPO.end)PPO.end();
+  const el=document.getElementById("club"), D=itlOff()?null:ppoDesk(); if(!D){ go(); return; }
+  const sc=[...el.querySelectorAll(".cl-main,.nx-row")].map(e=>[e,e.scrollTop,e.scrollLeft]), bg=document.createElement("div");
+  bg.className="ppo-bg"; bg.append(...el.childNodes);   // 広げ終わるまで、後ろに机を残す
+  go();
+  const pw=el.querySelector(".paper-wrap"), sh=pw&&pw.querySelector(".pp-sheet.cur"); if(!sh)return;
+  el.prepend(bg); sc.forEach(([e,t,l])=>{ e.style.scrollBehavior="auto"; e.scrollTop=t; e.scrollLeft=l; });
+  pw.style.opacity=0;   // visibility で隠すと、写した紙面のエンブレムまで黒くなる(SVG の id が同じため)
+  ppoPlay(sh,D,true,()=>{ pw.style.opacity=""; pw.classList.add("ppo-in"); [...bg.children].forEach(e=>e.animate([{ opacity:1 },{ opacity:0 }],{ duration:220, fill:"forwards" })); setTimeout(()=>bg.remove(),220); });
+}
+/** たたんで机の元の場所へ戻す。go … HOME を描く */
+function ppoClose(go){
+  if(PPO.end)PPO.end();
+  const sh=itlOff()?null:document.querySelector("#club .paper-wrap .pp-sheet.cur"), keep=sh&&sh.cloneNode(true), R=sh&&sh.getBoundingClientRect();
+  go(); const D=keep&&ppoDesk(); if(!D)return;
+  ppoPlay({ getBoundingClientRect:()=>R, querySelector:s=>keep.querySelector(s) },D,false);
+}
+
+/* =========================================================================
+   チケットの半券(→docs/65 §65.22)。
+   次の試合のチケットの下の半券を切ると、準備へ向かう。大会に出るか・空いた枠を休むかは、秘書の端末で答える。
+   答えると、机のチケットが差し替わる。クラス名は tk- で始める
+   ========================================================================= */
+const TK={ on:false };
+/** 大会の1戦目の前で、まだ返事をしていない */
+const tkAsk=()=>{ const fx=CL.fx; return !!(fx&&fx.ask&&CL.S.g.step==="train"); };
+/** 空いた枠のフレンドリー: 休みにできる(→docs/22) */
+const tkRest=()=>{ const fx=CL.fx; return !!(fx&&fx.kind==="friendly"&&fx.missed&&CL.S.g.step==="train"); };
+const tkKey=S=>S.seed+":"+S.term+":"+S.cyc+":"+S.slot;
+const tkSay=k=>"「"+secSay(CL.S,k,tkVars(CL.fx))+"」";
+function tkVars(fx){ return { c:compNm(fx.comp), o:fx.opp&&TEAMS[fx.opp]?teamNameOf(TEAMS[fx.opp]):"" }; }
+/** 半券。返事を待っているあいだは灰で、切れない */
+function tkStubHtml(){
+  const ask=tkAsk();
+  return '<button class="tk-st'+(ask?' wait':'')+'"><small>'+(ask?'ENTRY':'MATCH DAY')+'</small><b>'+(ask?'秘書が返事を待っています':CL.S.g.step==="train"?'準備をはじめる':'準備のつづき')+'</b><i>'+(ask?'':'›')+'</i></button>';
+}
+
+/* ---- 秘書の問いと返事 ---- */
+const tkCh=L=>'<div class="sec-ch">'+L.map(([a,t])=>'<button class="btn ch" data-act="tkans" data-v="'+a+'">'+t+'</button>').join("")+'</div>';
+const TK_A={ enter:"出よう", out:"今回は見送ろう", rest:"今週は休みにしよう" };
+/** 返事をするまで、端末にはこの問いだけを出す */
+function tkAskHtml(){
+  const S=CL.S;
+  return '<section class="sec sec-ev tk-ask">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">ENTRY</em></b><p>'+tkSay("cupAsk")+'</p>'+tkCh([["enter",TK_A.enter],["out",TK_A.out]])+'</div></section>';
+}
+/** 返事のあとの会話。端末のいちばん上に、次の試合に入るまで残す */
+const tkHasDone=S=>!!(CL.tkDone&&CL.tkDone.key===tkKey(S));
+const tkRestCh=()=>tkCh([["rest",TK_A.rest]]);
+function tkDoneNow(S){ return tkHasDone(S)?talkDoneHtml(CL.tkDone,secAv(S),secOf(S).name,"MATCH").replace(/<\/div><\/section>$/,()=>(tkRest()?tkRestCh():"")+"</div></section>"):""; }
+/** 空いた枠は休みにもできる、のひとこと。端末のいちばん下 */
+function tkRestHtml(S){
+  return !tkRest()||tkHasDone(S)?"":'<section class="sec sec-ev">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">MATCH</em></b><p>'+tkSay("restAsk")+'</p>'+tkRestCh()+'</div></section>';
+}
+
+/* ---- 動き ---- */
+const tkNow=()=>document.querySelector("#club .dk-t.now");
+/** いまのチケットを写して、画面の上に重ねる */
+function tkClone(t,h){
+  const r=t.getBoundingClientRect(), el=document.createElement("div");
+  el.className="tk-fly"; el.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+(h||r.height)+"px;--pw:"+r.width+"px";
+  el.innerHTML=t.outerHTML; const c=el.firstChild; c.style.transform="none"; c.style.opacity="";
+  document.getElementById("club").appendChild(el); return el;
+}
+const tkAnim=(el,k,ms,o)=>el.animate(k,Object.assign({ duration:ms, fill:"both" },o||{})).finished.catch(()=>{});
+/** 途中で何が起きても操作不能にならないように、最後は必ず片づける */
+async function tkRun(f){
+  if(TK.on)return; TK.on=true;
+  try{ await f(); }finally{ TK.on=false; document.querySelectorAll("#club .tk-fly").forEach(e=>e.remove()); const t=tkNow(); if(t)t.style.opacity=""; }
+}
+/** 次の試合のチケットが真ん中に無ければ、そこまで回すだけ */
+function tkFront(){
+  const row=document.querySelector("#club .nx-row"), t=tkNow(); if(!row||!t)return true;
+  if(Math.abs(t.offsetLeft+t.offsetWidth/2-row.clientWidth/2-row.scrollLeft)<8)return true;
+  if(CL.nxSpin)CL.nxSpin(()=>{}); return false;
+}
+/** チケットを押した: 半券を切って go */
+function tkGo(go){
+  if(TK.on||!tkFront())return;
+  if(tkAsk()){ tkNudge(); return; }
+  const t=tkNow(), st=t&&t.querySelector(".tk-st"); if(itlOff()||!st){ go(); return; }
+  const ms=TUNING.view.tk.tear, r=st.getBoundingClientRect(), el=document.createElement("div");
+  el.className="tk-fly"; el.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";
+  el.innerHTML='<div class="dk-t">'+st.outerHTML+'</div>'; document.getElementById("club").appendChild(el);
+  t.classList.add("torn"); sndTear();
+  tkRun(async()=>{
+    // 右の端から裂けて、左で離れてから落ちる
+    await tkAnim(el,[{ offset:0, transform:"none", easing:"cubic-bezier(.4,0,.6,1)" },{ offset:0.42, transform:"translate(0,3px) rotate(5deg)", opacity:1, easing:"cubic-bezier(.5,0,.9,.5)" },{ offset:1, transform:"translate(-14px,"+Math.round(innerHeight*0.3)+"px) rotate(15deg)", opacity:0 }],ms);
+    go();
+  });
+}
+/** まだ返事をしていない: 端末の問いへ目を向ける */
+function tkNudge(){
+  const a=document.querySelector("#club .tk-ask"), st=document.querySelector("#club .tk-st"); sndUi("tap"); if(!a)return;
+  a.scrollIntoView({ block:"nearest", behavior:itlOff()?"auto":"smooth" }); if(itlOff())return;
+  st.animate([0,-4,4,-2,0].map(x=>({ transform:"translateX("+x+"px)" })),{ duration:260 });
+  a.querySelectorAll(".btn").forEach((b,i)=>b.animate([{ transform:"none" },{ transform:"translateX(6px)" },{ transform:"none" }],{ duration:320, delay:180+i*90, easing:"ease-out" }));
+}
+/** 返事をした。enter … 大会に出る / out … 見送る / rest … 空いた枠を休む */
+function tkAnswer(v){
+  const S=CL.S; if(TK.on||!(v==="rest"?tkRest():tkAsk()))return;
+  const q=tkSay(v==="rest"?"restAsk":"cupAsk"), act=()=>{
+    let msg=null;
+    if(v==="enter")enterCup(S,CL.fx.comp); else if(v==="out")declineCup(S,CL.fx.comp); else if(!(msg=skipSlot(S,CL.W)))return;
+    const fx=S.termOver?null:nextFixture(S,CL.W);
+    CL.tkDone=fx&&{ key:tkKey(S), q, a:TK_A[v], rx:secSay(S,v==="enter"?"cupIn":v==="out"?"cupOut":fx.ask||fx.missed?"restCup":"restOk",tkVars(fx)), who:secOf(S).name };
+    persist(S); showClub(true); if(msg&&msg.length>1)infoBar(msg.slice(1));   // 周の変わり目の知らせ(昇格など)だけ帯に出す
+  };
+  const run=()=>{ if(itlOff()||!tkNow()){ act(); return; } tkRun(()=>tkSwap(v,act)); };
+  if(CL.nxSpin)CL.nxSpin(run); else run();
+}
+/** 机のチケットを差し替える: 古い1枚を引き抜いて、新しい1枚を差し込む */
+async function tkSwap(v,act){
+  const T=TUNING.view.tk, old=tkClone(tkNow()); tkNow().style.opacity=0;
+  if(v==="enter"){   // 受付の印を押してから渡す
+    const s=document.createElement("b"); s.className="tk-stamp"; s.textContent="ENTRY"; old.appendChild(s); sndStamp();
+    await tkAnim(s,[{ transform:"rotate(-11deg) scale(1.9)", opacity:0, easing:"cubic-bezier(.6,0,.9,.4)" },{ offset:0.4, transform:"rotate(-11deg) scale(.96)", opacity:1 },{ offset:0.55, transform:"rotate(-11deg) scale(1)", opacity:1 },{ transform:"rotate(-11deg) scale(1)", opacity:1 }],T.stamp);
+  }
+  act(); const t=tkNow(); if(!t)return;
+  document.getElementById("club").appendChild(old); t.style.opacity=0; sndPaper(T.swap*0.45/1000,0);
+  const nw=tkClone(t), W=innerWidth; nw.after(old);
+  await Promise.all([
+    tkAnim(old,[{ offset:0, transform:"none", easing:"ease-out" },{ offset:0.12, transform:"translate(6px,4px) rotate(1deg)", easing:"cubic-bezier(.5,0,.9,.6)" },{ offset:0.55, transform:"translate("+-W*1.2+"px,-190px) rotate(-18deg)" },{ offset:1, transform:"translate("+-W*1.2+"px,-190px) rotate(-18deg)" }],T.swap),
+    tkAnim(nw,[{ offset:0, transform:"translate("+W*1.15+"px,-30px) rotate(9deg)" },{ offset:0.32, transform:"translate("+W*1.15+"px,-30px) rotate(9deg)", easing:"cubic-bezier(.15,.65,.3,1)" },{ offset:0.82, transform:"translate(-5px,1px) rotate(-.8deg)", easing:"ease-out" },{ offset:1, transform:"none" }],T.swap) ]);
+}
+
+/* =========================================================================
+   ハーフタイムのパネル(→docs/65 §65.24)。表 = 前半のスタッツ / 裏 = TACTICS(指示の3つのボタン)。
+   少しすると1度だけ自分でくるっと回って裏を見せる。そのあとは、ハーフタイムの間いつでも表と裏を返せる。
+   選ぶと効き目が盤面に光る(htDraw)。終わりは右上の「後半へ」か時間切れ。クラス名は hf- で始める
+   ========================================================================= */
+const HF={ rot:0 };
+/** 前半の得点とカード。同じ選手の得点は1行にまとめ、3つまで(多いときは警告から省く) */
+function hfEvents(L){
+  const R=[]; for(const x of L){ const q=!x.c&&R.find(r=>!r.c&&r.n===x.n); if(q)q.m+="' "+x.m; else R.push(Object.assign({},x)); }
+  const g=R.length>3?R.filter(x=>!x.y):R; return g.slice(0,3);
+}
+const hfAx=t=>t.length>=5?"ALL":htAbbr(t);
+const hfFx=h=>'<span class="hf-fx">'+(h.up?'<i class="u">'+(h.pos?h.pos.join("/")+" ":"")+hfAx(h.up)+' <em>▲</em></i>':'')+(h.down?'<i class="d">'+hfAx(h.down)+' <em>▼</em></i>':'')+(h.stam?'<i class="d">EXHAUST <em>▲</em></i>':'')+'</span>';
+/** 表と裏。front … スタッツの中身 / set … 選べる指示 */
+function hfHtml(front,set){
+  return '<div class="ht-st wide"><div class="hf" id="hf"><div class="hf-in">'+
+    '<div class="ht-stbox hf-s hf-f" data-hf="flip">'+front+'<button class="hf-tb" data-hf="flip"><b>TACTICS</b><i>⇄</i></button></div>'+
+    '<div class="ht-stbox hf-s hf-b"><h5>TACTICS</h5><button class="hf-tb" data-hf="flip"><b>STATS</b><i>⇄</i></button><div class="hf-g">'+
+      set.map((x,i)=>'<button class="hf-c" data-hf="'+i+'"><b>'+x.name+'</b>'+hfFx(x)+'</button>').join("")+'</div></div>'+
+    '</div></div></div>';
+}
+/** 返す。いつも同じ向きに回る */
+function hfFlip(){
+  const el=$("hf"); if(!el)return;
+  HF.rot+=180; el.classList.toggle("back",HF.rot%360===180); el.style.setProperty("--rot",HF.rot+"deg"); sndFlip();
+  clearTimeout(HF.t);
+}
+/** パネルを出したあと(→main.js の halftime) */
+function hfOpen(set){
+  htBoardClear(); HTB.set=set; HTB.sel=null; HF.rot=0;
+  $("board").classList.add("ht-open"); document.body.classList.add("ht-board");   // ハーフタイムの間は下半分を沈める
+  const go=document.createElement("button"); go.id="hfGo"; go.innerHTML="後半へ<i>›</i>"; HTB.lay=go;
+  go.addEventListener("click",()=>{ sndUi("ok"); closeOverlay(); });
+  document.querySelector("#hud .clk").appendChild(go);
+  $("hf").addEventListener("click",e=>{
+    const b=e.target.closest("[data-hf]"); if(!b||!capOn())return;
+    if(b.dataset.hf==="flip"){ hfFlip(); return; }
+    HTB.sel=+b.dataset.hf; sndUi("tap"); clearTimeout(HF.t);
+    $("hf").querySelectorAll(".hf-c").forEach(n=>n.classList.toggle("on",n===b));
+    htDraw(HTB.set[HTB.sel]);
+  });
+  htDraw(null);
+  HF.t=setTimeout(()=>{ if(HF.rot===0&&capOn())hfFlip(); },TUNING.ht.flip); HTB.t.push(HF.t);
+}
+
+/* =========================================================================
    試合のあと(→docs/66)。TIME UP → 幕間 → RESULT → 幕間 → LOCKER ROOM → 幕間 → カード。
    クラブ側の台(ディスプレイと盤面)のまま、ディスプレイは数秒ごとにページが替わり、選手の数字とタグは盤面に浮かぶ。
    状態は CL.am だけ(保存しない。読み直せば HOME から)。クラス名は am- で始める
@@ -22278,12 +22550,14 @@ const dkModal=(t,close,h)=>'<div class="kmodal" '+close+'><div class="kmod-box d
 function dkTicket(o){
   const S=CL.S, me=myTeam(S), t=o.opp&&TEAMS[o.opp], op=t?Object.assign({ id:o.opp },t):null, cm=COMPS[o.comp]||{}, nm=compNm(o.comp);
   const col=op?muColors(S,{ opp:o.opp }):[teamColor(me),"#9b978f"], a=dkArt(S.kp), b=t?dkArt(t.kp):null;
-  return '<section class="dk-t '+o.cls+'"><div class="dk-in" style="--cm:'+col[0]+';--co:'+col[1]+'">'+dkBand(cm,o.comp,nm,o.no,o.round)+
+  return '<section class="dk-t '+o.cls+'" data-act="tkgo"><div class="dk-in" style="--cm:'+col[0]+';--co:'+col[1]+'">'+dkBand(cm,o.comp,nm,o.no,o.round)+
     '<div class="dk-mu"><i class="ca"><i class="dk-wm">'+emblemSvg(me,150)+'</i></i><i class="cb">'+(op?'<i class="dk-wm">'+emblemSvg(op,150)+'</i>':'')+'</i>'+(a?'<img class="dk-a" src="'+a+'" alt="">':'')+(b?'<img class="dk-b" src="'+b+'" alt="">':'')+
       '<div class="tm a">'+emblemSvg(me,36)+'<b>'+embEsc(me.short)+'</b></div>'+(op?'<div class="tm b"><b>'+op.short+'</b>'+emblemSvg(op,36)+'</div>':'<i class="qq">?</i>')+
-      '<div class="mid">'+o.mid+'</div>'+(o.cls==="now"?teamTagsHtml():'')+'</div>'+
-    '<div class="dk-if">'+o.info+'</div><div class="dk-st">'+o.stub+'<i class="bc"></i></div></div>'+'</section>';
+      '<div class="mid">'+o.mid+'</div>'+'</div>'+
+    (o.cls==="now"?dkIfNow(o.info):'<div class="dk-if">'+o.info+'</div>')+'<div class="dk-st">'+o.stub+'<i class="bc"></i></div>'+(o.cls==="now"?tkStubHtml():'')+'</div></section>';
 }
+/** 次の試合の情報の段: 左の白い所にチームのタグ、右(相手の面の下)に相手の情報。タグが無いときは真ん中にそろえる(→docs/65 §65.10) */
+const dkIfNow=info=>{ const tg=teamTagsHtml(); return '<div class="dk-if'+(tg?' tgd':'')+'">'+tg+'<div class="op">'+info+'</div></div>'; };
 const dkBand=(cm,id,nm,no,round)=>'<header class="dk-hd"><div class="l'+(nm.length>15?' s':'')+'">'+(cm.grade&&cm.grade!=="-"?gradeTag(cm.grade):'')+compLogo(id,24,true)+'<b>'+nm+'</b></div><div class="r"><b>GAME '+no+'</b>'+(round?'<small>'+round+'</small>':'')+'</div></header>';
 const dkStars=id=>'<i class="st">'+"★".repeat(tierOf(id))+'</i>';
 const dkHA=(comp,home)=>comp==="FR"?'FRIENDLY':home?'HOME':'AWAY';
@@ -22306,35 +22580,29 @@ function dkFut(r){
 function dkNow(fx){
   const t=TEAMS[fx.opp], kp=CARDS[t.kp], st=styleOfCard(kp), miss=fx.missed?(TROPHY_SHORT[fx.missed]||compNm(fx.missed))+' '+(({ "条件を満たしていない":"条件未達" })[fx.why]||fx.why):'';
   return dkTicket({ cls:"now", comp:fx.comp, round:schedRound(compEn(fx).round)||miss, no:fx.no, opp:fx.opp, mid:'<b class="vs">VS</b>'+(fx.agg?'<small>1ST LEG '+fx.agg[0]+'-'+fx.agg[1]+'</small>':''),
-    info:'<p class="o">'+teamNameOf(t)+' '+dkStars(fx.opp)+'</p><p class="m">KP '+nameOf(kp)+(st?' ・ '+st.name:'')+' ・ '+formName(t.form)+
-      (fx.kind==="friendly"?"":fx.home?" ・ HOME":" ・ AWAY")+(!fx.agg&&fx.ko?' ・ KNOCK OUT':'')+'</p>', stub:formStripHtml() });
+    info:'<p class="o">'+teamNameOf(t)+'</p><p class="m">KP '+nameOf(kp)+(st?'・'+st.name:'')+'</p><p class="m">'+dkStars(fx.opp)+' '+formName(t.form)+
+      (fx.kind==="friendly"?"":fx.home?" HOME":" AWAY")+(!fx.agg&&fx.ko?' KO':'')+'</p>', stub:formStripHtml() });
 }
 /** カップの1戦目の前(→docs/20 §20.4): エントリーの受付のチケット */
 function dkEntry(fx){
   const comp=COMPS[fx.comp], st=comp.stages;
   const flow=st.map(x=>compEn({ comp:fx.comp, label:x[1].replace(/ 第\d試合$/,"") }).round).filter((x,i,a)=>a.indexOf(x)===i).join(" → ");
-  return '<section class="dk-t now entry"><div class="dk-in">'+dkBand(comp,fx.comp,compNm(fx.comp),fx.no,"ENTRY")+
-    '<div class="dk-mu en"><i class="ca"></i><span class="lg">'+compLogo(fx.comp,96,true)+'</span><div class="cup">'+trophyIconSvg(fx.comp,true)+'<div><b>全'+st.length+'試合</b><small>組み合わせは<br>エントリーで発表</small></div></div>'+teamTagsHtml()+'</div>'+
-    '<div class="dk-if"><p class="m fl">'+flow+'</p></div><div class="dk-st">'+formStripHtml()+'<i class="bc"></i></div></div></section>';
+  return '<section class="dk-t now entry" data-act="tkgo"><div class="dk-in">'+dkBand(comp,fx.comp,compNm(fx.comp),fx.no,"ENTRY")+
+    '<div class="dk-mu en"><i class="ca"></i><span class="lg">'+compLogo(fx.comp,96,true)+'</span><div class="cup">'+trophyIconSvg(fx.comp,true)+'<div><b>全'+st.length+'試合</b><small>組み合わせは<br>エントリーで発表</small></div></div></div>'+
+    dkIfNow('<p class="m fl">'+flow+'</p>')+'<div class="dk-st">'+formStripHtml()+'<i class="bc"></i></div>'+tkStubHtml()+'</div></section>';
 }
-/** 机と、その下の準備のボタン */
+/** 机。準備へは、次の試合のチケットの半券を切って入る(→docs/65 §65.22) */
 function nextTileHtml(roomy){
-  const S=CL.S, fx=CL.fx, go=S.g.step==="train"?"準備をはじめる":"準備のつづき", entry=fx.ask&&S.g.step==="train";   // エントリーか棄権を選ぶまで準備に入れない
-  const fr=fx.kind==="friendly"&&fx.missed&&S.g.step==="train";   // フレンドリー: 節を飛ばせる(→docs/22)
-  const past=(S.history||[]).slice(-4).map(dkPast), fut=upcoming(S,5).slice(1).map(dkFut), two=(a,b)=>'<div class="nx-go2 nx-btm">'+a+b+'</div>';
-  return dkDeskHtml(past.join("")+(entry?dkEntry(fx):dkNow(fx))+fut.join(""),past.length,roomy)+'<div class="nx-car nx-acts">'+
-    (entry?two('<button class="go" data-act="nxgo" data-v="cupenter">エントリー</button>','<button class="sk" data-act="nxgo" data-v="decline">棄権</button>')
-      :fr?two('<button class="go" data-act="nxgo" data-v="go">'+go+'</button>','<button class="sk" data-act="nxgo" data-v="skipslot">スキップ</button>')
-      :'<div class="nx-go nx-btm" data-act="nxgo" data-v="go"><span>'+go+'</span></div>')+'</div>';
+  const S=CL.S, fx=CL.fx, past=(S.history||[]).slice(-4).map(dkPast), fut=upcoming(S,5).slice(1).map(dkFut);
+  return dkDeskHtml(past.join("")+(tkAsk()?dkEntry(fx):dkNow(fx))+fut.join(""),past.length,roomy);   // 大会に出るかを答えるまで準備に入れない
 }
 
 /* ---- 秘書の端末 ----
-   伝えることがあるときだけ出す(→secNeeded)。中身は今までの秘書の札と同じもので、並べ方だけチャットにする。いちばん上の札の名前と種類は、端末の上の帯へ移す */
+   伝えることがあるときだけ出す(→secNeeded)。中身は今までの秘書の札と同じもので、並べ方だけチャットにする。
+   何人かから同時に届くので、端末はチームのグループチャット。帯はチャットの名前で、話している人の名前は吹き出しの上に出す(→docs/65 §65.23) */
 function dkPhoneHtml(h){
   if(!h)return "";
-  let bar="";
-  h=h.replace(/<b class="sec-nm">([\s\S]*?)<\/b>/,(_,x)=>{ bar=x; return ""; }).replace(/<p>「([^「」]*)」<\/p>/g,"<p>$1</p>");
-  return '<div class="dk-ph"><div class="s"><header><b>'+(bar||secOf(CL.S).name)+'</b></header>'+h+'</div></div>';
+  return '<div class="dk-ph"><div class="s"><header>'+emblemSvg(myTeam(CL.S),24)+'<b>TEAM CHAT</b></header>'+h.replace(/<p>「([^「」]*)」<\/p>/g,"<p>$1</p>")+'</div></div>';
 }
 
 /* ---- CLUB: 1ページ。紙を押すと、くわしい中身が開く ---- */
@@ -22505,14 +22773,14 @@ const TUT_CLUB=[
     ["#club .card.contract","クラブの名前・略称・色・エンブレムを決めて、契約です。"] ] },
   { id:"home", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .dk-t"), steps:[
     ["#club .chd","監督、ここがクラブの情報です。OVR はチームの強さ、資金は施設やスタジアムの改修に使えます。"],
-    ["#club .dk-t.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"],
-    ["#club .dk-t.now","次の試合です。「準備をはじめる」から TRAINING → COACHING → SCOUT → TACTICS と進めて、試合に入ります。"],
+    ["#club .tk-ask","大会の1戦目の前は、出るかどうかをうかがいます。見送ると、その枠はフレンドリーになります。"],
+    ["#club .dk-t.now","次の試合のチケットです。下の半券を切ると、TRAINING → COACHING → SCOUT → TACTICS と進めて、試合に入ります。"],
     ["#club .tabbar","下のメニューで、選手の並び・カード・日程・クラブ・監督の画面を行き来できます。"],
     ["#club .tut-tile","まずは練習試合で、試合中の操作を覚えましょう。結果は記録に残りません。"] ] },
   { id:"sponsor", setup:true, when:()=>CL.tab==="home"&&!CL.flow&&!!document.querySelector("#club .sppick"), steps:[
     ["#club .sppick","スポンサーを1社選びます。試合のたびに収入が入り、ミッションを達成すると報酬の効果が始まります。"] ] },
-  { id:"entry", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .dk-t.entry"), steps:[
-    ["#club .dk-t.entry","大会の1戦目の前は、エントリーか棄権を選びます。棄権すると、その枠はフレンドリーになります。"] ] },
+  { id:"entry", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .tk-ask"), steps:[
+    ["#club .tk-ask","大会の1戦目の前は、出るかどうかをうかがいます。見送ると、その枠はフレンドリーになります。"] ] },
   { id:"tag", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .dk-tags"), steps:[
     ["#club .dk-tags","チケットに貼ってある札は、いまのチームの状態です。試合を重ねると付いたり消えたりします。"] ] },
   { id:"mission", when:()=>CL.tab==="home"&&!CL.flow&&CL.paperI==null&&!!document.querySelector("#club .et-mis"), steps:[
@@ -22630,13 +22898,14 @@ function tutMatchStart(){
 function tutMatchEnd(){
   const S=CL.S; tutState(S).match=true; persist(S);
   showClub();
-  setTimeout(()=>{ if(!TUT.on)tutRun([{ sel:"#club .dk-t.now", text:"お疲れさまでした。本番は「準備をはじめる」から。結果は記録に残ります。" }].filter(s=>document.querySelector(s.sel)),"matchEnd",null); },500);   // 締めの一言(→docs/36 §36.5)
+  setTimeout(()=>{ if(!TUT.on)tutRun([{ sel:"#club .dk-t.now", text:"お疲れさまでした。本番は、チケットの半券を切ってください。結果は記録に残ります。" }].filter(s=>document.querySelector(s.sel)),"matchEnd",null); },500);   // 締めの一言(→docs/36 §36.5)
 }
-/** 練習試合のハーフタイム(→docs/36 §36.5)。案内の間は残り時間を止める */
-function tutHalftime(n){
+/** 練習試合のハーフタイム(→docs/36 §36.5)。案内の間は残り時間を止める。パネルが裏(TACTICS)に返ってから話す */
+function tutHalftime(){
   setTimeout(()=>tutRun([
-    { sel:"#htNotes .hn:not(.go)", text:"ハーフタイムです。付箋の指示を1枚選ぶと、後半はその能力が上がります。効く選手は盤面で光ります。" },
-    { sel:"#htNotes .hn.go", text:"決めたら「後半へ」。本番では、時間が来るとそのまま後半に入ります。" }].filter(s=>document.querySelector(s.sel)),"ht",null),n*TUNING.ht.stickMs+400);
+    { sel:"#hf .hf-g", text:"ハーフタイムです。指示を1つ選ぶと、後半はその能力が上がります。効く選手は盤面で光ります。" },
+    { sel:"#hf .hf-b .hf-tb", text:"前半のスタッツは、パネルの裏表です。いつでも返して見比べられます。" },
+    { sel:"#hfGo", text:"決めたら「後半へ」。本番では、時間が来るとそのまま後半に入ります。" }].filter(s=>document.querySelector(s.sel)),"ht",null),TUNING.ht.flip+900);
 }
 /* 試合中の「やってみる」: 盤面のカードを動かした・十字のボタン・SHOOT */
 document.addEventListener("pointerup",()=>{ if(TUT.on&&typeof BD!=="undefined"&&BD.drag&&BD.drag.moved&&!BD.drag.bench)tutAct("move"); },true);
@@ -22986,6 +23255,24 @@ function sndKick(){
 function sndFlip(){
   if(!sndOk())return;
   noiseBurst(now(),0.25,0.22,"highpass",900,5000,0.8);
+}
+/** 新聞をばさっと広げる・たたむ。a … ばさっと鳴る時 / b … 机に置く音の時(0 なら無し)。どちらも秒 */
+function sndPaper(a,b){
+  if(!sndOk())return;
+  const t=now(); noiseBurst(t,0.16,0.07,"highpass",2200,4200,0.6);
+  noiseBurst(t+a,0.2,0.26,"bandpass",1500,3800,0.6); noiseBurst(t+a+0.13,0.12,0.12,"highpass",2600,1600,0.7);
+  if(b)noiseBurst(t+b,0.09,0.14,"lowpass",900,300,0.7);
+}
+/** パネルがくるっと回る */
+function sndFlip(){
+  if(!sndOk())return;
+  const t=now(); noiseBurst(t,0.26,0.13,"bandpass",500,2400,0.8); noiseBurst(t+0.42,0.05,0.22,"lowpass",700,260,0.7);
+}
+/** 半券をミシン目で切る */
+function sndTear(){
+  if(!sndOk())return;
+  const t=now(); for(let i=0;i<7;i++)noiseBurst(t+i*0.03,0.035,0.14+i*0.015,"bandpass",2600+i*260,3600+i*260,0.8);
+  noiseBurst(t+0.22,0.12,0.12,"highpass",3000,1800,0.7);
 }
 /** キラキラ(ワールドクラス・レジェンドのカード、覚醒) */
 function sndShimmer(big){
@@ -26378,47 +26665,22 @@ function htAxHtml(h){
   return '<span class="hx"><span class="hx-up">'+(h.up?ax(h.up)+' <b>'+"↑".repeat(htArrows(h.k))+'</b>':'—')+'</span>'+
     '<span class="hx-dn">'+(h.down?ax(h.down)+' <b>'+"↓".repeat(htArrows(h.k*X.downR))+'</b>':h.stam?'EXHAUST <b>↑</b>':h.pos?h.pos.join("・")+' だけに効く':'下がる能力なし')+'</span></span>';
 }
-/* ---- ハーフタイムの戦術ボード(→docs/14 §14.229) ----
- * モニター: 半透明のスタッツをワイドに(両端にエンブレム、下に前半の得点とカード)。
- * 盤面: 指示は付箋で盤面の上に貼る(画面のいちばん上の層)。選ぶと効き目を盤面に重ねて見せ、ハーフタイムが終わるまで選び直せる。
- * 終わると(「後半へ」か時間切れ)、選ばなかった付箋ははがれて落ち、選んだ指示がエンジンに渡る */
+/* ---- ハーフタイムの戦術ボード(→docs/14 §14.229・docs/65 §65.24) ----
+ * モニター: 表がスタッツ、裏が指示の3つのボタンのパネル(→halftime.js)。選ぶと効き目を盤面に重ねて見せ、ハーフタイムが終わるまで選び直せる。
+ * 終わると(「後半へ」か時間切れ)、選んだ指示がエンジンに渡る */
 const HTB={ set:[], sel:null, lay:null, t:[] };
 /** 能力ごとに効く位置(役割か束ね) */
 const HT_AX_GRP={ O:["FW","OMF"], D:["DF","DMF"], R:["MF"], C:["DMF","CMF","SMF"], S:["WG","SB","SMF"], P:["CF","CB"] };
-function htStatsHtml(M){
+function htStatsHtml(M,set){
   const nm=id=>{ for(const T of [M.home,M.away])for(const p of T.players.concat(T.out||[]))if(p.id===id)return nameOf(p.c); const c=CARDS[id]; return c?nameOf(c):"?"; };
   const tl=M.events.filter(e=>e.half===1&&((e.type==="shot"&&e.res==="goal")||(e.type==="foul"&&e.card)))
-    .map(e=>({ s:e.side, m:e.min, mk:e.type==="shot"?'<i class="gb">⚽</i>':'<i class="'+(e.card==="y"?"yc":"rc")+'"></i>', n:nm(e.by) }));
-  const col=sd=>tl.filter(x=>x.s===sd).map(x=>'<li><em>'+x.m+"'</em>"+x.mk+'<span>'+x.n+'</span></li>').join("")||'<li class="no">―</li>';
+    .map(e=>({ s:e.side, m:e.min, c:e.type==="foul", y:e.type==="foul"&&e.card==="y", mk:e.type==="shot"?'<i class="gb">⚽</i>':'<i class="'+(e.card==="y"?"yc":"rc")+'"></i>', n:nm(e.by) }));
+  const col=sd=>hfEvents(tl.filter(x=>x.s===sd)).map(x=>'<li><em>'+x.m+"'</em>"+x.mk+'<span>'+x.n+'</span></li>').join("")||'<li class="no">―</li>';
   const tm=(e,n)=>'<div class="hs-tm"><i class="em">'+$(e).innerHTML+'</i><small>'+$(n).textContent+'</small></div>';
-  return '<div class="ht-st wide"><div class="ht-stbox"><div class="hs-w">'+tm("hudHc","hudH")+'<div class="hs-c"><h5>STATS</h5>'+resStatsHtml(M)+
-    '<div class="hs-ev"><ul>'+col("H")+'</ul><ul class="a">'+col("A")+'</ul></div></div>'+tm("hudAc","hudA")+'</div></div></div>';
+  return hfHtml('<div class="hs-w">'+tm("hudHc","hudH")+'<div class="hs-c"><h5>STATS</h5>'+resStatsHtml(M)+
+    '<div class="hs-ev"><ul>'+col("H")+'</ul><ul class="a">'+col("A")+'</ul></div></div>'+tm("hudAc","hudA")+'</div>',set);
 }
 const htAbbr=t=>t.split("").map(a=>AXIS_ABBR[a]).join(" ");
-const htNoteFx=h=>(h.up?'<i class="up">'+(h.pos?h.pos.join("/")+" ":"")+htAbbr(h.up)+" ↑</i>":"")+(h.down?'<i class="dn">'+htAbbr(h.down)+" ↓</i>":"")+(h.stam?'<i class="dn">EXHAUST ↑</i>':"");
-/** 付箋を貼る(1枚ずつ、ペタ・ペタ・ペタ) */
-function htNotesOpen(set){
-  htBoardClear(); HTB.set=set; HTB.sel=null;
-  // 下半分は戦術ボードになりきる: 操作の台は左右へ退き、付箋は右下の「後半へ」の上に3枚重ねて貼る(上の実況には載せない)。
-  // 位置はアプリの列(#deck)の右端から測る(PC の広い画面でも列からはみ出さない)
-  const K=TUNING.ht, dk=$("deck").getBoundingClientRect(), pd=$("pad").getBoundingClientRect(), rt=Math.max(0,innerWidth-dk.right)+10;
-  const bot=Math.min(innerHeight,Math.max(pd.bottom,dk.bottom)), goT=bot-42, step=42, n=set.length;
-  const P=set.map((_,i)=>({ rt:rt+(i%2?14:2), t:goT-step*(n-i)-4, r:[-3,2,-2,3][i%4] }));
-  const at=(o,d)=>'style="right:'+o.rt+'px;top:'+Math.round(o.t)+'px;--r:'+o.r+'deg;--d:'+d+'ms"';
-  const lay=document.createElement("div"); lay.id="htNotes";
-  lay.innerHTML=set.map((x,i)=>'<button class="hn" data-hn="'+i+'" '+at(P[i],i*K.stickMs)+'><b>'+x.name+'</b><span>'+htNoteFx(x)+'</span></button>').join("")+
-    '<button class="hn go" data-hn="go" '+at({ rt:rt+4, t:goT, r:-2 },set.length*K.stickMs)+'><b>後半へ ▶</b></button>';
-  document.body.appendChild(lay); HTB.lay=lay; $("board").classList.add("ht-open"); document.body.classList.add("ht-board");   // ハーフタイムの間は下半分を沈めて、付箋を浮かせる
-  set.concat([0]).forEach((_,i)=>HTB.t.push(setTimeout(()=>sndUi("tap"),i*K.stickMs+120)));
-  lay.addEventListener("click",e=>{
-    const b=e.target.closest("[data-hn]"); if(!b||lay.classList.contains("done"))return;
-    if(b.dataset.hn==="go"){ sndUi("ok"); closeOverlay(); return; }
-    HTB.sel=+b.dataset.hn; sndUi("tap");
-    lay.querySelectorAll(".hn").forEach(n=>n.classList.toggle("on",n===b));
-    htDraw(HTB.set[HTB.sel]);
-  });
-  htDraw(null);
-}
 /** 盤面に重ねる層。h が無ければ札と得点の印だけ。h があれば、効く選手を光らせ、能力ごとに矢印や線を描く */
 function htDraw(h){
   const board=$("board"), R=board.getBoundingClientRect(); board.querySelectorAll(".ht-ly,.ht-band").forEach(e=>e.remove());
@@ -26452,19 +26714,17 @@ function htDraw(h){
     '<marker id="htAhD" markerWidth="6" markerHeight="6" refX="3.5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="'+wh+'"/></marker></defs>'+g.join("")+'</svg>'+
     '<div class="ht-band"><b>HALF TIME</b><span>TACTICS</span></div>');
 }
-/** ハーフタイムが終わった(字幕が閉じた)。選んだ指示をエンジンへ。付箋ははがれ、選んだ1枚だけ札の横に残ってから消える。
+/** ハーフタイムが終わった(字幕が閉じた)。選んだ指示をエンジンへ。選んだ指示は盤面の札の続きに残ってから消える。
  *  盤面がキックオフのときと同じ姿に戻ってから後半を始める(効果を残したまま後半に入らない。→docs/14 §14.229) */
 function htFinish(){
-  const h=HTB.sel!=null?HTB.set[HTB.sel]:null, K=TUNING.ht, lay=HTB.lay;
-  if(h){ orderMatch(G.M,"H",{ type:"htPlan", up:h.up, down:h.down, k:h.k, stam:h.stam, pos:h.pos, name:h.name }); say("監督「"+h.name+"！」",false,"boss"); }
+  const h=HTB.sel!=null?HTB.set[HTB.sel]:null, K=TUNING.ht, keep=h?K.keepMs:300;
+  if(h){ orderMatch(G.M,"H",{ type:"htPlan", up:h.up, down:h.down, k:h.k, stam:h.stam, pos:h.pos, name:h.name }); say("監督「"+h.name+"！」",false,"boss");
+    const band=$("board").querySelector(".ht-band"); if(band)band.insertAdjacentHTML("beforeend","<em>"+h.name+"</em>"); }
   document.body.classList.remove("ht-board");   // 操作の台が左右から戻る
-  if(lay){ lay.classList.add("done");
-    const band=$("board").querySelector(".ht-band"), br=band?band.getBoundingClientRect():null;
-    lay.querySelectorAll(".hn").forEach(n=>{ if(n.classList.contains("on")&&br){ n.classList.add("keep"); n.style.left=Math.round(br.right+4)+"px"; n.style.top=Math.round(br.top-2)+"px"; } else n.classList.add("peel"); }); }
-  HTB.t.push(setTimeout(()=>{ if(HTB.lay)HTB.lay.classList.add("fade"); $("board").classList.add("ht-fade"); },K.keepMs));
-  HTB.t.push(setTimeout(()=>{ htBoardClear(); setPlaying(true); },K.keepMs+400));
+  HTB.t.push(setTimeout(()=>$("board").classList.add("ht-fade"),keep));
+  HTB.t.push(setTimeout(()=>{ htBoardClear(); setPlaying(true); },keep+400));
 }
-/** 層・付箋・光を片づける */
+/** 層・光・「後半へ」を片づける */
 function htBoardClear(){
   HTB.t.forEach(clearTimeout); HTB.t=[];
   if(HTB.lay){ HTB.lay.remove(); HTB.lay=null; } document.body.classList.remove("ht-board");
@@ -26739,12 +26999,11 @@ function startEvent(ev){
     RV.ko={ side:null, by:null }; G.koHalf=true;
     setPlaying(false);
     setHud(ev.hg,ev.ag,"HT");
-    // ハーフタイムの指示(→docs/10 §10.8・docs/14 §14.229): モニターは前半のスタッツ、指示は盤面に貼る付箋。選ばずに時間が来れば、何も変えずに後半へ
+    // ハーフタイムの指示(→docs/10 §10.8・docs/14 §14.229): モニターは前半のスタッツ、指示はその裏の3つのボタン。選ばずに時間が来れば、何も変えずに後半へ
     const set=(CL&&CL.S&&CL.S.ht&&(G.meta.career||G.meta.rv||G.meta.story)?CL.S.ht.set:["b1","b2","b3"]).map(htOf).filter(Boolean);
-    overlay("HALF TIME",htStatsHtml(G.M),TUNING.ht.timer,htFinish);
-    htNotesOpen(set);
-    if(G.meta.tut&&typeof tutHalftime==="function")tutHalftime(set.length);   // 練習試合だけ案内(→docs/36 §36.5)
-    $("cap").classList.add("ht");
+    overlay("HALF TIME",htStatsHtml(G.M,set),TUNING.ht.timer,htFinish);
+    $("cap").classList.add("ht"); hfOpen(set);
+    if(G.meta.tut&&typeof tutHalftime==="function")tutHalftime();   // 練習試合だけ案内(→docs/36 §36.5)
     return;
   }
   if(ev.type==="fulltime"){

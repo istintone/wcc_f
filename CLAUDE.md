@@ -45,12 +45,15 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | HOME の机(新聞・CLUB MISSION・試合のチケット・秘書の端末)と CLUB の1ページを変える | `src/js/desk.js` と `src/css/desk.css`(クラス名は `dk-` で始める)。正本は docs/65 §65.8 |
 | 試合前のマッチアップ(両チームの色の面・VS)を変える | `src/css/matchup.css` と `clubui.js` の `muCabHtml`(クラス名は `mq-` で始める)。正本は docs/65 §65.13 |
 | 盤面の芝・ライン・置き場所(SQUAD・準備・試合で共通)を変える | `src/js/turf.js` と `src/css/turf.css`。`cabFit` と `fitBoard` では計算しない。正本は docs/65 §65.15 |
+| HOME の新聞を取り出して広げる・たたんで戻す動きを変える | `src/js/paperopen.js` と `src/css/paperopen.css`(クラス名は `ppo-` で始める)。長さは `TUNING.view.ppo`。正本は docs/65 §65.19 |
+| チケットの半券(準備へ入る)・大会に出るか / 空いた枠を休むかの秘書とのやりとりを変える | `src/js/ticket.js` と `src/css/ticket.css`(クラス名は `tk-` で始める)。秘書の言葉は `grow.js` の `SEC_LINES`、長さは `TUNING.view.tk`。正本は docs/65 §65.22 |
 | 幕間(HOME→準備・準備→マッチアップ・マッチアップ→試合の白い画面)を変える | `src/js/interlude.js` と `src/css/interlude.css`。長さは `TUNING.view.itl`。正本は docs/65 §65.16 |
 | 試合のあと(RESULT・STATS・MVP・ロッカールームのページと、盤面に浮かぶ採点・タグ)を変える | `src/js/aftermatch.js` と `src/css/aftermatch.css`(クラス名は `am-` で始める)。秒数は `TUNING.view.am`。正本は docs/66 |
 | 操作盤のボタン(十字・KP・KEEPER・SHOOT)の見た目を変える | `src/css/padbtn.css`(`#pad` に書けば監督室の `#cpad` にも写る)。HOME の小さな盤は `turf.css` の `.cab-hm`。正本は docs/65 §65.17・§65.18 |
 | INFO の帯(SQUAD と準備で、変えたこと・知らせ・秘書の言葉を出す。試合の LIVE と同じ位置)を変える | `src/js/infoband.js`(変わり目は `ibDiff`、描くのは `ibPaint`)と `src/css/infoband.css`。秒数は `TUNING.view.ib`。正本は docs/68 |
 | 試合中の選手の帯(札の長押し)を変える | `main.js` の `showInfo` / `infoPlace` / `infoLive` と `src/css/pinfo.css`(クラス名は `pi-` で始める)。正本は docs/67 |
-| 共通ヘッダー(黒と赤の斜めの帯)を変える | `src/css/head.css` と `clubui.js` の `HEAD_BG` / `homeHeadHtml`。正本は docs/65 §65.12 |
+| 光の帯(ディスプレイの下・準備と試合のヘッダーの下)を変える | `tools/gen_ledbar.py` を直して実行 → `src/css/turf.css` の末尾(生成物。手で編集しない)。正本は docs/65 §65.20 |
+| 共通ヘッダー(黒い面の縁を走る光の管)を変える | `src/css/head.css` と `clubui.js` の `HEAD_BG` / `homeHeadHtml`。正本は docs/65 §65.12・§65.21 |
 | CARDS のアルバム(クラブのページ・見出しの札)を変える | `src/js/album.js` と `src/css/album.css`(クラス名は `alb-` で始める)。カードの絵柄は `clubui.js` の `cardHtml`。正本は docs/65 §65.11 |
 | 本家との対応表を直す | `tools/gen_kp_design.py` の `MAP` → 実行して docs/04 に書き出す(手で編集しない) |
 | 規則の率を変える | `data.js` の `TUNING.rule` → `enginetest.js` の ③b |
@@ -65,14 +68,14 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | ブラッシュアップ会議の結論と進み具合を見る | docs/09(4つの観点の総評・4段の進め方・やったこと・判断が要ること) |
 | 監督ライセンス・監督契約(クラブ名・エンブレム)を変える | 仕組みは `club.js` の末尾(`registerManager` / `signClub` / `myTeam` / `TOWNS`)、画面は `clubui.js` の `licenseHtml` / `contractHtml`。エンブレムは `emblem.js` / `emblem-art.js`(pftb から取り込み)と `scenes.js` の `emblemSvg`。正本は docs/10 |
 | 称号のセット・監督能力を変える | 称号の効き目は `term.js` の `TITLE_FX` と `TUNING.tset`、監督能力は `data.js` の `MAB` と `TUNING.mab`(試合の効き目は `engine.js` の `refreshFx`、熟練度は `club.js` の `mabRank` / `mabOf`)→ `enginetest.js` の ⑩。正本は docs/10 |
-| ハーフタイムの指示を変える | 名前は `data.js` の `HT_PHRASE` / `HT_BASIC`、数値は `TUNING.ht`、覚える・登録は `grow.js` の `htOf` / `htAvail` / `toggleHt`、効き目は `engine.js` の `htPlan` と `refreshFx`、試合のハーフタイムは `main.js` の `htNotesOpen` / `htDraw` / `htFinish`(盤面に貼る付箋。docs/14 §14.229)、準備の画面は `clubui.js` の `htSetHtml`(準備の「戦略方針」に出す) → `enginetest.js` の ⑪。正本は docs/10 §10.8 |
+| ハーフタイムの指示を変える | 名前は `data.js` の `HT_PHRASE` / `HT_BASIC`、数値は `TUNING.ht`、覚える・登録は `grow.js` の `htOf` / `htAvail` / `toggleHt`、効き目は `engine.js` の `htPlan` と `refreshFx`、試合のハーフタイムは `halftime.js`(スタッツの裏の3つのボタン。docs/65 §65.24)と `main.js` の `htDraw` / `htFinish`(盤面の効き目)、`src/css/halftime.css`、準備の画面は `clubui.js` の `htSetHtml`(準備の「戦略方針」に出す) → `enginetest.js` の ⑪。正本は docs/10 §10.8 |
 | チームの成長グラフ(器・限界突破・黄金期)と KP のランク(B/A/S/G)を変える | 数値は `TUNING.grow.graph` と `TUNING.rank`、対角と2軸の KP は `data.js` の `AXIS_PAIR` / `STYLES` の `axes`、仕組みは `grow.js` の `graphAdd` / `graphBreak`、ランクは `engine.js` の `styleRank`、画面は `clubui.js` の `growGraphHtml` → `clubtest.js` の ⑥。正本は docs/15 |
 | クラブオファー(3択・地域と規模と部・レアクラブ)・クラブの期待(獲得賞金)・オーナーの指令を変える | 数値は `TUNING.offer`、仕組みは `club.js` の末尾(`makeOffers` / `mkOffer` / `pickOffer` / `misAfterMatch`)、年俸は `term.js` の `endTerm`、画面は `clubui.js` の `offerHtml` / `expTileHtml` / `termExpHtml` → `clubtest.js` ④。正本は docs/16 |
 | ポジション(左右・CF と ST)・適性を変える | 区切りと適性は `TUNING.zone` / `TUNING.apt`、細かいポジションと束ねは `data.js` の `GROUP_OF` / `BASE_ROLE`、位置からの判定は `engine.js` の `posAt` / `roleAt` / `aptOf`。実在選手は `tools/squads.local.txt`。正本は docs/17 |
 | 視察(準備の3段目。スカウティングレポート。SEASON から見る相手も同じ)を変える | `clubui.js` の `scoutRepModalHtml` / `scoutMoreHtml` / `scoutReport`。正本は docs/18・docs/34 |
 | レギュラーリーグの Div 制(2nd・1st・Premier、昇格・降格、Div ごとのトロフィー)を変える | `TUNING.club.leagueTiers` / `promoteRank` / `relegateRank` / `premierGraph`、`club.js` の `divName` / `oppDefOf` / `applyResult`(第14節)/ `endCycle`。正本は docs/19 |
-| カップ戦のトーナメント(抽選・山・勝ち上がり・トーナメント表)を変える | `club.js` の `drawCup` / `brAdvance` / `brAfterGroups`、エントリー受付は `enterCup` / `declineCup` と `clubui.js` の `entryTileHtml`、画面は `bracketModalHtml`。正本は docs/20 |
-| 日程(節)・カップの枠を休む・任期の打ち切りを変える | `club.js` の `skipSlot` / `upcoming` / `endCycle`、`term.js` の `endTerm`、画面は `clubui.js` の `nextTileHtml`(フレンドリーの札の「節をスキップ」)。正本は docs/22 |
+| カップ戦のトーナメント(抽選・山・勝ち上がり・トーナメント表)を変える | `club.js` の `drawCup` / `brAdvance` / `brAfterGroups`、エントリー受付は `enterCup` / `declineCup` と `ticket.js` の `tkAskHtml`、画面は `bracketModalHtml`。正本は docs/20 |
+| 日程(節)・カップの枠を休む・任期の打ち切りを変える | `club.js` の `skipSlot` / `upcoming` / `endCycle`、`term.js` の `endTerm`、画面は `ticket.js` の `tkRestHtml`。正本は docs/22 |
 | タグ(チームと選手のバフ・デバフ)を変える・足す | 一覧は `data.js` の `TAGS`、数値は `TUNING.tag`、付ける・外す・効き目は `grow.js` の末尾(`addTeamTag` / `tagsAfterMatch` / `tagK` / `teamTagsView`)、画面は `clubui.js` の `teamTagsHtml` / `playerTagsHtml` → `clubtest.js` の「タグ」。称号は `TITLE_NATION` / `TITLE_CLUB`、選手の特性は `TRAITS`、コンビの型は `COMBO_TYPES`、特別なコンビは `tools/combo_source.txt` → `python tools/gen_combos.py` → `src/js/combos.js`(生成物)、全部の一覧(名前・効き目・付き方・消え方・持ち主の実名)は `node tools/gen_tag_list.js` → `tools/tag_list.local.html` / `.csv`(手元だけ)、カードの固有は `tools/unique_source.txt` → `python tools/gen_uniques.py` → `src/js/uniques.js`(生成物)、出来事は `data.js` の `TAG_EVENTS`。正本は docs/23 |
 | 育成の数値を変える | `data.js` の `TUNING.grow` → `clubtest.js` の ⑥。仕組みは `grow.js`、設計の正本は docs/05 §5.3〜5.6 |
 | 特殊練習を直す | `tools/train_source.txt` → `python tools/gen_trainings.py`(`trainings.js` は生成物。手で編集しない) |

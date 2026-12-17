@@ -1,0 +1,8 @@
+/* 新聞を机から取り出して広げる・たたんで戻す(→docs/65 §65.19) */
+#club>.ppo-bg{display:contents}
+body.th-wl #club>.paper-wrap.ppo{display:block;overflow:hidden;padding:0!important;background:none!important;backdrop-filter:none;z-index:90}
+.ppo-v{position:absolute;inset:0;background:rgba(8,10,16,.82)}
+.ppo-c{position:absolute;will-change:transform}
+body.th-wl #club .ppo .ppo-c>.pp-sheet{position:absolute;inset:0;transition:none;box-shadow:0 14px 26px rgba(0,0,0,.35)}
+.ppo-d{position:absolute;will-change:transform} #club .ppo-d>.dk-news{position:absolute;left:0;top:0;width:100%;height:100%;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+#club .ppo-in :is(.pp-top,.pp-arw){animation:ppoIn .2s ease-out both} @keyframes ppoIn{from{opacity:0}}

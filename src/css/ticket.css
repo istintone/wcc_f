@@ -1,0 +1,15 @@
+/* =========================================================================
+   チケットの半券(→docs/65 §65.22)。js/ticket.js の部品だけ
+   ========================================================================= */
+#club .dk-t.now{height:290px;cursor:pointer} #club .dk-t.now .dk-in{height:290px} #club .dk-t.now.torn .dk-in{height:244px}
+#club .dk-t:not(.now){cursor:pointer}
+#club .tk-st{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:46px;margin:0;padding:0 16px;border:0;border-radius:0;box-sizing:border-box;cursor:pointer;color:#fff;
+  background:radial-gradient(rgba(255,255,255,.28) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(100deg,var(--w-red3),var(--w-red) 50%,var(--w-red2))}
+#club .tk-st::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:repeating-linear-gradient(90deg,var(--dk-pa) 0 6px,transparent 6px 10px)}   /* ミシン目 */
+#club .tk-st small{flex:0 0 74px;text-align:left;font:italic 800 12px/1 var(--f-num);letter-spacing:.1em;white-space:nowrap;color:inherit;opacity:.85}
+#club .tk-st b{font-size:16px;font-weight:900;letter-spacing:.04em;white-space:nowrap} #club .tk-st i{flex:0 0 74px;text-align:right;font:900 22px/1 var(--f-num)}
+#club .tk-st:active{filter:brightness(.9)}
+#club .tk-st.wait{background:#e6e1d7;color:#77726a} #club .tk-st.wait b{font-size:14px;letter-spacing:0} #club .tk-st.wait :is(small,i){flex-basis:50px;opacity:1}
+/* 切れて落ちる半券・差し替わるチケットの写し */
+#club>.tk-fly{position:fixed;z-index:80;pointer-events:none;will-change:transform;transform-origin:0 0} #club>.tk-fly>.dk-t{margin:0;width:100%}
+#club .tk-stamp{position:absolute;z-index:200;right:26px;top:62px;padding:3px 14px;border:4px solid var(--w-red);background:rgba(255,255,255,.9);color:var(--w-red);font:italic 900 34px/38px var(--f-num);letter-spacing:.06em}

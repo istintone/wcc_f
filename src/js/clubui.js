@@ -2042,21 +2042,31 @@ function cuRun(el){
     n.textContent=p.toFixed(d); requestAnimationFrame(f);
   });
 }
-/** 共通ヘッダーの地(→docs/65 §65.12)。黒い車体・寝かせた赤い斜線・風の筋。左の形は px で決め、右は幅いっぱいに伸ばす */
-const HEAD_BG='<svg class="hd-bg" aria-hidden="true"><defs>'+
-  '<pattern id="hdDk" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#fff" opacity=".13"/></pattern>'+
-  '<pattern id="hdDw" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#000" opacity=".08"/></pattern>'+
-  '<linearGradient id="hdK" x2="0" y2="1"><stop stop-color="#32353f"/><stop offset=".6" stop-color="#14161b"/><stop offset="1" stop-color="#0b0c10"/></linearGradient>'+
-  '<linearGradient id="hdR" gradientUnits="userSpaceOnUse" x1="0" x2="390" y1="0" y2="0"><stop stop-color="#8c0920"/><stop offset=".42" stop-color="#d0102f"/><stop offset=".6" stop-color="#ff3552"/><stop offset="1" stop-color="#e01b3c"/></linearGradient>'+
-  '<linearGradient id="hdL" gradientUnits="userSpaceOnUse" x1="60" x2="165" y1="0" y2="0"><stop stop-color="#d0102f" stop-opacity="0"/><stop offset="1" stop-color="#ff3552"/></linearGradient>'+
-  '<linearGradient id="hdW" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>'+
-  '<linearGradient id="hdG" x1="1" x2="0"><stop stop-color="#15161b" stop-opacity="0"/><stop offset="1" stop-color="#15161b" stop-opacity=".17"/></linearGradient></defs>'+
-  '<rect width="100%" height="50" fill="#fff"/><rect width="100%" height="50" fill="url(#hdDw)"/><g class="hd-sh">'+
-  '<path d="M270 0H300L256 50H226z" fill="url(#hdG)"/>'+
-  '<path id="hdB" d="M-60 0H208L176 52Q167 66 150 66H-60z" fill="url(#hdK)"/><path d="M-60 0H208L176 52Q167 66 150 66H-60z" fill="url(#hdDk)"/>'+
-  '<path d="M180 0H190L148 66H138z" fill="url(#hdW)"/>'+
-  '<path d="M-60 58H141Q154 58 162 46L166 39.5H170L165.5 47Q157 61.5 142 61.5H-60z" fill="url(#hdL)"/>'+
-  '<path d="M208 0H233L205.5 44Q202 49.5 209 49.5H3000V53H212Q201 53 195 60Q183 74 163 74H-60V66H150Q167 66 176 52z" fill="url(#hdR)"/></g></svg>', HEAD_BALL='<i class="hd-ball k"></i><i class="hd-ball w"></i>';   // ロゴのボール(黒い面と白い面に1つずつ)
+/** 共通ヘッダーの地(→docs/65 §65.12・§65.21)。黒い車体の縁を光る管が走り、右へ枝分かれする。左の形は px で決め、右は幅いっぱいに伸ばし、右端で1段上がる。
+ *  管は、線を 1px ずつ下へずらした面を重ねて描く(盤面の上の光の帯 tools/gen_ledbar.py と同じ色) */
+const HEAD_BG=(()=>{
+  const C=["#050608","#ffb3bd","#ff3f5a","#e0213f","#a50e25","#22030a","#8d6670","#43343b","#333138","#24262e","#050608"], n=C.length;
+  const arc=(c,r)=>c.flatMap((v,i)=>{ if(!i||i===c.length-1)return [v];   // 角をガラス管のように丸める(r … 角の手前から曲がり始める長さ)
+    const to=w=>{ const d=Math.hypot(w[0]-v[0],w[1]-v[1]); return [v[0]+(w[0]-v[0])*r/d,v[1]+(w[1]-v[1])*r/d]; }, a=to(c[i-1]), b=to(c[i+1]);
+    return [0,1,2,3,4,5,6].map(k=>{ const t=k/6, u=1-t; return [0,1].map(q=>u*u*a[q]+2*u*t*v[q]+t*t*b[q]); }); });
+  const K=arc([[-60,62],[167,62],[258.5,-69]],15), R=[[172,44],[300,44]], E=arc([[-200,44],[-29,44],[-22,38],[1,38]],4.5);   // 黒い面の縁(画面の上へ抜ける)/ 白い面の下 / 右端(右から測る。幅 480 まで R と重なる)
+  // d だけ太らせた線。黒い面の縁は線に直角に(斜めでも管が細くならない)、ほかは真下へ
+  const off=(c,d)=>c===K?c.map((p,i)=>{ const a=c[Math.max(0,i-1)], b=c[Math.min(c.length-1,i+1)], l=Math.hypot(b[0]-a[0],b[1]-a[1]); return [p[0]-(b[1]-a[1])/l*d,p[1]+(b[0]-a[0])/l*d]; }):c.map(([x,y])=>[x,y+d]);
+  const pt=c=>c.map(p=>p.map(v=>+v.toFixed(2)).join(" ")).join("L"), P=(c,t,b,f)=>'<path d="M'+pt(off(c,t))+"L"+pt(off(c,b).reverse())+'z" '+f+'/>';
+  const bar=c=>C.map((k,i)=>P(c,i-1,n-1,'fill="'+k+'"')).join(""), glow=Array.from({ length:10 },(_,i)=>P(K,-2-i,-1-i,'fill="#ff3d5a" opacity="'+(0.42*Math.pow(1-i/10,1.6)).toFixed(3)+'"')).join("");
+  const body='d="M-60 0L'+pt(K.slice(0,-1))+'L210.3 0z"';
+  return '<svg class="hd-bg" aria-hidden="true"><defs>'+
+    '<pattern id="hdDk" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#fff" opacity=".13"/></pattern>'+
+    '<pattern id="hdDw" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#000" opacity=".08"/></pattern>'+
+    '<linearGradient id="hdK" x2="0" y2="1"><stop stop-color="#32353f"/><stop offset=".6" stop-color="#14161b"/><stop offset="1" stop-color="#0b0c10"/></linearGradient>'+
+    '<linearGradient id="hdW" x1="0" x2="0" y1="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>'+
+    '<linearGradient id="hdG" x1="1" x2="0"><stop stop-color="#15161b" stop-opacity="0"/><stop offset="1" stop-color="#15161b" stop-opacity=".17"/></linearGradient>'+
+    '<linearGradient id="hdS" gradientUnits="userSpaceOnUse" x1="8" x2="90" y1="0" y2="0"><stop stop-color="#140005" stop-opacity=".6"/><stop offset="1" stop-color="#140005" stop-opacity="0"/></linearGradient>'+
+    '<linearGradient id="hdE" gradientUnits="userSpaceOnUse" x1="0" x2="-48" y1="0" y2="0"><stop stop-color="#140005" stop-opacity=".5"/><stop offset="1" stop-color="#140005" stop-opacity="0"/></linearGradient></defs>'+
+    '<rect width="100%" height="45" fill="#fff"/><rect width="100%" height="45" fill="url(#hdDw)"/>'+
+    '<g class="hd-sh"><path d="M262 0H292L261 44H231z" fill="url(#hdG)"/>'+bar(R)+'</g><svg x="100%" overflow="visible">'+bar(E)+P(E,0,n-1,'fill="url(#hdE)"')+'</svg>'+
+    '<g class="hd-sh"><path '+body+' fill="url(#hdK)"/><path '+body+' fill="url(#hdDk)"/><path d="M178 0H188L144.7 62H134.7z" fill="url(#hdW)"/>'+glow+bar(K)+P(K,0,n-1,'fill="url(#hdS)"')+'</g></svg>';
+})(), HEAD_BALL='<i class="hd-ball k"></i><i class="hd-ball w"></i>';   // ロゴのボール(黒い面と白い面に1つずつ)
 function homeHeadHtml(){
   if(CL.S.ts&&CL.S.ts.pow0==null){ CL.S.ts.pow0=teamPower(CL.S); CL.S.ts.ax0=teamAxisPower(CL.S); }   // 任期の始め(または初めて見たとき)のチーム力と6軸(→docs/14 §14.111)
   const S=CL.S, C=TUNING.club, last=S.career.length?titleOf(S.career[S.career.length-1].title).name:null, nl=[...myTeam(S).name].length;   // 長いクラブ名は字を小さく(左の板の幅が決まっているため)
@@ -2478,9 +2488,8 @@ function goldenLineHtml(S){ const t=(S.g.tags||[]).find(x=>x.id==="golden"); ret
 /** HOME のチームのタグ(→docs/23 §23.6)。押すと説明がインフォバーで出る */
 function teamTagsHtml(){
   const v=teamTagsView(CL.S).filter(t=>!t.title&&!t.combo); if(!v.length||CL.S.termOver)return "";   // チームの状態だけ。称号・コンビは SQUAD(→docs/23 §23.15)
-  // 次の試合のチケットの、自分の側の上に1列で貼る(→docs/65 §65.10)。選手の顔にかからない幅まで。入らない分は「ほか」。残りの試合数は押すと出る
-  const nm=t=>t.name.replace("施設充実","充実"), w=x=>x.length*11+25, MAX=innerWidth<380?148:168, all=v.reduce((a,t)=>a+w(nm(t)),0)<=MAX;
-  let n=all?v.length:1; if(!all)while(n<v.length-1&&v.slice(0,n+1).reduce((a,t)=>a+w(nm(t)),w("ほか9"))<=MAX)n++;
+  // 次の試合のチケットの、下の段の左の白い所へ、左上の穴から斜めにぶら下げる(→docs/65 §65.10)。3つまで、それより多い分は「ほか」。残りの試合数は押すと出る
+  const nm=t=>t.name.replace("施設充実","充実"), n=Math.min(3,v.length);
   const rest=v.slice(n), chip=t=>tagChip({ name:nm(t), cls:(t.pol<0?'dn':'up'), desc:t.desc, left:t.left });
   return '<div class="dk-tags">'+v.slice(0,n).map(chip).join("")+(rest.length?tagChip({ name:'ほか'+rest.length, cls:rest.some(t=>t.pol<0)?'dn':'up', desc:rest.map(t=>t.name+(t.left?'('+t.left+')':'')+' … '+t.desc).join(" ／ ") }):'')+'</div>';
 }
@@ -3007,7 +3016,7 @@ function homeHtml(){
   if(S.termOver)return homeHeadHtml()+termEndHtml();
   if(typeof storyInvite==="function")storyInvite(S); if(typeof mentorInvite==="function")mentorInvite(S);
   const top=(typeof tutTileHtml==="function"?tutTileHtml():'');
-  const ph=dkPhoneHtml(oneAtATime([storyInvHtml(),lmInviteHtml(),mentorInvHtml(),scoopRepHtml(),tagEventHtml(),traitPropHtml(),stadOfferHtml()])+scoopNudgeHtml()+playerVoiceHtml()+(secNeeded(S)?secHtml():''));
+  const ph=dkPhoneHtml(tkAsk()?(CL.alert?secHtml():'')+tkAskHtml():tkDoneNow(S)+oneAtATime([storyInvHtml(),lmInviteHtml(),mentorInvHtml(),scoopRepHtml(),tagEventHtml(),traitPropHtml(),stadOfferHtml()])+scoopNudgeHtml()+playerVoiceHtml()+(secNeeded(S)?secHtml():'')+tkRestHtml(S));   // 大会に出るかの問いは、ほかの知らせより先に
   const bot=storyTileHtml()+mentorTileHtml()+(S.biz&&S.biz.offers?(CL.spOpen?spPickHtml(false):spRenewBarHtml()):'');
   return homeHeadHtml()+nextTileHtml(!ph&&!bot)+top+bot+ph;   // 端末はいつも一番下
 }
@@ -3226,7 +3235,7 @@ function clubHtml(){
 
 /** 試合を始める。配置は前の試合の最後のまま */
 function startFixture(noScene){
-  CL.secDone=CL.tagDone=CL.stadDone=null;      // 答えた会話は、次の試合に入ったら下げる(→docs/14 §14.165・§14.197)
+  CL.secDone=CL.tagDone=CL.stadDone=CL.tkDone=null;      // 答えた会話は、次の試合に入ったら下げる(→docs/14 §14.165・§14.197)
   skipComm(CL.S);                              // 残りのコミュニケーションは使わない
   CL.flow=null; CL.tab="home";
   const fx=CL.fx, m=fixtureMatch(CL.S,fx), comp=COMPS[fx.comp];
@@ -3273,7 +3282,7 @@ function finishFixture(M){
   amStart(M,L,RT0,card,L.lines.some(x=>/^🏆 /.test(x))?()=>sceneTrophy(M,L,card):null);
 }
 function onClubClick(e){
-  if(ITL.on)return;   // 幕間のあいだは操作を受けない(→docs/65 §65.16)
+  if(ITL.on||TK.on)return;   // 幕間のあいだは操作を受けない(→docs/65 §65.16)
   const b=e.target.closest("[data-act]");
   if(!b||b.disabled)return;
   const act=b.dataset.act, S=CL.S, save=()=>persist(S);
@@ -3281,8 +3290,8 @@ function onClubClick(e){
   if(act!=="strat")CL.armPlay=false;
   if(onSettingsClick(act,b))return;
   if(act==="amnext"){ amNext(); return; }   // 試合のあとのディスプレイ(→docs/66)
-  if(act==="nxgo"){ const v=b.dataset.v, run=()=>{ const t=document.createElement("button"); t.dataset.act=v; onClubClick({ target:t }); };   // 次の試合のパネルまで回してから(→docs/45 §45.16)
-    if(CL.nxSpin)CL.nxSpin(run); else run(); return; }
+  if(act==="tkans"){ tkAnswer(b.dataset.v); return; }   // 秘書への返事(→docs/65 §65.22)
+  if(act==="tkgo"){ tkGo(()=>{ const t=document.createElement("button"); t.dataset.act="go"; TK.on=false; onClubClick({ target:t }); }); return; }   // 半券を切って準備へ
   if(act==="comm")CL.chat=null;
   if(act==="sub"){ CL.sub[b.dataset.k]=b.dataset.v; if(b.dataset.v!=="set")CL.set=false; showClub(b.dataset.k==="club"); return; }   // 中のタブ(→docs/60 U2)
   if(act==="tab"){ CL.cab=null; CL.sub.club="club"; CL.tab=b.dataset.v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); return; }
@@ -3300,11 +3309,11 @@ function onClubClick(e){
       document.querySelectorAll(".pp-pager [data-p]").forEach(x=>x.setAttribute("aria-current",+x.dataset.p===CL.paperPg)); } return; }   // 新聞の面をめくる(→docs/34)
   if(act==="ppnext"){ ppTurn(1); return; }
   if(act==="paper"){ CL.paperDir=+b.dataset.i>CL.paperI?"r":"l"; CL.paperI=+b.dataset.i; CL.ppPg=0; if(CL.paperI===S.paper.length-1){ S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); } showClub(); return; }
-  if(act==="news"){ CL.paperI=S.paper.length-1; CL.ppPg=0; S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); showClub(); return; }   // 最新号の1面から開く
+  if(act==="news"){ CL.paperI=S.paper.length-1; CL.ppPg=0; S.paperSeen=paperKey(S.paper[CL.paperI]); persist(S); ppoOpen(()=>showClub()); return; }   // 最新号の1面から開く。机から取り出して広げる(→docs/65 §65.19)
   if(act==="brief"){ briefShow(); return; }
   if(act==="cupneed"){ const id=b.dataset.v; infoBar([compNm(id)+" ・ 出場条件: "+(ENTRY_NEED[id]||"条件なし(日程どおりに出場)")]); return; }   // 大会の札を押すと出場条件(→docs/45 §45.17)
   if(act==="brieftg"){ S.briefOff=!S.briefOff; cabSayAgain(); save(); showClub(true); return; }   // 秘書のアドバイスを出さない(→docs/46)
-  if(act==="paperclose"){ CL.paperI=null; CL.ppPg=0; showClub(); return; }
+  if(act==="paperclose"){ CL.paperI=null; CL.ppPg=0; ppoClose(()=>showClub()); return; }
   if(act==="scoop"){ const [t,n]=b.dataset.v.split(":").map(Number), a=(S.paper||[]).find(x=>x.term===t&&x.no===n);   // 秘書に調べてもらう(→docs/38)
     if(a&&scoopAsk(S,a.scoop)){ save(); infoBar(["🔎 "+secOf(S).name+" が調べてくれる(次の試合のあとに報告)"]); } showClub(true); return; }
   if(act==="scoopans"){ const out=scoopAnswer(S,+b.dataset.i); CL.msg=out; save(); showClub(true); return; }
@@ -3381,10 +3390,8 @@ function onClubClick(e){
   if(act==="secev"){ const ei=S.sec.ev, ev=SEC_EVENTS[ei], i=+b.dataset.i;
     if(ev&&ev.ch[i])CL.secDone={ q:"「"+secEvQ(S,ev)+"」", a:ev.ch[i][0], rx:secEvRx(S,ei,i), who:secOf(S).name };
     const r=answerSecEvent(S,i); if(r){ CL.msg=[r.line].concat(r.up?[r.up]:[]); save(); } showClub(true); return; }
-  if(act==="cupenter"){ enterCup(S,CL.fx.comp); save(); showClub(true); infoBar(["🏆 "+COMPS[CL.fx.comp].name+" にエントリーした。組み合わせが決まった"]); return; }
   if(act==="tagtip"){ infoBar(["🏷 "+b.dataset.n+" ― "+b.dataset.d+(b.dataset.l?"(あと "+b.dataset.l+")":"")]); return; }
   if(act==="taginfo"){ const t=teamTagsView(S).find(x=>x.id===b.dataset.v); if(t)infoBar(["🏷 "+t.name+" ― "+t.desc+(t.left?"(あと "+t.left+")":"")]); return; }
-  if(act==="skipslot"){ const r=skipSlot(S,CL.W); if(r){ save(); showClub(true); infoBar(r); } return; }
   if(act==="go"){ CL.flow="prep"; CL.comm=null; CL.pick=[]; CL.chat=null;
     // コーチングを使い切ったか、一度視察まで進んでいれば、視察から再開する(→docs/61 §61.6)
     CL.scout=S.g.step!=="train"&&(S.g.scouted||!commLeft(S)); CL.strat=false; itlPrep(()=>showClub()); return; }
@@ -3416,7 +3423,6 @@ function onClubClick(e){
   if(act==="mugo"){ sndUi("ok"); itlMatch(()=>{ CL.mu=false; CL.strat=false; CL.scout=false; startFixture(true); }); return; }
   if(act==="muback"){ CL.mu=false; sndUi("tap"); showClub(true); return; }
   if(act==="play"){ CL.mu=false; CL.strat=false; CL.scout=false; CL.mabOpen=false; CL.htOpen=false; startFixture(); }
-  else if(act==="decline"){ const nm=COMPS[CL.fx.comp].name; declineCup(S,CL.fx.comp); save(); showClub(true); infoBar([nm+" は棄権した。この大会の枠はフレンドリーマッチになる"]); }
   else if(act==="term"){ startNextTerm(S,CL.W); CL.msg=[]; save(); showClub(); }
   else if(act==="train"){ const i=+b.dataset.i; CL.trSel=CL.trSel===i?null:i; showClub(true); }   // 選ぶだけ。決定は下のボタン(→docs/14)
   else if(act==="trgo"&&CL.trSel!=null){
