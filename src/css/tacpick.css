@@ -1,0 +1,25 @@
+/* 戦略方針の選び方(→docs/65 §65.28)。js/tacpick.js の部品だけ。左が選べるもの、右がセットした枠 */
+#club .cabm.cpaper .cab-disp>.cab-view.tc-view:has(>.tp){position:relative}
+#club .tp{position:absolute;inset:0;z-index:30;display:grid;grid-template-columns:minmax(0,1fr) 168px;grid-template-rows:30px minmax(0,1fr);border-radius:5px 5px 0 0;overflow:hidden;color:#fff;background:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px) 0 0/5px 5px,#101117}
+#club .tp header{grid-column:1/3;display:flex;align-items:center;padding-left:12px;border-bottom:2px solid var(--w-red)} #club .tp header b{font:italic 900 17px/1 var(--f-num);letter-spacing:.05em}
+#club .tp header button{position:relative;margin:0 0 0 auto;width:56px;height:30px;padding:0;border:0;border-radius:0;cursor:pointer;background:linear-gradient(100deg,var(--w-red3),var(--w-red));clip-path:polygon(10px 0,100% 0,100% 100%,0 100%);color:#fff;font:900 19px/30px sans-serif}
+#club .tp .L{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 6px 6px 8px;scrollbar-width:none} #club .tp .L::-webkit-scrollbar{display:none}
+#club .tp :is(.i,.s){position:relative;display:flex;align-items:center;gap:8px;margin:0;border:0;border-radius:3px;color:#fff;font:inherit;font-weight:900;text-align:left;box-sizing:border-box;min-width:0} #club .tp button:is(.i,.s){cursor:pointer}
+#club .tp .i{width:100%;height:41px;margin-bottom:4px;padding:0 24px 0 6px;background:rgba(255,255,255,.08);font-size:15px;white-space:nowrap} #club .tp .i::after{content:"";position:absolute;right:10px;top:50%;width:7px;height:7px;margin-top:-4px;border:solid #8c92a0;border-width:2px 2px 0 0;transform:rotate(45deg)}
+#club .tp .ic{flex:none;width:33px;height:33px} #club .tp em{margin-left:auto;font:italic 900 15px/1 var(--f-num);color:#ffd76a}
+#club .tp .i.cur{background:#fffefb;color:#16171c;box-shadow:0 0 0 2px #ffd76a} #club .tp .i.cur::after{border-color:var(--w-red)} #club .tp .i.cur em{color:#8a6510}
+#club .tp .R{min-height:0;display:grid;grid-template-rows:repeat(var(--n,3),minmax(0,1fr));gap:6px;padding:6px 8px 8px 4px;background:rgba(0,0,0,.35)}
+#club .tp .s{width:100%;padding:0 8px;font-size:14.5px;line-height:18px;background:radial-gradient(rgba(255,255,255,.22) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(110deg,var(--w-red3),var(--w-red) 60%,var(--w-red2))} #club .tp .s>span{min-width:0} #club .tp .s em{position:absolute;right:6px;top:4px;font-size:13px}
+#club .tp .s.cur{box-shadow:0 0 0 3px #ffd76a} #club .tp .s.e{justify-content:center;background:none;border:2px dashed rgba(255,255,255,.3);color:rgba(255,255,255,.45);font:900 24px/1 var(--f-num)}
+#club .tp .mv{animation:tpIn .24s cubic-bezier(.2,.9,.3,1.2) both} @keyframes tpIn{from{transform:translateX(-40px) scale(.94);opacity:0}} #club .tp .L .mv{animation-name:tpOut} @keyframes tpOut{from{transform:translateX(40px);opacity:0}}
+#club .tp .R.shake{animation:tfShake .42s cubic-bezier(.36,.07,.19,.97) both} #club .tp .R.shake .s{box-shadow:inset 0 0 0 2px #ffd76a}
+/* ハーフタイムの指示: 名前の下に効き目 */
+#club .tp.m-ht{grid-template-columns:minmax(0,1fr) 174px} #club .tp.m-ht .i{height:auto;min-height:54px;padding:6px 22px 6px 9px;white-space:normal} #club .tp.m-ht :is(.i,.s){font-size:14px;line-height:18px}
+#club .tp .hf-fx{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:2px} #club .tp .hf-fx i{font:italic 900 13px/16px var(--f-num);white-space:nowrap;color:#ffd76a} #club .tp .hf-fx .d{color:#b4bac8} #club .tp .hf-fx em{position:static;margin:0;font-size:10px;color:inherit}
+#club .tp .s .hf-fx .d{color:#ffdbe0} #club .tp .i.cur .hf-fx i{color:#8a6510} #club .tp .i.cur .hf-fx .d{color:#5d5a55}
+#club .tp.m-rec small{display:block;font:italic 800 12px/14px var(--f-num);opacity:.75}
+@media(max-height:700px){#club .tp .i{height:35px} #club .tp.m-ht .i{min-height:46px;padding-top:4px;padding-bottom:4px} #club .tp .ic{width:27px;height:27px} #club .tp .R{gap:4px;padding-top:5px;padding-bottom:5px} #club .tp.m-ht .s{font-size:13px;line-height:16px} #club .tp.m-ht .s .hf-fx{margin:0} #club .tp.m-ht .s .hf-fx i{font-size:12px;line-height:13px}}
+/* 盤面: カーソルのスタイルが効く選手だけ明るく */
+#club .cabm.tp-on .sqc:not(.on){filter:grayscale(.7) brightness(.62)}
+#club .cab-info.tp-i>div{justify-content:center} #club .cab-info.tp-i p:last-child{opacity:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:13.5px;line-height:18px} #club .cab-info.tp-i em{margin:0;font:900 11px/16px var(--f-jp,inherit)}
+@media (prefers-reduced-motion:reduce){#club .tp *{animation:none!important}}

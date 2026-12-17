@@ -419,7 +419,7 @@ const TUNING={
   //   manH … 手前での選手の高さ / goalH … ゴールの高さ / standH … スタジアムの段ごとの奥のスタンドの高さ
   //   wallV … 奥の壁(広告の帯の下の端)の奥行き(0 = 奥のタッチライン。負は外側)/ boardH … 広告の帯の高さ / boardNLv … 帯の枠の数(スタジアムの段ごと)/ boardLed … LED になる段 / boardRot … LED のパートナーの枠が入れ替わる間(ms。→docs/35)
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
-  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, itl:{ fade:260, hold:750, out:380, open:420 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, tk:{ tear:560, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -831,19 +831,19 @@ const NAT_POOL=["ITA","ITA","ESP","FRA","GER","NED","POR","BRA","ARG","ENG","BEL
 const MAB_DEFAULT=["leader","half","morale"];
 /** 監督能力(→docs/10 §10.2 C)。名前は FOOTISTA 2021 にあったもの(調べて分かった10種 + 士気向上)と、wcc_f で足した3種 */
 const MAB=[
-  { id:"center",   name:"センターアタック強化", desc:"中央の選手(前線・中盤)の力が少し上がる" },
-  { id:"side",     name:"サイドアタック強化",   desc:"サイドの選手の力が少し上がる" },
-  { id:"counter",  name:"カウンターアタック強化", desc:"奪ってすぐの速い攻めが通りやすい" },
-  { id:"post",     name:"ポストプレイ強化",     desc:"FW がボールを受けやすく、空中戦に強い" },
-  { id:"duel",     name:"デュエル強化",         desc:"シュートを防ぐ・ボールを追う力が上がる" },
-  { id:"hotline",  name:"クラブホットライン強化", desc:"チャンスメイクのパスが効く" },
-  { id:"leader",   name:"リーダーシップ",       desc:"KP のスタイルの効き目が上がる" },
-  { id:"half",     name:"ハーフタイムケア",     desc:"ハーフタイムにスタミナが少し多く戻る" },
-  { id:"dfc",      name:"DFコーチング",         desc:"DF の力が少し上がる" },
-  { id:"stamina",  name:"スタミナコントロール", desc:"スタミナが減りにくい" },
+  { id:"center",   name:"センターアタック強化", sn:"センター攻撃", desc:"中央の選手(前線・中盤)の力が少し上がる" },
+  { id:"side",     name:"サイドアタック強化", sn:"サイド攻撃",   desc:"サイドの選手の力が少し上がる" },
+  { id:"counter",  name:"カウンターアタック強化", sn:"カウンター攻撃", desc:"奪ってすぐの速い攻めが通りやすい" },
+  { id:"post",     name:"ポストプレイ強化", sn:"ポストプレイ",     desc:"FW がボールを受けやすく、空中戦に強い" },
+  { id:"duel",     name:"デュエル強化", sn:"デュエル",         desc:"シュートを防ぐ・ボールを追う力が上がる" },
+  { id:"hotline",  name:"クラブホットライン強化", sn:"ホットライン", desc:"チャンスメイクのパスが効く" },
+  { id:"leader",   name:"リーダーシップ", sn:"リーダー",       desc:"KP のスタイルの効き目が上がる" },
+  { id:"half",     name:"ハーフタイムケア", sn:"HT ケア",     desc:"ハーフタイムにスタミナが少し多く戻る" },
+  { id:"dfc",      name:"DFコーチング", sn:"DF 強化",         desc:"DF の力が少し上がる" },
+  { id:"stamina",  name:"スタミナコントロール", sn:"スタミナ", desc:"スタミナが減りにくい" },
   { id:"morale",   name:"士気向上",             desc:"全員の力がほんの少し上がる" },
-  { id:"setpiece", name:"セットプレイ強化",     desc:"FK・CK・PK が決まりやすい" },
-  { id:"saving",   name:"セービング強化",       desc:"GK のセーブが上がる" },
+  { id:"setpiece", name:"セットプレイ強化", sn:"セットプレイ",     desc:"FK・CK・PK が決まりやすい" },
+  { id:"saving",   name:"セービング強化", sn:"セービング",       desc:"GK のセーブが上がる" },
   { id:"spurt",    name:"ラストスパート",       desc:"75分以降、全員の力が上がる" }
 ];
 const MAB_RANK=["I","II","III","マスター"];

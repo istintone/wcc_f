@@ -71,6 +71,7 @@ let ibT=0;
 function ibPaint(fresh){
   const el=document.querySelector("#club .cab-info"); if(!el)return; clearTimeout(ibT);
   const S=CL.S, B=ibSt(), t=Date.now(), w=cabSayOf(), say=w&&B.off!==w.k;
+  { const tp=tpInfo(); if(tp){ el.dataset.k=""; el.className="cab-info tp-i"; el.innerHTML='<i>INFO</i><div><p>'+tp+'</p></div>'; return; } }   // チームスタイルを選んでいる間は、その説明
   if(B.q.length||(say&&t<B.hold))ibT=setTimeout(()=>{ if(B.q.length)ibNext(B); else ibPaint(true); },B.q.length?TUNING.view.ib.step:B.hold-t+20);
   if(say&&t>=B.hold&&!B.q.length){
     const on=el.dataset.k===w.k; el.dataset.k=w.k; el.className="cab-info say"+(on||B.seen===w.k?"":" in"); B.seen=w.k;

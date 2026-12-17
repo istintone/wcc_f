@@ -48,8 +48,8 @@ const TUT_CLUB=[
     ["#club .alb","CARDS です。試合のあとに引いたカードがここに集まります。押すと大きく見られます。"] ] },
   { id:"season", when:()=>CL.tab==="season"&&!CL.flow, steps:[
     ["#club .cl-main","SEASON です。日程と順位、大会の勝ち上がりが見られます。相手のクラブを押すと、スカウティングレポートが開きます。"] ] },
-  { id:"mgr", when:()=>CL.tab==="mgr"&&!CL.flow&&!!document.querySelector("#club .mgr-card"), steps:[
-    ["#club .mgr-card","MANAGER です。監督の記録と歴代の任期、秘書や設定もここにあります。"] ] },
+  { id:"mgr", when:()=>CL.tab==="mgr"&&!CL.flow&&!!document.querySelector("#club .md-id"), steps:[
+    ["#club .md-id","MANAGER です。監督の記録と歴代の任期、秘書や設定もここにあります。"] ] },
   { id:"club", when:()=>CL.tab==="club"&&!CL.flow, steps:[
     ["#club .dk-card","CLUB です。クラブの成績がここにまとまっています。スタジアム・施設・スポンサー・トロフィーは、押すとくわしく見られます。"] ] } ];
 /** 練習試合の案内(→docs/36 §36.3)。try … その操作をすると次へ */

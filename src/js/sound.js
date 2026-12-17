@@ -148,11 +148,18 @@ function sndFlip(){
   if(!sndOk())return;
   const t=now(); noiseBurst(t,0.26,0.13,"bandpass",500,2400,0.8); noiseBurst(t+0.42,0.05,0.22,"lowpass",700,260,0.7);
 }
-/** 半券をミシン目で切る */
-function sndTear(){
+/** 紙にペンで署名する。d … 長さ(秒) */
+function sndPen(d){
   if(!sndOk())return;
-  const t=now(); for(let i=0;i<7;i++)noiseBurst(t+i*0.03,0.035,0.14+i*0.015,"bandpass",2600+i*260,3600+i*260,0.8);
-  noiseBurst(t+0.22,0.12,0.12,"highpass",3000,1800,0.7);
+  const t=now(), n=7; for(let i=0;i<n;i++)noiseBurst(t+d*i/n,d/n*(0.6+Math.random()*0.3),0.05+Math.random()*0.04,"bandpass",2600+Math.random()*900,3600+(i%2)*900,1.2);
+}
+/** 半券をミシン目で切る */
+/* at … ミシン目が1つずつ切れる時刻(ms) */
+function sndPeel(at){
+  if(!sndOk())return;
+  const t=now(), L=at||[0,30,60,90,120,150,180];
+  L.forEach((ms,i)=>{ const k=i/L.length, x=t+ms/1000; noiseBurst(x,0.028,0.13+k*0.07,"bandpass",2500+k*1500+Math.random()*500,3400+k*1500,0.9); noiseBurst(x+0.008,0.02,0.05,"highpass",4200,5200,0.7); });
+  noiseBurst(t+L[L.length-1]/1000+0.03,0.13,0.13,"highpass",3000,1700,0.7);
 }
 /** キラキラ(ワールドクラス・レジェンドのカード、覚醒) */
 function sndShimmer(big){

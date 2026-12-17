@@ -60,15 +60,33 @@ function tkGo(go){
   if(TK.on||!tkFront())return;
   if(tkAsk()){ tkNudge(); return; }
   const t=tkNow(), st=t&&t.querySelector(".tk-st"); if(itlOff()||!st){ go(); return; }
-  const ms=TUNING.view.tk.tear, r=st.getBoundingClientRect(), el=document.createElement("div");
-  el.className="tk-fly"; el.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";
-  el.innerHTML='<div class="dk-t">'+st.outerHTML+'</div>'; document.getElementById("club").appendChild(el);
-  t.classList.add("torn"); sndTear();
-  tkRun(async()=>{
-    // 右の端から裂けて、左で離れてから落ちる
-    await tkAnim(el,[{ offset:0, transform:"none", easing:"cubic-bezier(.4,0,.6,1)" },{ offset:0.42, transform:"translate(0,3px) rotate(5deg)", opacity:1, easing:"cubic-bezier(.5,0,.9,.5)" },{ offset:1, transform:"translate(-14px,"+Math.round(innerHeight*0.3)+"px) rotate(15deg)", opacity:0 }],ms);
-    go();
-  });
+  const el=tkPeelEl(st); document.getElementById("club").appendChild(el); t.classList.add("torn");
+  tkRun(async()=>{ await tkPeel(el); go(); });
+}
+/** 半券の写しを縦の細い帯に切って、左の端から入れ子につなぐ。つなぎ目を少しずつ曲げると、紙がめくれて見える */
+function tkPeelEl(st){
+  const r=st.getBoundingClientRect(), n=TUNING.view.tk.strips, w=r.width/n, el=document.createElement("div"), face=st.outerHTML;
+  el.className="tk-fly tk-peel"; el.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";
+  let at=el; el._s=[];
+  for(let i=0;i<n;i++){ const s=document.createElement("div"); s.className="sp"; s.style.cssText="left:"+(i?w:0)+"px;width:"+(i<n-1?w+2.5:w)+"px";
+    s.innerHTML='<div class="tkf"><div class="dk-t" style="left:'+(-w*i)+'px;width:'+r.width+'px">'+face+'</div><u></u></div><div class="tkb"><u></u></div>';
+    at.appendChild(s); el._s.push({ s, u:s.querySelectorAll("u") }); at=s; }
+  return el;
+}
+/** 右の端からミシン目に沿ってピリピリと裂け、めくれながら左へ進む。離れたら落ちる */
+function tkPeel(el){
+  const V=TUNING.view.tk, n=el._s.length, turn=V.turn, m=V.bend, jit=[]; for(let i=0;i<V.ticks;i++)jit.push(0.5+Math.random());
+  const sum=jit.reduce((a,b)=>a+b,0); let acc=0; const T=jit.map(x=>(acc+=x/sum)); sndPeel(T.map(x=>x*V.tear));
+  const pose=f=>{ let a=0;   // f … まだ付いている帯の数。そこから先を m 本かけて turn 度まで丸める
+    el._s.forEach((x,i)=>{ const d=i-f, k=d<=0?0:d<1?d:1, th=i&&a<turn?Math.min(turn-a,k*turn/m):0; a+=th; x.s.style.transform=th?"rotate3d(.3,.95,0,"+(-th).toFixed(2)+"deg)":"none";
+      const q=a*Math.PI/180; x.u[0].style.opacity=(Math.sin(Math.min(q,1.5))*0.45).toFixed(2); x.u[1].style.opacity=(Math.max(0,-Math.cos(q+0.35))*0.1).toFixed(2); }); };
+  return new Promise(ok=>{ const t0=performance.now();
+    const step=now=>{ if(!el.isConnected){ ok(); return; } const p=Math.min(1,(now-t0)/V.tear);
+      // ミシン目を1つずつ: 引っかかって、はじける
+      let i=T.findIndex(x=>x>=p); if(i<0)i=T.length-1; const a=i?T[i-1]:0, q=(p-a)/(T[i]-a||1), g=(i+Math.pow(q,3))/T.length;
+      pose(n*(1-g)); if(p<1){ requestAnimationFrame(step); return; }
+      el.animate([{ transform:"none", opacity:1 },{ opacity:1, offset:0.5 },{ transform:"translate(-26px,"+Math.round(innerHeight*0.22)+"px) rotate(-9deg)", opacity:0 }],{ duration:V.drop, easing:"cubic-bezier(.45,0,.9,.55)", fill:"both" }).finished.then(ok,ok); };
+    pose(n); requestAnimationFrame(step); });
 }
 /** まだ返事をしていない: 端末の問いへ目を向ける */
 function tkNudge(){

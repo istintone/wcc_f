@@ -141,7 +141,7 @@ function endTerm(S){
   if(typeof awTermEnd==="function")awTermEnd(S);   // 任期の賞(→docs/37)。授賞式は任期の終わりの画面の前に
   const T=TUNING.term, x=termFacts(S), title=pickTitle(S,x);
   // 任期の終わりで決着しなかった指令は「打ち切り」(年俸は動かない。→docs/22)
-  if(S.mis){ (S.ts.misLog||(S.ts.misLog=[])).push({ text:S.mis.text, ok:null, v:0 }); S.mis=null; }
+  if(S.mis){ (S.ts.misLog||(S.ts.misLog=[])).push({ text:S.mis.text, comp:S.mis.comp, ok:null, v:0 }); S.mis=null; }
   // クラブの期待(→docs/16 §16.3): 獲得賞金が期待値に届けば上乗せ。オーナーの指令の増減も足す
   // 年俸(→docs/28): 任期の評価 P と、今の年俸で求められる評価 R で上げ下げ。称号は年俸に直接足さず、格が評価に入る
   const cp=S.cprof&&!S.cprof.legacy?S.cprof:null;

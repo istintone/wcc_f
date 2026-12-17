@@ -127,7 +127,6 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:h
 .cd .ycm{display:none;position:absolute;left:2px;top:15px;width:6px;height:9px;background:#ffd84a;border-radius:1px}
 .cd.booked .ycm{display:block}
 
-
 /* ---- 連携の線 ---- */
 #links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .lk{stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-linecap:round}
@@ -189,8 +188,6 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:h
 #club p{margin:4px 0;font-size:13px}
 #club .dim{color:var(--dim);font-size:11.5px}
 #club ul{margin:6px 0 0;padding-left:18px;font-size:11.5px;line-height:1.6}
-#club .sc2{font-size:15px;text-align:center;margin:2px 0 4px}
-#club .sc2 b{font-size:28px;font-variant-numeric:tabular-nums;margin:0 8px}
 #club .opp{display:flex;gap:10px;align-items:center;margin:6px 0 10px}
 #club .opp .chip{flex:0 0 12px;height:44px;border-radius:3px}
 #club .opp b{display:block;font-size:15px}
@@ -264,22 +261,7 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:h
 #club .kinfo .get{color:var(--good)} #club .kinfo .lose{color:var(--bad)}
 #club .hint{color:var(--accent);font-size:11.5px}
 #club .sq tr{cursor:pointer} #club .sq tr.sel td{background:#2a2412}
-#club .tend .ttl{text-align:center;margin:6px 0 10px;padding:12px 8px;border-radius:10px;
-  background:linear-gradient(180deg,#2a2412,#161d2e);border:1px solid var(--accent)}
-#club .tend .ttl small{display:block;font-size:10.5px;color:var(--dim)}
-#club .tend .ttl b{display:block;font-size:28px;color:var(--accent);letter-spacing:.08em;margin:2px 0}
-#club .tend .ttl i{display:block;font-style:normal;font-size:10.5px;color:var(--dim)}
-#club .tend .sal{display:flex;gap:8px;margin:8px 0}
-#club .tend .sal div{flex:1;text-align:center;padding:6px;border-radius:8px;background:#101726}
-#club .tend .sal small{display:block;font-size:10.5px;color:var(--dim)}
-#club .tend .sal b{font-size:20px;font-variant-numeric:tabular-nums}
-#club .tend .sal i{font-style:normal;font-size:10.5px;color:var(--dim)}
-#club .tend .sal .up{display:inline-block;margin-left:4px;padding:0 4px;border-radius:3px;background:var(--good);color:#101726;font-size:10.5px}
 #club h4{margin:10px 0 4px;font-size:11.5px;color:var(--accent)}
-#club .fol{list-style:none;padding:0;margin:0}
-#club .fol li{padding:5px 0;border-top:1px solid var(--line);font-size:11.5px}
-#club .fol li b{margin-right:6px}
-#club .fol small{color:var(--dim)}
 
 /* ---- 育成 ---- */
 #club .btn-main:disabled{opacity:.45}
@@ -402,36 +384,16 @@ html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:h
   border:1px solid #46557a;color:#fff;border-radius:16px;padding:5px 10px;font-size:10.5px}
 
 /* 対戦カード */
-.sc-vs{justify-content:space-between!important;padding-top:calc(env(safe-area-inset-top) + 8px)!important;
-  background:linear-gradient(160deg,#141c30 0%,#0a0f1c 50%,#141c30 100%)}
-.vs-band{width:100%;text-align:center;padding:8px 0;background:linear-gradient(90deg,transparent,rgba(201,162,58,.25),transparent);
-  border-top:1px solid #c9a23a;border-bottom:1px solid #c9a23a;animation:fadeIn .4s .3s both}
-.vs-band i{font-style:normal;font-size:11px;color:#bcd2f2;margin-right:8px}
-.vs-band b{font-size:17px;font-style:italic;font-weight:900;color:#ffe28a} .vs-band em{font-style:normal;font-size:12px;margin-left:8px}
-.vs-side{width:100%;display:flex;align-items:center;gap:14px;padding:14px 14px;position:relative;
-  background:linear-gradient(90deg,var(--tc),transparent 85%);clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
-.vs-side.away{flex-direction:row-reverse;text-align:right;background:linear-gradient(270deg,var(--tc),transparent 85%);
-  clip-path:polygon(6% 0,100% 0,100% 100%,0 100%)}
-.vs-side.home{animation:fromL .5s .45s cubic-bezier(.2,1.2,.4,1) both} .vs-side.away{animation:fromR .5s .75s cubic-bezier(.2,1.2,.4,1) both}
+
 @keyframes fromL{from{transform:translateX(-110%)}to{transform:none}} @keyframes fromR{from{transform:translateX(110%)}to{transform:none}}
-.vs-em{filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
-.vs-info{flex:1;min-width:0}
-.vs-info>b{display:block;font-size:20px;font-weight:900;font-style:italic;text-shadow:0 2px 0 rgba(0,0,0,.6);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vs-info>small{display:block;font-size:11px;color:#ffe28a}
-.vs-kp{margin-top:4px;font-size:12px;font-weight:700}
-.vs-kp i{font-style:normal;font-size:9px;font-weight:900;padding:0 4px;margin-right:5px;background:#f2c14e;color:#201400}
-.vs-kp em{display:block;font-style:normal;font-size:10px;color:#bcd2f2}
+
 .ax{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;margin-top:6px}
 .ax span{display:grid;grid-template-columns:22px 1fr;align-items:center;gap:3px;font-size:10.5px}
 .ax i{font-style:normal;color:#bcd2f2} .ax em{height:4px;background:rgba(0,0,0,.45)}
 .ax u{display:block;height:100%;background:linear-gradient(90deg,#5fd3ff,#ffe28a)}
-.vs-side.away .ax span{grid-template-columns:1fr 22px} .vs-side.away .ax i{order:2} .vs-side.away .ax em{transform:scaleX(-1)}
-.vs-mark{font-size:84px;font-weight:900;font-style:italic;line-height:1;letter-spacing:-.04em;
-  background:linear-gradient(180deg,#fff,#ffe28a 50%,#d9a52e);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 5px 0 rgba(0,0,0,.6));animation:vsIn .5s 1.1s cubic-bezier(.2,1.8,.4,1) both}
+
 @keyframes vsIn{from{transform:scale(3) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
-.vs-note{font-size:12px;color:#ffe28a;margin-bottom:28px}
+
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
 /* 結果 */
@@ -639,7 +601,7 @@ body.th-bk{
 /* ---- 書体 ---- */
 .k-no,.k-pos,.k-rar,.k-st b{font-family:"Oswald","Arial Narrow","Helvetica Neue",system-ui,sans-serif}   /* カードは触らない */
 .th-wr #hudScore,.th-wr #hudClock,.th-wr .tn,
-#scene .logo b,#scene .vs-mark,#scene .res-word,#scene .rn,#scene .pk-head b,#scene .touch,
+#scene .logo b,#scene .res-word,#scene .rn,#scene .pk-head b,#scene .touch,
 .th-wr #club .chd .num b,.th-wr #pad .tac,.th-wr .btn-shoot,.th-wr #flash b,.th-wr .cd .no{font-family:var(--f-num)}.th-wr #cpad .tac{font-family:var(--f-num)}
 
 /* =========================================================================
@@ -743,19 +705,9 @@ body.th-bk{
 .th-wr .sc-title .snd{background:var(--t-card);color:var(--t-ink);border:1px solid var(--t-rule)}
 
 /* 対戦カード: 上に自クラブ(赤の帯)、下に相手(黒の帯) */
-.th-wr .sc-vs{background:var(--t-paper)}
-.th-wr .vs-band{background:var(--t-black);border:0;color:#fff;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%)}
-.th-wr .vs-band b{color:var(--t-gold2)} .th-wr .vs-band i{color:#bbb}
-.th-wr .vs-side{background:linear-gradient(90deg,var(--t-sub) 0 70%,var(--t-sub2));color:#fff;
-  box-shadow:inset 8px 0 0 var(--tc)}
-.th-wr .vs-side.away{background:linear-gradient(270deg,var(--t-black) 0 70%,#333);box-shadow:inset -8px 0 0 var(--tc)}
-.th-wr .vs-info>small{color:var(--t-gold2)}
-.th-wr .vs-kp em{color:rgba(255,255,255,.75)}
+
 .th-wr .ax i{color:rgba(255,255,255,.8)} .th-wr .ax em{background:rgba(0,0,0,.3)}
 .th-wr .ax u{background:linear-gradient(90deg,#fff,var(--t-gold2))}
-.th-wr .vs-mark{font-size:110px;font-weight:700;color:var(--t-ink);-webkit-text-fill-color:var(--t-ink);background:none;
-  filter:drop-shadow(5px 5px 0 var(--t-gold2));transform:skewX(-10deg)}
-.th-wr .vs-note{color:var(--t-sub)}
 
 /* 結果: 勝ち = 赤 / 負け = 黒 / 引き分け = 紙 */
 .th-wr .sc-res.r-win{background:var(--t-sub);color:#fff}
@@ -867,9 +819,6 @@ body.th-bk{
 .th-wr #club h3 small{color:var(--t-mute)}
 .th-wr #club .next{border-left:0;background:linear-gradient(180deg,#fff,#fbf8f2)}
 .th-wr #club .next h3{color:var(--t-sub)}
-.th-wr #club .tend .ttl{background:var(--t-sub);border:0;color:#fff}
-.th-wr #club .tend .ttl b{color:#fff} .th-wr #club .tend .ttl small,.th-wr #club .tend .ttl i{color:rgba(255,255,255,.85)}
-.th-wr #club .tend .sal div{background:var(--t-paper2)}
 .th-wr #club .msg{border-left:5px solid var(--t-gold)}
 .th-wr #club .tr,.th-wr #club .tab,.th-wr #club .ints .tab{background:#fff;color:var(--t-ink);border:1px solid var(--t-rule);border-radius:2px}
 .th-wr #club .tr small,.th-wr #club .tab small{color:var(--t-mute)}
@@ -1321,7 +1270,6 @@ body.th-bk{
   background:#fff;color:var(--t-ink);border:2px solid var(--t-ink);transform:skewX(-8deg)}
 #club .sptile h3 .logo.t2{background:var(--t-gold2)}
 #club .sptile .boost{margin:4px 0 0;font-size:var(--fs-xs,10.5px);font-weight:700;color:#1d5fbf}
-.vs-sp{display:inline-block;margin-top:3px;padding:1px 8px;font-size:11px;font-weight:900;letter-spacing:.04em;background:#fff;color:#121212;transform:skewX(-8deg)}
 
 /* スポンサーのマスタ(業種 × ☆) */
 #club .spo.r1,#club .spo.r2{border-left-color:#8a8a8a} #club .spo.r3{border-left-color:#1d5fbf} #club .spo.r4,#club .spo.r5{border-left-color:var(--t-gold)}
@@ -1331,7 +1279,6 @@ body.th-bk{
 #club .sptile h3 .logo.r4,#club .sptile h3 .logo.r5{background:var(--t-gold2)}
 
 /* 対戦カード: 画面の高さの中央にそろえる */
-.sc-vs{justify-content:center!important;gap:16px}
 
 /* ---- ブラッシュアップ会議 第1弾(→docs/09) ---- */
 /* カードの文字が重ならないように: レア名は右端の細い帯、能力の列は少し下へ、スキル名はカードNo. の手前まで */
@@ -1659,7 +1606,6 @@ body.th-bk{
   font-family:var(--f-num);font-size:10px;font-weight:700;line-height:14px;text-align:center;z-index:3}
 
 /* 相手監督の性格(→docs/13 §13.5) */
-.vs-coach{display:inline-block;margin-top:3px;padding:1px 8px;font-size:11px;font-weight:900;letter-spacing:.04em;background:rgba(0,0,0,.55);color:#ffe28a;border:1px solid #ffe28a;transform:skewX(-8deg)}
 
 /* ---- ブラック × レッド(既定)で、白を直に書いている部品を暗い面に(→docs/07 §7.8) ----
    カード(.kc)と試合の盤面の札(.cd)は「印刷物」なので白のまま。新聞とチャットの吹き出しも紙のまま */
@@ -1767,11 +1713,7 @@ body.th-bk{
 .th-bk .btn-keeper.on,.th-bk .btn-shoot.armed{background:linear-gradient(180deg,#f7d77c,#c9971f);color:#201400}
 .th-bk #pad .btn-kp{border-radius:2px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}.th-bk #cpad .btn-kp{border-radius:2px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
 /* ---- 場面の空きを選手の絵で埋める(→docs/14 第3弾) ---- */
-#scene .vs-side{position:relative;overflow:visible}
-#scene .vs-art{position:absolute;bottom:-6px;height:150px;image-rendering:pixelated;opacity:.95;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));z-index:0}
-#scene .vs-side.home .vs-art{right:-6px}
-#scene .vs-side.away .vs-art{left:-6px;transform:scaleX(-1)}
-#scene .vs-side .vs-info,#scene .vs-side .vs-em{position:relative;z-index:1}
+
 #scene .res-mvp{position:relative;padding-right:84px}
 #scene .res-mvp .mvp-art{position:absolute;right:0;bottom:-6px;height:96px;image-rendering:pixelated;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
 /* 結果の採点表: 暗いテーマでは暗いセルに、色は数字だけ(→docs/14 第3弾) */
@@ -1789,7 +1731,7 @@ body.th-bk{
 @keyframes glInO{from{transform:translateX(-40%) scaleX(-1) scale(.8);opacity:0}to{transform:scaleX(-1)}}
 /* 白い地に暗いテーマの文字色が乗っていた所(→docs/14 第4弾) */
 .th-bk #flash i{color:#121212}
-.th-bk .vs-kp,.th-bk #scene .vs-kp{color:#121212}
+
 .th-bk #club .logo{color:#121212;border-color:#121212}
 /* 結果の採点を両チームの2列に(→docs/14) */
 .res-rt.two{grid-template-columns:1fr 1fr;align-items:start}
@@ -1830,11 +1772,7 @@ body.th-bk{
 #club .graph-r .gr-list li{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--t-rule)}
 #club .graph-r .gr-list b{font-family:var(--f-num)} #club .graph-r .gr-list b.pos{color:#2fb26a} #club .graph-r .gr-list b.neg{color:#ff6a7e}
 /* 対戦カード: VS の横に両チームのレーダー */
-#scene .vs-mid{display:flex;align-items:center;justify-content:center;gap:6px}
-#scene .vs-radar{width:150px}
-#scene .vs-radar p{margin:-4px 0 0;text-align:center;font-family:var(--f-num);font-size:11px;color:#dfe3ea}
-#scene .vs-radar p i{display:inline-block;width:10px;height:10px;margin:0 3px 0 6px;vertical-align:-1px}
-#scene .vs-radar p i.h{background:#e01f3d} #scene .vs-radar p i.a{background:#4aa3ff}
+
 /* カードの裏 */
 .cardback{position:relative;padding:10px;border-radius:6px;color:#eef0f4;background:linear-gradient(160deg,#20242e,#13161d);border:1px solid #3a404e;
   box-shadow:inset 0 0 0 3px rgba(255,255,255,.04);overflow:hidden}
@@ -1860,13 +1798,10 @@ body.th-bk{
 .cb-foot .cb-rare b{color:#b99bff;letter-spacing:.06em;margin-right:4px}
 .cb-now b.lo{color:#ff6a7e} .cb-now b.md{color:#f0cf75} .cb-now b.hi{color:#2fb26a}
 #club .kdet.back{display:block}
-#scene .vs-mid{gap:0}
-#scene .vs-mid .vs-mark{font-size:88px}
-#scene .vs-radar{width:190px}
+
 /* 試合中の詳細の枠: カードの裏を載せるので暗く */
 /* VS を挟んで左右にレーダー */
-#scene .vs-mid .vs-mark{font-size:64px;flex:0 0 auto;margin:0 -4px}
-#scene .vs-mid .vs-radar{width:auto;flex:1;max-width:160px}
+
 /* ---- タイトル: オーナーが作ったロゴ(白黒反転の版。→docs/14 §14.17) ---- */
 #scene .logo .lg-img{display:block;width:min(68vw,270px);height:auto;filter:drop-shadow(0 6px 16px rgba(0,0,0,.6));animation:lgIn .9s .1s cubic-bezier(.2,.9,.3,1.1) both}
 @keyframes lgIn{from{opacity:0;transform:scale(.82) rotate(-25deg)}}
@@ -1896,7 +1831,6 @@ body.th-wr:not(.th-bk) #scene.sc-title .touch{color:var(--t-sub);text-shadow:non
 /* ---- レーダーの線と軸の名前: 暗い地では明るく、明るい地(白 × レッド)では濃く(→docs/14 §14.20) ---- */
 .radar{color:#dfe3ea}
 body.th-wr:not(.th-bk) .radar{color:#2a2f3a}
-body.th-wr:not(.th-bk) #scene .vs-radar p{color:var(--t-ink)}
 
 /* ---- トロフィーの棚(CLUB。→docs/14 §14.20): 4つずつ棚に並べる。取ったものは金・銀・銅で光り、回数と「今期」が付く ---- */
 #club .tro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 4px;margin-top:2px;
@@ -1953,18 +1887,6 @@ body.th-wr:not(.th-bk) #scene .vs-radar p{color:var(--t-ink)}
 
 /* ---- 対戦カード: KP の絵は帯の外の入れ物に置き、下の端は帯にそろえて上にだけ飛び出させる(→docs/14 §14.22)。
    帯には斜めの切り抜き(clip-path)があり、中に置くと絵も切れていた ---- */
-#scene .vs-wrap{position:relative;width:100%}
-#scene .vs-wrap.home{animation:fromL .5s .45s cubic-bezier(.2,1.2,.4,1) both}
-#scene .vs-wrap.away{animation:fromR .5s .75s cubic-bezier(.2,1.2,.4,1) both}
-#scene .vs-wrap>.vs-side{animation:none}
-#scene .vs-wrap>.vs-art{position:absolute;bottom:0;height:172px;z-index:2;image-rendering:pixelated;opacity:1;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
-#scene .vs-wrap.home>.vs-art{right:2px}
-#scene .vs-wrap.away>.vs-art{left:2px;transform:scaleX(-1)}
-
-#scene .vs-wrap.home>.vs-side{padding-right:100px}
-#scene .vs-wrap.away>.vs-side{padding-left:100px}
-#scene .vs-wrap .vs-info b{white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#scene .vs-wrap.home{margin-top:26px}
 
 /* ---- ロッカールームの背景(→docs/14 §14.24): チームの色を沈めた地 + エンブレムを敷いた壁 + 大きな盾 + スラッシュ + 関係者テープ(lockerBgHtml) ---- */
 #scene.sc-lock,.th-wr #scene.sc-lock,body.th-bk #scene.sc-lock{background:#07080b!important}
@@ -2042,8 +1964,6 @@ body.th-wr:not(.th-bk) .radar text.gd{fill:#b07d0a}
 #club .exp-tile .et-bar{display:block;height:6px;margin-top:5px;background:rgba(127,127,127,.25)}
 #club .exp-tile .et-bar u{display:block;height:100%;background:var(--t-sub,#c8102e)} #club .exp-tile .et-bar u.ok{background:#e8b11c}
 #club .exp-tile .et-mis{margin:6px 0 0;font-size:var(--fs-s,12px)} #club .exp-tile .et-mis b{color:var(--t-sub,#c8102e)}
-#club .texp{list-style:none;margin:4px 0 8px;padding:0;font-size:var(--fs-s,12px)}
-#club .texp li{padding:3px 0;border-bottom:1px solid var(--t-rule,#ddd)} #club .texp li.ok{color:#1f9d55} #club .texp li.ng{color:#c8102e}
 body.th-bk #club .offers .ofc,body.th-bk #club .exp-tile{background:linear-gradient(180deg,rgba(20,24,40,.9),rgba(10,12,22,.92));border-color:var(--n-line2)}
 
 /* ---- SEASON の日程(scheduleHtml。→docs/14 §14.26): 進行表。行の高さ・列の幅をそろえる ---- */
@@ -2670,7 +2590,7 @@ body[class] #club .sc-rbox .scout-sec .sec-nm{color:#ff5a6e}
 #club .pt-row .tg.unq{color:#fff}
 #club .tag-ev .pl-av img{object-fit:cover;object-position:50% 8%;transform:scale(1.5);transform-origin:50% 15%}
 /* 対戦カードの TOUCH: 白い地でも見えるようにタイトルと同じ赤 */
-body.th-wr:not(.th-bk) #scene.sc-vs .touch{color:var(--t-sub);text-shadow:none}
+
 /* パックを引く: PULL と下向きの矢印(→docs/14 §14.62) */
 .pk-pull{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--f-num);font-style:italic;font-weight:800;font-size:24px;letter-spacing:.3em;margin-left:.3em;color:#fff;text-shadow:0 0 12px rgba(255,42,80,.8)}
 .pk-pull i{font-style:normal;font-size:26px;line-height:1;margin-right:.3em;animation:pullDown 1s ease-in-out infinite}
@@ -3227,7 +3147,7 @@ body.th-bk #club .tbl tr.me{background:linear-gradient(90deg,rgba(255,42,80,.24)
 #club .gg-calc b.up{color:#1f8a4c} #club .gg-calc b.dn{color:#c8102e}
 #club .gg-calc i{font-style:normal;opacity:.6;margin:0 4px}
 #club .gg-gr{margin:0;padding:0}
-.vs-ovr{display:block;margin-top:2px;font-family:var(--f-num);font-style:italic;font-weight:800;font-size:13px;letter-spacing:.04em}
+
 #club .gg-gr{list-style:none}
 #club .gg-gr li{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid rgba(127,127,127,.25)}
 #club .gg-gr li>span{display:flex;align-items:baseline;gap:8px}
@@ -3675,7 +3595,7 @@ body[class] #cap.ht .cap-bar{position:absolute;left:0;right:0;bottom:0;width:100
 body[class] #cap.ht .cap-bar u{background:#c8102e}
 /* 勝ち抜き戦の印(→docs/14 §14.158): キックオフの字幕と対戦カードの画面に KNOCK OUT MATCH */
 #cap small.ko{display:block;margin-top:2px;font-family:var(--f-num),sans-serif;font-style:italic;font-weight:800;font-size:12px;letter-spacing:.2em;color:#ffe28a}
-#scene .vs-note{font-family:var(--f-num),sans-serif;font-style:italic;font-weight:800;letter-spacing:.16em}
+
 /* 字幕の残り時間のゲージは、両端から中央へ減る(→docs/14 §14.159) */
 body[class] #cap .cap-bar u{margin:0 auto}
 /* 字幕が閉じる動き(→docs/14 §14.160): 上下の赤い線が中央へ寄って光の線になり、横に縮んで消える。長さは TUNING.play.capOff と合わせる */
@@ -3696,7 +3616,7 @@ body[class] #hudComp b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orie
 body[class] #hudComp i{display:block;font-style:italic;font-size:9.5px;font-weight:900;color:#111;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #cap small.en{font-family:var(--f-num),sans-serif;font-style:italic;font-weight:800;letter-spacing:.1em}
 /* グラフの凡例のチームの色(白いチームでも見えるように縁。→docs/14 §14.164) */
-#scene .vs-radar p i{box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+
 /* 答えたあとの会話(→docs/14 §14.165): 監督の答え(右・赤)→ 少し間をおいて相手のリアクション(左・白) */
 #club .sec-ev.done>div{flex:1;min-width:0}
 #club .sec-ev.done .tk-me{display:flex;justify-content:flex-end;margin-top:7px}
@@ -3943,8 +3863,6 @@ body[class] #club .pr-box .km-head{background:#1a1a1a!important;color:#fff!impor
 #club .exp-tile .et-mis{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin-top:8px;padding-top:6px;border-top:1px dotted rgba(0,0,0,.2)}
 #club .exp-tile .et-mis em{margin-left:auto;font-style:normal;font-size:var(--fs-xs,10.5px);font-weight:800;color:#666}
 /* 任期の評価の内訳(→docs/28 §28.5) */
-#club .tend .tev li{display:flex;justify-content:space-between}
-#club .tend .sal i.dn{color:#1d5fbf}
 /* 大きなカード(表と裏)は、どの画面でも 230 × 322 の1枚に固定して描き、置き場所の幅に合わせて丸ごと縮める・広げる(--kz は k3dFit が入れる。→docs/14 §14.199)
    字の大きさ・行の間は外側の画面の決まりに頼らず、ここで決める(CARDS と排出の画面で必ず同じになるように) */
 :is(#club,#scene) .k3d-f .kc,:is(#club,#scene) .k3d-b .kb{width:230px!important;height:322px!important;max-width:none!important;aspect-ratio:auto!important;zoom:var(--kz,1)}
@@ -4248,7 +4166,7 @@ body.th-bk #club .cr{border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(10
 
 /* ---- 場面(タイトル以外の場面の TOUCH・見出し) ---- */
 body.th-bk #scene .touch{font-family:var(--f-disp);font-style:italic;font-weight:800;letter-spacing:.4em}
-body.th-bk #scene .res-word,body.th-bk #scene .vs-mark,body.th-bk #scene .rn b{font-family:var(--f-disp);font-style:italic;font-weight:800}
+body.th-bk #scene .res-word,body.th-bk #scene .rn b{font-family:var(--f-disp);font-style:italic;font-weight:800}
 
 /* ---- 試合の HUD と操作の台 ---- */
 body.th-bk #hudScore,body.th-bk #hudClock{font-family:var(--f-disp);font-style:italic;font-weight:800}
@@ -4304,7 +4222,7 @@ body.th-bk #club{background:
     linear-gradient(180deg,var(--n-bg1),var(--n-bg0)) fixed}
 
 /* ---- 場面の地(タイトル・対戦カード・カード排出): 監督室と同じ暗い地・光・斜めの格子 ---- */
-body.th-bk #scene.sc-title,body.th-bk #scene.sc-vs{background:
+body.th-bk #scene.sc-title{background:
     radial-gradient(90% 40% at 100% 0%,rgba(255,42,80,.22),transparent 70%),
     radial-gradient(80% 34% at 0% 100%,rgba(255,209,102,.10),transparent 70%),
     repeating-linear-gradient(120deg,rgba(255,255,255,.025) 0 1px,transparent 1px 26px),
@@ -4317,7 +4235,7 @@ body.th-bk #scene.sc-card{background:
 
 /* ---- 場面の英字の見出し: すべて Barlow の太い斜体。光は控えめに ---- */
 body.th-bk #scene .touch,body.th-bk #scene .lk-head b,body.th-bk #scene .tr-head b,body.th-bk #scene .pk-head b,
-body.th-bk #scene .res-word,body.th-bk #scene .vs-mark,body.th-bk #scene .rn b,body.th-bk #scene .pk-back b,body.th-bk #ovTitle,
+body.th-bk #scene .res-word,body.th-bk #scene .rn b,body.th-bk #scene .pk-back b,body.th-bk #ovTitle,
 body.th-bk #flash b,body.th-bk #cap b,body.th-bk #replay b{font-family:var(--f-num);font-style:italic;font-weight:800}
 body.th-bk #scene .touch{color:#fff;text-shadow:0 0 12px rgba(255,42,80,.85);letter-spacing:.42em}
 body.th-bk #scene .lk-head b{font-size:34px;letter-spacing:.12em;color:#fff;text-shadow:0 0 16px rgba(255,209,102,.55)}
@@ -4339,14 +4257,8 @@ body.th-bk #scene .snd{border-radius:0;padding:6px 12px;background:rgba(10,13,23
   clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 
 /* ---- 対戦カード: 上下の帯・注記 ---- */
-body.th-bk .sc-vs .vs-band{background:linear-gradient(90deg,transparent,rgba(5,6,11,.9) 12%,rgba(5,6,11,.9) 88%,transparent);
-  border-top:1px solid rgba(255,42,80,.5);border-bottom:1px solid rgba(255,42,80,.5);clip-path:none}
-body.th-bk .sc-vs .vs-band b{color:var(--n-gold);text-shadow:0 0 10px rgba(255,209,102,.45)}
-body.th-bk #scene .vs-note{display:inline-block;padding:3px 14px;font-weight:800;font-size:12px;letter-spacing:.06em;color:#fff;
-  background:linear-gradient(100deg,var(--n-red3),var(--n-red));box-shadow:var(--n-glow);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
-body.th-bk #scene .vs-mark{color:#fff;-webkit-text-fill-color:#fff;filter:none;text-shadow:0 0 18px rgba(255,42,80,.9),3px 3px 0 var(--n-red3)}
+
 body.th-bk .radar text{font-family:var(--f-num)}
-body.th-bk #scene .vs-radar p{font-family:var(--f-num);font-weight:700;letter-spacing:.1em}
 
 /* ---- 試合中の割り込みの枠(ハーフタイムなど) ---- */
 body.th-bk #ovBox{border-radius:0;border:1px solid var(--n-line2);border-top:0;color:var(--n-ink);
@@ -4641,11 +4553,11 @@ body.th-wl #club .logo{background:#fff;color:#111!important;border-color:#111}
    場面(タイトル・対戦カード・結果・ロッカールーム・優勝・カード排出)
    ========================================================================= */
 body.th-wl #scene .touch,body.th-wl #scene .lk-head b,body.th-wl #scene .tr-head b,body.th-wl #scene .pk-head b,
-body.th-wl #scene .res-word,body.th-wl #scene .vs-mark,body.th-wl #scene .rn b,body.th-wl #scene .pk-back b,body.th-wl #ovTitle,
+body.th-wl #scene .res-word,body.th-wl #scene .rn b,body.th-wl #scene .pk-back b,body.th-wl #ovTitle,
 body.th-wl #flash b,body.th-wl #cap b,body.th-wl #replay b{font-family:var(--f-num);font-style:italic;font-weight:800}
 body.th-wl #scene .touch{letter-spacing:.42em}
 body.th-wl #scene .pk-go small,body.th-wl #replay small{font-family:var(--f-num);font-style:italic;font-weight:800;letter-spacing:.42em}   /* TOUCH の合図を同じ書体に(→docs/54 A13) */
-body.th-wl #scene.sc-title,body.th-wl #scene.sc-vs{background:
+body.th-wl #scene.sc-title{background:
     linear-gradient(118deg,transparent 0 66%,rgba(208,16,47,.06) 66% 73%,transparent 73%),
     repeating-linear-gradient(120deg,rgba(0,0,0,.028) 0 1px,transparent 1px 26px),
     repeating-linear-gradient(60deg,rgba(0,0,0,.02) 0 1px,transparent 1px 26px),
@@ -4658,10 +4570,7 @@ body.th-wl #scene.sc-title .club small{font-family:var(--f-num);font-weight:700;
 body.th-wl #scene .snd{border-radius:0;padding:6px 12px;background:var(--w-black);border:0;color:#fff;font-weight:700;
   clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 /* 対戦カード */
-body.th-wl #scene .vs-note{display:inline-block;padding:3px 14px;font-weight:800;font-size:12px;letter-spacing:.06em;color:#fff;
-  background:linear-gradient(100deg,var(--w-red3),var(--w-red));clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
-body.th-wl #scene .vs-mark{filter:none;color:var(--w-ink);-webkit-text-fill-color:var(--w-ink);text-shadow:4px 4px 0 var(--w-red)}
-body.th-wl #scene .vs-radar p{font-family:var(--f-num);font-weight:700;letter-spacing:.1em}
+
 /* 結果・ロッカールーム・優勝・カード排出 */
 body.th-wl #scene .res-st b{font-family:var(--f-num);font-style:italic;font-weight:800;font-size:17px}
 body.th-wl #scene .lk-head b{font-size:34px;letter-spacing:.12em}
@@ -4909,12 +4818,6 @@ body.th-wl #club .srep .mr-shots li.op{border-left-color:var(--w-blue)}
 body.th-wl #club .srep .mr-shots li.gl{background:#fff3c4;font-weight:800}
 body.th-wl #club .srep .mr-shots b{font-family:var(--f-num);font-weight:800;width:28px}
 body.th-wl #club .srep .mr-shots small{color:var(--w-mute)}
-body.th-wl #club .srep .tr-rec b{font-family:var(--f-num);font-weight:800;font-size:var(--fs-xl,19px);margin-right:6px}
-body.th-wl #club .srep .tr-ttl{display:flex;flex-wrap:wrap;gap:6px}
-body.th-wl #club .srep .tr-ttl span{background:#fff3c4;padding:2px 8px;font-weight:800;font-size:var(--fs-s,12px)}
-body.th-wl #club .srep .tr-pay b{font-family:var(--f-num);font-weight:800;font-size:var(--fs-xl,19px)}
-body.th-wl #club .srep .tr-pay i{font-style:normal;font-weight:800;margin-left:6px} body.th-wl #club .srep .tr-pay i.up{color:var(--w-green)} body.th-wl #club .srep .tr-pay i.dn{color:var(--w-loss)}
-body.th-wl #club .tend .btn-sub{margin-bottom:8px}
 /* 背の低いモーダル(KP 設定・選手のカード・相手チーム・相手の選手・成長グラフ)は画面の中段に出す。下からせり上がる動きはそのまま、つまみは出さない(→docs/33 §33.14) */
 body.th-wl #club .kmodal.mid{align-items:center!important;padding:12px 0!important}
 body.th-wl #club .kmodal.mid .kmod-box::before{display:none}
@@ -4991,8 +4894,7 @@ body.th-wl #club .sp-bn .st{margin-left:auto;color:#ffe27a;font-size:var(--fs-m,
 body.th-wl #club .sp-bn .sp-rare{position:static;margin:0;flex:none}
 body.th-wl #club .spo-h b{font-size:var(--fs-l,15px)}
 body.th-wl #infoBars .ibar.sp{background:linear-gradient(100deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%),var(--spc,#c8102e)}
-.vs-sp{padding:4px 8px!important;background:var(--spc,#c8102e)!important;transform:skewX(-8deg)}
-.vs-sp .splogo{display:block;height:20px;width:auto;transform:skewX(8deg)}
+
 /* 新聞の広告 = スポンサーのロゴバナー(→docs/35 §35.3) */
 body.th-wl .paper .pp-ad{background:var(--spc,#111);justify-items:center;padding:10px 10px 8px;position:relative;overflow:hidden}
 body.th-wl .paper .pp-ad::after{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0));pointer-events:none}
@@ -5106,8 +5008,6 @@ body.th-wl #club .lm-vs{margin:4px 0 8px;font-weight:800}
 body.th-wl #club .lm-vs b{font-family:var(--f-num);font-style:italic;letter-spacing:.14em;color:#fff;background:linear-gradient(100deg,#0b0b0b,#2b2410 50%,#a8841f);padding:1px 8px;margin-right:6px}
 body.th-wl #club .lm-vs small{color:#a8841f;font-family:var(--f-num)}
 #scene.lm{background:radial-gradient(120% 70% at 50% 0%,#2b2410 0,#0b0b0b 70%)!important}
-#scene.lm .vs-band{background:linear-gradient(100deg,#0b0b0b,#2b2410 40%,#d4af37 75%,#0b0b0b)!important;color:#f7e7a6!important}
-#scene.lm .vs-band b,#scene.lm .vs-band i,#scene.lm .vs-band em{color:#f7e7a6!important}
 
 /* ---- 細部の意匠(2026-11-30。→docs/14 §14.215) ----
    札: 左の帯は秘書 = 赤・選手の声 = 黒。印は斜めの小さな札。選択肢は角を切らず、左に赤の帯・右に ›
@@ -5436,7 +5336,6 @@ body.th-wl #club .tr-top{align-items:stretch!important}
 body.th-wl #club .tr-top .tr-right{display:flex;flex-direction:column;justify-content:flex-start!important;align-self:stretch}
 body.th-wl #club .tr-top .trs:not(.two){flex:1;display:flex}
 body.th-wl #club .tr-top .trs:not(.two) .tr.rest{flex:1;min-height:91px;display:flex;align-items:center;justify-content:center;font-size:var(--fs-l)}
-body.th-wl #scene .vs-radar p{margin-top:8px!important}   /* レーダーの DEF の札にかからないように */
 /* レーダーはパネルの上下左右の真ん中に(→docs/45 §45.13) */
 body.th-wl #club .tr-top .tf-g,body.th-wl #club .sq-top .sq-gbtn{display:flex!important;align-items:center!important;justify-content:center!important;height:132px!important;padding:0!important}
 body.th-wl #club .tr-top .tf-radar,body.th-wl #club .sq-top .tf-radar{width:126px!important;height:126px!important;margin:0!important}
@@ -5468,7 +5367,6 @@ body.th-wl #club .btn-sub.br-rec{white-space:nowrap}
 body.th-wl #club .prep-vs .br-ctl{position:absolute;right:10px;top:50%;display:flex;align-items:center;gap:6px;margin-top:-13px}
 body.th-wl #club .prep-vs .br-ctl .br-face{position:static;margin:0}
 body.th-wl #club .prep-vs{flex-shrink:0!important;min-height:34px;box-sizing:border-box}   /* 視察の段で中身が長いと縮んでいた(→docs/46) */
-body.th-wl #scene .vs-mid .vs-radar:last-child{transform:translateX(8px)}   /* VS は斜体で右に影があり、見た目が右へ寄るので、右のレーダーを左と同じ離れ具合まで離す */
 /* SQUAD のチームの情報の中のタグも HOME の TEAM のタグと同じ形と色(斜めの札。ふつうの良いタグ = 赤・悪い = 黒。称号・固有・コンビ・話題は種類の色)(→docs/45 §45.2) */
 body.th-wl #club .ti-tags .tg,body.th-wl #club .nt-list .tg{border:0!important;border-radius:0!important;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)!important;box-shadow:none!important;
   background:var(--w-red)!important;color:#fff!important}
@@ -5598,7 +5496,6 @@ body.th-wl #club .nx-band .cup-logo{flex:none;margin:0 2px 0 0;filter:drop-shado
 body.th-wl #club .sched .sd-comp .cup-logo{vertical-align:-5px;margin:0 3px 0 1px}
 body.th-wl #club .sched .sd-comp .cup-logo{flex:none;display:inline-block;min-width:20px}   /* 長い大会名に押し縮められないように */
 /* 対戦カードの帯の大会のロゴ(→docs/45 §45.18) */
-body.th-wl #scene .vs-band .cup-logo{flex:none;vertical-align:middle;margin:0 6px 0 4px;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
 
 /* ---- 浮く画面の帯をそろえる(A: 白い帯・上に赤い線・右に赤い角の ×。→docs/45 §45.19)
    並び: 前後の矢印(あるとき)→ 英字の題 → 小さい補足 → 何番目か(ct)→ ×。帯は上に貼り付き、中身を流しても残る ---- */
@@ -6405,32 +6302,9 @@ body.th-wl #club .cabm .cab-menu{background:linear-gradient(90deg,#232938,#171b2
 #club .cabm #cpad .btn-kp.lbl{font-size:10px!important;letter-spacing:0}
 #club .cabm .pl-set small{font-size:10px}
 /* ==== 戦略方針のフロート(→docs/61 §61.7) ==== */
-#club .cabm .tc-float{background:#12151d;color:#fff}
-#club .cabm .tc-float header .cnt{margin-left:10px;font-family:var(--f-num);font-style:italic;font-weight:900;font-size:14px;color:rgba(255,255,255,.75)}
-#club .cabm .tc-float .cr-body{padding:10px 10px 150px}
-#club .cabm .tf-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
-#club .cabm .tf-slot{position:relative;min-height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;padding:5px 18px 5px 8px;border:0;text-align:left;
-  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:rgba(255,255,255,.3);font-size:12px;font-weight:800}
-#club .cabm .tf-slot.on{color:#fff;background:linear-gradient(180deg,rgba(240,42,72,.45),rgba(200,16,46,.3));box-shadow:inset 0 0 0 1px rgba(255,90,110,.7)}
-#club .cabm .tf-slot b{font-size:11.5px;font-weight:900;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#club .cabm .tf-slot u{position:absolute;right:5px;top:3px;text-decoration:none;font-size:12px;color:rgba(255,255,255,.6)}
-#club .cabm .tf-slots.shake{animation:tfShake .42s cubic-bezier(.36,.07,.19,.97) both}
-#club .cabm .tf-slots.shake .tf-slot.on{box-shadow:inset 0 0 0 2px #f5d33a}
+
 @keyframes tfShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
-#club .cabm .tf-n{margin:0 0 8px;font-size:12px;color:rgba(255,255,255,.75)} #club .cabm .tf-n b{font-family:var(--f-num);font-size:16px;color:#fff}
-#club .cabm .tf-list{display:flex;flex-direction:column;gap:5px}
-#club .cabm .tf-it{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:7px 10px;border:0;text-align:left;color:#fff;
-  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-#club .cabm .tf-it.on{background:linear-gradient(180deg,rgba(240,42,72,.28),rgba(200,16,46,.14));box-shadow:inset 0 0 0 1px rgba(255,90,110,.55)}
-#club .cabm .tf-it.cur{box-shadow:inset 0 0 0 2px #f5d33a}
-#club .cabm .tf-h{display:flex;align-items:center;gap:6px}
-#club .cabm .tf-h b{font-size:13px;font-weight:900}
-#club .cabm .tf-h .ck{font-style:normal;font-size:10px;color:rgba(255,255,255,.4)} #club .cabm .tf-it.on .tf-h .ck{color:#ff3552}
-#club .cabm .tf-h .rec{font-style:normal;font-size:10px;color:#e9c76b}
-#club .cabm .tf-h .rk,#club .cabm .tf-slot .rk{margin-left:auto;font-style:italic;font-family:var(--f-num);font-weight:900;font-size:11px;color:#e9c76b}
-#club .cabm .tf-slot .rk{margin-left:0;font-size:10px}
-#club .cabm .tf-d{font-size:11px;line-height:1.45;color:rgba(255,255,255,.72);padding-left:16px}
-#club .cabm .tf-d small{color:rgba(255,255,255,.5)}
+
 /* ==== 準備のヘッダ: 試合中のヘッダと同じ形(→docs/61 §61.1) ==== */
 #club .cabm .cab-disp>.cab-hud{flex:0 0 52px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;
   background:#fff;border-bottom:3px solid var(--w-red);box-shadow:0 2px 0 var(--w-black)}
@@ -6608,19 +6482,7 @@ body.th-wl #club .cabm .cab-menu{background:linear-gradient(90deg,#232938,#171b2
 #club .cabm .pg-gr .gr.bn .no{color:#b4b1aa}
 #club .cabm .pg-pl .pr>small{flex:0 0 34px;text-align:left}
 /* 作戦の一覧(フロート)も紙に */
-#club .cabm.cpaper .tc-float{background:#f4f1ea;color:#15171c}
-#club .cabm.cpaper .tc-float header .cnt{color:rgba(255,255,255,.8)}
-#club .cabm.cpaper .tf-slot{background:#fff;box-shadow:inset 0 0 0 1px #d6d3cc;color:#b4b1aa}
-#club .cabm.cpaper .tf-slot.on{color:#fff;background:var(--w-red);box-shadow:none}
-#club .cabm.cpaper .tf-slot u{color:rgba(255,255,255,.85)}
-#club .cabm.cpaper .tf-slots.shake .tf-slot.on{box-shadow:inset 0 0 0 3px var(--w-black)}
-#club .cabm.cpaper .tf-n{color:#3d404a} #club .cabm.cpaper .tf-n b{color:#15171c}
-#club .cabm.cpaper .tf-it{color:#15171c;background:#fff;box-shadow:inset 0 0 0 1px #d6d3cc}
-#club .cabm.cpaper .tf-it.on{background:#fff1f2;box-shadow:inset 0 0 0 1px rgba(200,16,46,.45)}
-#club .cabm.cpaper .tf-it.cur{box-shadow:inset 0 0 0 3px var(--w-red)}
-#club .cabm.cpaper .tf-h .ck{color:#b4b1aa} #club .cabm.cpaper .tf-it.on .tf-h .ck{color:var(--w-red)}
-#club .cabm.cpaper .tf-h .rk,#club .cabm.cpaper .tf-slot .rk,#club .cabm.cpaper .tf-h .rec{color:#a87a06} #club .cabm.cpaper .tf-slot.on .rk{color:#ffe7a0}
-#club .cabm.cpaper .tf-d{color:#4b4f58} #club .cabm.cpaper .tf-d small{color:#8a8e97}
+
 /* マッチアップ: 紙の上に両チームの帯・レーダー・VS */
 #club .cabm.cpaper .cab-view.mu-view{display:flex;grid-template-columns:none;grid-template-areas:none;padding:8px 0}
 #club .cabm.cpaper .mu-rd p b{color:#15171c} #club .cabm.cpaper .mu-rd.op p b{color:var(--w-red)}
@@ -6629,8 +6491,8 @@ body.th-wl #club .cabm .cab-menu{background:linear-gradient(90deg,#232938,#171b2
 #club .cabm.cpaper .mu-note{color:var(--w-red)}
 #club .cabm.cpaper .mu-rd .rd-lb text{fill:#3d404a}
 #club .cabm.cpaper .cab-lg i.op{background:#d7192f}
-#club .cabm.cpaper .tf-h .rk,#club .cabm.cpaper .tf-slot .rk,#club .cabm.cpaper .tcp .rk{width:auto;height:auto;min-width:0;padding:0 4px;background:#15171c;color:#fff;font-size:10px;line-height:14px}
-#club .cabm.cpaper .tf-slot.on .rk{background:#fff;color:var(--w-red)}
+#club .cabm.cpaper .tcp .rk{width:auto;height:auto;min-width:0;padding:0 4px;background:#15171c;color:#fff;font-size:10px;line-height:14px}
+
 /* 情報の窓を筐体の画面らしく(→docs/62 §62.6): 上に黒い帯の見出し、行は列をそろえた格子 */
 #club .cabm.cpaper .cab-view:has(>.pg-dots){grid-template-rows:auto minmax(0,1fr);grid-template-areas:"d r" "l r"}
 #club .cabm .pg-dots{align-items:stretch;gap:0;height:20px;background:var(--w-black);box-shadow:inset 0 -2px 0 var(--w-red);justify-content:space-between}
@@ -7428,6 +7290,50 @@ body.th-wl #club .dk-box>:is(section,.card,.tile){margin:10px!important;color:va
 #club .dk-box .et-tag:not(.own){display:none}
 body.th-wl #club .dk-box>.km-head+:is(section,.tile)>h3{display:none}
 
+/* MANAGER の1ページ(→docs/65 §65.26)。js/mgrdesk.js の部品だけ */
+#club .md{position:relative;flex:none;display:flex;flex-direction:column;gap:18px;margin:0 -12px;padding:8px 12px 16px;overflow-x:hidden;overflow-x:clip}
+#club .md-p{position:relative;display:block;margin:0;padding:0;border:0;border-radius:0;background:var(--dk-pa);color:var(--w-ink);font:inherit;text-align:left;box-sizing:border-box;box-shadow:0 0 0 .5px rgba(60,40,20,.25),0 2px 3px rgba(50,35,20,.2),0 9px 18px rgba(50,35,20,.2)}
+#club button.md-p{cursor:pointer} #club button.md-p:active{filter:brightness(.95)}
+#club .md-p .dk-h::before{width:calc(100% - 92px)} #club .md-p .dk-h::after{left:calc(100% - 88px)}
+#club .md-id{overflow:hidden} #club .md-id .tp{position:relative;height:186px;overflow:hidden;border-bottom:2px solid #16171c} #club .md-id .tp::before{content:"";position:absolute;left:-40px;width:calc(47% + 40px);top:0;bottom:0;transform:skewX(-14.7deg);background:radial-gradient(rgba(255,255,255,.3) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(100deg,#b30d27,#e01638 50%,#ff3a56);box-shadow:5px 0 0 #fff,9px 0 0 var(--w-gold)}
+#club .md-id .fc{position:absolute;left:14px;top:12px;height:250px;image-rendering:pixelated;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))} #club .md-id .bd{position:absolute;left:54%;right:10px;top:14px}
+#club .md-id .lc{font:italic 900 14px/18px var(--f-num);letter-spacing:.06em;color:var(--w-red)} #club .md-id .nm{display:block;font-size:27px;line-height:36px;font-weight:900} #club .md-id .cl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;margin:4px 0 10px}
+#club .md-id .ebtn{position:absolute;right:0;top:0}
+#club .md-id .rec{display:flex;margin:0;padding:8px;border:0;background:var(--dk-gl)} #club .md-id .rec>div{flex:1;text-align:center} #club .md-id .rec b{display:block;font:italic 900 28px/31px var(--f-num);color:var(--w-ink);text-shadow:none}#club .md-id .rec small{color:#5d5a55;font-size:12px}
+#club .md-2{display:flex;align-items:flex-start} #club .md-pol{flex:0 0 42%;padding:7px 7px 9px;background:#fff;transform:rotate(-2.5deg);z-index:1} #club .md-pol .im{height:132px;overflow:hidden;background:radial-gradient(rgba(255,255,255,.4) .9px,transparent 1.1px) 0 0/5px 5px,#c9ccd5;text-align:center} #club .md-pol img{height:210px;margin-top:8px;image-rendering:pixelated} #club .md-pol b{display:block;margin-top:7px;font-size:15px;line-height:20px;font-weight:900} #club .md-pol u{display:flex;gap:3px;margin-top:4px;text-decoration:none} #club .md-pol u i{width:17px;height:8px;background:#e0dbd1;transform:skewX(-14deg)} #club .md-pol u i.on{background:var(--w-red)}
+#club .md-nt{flex:1;margin:10px 0 0 -6px;padding-bottom:8px;transform:rotate(1.2deg)} #club .md-nt .g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:6px 12px 0 20px} #club .md-nt .g span{font-size:13px;font-weight:800;height:40px;border-bottom:1px solid #e9e4da;display:flex;align-items:center;justify-content:space-between;white-space:nowrap} #club .md-nt .g b{font:italic 900 18px/1 var(--f-num)} #club .md-nt .g b.z{color:#b7b2a8}
+#club .md-cr{padding-bottom:8px} #club .md-cr .r{display:grid;grid-template-columns:34px 40px 1fr auto;align-items:center;gap:8px;height:50px;margin:0 12px;border-bottom:1px solid #e9e4da} #club .md-cr .r:last-child{border:0} #club .md-cr .r>i{font:italic 900 24px/1 var(--f-num);color:var(--w-red)} #club .md-cr .r div b{display:block;font-size:14px;line-height:19px} #club .md-cr .r div small{font:700 12px/15px var(--f-num);color:#5d5a55} #club .md-cr .r .tz{display:flex} #club .md-cr .r .tz svg{width:22px;height:30px;margin-left:-3px}
+#club .md-lw{display:flex;gap:10px;align-items:flex-start} #club .md-lw .md-p{flex:1;height:104px;padding:0} #club .md-lw .md-p svg.ic{display:block;margin:8px auto 2px;width:38px;height:38px;fill:none;stroke:#16171c;stroke-width:1.5;stroke-linejoin:round} #club .md-lw .md-p b.l{display:block;text-align:center;font:italic 900 15px/20px var(--f-num);letter-spacing:.04em} #club .md-lw .md-p:nth-child(1){transform:rotate(-1.6deg)} #club .md-lw .md-p:nth-child(3){transform:rotate(1.4deg)}#club .md-lw .md-p::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--w-red) 70%,#fff 70% 73%,#16171c 73%)}
+#club .md-cr .r .tz svg{width:26px;height:36px;margin-left:2px;filter:none}
+body.th-wl #club .md-id .rec{display:flex;margin:0;padding:8px;border:0;background:var(--dk-gl)} body.th-wl #club .md-id .rec b{display:block;font:italic 900 28px/31px var(--f-num);color:var(--w-ink);text-shadow:none} body.th-wl #club .md-id .rec small{color:#5d5a55;font-size:12px}
+#club .md-id .nm.s{font-size:19px} #club .md-id .cl b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #club .md-id .ebtn{right:10px;top:12px;z-index:2} #club .md-id .mg-edit{display:flex;flex-direction:column;gap:8px;margin:4px 0 8px} #club .md-id .mg-edit input{width:100%;box-sizing:border-box}
+#club .md-pol .im{display:block} #club .md-nt .g>span b{margin:0 2px} #club .md .cshelf.tr{box-shadow:0 2px 3px rgba(50,35,20,.2),0 9px 18px rgba(50,35,20,.2)} #club .md .cshelf .lbx{font-size:16px} #club .md .cshelf.tr .rw{height:78px}
+#club .md-cr{width:100%} #club .md-cr .r>em{width:38px;height:38px} #club .md-cr .r>span:not(.tz){min-width:0} #club .md-cr .r>span b{display:block;font-size:14px;line-height:19px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #club .md-cr .r>span small{font:700 12px/15px var(--f-num);color:#5d5a55}
+#club .md-lw .md-p>svg{display:block;margin:8px auto 2px;width:38px;height:38px;fill:none;stroke:#16171c;stroke-width:1.5;stroke-linejoin:round} #club .md-lw .md-p>svg .r{fill:var(--w-red);stroke:none} #club .md-lw .md-p>b{display:block;text-align:center;font:italic 900 15px/20px var(--f-num);letter-spacing:.04em} #club .md-lw:has(>:nth-child(4)){gap:7px} #club .md-lw:has(>:nth-child(4)) .md-p>b{font-size:13px;letter-spacing:0}
+body.th-wl #club .md-id .mg-edit input{height:42px;padding:0 10px;border:1px solid #16171c;border-radius:0;background:#fff;font-size:17px;font-weight:900} body.th-wl #club .md-id .mg-edit .btn{width:100%;min-width:0;margin:0;box-sizing:border-box} #club .md-id .mg-avs{padding:10px 8px 0}
+
+/* SEASON の1ページ(→docs/65 §65.27)。js/season.js の部品だけ。紙の地(.md-p)は mgrdesk.css */
+#club .sn-rd{display:flex;align-items:center;justify-content:center;gap:7px;width:auto;margin:0 -12px;padding:2px 10px 6px;border:0;background:none;font:inherit;color:var(--w-ink);cursor:pointer}
+#club .sn-rd .sb{position:relative;flex:0 1 62px;min-width:0;height:106px;display:flex;flex-direction:column;align-items:center;background:var(--dk-pa);box-shadow:0 0 0 .5px rgba(60,40,20,.25),0 3px 7px rgba(50,35,20,.22)}
+#club .sn-rd .h{width:100%;font:italic 900 12px/20px var(--f-num);text-align:center;letter-spacing:.02em;white-space:nowrap;background:var(--w-black,#16171c);color:#fff} #club .sn-rd .em{display:flex;align-items:center;justify-content:center;height:42px;margin:7px 0 4px}
+#club .sn-rd b{font:italic 900 19px/20px var(--f-num)} #club .sn-rd small{font:900 12px/16px var(--f-num);color:#5d5a55;white-space:nowrap} #club .sn-rd .W b{color:#178048} #club .sn-rd .L b{color:#77747c}
+#club .sn-rd .past{clip-path:polygon(0 0,100% 0,100% 94%,92% 100%,84% 94%,75% 100%,66% 94%,57% 100%,48% 94%,39% 100%,30% 94%,20% 100%,10% 94%,0 100%)}
+#club .sn-rd .nx{flex:0 0 88px;height:130px;color:#fff;background:radial-gradient(rgba(255,255,255,.25) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(120deg,var(--w-red3),var(--w-red) 60%,var(--w-red2))} #club .sn-rd .nx .h{font-size:14px;line-height:24px} #club .sn-rd .nx .em{height:58px} #club .sn-rd .nx small{color:#fff;font-size:13px}
+#club .sn-rd .un .em{opacity:.75}
+/* 大会: 中の行は前のまま(base.css・white.css の .tbl.cups) */
+#club .sn-cp{padding-bottom:6px} #club .sn-cp .tbl{width:calc(100% - 20px);margin:4px 10px 0}
+/* 順位表 */
+#club .sn-lt{padding-bottom:6px} #club .sn-lt .lr{position:relative;display:grid;grid-template-columns:30px 26px minmax(0,1fr) 58px 36px 38px;align-items:center;width:100%;height:36px;margin:0;padding:0 12px 0 0;border:0;border-bottom:1px solid #e9e4da;border-radius:0;background:none;box-sizing:border-box;font:inherit;font-size:14px;font-weight:800;color:var(--w-ink);text-align:left}
+#club .sn-lt button.lr{cursor:pointer} #club .sn-lt .lr>*{position:relative} #club .sn-lt .lr>span{line-height:0} #club .sn-lt .lr>.n{line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#club .sn-lt i{font:italic 900 17px/1 var(--f-num);text-align:center} #club .sn-lt em{font:800 13px/1 var(--f-num);text-align:right;color:#5d5a55} #club .sn-lt b:not(.dk-h){font:italic 900 20px/1 var(--f-num);text-align:right}
+#club .sn-lt .up i{color:#178048} #club .sn-lt .dn i{color:var(--w-red)} #club .sn-lt hr{height:0;margin:-1px 10px;border:0;border-top:2px dashed #178048;position:relative;z-index:1} #club .sn-lt hr.dn{border-color:var(--w-red)}
+#club .sn-lt .me{color:#fff;border-color:transparent} #club .sn-lt .me :is(em,i){color:#fff} #club .sn-lt .me::before{content:"";position:absolute;inset:0 -5px;background:radial-gradient(rgba(255,255,255,.25) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(100deg,var(--w-red3),var(--w-red) 60%,var(--w-red2));box-shadow:0 2px 5px rgba(80,10,20,.35)}
+/* 得点王 */
+#club .sn-sc{width:100%;min-height:172px;transform:rotate(-.8deg)} #club .sn-sc .ph{position:absolute;left:0;top:24px;bottom:0;width:40%;overflow:hidden;background:radial-gradient(rgba(255,255,255,.28) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(120deg,var(--w-red3),var(--w-red) 70%);clip-path:polygon(0 0,100% 0,74% 100%,0 100%)}
+#club .sn-sc .ph img{position:absolute;left:-2px;bottom:-34px;height:176px;image-rendering:pixelated;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#club .sn-sc .kl{display:block;margin:6px 12px 10px 43%} #club .sn-sc .kl>span{display:flex;align-items:center;gap:6px;height:30px;border-bottom:1px solid #e9e4da;font-size:13px;font-weight:800} #club .sn-sc .kl>span:first-child{height:40px;font-size:17px}
+#club .sn-sc i{flex:0 0 13px;font:italic 900 15px/1 var(--f-num)} #club .sn-sc u{min-width:0;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #club .sn-sc small{font:700 12px/1 var(--f-num);color:#5d5a55} #club .sn-sc .kl b{margin-left:auto;font:italic 900 19px/1 var(--f-num)} #club .sn-sc .kl>span:first-child b{font-size:30px;color:var(--w-red)} #club .sn-sc .kl .me u{color:var(--w-red)}
+
 /* =========================================================================
    CARDS のアルバム(→docs/65 §65.11)。js/album.js の部品だけ。クラス名は alb- で始める
    ========================================================================= */
@@ -7575,6 +7481,15 @@ body.th-wl #club .tab-home>.chd+section{margin-top:12px}
 @keyframes mqFlash{from{opacity:.7}to{opacity:0}} @keyframes mqCut{from{transform:translateY(-100%)}} @keyframes mqUp{from{transform:translateY(24px);opacity:0}} @keyframes mqFade{from{opacity:0}} @keyframes mqBurst{from{transform:scale(.3);opacity:1}to{transform:scale(1.9);opacity:0}}
 @keyframes mqFlow{to{transform:translateX(390px)}} @keyframes mqBob{50%{transform:translateY(-4px) scale(1.015)}} @keyframes mqShake{0%,100%{transform:none}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,1px)}}
 @media (prefers-reduced-motion:reduce){.mq,.mq *,.mq *::before{animation:none!important}}
+
+/* ---- 筐体を通らない試合(レジェンドマッチ)の場面(→docs/65 §65.25) ---- */
+body[class] #scene.sc-mq{background:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px) 0 0/6px 6px,#0e0f13;justify-content:center;align-items:stretch;padding:0} #scene.sc-mq :is(.slab,.dots){display:none}
+.mqs{position:relative;flex:0 0 min(58vh,480px);width:100%;overflow:hidden;border-top:4px solid var(--w-red);border-bottom:4px solid var(--w-red)} .mqs .mq{border-radius:0}
+.mqs .mq-vs b{font-size:92px;line-height:80px} .mqs .mq-nm b{font-size:18px} .mqs .mq-nm b.lg{font-size:14px} .mqs .mq-pl{height:58%;bottom:60px} .mqs .mq-pl.l{left:-9%} .mqs .mq-pl.r{right:-10%} .mqs .mq-ov{bottom:54px} .mqs .mq-ov b{font-size:38px;line-height:36px} .mqs .mq-nt{top:calc(50% + 46px)}
+.mqs-bd{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:0 12px 18px;color:#fff;font-family:var(--f-num);font-style:italic} .mqs-bd>*{font-style:italic;font-weight:900;letter-spacing:.06em} .mqs-bd i,.mqs-bd em{font-size:14px;color:#a4a8b2} .mqs-bd b{font-size:30px;line-height:34px}
+#scene.sc-mq.lm .mqs{border-color:var(--w-gold)} #scene.sc-mq.lm .mqs-bd b{color:#f2cf6b} #scene.sc-mq.lm .mq-vs b{filter:drop-shadow(4px 4px 0 #a8781a)} #scene.sc-mq.lm .mq-tp{border-top-color:var(--w-gold)}
+.mq-nm small i{display:inline-block;font-style:normal} .mq-nm.r small{white-space:normal;max-width:118px}
+#scene.sc-mq .touch{left:0;right:0;text-align:center;text-indent:.42em;color:#fff}
 
 /* ==== 盤面の芝(→docs/65 §65.15)。SQUAD・準備・試合の台に同じ絵を敷く(src/js/turf.js)。盤面と控えは枠も地も持たず、この上に札だけを置く ==== */
 :root{--tf-line:#c3bf6c}
@@ -7827,6 +7742,14 @@ body.th-wl #club .ppo .ppo-c>.pp-sheet{position:absolute;inset:0;transition:none
 /* 切れて落ちる半券・差し替わるチケットの写し */
 #club>.tk-fly{position:fixed;z-index:80;pointer-events:none;will-change:transform;transform-origin:0 0} #club>.tk-fly>.dk-t{margin:0;width:100%}
 #club .tk-stamp{position:absolute;z-index:200;right:26px;top:62px;padding:3px 14px;border:4px solid var(--w-red);background:rgba(255,255,255,.9);color:var(--w-red);font:italic 900 34px/38px var(--f-num);letter-spacing:.06em}
+/* 半券をめくる: 細い帯の入れ子(→ticket.js の tkPeelEl)。表は半券の写し、裏は紙の色 */
+#club>.tk-peel{perspective:900px;perspective-origin:50% 20%;filter:drop-shadow(0 6px 7px rgba(40,20,15,.28))}
+#club .tk-peel .sp{position:absolute;top:0;height:100%;transform-style:preserve-3d;transform-origin:0 50%}
+#club .tk-peel :is(.tkf,.tkb){position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Cpath d='M0 4L4 0L8 4z'/%3E%3C/svg%3E") 0 0/8px 4px repeat-x,linear-gradient(#000 0 0) 0 4px/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Cpath d='M0 4L4 0L8 4z'/%3E%3C/svg%3E") 0 0/8px 4px repeat-x,linear-gradient(#000 0 0) 0 4px/100% 100% no-repeat}
+#club .tk-peel .tkf>.dk-t{position:absolute;top:0;margin:0} #club .tk-peel .tk-st::before{display:none} #club .tk-peel .tkb{transform:rotateY(180deg);background:linear-gradient(#fffefb,#f1ece1)}
+#club .tk-peel u{position:absolute;inset:0;background:#1a0509;opacity:0} #club .tk-peel .tkb u{background:#5a4632}
+/* 切ったあとのチケットの下の縁 */
+#club .dk-t.now.torn::after{content:"";position:absolute;left:0;right:0;top:244px;height:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='4'%3E%3Cpath d='M0 0H8L4 4z' fill='%23fffefb' transform='translate(4 0)'/%3E%3Cpath d='M0 0H8L4 4z' fill='%23fffefb' transform='translate(-4 0)'/%3E%3C/svg%3E") 0 0/8px 4px repeat-x}
 
 /* =========================================================================
    ハーフタイムのパネル(→docs/65 §65.24)。js/halftime.js の部品だけ。表も裏も、ピッチが透ける同じ暗いガラス
@@ -7870,6 +7793,66 @@ body.ht-board #hud .clk>:not(#hfGo){display:none!important}
   #cap.ht .ht-st.wide .hf-s h5{margin-bottom:1px} #cap.ht .hf-g{padding:5px 9px 8px} #cap.ht .hf-c{padding:8px 4px 6px} #cap.ht .hf-c>b{font-size:14px;line-height:18px} #cap.ht .hf-fx{gap:1px} #cap.ht .hf-fx i{font-size:13px;line-height:15px}
 }
 @media(prefers-reduced-motion:reduce){ #cap.ht .hf-in{transition:none} }
+
+/* 戦略方針の選び方(→docs/65 §65.28)。js/tacpick.js の部品だけ。左が選べるもの、右がセットした枠 */
+#club .cabm.cpaper .cab-disp>.cab-view.tc-view:has(>.tp){position:relative}
+#club .tp{position:absolute;inset:0;z-index:30;display:grid;grid-template-columns:minmax(0,1fr) 168px;grid-template-rows:30px minmax(0,1fr);border-radius:5px 5px 0 0;overflow:hidden;color:#fff;background:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px) 0 0/5px 5px,#101117}
+#club .tp header{grid-column:1/3;display:flex;align-items:center;padding-left:12px;border-bottom:2px solid var(--w-red)} #club .tp header b{font:italic 900 17px/1 var(--f-num);letter-spacing:.05em}
+#club .tp header button{position:relative;margin:0 0 0 auto;width:56px;height:30px;padding:0;border:0;border-radius:0;cursor:pointer;background:linear-gradient(100deg,var(--w-red3),var(--w-red));clip-path:polygon(10px 0,100% 0,100% 100%,0 100%);color:#fff;font:900 19px/30px sans-serif}
+#club .tp .L{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 6px 6px 8px;scrollbar-width:none} #club .tp .L::-webkit-scrollbar{display:none}
+#club .tp :is(.i,.s){position:relative;display:flex;align-items:center;gap:8px;margin:0;border:0;border-radius:3px;color:#fff;font:inherit;font-weight:900;text-align:left;box-sizing:border-box;min-width:0} #club .tp button:is(.i,.s){cursor:pointer}
+#club .tp .i{width:100%;height:41px;margin-bottom:4px;padding:0 24px 0 6px;background:rgba(255,255,255,.08);font-size:15px;white-space:nowrap} #club .tp .i::after{content:"";position:absolute;right:10px;top:50%;width:7px;height:7px;margin-top:-4px;border:solid #8c92a0;border-width:2px 2px 0 0;transform:rotate(45deg)}
+#club .tp .ic{flex:none;width:33px;height:33px} #club .tp em{margin-left:auto;font:italic 900 15px/1 var(--f-num);color:#ffd76a}
+#club .tp .i.cur{background:#fffefb;color:#16171c;box-shadow:0 0 0 2px #ffd76a} #club .tp .i.cur::after{border-color:var(--w-red)} #club .tp .i.cur em{color:#8a6510}
+#club .tp .R{min-height:0;display:grid;grid-template-rows:repeat(var(--n,3),minmax(0,1fr));gap:6px;padding:6px 8px 8px 4px;background:rgba(0,0,0,.35)}
+#club .tp .s{width:100%;padding:0 8px;font-size:14.5px;line-height:18px;background:radial-gradient(rgba(255,255,255,.22) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(110deg,var(--w-red3),var(--w-red) 60%,var(--w-red2))} #club .tp .s>span{min-width:0} #club .tp .s em{position:absolute;right:6px;top:4px;font-size:13px}
+#club .tp .s.cur{box-shadow:0 0 0 3px #ffd76a} #club .tp .s.e{justify-content:center;background:none;border:2px dashed rgba(255,255,255,.3);color:rgba(255,255,255,.45);font:900 24px/1 var(--f-num)}
+#club .tp .mv{animation:tpIn .24s cubic-bezier(.2,.9,.3,1.2) both} @keyframes tpIn{from{transform:translateX(-40px) scale(.94);opacity:0}} #club .tp .L .mv{animation-name:tpOut} @keyframes tpOut{from{transform:translateX(40px);opacity:0}}
+#club .tp .R.shake{animation:tfShake .42s cubic-bezier(.36,.07,.19,.97) both} #club .tp .R.shake .s{box-shadow:inset 0 0 0 2px #ffd76a}
+/* ハーフタイムの指示: 名前の下に効き目 */
+#club .tp.m-ht{grid-template-columns:minmax(0,1fr) 174px} #club .tp.m-ht .i{height:auto;min-height:54px;padding:6px 22px 6px 9px;white-space:normal} #club .tp.m-ht :is(.i,.s){font-size:14px;line-height:18px}
+#club .tp .hf-fx{display:flex;flex-wrap:wrap;gap:0 8px;margin-top:2px} #club .tp .hf-fx i{font:italic 900 13px/16px var(--f-num);white-space:nowrap;color:#ffd76a} #club .tp .hf-fx .d{color:#b4bac8} #club .tp .hf-fx em{position:static;margin:0;font-size:10px;color:inherit}
+#club .tp .s .hf-fx .d{color:#ffdbe0} #club .tp .i.cur .hf-fx i{color:#8a6510} #club .tp .i.cur .hf-fx .d{color:#5d5a55}
+#club .tp.m-rec small{display:block;font:italic 800 12px/14px var(--f-num);opacity:.75}
+@media(max-height:700px){#club .tp .i{height:35px} #club .tp.m-ht .i{min-height:46px;padding-top:4px;padding-bottom:4px} #club .tp .ic{width:27px;height:27px} #club .tp .R{gap:4px;padding-top:5px;padding-bottom:5px} #club .tp.m-ht .s{font-size:13px;line-height:16px} #club .tp.m-ht .s .hf-fx{margin:0} #club .tp.m-ht .s .hf-fx i{font-size:12px;line-height:13px}}
+/* 盤面: カーソルのスタイルが効く選手だけ明るく */
+#club .cabm.tp-on .sqc:not(.on){filter:grayscale(.7) brightness(.62)}
+#club .cab-info.tp-i>div{justify-content:center} #club .cab-info.tp-i p:last-child{opacity:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:13.5px;line-height:18px} #club .cab-info.tp-i em{margin:0;font:900 11px/16px var(--f-jp,inherit)}
+@media (prefers-reduced-motion:reduce){#club .tp *{animation:none!important}}
+
+/* 任期の終わり(→docs/65 §65.29)。js/termend.js の部品だけ */
+#club .te{--dk-pa:#fffefb;flex:none;display:flex;flex-direction:column;gap:18px;padding:8px 0 20px}
+#club .te-p{position:relative;background:var(--dk-pa);color:var(--w-ink);box-shadow:0 0 0 .5px rgba(60,40,20,.25),0 2px 3px rgba(50,35,20,.2),0 9px 18px rgba(50,35,20,.2)}
+/* 新聞 */
+#club .te-news{padding:0 12px 12px;background:#f7efe2}
+#club .te-news header{display:flex;justify-content:space-between;align-items:center;margin:0 -12px;padding:6px 12px;background:var(--w-red);color:#fff} #club .te-news header em{font:italic 900 19px/22px var(--f-num);letter-spacing:.02em} #club .te-news header small{font-size:12px;font-weight:700}
+#club .te-news h2{display:flex;align-items:center;gap:10px;margin:8px 0;padding:0;border:0;background:none;font-size:50px;line-height:56px;font-weight:900;letter-spacing:.04em;color:var(--w-ink);white-space:nowrap} #club .te-news h2::before,#club .te-news h2::after{content:none}
+#club .te-news h2 small{flex:none;background:var(--w-ink);color:#fff;font-size:24px;line-height:34px;padding:0 10px;letter-spacing:0;transform:skewX(-8deg)} #club .te-news h2.m{font-size:38px;letter-spacing:0} #club .te-news h2.s{font-size:30px;letter-spacing:0}
+#club .te-cols{display:flex;gap:10px}
+#club .te-ph{position:relative;flex:1;min-width:0;height:214px;overflow:hidden;background:radial-gradient(rgba(255,255,255,.28) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(180deg,color-mix(in srgb,var(--cm) 78%,#fff),var(--cm) 60%,color-mix(in srgb,var(--cm) 70%,#000))}
+#club .te-ph .wm{position:absolute;left:50%;top:-8px;transform:translateX(-50%);opacity:.28;filter:saturate(.4) brightness(1.2)}
+#club .te-ph img{flex:none;image-rendering:pixelated;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+#club .te-ph .bk{position:absolute;left:50%;top:30px;display:flex;transform:translateX(-50%)} #club .te-ph .bk img{width:122px;height:auto;margin:0 -37px}
+#club .te-ph .fr{position:absolute;left:50%;bottom:-30px;display:flex;align-items:flex-end;transform:translateX(-50%)} #club .te-ph .fr img{width:128px;height:auto;margin:0 -24px} #club .te-ph .fr .m{width:auto;height:196px;margin:0 -18px -4px;z-index:1}
+#club .te-sd{flex:0 0 72px;display:flex;flex-direction:column;justify-content:space-between} #club .te-sd span{font-size:13px;font-weight:800;border-top:2px solid var(--w-ink);padding-top:3px;white-space:nowrap} #club .te-sd b{font:italic 900 31px/34px var(--f-num);margin-right:3px}
+#club .te-cups{display:flex;flex-wrap:wrap;justify-content:space-around;gap:6px 14px;margin-top:10px} #club .te-cups i{position:relative;font-style:normal} #club .te-cups svg{display:block;width:44px;height:60px} #club .te-cups.s svg{width:34px;height:46px}
+#club .te-cups b{position:absolute;right:-10px;bottom:0;font:italic 900 17px/1 var(--f-num);color:var(--w-red);-webkit-text-stroke:4px #f7efe2;paint-order:stroke}
+#club .te-st{display:flex;justify-content:space-between;border-top:1px solid #d9d3c7;padding-top:6px;margin-top:8px} #club .te-st span{font-size:12px;font-weight:800;white-space:nowrap} #club .te-st b{font:italic 900 22px/24px var(--f-num);margin-right:2px}
+/* 契約書 */
+#club .te-con{padding-bottom:12px;transform:rotate(.5deg)} #club .te-con>:not(.dk-h){margin-left:14px;margin-right:14px}
+#club .te-pay{display:flex;align-items:center;gap:8px;margin-top:12px;white-space:nowrap} #club .te-pay s{font:italic 800 24px/1 var(--f-num);color:#77736b;text-decoration:none} #club .te-pay>svg{width:30px;height:16px;fill:none;stroke:var(--w-ink);stroke-width:3} #club .te-pay>b{font:italic 900 46px/44px var(--f-num)} #club .te-pay>b small{font-size:16px} #club .te-pay em{font:italic 900 18px/1 var(--f-num)} #club .te-pay em.up{color:var(--w-green)} #club .te-pay em.dn{color:var(--w-red)}
+#club .te-pay span{margin-left:auto;text-align:right} #club .te-pay span small{display:block;font-size:12px;color:#5d5a55;font-weight:700} #club .te-pay span b{font:italic 900 24px/24px var(--f-num)} #club .te-pay span i{font-size:15px;margin:0 3px;color:#77736b}
+#club .te-ev{margin-top:14px} #club .te-ev .b{position:relative;display:flex;height:24px;background:#e8e3d9;transform:skewX(-14deg)} #club .te-ev .b i{display:block} #club .te-ev i.title{background:var(--w-black)} #club .te-ev i.win{background:#77736b} #club .te-ev i.cup{background:var(--w-red)} #club .te-ev u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:var(--w-gold);box-shadow:0 0 0 1.5px var(--dk-pa)}
+#club .te-ev .k{display:flex;gap:12px;margin-top:8px;font-size:12px;font-weight:700;white-space:nowrap} #club .te-ev .k i{display:inline-block;width:9px;height:9px;margin-right:4px;transform:skewX(-14deg)} #club .te-ev .k b{font:italic 900 16px/16px var(--f-num)} #club .te-ev .k em{margin-left:auto;font-style:normal;color:#80600a;font-weight:800}
+#club .te-own{display:flex;flex-wrap:wrap;margin-top:12px;border-top:1px solid #d9d3c7} #club .te-own>span{flex:1 0 20%;min-width:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 0 6px;border-bottom:1px solid #d9d3c7;box-shadow:-1px 0 0 #e9e4da} #club .te-own>span:nth-child(5n+1){box-shadow:none}
+#club .te-own q{quotes:none;height:30px} #club .te-own q::before,#club .te-own q::after,#club .te-fol q::before,#club .te-fol q::after{content:none} #club .te-own b{font:italic 800 12px/13px var(--f-num);letter-spacing:-.01em;white-space:nowrap} #club .te-own b.j{font:800 13px/18px inherit;font-size:13px;font-style:normal} #club .te-own em{font:700 12px/12px var(--f-num)} #club .te-own>span>i{font:italic 900 17px/18px var(--f-num);color:var(--w-green)} #club .te-own .ng>i{color:var(--w-red)} #club .te-own .ng q{filter:grayscale(1);opacity:.45}
+#club .te-lb{display:block;font:italic 900 17px/20px var(--f-num);letter-spacing:.05em;margin-top:14px;margin-bottom:8px}
+#club .te-con .te-fol{display:flex;justify-content:center;gap:8px;margin-left:12px;margin-right:12px} #club .te-fol>span{flex:0 1 112px;min-width:0;background:#fff;padding:6px 6px 8px;text-align:center;box-shadow:0 0 0 .5px rgba(60,40,20,.25),0 2px 3px rgba(50,35,20,.2),0 8px 14px rgba(50,35,20,.2)} #club .te-fol .r0{transform:rotate(-2deg)} #club .te-fol .r2{transform:rotate(2deg)}
+#club .te-fol q{display:block;quotes:none;position:relative;height:92px;overflow:hidden;background:radial-gradient(rgba(255,255,255,.4) .9px,transparent 1.1px) 0 0/5px 5px,#c9ccd5} #club .te-fol img{position:absolute;left:50%;top:2px;width:140px;height:auto;transform:translateX(-50%);image-rendering:pixelated} #club .te-fol b{display:block;font-size:13px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} #club .te-fol small{display:block;font-size:12px;line-height:14px;color:var(--w-red)} #club .te-fol .s2{color:var(--w-ink)}
+/* 署名 */
+#club .te-sign{position:relative;display:block;width:calc(100% - 28px);height:80px;margin-top:16px;padding:0;border:0;border-radius:0;background:#f3ecdd;color:var(--w-ink);text-align:left;cursor:pointer;overflow:hidden} #club .te-sign:active{filter:brightness(.96)}
+#club .te-sign small{position:absolute;left:12px;top:8px;font:italic 900 14px/16px var(--f-num);letter-spacing:.05em;color:#5d5a55} #club .te-sign .ln{position:absolute;left:12px;right:76px;bottom:14px;border-bottom:1.5px solid var(--w-ink);font:700 20px/20px var(--f-num);height:21px} #club .te-sign .sg{position:absolute;left:34px;bottom:8px;width:236px;height:50px;fill:none;stroke:#1b2c6b;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round} #club .te-sign .sg path{stroke-dasharray:100;stroke-dashoffset:100;opacity:0} #club .te-sign.on .sg path{opacity:1}
+#club .te-sign .pn{position:absolute;right:-16px;top:0;bottom:0;width:74px;padding-right:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:var(--w-red);transform:skewX(-14deg)} #club .te-sign .pn svg{width:30px;height:30px;transform:skewX(14deg)}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -8347,7 +8330,7 @@ const TUNING={
   //   manH … 手前での選手の高さ / goalH … ゴールの高さ / standH … スタジアムの段ごとの奥のスタンドの高さ
   //   wallV … 奥の壁(広告の帯の下の端)の奥行き(0 = 奥のタッチライン。負は外側)/ boardH … 広告の帯の高さ / boardNLv … 帯の枠の数(スタジアムの段ごと)/ boardLed … LED になる段 / boardRot … LED のパートナーの枠が入れ替わる間(ms。→docs/35)
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
-  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, itl:{ fade:260, hold:750, out:380, open:420 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, tk:{ tear:560, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -8759,19 +8742,19 @@ const NAT_POOL=["ITA","ITA","ESP","FRA","GER","NED","POR","BRA","ARG","ENG","BEL
 const MAB_DEFAULT=["leader","half","morale"];
 /** 監督能力(→docs/10 §10.2 C)。名前は FOOTISTA 2021 にあったもの(調べて分かった10種 + 士気向上)と、wcc_f で足した3種 */
 const MAB=[
-  { id:"center",   name:"センターアタック強化", desc:"中央の選手(前線・中盤)の力が少し上がる" },
-  { id:"side",     name:"サイドアタック強化",   desc:"サイドの選手の力が少し上がる" },
-  { id:"counter",  name:"カウンターアタック強化", desc:"奪ってすぐの速い攻めが通りやすい" },
-  { id:"post",     name:"ポストプレイ強化",     desc:"FW がボールを受けやすく、空中戦に強い" },
-  { id:"duel",     name:"デュエル強化",         desc:"シュートを防ぐ・ボールを追う力が上がる" },
-  { id:"hotline",  name:"クラブホットライン強化", desc:"チャンスメイクのパスが効く" },
-  { id:"leader",   name:"リーダーシップ",       desc:"KP のスタイルの効き目が上がる" },
-  { id:"half",     name:"ハーフタイムケア",     desc:"ハーフタイムにスタミナが少し多く戻る" },
-  { id:"dfc",      name:"DFコーチング",         desc:"DF の力が少し上がる" },
-  { id:"stamina",  name:"スタミナコントロール", desc:"スタミナが減りにくい" },
+  { id:"center",   name:"センターアタック強化", sn:"センター攻撃", desc:"中央の選手(前線・中盤)の力が少し上がる" },
+  { id:"side",     name:"サイドアタック強化", sn:"サイド攻撃",   desc:"サイドの選手の力が少し上がる" },
+  { id:"counter",  name:"カウンターアタック強化", sn:"カウンター攻撃", desc:"奪ってすぐの速い攻めが通りやすい" },
+  { id:"post",     name:"ポストプレイ強化", sn:"ポストプレイ",     desc:"FW がボールを受けやすく、空中戦に強い" },
+  { id:"duel",     name:"デュエル強化", sn:"デュエル",         desc:"シュートを防ぐ・ボールを追う力が上がる" },
+  { id:"hotline",  name:"クラブホットライン強化", sn:"ホットライン", desc:"チャンスメイクのパスが効く" },
+  { id:"leader",   name:"リーダーシップ", sn:"リーダー",       desc:"KP のスタイルの効き目が上がる" },
+  { id:"half",     name:"ハーフタイムケア", sn:"HT ケア",     desc:"ハーフタイムにスタミナが少し多く戻る" },
+  { id:"dfc",      name:"DFコーチング", sn:"DF 強化",         desc:"DF の力が少し上がる" },
+  { id:"stamina",  name:"スタミナコントロール", sn:"スタミナ", desc:"スタミナが減りにくい" },
   { id:"morale",   name:"士気向上",             desc:"全員の力がほんの少し上がる" },
-  { id:"setpiece", name:"セットプレイ強化",     desc:"FK・CK・PK が決まりやすい" },
-  { id:"saving",   name:"セービング強化",       desc:"GK のセーブが上がる" },
+  { id:"setpiece", name:"セットプレイ強化", sn:"セットプレイ",     desc:"FK・CK・PK が決まりやすい" },
+  { id:"saving",   name:"セービング強化", sn:"セービング",       desc:"GK のセーブが上がる" },
   { id:"spurt",    name:"ラストスパート",       desc:"75分以降、全員の力が上がる" }
 ];
 const MAB_RANK=["I","II","III","マスター"];
@@ -12203,7 +12186,7 @@ function misText(m){ return m.kind==="lg"?"リーグで "+m.n+"位以内に入�
 function misEnd(S,ok,out){
   // 指令は任期の終わりに年俸に直接効く(年俸に対する割合。→docs/28 §28.10)
   const m=S.mis, pay=S.pay!=null?S.pay:TUNING.term.pay0, M=TUNING.term.mis, v=Math.round((ok?M.own*misUp(pay):-M.own*misDn(pay))*100);
-  (S.ts.misLog||(S.ts.misLog=[])).push({ text:m.text, ok, v });
+  (S.ts.misLog||(S.ts.misLog=[])).push({ text:m.text, comp:m.comp, ok, v });
   out.push(ok?"👔 オーナーの指令「"+m.text+"」を達成！ 年俸 +"+v+"%":"👔 オーナーの指令「"+m.text+"」は失敗… 年俸 "+v+"%");
   S.mis=null;
 }
@@ -15284,7 +15267,7 @@ function endTerm(S){
   if(typeof awTermEnd==="function")awTermEnd(S);   // 任期の賞(→docs/37)。授賞式は任期の終わりの画面の前に
   const T=TUNING.term, x=termFacts(S), title=pickTitle(S,x);
   // 任期の終わりで決着しなかった指令は「打ち切り」(年俸は動かない。→docs/22)
-  if(S.mis){ (S.ts.misLog||(S.ts.misLog=[])).push({ text:S.mis.text, ok:null, v:0 }); S.mis=null; }
+  if(S.mis){ (S.ts.misLog||(S.ts.misLog=[])).push({ text:S.mis.text, comp:S.mis.comp, ok:null, v:0 }); S.mis=null; }
   // クラブの期待(→docs/16 §16.3): 獲得賞金が期待値に届けば上乗せ。オーナーの指令の増減も足す
   // 年俸(→docs/28): 任期の評価 P と、今の年俸で求められる評価 R で上げ下げ。称号は年俸に直接足さず、格が評価に入る
   const cp=S.cprof&&!S.cprof.legacy?S.cprof:null;
@@ -15730,9 +15713,7 @@ function lmMatchStart(){
   sceneMatchup(fx,()=>{
     sceneHide(); hideClub();
     newMatch(home,away,seed,{ final:true },{ title:"LEGEND MATCH", en:{ name:"LEGEND MATCH", round:teamNameOf(T)+" "+(T.season||"") }, lm:true, team, career:false });
-  });
-  const el=SC.el; el.classList.add("lm");   // 対戦カードを黒と金に
-  const band=el.querySelector(".vs-band"); if(band)band.innerHTML='<i>ALL-TIME</i><b>LEGEND MATCH</b><em>'+(T.season||"")+'</em>';
+  },{ def:away, cls:"lm", c2:"#8a6a1c", band:'<i>ALL-TIME</i><b>LEGEND MATCH</b><em>'+(T.season||"")+'</em>' });   // 相手の面は金、地は黒
 }
 /** 試合が終わった(main.js の FULL TIME から)。勝てばレジェンドパック。勝っても負けても、任期に1回 */
 function lmMatchEnd(M){
@@ -17582,14 +17563,14 @@ function drawFx(c,now,unit){
 }
 function drawPitchTo(c,W,H){
   // 毎回、画面全体を塗り直す(遠近で芝が届かない左右の外側に、前の場面のボールや選手が残らないように)
-  // C: 芝の色はスタジアムの絵の芝に寄せる(→docs/14 §14.152)
-  const gc=(typeof STAD_GRASS!=="undefined"&&STAD_GRASS[stadLv()-1])||[31,122,67], tone=k=>"rgb("+gc.map(v=>Math.round(v*k)).join(",")+")";
-  c.fillStyle=tone(0.86); c.fillRect(0,0,W,H);
+  // 芝の色は下の盤面と同じ(→docs/65 §65.25)。中継なので盤面より少し明るい
+  const G2=TUNING.view.grass, rgb=(a,k)=>"rgb("+a.map(v=>Math.round(v*k)).join(",")+")";
+  c.fillStyle=rgb(G2[1],0.86); c.fillRect(0,0,W,H);
   // 芝(縦の縞を遠近つきで)。左右の外側まで縞を続け、奥は壁の下の端から
   const sw=(1+2*0.03)/10, wv=TUNING.view.wallV;
   for(let i=-6;i<16;i++){
     const u0=-0.03+i*sw, u1=u0+sw;
-    c.fillStyle=i%2?tone(0.9):tone(1);
+    c.fillStyle=rgb(G2[i%2?1:0],1);
     quad(c,[proj(u0,wv),proj(u1,wv),proj(u1,1.06),proj(u0,1.06)]); c.fill();
   }
   drawStands(c,W,H);
@@ -18619,7 +18600,7 @@ function cabMove(el,o){
   return true;
 }
 /** CLUB と MANAGER の小さなタブの並び(→docs/60 U2)。めくる順もこれ */
-const SUB_KEYS={ mgr:["pro","rec","rv","note","set"] };
+const SUB_KEYS={};
 /** 下のタブへ移る(押したときと同じ) */
 function goTab(v){ CL.cab=null; CL.tab=v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); }
 /** 左右のはらいで、小さなタブ → 下のタブの順にめくる(→docs/60 U8)。盤面・カード・新聞・試合のパネルなど、はらう操作が決まっている所と横に流せる所は除く */
@@ -18640,7 +18621,7 @@ function swipeTab(d){
   if(sub){ const i=sub.indexOf(CL.sub[CL.tab])+d; if(i>=0&&i<sub.length){ CL.sub[CL.tab]=sub[i]; CL.set=sub[i]==="set"; showClub(); return; } }
   const j=TABS.findIndex(t=>t[0]===CL.tab)+d; if(j<0||j>=TABS.length)return;
   const v=TABS[j][0]; if(SUB_KEYS[v])CL.sub[v]=SUB_KEYS[v][d>0?0:SUB_KEYS[v].length-1];
-  CL.set=CL.sub.mgr==="set"&&v==="mgr"; goTab(v);
+  CL.sub.club="club"; CL.sub.mgr="pro"; CL.sub.sea="top"; CL.set=false; goTab(v);
 }
 /** 盤面の画面の中段(→docs/14 §14.223)。上段と盤面のあいだが空くほど、レーダーを大きく(mb1)・タグを中段に並べる(mb2)。はみ出す段はつけない */
 function fitMid(){
@@ -18897,8 +18878,7 @@ function prepHtml(){
     const rep=CL.scoutRep?'<div class="cab-rep"><header><b>SCOUTING REPORT</b><button class="km-x" data-act="screpclose" aria-label="閉じる">×</button></header><div class="cr-body">'+scoutRepModalHtml(true)+'</div></div>':'';
     return '<div class="cl-main prep cabm cpaper tab-scout'+sw+(CL.scoutRep?' rep-open':'')+'">'+h.slice(0,at)+rep+h.slice(at)+'</div>'+(CL.oppSel?oppCardModalHtml():''); }   // →docs/61 §61.6。レポートは盤面も覆って画面いっぱいに
   if(CL.mu)return '<div class="cl-main prep cabm cpaper tab-mu">'+muCabHtml()+'</div>';
-  { const h=tacticsCabHtml(), at=h.indexOf('<div id="cpad">'), fl=tcFloatHtml();
-    return '<div class="cl-main prep cabm cpaper tab-strat'+sw+(fl?' rep-open':'')+'">'+h.slice(0,at)+fl+h.slice(at)+'</div>'; }   // →docs/61 §61.7
+  return '<div class="cl-main prep cabm cpaper tab-strat'+sw+(tpLit()?' tp-on':'')+'">'+tacticsCabHtml()+'</div>';   // →docs/61 §61.7
 }
 /* ---- SQUAD: 既定の陣形(→docs/07 §7.10) ----
  * 縦のピッチ(自陣が下)に先発11人を置く。ここでの並びと KP が毎試合の初期配置になる。
@@ -19877,24 +19857,23 @@ function tcToggle(S,m,id){
   if(m==="style")toggleMab(S,id); else if(m==="ht")toggleHt(S,id); else fragToggle(S,id);
   persist(S); return true;
 }
-function tcOpen(m){ const S=CL.S, T=tcSt(), L=tcList(S,m); T.open=m; T.c=TC_TABS.findIndex(x=>x[0]===m); T.shake=false;
-  const f=L.findIndex(x=>!tcSet(S,m).includes(x)); T.i=Math.max(0,f); sndUi("tap"); showClub(true); }
+function tcOpen(m){ const S=CL.S, T=tcSt(); T.open=m; T.c=TC_TABS.findIndex(x=>x[0]===m); T.shake=false;
+  T.sd="L"; T.i=0; T.sc=0; tpFix(S,T); sndUi("tap"); showClub(true); }
 function tcKey(k){
   const S=CL.S, T=tcSt(), d=k==="up"||k==="left"?-1:1;
   if(!T.open&&(k==="left"||k==="right")){ ipLR(k); return; }
   if(!T.open){ const ord=tcHasRec(S)?[0,1,2,3]:[0,1,3], j=ord.indexOf(T.c), v=Math.max(0,Math.min(ord.length-1,j+d)); if(v===j)return; T.c=ord[v]; sndUi("tap"); showClub(true); return; }
-  const n=tcList(S,T.open).length, v=Math.max(0,Math.min(n-1,T.i+d)); if(v===T.i)return; T.i=v; T.shake=false; sndUi("tap"); showClub(true);
+  tpKey(k);
 }
 function tcOk(){
   const S=CL.S, T=tcSt();
   if(!T.open){ if(T.c===3){ cabAct("play"); return; } tcOpen(TC_TABS[T.c][0]); return; }
-  const id=tcList(S,T.open)[T.i]; if(id==null)return;
-  T.shake=!tcToggle(S,T.open,id); sndUi(T.shake?"ng":"tap"); showClub(true);
+  const id=tpFix(S,T); if(id!=null)tpMove(id);
 }
 function tcBack(){ const T=tcSt(); if(T.open){ T.open=null; T.shake=false; sndUi("tap"); showClub(true); return; } if(ipBack())return; CL.tc=null; cabAct("stepto",{ v:"3" }); }
 /** 黄色: 秘書のおすすめのチームスタイルへ(一覧を開いてカーソルを合わせる) */
 function tcAdvice(){ const S=CL.S, T=tcSt(), rm=cabRec(S).mab; if(!rm||(T.open&&T.open!=="style"))return false;
-  return ()=>{ if(T.open!=="style")tcOpen("style"); T.i=MAB.findIndex(x=>x.id===rm); sndUi("tap"); showClub(true); }; }
+  return ()=>{ if(T.open!=="style")tcOpen("style"); T.sd=S.mab.set.includes(rm)?"R":"L"; T.i=tpSide(S,"style",T.sd).indexOf(rm); sndUi("tap"); showClub(true); }; }
 function tacticsCabHtml(){
   const S=CL.S, T=tcSt(), hasRec=tcHasRec(S);
   if(T.open==="rec"&&!hasRec)T.open=null;
@@ -19907,20 +19886,21 @@ function tacticsCabHtml(){
     (hasRec?pl(2,"RECRUIT",fset.map(k=>'<span class="tcp"><b>'+fragLabel(k)+'</b><i class="rk">'+FRAG_NAME[fragSplit(k)[0]]+'</i></span>').join("")+(fset.length?empty(fn-fset.length):'<span class="tcp"><b>スカウトに任せる</b></span>')):'');   // 決めていなければ空の枠は出さない
   const ko='<button class="cab-ko'+(T.c===3?' cur':'')+'" data-act="play">KICK OFF<i>›</i></button>';
   // 盤面: いまのチームスタイルが効く先発を光らせる
-  const fx=[...new Set(S.mab.set.flatMap(k=>mabWho(S,k)))];
+  const tc=tpCur(), fx=tc&&T.open==="style"?mabWho(S,tc):[...new Set(S.mab.set.flatMap(k=>mabWho(S,k)))];   // 選んでいる間は、カーソルのスタイルが効く選手だけ
   // 選手のページには、その選手に効くチームスタイル
   const extra=(id,row)=>{ const L=S.mab.set.filter(k=>mabWho(S,k).includes(id)); return L.length?row('STYLE','<span class="tx">'+L.map(k=>MAB.find(x=>x.id===k).name).join(" ・ ")+'</span>'):''; };
   const ipl=ipSt().pl;
   return '<div class="cab-disp">'+cabStepBar(4,{ act:"play", on:true, hot:T.c===3 })+
     '<div class="cab-view tr-view tc-view">'+ipHtml(S,{ team:()=>'<div class="cab-l pg-tm"><b class="rd-ttl">TEAM SPEC</b><span class="cab-rd">'+cabRadar(S)+'</span></div>', cond:()=>ipCondHtml(S) },{ extra })+
-    '<div class="cab-r m-tc">'+r+'</div>'+cabFootHtml(teamOvr(S),0,ko)+'</div></div>'+cabBoardHtml(id=>({ act:"ippl", hi:ipl?id===ipl:fx.length<11&&fx.includes(id) }),'tr-pitch')+cabAdvicePad(tcAdvice());
+    '<div class="cab-r m-tc">'+r+'</div>'+cabFootHtml(teamOvr(S),0,ko)+tcPickHtml()+'</div></div>'+cabBoardHtml(id=>({ act:"ippl", hi:tc&&T.open==="style"?fx.includes(id):ipl?id===ipl:fx.length<11&&fx.includes(id) }),'tr-pitch')+cabAdvicePad(tcAdvice());
 }
 /**
  * 試合前のマッチアップ(ディスプレイの中。→docs/61 §61.9・docs/65 §65.13): 両チームの色の面がぶつかり、KP が向き合って VS。
  * 下の帯で6軸の戦力を比べる(上回る側を明るく)。赤かタッチで試合へ。見た目は css/matchup.css(mq-)
  */
-function muCabHtml(){
-  const S=CL.S, fx=CL.fx, t=Object.assign({ id:fx.opp },TEAMS[fx.opp]), me=myTeam(S), def=oppDefOf(S,fx), R=scoutReport(S,fx,def), C=muColors(S,fx).map(c=>lightColor(c)?"#8b8f98":c);   // 白いクラブは灰に(白い字と線が沈むため)
+/** 両チームの面・KP・OVR・6軸。筐体のディスプレイと、レジェンドマッチの前の場面(→scenes.js)で共通 */
+function mqHtml(fx,def,c2){
+  const S=CL.S, t=Object.assign({ id:fx.opp },TEAMS[fx.opp]), me=myTeam(S), R=scoutReport(S,fx,def), C=muColors(S,fx).map(c=>lightColor(c)?"#8b8f98":c);   // 白いクラブは灰に(白い字と線が沈むため)
   const mk=S.kp&&CARDS[S.kp], ms=mk?styleOfCard(mk):null, art=c=>c?artSrc(c,"play"):null;
   const half=(k,T)=>'<div class="mq-h '+k+'"><i class="mq-em">'+emblemSvg(T,230)+'</i><i class="mq-ln"></i></div>';
   const pl=(k,c)=>art(c)?'<div class="mq-pl '+k+'"><img src="'+art(c)+'" alt=""></div>':'';
@@ -19928,28 +19908,17 @@ function muCabHtml(){
     (c?'<span><i>KP</i>'+nameOf(c)+'</span>'+(st?'<span><em'+(st.name.length>8?' class="lg"':'')+'>'+st.name+'</em>'+rankChip(rk)+'</span>':''):'')+'</div></div>';
   const ovr=(k,v)=>'<div class="mq-ov '+k+'"><small>OVR</small><b>'+v.toFixed(1)+'</b></div>';
   const note=fx.agg?'第1試合 '+fx.agg[0]+' - '+fx.agg[1]:fx.ko?'KNOCK OUT MATCH':'';
-  const view='<div class="cab-view mq-v" data-act="mugo">'+itlMark()+'<div class="mq" style="--c1:'+C[0]+';--c2:'+C[1]+'"><div class="mq-cam">'+half("l",me)+half("r",t)+'<i class="mq-sl"></i>'+pl("l",mk)+pl("r",R.kc)+'</div>'+
+  if(c2)C[1]=c2;
+  return '<div class="mq" style="--c1:'+C[0]+';--c2:'+C[1]+'"><div class="mq-cam">'+half("l",me)+half("r",t)+'<i class="mq-sl"></i>'+pl("l",mk)+pl("r",R.kc)+'</div>'+
     info("l",me,mk,ms,mk&&ms?myStyleRank(S,ms,S.kp):null,formName(S.form))+
-    info("r",t,R.kc,R.st,R.rk,(t.tier?'<i class="st">'+"★".repeat(t.tier)+'</i>':'')+formName(t.form||S.form)+' '+R.pers.name+'型')+
+    info("r",t,R.kc,R.st,R.rk,(t.tier?'<i class="st">'+"★".repeat(t.tier)+'</i>':'')+'<i>'+formName(t.form||S.form)+'</i> <i>'+R.pers.name+'型</i>')+
     ovr("l",R.ovM)+ovr("r",R.ovO)+'<div class="mq-vs"><u></u><b>VS</b></div>'+(note?'<p class="mq-nt">'+note+'</p>':'')+
     '<div class="mq-tp">'+RADAR_AX.map(a=>{ const x=Math.round(R.mpw[a]), y=Math.round(R.opw[a]);
-      return '<div><small>'+AXIS_ABBR[a]+'</small><p><b'+(x>=y?' class="w"':'')+'>'+x+'</b><i></i><b'+(y>=x?' class="w"':'')+'>'+y+'</b></p></div>'; }).join("")+'</div><i class="mq-fl"></i></div></div>';
-  return '<div class="cab-disp">'+prepHudHtml()+view+'</div>'+cabBoardHtml(id=>({ act:"none", hi:S.sq.indexOf(id)<11 }),'mu-pitch')+cabPadHtml(true);
+      return '<div><small>'+AXIS_ABBR[a]+'</small><p><b'+(x>=y?' class="w"':'')+'>'+x+'</b><i></i><b'+(y>=x?' class="w"':'')+'>'+y+'</b></p></div>'; }).join("")+'</div><i class="mq-fl"></i></div>';
 }
-/** 戦略方針のフロート: 上にセット中の枠(押すと外す)、下に選べる一覧(押すと入れる/外す) */
-function tcFloatHtml(){
-  const S=CL.S, T=tcSt(), m=T.open; if(!m)return '';
-  const L=tcList(S,m), set=tcSet(S,m), max=tcMax(S,m), rm=m==="style"?cabRec(S).mab:null, F=S.frag||{};
-  const name=id=>m==="style"?MAB.find(x=>x.id===id).name:m==="ht"?htOf(id).name:fragLabel(id);
-  const sub=id=>m==="style"?'<i class="rk">'+MAB_RANK[mabRank(S,id)]+'</i>':m==="rec"?'<i class="rk">'+FRAG_NAME[fragSplit(id)[0]]+' ×'+F[id]+'</i>':'';
-  const desc=id=>{ if(m==="style")return MAB.find(x=>x.id===id).desc; if(m==="ht"){ const h=htOf(id); return htAxHtml(h)+(h.train?' <small>'+h.train+'</small>':''); } return ''; };
-  const slots='<div class="tf-slots'+(T.shake?' shake':'')+'">'+Array.from({ length:max },(_,j)=>{ const id=set[j];
-    return id?'<button class="tf-slot on" data-act="tcoff" data-v="'+id+'"><b>'+name(id)+'</b>'+sub(id)+'<u>×</u></button>':'<span class="tf-slot">—</span>'; }).join("")+'</div>';
-  const list='<div class="tf-list">'+L.map((id,j)=>'<button class="tf-it'+(set.includes(id)?' on':'')+(T.i===j?' cur':'')+'" data-act="tcon" data-i="'+j+'">'+
-    '<span class="tf-h"><i class="ck">'+(set.includes(id)?'●':'○')+'</i><b>'+name(id)+'</b>'+sub(id)+'</span>'+(desc(id)?'<span class="tf-d">'+desc(id)+'</span>':'')+'</button>').join("")+'</div>';
-  const foot=m==="rec"&&set.length?'<p class="tf-n">全部合う <b>'+fragCount(S,set).all+'</b>人</p>':'';
-  return '<div class="cab-rep tc-float"><header><b>'+TC_TABS.find(x=>x[0]===m)[1]+'</b><em class="cnt">'+set.length+'/'+max+'</em><button class="km-x" data-act="tcclose" aria-label="閉じる">×</button></header>'+
-    '<div class="cr-body">'+slots+foot+list+'</div></div>';
+function muCabHtml(){
+  const S=CL.S, fx=CL.fx, view='<div class="cab-view mq-v" data-act="mugo">'+itlMark()+mqHtml(fx,oppDefOf(S,fx))+'</div>';
+  return '<div class="cab-disp">'+prepHudHtml()+view+'</div>'+cabBoardHtml(id=>({ act:"none", hi:S.sq.indexOf(id)<11 }),'mu-pitch')+cabPadHtml(true);
 }
 /** チームスタイルが効く先発(盤面で光らせる。見た目の目安で、位置の帯で分ける)。全員に効くものは全員 */
 function mabWho(S,k){
@@ -19969,7 +19938,7 @@ const cabAdvicePad=f=>cabPadHtml(!f,"ADVICE","cabkp");
 function cabWheelBind(){
   chBind();
   const lg=document.querySelector("#club .cabm .ch-log"); if(lg)lg.scrollTop=lg.scrollHeight;   // コーチングの会話は最後の言葉を見せる
-  const tc=document.querySelector("#club .tf-list .cur"); if(tc)tc.scrollIntoView({ block:"nearest" });   // 戦略方針のフロートはカーソルを見える所に
+  tpBind();   // 戦略方針の左の一覧(→tacpick.js)
   const w=document.querySelector("#club .cab-wheel"); if(!w)return;
   if(w.classList.contains("pre"))requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove("pre")));
   let y0=null;
@@ -20325,30 +20294,6 @@ function comboViewHtml(S){
 
 /** 年俸の表示(10億未満は小数1桁。0.3 → 0.3) */
 const payTxt=v=>v<10?(Math.round(v*10)/10).toString():String(Math.round(v));
-/** 任期終了の画面。称号・年俸・監督ランク・ついてくる選手(→term.js) */
-function termEndHtml(){
-  const S=CL.S, e=S.tend, x=e.facts, t=titleOf(e.title);
-  const ttl=S.titles.filter(z=>z.term===S.term).map(z=>compNm(z.comp));
-  let h='<section class="card next tend"><h3>TERM '+e.term+' END</h3>'+
-    '<div class="ttl"><small>監督称号</small><b>'+t.name+'</b><i>'+t.need+'</i></div>'+
-    '<div class="sc2"><b>'+x.w+'勝 '+x.d+'分 '+x.l+'敗</b></div>'+
-    '<p>勝率 '+Math.round(x.wr*100)+'% ・ タイトル '+x.titles+' ・ 賞金 '+Math.round(x.money)+'億</p>'+
-    (ttl.length?'<p class="dim">'+ttl.join(" / ")+'</p>':'')+
-    '<p>覚醒 '+x.awake+'人 ・ 黄金線 '+x.gold+'本 ・ KP 変更 '+x.kpCh+'回 ・ 先発で使った選手 '+x.used+'人</p>'+
-    // 年俸は「前 → 次」と増減の割合。評価 P と求められた評価 R を pt で(→docs/28 §28.5)
-    '<div class="sal"><div><small>年俸</small><b>'+payTxt(e.salary)+'<i>億</i></b>'+(e.pay0!=null?'<i class="'+(e.salary>=e.pay0?'up':'dn')+'">'+payTxt(e.pay0)+' → '+(e.salary>=e.pay0?'+':'')+Math.round((e.salary/e.pay0-1)*100)+'%</i>':'')+'</div>'+
-      (e.ev!=null?'<div><small>評価</small><b>'+Math.round(e.ev*100)+'<i>pt</i></b><i>求め '+Math.round(e.req*100)+'</i></div>':'')+
-      '<div><small>監督ランク</small><b>'+e.fac+'</b>'+(e.facUp?'<i class="up">UP</i>':'')+'</div></div>'+
-    (e.parts?'<ul class="texp tev">'+[["title","監督称号"],["win","勝率"],["cup","優勝"]].map(([k,l])=>'<li><span>'+l+'</span><b>'+(e.parts[k]>=0?'+':'')+Math.round(e.parts[k]*100)+'pt</b></li>').join("")+'</ul>':'')+
-    termExpHtml(e);
-  h+='<h4>次の任期についてくる選手</h4>'+(e.follow.length?'<ul class="fol">'+e.follow.map(id=>{
-      const g=S.g.pl[id], c=CARDS[id];
-      return '<li><b>'+c.no+' '+nameOf(c)+'</b> 個人'+stars(g.is)+' 特殊'+stars(g.ss)+' <small>絆 '+g.bond+'</small></li>'; }).join("")+'</ul>'
-    :'<p class="dim">絆を深めた選手がいない</p>')+
-    '<button class="btn btn-sub" data-act="trep">TERM REPORT</button>'+
-    '<button class="btn btn-main" data-act="term">次の任期へ</button></section>';
-  return h;
-}
 /** 歴代の任期のクラブのエンブレム */
 const careerEmb=(cl,size)=>embSvg("azr",cl.name||"",Math.round(size*1.1),{ color:cl.color, design:cl.emblem, text:cl.short });
 /** 殿堂の棚(→docs/56 C)。押すとカードの詳細 */
@@ -20937,13 +20882,6 @@ function expTileHtml(){
       '<em class="et-rw">'+(ok?'達成 ・ 年俸 +'+pu+'%':'達成で 年俸 +'+pu+'% / 未達で −'+pd+'%')+'</em></div>'+   // 目標は年俸に直接(→docs/28 §28.10)
     (S.mis?'<p class="et-mis"><i class="et-tag own">OWNER</i><b>'+S.mis.text+'</b><em>達成 +'+Math.round(TUNING.term.mis.own*misUp(pay)*100)+'% / 失敗 −'+Math.round(TUNING.term.mis.own*misDn(pay)*100)+'%</em></p>':'')+'</section>';
 }
-/** 任期終了: クラブの期待と指令の結果(年俸の内訳) */
-function termExpHtml(e){
-  if(!e.exp&&!(e.mis&&e.mis.length))return "";
-  return '<h4>クラブの期待 <small>'+(e.club||"")+'</small></h4><ul class="texp">'+
-    (e.exp?'<li class="'+(e.exp.ok?'ok':'ng')+'">獲得賞金 '+e.exp.prize+' / 目標 '+e.exp.target+'億 → '+(e.exp.ok?'達成':'届かず')+(e.misK?' 年俸 '+(e.misK>0?'+':'')+Math.round(e.misK*100)+'%':'')+'</li>':'')+
-    (e.mis||[]).map(m=>'<li class="'+(m.ok===null?'':m.ok?'ok':'ng')+'">👔 '+m.text+' → '+(m.ok===null?'任期の終わりで打ち切り':(m.ok?'達成 ':'失敗 ')+'年俸 '+(m.v>=0?'+':'')+m.v+'%')+'</li>').join("")+'</ul>';
-}
 /* ---- エンブレムエディター(→docs/27 §27.8)。盾の上にパーツ(紋章・文字・リボン・外装)を最大6つ重ねる ----
  * 大きなプレビューで、選んだパーツを指でドラッグして動かす(矢印・大きさの − + で微調整)。タブは パーツ / 盾 / 色。
  * 文字は画面の英字キーボードで入れる(英字・数字・& . ')。テンプレートはどれも架空の組み合わせ */
@@ -21353,31 +21291,6 @@ function mrepModalHtml(){
     '<footer class="sr-sign"><small>以上、ご報告いたします。</small><div><span>報告者</span><b>'+se.name+'</b><i class="sr-hanko">'+se.name.slice(0,2)+'</i></div></footer>'+
     '</article></div></div>';
 }
-/* ---- TERM REPORT(→docs/34 §34.10): 任期の終わりのオーナーからの評価書 ---- */
-const TREP_WORD={ over:["期待を大きく上回る任期だった。来期も君に任せたい。","見事な仕事ぶりだった。クラブの誰もが満足している。"],
-  meet:["求めた水準には届いた。次はさらに上を目指してほしい。","堅実な任期だった。積み上げたものは大きい。"],
-  under:["求めた水準には届かなかった。次の任期で巻き返してほしい。","厳しい任期だった。課題は明らかだ。"] };
-function trepModalHtml(){
-  const S=CL.S, e=S.tend; if(!e)return "";
-  const x=e.facts, t=titleOf(e.title), no=n=>'<h4><i>'+n[0]+'</i>'+n[1]+'</h4>';
-  const ttl=S.titles.filter(z=>z.term===S.term).map(z=>compNm(z.comp));
-  const lv=e.ev!=null&&e.req!=null?(e.ev>=e.req*1.25?"over":e.ev>=e.req?"meet":"under"):"meet";
-  const word=TREP_WORD[lv][hashStr("trep:"+S.term)%2];
-  const up=e.pay0!=null&&e.salary>=e.pay0;
-  return '<div class="kmodal" data-act="trepclose"><div class="kmod-box sc-rbox srep-box" data-act="none">'+
-    '<header class="km-head"><span></span><b>TERM '+e.term+'</b><small>'+embEsc((e.club&&e.club.short)||myTeam(S).short)+'</small><span></span><button class="km-x" data-act="trepclose" aria-label="閉じる">×</button></header><article class="srep trep">'+
-    '<header class="sr-top"><small>'+myTeam(S).name+' ・ BOARD OF DIRECTORS</small><h2>TERM REPORT</h2><i class="sr-stamp">'+(lv==="over"?'EXCELLENT':lv==="meet"?'APPROVED':'REVIEW')+'</i></header>'+
-    '<dl class="sr-meta"><dt>任期</dt><dd>第'+e.term+'任期</dd><dt>監督</dt><dd>'+(S.mgr?S.mgr.name:'')+' 監督</dd><dt>監督称号</dt><dd><b>'+t.name+'</b></dd></dl>'+
-    no(["01","成績"])+'<p class="tr-rec"><b>'+x.w+'勝 '+x.d+'分 '+x.l+'敗</b> 勝率 '+Math.round(x.wr*100)+'% ・ 賞金 '+Math.round(x.money)+'億</p>'+
-      (ttl.length?'<p class="tr-ttl">'+ttl.map(z=>'<span>🏆 '+z+'</span>').join("")+'</p>':'<p class="dim">タイトルなし</p>')+
-    (e.ev!=null?no(["02","評価"])+'<div class="sr-ovr"><div><small>評価</small><b>'+Math.round(e.ev*100)+'</b></div><span>VS</span><div><small>求め</small><b>'+Math.round(e.req*100)+'</b></div></div>'+
-      (e.parts?'<ul class="texp tev">'+[["title","監督称号"],["win","勝率"],["cup","優勝"]].map(([k,l])=>'<li><span>'+l+'</span><b>'+(e.parts[k]>=0?'+':'')+Math.round(e.parts[k]*100)+'pt</b></li>').join("")+'</ul>':''):'')+
-    no(["03","目標と指令"])+termExpHtml(e)+
-    no(["04","年俸"])+'<p class="tr-pay"><b>'+(e.pay0!=null?payTxt(e.pay0)+'億 → ':'')+payTxt(e.salary)+'億</b>'+(e.pay0!=null?' <i class="'+(up?'up':'dn')+'">'+(up?'増額':'減額')+'</i>':'')+'</p>'+
-    no(["05","オーナーより"])+'<p class="pr-note">'+word+'</p>'+
-    '<footer class="sr-sign"><div><span>クラブオーナー</span><b>BOARD</b><i class="sr-hanko">理事</i></div></footer>'+
-    '</article></div></div>';
-}
 /** 大金を使う前の確認(→docs/14 §14.210)。何に・いくら・資金がどう変わるか・何が良くなるか */
 function confirmHtml(){
   const S=CL.S, c=CL.confirm; if(!c)return "";
@@ -21441,13 +21354,18 @@ function schedRowHtml(r){
     '<i class="sd-ha'+(T?(r.home?' h':' a'):'')+'">'+(T?(r.home?'H':'A'):'')+'</i>'+
     opp+'<span class="sd-r">'+res+'</span></li>';
 }
-function scheduleHtml(){
+/** 日程の行。past … 直近5試合 / fut … 次の試合から先 */
+function schedRows(){
   const S=CL.S;
   const past=(S.history||[]).slice(-5).map((h,i,a)=>{
     const pso=h[5], win=h[2]>h[3]||(h[2]===h[3]&&pso&&pso[0]>pso[1]), lose=h[2]<h[3]||(h[2]===h[3]&&pso&&pso[0]<pso[1]);
     return { no:h[6]||"", comp:h[0], label:h[4]||"", opp:h[1], home:h[7]!==0, res:win?"W":lose?"L":"D",
       sc:h[2]+" - "+h[3], pk:pso?"PK "+pso[0]+"-"+pso[1]:"" }; });
   const fut=S.termOver?[]:upcoming(S,10).map((r,i)=>Object.assign(r,{ next:i===0 }));
+  return { past, fut };
+}
+function scheduleHtml(){
+  const { past, fut }=schedRows();
   if(!past.length&&!fut.length)return "";
   // この先の続くフレンドリー(次の試合を除く)は1行にまとめて ×N(→docs/24 A2)。下の注記は出さない(字で説明しない)
   const grp=[]; for(const r of fut){ const l=grp[grp.length-1];
@@ -21456,34 +21374,6 @@ function scheduleHtml(){
     grp.push(r); }
   return '<section class="card sched"><h3>SCHEDULE</h3><ol class="sd-list">'+
     past.map(schedRowHtml).join("")+grp.map(schedRowHtml).join("")+'</ol></section>';
-}
-function seasonHtml(){
-  const S=CL.S, L=S.league, order=sortTable(L.table);
-  // 順位表は首位・自分の前後・最下位に畳む(「全部見る」で広げる →docs/14 第2弾)
-  const mi=order.indexOf("me"), keep=i=>CL.fullTable||i===0||i===order.length-1||Math.abs(i-mi)<=2;
-  let gap=false;
-  let h=scheduleHtml()+'<section class="card"><h3>'+compNm("LG")+'</h3><table class="tbl lgdiv">'+
-    '<tr><th></th><th></th><th>試</th><th>勝</th><th>分</th><th>敗</th><th>得失</th><th>点</th></tr>'+
-    order.map((id,i)=>{ const r=L.table[id];
-      if(!keep(i)){ if(gap)return ""; gap=true; return '<tr class="gap"><td colspan="8">…</td></tr>'; }
-      gap=false;
-      const zc=(i+1<=TUNING.club.promoteRank&&S.grade<3?' up':'')+(i+1>=TUNING.club.relegateRank&&S.grade>1?' down':'');   // 昇格・降格の圏内(→docs/19)
-      return '<tr class="'+(id==="me"?'me':'')+zc+'"><td>'+(i+1)+'</td><td class="nm2">'+(id==="me"?clubName(id):'<button class="lnk oppv" data-act="oppview" data-id="'+id+'">'+clubName(id)+'</button>')+'</td><td>'+r.p+
-        '</td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td>'+(r.gf-r.ga>0?"+":"")+(r.gf-r.ga)+'</td><td><b>'+r.pts+'</b></td></tr>'; }).join("")+
-    '</table>'+foldBtn("fulltable",CL.fullTable)+'</section>'+awardsHtml();
-  const stTxt={ wait:"—", in:"出場中", out:"敗退", quit:"棄権", won:"優勝" };
-  // 「S の大会への道」は大会表と同じ中身なので、大会表にまとめた(条件は名前の下の行。→docs/14 第2弾)
-  // 大会は日程の順に。左の流れ: 終わった大会は点、いま・次にやってくる大会に ▶、その先は白丸(→docs/14 §14.222)
-  const firstSlot=id=>SCHED.findIndex(x=>x[0]===id), lastSlot=id=>SCHED.map(x=>x[0]).lastIndexOf(id);
-  const cupOrd=CUP_IDS.slice().sort((a,b)=>firstSlot(a)-firstSlot(b)), nextComp=S.termOver?null:cupOrd.find(id=>lastSlot(id)>=S.slot);
-  h+='<section class="card"><h3>COMPETITIONS</h3><table class="tbl cups">'+
-    cupOrd.map(id=>{ const c=S.cups[id], past=SCHED.findIndex(x=>x[0]===id)<S.slot, ok=entryOk(S,id), fl=id===nextComp?"now":S.termOver||lastSlot(id)<S.slot?"done":"next";
-      // 状態は札(→docs/45 §45.17): 出場中 = 赤 / 出場可能 = 赤の線 / 条件達成で出場・出場なし・棄権 = 灰 / 敗退 = 黒 / 優勝 = 金。押すと出場条件を知らせの帯で
-      const k=c.st==="wait"?(past?"none":ok?"ok":"need"):c.st, lb={ none:"出場なし", ok:"出場可能", need:"条件達成で出場", in:"出場中", out:"敗退", quit:"棄権", won:"優勝" }[k]||stTxt[c.st];
-      const txt='<button class="cp-st k-'+k+'" data-act="cupneed" data-v="'+id+'">'+lb+'</button>';
-      return '<tr class="st-'+c.st+(c.st==="wait"&&!past&&ok?' ok':'')+' fl-'+fl+'"><td class="cp-fl"><i></i></td><td class="cp-gl">'+gradeTag(COMPS[id].grade)+compLogo(id,34)+'</td><td class="nm2">'+(c.rmap&&c.st!=="quit"?'<button class="lnk oppv" data-act="bracket" data-v="'+id+'">'+compNm(id)+'</button>':compNm(id))+'</td><td>'+txt+'</td></tr>'; }).join("")+
-    '</table></section>';
-  return h;
 }
 /* ---- トーナメント表(→docs/20)。SEASON の大会の一覧から開く。組み合わせが決まった時点で全部見える ---- */
 function bracketModalHtml(){
@@ -21571,37 +21461,7 @@ function formStripHtml(){
 }
 /** 主役の欄の下の数字の列(→docs/60 U1) */
 const recRowHtml=L=>'<div class="rec">'+L.map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join("")+'</div>';
-/** 画面の中の小さなタブ(→docs/60 U2)。key … CL.sub のどれか */
-function subTabsHtml(key,items){
-  const cur=CL.sub[key];
-  return '<nav class="subtabs">'+items.map(([k,l])=>'<button class="'+(cur===k?'on':'')+'" data-act="sub" data-k="'+key+'" data-v="'+k+'">'+l+'</button>').join("")+'</nav>';
-}
 const clubTabHtml=()=>clubInfoHtml();   // 1ページ(→desk.js)。くわしい中身は紙を押して開く
-/**
- * MANAGER(→docs/07 §7.9): 監督の情報(名前は変えられる)・生涯成績・称号・歴代・秘書・設定。
- * クラブ(任期ごとに替わるもの)の記録と持ち物は CLUB に残す
- */
-function managerTabHtml(){
-  const S=CL.S, m=S.mgr||{ name:"—" }, all=S.career.reduce((a,c)=>({ w:a.w+c.w, d:a.d+c.d, l:a.l+c.l }),{ w:0, d:0, l:0 });
-  if(!S.termOver){ all.w+=S.rec.w; all.d+=S.rec.d; all.l+=S.rec.l; }
-  const d=CL.draft||(CL.draft={});
-  // 編集は ✎ ひとつ(名前と絵をまとめて)。開いている間は、閉じるボタンをカードの中央下に(→docs/14 §14.212)
-  const name=CL.mEdit?'<span class="mg-edit"><input data-f="mname" maxlength="12" value="'+embEsc(d.mname!=null?d.mname:m.name)+'"><button class="btn btn-main" data-act="mrename">決定</button></span>'
-    :'<b>'+embEsc(m.name)+'</b><button class="ebtn" data-act="medit" aria-label="名前と絵を変える">✎</button>';
-  const full=mgrArt(m.av,"full");
-  const tabs=subTabsHtml("mgr",[["pro","PROFILE"],["rec","RECORDS"],["rv","RIVALS"],["note","NOTE"],["set","SETTINGS"]]), k=CL.sub.mgr;   // 中のタブ(→docs/60 U2)
-  if(k==="rec")return tabs+trophyShelfHtml()+careerHtml()+hofHtml();
-  if(k==="rv")return tabs+rvHtml();
-  if(k==="note")return tabs+noteHtml()+fragMgrHtml()+storyMgrHtml();
-  if(k==="set"){ CL.set=true; return tabs+settingsHtml(); }
-  return tabs+'<div class="bz"><section class="card mgr-card hero"><h3>MANAGER</h3>'+
-      '<div class="mg-top">'+(full?'<img class="mg-full" src="'+full+'" alt="">':'')+'<div class="mg-body">'+
-      '<div class="mg-name">'+name+'</div>'+
-      '<div class="mg-tags">'+mgrTitleChip(S)+'</div></div></div>'+
-      (CL.mEdit?mgrAvPickHtml(m.av|0,"mav")+foldBtn("medit",true):'')+
-      recRowHtml([[all.w,"勝"],[all.d,"分"],[all.l,"敗"],[S.titles.length,"タイトル"],[payTxt(S.pay!=null?S.pay:0),"年俸(億)"]])+'</section></div>'+   // 通算の成績は監督の顔の欄に
-    secClubHtml();   // 任期の記録(HISTORY)は成績とトロフィーの近くに(→docs/14 §14.212)   // 生涯のトロフィー(CLUB と同じ棚。→docs/14 §14.63)
-}
 /** 監督の登録とクラブの契約・スポンサーが済むまで(この間は下のタブを出さない。→docs/36 §36.6) */
 const inSetup=S=>!S.termOver&&(!S.mgr||!S.cprof||!S.club||(S.sec&&!S.sec.chosen)||(!!S.biz&&!!S.biz.offers&&!S.biz.sp));
 function tabbarHtml(){
@@ -21618,7 +21478,7 @@ function clubHtml(){
   const body=cab?squadCabHtml():CL.tab==="cards"?homeHeadHtml()+collectionHtml():CL.tab==="season"?homeHeadHtml()+seasonHtml()
     :CL.tab==="club"?homeHeadHtml()+clubTabHtml():CL.tab==="mgr"?homeHeadHtml()+managerTabHtml():homeHtml();
   return '<div class="cl-main tab-'+CL.tab+(cab?' cabm cpaper':'')+'">'+body+'</div>'+(cab?'':tabbarHtml())+
-    (CL.tab==="cards"&&CL.sel&&CARDS[CL.sel]?cardModalHtml(CL.sel,CL.kList||[]):'')+(CL.tab==="squad"&&CL.ggOpen?ggModalHtml():'')+(CL.tab==="squad"&&CL.kpOpen?kpModalHtml():'')+(CL.tab==="season"?(CL.brView?bracketModalHtml():'')+(CL.oppView?oppViewModalHtml()+(CL.oppSel?oppCardModalHtml():''):''):'')+(CL.tab==="squad"&&CL.tagsOpen?tagsModalHtml():'')+(CL.tab==="squad"&&CL.sqSel&&!CL.kpOpen&&!CL.ggOpen&&!CL.tagsOpen?sqModalHtml():'')+(CL.mrepOpen&&CL.S.mrep?mrepModalHtml():'')+(CL.tab==="home"&&CL.misOpen?misModalHtml():'')+(CL.tab==="home"&&CL.rtOpen?routeModalHtml():'')+(CL.tab==="club"&&!CL.clubEdit?clubSubModalHtml():'')+(CL.trepOpen&&CL.S.tend?trepModalHtml():'')+(CL.confirm?confirmHtml():'');
+    (CL.tab==="cards"&&CL.sel&&CARDS[CL.sel]?cardModalHtml(CL.sel,CL.kList||[]):'')+(CL.tab==="squad"&&CL.ggOpen?ggModalHtml():'')+(CL.tab==="squad"&&CL.kpOpen?kpModalHtml():'')+(CL.tab==="season"?seaSubModalHtml()+(CL.brView?bracketModalHtml():'')+(CL.oppView?oppViewModalHtml()+(CL.oppSel?oppCardModalHtml():''):''):'')+(CL.tab==="squad"&&CL.tagsOpen?tagsModalHtml():'')+(CL.tab==="squad"&&CL.sqSel&&!CL.kpOpen&&!CL.ggOpen&&!CL.tagsOpen?sqModalHtml():'')+(CL.mrepOpen&&CL.S.mrep?mrepModalHtml():'')+(CL.tab==="home"&&CL.misOpen?misModalHtml():'')+(CL.tab==="home"&&CL.rtOpen?routeModalHtml():'')+(CL.tab==="club"&&!CL.clubEdit?clubSubModalHtml():'')+(CL.tab==="mgr"?mgrSubModalHtml():'')+(CL.confirm?confirmHtml():'');
 }
 
 /** 試合を始める。配置は前の試合の最後のまま */
@@ -21681,8 +21541,8 @@ function onClubClick(e){
   if(act==="tkans"){ tkAnswer(b.dataset.v); return; }   // 秘書への返事(→docs/65 §65.22)
   if(act==="tkgo"){ tkGo(()=>{ const t=document.createElement("button"); t.dataset.act="go"; TK.on=false; onClubClick({ target:t }); }); return; }   // 半券を切って準備へ
   if(act==="comm")CL.chat=null;
-  if(act==="sub"){ CL.sub[b.dataset.k]=b.dataset.v; if(b.dataset.v!=="set")CL.set=false; showClub(b.dataset.k==="club"); return; }   // 中のタブ(→docs/60 U2)
-  if(act==="tab"){ CL.cab=null; CL.sub.club="club"; CL.tab=b.dataset.v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); return; }
+  if(act==="sub"){ CL.secOpen=false; CL.sub[b.dataset.k]=b.dataset.v; if(b.dataset.v!=="set")CL.set=false; showClub(true); return; }   // CLUB と MANAGER の紙を開く・閉じる
+  if(act==="tab"){ CL.cab=null; CL.sub.club="club"; CL.sub.mgr="pro"; CL.sub.sea="top"; CL.set=false; CL.tab=b.dataset.v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); return; }
   if(act==="secpick"){ chooseSec(S,b.dataset.v); CL.secOpen=false; CL.msg=[secOf(S).name+"「"+SEC_LINES[secOf(S).id].hello+"」"]; save(); showClub(true); return; }
   if(act==="secopen"){ CL.secOpen=true; showClub(true); return; }
   if(act==="tutgo"){ tutMatchStart(); return; }
@@ -21705,12 +21565,10 @@ function onClubClick(e){
   if(act==="scoop"){ const [t,n]=b.dataset.v.split(":").map(Number), a=(S.paper||[]).find(x=>x.term===t&&x.no===n);   // 秘書に調べてもらう(→docs/38)
     if(a&&scoopAsk(S,a.scoop)){ save(); infoBar(["🔎 "+secOf(S).name+" が調べてくれる(次の試合のあとに報告)"]); } showClub(true); return; }
   if(act==="scoopans"){ const out=scoopAnswer(S,+b.dataset.i); CL.msg=out; save(); showClub(true); return; }
-  if(act==="fulltable"){ CL.fullTable=!CL.fullTable; showClub(true); return; }
   if(act==="none")return;
   { const P=prepCab(); if(P&&/^cab(k|ok|back|kp)$/.test(act)){ if(act==="cabk")P.k(b.dataset.k); else if(act==="cabok")P.ok(); else if(act==="cabkp"){ if(P.kp)P.kp(); } else P.back(); return; } }
   if(act==="tcgo"){ tcOpen(b.dataset.v); return; }   // 戦略方針のフロート(→docs/61 §61.7)
-  if(act==="tcon"){ const T=tcSt(); T.i=+b.dataset.i; tcOk(); return; }
-  if(act==="tcoff"){ const T=tcSt(); tcToggle(S,T.open,b.dataset.v); T.shake=false; sndUi("tap"); showClub(true); return; }
+  if(act==="tpmv"){ const T=tcSt(), v=b.dataset.v; T.sd=tcSet(S,T.open).includes(v)?"R":"L"; T.i=tpSide(S,T.open,T.sd).indexOf(v); tpMove(v); return; }
   if(act==="tcclose"){ tcBack(); return; }
   if(act==="cmrow"){ const n=CM_KINDS.length, c=Math.max(0,CM_KINDS.indexOf(CL.comm)), v=+b.dataset.v; cmSt().wd=wDir(n,c,v); CL.comm=CM_KINDS[v]; CL.pick=[]; CL.chat=null; sndUi("tap"); showClub(true); return; }
   if(act==="ippl"){ const I=ipSt(), id=b.dataset.id; I.pl=I.pl===id?null:id; sndUi("tap"); showClub(true); return; }   // 盤面の選手 → 情報の窓(→docs/62 §62.2)
@@ -21793,8 +21651,6 @@ function onClubClick(e){
   if(act==="misopen"||act==="misclose"){ CL.misOpen=act==="misopen"; showClub(true); return; }
   if(act==="rtopen"||act==="rtclose"){ CL.rtOpen=act==="rtopen"?b.dataset.v:null; showClub(true); return; }   // LEGEND STORY・MENTOR の台紙(→docs/65 §65.9)
   if(act==="mrepclose"){ CL.mrepOpen=false; showClub(true); return; }
-  if(act==="trep"){ CL.trepOpen=true; showClub(true); return; }
-  if(act==="trepclose"){ CL.trepOpen=false; showClub(true); return; }
   if(act==="scoutgo"){ CL.tc=null; CL.scoutRep=false; CL.scout=false; CL.strat=true; CL.mabOpen=false; CL.oppSel=null; showClub(); return; }
   if(act==="scoutback"){ CL.scout=false; CL.oppSel=null; showClub(); return; }
   if(act==="oppcard"){ CL.oppSel=b.dataset.id; showClub(true); return; }
@@ -21811,7 +21667,7 @@ function onClubClick(e){
   if(act==="mugo"){ sndUi("ok"); itlMatch(()=>{ CL.mu=false; CL.strat=false; CL.scout=false; startFixture(true); }); return; }
   if(act==="muback"){ CL.mu=false; sndUi("tap"); showClub(true); return; }
   if(act==="play"){ CL.mu=false; CL.strat=false; CL.scout=false; CL.mabOpen=false; CL.htOpen=false; startFixture(); }
-  else if(act==="term"){ startNextTerm(S,CL.W); CL.msg=[]; save(); showClub(); }
+  else if(act==="term"){ if(S.tend)teSign(b,()=>{ startNextTerm(S,CL.W); CL.msg=[]; save(); showClub(); }); }   // 署名(→termend.js)
   else if(act==="train"){ const i=+b.dataset.i; CL.trSel=CL.trSel===i?null:i; showClub(true); }   // 選ぶだけ。決定は下のボタン(→docs/14)
   else if(act==="trgo"&&CL.trSel!=null){
     const i=CL.trSel, o=trainOptions(S)[i]; CL.trSel=null;
@@ -22041,6 +21897,7 @@ let ibT=0;
 function ibPaint(fresh){
   const el=document.querySelector("#club .cab-info"); if(!el)return; clearTimeout(ibT);
   const S=CL.S, B=ibSt(), t=Date.now(), w=cabSayOf(), say=w&&B.off!==w.k;
+  { const tp=tpInfo(); if(tp){ el.dataset.k=""; el.className="cab-info tp-i"; el.innerHTML='<i>INFO</i><div><p>'+tp+'</p></div>'; return; } }   // チームスタイルを選んでいる間は、その説明
   if(B.q.length||(say&&t<B.hold))ibT=setTimeout(()=>{ if(B.q.length)ibNext(B); else ibPaint(true); },B.q.length?TUNING.view.ib.step:B.hold-t+20);
   if(say&&t>=B.hold&&!B.q.length){
     const on=el.dataset.k===w.k; el.dataset.k=w.k; el.className="cab-info say"+(on||B.seen===w.k?"":" in"); B.seen=w.k;
@@ -22231,15 +22088,33 @@ function tkGo(go){
   if(TK.on||!tkFront())return;
   if(tkAsk()){ tkNudge(); return; }
   const t=tkNow(), st=t&&t.querySelector(".tk-st"); if(itlOff()||!st){ go(); return; }
-  const ms=TUNING.view.tk.tear, r=st.getBoundingClientRect(), el=document.createElement("div");
-  el.className="tk-fly"; el.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";
-  el.innerHTML='<div class="dk-t">'+st.outerHTML+'</div>'; document.getElementById("club").appendChild(el);
-  t.classList.add("torn"); sndTear();
-  tkRun(async()=>{
-    // 右の端から裂けて、左で離れてから落ちる
-    await tkAnim(el,[{ offset:0, transform:"none", easing:"cubic-bezier(.4,0,.6,1)" },{ offset:0.42, transform:"translate(0,3px) rotate(5deg)", opacity:1, easing:"cubic-bezier(.5,0,.9,.5)" },{ offset:1, transform:"translate(-14px,"+Math.round(innerHeight*0.3)+"px) rotate(15deg)", opacity:0 }],ms);
-    go();
-  });
+  const el=tkPeelEl(st); document.getElementById("club").appendChild(el); t.classList.add("torn");
+  tkRun(async()=>{ await tkPeel(el); go(); });
+}
+/** 半券の写しを縦の細い帯に切って、左の端から入れ子につなぐ。つなぎ目を少しずつ曲げると、紙がめくれて見える */
+function tkPeelEl(st){
+  const r=st.getBoundingClientRect(), n=TUNING.view.tk.strips, w=r.width/n, el=document.createElement("div"), face=st.outerHTML;
+  el.className="tk-fly tk-peel"; el.style.cssText="left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px";
+  let at=el; el._s=[];
+  for(let i=0;i<n;i++){ const s=document.createElement("div"); s.className="sp"; s.style.cssText="left:"+(i?w:0)+"px;width:"+(i<n-1?w+2.5:w)+"px";
+    s.innerHTML='<div class="tkf"><div class="dk-t" style="left:'+(-w*i)+'px;width:'+r.width+'px">'+face+'</div><u></u></div><div class="tkb"><u></u></div>';
+    at.appendChild(s); el._s.push({ s, u:s.querySelectorAll("u") }); at=s; }
+  return el;
+}
+/** 右の端からミシン目に沿ってピリピリと裂け、めくれながら左へ進む。離れたら落ちる */
+function tkPeel(el){
+  const V=TUNING.view.tk, n=el._s.length, turn=V.turn, m=V.bend, jit=[]; for(let i=0;i<V.ticks;i++)jit.push(0.5+Math.random());
+  const sum=jit.reduce((a,b)=>a+b,0); let acc=0; const T=jit.map(x=>(acc+=x/sum)); sndPeel(T.map(x=>x*V.tear));
+  const pose=f=>{ let a=0;   // f … まだ付いている帯の数。そこから先を m 本かけて turn 度まで丸める
+    el._s.forEach((x,i)=>{ const d=i-f, k=d<=0?0:d<1?d:1, th=i&&a<turn?Math.min(turn-a,k*turn/m):0; a+=th; x.s.style.transform=th?"rotate3d(.3,.95,0,"+(-th).toFixed(2)+"deg)":"none";
+      const q=a*Math.PI/180; x.u[0].style.opacity=(Math.sin(Math.min(q,1.5))*0.45).toFixed(2); x.u[1].style.opacity=(Math.max(0,-Math.cos(q+0.35))*0.1).toFixed(2); }); };
+  return new Promise(ok=>{ const t0=performance.now();
+    const step=now=>{ if(!el.isConnected){ ok(); return; } const p=Math.min(1,(now-t0)/V.tear);
+      // ミシン目を1つずつ: 引っかかって、はじける
+      let i=T.findIndex(x=>x>=p); if(i<0)i=T.length-1; const a=i?T[i-1]:0, q=(p-a)/(T[i]-a||1), g=(i+Math.pow(q,3))/T.length;
+      pose(n*(1-g)); if(p<1){ requestAnimationFrame(step); return; }
+      el.animate([{ transform:"none", opacity:1 },{ opacity:1, offset:0.5 },{ transform:"translate(-26px,"+Math.round(innerHeight*0.22)+"px) rotate(-9deg)", opacity:0 }],{ duration:V.drop, easing:"cubic-bezier(.45,0,.9,.55)", fill:"both" }).finished.then(ok,ok); };
+    pose(n); requestAnimationFrame(step); });
 }
 /** まだ返事をしていない: 端末の問いへ目を向ける */
 function tkNudge(){
@@ -22667,6 +22542,213 @@ function routeModalHtml(){
 }
 
 /* =========================================================================
+   MANAGER の1ページ(→docs/65 §65.26): 監督証・秘書の写真・ノート・トロフィーの棚・率いたクラブ・下の紙。
+   くわしい中身は紙を押して窓で開く(CL.sub.mgr。"pro" が閉じた状態)
+   ========================================================================= */
+const MD_IC={
+  rv:'<path d="M3 4l9 8M21 4l-9 8M5 20l7-8 7 8"/><circle class="r" cx="12" cy="12" r="3.2"/>',
+  frag:'<path class="r" d="M12 2l5 6-5 14-5-14z"/><path d="M12 2l5 6-5 14-5-14zM7 8h10"/>',
+  leg:'<path d="M6 21V4M6 4h12l-3 4 3 4H6"/><path class="r" d="M10.500 6l.9 1.600 1.800.2-1.300 1.200.4 1.800-1.800-.9-1.600.9.300-1.800-1.300-1.200 1.800-.2z"/>',
+  set:'<path d="M4 7h16M4 12h16M4 17h16"/><g class="r"><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="12" r="2.4"/><circle cx="7" cy="17" r="2.4"/></g>' };
+const mdGo=(v,c,h)=>'<button class="'+c+'" data-act="sub" data-k="mgr" data-v="'+v+'">'+h+'</button>';
+/** ノートの区分ごとの、見つけた数 */
+function mdNoteN(S){
+  const N=Object.assign({},S.note||{}), all=noteAll(); for(const c of S.career||[])N["mt:"+c.title]=N["mt:"+c.title]||{};
+  return NOTE_CAT.map(([k,l])=>[l,all[k].filter(id=>N[id]).length]);
+}
+function managerTabHtml(){
+  const S=CL.S, m=S.mgr||{ name:"—" }, T=myTeam(S), d=CL.draft||(CL.draft={}), all=S.career.reduce((a,c)=>({ w:a.w+c.w, d:a.d+c.d, l:a.l+c.l }),{ w:0, d:0, l:0 });
+  if(!S.termOver){ all.w+=S.rec.w; all.d+=S.rec.d; all.l+=S.rec.l; }
+  const full=mgrArt(m.av,"full"), se=secOf(S), sf=secArt(se.id,"full"), lv=secLv(S), n=TUNING.sec.lv.length;
+  // 名前と絵の編集は ✎ ひとつ(→docs/14 §14.212)
+  const name=CL.mEdit?'<span class="mg-edit"><input data-f="mname" maxlength="12" value="'+embEsc(d.mname!=null?d.mname:m.name)+'"><button class="btn btn-main" data-act="mrename">決定</button></span>':'<b class="nm'+([...m.name].length>7?' s':'')+'">'+embEsc(m.name)+'</b>';
+  const id='<section class="md-p md-id"><div class="tp">'+(full?'<img class="fc" src="'+full+'" alt="">':'')+'<div class="bd"><span class="lc">MANAGER</span>'+name+
+      (CL.mEdit?'':'<span class="cl">'+emblemSvg(T,24)+'<b>'+embEsc(T.name)+'</b></span>'+mgrTitleChip(S))+'</div>'+(CL.mEdit?'':'<button class="ebtn" data-act="medit" aria-label="名前と絵を変える">✎</button>')+'</div>'+
+    (CL.mEdit?mgrAvPickHtml(m.av|0,"mav")+foldBtn("medit",true):'')+
+    recRowHtml([[all.w,"勝"],[all.d,"分"],[all.l,"敗"],[S.titles.length,"タイトル"],[payTxt(S.pay!=null?S.pay:0),"年俸(億)"]])+'</section>';
+  const sec=mdGo("sec","md-p md-pol",'<span class="im">'+(sf?'<img src="'+sf+'" alt="">':'')+'</span><b>'+se.name+'</b><u>'+Array.from({ length:n },(_,i)=>'<i class="'+(i<lv?'on':'')+'"></i>').join("")+'</u>');
+  const note=mdGo("note","md-p md-nt",dkHead("NOTE")+'<span class="g">'+mdNoteN(S).map(([l,c])=>'<span>'+l+'<b'+(c?'':' class="z"')+'>'+c+'</b></span>').join("")+'</span>');
+  const has=new Set(S.titles.map(trophyKey)), won=TROPHY_ORDER.filter(k=>has.has(k)).slice(0,7), rest=TROPHY_ORDER.filter(k=>!has.has(k)).slice(0,Math.max(0,7-won.length));
+  const tro=mdGo("tro","cshelf tr",'<b class="lbx">TROPHIES</b><span class="rw">'+won.map(k=>trophyIconSvg(k,true)).join("")+rest.map(k=>'<i>'+trophyIconSvg(k,false)+'</i>').join("")+'</span><span class="sh"></span>');
+  // 率いたクラブ: 新しい任期から3つ。杯はその任期に獲った大会
+  const cr=S.career.slice(-3).reverse().map(c=>{ const ks=[...new Set(S.titles.filter(t=>t.term===c.term).map(trophyKey))].sort((a,b)=>TROPHY_ORDER.indexOf(a)-TROPHY_ORDER.indexOf(b)).slice(0,3);
+    return '<span class="r"><i>'+c.term+'</i>'+(c.club?careerEmb(c.club,38):'<em></em>')+'<span><b>'+embEsc(c.club?c.club.name:titleOf(c.title).name)+'</b><small>'+(c.club?titleOf(c.title).name+'　':'')+c.w+'-'+c.d+'-'+c.l+'</small></span><span class="tz">'+ks.map(k=>trophyIconSvg(k,true)).join("")+'</span></span>'; }).join("");
+  const low=[["rv","RIVALS"]].concat(fragMgrHtml()?[["frag","FRAGMENTS"]]:[],storyMgrHtml()?[["leg","LEGACY"]]:[],[["set","SETTINGS"]]);
+  return '<div class="md">'+trophyDefs()+id+'<div class="md-2">'+sec+note+'</div>'+tro+
+    (cr?mdGo("rec","md-p md-cr",dkHead("CAREER")+cr):'')+
+    '<div class="md-lw">'+low.map(([k,l])=>mdGo(k,"md-p",'<svg viewBox="0 0 24 24">'+MD_IC[k]+'</svg><b>'+l+'</b>')).join("")+'</div></div>';
+}
+/** 紙を押して開く中身 */
+function mgrSubModalHtml(){
+  const X={ sec:["SECRETARY",secClubHtml], note:["COACHING NOTE",noteHtml], tro:["CAREER TROPHIES",()=>trophyShelfHtml()], rec:["CAREER",()=>careerHtml()+hofHtml()], rv:["RIVALS",rvHtml],
+    frag:["FRAGMENTS",fragMgrHtml], leg:["LEGACY",storyMgrHtml], set:["SETTINGS",()=>{ CL.set=true; return settingsHtml(); }] }[CL.sub.mgr];
+  return X?dkModal(X[0],'data-act="sub" data-k="mgr" data-v="pro"',X[1]()||'<section class="card"><p class="dim">—</p></section>'):"";
+}
+
+/* =========================================================================
+   SEASON の1ページ(→docs/65 §65.27): 日程のチケット・大会の一覧・順位表・得点王。
+   チケットと得点王を押すと、全部の日程と賞の争いが窓で開く(CL.sub.sea。"top" が閉じた状態)。クラス名は sn- で始める
+   ========================================================================= */
+const snGo=(v,c,h)=>'<button class="'+c+'" data-act="sub" data-k="sea" data-v="'+v+'">'+h+'</button>';
+const snEmb=(c,n)=>emblemSvg(c==="me"?myTeam(CL.S):Object.assign({ id:c },TEAMS[c]),n);
+/** 日程のチケット: 終わった2試合はちぎれた半券、次の試合は赤い1枚、その先の2試合 */
+function snRoadHtml(){
+  const { past, fut }=schedRows(); if(!past.length&&!fut.length)return "";
+  const pic=(r,n)=>r.opp&&TEAMS[r.opp]?snEmb(r.opp,n):r.comp!=="FR"?compLogo(r.comp,n,true):r.cup||r.slot?compLogo(r.cup||r.slot,n,true):'';
+  const one=r=>{ const nx=r.next, o=nx&&!r.opp&&CL.fx?Object.assign({},r,{ opp:CL.fx.opp, home:CL.fx.home }):r, cp=schedComp(o.comp);
+    return '<span class="sb'+(o.res?' past '+o.res:'')+(nx?' nx':'')+(!o.opp&&!o.res?' un':'')+'"><i class="h">'+(nx?'NEXT':cp)+'</i><i class="em">'+pic(o,nx?56:40)+'</i>'+
+      (o.res?'<b>'+o.sc.replace(/ /g,"")+'</b>'+(o.pk?'<small>'+o.pk+'</small>':''):'<small>'+(nx?cp+(o.opp?' ':''):'')+(o.opp?(o.home?'H':'A'):o.comp!=="FR"?'?':'')+'</small>')+'</span>'; };
+  return snGo("sched","sn-rd",past.slice(-2).concat(fut.slice(0,5-Math.min(2,past.length))).map(one).join(""));
+}
+/** 大会の一覧(1周の流れ。→docs/45 §45.17・docs/14 §14.222) */
+function snCupsHtml(){
+  const S=CL.S, stTxt={ wait:"—", in:"出場中", out:"敗退", quit:"棄権", won:"優勝" };
+  const firstSlot=id=>SCHED.findIndex(x=>x[0]===id), lastSlot=id=>SCHED.map(x=>x[0]).lastIndexOf(id);
+  const cupOrd=CUP_IDS.slice().sort((a,b)=>firstSlot(a)-firstSlot(b)), nextComp=S.termOver?null:cupOrd.find(id=>lastSlot(id)>=S.slot);
+  return '<section class="md-p sn-cp">'+dkHead("COMPETITIONS")+'<table class="tbl cups">'+
+    cupOrd.map(id=>{ const c=S.cups[id], past=SCHED.findIndex(x=>x[0]===id)<S.slot, ok=entryOk(S,id), fl=id===nextComp?"now":S.termOver||lastSlot(id)<S.slot?"done":"next";
+      // 状態は札(→docs/45 §45.17): 出場中 = 赤 / 出場可能 = 赤の線 / 条件達成で出場・出場なし・棄権 = 灰 / 敗退 = 黒 / 優勝 = 金。押すと出場条件を知らせの帯で
+      const k=c.st==="wait"?(past?"none":ok?"ok":"need"):c.st, lb={ none:"出場なし", ok:"出場可能", need:"条件達成で出場", in:"出場中", out:"敗退", quit:"棄権", won:"優勝" }[k]||stTxt[c.st];
+      const txt='<button class="cp-st k-'+k+'" data-act="cupneed" data-v="'+id+'">'+lb+'</button>';
+      return '<tr class="st-'+c.st+(c.st==="wait"&&!past&&ok?' ok':'')+' fl-'+fl+'"><td class="cp-fl"><i></i></td><td class="cp-gl">'+gradeTag(COMPS[id].grade)+compLogo(id,34)+'</td><td class="nm2">'+(c.rmap&&c.st!=="quit"?'<button class="lnk oppv" data-act="bracket" data-v="'+id+'">'+compNm(id)+'</button>':compNm(id))+'</td><td>'+txt+'</td></tr>'; }).join("")+
+    '</table></section>';
+}
+/** 順位表。8クラブを全部出し、昇格・降格の境に線。クラブを押すとスカウティングレポート */
+function snTableHtml(){
+  const S=CL.S, L=S.league, order=sortTable(L.table), U=S.grade<3?TUNING.club.promoteRank:0, D=S.grade>1?TUNING.club.relegateRank:99;
+  return '<section class="md-p sn-lt">'+dkHead(compNm("LG"))+order.map((id,i)=>{ const r=L.table[id], me=id==="me", gd=r.gf-r.ga;
+    return (U&&i===U?'<hr>':'')+(i+1===D?'<hr class="dn">':'')+'<'+(me?'div':'button data-act="oppview" data-id="'+id+'"')+' class="lr'+(me?' me':'')+(i<U?' up':i+1>=D?' dn':'')+'"><i>'+(i+1)+'</i><span>'+snEmb(id,21)+'</span><span class="n">'+embEsc(clubName(id))+'</span><em>'+r.w+'-'+r.d+'-'+r.l+'</em><em>'+(gd>0?'+':'')+gd+'</em><b>'+r.pts+'</b></'+(me?'div':'button')+'>'; }).join("")+'</section>';
+}
+/** 得点王の争い。首位の選手の絵。押すとアシスト王・ゴールデンシューも */
+function snScorerHtml(){
+  const S=CL.S, R=awRace(S,"gl",4); if(!R.length)return "";
+  const c=CARDS[R[0].id], a=artSrc(c,"play")||artSrc(c,"stand"), sh=x=>clubShort(x.club);
+  return snGo("aw","md-p sn-sc",dkHead("TOP SCORER")+'<span class="ph">'+(a?'<img src="'+a+'" alt="">':'')+'</span><span class="kl">'+
+    R.map((x,i)=>'<span class="'+(x.me?'me':'')+'"><i>'+(i+1)+'</i><u>'+nameOf(CARDS[x.id])+'</u><small>'+sh(x)+'</small><b>'+x.v+'</b></span>').join("")+'</span>');
+}
+const seasonHtml=()=>'<div class="md sn">'+snRoadHtml()+snCupsHtml()+snTableHtml()+snScorerHtml()+'</div>';
+function seaSubModalHtml(){
+  const X={ sched:["SCHEDULE",scheduleHtml], aw:["AWARDS",awardsHtml] }[CL.sub.sea];
+  return X&&!CL.oppView&&!CL.brView?dkModal(X[0],'data-act="sub" data-k="sea" data-v="top"',X[1]()):"";
+}
+
+/* =========================================================================
+   戦略方針の選び方(TEAM STYLE / HALF-TIME / RECRUIT。→docs/65 §65.28)。
+   ディスプレイの中で、左が選べるもの、右がセットした枠。押すと反対側へ移る。クラス名は tp- で始める
+   CL.tc … { c:段の中のカーソル, open, sd:"L"|"R", i:その側の何番目か, shake, mv:いま移したもの, sc:左の一覧の送り }
+   ========================================================================= */
+const tpPitch=b=>'<rect x="3" y="2" width="26" height="28" rx="2" fill="#2c6b3a" stroke="#fff" stroke-width="1.6"/><path d="M3 16H29M11 2V6H21V2M11 30V26H21V30" fill="none" stroke="#fff" stroke-width="1.2" opacity=".75"/>'+b;
+const tpZone=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#ffd21f"/>';
+const tpLine=(d,w)=>'<path d="'+d+'" fill="none" stroke="#ffd21f" stroke-width="'+(w||3)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const tpDisc=b=>'<circle cx="16" cy="16" r="14" fill="#23252e" stroke="#fff" stroke-width="1.6"/>'+b;
+/** スタイルの絵。黄色い所が効く場所 */
+const TP_IC={ center:tpPitch(tpZone(12,5,8,15)), side:tpPitch(tpZone(4.5,4,5,24)+tpZone(22.5,4,5,24)), counter:tpPitch(tpLine("M16 27V8M10 13L16 7L22 13")), post:tpPitch(tpZone(10,3,12,9)),
+  duel:tpPitch(tpZone(5,14,22,9)), hotline:tpPitch(tpLine("M8 24L16 15L24 22M16 15V7")), dfc:tpPitch(tpZone(5,20,22,8)), saving:tpPitch(tpZone(10,25,12,4.5)), setpiece:tpPitch('<circle cx="16" cy="13" r="5" fill="#ffd21f"/>'),
+  leader:tpDisc('<path d="M16 6l3 6.600 7 .8-5.200 4.800 1.400 7L16 21.600l-6.200 3.600 1.400-7L6 13.400l7-.8z" fill="#ffd21f"/>'), half:tpDisc('<circle cx="16" cy="16" r="8.500" fill="none" stroke="#ffd21f" stroke-width="2.400"/>'+tpLine("M16 10.500V16l4 3",2.4)),
+  stamina:tpDisc('<rect x="7" y="12" width="16" height="9" fill="none" stroke="#ffd21f" stroke-width="2"/><rect x="24" y="14.500" width="2.500" height="4" fill="#ffd21f"/><rect x="9" y="14" width="9" height="5" fill="#ffd21f"/>'),
+  morale:tpDisc('<path d="M16 5c1 5 7 6 7 13a7 7 0 0 1-14 0c0-3 2-4 2.500-7 2 1 2.500 2 3 3.500 1.500-2 2-6 1.500-9.500z" fill="#ffd21f"/>'), spurt:tpDisc(tpLine("M8 9l7 7-7 7M16 9l7 7-7 7")) };
+/** 片側の並び。左 = まだ入れていないもの / 右 = セット中 */
+const tpSide=(S,m,sd)=>sd==="R"?tcSet(S,m).slice():tcList(S,m).filter(x=>!tcSet(S,m).includes(x));
+/** カーソルを、ある所に収める(空の側にはいられない) */
+function tpFix(S,T){
+  if(!T.open)return null;
+  if(!T.sd)T.sd="L"; if(!tpSide(S,T.open,T.sd).length)T.sd=T.sd==="L"?"R":"L";
+  const A=tpSide(S,T.open,T.sd); T.i=Math.max(0,Math.min(A.length-1,T.i||0)); return A.length?A[T.i]:null;
+}
+const tpCur=()=>CL.flow==="prep"&&CL.strat&&!CL.mu&&CL.tc&&CL.tc.open?tpFix(CL.S,CL.tc):null;
+const tpKeep=T=>{ const l=document.querySelector("#club .tp .L"); T.sc=l?l.scrollTop:0; };
+/** 反対側へ移す。枠がいっぱいなら、右の枠を揺らす */
+function tpMove(id){
+  const S=CL.S, T=tcSt(); tpKeep(T); T.shake=!tcToggle(S,T.open,id); T.mv=T.shake?null:id; tpFix(S,T); sndUi(T.shake?"ng":"tap"); showClub(true); T.shake=false; T.mv=null;
+}
+function tpKey(k){
+  const S=CL.S, T=tcSt(); tpKeep(T); tpFix(S,T);
+  if(k==="left"||k==="right"){ const sd=k==="left"?"L":"R"; if(T.sd===sd||!tpSide(S,T.open,sd).length)return; T.sd=sd; }
+  else{ const n=tpSide(S,T.open,T.sd).length, v=T.i+(k==="up"?-1:1); if(v<0||v>=n)return; T.i=v; }
+  sndUi("tap"); showClub(true);
+}
+function tcPickHtml(){
+  const S=CL.S, T=tcSt(), m=T.open; if(!m)return ''; const cur=tpFix(S,T), F=S.frag||{};
+  const body=id=>{
+    if(m==="style"){ const a=MAB.find(x=>x.id===id); return '<svg class="ic" viewBox="0 0 32 32">'+(TP_IC[id]||TP_IC.leader)+'</svg><span>'+(a.sn||a.name)+'</span><em>'+MAB_RANK[mabRank(S,id)]+'</em>'; }
+    if(m==="ht"){ const h=htOf(id); return '<span>'+h.name+hfFx(h)+'</span>'; }
+    return '<span>'+fragLabel(id)+'<small>'+FRAG_NAME[fragSplit(id)[0]]+'</small></span><em>×'+F[id]+'</em>'; };
+  const btn=(id,c)=>'<button class="'+c+(id===cur?' cur':'')+(id===T.mv?' mv':'')+'" data-act="tpmv" data-v="'+id+'">'+body(id)+'</button>';
+  const R=tpSide(S,m,"R"), max=tcMax(S,m);
+  return '<div class="tp m-'+m+'"><header><b>'+TC_TABS.find(x=>x[0]===m)[1]+'</b><button data-act="tcclose" aria-label="閉じる">×</button></header><div class="L">'+tpSide(S,m,"L").map(id=>btn(id,"i")).join("")+'</div>'+
+    '<div class="R'+(T.shake?' shake':'')+'" style="--n:'+Math.max(1,max)+'">'+Array.from({ length:max },(_,j)=>R[j]?btn(R[j],"s"):'<span class="s e">+</span>').join("")+'</div></div>';
+}
+/** 描き直したあと: 左の一覧の送りを戻し、カーソルを見える所に */
+function tpBind(){
+  const l=document.querySelector("#club .tp .L"), T=CL.tc; if(!l||!T)return; l.scrollTop=T.sc||0;
+  const c=l.querySelector(".cur"); if(!c)return; const y=c.offsetTop, b=y+c.offsetHeight;
+  if(y<l.scrollTop+4)l.scrollTop=y-6; else if(b>l.scrollTop+l.clientHeight-4)l.scrollTop=b-l.clientHeight+10;
+}
+/** 盤面で、カーソルのスタイルが効く選手だけを明るくするか(効く人が決まっていないものは、そのまま) */
+function tpLit(){ const id=tpCur(); return !!id&&CL.tc.open==="style"&&mabWho(CL.S,id).length>0; }
+/** INFO の帯に出す説明(チームスタイルだけ。ほかは一覧に効き目が書いてある) */
+function tpInfo(){ const id=tpCur(), a=id&&CL.tc.open==="style"?MAB.find(x=>x.id===id):null; return a?'<em class="rd">'+a.name+'</em><span>'+a.desc+'</span>':""; }
+
+/* =========================================================================
+   任期の終わり(→docs/65 §65.29): クラブ新聞の最終号と、次の契約書。契約書に署名すると次の任期が始まる
+   ========================================================================= */
+const TE_PEN='<svg viewBox="0 0 24 24"><path d="M4 20l1.200-5L16 4.200a2 2 0 0 1 2.800 0l1 1a2 2 0 0 1 0 2.800L9 18.800z" fill="#fff"/><path d="M14 6.200l3.800 3.800" stroke="#d0102f" stroke-width="1.500"/></svg>';
+/** 指令の大会。前のセーブの記録は文しか無いので、文から読む */
+const teComp=m=>m.comp||Object.keys(COMPS).find(k=>m.text.indexOf(COMPS[k].name)===0)||"LG";
+/** 集合写真: 後ろに6人、前に監督と、絆の深い2人 */
+function tePhoto(S,e){
+  const T=myTeam(S), im=(id,k)=>{ const c=CARDS[id], s=c&&(artSrc(c,k)||artSrc(c,"play")); return s?'<img src="'+s+'" alt="">':''; };
+  const all=e.follow.concat(S.sq||[]).filter((id,i,a)=>CARDS[id]&&a.indexOf(id)===i), fr=all.slice(0,2), bk=all.slice(2,8), m=S.mgr?mgrArt(S.mgr.av,"full"):null;
+  return '<div class="te-ph" style="--cm:'+((S.club&&S.club.color)||T.color||"#555")+'"><span class="wm">'+emblemSvg(T,200)+'</span><div class="bk">'+bk.map(id=>im(id,"stand")).join("")+'</div><div class="fr">'+
+    (fr[1]?im(fr[1],"goal"):'')+(m?'<img class="m" src="'+m+'" alt="">':'')+(fr[0]?im(fr[0],"goal"):'')+'</div></div>';
+}
+/** 新聞の最終号 */
+function teNews(S,e){
+  const x=e.facts, t=titleOf(e.title), n={}, short=S.club?S.club.short:myTeam(S).short;
+  S.titles.filter(z=>z.term===e.term).forEach(z=>{ const k=trophyKey(z); n[k]=(n[k]||0)+1; });
+  const cups=TROPHY_ORDER.filter(k=>n[k]), len=[...t.name].length, cell=(v,l)=>'<span><b>'+v+'</b>'+l+'</span>';
+  return '<section class="te-p te-news"><header><em>'+short+' SPORT</em><small>第'+e.term+'任期 最終号</small></header>'+
+    '<h2 class="'+(len>5?'s':len>3?'m':'')+'">'+(x.titles?'<small>'+x.titles+'冠</small>':'')+'<span>'+t.name+'</span></h2>'+
+    '<div class="te-cols">'+tePhoto(S,e)+'<div class="te-sd">'+cell(x.w,"勝")+cell(x.d,"分")+cell(x.l,"敗")+cell(Math.round(x.money),"億")+'</div></div>'+
+    (cups.length?'<span class="te-cups'+(cups.length>6?' s':'')+'">'+cups.map(k=>'<i>'+trophyIconSvg(k,true)+(n[k]>1?'<b>×'+n[k]+'</b>':'')+'</i>').join("")+'</span>':'')+
+    '<div class="te-st">'+cell(x.awake,"覚醒")+cell(x.gold,"黄金線")+cell(x.kpCh,"KP変更")+cell(x.used,"先発した人")+'</div></section>';
+}
+/** 次の契約書 */
+function teContract(S,e){
+  const pc=v=>{ const n=Math.round(v); return (n>0?'+':n<0?'−':'±')+Math.abs(n)+'%'; }, up=e.pay0!=null?e.salary/e.pay0-1:null, f0=e.pay0!=null?facLevel(e.pay0):e.fac;
+  const pay='<div class="te-pay">'+(up!=null?'<s>'+payTxt(e.pay0)+'</s><svg viewBox="0 0 40 20"><path d="M2 10h30M24 3l9 7-9 7"/></svg>':'')+'<b>'+payTxt(e.salary)+'<small>億</small></b>'+
+    (up!=null?'<em class="'+(Math.round(up*100)>0?'up':Math.round(up*100)<0?'dn':'')+'">'+pc(up*100)+'</em>':'')+'<span><small>監督ランク</small><b>'+(f0!==e.fac?f0+'<i>→</i>':'')+e.fac+'</b></span></div>';
+  // 評価: 称号・勝率・優勝を1本に積み、オーナーの求めた線を引く
+  let ev=""; if(e.parts&&e.ev!=null){ const P=[["title","称号"],["win","勝率"],["cup","優勝"]].map(([k,l])=>[k,l,Math.max(0,Math.round(e.parts[k]*100))]);
+    const sum=P.reduce((a,p)=>a+p[2],0), req=Math.round(e.req*100), max=Math.max(sum,req,1)*1.15;
+    ev='<div class="te-ev"><div class="b">'+P.map(p=>'<i class="'+p[0]+'" style="width:'+(p[2]/max*100).toFixed(1)+'%"></i>').join("")+'<u style="left:'+(req/max*100).toFixed(1)+'%"></u></div><div class="k">'+
+      P.map(p=>'<span><i class="'+p[0]+'"></i>'+p[1]+' <b>'+p[2]+'</b></span>').join("")+'<em>求め <b>'+req+'</b></em></div></div>'; }
+  // 賞金の目標と、決着した指令。途中で終わった指令は年俸に響かないので出さない
+  const own=(e.exp?['<span class="'+(e.exp.ok?'ok':'ng')+'"><b class="j">賞金</b><em>'+e.exp.prize+' / '+e.exp.target+'億</em><i>'+(e.misK?pc(e.misK*100):'—')+'</i></span>']:[])
+    .concat((e.mis||[]).filter(m=>m.ok!==null).map(m=>{ const c=teComp(m), q=c==="LG"&&/(\d+)位/.exec(m.text); return '<span class="'+(m.ok?'ok':'ng')+'"><q>'+compLogo(c,30,true)+'</q><b>'+TROPHY_SHORT[c]+(q?' '+q[1]+'位':'')+'</b><i>'+pc(m.v)+'</i></span>'; }));
+  const fol=e.follow.filter(id=>CARDS[id]).map((id,i)=>{ const g=S.g.pl[id], s=artSrc(CARDS[id],"stand"); return '<span class="r'+i%3+'"><q>'+(s?'<img src="'+s+'" alt="">':'')+'</q><b>'+nameOf(CARDS[id])+'</b>'+(g?'<small>'+stars(g.is)+'</small><small class="s2">'+stars(g.ss)+'</small>':'')+'</span>'; }).join("");
+  return '<section class="te-p te-con">'+dkHead("CONTRACT")+pay+ev+(own.length?'<div class="te-own">'+own.join("")+'</div>':'')+
+    (fol?'<b class="te-lb">WITH YOU</b><div class="te-fol">'+fol+'</div>':'')+
+    '<button class="te-sign" data-act="term" aria-label="署名して第'+(e.term+1)+'任期へ"><small>TERM '+(e.term+1)+'</small><i class="ln">×</i>'+teSignSvg(S)+'<i class="pn">'+TE_PEN+'</i></button></section>';
+}
+/** 監督の名前から決まる筆跡 */
+function teSignSvg(S){
+  const r=mulberry32(hashStr("sign:"+(S.mgr?S.mgr.name:""))>>>0), n=Math.max(4,Math.min(7,[...(S.mgr?S.mgr.name:"")].length+2)); let x=14, d="M"+x+" 30";
+  for(let i=0;i<n;i++){ const w=13+r()*11, h=i===0?27:8+r()*16, y=26+r()*6; d+=" C"+(x+w*0.3).toFixed(0)+" "+(30-h).toFixed(0)+" "+(x+w*1.1).toFixed(0)+" "+(30-h*1.1).toFixed(0)+" "+(x+w*0.75).toFixed(0)+" "+(y-4).toFixed(0)+" S"+(x+w*0.7).toFixed(0)+" "+(y+3).toFixed(0)+" "+(x+w).toFixed(0)+" "+(y-2).toFixed(0); x+=w; }
+  d+=" C"+(x+18)+" 14 "+(x+36)+" 20 "+Math.min(206,x+62).toFixed(0)+" 17";
+  return '<svg class="sg" viewBox="0 0 210 44"><path pathLength="100" d="'+d+'"/></svg>';
+}
+function termEndHtml(){ const S=CL.S; return '<div class="te">'+trophyDefs()+teNews(S,S.tend)+teContract(S,S.tend)+'</div>'; }
+/** 署名が書かれてから go(次の任期を始める) */
+let TE_ON=false;
+function teSign(b,go){
+  if(TE_ON)return; const p=b.querySelector(".sg path"), T=TUNING.view.te; if(itlOff()||!p){ go(); return; }
+  TE_ON=true; sndPen(T.sign/1000); b.classList.add("on");
+  const end=()=>{ TE_ON=false; go(); };
+  p.animate([{ strokeDashoffset:100 },{ strokeDashoffset:0 }],{ duration:T.sign, easing:"cubic-bezier(.4,.1,.5,1)", fill:"both" }).finished.then(()=>setTimeout(end,T.hold),end);
+}
+
+/* =========================================================================
    CARDS のアルバム(→docs/65 §65.11)。1ページ = 1クラブ、16枚のポケット。
    見出しの札で CLUB / POSITION / RARITY / COMBO。カードの絵柄(cardHtml)は変えない。クラス名は alb- で始める
    ========================================================================= */
@@ -22807,8 +22889,8 @@ const TUT_CLUB=[
     ["#club .alb","CARDS です。試合のあとに引いたカードがここに集まります。押すと大きく見られます。"] ] },
   { id:"season", when:()=>CL.tab==="season"&&!CL.flow, steps:[
     ["#club .cl-main","SEASON です。日程と順位、大会の勝ち上がりが見られます。相手のクラブを押すと、スカウティングレポートが開きます。"] ] },
-  { id:"mgr", when:()=>CL.tab==="mgr"&&!CL.flow&&!!document.querySelector("#club .mgr-card"), steps:[
-    ["#club .mgr-card","MANAGER です。監督の記録と歴代の任期、秘書や設定もここにあります。"] ] },
+  { id:"mgr", when:()=>CL.tab==="mgr"&&!CL.flow&&!!document.querySelector("#club .md-id"), steps:[
+    ["#club .md-id","MANAGER です。監督の記録と歴代の任期、秘書や設定もここにあります。"] ] },
   { id:"club", when:()=>CL.tab==="club"&&!CL.flow, steps:[
     ["#club .dk-card","CLUB です。クラブの成績がここにまとまっています。スタジアム・施設・スポンサー・トロフィーは、押すとくわしく見られます。"] ] } ];
 /** 練習試合の案内(→docs/36 §36.3)。try … その操作をすると次へ */
@@ -23268,11 +23350,18 @@ function sndFlip(){
   if(!sndOk())return;
   const t=now(); noiseBurst(t,0.26,0.13,"bandpass",500,2400,0.8); noiseBurst(t+0.42,0.05,0.22,"lowpass",700,260,0.7);
 }
-/** 半券をミシン目で切る */
-function sndTear(){
+/** 紙にペンで署名する。d … 長さ(秒) */
+function sndPen(d){
   if(!sndOk())return;
-  const t=now(); for(let i=0;i<7;i++)noiseBurst(t+i*0.03,0.035,0.14+i*0.015,"bandpass",2600+i*260,3600+i*260,0.8);
-  noiseBurst(t+0.22,0.12,0.12,"highpass",3000,1800,0.7);
+  const t=now(), n=7; for(let i=0;i<n;i++)noiseBurst(t+d*i/n,d/n*(0.6+Math.random()*0.3),0.05+Math.random()*0.04,"bandpass",2600+Math.random()*900,3600+(i%2)*900,1.2);
+}
+/** 半券をミシン目で切る */
+/* at … ミシン目が1つずつ切れる時刻(ms) */
+function sndPeel(at){
+  if(!sndOk())return;
+  const t=now(), L=at||[0,30,60,90,120,150,180];
+  L.forEach((ms,i)=>{ const k=i/L.length, x=t+ms/1000; noiseBurst(x,0.028,0.13+k*0.07,"bandpass",2500+k*1500+Math.random()*500,3400+k*1500,0.9); noiseBurst(x+0.008,0.02,0.05,"highpass",4200,5200,0.7); });
+  noiseBurst(t+L[L.length-1]/1000+0.03,0.13,0.13,"highpass",3000,1700,0.7);
 }
 /** キラキラ(ワールドクラス・レジェンドのカード、覚醒) */
 function sndShimmer(big){
@@ -25940,46 +26029,12 @@ function vsAxes(T,mine){
 }
 /** 対戦カードの先発11人(自チームは育成込み) */
 function vsCards(T,mine){ const S=CL.S; return mine&&S?S.sq.slice(0,11).map(id=>growCard(S,CARDS[id])):T.xiCards||(T.xi||[]).slice(0,11).map(id=>CARDS[id]); }   // xiCards … 相手はこの試合の先発(視察と同じ。→docs/54 A6)
-/** OVR = 先発11人の6能力の合計の平均(teamPower と同じ) */
-const vsOvr=(T,mine,g)=>{ const cs=vsCards(T,mine); return cs.reduce((s,c)=>s+STATS.reduce((a,k)=>a+c[k],0),0)/(cs.length||1)+graphOvr(g); };   // OVR = 選手 + 成長(→docs/14 §14.129)
-function axisBars(T){
-  // 戦力(能力の上位6人の平均)を6本の短い帯で
-  const t=0;
-  return '<div class="ax">'+["O","D","R","C","S","P"].map(a=>{
-    const ids=T.xi||[], f=AXIS_STAT[a];
-    const v=ids.length?ids.map(id=>f(CARDS[id])).sort((x,y)=>y-x).slice(0,6).reduce((s,x)=>s+x,0)/6:12;
-    const w=Math.max(6,Math.min(100,(v+t-9)/9*100));
-    return '<span><i>'+AXIS_ABBR[a]+'</i><em><u style="width:'+w+'%"></u></em></span>'; }).join("")+'</div>';
-}
-function sideHtml(T,side,kpId){
-  const kp=kpId?CARDS[kpId]:null, st=kp?styleOfCard(kp):null;
-  const art=kp&&typeof artSrc==="function"?artSrc(kp,"play"):null;   // KP の絵を帯の奥に大きく(→docs/14 第3弾)
-  // 絵は帯の外(帯は斜めに切り抜くので、中に置くと絵も切れる)。下は帯にそろえ、上にだけ飛び出す(→docs/14 §14.22)
-  return '<div class="vs-wrap '+side+'">'+(art?'<img class="vs-art" src="'+art+'" alt="">':'')+'<div class="vs-side '+side+'" style="--tc:'+T.color+'">'+
-    '<div class="vs-em">'+emblemSvg(T,74)+'</div>'+
-    '<div class="vs-info"><b>'+teamNameOf(T)+'</b>'+
-      '<small>'+(T.tier?"★".repeat(T.tier)+"☆".repeat(5-T.tier)+" ・ ":"")+formName(T.form)+'</small>'+
-      (kp?'<div class="vs-kp"><i>KP</i>'+nameOf(kp)+'<em>'+(st?st.name:"")+'</em></div>':'')+
-      (side==="away"&&T.id?'<div class="vs-coach">相手監督: '+TUNING.coach.pers[T.pers||persOfClub(T.id)].name+'型</div>':'')+   // 性格(→docs/13 §13.5)
-      (side==="home"&&CL.S&&CL.S.biz&&CL.S.biz.sp?'<div class="vs-sp" style="--spc:'+spColors(CL.S.biz.sp)[0]+'">'+spLogoSvg(CL.S.biz.sp,true)+'</div>':'')+   // スポンサーのロゴ(→docs/35)
-      '</div></div></div>';
-}
-function sceneMatchup(fx,go){
-  const comp=COMPS[fx.comp], S=CL.S, me=Object.assign(myTeam(S),{ xi:(S.sq||startSquad()).slice(0,11) });
-  const od=oppDefOf(S,fx)||{}, opp=Object.assign({},TEAMS[fx.opp],od.xi?{ xiCards:od.xi.map(x=>x.card) }:{});
-  sceneShow("sc-vs",
-    '<div class="vs-band"><i>GAME '+fx.no+'</i>'+(typeof compLogo==="function"?compLogo(fx.comp,30,true):'')+'<b>'+compNm(fx.comp)+'</b><em>'+compEn(fx).round+'</em></div>'+   // 英字(→docs/14 §14.164)
-    sideHtml(me,"home",S.kp||TEAMS.azr.kp)+
-    // 両チームの戦力グラフ(六角形のレーダー)を VS の横に重ねる(→docs/14 §14.14)
-    // VS を挟んで、左に自チーム・右に相手のレーダー
-    '<div class="vs-mid"><div class="vs-radar">'+radarSvg([{ v:vsAxes(me,true), color:teamColor(me) }],{ short:true })+'<p><i style="background:'+teamColor(me)+'"></i>'+me.short+'<b class="vs-ovr">OVR '+vsOvr(me,true,S.g&&Object.assign({},S.g.graph,{ gold:S.g.gold })).toFixed(1)+'</b></p></div>'+
-      '<div class="vs-mark">VS</div>'+
-      '<div class="vs-radar">'+radarSvg([{ v:vsAxes(opp,false), color:teamColor(opp) }],{ short:true })+'<p><i style="background:'+teamColor(opp)+'"></i>'+opp.short+'<b class="vs-ovr">OVR '+vsOvr(opp,false,(oppDefOf(S,fx)||{}).graph).toFixed(1)+'</b></p></div></div>'+
-    sideHtml(opp,"away",opp.kp)+
-    (fx.agg?'<div class="vs-note">第1試合 '+fx.agg[0]+' - '+fx.agg[1]+'</div>':fx.ko?'<div class="vs-note">KNOCK OUT MATCH</div>':'')+
-    '<div class="touch sm">TOUCH</div>',
-    { next:go, lock:700 });   // 自動では進まない(相手監督の型やグラフを読めるように →docs/14)
-  sndUi("ok"); setTimeout(()=>sndCrowdBurst(),350);
+/** 筐体を通らない試合(レジェンドマッチ)の対戦カード。面・KP・数字は試合前のマッチアップと同じ部品(→docs/65 §65.25)。o … { def 相手, band 見出し, c2 相手の面の色, cls } */
+function sceneMatchup(fx,go,o){
+  o=o||{}; const comp=COMPS[fx.comp];
+  sceneShow("sc-mq"+(o.cls?" "+o.cls:""),'<div class="mqs-bd">'+(o.band||'<i>GAME '+fx.no+'</i><b>'+compNm(fx.comp)+'</b><em>'+compEn(fx).round+'</em>')+'</div>'+
+    '<div class="mqs">'+mqHtml(fx,o.def||oppDefOf(CL.S,fx),o.c2)+'</div><div class="touch sm">TOUCH</div>',{ next:go, lock:1200 });   // 自動では進まない
+  sndUi("ok"); setTimeout(()=>sndCrowdBurst(),550);
 }
 /** 対戦カードの「どっ」 */
 function sndCrowdBurst(){ if(sndOk())noiseBurst(now(),1.6,0.22,"bandpass",600,900,0.6); }

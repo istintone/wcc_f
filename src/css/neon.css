@@ -162,7 +162,7 @@ body.th-bk #club .cr{border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(10
 
 /* ---- 場面(タイトル以外の場面の TOUCH・見出し) ---- */
 body.th-bk #scene .touch{font-family:var(--f-disp);font-style:italic;font-weight:800;letter-spacing:.4em}
-body.th-bk #scene .res-word,body.th-bk #scene .vs-mark,body.th-bk #scene .rn b{font-family:var(--f-disp);font-style:italic;font-weight:800}
+body.th-bk #scene .res-word,body.th-bk #scene .rn b{font-family:var(--f-disp);font-style:italic;font-weight:800}
 
 /* ---- 試合の HUD と操作の台 ---- */
 body.th-bk #hudScore,body.th-bk #hudClock{font-family:var(--f-disp);font-style:italic;font-weight:800}
@@ -218,7 +218,7 @@ body.th-bk #club{background:
     linear-gradient(180deg,var(--n-bg1),var(--n-bg0)) fixed}
 
 /* ---- 場面の地(タイトル・対戦カード・カード排出): 監督室と同じ暗い地・光・斜めの格子 ---- */
-body.th-bk #scene.sc-title,body.th-bk #scene.sc-vs{background:
+body.th-bk #scene.sc-title{background:
     radial-gradient(90% 40% at 100% 0%,rgba(255,42,80,.22),transparent 70%),
     radial-gradient(80% 34% at 0% 100%,rgba(255,209,102,.10),transparent 70%),
     repeating-linear-gradient(120deg,rgba(255,255,255,.025) 0 1px,transparent 1px 26px),
@@ -231,7 +231,7 @@ body.th-bk #scene.sc-card{background:
 
 /* ---- 場面の英字の見出し: すべて Barlow の太い斜体。光は控えめに ---- */
 body.th-bk #scene .touch,body.th-bk #scene .lk-head b,body.th-bk #scene .tr-head b,body.th-bk #scene .pk-head b,
-body.th-bk #scene .res-word,body.th-bk #scene .vs-mark,body.th-bk #scene .rn b,body.th-bk #scene .pk-back b,body.th-bk #ovTitle,
+body.th-bk #scene .res-word,body.th-bk #scene .rn b,body.th-bk #scene .pk-back b,body.th-bk #ovTitle,
 body.th-bk #flash b,body.th-bk #cap b,body.th-bk #replay b{font-family:var(--f-num);font-style:italic;font-weight:800}
 body.th-bk #scene .touch{color:#fff;text-shadow:0 0 12px rgba(255,42,80,.85);letter-spacing:.42em}
 body.th-bk #scene .lk-head b{font-size:34px;letter-spacing:.12em;color:#fff;text-shadow:0 0 16px rgba(255,209,102,.55)}
@@ -253,14 +253,8 @@ body.th-bk #scene .snd{border-radius:0;padding:6px 12px;background:rgba(10,13,23
   clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 
 /* ---- 対戦カード: 上下の帯・注記 ---- */
-body.th-bk .sc-vs .vs-band{background:linear-gradient(90deg,transparent,rgba(5,6,11,.9) 12%,rgba(5,6,11,.9) 88%,transparent);
-  border-top:1px solid rgba(255,42,80,.5);border-bottom:1px solid rgba(255,42,80,.5);clip-path:none}
-body.th-bk .sc-vs .vs-band b{color:var(--n-gold);text-shadow:0 0 10px rgba(255,209,102,.45)}
-body.th-bk #scene .vs-note{display:inline-block;padding:3px 14px;font-weight:800;font-size:12px;letter-spacing:.06em;color:#fff;
-  background:linear-gradient(100deg,var(--n-red3),var(--n-red));box-shadow:var(--n-glow);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
-body.th-bk #scene .vs-mark{color:#fff;-webkit-text-fill-color:#fff;filter:none;text-shadow:0 0 18px rgba(255,42,80,.9),3px 3px 0 var(--n-red3)}
+
 body.th-bk .radar text{font-family:var(--f-num)}
-body.th-bk #scene .vs-radar p{font-family:var(--f-num);font-weight:700;letter-spacing:.1em}
 
 /* ---- 試合中の割り込みの枠(ハーフタイムなど) ---- */
 body.th-bk #ovBox{border-radius:0;border:1px solid var(--n-line2);border-top:0;color:var(--n-ink);

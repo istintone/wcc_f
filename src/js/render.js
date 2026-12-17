@@ -221,14 +221,14 @@ function drawFx(c,now,unit){
 }
 function drawPitchTo(c,W,H){
   // 毎回、画面全体を塗り直す(遠近で芝が届かない左右の外側に、前の場面のボールや選手が残らないように)
-  // C: 芝の色はスタジアムの絵の芝に寄せる(→docs/14 §14.152)
-  const gc=(typeof STAD_GRASS!=="undefined"&&STAD_GRASS[stadLv()-1])||[31,122,67], tone=k=>"rgb("+gc.map(v=>Math.round(v*k)).join(",")+")";
-  c.fillStyle=tone(0.86); c.fillRect(0,0,W,H);
+  // 芝の色は下の盤面と同じ(→docs/65 §65.25)。中継なので盤面より少し明るい
+  const G2=TUNING.view.grass, rgb=(a,k)=>"rgb("+a.map(v=>Math.round(v*k)).join(",")+")";
+  c.fillStyle=rgb(G2[1],0.86); c.fillRect(0,0,W,H);
   // 芝(縦の縞を遠近つきで)。左右の外側まで縞を続け、奥は壁の下の端から
   const sw=(1+2*0.03)/10, wv=TUNING.view.wallV;
   for(let i=-6;i<16;i++){
     const u0=-0.03+i*sw, u1=u0+sw;
-    c.fillStyle=i%2?tone(0.9):tone(1);
+    c.fillStyle=rgb(G2[i%2?1:0],1);
     quad(c,[proj(u0,wv),proj(u1,wv),proj(u1,1.06),proj(u0,1.06)]); c.fill();
   }
   drawStands(c,W,H);

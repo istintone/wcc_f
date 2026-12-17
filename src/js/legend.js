@@ -61,9 +61,7 @@ function lmMatchStart(){
   sceneMatchup(fx,()=>{
     sceneHide(); hideClub();
     newMatch(home,away,seed,{ final:true },{ title:"LEGEND MATCH", en:{ name:"LEGEND MATCH", round:teamNameOf(T)+" "+(T.season||"") }, lm:true, team, career:false });
-  });
-  const el=SC.el; el.classList.add("lm");   // 対戦カードを黒と金に
-  const band=el.querySelector(".vs-band"); if(band)band.innerHTML='<i>ALL-TIME</i><b>LEGEND MATCH</b><em>'+(T.season||"")+'</em>';
+  },{ def:away, cls:"lm", c2:"#8a6a1c", band:'<i>ALL-TIME</i><b>LEGEND MATCH</b><em>'+(T.season||"")+'</em>' });   // 相手の面は金、地は黒
 }
 /** 試合が終わった(main.js の FULL TIME から)。勝てばレジェンドパック。勝っても負けても、任期に1回 */
 function lmMatchEnd(M){

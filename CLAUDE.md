@@ -43,7 +43,11 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | 監督の指示(十字の戦術ボタン + キーパー)を変える | `data.js` の `TUNING.ins`、`engine.js` の `insOf` / `insLane` / `setIns` → `enginetest.js` の ⑥。設計は docs/04 §4.9b、実測は docs/02 §2.11 |
 | 試合画面の配置(モニター・縦の盤面・操作の台)を変える | `src/index.html` の `#deck` / `#pad`、`board.js` の `bdPos`、`base.css` の「操作の台」。正本は docs/07 §7.11 |
 | HOME の机(新聞・CLUB MISSION・試合のチケット・秘書の端末)と CLUB の1ページを変える | `src/js/desk.js` と `src/css/desk.css`(クラス名は `dk-` で始める)。正本は docs/65 §65.8 |
-| 試合前のマッチアップ(両チームの色の面・VS)を変える | `src/css/matchup.css` と `clubui.js` の `muCabHtml`(クラス名は `mq-` で始める)。正本は docs/65 §65.13 |
+| MANAGER の1ページ(監督証・秘書の写真・ノート・棚・率いたクラブ・下の紙)と、押して開く窓を変える | `src/js/mgrdesk.js` と `src/css/mgrdesk.css`(クラス名は `md-` で始める)。窓は `CL.sub.mgr`。正本は docs/65 §65.26 |
+| SEASON の1ページ(日程のチケット・大会の一覧・順位表・得点王)を変える | `src/js/season.js` と `src/css/season.css`(クラス名は `sn-` で始める)。日程の行は `clubui.js` の `schedRows`。正本は docs/65 §65.27 |
+| 戦略方針の選び方(TEAM STYLE / HALF-TIME / RECRUIT の左右2列)を変える | `src/js/tacpick.js` と `src/css/tacpick.css`(クラス名は `tp-`・`.tp`)。スタイルの絵は `TP_IC`、短い名前は `data.js` の `MAB` の `sn`。正本は docs/65 §65.28 |
+| 任期の終わり(新聞の最終号・次の契約書・署名)を変える | `src/js/termend.js` と `src/css/termend.css`(クラス名は `te-` で始める)。長さは `TUNING.view.te`。正本は docs/65 §65.29 |
+| 試合前のマッチアップ(両チームの色の面・VS。レジェンドマッチの前の場面も同じ部品)を変える | `src/css/matchup.css` と `clubui.js` の `mqHtml` / `muCabHtml`(クラス名は `mq-` で始める)。正本は docs/65 §65.13 |
 | 盤面の芝・ライン・置き場所(SQUAD・準備・試合で共通)を変える | `src/js/turf.js` と `src/css/turf.css`。`cabFit` と `fitBoard` では計算しない。正本は docs/65 §65.15 |
 | HOME の新聞を取り出して広げる・たたんで戻す動きを変える | `src/js/paperopen.js` と `src/css/paperopen.css`(クラス名は `ppo-` で始める)。長さは `TUNING.view.ppo`。正本は docs/65 §65.19 |
 | チケットの半券(準備へ入る)・大会に出るか / 空いた枠を休むかの秘書とのやりとりを変える | `src/js/ticket.js` と `src/css/ticket.css`(クラス名は `tk-` で始める)。秘書の言葉は `grow.js` の `SEC_LINES`、長さは `TUNING.view.tk`。正本は docs/65 §65.22 |
@@ -70,7 +74,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | 称号のセット・監督能力を変える | 称号の効き目は `term.js` の `TITLE_FX` と `TUNING.tset`、監督能力は `data.js` の `MAB` と `TUNING.mab`(試合の効き目は `engine.js` の `refreshFx`、熟練度は `club.js` の `mabRank` / `mabOf`)→ `enginetest.js` の ⑩。正本は docs/10 |
 | ハーフタイムの指示を変える | 名前は `data.js` の `HT_PHRASE` / `HT_BASIC`、数値は `TUNING.ht`、覚える・登録は `grow.js` の `htOf` / `htAvail` / `toggleHt`、効き目は `engine.js` の `htPlan` と `refreshFx`、試合のハーフタイムは `halftime.js`(スタッツの裏の3つのボタン。docs/65 §65.24)と `main.js` の `htDraw` / `htFinish`(盤面の効き目)、`src/css/halftime.css`、準備の画面は `clubui.js` の `htSetHtml`(準備の「戦略方針」に出す) → `enginetest.js` の ⑪。正本は docs/10 §10.8 |
 | チームの成長グラフ(器・限界突破・黄金期)と KP のランク(B/A/S/G)を変える | 数値は `TUNING.grow.graph` と `TUNING.rank`、対角と2軸の KP は `data.js` の `AXIS_PAIR` / `STYLES` の `axes`、仕組みは `grow.js` の `graphAdd` / `graphBreak`、ランクは `engine.js` の `styleRank`、画面は `clubui.js` の `growGraphHtml` → `clubtest.js` の ⑥。正本は docs/15 |
-| クラブオファー(3択・地域と規模と部・レアクラブ)・クラブの期待(獲得賞金)・オーナーの指令を変える | 数値は `TUNING.offer`、仕組みは `club.js` の末尾(`makeOffers` / `mkOffer` / `pickOffer` / `misAfterMatch`)、年俸は `term.js` の `endTerm`、画面は `clubui.js` の `offerHtml` / `expTileHtml` / `termExpHtml` → `clubtest.js` ④。正本は docs/16 |
+| クラブオファー(3択・地域と規模と部・レアクラブ)・クラブの期待(獲得賞金)・オーナーの指令を変える | 数値は `TUNING.offer`、仕組みは `club.js` の末尾(`makeOffers` / `mkOffer` / `pickOffer` / `misAfterMatch`)、年俸は `term.js` の `endTerm`、画面は `clubui.js` の `offerHtml` / `expTileHtml` と `termend.js` → `clubtest.js` ④。正本は docs/16 |
 | ポジション(左右・CF と ST)・適性を変える | 区切りと適性は `TUNING.zone` / `TUNING.apt`、細かいポジションと束ねは `data.js` の `GROUP_OF` / `BASE_ROLE`、位置からの判定は `engine.js` の `posAt` / `roleAt` / `aptOf`。実在選手は `tools/squads.local.txt`。正本は docs/17 |
 | 視察(準備の3段目。スカウティングレポート。SEASON から見る相手も同じ)を変える | `clubui.js` の `scoutRepModalHtml` / `scoutMoreHtml` / `scoutReport`。正本は docs/18・docs/34 |
 | レギュラーリーグの Div 制(2nd・1st・Premier、昇格・降格、Div ごとのトロフィー)を変える | `TUNING.club.leagueTiers` / `promoteRank` / `relegateRank` / `premierGraph`、`club.js` の `divName` / `oppDefOf` / `applyResult`(第14節)/ `endCycle`。正本は docs/19 |
@@ -96,7 +100,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | ロゴ(スラッシュ・ボール)を変える | `src/js/logo.js` の `ballMarkSvg` / `logoSvg` / `logoMarkSvg`(タイトル・看板・結果の透かし)、アイコンと看板のボールは `tools/gen_logo.py`(TOP のロゴから切り出す。→docs/14 §14.153)。正本は docs/14 §14.8 |
 | レーダー・適性の色・カードの裏を変える | `src/js/cardback.js`(`radarSvg` / `teamAxes` / `aptZones` / `aptOverlaySvg` / `aptMapSvg` / `cardBackHtml`)と theme.css の「適性の色・レーダー・カードの裏」。正本は docs/14 §14.14 |
 | 既定の陣形(SQUAD)を変える | `clubui.js` の `squadHtml` / `sqBind`(描画・引っ張って入れ替え)/ `sqSwap`、`pool.js` の `fillLayout` / `setForm` / `moveSquad` / `autoSquad`(最適配置)。正本は docs/07 §7.10・docs/14 §14.12 |
-| 監督室の画面を足す・変える | `clubui.js` の `clubHtml`(HOME / 準備の手順 / タブの振り分け)と `TABS`。CLUB は `clubTabHtml`(クラブの記録と持ち物)、MANAGER は `managerTabHtml`(監督・生涯成績・歴代・秘書・設定)。構成の正本は docs/07 §7.9・docs/14 §14.63 |
+| 監督室の画面を足す・変える | `clubui.js` の `clubHtml`(HOME / 準備の手順 / タブの振り分け)と `TABS`。CLUB は `clubTabHtml`(クラブの記録と持ち物)、MANAGER は `managerTabHtml`(監督・生涯成績・歴代・秘書・設定)(`mgrdesk.js`)。構成の正本は docs/07 §7.9・docs/14 §14.63 |
 | 見た目の決まり(ネオンのデザインシステム: 地・パネル・ボタン・タブ・アイコン・書体)を変える | `src/css/neon.css`(既定の th-bk にだけ掛かる。トークンは先頭の `--n-*` と `--fs-*`)、アイコンは `clubui.js` の `TAB_ICON`、書体は build.py の `FONTS`(英字と数字は `--f-num` に通す。カードだけは Oswald のまま)。地の透かしは `LOGO_IMG.wm`(`tools/gen_logo.py`)。正本は docs/14 §14.18・§14.19。**既定のホワイト × レッドは `src/css/white.css`**(`body.th-wl` にだけ掛かる。部品の名前は同じ。正本は §14.21) |
 | テーマ(色)を足す・変える | `src/css/theme.css` の先頭のトークン(`--t-*`)の組。名前は `settings.js` の `THEMES`。**既定は暗い地の `th-bk`**(th-wr の形 + 暗い色の組。白を直に書いた部品は theme.css の末尾で直す)。設計の正本は docs/07 §7.8 |
 | カードの見た目を変える | `clubui.js` の `cardHtml`(構成)と `theme.css` の「カード」(意匠) |

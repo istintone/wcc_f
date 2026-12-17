@@ -26,6 +26,7 @@ SRC = ROOT.parent / "pftb" / "src" / "assets" / "art" / "signature"
 OWN = ROOT / "assets" / "art" / "signature"   # wcc_f の置き場(Git管理外)。ファイル名はカード id で始める(→docs/42 §42.4)
 OWN_ID = re.compile(r"^(rc[a-z]{3}\d{2}|[a-z]{3}\d{2})(?:_|$)")
 OUT = ROOT / "packs" / "sig.local.json"
+LEG_GAP = 0.88              # 囲まれた白を背景と見なすのは、足首より下まで届く塊だけ(0.75 では白いパンツまで抜けた。2026-12-17)
 W = 150                     # 今の選手の絵(art-players.js)と同じ幅
 KINDS = ["stand", "play", "goal"]
 
@@ -47,7 +48,7 @@ def name_of(stem):
     return "_".join(p[2:]) if len(p) > 2 else ""
 
 
-def clear_bg(im):
+def clear_bg(im, inner=True):
     """縁から白(と白に近い色)をたどって透明にする。ユニフォームの白など、縁につながっていない白は残す"""
     im = im.convert("RGBA")
     w, h = im.size
@@ -69,6 +70,8 @@ def clear_bg(im):
         if x < w - 1: stack.append((x + 1, y))
         if y > 0: stack.append((x, y - 1))
         if y < h - 1: stack.append((x, y + 1))
+    if not inner:   # Gemini の絵は地面の影が無いので2段目は要らない(ひざ滑りの白いパンツが抜けた。2026-12-17)
+        return im
     # 2段目: 外とつながっていない真っ白の広い塊のうち、絵の下のほう(足元)にあるもの。脚と地面の影に囲まれた背景(2026-11-30。
     # pftb の絵で脚の間の白が残った)。ユニフォームの白は陰影があって真っ白の面が小さいので残る
     pure = lambda c: c[3] and min(c[:3]) >= 248
@@ -86,7 +89,7 @@ def clear_bg(im):
                 for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
                     if 0 <= nx < w and 0 <= ny < h and not lab[ny * w + nx] and pure(px[nx, ny]):
                         lab[ny * w + nx] = 1; st.append((nx, ny))
-            if len(comp) >= w * h * 0.004 and max(y for _, y in comp) > top + (bot - top) * 0.75:
+            if len(comp) >= w * h * 0.004 and max(y for _, y in comp) > top + (bot - top) * LEG_GAP:
                 for x, y in comp:
                     px[x, y] = (255, 255, 255, 0)
     
@@ -130,7 +133,8 @@ def keep_main(cell, gap=24):
     B = comps[big][1]
     near = lambda b: not (b[2] < B[0] - g or b[0] > B[2] + g or b[3] < B[1] - g or b[1] > B[3] + g)
     line = lambda b: b[2] - b[0] <= 2 and b[3] - b[1] >= sh * 0.6   # セルの境目の線(細くて縦に長い)。Gemini が描くことがある
-    keep = {i + 1 for i, (cnt, b) in enumerate(comps) if i == big or (near(b) and not line(b))}
+    scrap = lambda cnt, b: cnt < comps[big][0] * 0.04 and (b[0] <= 1 or b[2] >= sw - 2)   # 左右の縁に付いた小さい切れ端 = 隣のセルの手や足
+    keep = {i + 1 for i, (cnt, b) in enumerate(comps) if i == big or (near(b) and not line(b) and not scrap(cnt, b))}
     px = cell.load()
     for y in range(cell.height):
         row = lab[min(sh - 1, y * sh // cell.height)]
@@ -169,7 +173,7 @@ def cut3(f):
     描いた側(Gemini など)の大きさが毎回ぶれても、ゲームの中では背丈がそろう(→docs/42 §42.5)"""
     im = erase_rules(Image.open(f))
     cw = im.width / 3
-    cells = [keep_main(clear_bg(im.crop((round(cw * k), 0, round(cw * (k + 1)), im.height)))) for k in range(3)]
+    cells = [keep_main(clear_bg(im.crop((round(cw * k), 0, round(cw * (k + 1)), im.height)), not f.stem.endswith("_gemini"))) for k in range(3)]
     boxes = [c.getbbox() for c in cells]
     s0 = STAND_H / max(1, (boxes[0][3] - boxes[0][1])) if boxes[0] else 1
     out = {}

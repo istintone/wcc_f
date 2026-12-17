@@ -67,46 +67,12 @@ function vsAxes(T,mine){
 }
 /** 対戦カードの先発11人(自チームは育成込み) */
 function vsCards(T,mine){ const S=CL.S; return mine&&S?S.sq.slice(0,11).map(id=>growCard(S,CARDS[id])):T.xiCards||(T.xi||[]).slice(0,11).map(id=>CARDS[id]); }   // xiCards … 相手はこの試合の先発(視察と同じ。→docs/54 A6)
-/** OVR = 先発11人の6能力の合計の平均(teamPower と同じ) */
-const vsOvr=(T,mine,g)=>{ const cs=vsCards(T,mine); return cs.reduce((s,c)=>s+STATS.reduce((a,k)=>a+c[k],0),0)/(cs.length||1)+graphOvr(g); };   // OVR = 選手 + 成長(→docs/14 §14.129)
-function axisBars(T){
-  // 戦力(能力の上位6人の平均)を6本の短い帯で
-  const t=0;
-  return '<div class="ax">'+["O","D","R","C","S","P"].map(a=>{
-    const ids=T.xi||[], f=AXIS_STAT[a];
-    const v=ids.length?ids.map(id=>f(CARDS[id])).sort((x,y)=>y-x).slice(0,6).reduce((s,x)=>s+x,0)/6:12;
-    const w=Math.max(6,Math.min(100,(v+t-9)/9*100));
-    return '<span><i>'+AXIS_ABBR[a]+'</i><em><u style="width:'+w+'%"></u></em></span>'; }).join("")+'</div>';
-}
-function sideHtml(T,side,kpId){
-  const kp=kpId?CARDS[kpId]:null, st=kp?styleOfCard(kp):null;
-  const art=kp&&typeof artSrc==="function"?artSrc(kp,"play"):null;   // KP の絵を帯の奥に大きく(→docs/14 第3弾)
-  // 絵は帯の外(帯は斜めに切り抜くので、中に置くと絵も切れる)。下は帯にそろえ、上にだけ飛び出す(→docs/14 §14.22)
-  return '<div class="vs-wrap '+side+'">'+(art?'<img class="vs-art" src="'+art+'" alt="">':'')+'<div class="vs-side '+side+'" style="--tc:'+T.color+'">'+
-    '<div class="vs-em">'+emblemSvg(T,74)+'</div>'+
-    '<div class="vs-info"><b>'+teamNameOf(T)+'</b>'+
-      '<small>'+(T.tier?"★".repeat(T.tier)+"☆".repeat(5-T.tier)+" ・ ":"")+formName(T.form)+'</small>'+
-      (kp?'<div class="vs-kp"><i>KP</i>'+nameOf(kp)+'<em>'+(st?st.name:"")+'</em></div>':'')+
-      (side==="away"&&T.id?'<div class="vs-coach">相手監督: '+TUNING.coach.pers[T.pers||persOfClub(T.id)].name+'型</div>':'')+   // 性格(→docs/13 §13.5)
-      (side==="home"&&CL.S&&CL.S.biz&&CL.S.biz.sp?'<div class="vs-sp" style="--spc:'+spColors(CL.S.biz.sp)[0]+'">'+spLogoSvg(CL.S.biz.sp,true)+'</div>':'')+   // スポンサーのロゴ(→docs/35)
-      '</div></div></div>';
-}
-function sceneMatchup(fx,go){
-  const comp=COMPS[fx.comp], S=CL.S, me=Object.assign(myTeam(S),{ xi:(S.sq||startSquad()).slice(0,11) });
-  const od=oppDefOf(S,fx)||{}, opp=Object.assign({},TEAMS[fx.opp],od.xi?{ xiCards:od.xi.map(x=>x.card) }:{});
-  sceneShow("sc-vs",
-    '<div class="vs-band"><i>GAME '+fx.no+'</i>'+(typeof compLogo==="function"?compLogo(fx.comp,30,true):'')+'<b>'+compNm(fx.comp)+'</b><em>'+compEn(fx).round+'</em></div>'+   // 英字(→docs/14 §14.164)
-    sideHtml(me,"home",S.kp||TEAMS.azr.kp)+
-    // 両チームの戦力グラフ(六角形のレーダー)を VS の横に重ねる(→docs/14 §14.14)
-    // VS を挟んで、左に自チーム・右に相手のレーダー
-    '<div class="vs-mid"><div class="vs-radar">'+radarSvg([{ v:vsAxes(me,true), color:teamColor(me) }],{ short:true })+'<p><i style="background:'+teamColor(me)+'"></i>'+me.short+'<b class="vs-ovr">OVR '+vsOvr(me,true,S.g&&Object.assign({},S.g.graph,{ gold:S.g.gold })).toFixed(1)+'</b></p></div>'+
-      '<div class="vs-mark">VS</div>'+
-      '<div class="vs-radar">'+radarSvg([{ v:vsAxes(opp,false), color:teamColor(opp) }],{ short:true })+'<p><i style="background:'+teamColor(opp)+'"></i>'+opp.short+'<b class="vs-ovr">OVR '+vsOvr(opp,false,(oppDefOf(S,fx)||{}).graph).toFixed(1)+'</b></p></div></div>'+
-    sideHtml(opp,"away",opp.kp)+
-    (fx.agg?'<div class="vs-note">第1試合 '+fx.agg[0]+' - '+fx.agg[1]+'</div>':fx.ko?'<div class="vs-note">KNOCK OUT MATCH</div>':'')+
-    '<div class="touch sm">TOUCH</div>',
-    { next:go, lock:700 });   // 自動では進まない(相手監督の型やグラフを読めるように →docs/14)
-  sndUi("ok"); setTimeout(()=>sndCrowdBurst(),350);
+/** 筐体を通らない試合(レジェンドマッチ)の対戦カード。面・KP・数字は試合前のマッチアップと同じ部品(→docs/65 §65.25)。o … { def 相手, band 見出し, c2 相手の面の色, cls } */
+function sceneMatchup(fx,go,o){
+  o=o||{}; const comp=COMPS[fx.comp];
+  sceneShow("sc-mq"+(o.cls?" "+o.cls:""),'<div class="mqs-bd">'+(o.band||'<i>GAME '+fx.no+'</i><b>'+compNm(fx.comp)+'</b><em>'+compEn(fx).round+'</em>')+'</div>'+
+    '<div class="mqs">'+mqHtml(fx,o.def||oppDefOf(CL.S,fx),o.c2)+'</div><div class="touch sm">TOUCH</div>',{ next:go, lock:1200 });   // 自動では進まない
+  sndUi("ok"); setTimeout(()=>sndCrowdBurst(),550);
 }
 /** 対戦カードの「どっ」 */
 function sndCrowdBurst(){ if(sndOk())noiseBurst(now(),1.6,0.22,"bandpass",600,900,0.6); }

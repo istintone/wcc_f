@@ -40,3 +40,12 @@
 @keyframes mqFlash{from{opacity:.7}to{opacity:0}} @keyframes mqCut{from{transform:translateY(-100%)}} @keyframes mqUp{from{transform:translateY(24px);opacity:0}} @keyframes mqFade{from{opacity:0}} @keyframes mqBurst{from{transform:scale(.3);opacity:1}to{transform:scale(1.9);opacity:0}}
 @keyframes mqFlow{to{transform:translateX(390px)}} @keyframes mqBob{50%{transform:translateY(-4px) scale(1.015)}} @keyframes mqShake{0%,100%{transform:none}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(2px,1px)}}
 @media (prefers-reduced-motion:reduce){.mq,.mq *,.mq *::before{animation:none!important}}
+
+/* ---- 筐体を通らない試合(レジェンドマッチ)の場面(→docs/65 §65.25) ---- */
+body[class] #scene.sc-mq{background:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px) 0 0/6px 6px,#0e0f13;justify-content:center;align-items:stretch;padding:0} #scene.sc-mq :is(.slab,.dots){display:none}
+.mqs{position:relative;flex:0 0 min(58vh,480px);width:100%;overflow:hidden;border-top:4px solid var(--w-red);border-bottom:4px solid var(--w-red)} .mqs .mq{border-radius:0}
+.mqs .mq-vs b{font-size:92px;line-height:80px} .mqs .mq-nm b{font-size:18px} .mqs .mq-nm b.lg{font-size:14px} .mqs .mq-pl{height:58%;bottom:60px} .mqs .mq-pl.l{left:-9%} .mqs .mq-pl.r{right:-10%} .mqs .mq-ov{bottom:54px} .mqs .mq-ov b{font-size:38px;line-height:36px} .mqs .mq-nt{top:calc(50% + 46px)}
+.mqs-bd{display:flex;align-items:baseline;justify-content:center;gap:10px;padding:0 12px 18px;color:#fff;font-family:var(--f-num);font-style:italic} .mqs-bd>*{font-style:italic;font-weight:900;letter-spacing:.06em} .mqs-bd i,.mqs-bd em{font-size:14px;color:#a4a8b2} .mqs-bd b{font-size:30px;line-height:34px}
+#scene.sc-mq.lm .mqs{border-color:var(--w-gold)} #scene.sc-mq.lm .mqs-bd b{color:#f2cf6b} #scene.sc-mq.lm .mq-vs b{filter:drop-shadow(4px 4px 0 #a8781a)} #scene.sc-mq.lm .mq-tp{border-top-color:var(--w-gold)}
+.mq-nm small i{display:inline-block;font-style:normal} .mq-nm.r small{white-space:normal;max-width:118px}
+#scene.sc-mq .touch{left:0;right:0;text-align:center;text-indent:.42em;color:#fff}

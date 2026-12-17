@@ -195,11 +195,11 @@ body.th-wl #club .logo{background:#fff;color:#111!important;border-color:#111}
    場面(タイトル・対戦カード・結果・ロッカールーム・優勝・カード排出)
    ========================================================================= */
 body.th-wl #scene .touch,body.th-wl #scene .lk-head b,body.th-wl #scene .tr-head b,body.th-wl #scene .pk-head b,
-body.th-wl #scene .res-word,body.th-wl #scene .vs-mark,body.th-wl #scene .rn b,body.th-wl #scene .pk-back b,body.th-wl #ovTitle,
+body.th-wl #scene .res-word,body.th-wl #scene .rn b,body.th-wl #scene .pk-back b,body.th-wl #ovTitle,
 body.th-wl #flash b,body.th-wl #cap b,body.th-wl #replay b{font-family:var(--f-num);font-style:italic;font-weight:800}
 body.th-wl #scene .touch{letter-spacing:.42em}
 body.th-wl #scene .pk-go small,body.th-wl #replay small{font-family:var(--f-num);font-style:italic;font-weight:800;letter-spacing:.42em}   /* TOUCH の合図を同じ書体に(→docs/54 A13) */
-body.th-wl #scene.sc-title,body.th-wl #scene.sc-vs{background:
+body.th-wl #scene.sc-title{background:
     linear-gradient(118deg,transparent 0 66%,rgba(208,16,47,.06) 66% 73%,transparent 73%),
     repeating-linear-gradient(120deg,rgba(0,0,0,.028) 0 1px,transparent 1px 26px),
     repeating-linear-gradient(60deg,rgba(0,0,0,.02) 0 1px,transparent 1px 26px),
@@ -212,10 +212,7 @@ body.th-wl #scene.sc-title .club small{font-family:var(--f-num);font-weight:700;
 body.th-wl #scene .snd{border-radius:0;padding:6px 12px;background:var(--w-black);border:0;color:#fff;font-weight:700;
   clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 /* 対戦カード */
-body.th-wl #scene .vs-note{display:inline-block;padding:3px 14px;font-weight:800;font-size:12px;letter-spacing:.06em;color:#fff;
-  background:linear-gradient(100deg,var(--w-red3),var(--w-red));clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
-body.th-wl #scene .vs-mark{filter:none;color:var(--w-ink);-webkit-text-fill-color:var(--w-ink);text-shadow:4px 4px 0 var(--w-red)}
-body.th-wl #scene .vs-radar p{font-family:var(--f-num);font-weight:700;letter-spacing:.1em}
+
 /* 結果・ロッカールーム・優勝・カード排出 */
 body.th-wl #scene .res-st b{font-family:var(--f-num);font-style:italic;font-weight:800;font-size:17px}
 body.th-wl #scene .lk-head b{font-size:34px;letter-spacing:.12em}
@@ -461,12 +458,6 @@ body.th-wl #club .srep .mr-shots li.op{border-left-color:var(--w-blue)}
 body.th-wl #club .srep .mr-shots li.gl{background:#fff3c4;font-weight:800}
 body.th-wl #club .srep .mr-shots b{font-family:var(--f-num);font-weight:800;width:28px}
 body.th-wl #club .srep .mr-shots small{color:var(--w-mute)}
-body.th-wl #club .srep .tr-rec b{font-family:var(--f-num);font-weight:800;font-size:var(--fs-xl,19px);margin-right:6px}
-body.th-wl #club .srep .tr-ttl{display:flex;flex-wrap:wrap;gap:6px}
-body.th-wl #club .srep .tr-ttl span{background:#fff3c4;padding:2px 8px;font-weight:800;font-size:var(--fs-s,12px)}
-body.th-wl #club .srep .tr-pay b{font-family:var(--f-num);font-weight:800;font-size:var(--fs-xl,19px)}
-body.th-wl #club .srep .tr-pay i{font-style:normal;font-weight:800;margin-left:6px} body.th-wl #club .srep .tr-pay i.up{color:var(--w-green)} body.th-wl #club .srep .tr-pay i.dn{color:var(--w-loss)}
-body.th-wl #club .tend .btn-sub{margin-bottom:8px}
 /* 背の低いモーダル(KP 設定・選手のカード・相手チーム・相手の選手・成長グラフ)は画面の中段に出す。下からせり上がる動きはそのまま、つまみは出さない(→docs/33 §33.14) */
 body.th-wl #club .kmodal.mid{align-items:center!important;padding:12px 0!important}
 body.th-wl #club .kmodal.mid .kmod-box::before{display:none}
@@ -543,8 +534,7 @@ body.th-wl #club .sp-bn .st{margin-left:auto;color:#ffe27a;font-size:var(--fs-m,
 body.th-wl #club .sp-bn .sp-rare{position:static;margin:0;flex:none}
 body.th-wl #club .spo-h b{font-size:var(--fs-l,15px)}
 body.th-wl #infoBars .ibar.sp{background:linear-gradient(100deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%),var(--spc,#c8102e)}
-.vs-sp{padding:4px 8px!important;background:var(--spc,#c8102e)!important;transform:skewX(-8deg)}
-.vs-sp .splogo{display:block;height:20px;width:auto;transform:skewX(8deg)}
+
 /* 新聞の広告 = スポンサーのロゴバナー(→docs/35 §35.3) */
 body.th-wl .paper .pp-ad{background:var(--spc,#111);justify-items:center;padding:10px 10px 8px;position:relative;overflow:hidden}
 body.th-wl .paper .pp-ad::after{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0));pointer-events:none}
@@ -658,8 +648,6 @@ body.th-wl #club .lm-vs{margin:4px 0 8px;font-weight:800}
 body.th-wl #club .lm-vs b{font-family:var(--f-num);font-style:italic;letter-spacing:.14em;color:#fff;background:linear-gradient(100deg,#0b0b0b,#2b2410 50%,#a8841f);padding:1px 8px;margin-right:6px}
 body.th-wl #club .lm-vs small{color:#a8841f;font-family:var(--f-num)}
 #scene.lm{background:radial-gradient(120% 70% at 50% 0%,#2b2410 0,#0b0b0b 70%)!important}
-#scene.lm .vs-band{background:linear-gradient(100deg,#0b0b0b,#2b2410 40%,#d4af37 75%,#0b0b0b)!important;color:#f7e7a6!important}
-#scene.lm .vs-band b,#scene.lm .vs-band i,#scene.lm .vs-band em{color:#f7e7a6!important}
 
 /* ---- 細部の意匠(2026-11-30。→docs/14 §14.215) ----
    札: 左の帯は秘書 = 赤・選手の声 = 黒。印は斜めの小さな札。選択肢は角を切らず、左に赤の帯・右に ›
@@ -987,7 +975,6 @@ body.th-wl #club .tr-top{align-items:stretch!important}
 body.th-wl #club .tr-top .tr-right{display:flex;flex-direction:column;justify-content:flex-start!important;align-self:stretch}
 body.th-wl #club .tr-top .trs:not(.two){flex:1;display:flex}
 body.th-wl #club .tr-top .trs:not(.two) .tr.rest{flex:1;min-height:91px;display:flex;align-items:center;justify-content:center;font-size:var(--fs-l)}
-body.th-wl #scene .vs-radar p{margin-top:8px!important}   /* レーダーの DEF の札にかからないように */
 /* レーダーはパネルの上下左右の真ん中に(→docs/45 §45.13) */
 body.th-wl #club .tr-top .tf-g,body.th-wl #club .sq-top .sq-gbtn{display:flex!important;align-items:center!important;justify-content:center!important;height:132px!important;padding:0!important}
 body.th-wl #club .tr-top .tf-radar,body.th-wl #club .sq-top .tf-radar{width:126px!important;height:126px!important;margin:0!important}
@@ -1019,7 +1006,6 @@ body.th-wl #club .btn-sub.br-rec{white-space:nowrap}
 body.th-wl #club .prep-vs .br-ctl{position:absolute;right:10px;top:50%;display:flex;align-items:center;gap:6px;margin-top:-13px}
 body.th-wl #club .prep-vs .br-ctl .br-face{position:static;margin:0}
 body.th-wl #club .prep-vs{flex-shrink:0!important;min-height:34px;box-sizing:border-box}   /* 視察の段で中身が長いと縮んでいた(→docs/46) */
-body.th-wl #scene .vs-mid .vs-radar:last-child{transform:translateX(8px)}   /* VS は斜体で右に影があり、見た目が右へ寄るので、右のレーダーを左と同じ離れ具合まで離す */
 /* SQUAD のチームの情報の中のタグも HOME の TEAM のタグと同じ形と色(斜めの札。ふつうの良いタグ = 赤・悪い = 黒。称号・固有・コンビ・話題は種類の色)(→docs/45 §45.2) */
 body.th-wl #club .ti-tags .tg,body.th-wl #club .nt-list .tg{border:0!important;border-radius:0!important;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)!important;box-shadow:none!important;
   background:var(--w-red)!important;color:#fff!important}
@@ -1149,7 +1135,6 @@ body.th-wl #club .nx-band .cup-logo{flex:none;margin:0 2px 0 0;filter:drop-shado
 body.th-wl #club .sched .sd-comp .cup-logo{vertical-align:-5px;margin:0 3px 0 1px}
 body.th-wl #club .sched .sd-comp .cup-logo{flex:none;display:inline-block;min-width:20px}   /* 長い大会名に押し縮められないように */
 /* 対戦カードの帯の大会のロゴ(→docs/45 §45.18) */
-body.th-wl #scene .vs-band .cup-logo{flex:none;vertical-align:middle;margin:0 6px 0 4px;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
 
 /* ---- 浮く画面の帯をそろえる(A: 白い帯・上に赤い線・右に赤い角の ×。→docs/45 §45.19)
    並び: 前後の矢印(あるとき)→ 英字の題 → 小さい補足 → 何番目か(ct)→ ×。帯は上に貼り付き、中身を流しても残る ---- */
@@ -1954,32 +1939,9 @@ body.th-wl #club .cabm .cab-menu{background:linear-gradient(90deg,#232938,#171b2
 #club .cabm #cpad .btn-kp.lbl{font-size:10px!important;letter-spacing:0}
 #club .cabm .pl-set small{font-size:10px}
 /* ==== 戦略方針のフロート(→docs/61 §61.7) ==== */
-#club .cabm .tc-float{background:#12151d;color:#fff}
-#club .cabm .tc-float header .cnt{margin-left:10px;font-family:var(--f-num);font-style:italic;font-weight:900;font-size:14px;color:rgba(255,255,255,.75)}
-#club .cabm .tc-float .cr-body{padding:10px 10px 150px}
-#club .cabm .tf-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
-#club .cabm .tf-slot{position:relative;min-height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;padding:5px 18px 5px 8px;border:0;text-align:left;
-  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:rgba(255,255,255,.3);font-size:12px;font-weight:800}
-#club .cabm .tf-slot.on{color:#fff;background:linear-gradient(180deg,rgba(240,42,72,.45),rgba(200,16,46,.3));box-shadow:inset 0 0 0 1px rgba(255,90,110,.7)}
-#club .cabm .tf-slot b{font-size:11.5px;font-weight:900;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#club .cabm .tf-slot u{position:absolute;right:5px;top:3px;text-decoration:none;font-size:12px;color:rgba(255,255,255,.6)}
-#club .cabm .tf-slots.shake{animation:tfShake .42s cubic-bezier(.36,.07,.19,.97) both}
-#club .cabm .tf-slots.shake .tf-slot.on{box-shadow:inset 0 0 0 2px #f5d33a}
+
 @keyframes tfShake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
-#club .cabm .tf-n{margin:0 0 8px;font-size:12px;color:rgba(255,255,255,.75)} #club .cabm .tf-n b{font-family:var(--f-num);font-size:16px;color:#fff}
-#club .cabm .tf-list{display:flex;flex-direction:column;gap:5px}
-#club .cabm .tf-it{display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:7px 10px;border:0;text-align:left;color:#fff;
-  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-#club .cabm .tf-it.on{background:linear-gradient(180deg,rgba(240,42,72,.28),rgba(200,16,46,.14));box-shadow:inset 0 0 0 1px rgba(255,90,110,.55)}
-#club .cabm .tf-it.cur{box-shadow:inset 0 0 0 2px #f5d33a}
-#club .cabm .tf-h{display:flex;align-items:center;gap:6px}
-#club .cabm .tf-h b{font-size:13px;font-weight:900}
-#club .cabm .tf-h .ck{font-style:normal;font-size:10px;color:rgba(255,255,255,.4)} #club .cabm .tf-it.on .tf-h .ck{color:#ff3552}
-#club .cabm .tf-h .rec{font-style:normal;font-size:10px;color:#e9c76b}
-#club .cabm .tf-h .rk,#club .cabm .tf-slot .rk{margin-left:auto;font-style:italic;font-family:var(--f-num);font-weight:900;font-size:11px;color:#e9c76b}
-#club .cabm .tf-slot .rk{margin-left:0;font-size:10px}
-#club .cabm .tf-d{font-size:11px;line-height:1.45;color:rgba(255,255,255,.72);padding-left:16px}
-#club .cabm .tf-d small{color:rgba(255,255,255,.5)}
+
 /* ==== 準備のヘッダ: 試合中のヘッダと同じ形(→docs/61 §61.1) ==== */
 #club .cabm .cab-disp>.cab-hud{flex:0 0 52px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;
   background:#fff;border-bottom:3px solid var(--w-red);box-shadow:0 2px 0 var(--w-black)}
@@ -2157,19 +2119,7 @@ body.th-wl #club .cabm .cab-menu{background:linear-gradient(90deg,#232938,#171b2
 #club .cabm .pg-gr .gr.bn .no{color:#b4b1aa}
 #club .cabm .pg-pl .pr>small{flex:0 0 34px;text-align:left}
 /* 作戦の一覧(フロート)も紙に */
-#club .cabm.cpaper .tc-float{background:#f4f1ea;color:#15171c}
-#club .cabm.cpaper .tc-float header .cnt{color:rgba(255,255,255,.8)}
-#club .cabm.cpaper .tf-slot{background:#fff;box-shadow:inset 0 0 0 1px #d6d3cc;color:#b4b1aa}
-#club .cabm.cpaper .tf-slot.on{color:#fff;background:var(--w-red);box-shadow:none}
-#club .cabm.cpaper .tf-slot u{color:rgba(255,255,255,.85)}
-#club .cabm.cpaper .tf-slots.shake .tf-slot.on{box-shadow:inset 0 0 0 3px var(--w-black)}
-#club .cabm.cpaper .tf-n{color:#3d404a} #club .cabm.cpaper .tf-n b{color:#15171c}
-#club .cabm.cpaper .tf-it{color:#15171c;background:#fff;box-shadow:inset 0 0 0 1px #d6d3cc}
-#club .cabm.cpaper .tf-it.on{background:#fff1f2;box-shadow:inset 0 0 0 1px rgba(200,16,46,.45)}
-#club .cabm.cpaper .tf-it.cur{box-shadow:inset 0 0 0 3px var(--w-red)}
-#club .cabm.cpaper .tf-h .ck{color:#b4b1aa} #club .cabm.cpaper .tf-it.on .tf-h .ck{color:var(--w-red)}
-#club .cabm.cpaper .tf-h .rk,#club .cabm.cpaper .tf-slot .rk,#club .cabm.cpaper .tf-h .rec{color:#a87a06} #club .cabm.cpaper .tf-slot.on .rk{color:#ffe7a0}
-#club .cabm.cpaper .tf-d{color:#4b4f58} #club .cabm.cpaper .tf-d small{color:#8a8e97}
+
 /* マッチアップ: 紙の上に両チームの帯・レーダー・VS */
 #club .cabm.cpaper .cab-view.mu-view{display:flex;grid-template-columns:none;grid-template-areas:none;padding:8px 0}
 #club .cabm.cpaper .mu-rd p b{color:#15171c} #club .cabm.cpaper .mu-rd.op p b{color:var(--w-red)}
@@ -2178,8 +2128,8 @@ body.th-wl #club .cabm .cab-menu{background:linear-gradient(90deg,#232938,#171b2
 #club .cabm.cpaper .mu-note{color:var(--w-red)}
 #club .cabm.cpaper .mu-rd .rd-lb text{fill:#3d404a}
 #club .cabm.cpaper .cab-lg i.op{background:#d7192f}
-#club .cabm.cpaper .tf-h .rk,#club .cabm.cpaper .tf-slot .rk,#club .cabm.cpaper .tcp .rk{width:auto;height:auto;min-width:0;padding:0 4px;background:#15171c;color:#fff;font-size:10px;line-height:14px}
-#club .cabm.cpaper .tf-slot.on .rk{background:#fff;color:var(--w-red)}
+#club .cabm.cpaper .tcp .rk{width:auto;height:auto;min-width:0;padding:0 4px;background:#15171c;color:#fff;font-size:10px;line-height:14px}
+
 /* 情報の窓を筐体の画面らしく(→docs/62 §62.6): 上に黒い帯の見出し、行は列をそろえた格子 */
 #club .cabm.cpaper .cab-view:has(>.pg-dots){grid-template-rows:auto minmax(0,1fr);grid-template-areas:"d r" "l r"}
 #club .cabm .pg-dots{align-items:stretch;gap:0;height:20px;background:var(--w-black);box-shadow:inset 0 -2px 0 var(--w-red);justify-content:space-between}

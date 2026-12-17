@@ -1099,7 +1099,7 @@ function misText(m){ return m.kind==="lg"?"リーグで "+m.n+"位以内に入�
 function misEnd(S,ok,out){
   // 指令は任期の終わりに年俸に直接効く(年俸に対する割合。→docs/28 §28.10)
   const m=S.mis, pay=S.pay!=null?S.pay:TUNING.term.pay0, M=TUNING.term.mis, v=Math.round((ok?M.own*misUp(pay):-M.own*misDn(pay))*100);
-  (S.ts.misLog||(S.ts.misLog=[])).push({ text:m.text, ok, v });
+  (S.ts.misLog||(S.ts.misLog=[])).push({ text:m.text, comp:m.comp, ok, v });
   out.push(ok?"👔 オーナーの指令「"+m.text+"」を達成！ 年俸 +"+v+"%":"👔 オーナーの指令「"+m.text+"」は失敗… 年俸 "+v+"%");
   S.mis=null;
 }

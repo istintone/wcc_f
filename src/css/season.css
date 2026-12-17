@@ -1,0 +1,21 @@
+/* SEASON の1ページ(→docs/65 §65.27)。js/season.js の部品だけ。紙の地(.md-p)は mgrdesk.css */
+#club .sn-rd{display:flex;align-items:center;justify-content:center;gap:7px;width:auto;margin:0 -12px;padding:2px 10px 6px;border:0;background:none;font:inherit;color:var(--w-ink);cursor:pointer}
+#club .sn-rd .sb{position:relative;flex:0 1 62px;min-width:0;height:106px;display:flex;flex-direction:column;align-items:center;background:var(--dk-pa);box-shadow:0 0 0 .5px rgba(60,40,20,.25),0 3px 7px rgba(50,35,20,.22)}
+#club .sn-rd .h{width:100%;font:italic 900 12px/20px var(--f-num);text-align:center;letter-spacing:.02em;white-space:nowrap;background:var(--w-black,#16171c);color:#fff} #club .sn-rd .em{display:flex;align-items:center;justify-content:center;height:42px;margin:7px 0 4px}
+#club .sn-rd b{font:italic 900 19px/20px var(--f-num)} #club .sn-rd small{font:900 12px/16px var(--f-num);color:#5d5a55;white-space:nowrap} #club .sn-rd .W b{color:#178048} #club .sn-rd .L b{color:#77747c}
+#club .sn-rd .past{clip-path:polygon(0 0,100% 0,100% 94%,92% 100%,84% 94%,75% 100%,66% 94%,57% 100%,48% 94%,39% 100%,30% 94%,20% 100%,10% 94%,0 100%)}
+#club .sn-rd .nx{flex:0 0 88px;height:130px;color:#fff;background:radial-gradient(rgba(255,255,255,.25) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(120deg,var(--w-red3),var(--w-red) 60%,var(--w-red2))} #club .sn-rd .nx .h{font-size:14px;line-height:24px} #club .sn-rd .nx .em{height:58px} #club .sn-rd .nx small{color:#fff;font-size:13px}
+#club .sn-rd .un .em{opacity:.75}
+/* 大会: 中の行は前のまま(base.css・white.css の .tbl.cups) */
+#club .sn-cp{padding-bottom:6px} #club .sn-cp .tbl{width:calc(100% - 20px);margin:4px 10px 0}
+/* 順位表 */
+#club .sn-lt{padding-bottom:6px} #club .sn-lt .lr{position:relative;display:grid;grid-template-columns:30px 26px minmax(0,1fr) 58px 36px 38px;align-items:center;width:100%;height:36px;margin:0;padding:0 12px 0 0;border:0;border-bottom:1px solid #e9e4da;border-radius:0;background:none;box-sizing:border-box;font:inherit;font-size:14px;font-weight:800;color:var(--w-ink);text-align:left}
+#club .sn-lt button.lr{cursor:pointer} #club .sn-lt .lr>*{position:relative} #club .sn-lt .lr>span{line-height:0} #club .sn-lt .lr>.n{line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#club .sn-lt i{font:italic 900 17px/1 var(--f-num);text-align:center} #club .sn-lt em{font:800 13px/1 var(--f-num);text-align:right;color:#5d5a55} #club .sn-lt b:not(.dk-h){font:italic 900 20px/1 var(--f-num);text-align:right}
+#club .sn-lt .up i{color:#178048} #club .sn-lt .dn i{color:var(--w-red)} #club .sn-lt hr{height:0;margin:-1px 10px;border:0;border-top:2px dashed #178048;position:relative;z-index:1} #club .sn-lt hr.dn{border-color:var(--w-red)}
+#club .sn-lt .me{color:#fff;border-color:transparent} #club .sn-lt .me :is(em,i){color:#fff} #club .sn-lt .me::before{content:"";position:absolute;inset:0 -5px;background:radial-gradient(rgba(255,255,255,.25) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(100deg,var(--w-red3),var(--w-red) 60%,var(--w-red2));box-shadow:0 2px 5px rgba(80,10,20,.35)}
+/* 得点王 */
+#club .sn-sc{width:100%;min-height:172px;transform:rotate(-.8deg)} #club .sn-sc .ph{position:absolute;left:0;top:24px;bottom:0;width:40%;overflow:hidden;background:radial-gradient(rgba(255,255,255,.28) .9px,transparent 1.1px) 0 0/5px 5px,linear-gradient(120deg,var(--w-red3),var(--w-red) 70%);clip-path:polygon(0 0,100% 0,74% 100%,0 100%)}
+#club .sn-sc .ph img{position:absolute;left:-2px;bottom:-34px;height:176px;image-rendering:pixelated;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#club .sn-sc .kl{display:block;margin:6px 12px 10px 43%} #club .sn-sc .kl>span{display:flex;align-items:center;gap:6px;height:30px;border-bottom:1px solid #e9e4da;font-size:13px;font-weight:800} #club .sn-sc .kl>span:first-child{height:40px;font-size:17px}
+#club .sn-sc i{flex:0 0 13px;font:italic 900 15px/1 var(--f-num)} #club .sn-sc u{min-width:0;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} #club .sn-sc small{font:700 12px/1 var(--f-num);color:#5d5a55} #club .sn-sc .kl b{margin-left:auto;font:italic 900 19px/1 var(--f-num)} #club .sn-sc .kl>span:first-child b{font-size:30px;color:var(--w-red)} #club .sn-sc .kl .me u{color:var(--w-red)}
