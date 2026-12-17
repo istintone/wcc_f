@@ -252,9 +252,6 @@ body.th-bk{
   font-weight:700;letter-spacing:.12em;font-size:30px}
 .th-wr #ovBody{color:var(--t-mute)} .th-wr #ovBody b,.th-wr #ovBody table{color:var(--t-ink)}
 .th-wr .btn-main{background:var(--t-sub);color:#fff;border-radius:2px;letter-spacing:.06em}
-.th-wr #info{background:rgba(255,255,255,.97);color:var(--t-ink)}
-.th-wr #info .st em{background:var(--t-paper2)} .th-wr #info .st u{background:var(--t-sub)}
-.th-wr #info .skl b{color:var(--t-sub)}
 
 /* =========================================================================
    監督室(ホワイト × レッド)
@@ -1264,7 +1261,6 @@ body.th-bk{
 #scene .vs-mid .vs-mark{font-size:88px}
 #scene .vs-radar{width:190px}
 /* 試合中の詳細の枠: カードの裏を載せるので暗く */
-.th-bk #info{background:rgba(8,10,14,.96);border:1px solid #2b303c;color:#eef0f4}
 /* VS を挟んで左右にレーダー */
 #scene .vs-mid .vs-mark{font-size:64px;flex:0 0 auto;margin:0 -4px}
 #scene .vs-mid .vs-radar{width:auto;flex:1;max-width:160px}
@@ -2576,8 +2572,6 @@ body.th-bk .fold{background:rgba(255,255,255,.08);color:#ff5a7c}
   background:#16130e!important;color:#fff!important;font-size:20px!important;font-weight:700;line-height:30px!important;text-align:center;cursor:pointer;clip-path:none!important}
 body.th-bk .xb{background:#e01f3d!important}
 #club .card.set h3{display:flex;align-items:center} #club .card.set h3 .xb{margin-left:auto}
-#info .row{justify-content:space-between}
-#info .row #infoKp{flex:1}
 /* 順位表: 自分の行は行全体で1つのグラデーション(セルごとにしない) */
 body[class] #club .tbl tr.me td{background:transparent!important}
 body[class] #club .tbl tr.me{background:linear-gradient(90deg,rgba(208,16,47,.16),rgba(208,16,47,.02) 85%)}
@@ -3008,9 +3002,9 @@ body[class] #stylebar{flex:0 0 26px!important;display:flex;justify-content:space
 #stylebar #styH{padding:0 17px 0 8px;background:linear-gradient(90deg,#0b0b0d,#2a2b31);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
 #stylebar #styA{padding:0 8px 0 17px;flex-direction:row-reverse;background:linear-gradient(270deg,#0b0b0d,#2a2b31);clip-path:polygon(12px 0,100% 0,100% 100%,0 100%)}
 #stylebar .kpl .kbg{flex:0 0 auto;padding:0 4px;font-style:italic;color:#2a1d00;background:linear-gradient(180deg,#fff3c4,#e9c76b 55%,#b8892c);border-radius:2px;line-height:15px}
-#stylebar .kpl .nm{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#stylebar .kpl .nm{flex:0 0 auto;max-width:64%;overflow:hidden;text-overflow:ellipsis}
 #stylebar .kpl .nm.none{opacity:.6}
-#stylebar .kpl small{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:9.5px;color:#e9c76b}
+#stylebar .kpl small{flex:0 1 auto;min-width:0;letter-spacing:-.05em;overflow:hidden;text-overflow:ellipsis;font-size:9.5px;color:#e9c76b}
 #stylebar .kpl .rk{flex:0 0 auto;font-style:normal}
 #stylebar .kpl.inL{animation:kpInL .3s ease-out}
 #stylebar .kpl.inR{animation:kpInR .3s ease-out}

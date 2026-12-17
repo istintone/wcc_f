@@ -131,6 +131,7 @@ function syncBoard(M){
     goalPin(el,p.id);
   }
   drawLinks(M);
+  infoLive();   // 開いている選手の帯の体力(→docs/67)
 }
 
 /* ---- 盤面のカードを動かす ---- */
@@ -231,7 +232,7 @@ function bindBenchDrag(el,id){
       d.over.classList.remove("drop");
       if(e.type==="pointerup")askSub(d.over.dataset.id,id);
     }
-    if(!d.moved&&!d.long&&e.type==="pointerup")say("長押しでカードの裏を見る ・ 盤面の選手に重ねると交代",false,"hint");
+    if(!d.moved&&!d.long&&e.type==="pointerup")G.info===id?hideInfo():G.info?showInfo(id):say("長押しで選手の情報 ・ 盤面の選手に重ねると交代",false,"hint");
   };
   el.addEventListener("pointerup",end);
   el.addEventListener("pointercancel",end);

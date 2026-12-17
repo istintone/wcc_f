@@ -280,7 +280,7 @@ function pickKp(id){
   syncBoard(G.M); updateCtl();
 }
 /** 盤面のカードをタップしたとき。KP ボタンを押したあとなら KP に。詳細は長押し(→board.js) */
-function tapCard(id){ if(G.kpMode)pickKp(id); else if(G.info===id)hideInfo(); else say("長押しでカードの裏を見る ・ KP ボタン → タップで KP",false,"hint"); }
+function tapCard(id){ if(G.kpMode)pickKp(id); else if(G.info===id)hideInfo(); else if(G.info)showInfo(id); else say("長押しで選手の情報 ・ KP ボタン → タップで KP",false,"hint"); }
 /** 十字の戦術ボタン + キーパー(→docs/04 §4.9b)。どれも同時に点けられ、もう一度押すと消える */
 const INS_BTN=[["btnCenter","center"],["btnLeft","left"],["btnRight","right"],["btnCounter","counter"],["btnPress","press"],["btnKeeper","keeper"]];
 function toggleIns(key){
@@ -291,31 +291,37 @@ function toggleIns(key){
   updateCtl();
 }
 
-/* ---- カードの詳細(タップで開く) ---- */
+/* ---- 選手の帯(札の長押しで開く。→docs/67) ---- */
+const infoPl=id=>G.M.home.players.find(q=>q.id===id)||null;
+const infoBars=s=>'<span class="'+(s<TUNING.stam.tiredAt?"lo":s<0.6?"md":"")+'">'+Array.from({ length:10 },(_,i)=>'<i'+(i<Math.round(s*10)?' class="on"':'')+'></i>').join("")+'</span><b>'+Math.round(s*100)+'<u>%</u></b>';
 function showInfo(id){
-  const M=G.M, p=M.home.players.find(q=>q.id===id);
+  const M=G.M, p=infoPl(id);
   // 育成を反映したカード(盤面の選手か控え)を見せる。無ければ元のカード
-  const c=(p&&p.c)||M.home.bench.find(b=>b.id===id)||CARDS[id];
-  if(!c)return;
-  const sk=c.skill?SKILLS[c.skill]:null;
-  const kp=(BD.kp||M.home.kp)===id, st=styleOfCard(c);
-  const rank=st?styleRank(M.home,st,ssOfP({ c })):null;
-  const bar=k=>'<span class="st"><i>'+STAT_LABEL[k]+'</i><b>'+(Math.round(c[k]*10)/10)+'</b><em><u style="width:'+
-    (c[k]/STAT_MAX*100)+'%"></u></em></span>';
-  // カードの裏の形で(→docs/14 §14.14)。いまの役割・適性・体力・KP のランクは下に
-  $("infoBody").innerHTML=cardBackHtml(c,{ stars:c.is!=null?[c.is,c.ss]:null, ss:c.ss||0,
-    extra:'<p class="cb-now">'+(kp?'<b class="kpt">KP</b> ':'')+(p&&p.yc?'<b class="yct">警告</b> ':'')+
-      (p?'いま '+p.role+'(適性 '+Math.round(p.apt*100)+'%)・ 体力 <b class="'+(p.stam<0.4?"lo":p.stam<0.6?"md":"hi")+'">'+Math.round(p.stam*100)+'%</b>':'SUB')+
-      (st?' ・ KP スタイルのランク <b class="rk rk'+rank+'">'+rank+'</b>':'')+'</p>' });
-  const b=$("infoKp");
-  b.style.display=p?"":"none";
-  b.disabled=kp||M.over;
-  b.textContent=kp?"キープレイヤーに指名中":"キープレイヤーに指名";
-  updateStyleBar();
-  G.info=id;
-  $("info").classList.add("on");
+  const c=(p&&p.c)||M.home.bench.find(b=>b.id===id)||CARDS[id]; if(!c)return;
+  const sk=c.skill?SKILLS[c.skill]:null, st=styleOfCard(c), art=artSrc(c,"play"), top=STATS.slice().sort((a,b)=>c[b]-c[a]).slice(0,2), kp=(BD.kp||M.home.kp)===id;
+  const lg=(s,n)=>[...s].length>n?' lg':'', apt=p?Math.round(p.apt*100):100;
+  $("info").innerHTML='<i class="pi-bg">'+emblemSvg(M.home,220)+'</i>'+(art?'<img class="pi-art" src="'+art+'" alt="">':'')+
+    '<div class="pi-h"><b class="no">'+c.no+'</b><b class="nm'+lg(nameOf(c),7)+'">'+nameOf(c)+'</b>'+(p&&p.yc?'<i class="yc"></i>':'')+(p&&p.inj?'<i class="ij">✚</i>':'')+
+      (apt<100?'<small class="ap">APT '+apt+'%</small>':'')+'<span class="ro '+(p?c.pos.toLowerCase():'')+'">'+(p?p.role:'SUB')+'</span></div>'+
+    '<div class="pi-m"><small>STAMINA</small>'+infoBars(p?p.stam:1)+'</div>'+
+    '<div class="pi-s">'+STATS.map(k=>'<div'+(top.includes(k)?' class="t"':'')+'><small>'+STAT_LABEL[k]+'</small><b>'+Math.round(c[k])+'</b></div>').join("")+'</div>'+
+    '<div class="pi-f">'+(st?'<div class="kp'+(kp?' now':'')+'"><i>KP</i><b class="'+lg(st.name,9)+'">'+st.name+'</b><em>'+styleRank(M.home,st,ssOfP({ c }))+'</em></div>':'')+(sk?'<div><i>SKILL</i><b class="'+lg(sk.label,8)+'">'+sk.label+'</b></div>':'')+'</div>';
+  G.info=id; $("info").classList.add("on"); infoPlace();
 }
-function hideInfo(){ $("info").classList.remove("on"); G.info=null; }
+/** 選んだ札のすぐ下に。操作盤に掛かるなら札の上に */
+function infoPlace(){
+  const el=document.querySelector('#deck .cd[data-id="'+G.info+'"]')||BD.map.get(G.info); if(!el)return;
+  document.querySelectorAll("#deck .cd.pion").forEach(e=>e.classList.remove("pion")); el.classList.add("pion");
+  const D=$("deck").getBoundingClientRect(), r=el.getBoundingClientRect(), h=$("info").offsetHeight, max=document.querySelector("#pad .cross").getBoundingClientRect().top-36-D.top-h;
+  const dn=r.bottom-D.top+9, up=r.top-D.top-h-16; $("info").style.top=Math.max(4,dn<=max||up<4?Math.min(dn,D.height-h-4):up)+"px";
+}
+/** 開いている間、体力を動かす。選手がいなくなったら閉じる(→board.js の syncBoard) */
+function infoLive(){
+  if(!G.info)return; const p=infoPl(G.info), m=document.querySelector("#info .pi-m"); if(!p){ if(!G.M.home.bench.some(b=>b.id===G.info))hideInfo(); return; }
+  if(m)m.innerHTML='<small>STAMINA</small>'+infoBars(p.stam);
+  const k=document.querySelector("#info .kp"); if(k)k.classList.toggle("now",(BD.kp||G.M.home.kp)===G.info);
+}
+function hideInfo(){ $("info").classList.remove("on"); G.info=null; document.querySelectorAll("#deck .cd.pion").forEach(e=>e.classList.remove("pion")); }
 
 const nm=id=>{ const c=CARDS[id]; return c?nameOf(c):""; };
 const tag=ev=>"["+teamOf(G.M,ev.side).short+"] ";
@@ -704,6 +710,7 @@ function boot(){
   });
   $("btnKp").addEventListener("click",()=>{
     if(G.M.over)return;
+    if(G.info&&infoPl(G.info)&&(BD.kp||G.M.home.kp)!==G.info&&!G.M.over){ pickKp(G.info); infoLive(); return; }   // 帯を開いているなら、その選手を KP に(→docs/67)
     G.kpMode=!G.kpMode; hideInfo();
     if(G.kpMode)say("KP にする選手のカードをタップ(もう一度 KP ボタンで取り消し)",false,"hint");
     updateCtl();
@@ -712,15 +719,11 @@ function boot(){
   $("replay").addEventListener("click",skipReplay);
   // 「TOUCH で再開」の字幕(時間で消えない)は、画面のどこを触っても再開する
   document.addEventListener("pointerdown",()=>{ if(capOn()&&G.capT<=0&&G.onOv)closeOverlay(); },true);
-  $("infoClose").addEventListener("click",hideInfo);
-  $("info").addEventListener("click",e=>{ if(e.target===$("info"))hideInfo(); });
+  $("info").addEventListener("click",hideInfo);
+  $("deck").addEventListener("pointerdown",e=>{ if(G.info&&!e.target.closest(".cd,#info"))hideInfo(); });   // 盤面の空いた所で閉じる
+  window.addEventListener("resize",()=>{ if(G.info)infoPlace(); });
   $("subYes").addEventListener("click",()=>answerSub(true));
   $("subNo").addEventListener("click",()=>answerSub(false));
-  $("infoKp").addEventListener("click",()=>{
-    if(!G.info||G.M.over)return;
-    const id=G.info;
-    pickKp(id); showInfo(id);
-  });
   document.addEventListener("visibilitychange",()=>{
     // 裏に回ったら止め、戻ったら中継の字幕「TOUCH で再開」を出す(一時停止ボタンは無いので、ここで必ず戻れるようにする)
     if(document.hidden&&G.playing){ setPlaying(false); G.resume=true; }

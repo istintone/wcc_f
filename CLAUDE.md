@@ -47,6 +47,9 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | 盤面の芝・ライン・置き場所(SQUAD・準備・試合で共通)を変える | `src/js/turf.js` と `src/css/turf.css`。`cabFit` と `fitBoard` では計算しない。正本は docs/65 §65.15 |
 | 幕間(HOME→準備・準備→マッチアップ・マッチアップ→試合の白い画面)を変える | `src/js/interlude.js` と `src/css/interlude.css`。長さは `TUNING.view.itl`。正本は docs/65 §65.16 |
 | 試合のあと(RESULT・STATS・MVP・ロッカールームのページと、盤面に浮かぶ採点・タグ)を変える | `src/js/aftermatch.js` と `src/css/aftermatch.css`(クラス名は `am-` で始める)。秒数は `TUNING.view.am`。正本は docs/66 |
+| 操作盤のボタン(十字・KP・KEEPER・SHOOT)の見た目を変える | `src/css/padbtn.css`(`#pad` に書けば監督室の `#cpad` にも写る)。HOME の小さな盤は `turf.css` の `.cab-hm`。正本は docs/65 §65.17・§65.18 |
+| INFO の帯(SQUAD と準備で、変えたこと・知らせ・秘書の言葉を出す。試合の LIVE と同じ位置)を変える | `src/js/infoband.js`(変わり目は `ibDiff`、描くのは `ibPaint`)と `src/css/infoband.css`。秒数は `TUNING.view.ib`。正本は docs/68 |
+| 試合中の選手の帯(札の長押し)を変える | `main.js` の `showInfo` / `infoPlace` / `infoLive` と `src/css/pinfo.css`(クラス名は `pi-` で始める)。正本は docs/67 |
 | 共通ヘッダー(黒と赤の斜めの帯)を変える | `src/css/head.css` と `clubui.js` の `HEAD_BG` / `homeHeadHtml`。正本は docs/65 §65.12 |
 | CARDS のアルバム(クラブのページ・見出しの札)を変える | `src/js/album.js` と `src/css/album.css`(クラス名は `alb-` で始める)。カードの絵柄は `clubui.js` の `cardHtml`。正本は docs/65 §65.11 |
 | 本家との対応表を直す | `tools/gen_kp_design.py` の `MAP` → 実行して docs/04 に書き出す(手で編集しない) |

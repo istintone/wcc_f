@@ -24,3 +24,12 @@ body.th-wl #club .cabm .cab-deck .sq-2col .sq-pitch::before,body.th-wl #club .ca
 body.th-wl #deck #board:not(.kpmode) .cd.iskp{box-shadow:0 0 0 2px var(--t-gold,#c9a13b),0 3px 10px rgba(0,0,0,.3)}
 /* FORMATION の小さな図も同じ芝の色に */
 #club .cabm .cab-fmini.cab-fmini{background:repeating-linear-gradient(90deg,#66722d 0 7.14%,#556122 7.14% 14.28%)!important} #club .cabm .cab-fmini.cab-fmini .fm{border-color:var(--tf-line)!important}
+/* 緑の HOME ボタン(→docs/65 §65.17): TACTICS と同じ作りの小さな操作盤を画面の左の端から出し、その上に載せる。試合が始まると台ごと左へ消える */
+#club .cabm #cpad .cab-hm{position:absolute;z-index:6;left:0;bottom:calc(env(safe-area-inset-bottom) + 126px);width:58px;height:71px;margin:0;padding:0;border:0;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;transition:transform .38s cubic-bezier(.6,0,.8,.4),opacity .34s;
+  border-right:3px solid #e0213f;border-radius:0 16px 16px 0;background:linear-gradient(180deg,#e0213f,#c8102e 15px,#111 15px 16.5px,#e9c76b 16.5px 18px,transparent 18px),radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.3px) 0 0/6px 6px,linear-gradient(180deg,#faf8f4,#e6e1d8);
+  box-shadow:3px 0 0 #a50e25,6px 0 0 #6e0816,6px 0 8px rgba(255,40,70,.55),12px 4px 14px rgba(0,0,0,.35)}
+.cab-hm b{position:absolute;left:0;width:54px;top:0;text-align:center;font:italic 700 9px/15px var(--f-num);letter-spacing:.24em;text-indent:.24em;color:#fff}
+/* 縦長の緑のボタン: 黒い枠に収まり、天面は明るく、右と下に濃い緑の側面 */
+.cab-hm i{position:absolute;left:16px;top:26px;width:21px;height:34px;background:linear-gradient(160deg,#6fe06a,#2fb63c 38%,#179029);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 2px 1px rgba(255,255,255,.5),1px 1px 0 #0d6a1c,2px 2px 0 #0c6219,3px 3px 0 #0a5515,1.5px 1.5px 0 4px #14151a,2px 4px 5px 4px rgba(0,0,0,.35)}
+.cab-hm:active i{transform:translate(2px,2px);box-shadow:inset 0 2px 5px rgba(0,40,8,.55),1px 1px 0 #084a11,-.5px -.5px 0 4px #14151a}
+#club .cabm #cpad .cab-hm.bye{transform:translateX(-90px);opacity:0;pointer-events:none} #club .cabm.rep-open .cab-hm{display:none}

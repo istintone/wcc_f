@@ -41,6 +41,7 @@ function itlMatchup(go){
 /** マッチアップ → 試合。両チームの面が左右へはけて幕間が現れ、左右に開くと試合。go … 試合を作る(キックオフの字はここから) */
 function itlMatch(go){
   const m=document.querySelector("#club .mq"); if(itlOff()||!m){ go(); return; }
+  const hm=document.querySelector("#club .cab-hm"); if(hm)hm.classList.add("bye");   // ここからは戻れない(→docs/65 §65.17)
   const T=TUNING.view.itl; itlRun(async()=>{
     m.parentNode.classList.add("out"); await itlWait(T.out); if(!itlShow()){ go(); return; }
     await itlWait(T.hold); go(); ITL.el.className="open"; ITL.on=false; await itlWait(T.open); });

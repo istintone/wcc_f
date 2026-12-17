@@ -28,9 +28,9 @@ function deckTurfSvg(B,id){
     'M'+n(L)+' '+n(T+c)+'A'+n(c)+' '+n(c)+' 0 0 0 '+n(L+c)+' '+n(T)+'M'+n(R-c)+' '+n(T)+'A'+n(c)+' '+n(c)+' 0 0 0 '+n(R)+' '+n(T+c)+
     'M'+n(L)+' '+n(E-c)+'A'+n(c)+' '+n(c)+' 0 0 1 '+n(L+c)+' '+n(E)+'M'+n(R-c)+' '+n(E)+'A'+n(c)+' '+n(c)+' 0 0 1 '+n(R)+' '+n(E-c)+'"/><circle cx="'+n(cx)+'" cy="'+n(Y(50))+'" r="'+n(r)+'"/>';
   const tx=[["FW",0],["MF",band[0]],["DF",band[1]]].map(([t,p])=>'<text class="p" x="'+n(cx)+'" y="'+n(Math.max(T,Y(p))+5.2*u)+'" font-size="'+n(4.2*u)+'">'+t+'</text>').join("");
-  // ゲーム名: 左のタッチラインの外の上寄り。下から上へ読む
-  const fs=Math.min(3.5*u,L*0.5), nx=L/2+fs*0.36;
-  const nm='<text class="n" transform="translate('+n(nx)+' '+n(T)+') rotate(-90)" font-size="'+n(fs)+'" textLength="'+n(52*u)+'" lengthAdjust="spacing" text-anchor="end">WORLD CHAMPION CLUBS FOOTBALLERS</text>';
+  // ゲーム名: 左のタッチラインのすぐ外の上寄り。上から下へ読む
+  const fs=Math.min(3.5*u,L*0.5), nx=L-fs*0.72-4;
+  const nm='<text class="n" transform="translate('+n(nx)+' '+n(T)+') rotate(90)" font-size="'+n(fs)+'" textLength="'+n(52*u)+'" lengthAdjust="spacing">WORLD CHAMPION CLUBS FOOTBALLERS</text>';
   const bx=B.x+W+1, by=B.y+18, bh=B.h-20;
   return '<svg class="turf" width="'+B.dw+'" height="'+B.dh+'" viewBox="0 0 '+B.dw+' '+B.dh+'" aria-hidden="true"><defs>'+
     '<pattern id="'+id+'b" width="9" height="11" patternUnits="userSpaceOnUse"><path d="M1 3v-2M4 8v-2.4M7 5v-2M2.6 10.6v-1.8M8 10v-2" stroke="#fff" stroke-opacity=".05" stroke-width=".9"/><path d="M2.5 5.5v-2M5.6 3v-2M6.4 10.4v-2" stroke="#000" stroke-opacity=".09" stroke-width=".9"/></pattern>'+

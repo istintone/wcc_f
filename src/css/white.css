@@ -2671,21 +2671,13 @@ body.th-wl #club .cabm.tab-squad .cab-menu button.cur::after{left:12px;right:12p
 #club .cabm .cm-buds .bud path{fill:none;stroke:#4a4e59;stroke-width:1.6;stroke-linejoin:round} #club .cabm .cm-buds .bud.on path{fill:#ffd84a;stroke:none} #club .cabm .cm-buds .bud.on{filter:drop-shadow(0 0 4px rgba(255,205,60,.45))}
 #club .cabm .cm-buds .bud circle{fill:#15171c} #club .cabm .cm-buds .bud.nx circle{animation:budDot 1.5s ease-in-out infinite} #club .cabm .cm-buds .bud.nx circle:nth-of-type(2){animation-delay:.18s} #club .cabm .cm-buds .bud.nx circle:nth-of-type(3){animation-delay:.36s}
 @keyframes budDot{0%,55%,100%{transform:none}25%{transform:translateY(-2.5px)}}
-#club .cabm .cab-say{position:absolute;left:4px;right:4px;bottom:3px;z-index:30;display:flex;align-items:center;gap:10px;min-height:50px;margin:0;padding:4px 14px 4px 10px;border:0;background:none;color:#15171c;text-align:left;font-family:var(--f-jp);filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
-#club .cabm .cab-say::before{content:"";position:absolute;inset:0 4px;z-index:-1;transform:skewX(-8deg);background:#fff;border-left:5px solid var(--w-red)}
-#club .cabm .cab-say .sec-av{flex:none;width:40px;height:40px;margin:0 0 0 6px;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--w-red)}
-#club .cabm .cab-say>span{flex:1;min-width:0} #club .cabm .cab-say small{display:block;font-size:10.5px;font-weight:800;line-height:1.3;color:var(--w-red)} #club .cabm .cab-say b{display:block;font-size:12.5px;font-weight:700;line-height:1.45}
-#club .cabm .cab-say.in{animation:sayIn .34s .25s cubic-bezier(.2,.9,.3,1.1) both} #club .cabm .cab-say.out{animation:sayOut .2s ease-in forwards}
-@keyframes sayIn{from{opacity:0;transform:translateX(40px)}} @keyframes sayOut{to{opacity:0;transform:translateX(40px)}}
-@media (prefers-reduced-motion:reduce){#club .cabm .cab-say,#club .cabm .cm-buds .bud.nx circle{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#club .cabm .cm-buds .bud.nx circle{animation:none!important}}
 /* 秘書のおすすめのスイッチ(段の帯の中) */
-#club .cabm .mvo .cab-say{display:none}
 #club .cabm .cab-steps .say-sw{align-self:stretch;margin-left:auto;display:flex;align-items:center;gap:6px;padding:0 4px;border:0;background:none} #club .cabm .cab-steps .say-sw+.cta{margin-left:0}
 #club .cabm .say-sw .sec-av{flex:none;width:24px;height:24px;margin:0;box-shadow:0 0 0 1.5px #5a5e69;filter:grayscale(1) brightness(.6)} #club .cabm .say-sw.on .sec-av{box-shadow:0 0 0 1.5px #f5c542;filter:none}
 #club .cabm .say-sw i:not(.sec-av){position:relative;width:38px;height:16px;transform:skewX(-14deg);background:#2b2e37;box-shadow:inset 0 0 0 1px #5a5e69} #club .cabm .say-sw.on i:not(.sec-av){background:var(--w-red);box-shadow:none}
 #club .cabm .say-sw i:not(.sec-av)::before{content:"OFF";position:absolute;right:4px;top:0;font:italic 900 10px/16px var(--f-num);color:#a5a9b3} #club .cabm .say-sw.on i:not(.sec-av)::before{content:"ON";right:auto;left:5px;color:#fff}
 #club .cabm .say-sw u{position:absolute;left:2px;top:2px;bottom:2px;width:10px;background:#a5a9b3} #club .cabm .say-sw.on u{left:auto;right:2px;background:#fff}
-@media (max-height:740px){#club .cabm .cab-say{min-height:40px;padding-top:2px;padding-bottom:2px} #club .cabm .cab-say small{display:none} #club .cabm .cab-say b{font-size:12px;line-height:1.4} #club .cabm .cab-say .sec-av{width:32px;height:32px}}
 /* コーチングの会話: 言葉は真ん中の列に寄せ、左右は斜めの帯で埋める(→docs/62 §62.19) */
 #club .cabm.cpaper .cm-view.talk{--col:304px;overflow:hidden}
 #club .cabm .cm-view .ch-log{padding-left:max(10px,calc((100% - var(--col))/2));padding-right:max(12px,calc((100% - var(--col))/2))}
