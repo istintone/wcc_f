@@ -54,12 +54,13 @@ console.log("② 指示");
 function run(n,seed0,prep,cpu,hcpu){
   const R={ n, hg:0, ag:0, hw:0, dr:0, aw:0, shots:0, onT:0, pass:0, passOk:0,
     hSteps:0, steps:0, hSh:0, aSh:0, aBlk:0, aOnT:0, hPass:0, hPassOk:0, aPass:0, aPassOk:0, aOff:0, hOff:0, wide:0, wideN:0, sx:0, kpRecv:0, hStam:0, long:0, gkStam:0,
-    fouls:0, yc:0, rc:0, ck:0, fk:0, pk:0, off:0, pkGoal:0, pkShot:0, spGoal:0, goals:0, short:0, res:{ goal:0, save:0, miss:0, block:0 }, subs:0 };
+    fouls:0, yc:0, rc:0, ck:0, fk:0, pk:0, off:0, pkGoal:0, pkShot:0, spGoal:0, goals:0, short:0, res:{ goal:0, save:0, miss:0, block:0 }, subs:0, wgSh:0, cfSh:0 };
   for(let i=0;i<n;i++){
     const M=E.createMatch(E.makeTeamDef("azr",!!hcpu),E.makeTeamDef("ros",!!cpu),seed0+i*7919);
     if(prep)prep(M);
     E.finishMatch(M);
     const H=M.home, A=M.away;
+    for(const p of H.players){ if(p.role==="WG")R.wgSh+=p.st.shots; else if(p.role==="CF")R.cfSh+=p.st.shots; }
     R.hg+=H.score; R.ag+=A.score;
     if(H.score>A.score)R.hw++; else if(H.score<A.score)R.aw++; else R.dr++;
     R.shots+=H.st.shots+A.st.shots; R.hSh+=H.st.shots; R.aSh+=A.st.shots; R.onT+=H.st.onT+A.st.onT;
@@ -104,6 +105,8 @@ const base=run(N,1000);
   check("引き分けが 18〜32%",base.dr/N>=0.18&&base.dr/N<=0.32,pc(base.dr/N));
   check("パス成功率が 65〜88%",base.passOk/base.pass>=0.65&&base.passOk/base.pass<=0.88,
     pc(base.passOk/base.pass));
+  // WG も点を取る位置に入る(→docs/69 C1)。前は 0.38
+  check("WG 2人のシュートが CF の 0.55〜1.1 倍",base.wgSh/base.cfSh>=0.55&&base.wgSh/base.cfSh<=1.1,f2(base.wgSh/base.cfSh));
   // 物差しのノイズ床: 同じ条件を別のたねで回した差
   const again=run(N,900000);
   console.log("    ノイズ床: 得失点差 "+f2(Math.abs((base.hg-base.ag)-(again.hg-again.ag))/N)+

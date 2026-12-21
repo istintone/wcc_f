@@ -418,7 +418,9 @@ function receiverAt(rng,T,D,tg,self,bh,ch){
   const R=TUNING.recv, A=T.fx, deep=tg.h>TUNING.style.deepH;
   // 特性(→docs/30): その高さで受けやすい(No.9.5 は中盤まで降りて・No.10 はライン間)/ ターゲットマンはロングボールの受け手
   const trW=q=>{ const B=q.bh; if(!B)return 1; let w=1; for(const r of B.recv)if(tg.h>=r[0]&&tg.h<=r[1])w*=r[2]; if(ch&&ch.to)w*=B.recvLong; return w; };
-  const geom=q=>gauss2(blockH(q,bh)-tg.h,(q.x-tg.x)/100,R.sigH,R.sigX);
+  // 深い球には、WG も外から中へ入ってくる(外の位置のまま数えると、ゴール前の球がほとんど CF に集まる。→docs/69 C1)
+  const inX=q=>deep&&R.wgIn&&baseRole(q.pos)==="WG"?q.x+(50-q.x)*R.wgIn:q.x;
+  const geom=q=>gauss2(blockH(q,bh)-tg.h,(inX(q)-tg.x)/100,R.sigH,R.sigX);
   const list=outfield(T).filter(q=>q!==self);
   const p=pickW(rng,list,q=>geom(q)*(1+tg.h*eff(q,"off")/STAT_MAX*R.atk)
     *q.fx.recv*(deep?q.fx.recvDeep:1)*sideW(T,q.x)
@@ -427,7 +429,7 @@ function receiverAt(rng,T,D,tg,self,bh,ch){
   if(!p)return null;
   const g=geom(p);
   return { p, q:R.qMin+(1-R.qMin)*Math.min(1,g*1.15),
-    h:tg.h+(blockH(p,bh)-tg.h)*R.pull, x:tg.x+(p.x-tg.x)*R.pull };
+    h:tg.h+(blockH(p,bh)-tg.h)*R.pull, x:tg.x+(inX(p)-tg.x)*R.pull };
 }
 
 function strayOf(p,h,x){

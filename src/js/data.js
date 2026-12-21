@@ -79,14 +79,14 @@ const TUNING={
          sigH:0.17, sigX:0.20, markSpd:0.5, goalSide:0.55, beaten:1.35,
          covSig:1.6, covBase:1.0, covK:0.20 },
   // パスの受け手
-  recv:{ sigH:0.20, sigX:0.22, atk:1.2, qMin:0.45, pull:0.5 },
+  recv:{ sigH:0.20, sigX:0.22, atk:1.2, qMin:0.45, pull:0.5, wgIn:0.35 },
   // ボールの進み方
   chain:{ gainK:1.0, jit:0.25, toJit:0.06,
           strayFloor:0.15, strayFull:0.42, strayPass:1.6, deepCarry:0.35,
-          spread:{ same:8, in:8, out:6, switch:8, box:9, any:0 } },
+          spread:{ same:8, in:8, out:6, switch:8, box:22, any:0 } },
   // シュート(→docs/02 §2.6)
-  shot:{ orderN:5, minH:0.62, forceH:0.55, base:0.03, depth:0.74, wideCut:0.6,
-         dead:0.50, minRange:0.12, angle:0.45,
+  shot:{ orderN:5, minH:0.62, forceH:0.55, base:0.03, depth:0.74, wideCut:0.35,
+         dead:0.50, minRange:0.12, angle:0.35,
          thBlock:1.25, accBase:0.50, accTec:0.40, accRange:0.55,
          rangePow:1.0, gapPow:0.45, thGoal:1.13,
          rebound:0.25,
