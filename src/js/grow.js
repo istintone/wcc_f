@@ -801,7 +801,8 @@ const SECS=[
 const SEC_LV_LABEL=["他人行儀","打ち解けた","信頼","右腕","相棒","最良のパートナー"];   // 右腕から上は 2026-12-09(→docs/53 §53.3)
 /** 秘書の言葉。値が [段0〜1, 段2〜3] の組なら親密度で替わる。{n} {c} は差し込み */
 const SEC_LINES={
-  s0:{ hello:"白石です。今日から監督の秘書を務めます。よろしくお願いいたします。",
+  s0:{ again:"監督、今期もご一緒できてうれしいです。引き続き、よろしくお願いいたします。",
+    hello:"白石です。今日から監督の秘書を務めます。よろしくお願いいたします。",
     cupAsk:"{c} の受付が今日までです。どうしますか？", cupIn:"エントリーしてきました。初戦の相手は {o} です。", cupOut:"わかりました。空いた日に、{o} が練習試合を受けてくれました。", restAsk:"空いた日に練習試合を組みました。お休みにすることもできます。", restOk:"承知しました。今週はお休みです。次の相手は {o} です。", restCup:"承知しました。今週はお休みです。",
     welcome:["ようこそ、監督。まずは次の試合に向けて準備を始めましょう。","監督、今日もよろしくお願いします。準備を始めましょうか。"],
     next:["次の試合の準備を始めましょう。","監督、次の試合の準備をいたしましょう。私もお手伝いします。"],
@@ -820,7 +821,8 @@ const SEC_LINES={
     lvup:"監督……これからも、そばで支えさせてください。",
     lvup4:"監督の考えていること、言われる前に分かるようになってきました。……相棒、と呼んでもいいでしょうか。",
     lvup5:"監督の秘書でいられたこと、わたしの誇りです。どこまでも、ご一緒させてください。" },
-  s1:{ hello:"ゾーイです！ 秘書として全力でサポートしますね、監督！",
+  s1:{ again:"監督、新しいクラブでも一緒ですね！ 今期も全力でいきます！",
+    hello:"ゾーイです！ 秘書として全力でサポートしますね、監督！",
     cupAsk:"監督、{c} の受付、今日までですよ！ どうします？", cupIn:"エントリーしてきました！ 初戦の相手は {o} ですよ！", cupOut:"了解です！ 空いた日は {o} が練習試合を受けてくれました！", restAsk:"空いた日に練習試合を組んじゃいました！ お休みにしてもいいですよ！", restOk:"はーい、今週はお休みですね！ 次の相手は {o} です！", restCup:"はーい、今週はお休みですね！",
     welcome:["監督、はじめましょう！ まずは次の試合の準備から！","監督！ 今日もいっしょに頑張りましょう！"],
     next:["次の試合、準備していきましょう！","よーし監督、次もいっちゃいましょう！"],
@@ -839,7 +841,8 @@ const SEC_LINES={
     lvup:"ボス、これからもずーっといっしょに頑張りましょうね！",
     lvup4:"ボスとわたし、もう最強の相棒ですよね！ 次はどこまで行っちゃいます？",
     lvup5:"ボスに出会えて、ほんとによかった！ わたし、世界一の秘書になれた気がします！" },
-  s2:{ hello:"ハートマンです。データの整理と報告は任せてください。",
+  s2:{ again:"引き続き担当します。監督のやり方は、もう把握していますので。",
+    hello:"ハートマンです。データの整理と報告は任せてください。",
     cupAsk:"{c} の受付は本日までです。ご判断を。", cupIn:"エントリー完了。初戦の相手は {o} です。", cupOut:"了解しました。空いた日程は {o} との練習試合に充てます。", restAsk:"空いた日程に練習試合を入れてあります。休養に充てることも可能です。", restOk:"了解。今週は休養に充てます。次の相手は {o} です。", restCup:"了解。今週は休養に充てます。",
     welcome:["監督。まずは次の試合の準備を。","監督、準備はできています。始めましょう。"],
     next:["次の試合の準備を。","次の相手の資料はまとめてあります。準備を始めましょう。"],
@@ -858,7 +861,8 @@ const SEC_LINES={
     lvup:"……監督の隣で仕事をするのは、悪くないです。",
     lvup4:"監督の判断は、もう説明がなくても読めます。……相棒、ということにしておきましょう。",
     lvup5:"データでは説明できない信頼、というものがあるようです。監督が、わたしの最良のパートナーです。" },
-  s3:{ hello:"フィオナよ。ふふ、監督のお手伝い、のんびりやらせてもらいますね。",
+  s3:{ again:"また一緒ね、監督。今期も隣で見ているわ。",
+    hello:"フィオナよ。ふふ、監督のお手伝い、のんびりやらせてもらいますね。",
     cupAsk:"{c} の受付、今日までなの。どうしましょうか？", cupIn:"エントリーしてきたわ。初戦のお相手は {o} よ。", cupOut:"ええ、わかったわ。空いた日は {o} が練習試合を受けてくれたの。", restAsk:"空いた日に練習試合を組んでおいたわ。お休みにしてもいいのよ。", restOk:"ふふ、今週はお休みね。次のお相手は {o} よ。", restCup:"ふふ、今週はお休みね。",
     welcome:["あら監督、いらっしゃい。まずは次の試合の準備からね。","監督、今日も来てくれたのね。さ、準備しましょうか。"],
     next:["次の試合の準備、始めましょうか。","次の試合も、監督らしくいきましょうね。"],
@@ -882,7 +886,7 @@ const SEC_LINES={
 const SEC_EVENTS=[
   { q:"差し入れを持ってきました。どれにしますか？", ch:[["コーヒーを頼む",2],["紅茶がいいな",2],["今はいらない",0]] },
   { q:"次の相手の資料、まとめておきましょうか？", ch:[["頼む。助かるよ",3],["自分でやるよ",1]] },
-  { q:"今日のスタジアム、すごい歓声でしたね。", ch:[["君の支えのおかげだ",3],["選手たちのおかげだ",2],["まだまだこれからだ",1]] },
+  { win:true, q:"今日のスタジアム、すごい歓声でしたね。", ch:[["君の支えのおかげだ",3],["選手たちのおかげだ",2],["まだまだこれからだ",1]] },
   { q:"お休みの日は、何をしているんですか？", ch:[["試合の研究だ",1],["街を散歩している",2],["それは秘密だ",2]] },
   { q:"選手たちの写真、クラブの広報に使ってもいいですか？", ch:[["いい写真を頼む",2],["任せるよ",3],["試合に集中させたい",1]] }
 ];
@@ -909,6 +913,8 @@ function secGain(S,v){
   const k=lv>=5?"lvup5":lv===4?"lvup4":lv===3?"lvup":null;   // 右腕・相棒・最良のパートナーで一言(→docs/53 §53.3)
   return lv>lv0?"💬 "+secOf(S).name+"との仲が「"+SEC_LV_LABEL[lv]+"」に"+(k?"。「"+secSay(S,k)+"」":""):null;
 }
+/** 就任のあいさつ。前の任期から組んでいる秘書は、初対面の言葉を使わない(→docs/69 A17) */
+const secHello=(S,id)=>{ const L=SEC_LINES[id]||SEC_LINES.s0; return S.term>1&&((S.sec&&S.sec.bond[id])||0)>=TUNING.sec.lv[0]?L.again:L.hello; };
 function chooseSec(S,id){ if(!SECS.some(x=>x.id===id))return false; S.sec.id=id; S.sec.chosen=true; return true; }
 /** 監督室の会話に答える。親密度が上がる量を返す */
 function answerSecEvent(S,i){
@@ -1139,10 +1145,13 @@ function tagK(S,key){
 /** チームのタグを付ける。反対のタグは消し、同じタグは期限を延ばす。上限を超えたら残りがいちばん短いものを押し出す */
 /** 系統の反対(→docs/23 §23.12) */
 const TAG_FAM_OPP={ flowUp:"flowDown", flowDown:"flowUp", goalUp:"goalDown", goalDown:"goalUp" };
+/** 系統の段(弱い → 強い)。強い段が付いている間は、弱い段で上書きしない(連勝して弱くなるのを防ぐ。→docs/69 A4) */
+const TAG_FAM_ORD={ flowUp:["momentum","rush","march"], flowDown:["slump","mire","collapse"], goalUp:["scorer","sniff","machine"], goalDown:["dud","dud2"], tire:["tire1","tire2"] };
+const famHas=(L,id)=>{ const T=TAGS[id], O=T&&T.fam&&TAG_FAM_ORD[T.fam]; if(!O)return false; const r=O.indexOf(id); return r>=0&&L.some(t=>O.indexOf(t.id)>r); };
 /** 同じ系統の別の段と、反対の系統のタグを外す(段が上がる・入れ替わる) */
 function famClear(L,T){ if(!T.fam)return; for(const t of L.slice()){ const U=TAGS[t.id]; if(U&&U!==T&&U.fam&&(U.fam===T.fam||U.fam===TAG_FAM_OPP[T.fam]))L.splice(L.indexOf(t),1); } }
 function addTeamTag(S,id,out,quiet){
-  const T=TAGS[id], L=S.g.tags||(S.g.tags=[]); if(!T)return;
+  const T=TAGS[id], L=S.g.tags||(S.g.tags=[]); if(!T||famHas(L,id))return;
   famClear(L,T);
   if(T.opp){ const j=L.findIndex(t=>t.id===T.opp); if(j>=0){ L.splice(j,1); out.push("🏷 「"+TAGS[T.opp].name+"」が消えた"); } }
   const cur=L.find(t=>t.id===id);
@@ -1171,7 +1180,7 @@ function tagsAfterMatch(S,fx,res,out){
   for(const t of L.slice()){
     const T=TAGS[t.id];
     if((T.endOn==="win"&&res.win)||(T.endOn==="lose"&&res.lose)){ dropTeamTag(S,t.id,out); continue; }
-    if(T.step&&((T.stepOn==="lose"&&res.lose)||(T.stepOn==="win"&&res.win))){ out.push("🏷 「"+T.name+"」が「"+TAGS[T.step].name+"」に"); addTeamTag(S,T.step,out,true); continue; }   // 1段戻る(→docs/23 §23.12)
+    if(T.step&&((T.stepOn==="lose"&&res.lose)||(T.stepOn==="win"&&res.win))){ out.push("🏷 「"+T.name+"」が「"+TAGS[T.step].name+"」に"); L.splice(L.indexOf(t),1); addTeamTag(S,T.step,out,true); continue; }   // 1段戻る(→docs/23 §23.12)
     if(t.n!=null&&--t.n<=0)dropTeamTag(S,t.id,out);
   }
   const st=S.g.streak||0;
@@ -1273,7 +1282,7 @@ const pHas=(S,id,tid)=>pTags(S,id).some(t=>t.id===tid);
 function plHist(S,id,t){ const g=S.g&&S.g.pl[id]; if(!g)return; const L=g.hist||(g.hist=[]); L.push([S.played,t]); if(L.length>8)L.shift(); }
 function addPlayerTag(S,id,tid,out){
   const T=TAGS[tid], g=S.g&&S.g.pl[id]; if(!T||!g)return;
-  const L=g.tags||(g.tags=[]), nm=nameOf(CARDS[id]);
+  const L=g.tags||(g.tags=[]), nm=nameOf(CARDS[id]); if(famHas(L,tid))return;
   famClear(L,T);
   if(T.opp){ const j=L.findIndex(t=>t.id===T.opp); if(j>=0){ L.splice(j,1); out.push("🏷 "+nm+" の「"+TAGS[T.opp].name+"」が消えた"); } }
   // ゴシップが重なると問題児(→docs/23 §23.11)。付いている間にまた付いても1回と数える
@@ -1351,7 +1360,8 @@ function playerTagsAfterMatch(S,fx,res,out,st0){
     const got=c.got||(c.got={}), add=tid=>{ if(!got[tid]&&!pHas(S,id,tid)){ got[tid]=true; addPlayerTag(S,id,tid,out); } };
     if(c.inj>=P.injN)add("injProne");
     if((g.bench||0)===P.rebel)addPlayerTag(S,id,"rebel",out); else if((g.bench||0)===P.wait)addPlayerTag(S,id,"waiting",out);   // 出場なしがちょうどその数になった試合で
-    if(st0&&CARDS[id].age<=P.rookieAge&&g.is+g.ss>st0[id])addPlayerTag(S,id,"growth",out);
+    if(st0&&CARDS[id].age<=P.rookieAge&&g.is+g.ss>(g.stL!=null?g.stL:st0[id]))addPlayerTag(S,id,"growth",out);
+    g.stL=g.is+g.ss;   // 次の試合のあとに比べる(COACHING で上がった★も数える。→docs/69 A14)
     if(c.app>=P.bandiera&&!S.g.bandiera){ S.g.bandiera=id; add("bandiera"); }   // チームに1人
     if(c.subGoals>=P.superSub)add("supersub");
     if(c.startGoals>=P.ace)add("ace");
@@ -1590,7 +1600,8 @@ function tagEventRoll(S){
   const sq=S.sq.filter(id=>S.g.pl[id]&&S.g.pl[id].mot>0);
   // pick … 選ぶ選手(inj = ケガをしたことがある / cap = キャプテン)。当てはまる選手がいない出来事は選ばない(→docs/23 §23.12 ③)
   const who=e=>e.pick==="inj"?sq.filter(id=>pCnt(S.g.pl[id]).inj>0):e.pick==="cap"?sq.filter(id=>S.roles&&S.roles.cap===id):sq;
-  const base=TAG_EVENTS.filter(e=>!e.tr&&!e.chain&&(!e.p||who(e).length));
+  const nx=typeof upcoming==="function"?(upcoming(S,2)||[])[1]:null;   // まだ日程を進める前なので、次の試合は2つ目
+  const base=TAG_EVENTS.filter(e=>!e.tr&&!e.chain&&(!e.p||who(e).length)&&(e.k!=="trip"||(nx&&nx.home===false)));   // 遠征の話は、次がアウェイのときだけ
   if(!base.length)return;
   const ev=base[Math.floor(r()*base.length)], pool=who(ev);
   S.g.tev={ k:ev.k, id:ev.p&&pool.length?pool[Math.floor(r()*pool.length)]:null };
@@ -1636,6 +1647,21 @@ const SEC_EV_RX={
       ["ええ、みんなのいい顔を撮っておくわ。","任せてちょうだい。いい写真、選んでおくわね。","そうね、あの子たちの集中が一番だものね。"]]
 };
 const TAG_EV_RX={
+  trainee:{ sec:true, s0:["かしこまりました。コーチに伝えて、見守ってもらいます。","承知しました。いまは縁がなかったということで。"], s1:["わぁ、あの子きっと喜びます！","そっかぁ……またいつか、来てくれるといいですね！"], s2:["了解です。成長の記録を取っておきます。","承知しました。名前だけは控えておきます。"], s3:["いい目をしているわね、監督。楽しみだわ。","そうね。焦らなくても、縁があればまた会えるわ。"] },
+  event:{ sec:true, s0:["先方にお返事します。無理のない人数で調整しますね。","承知しました。試合を優先とお伝えします。"], s1:["了解です！みんなの写真、いっぱい撮ってきますね！","はい！試合が一番ですもんね！"], s2:["了解です。拘束時間は短めで交渉します。","妥当な判断です。疲労は避けましょう。"], s3:["ふふ、華やかになりそうね。手配しておくわ。","わかったわ。うまくお断りしておくわね。"] },
+  c_shoot:{ sec:true, s0:["わかりました。できるだけ早く帰れるよう、お願いしてきます。","先方には、わたしからお詫びしておきます。"], s1:["前の日ですけど……よーし、パパッと終わらせてもらいます！","違約金はちょっと痛いですけど、試合が大事です！"], s2:["了解です。終わりの時刻は厳守してもらいます。","承知しました。契約書の条項も見直しておきます。"], s3:["仕方ないわね。早めに切り上げさせるわ。","それでいいと思うわ。あとの話は任せて。"] },
+  c_critic:{ sec:true, s0:["わかりました。会見場の準備をしてまいります。","それがいいと思います。結果が一番の返事ですから。"], s1:["監督、かっこいいです！","黙って勝つ、ですね！"], s2:["了解です。想定される質問をまとめておきます。","賢明です。燃料を与える必要はありません。"], s3:["いい顔をしているわ、監督。行ってらっしゃい。","ふふ、沈黙も立派な返事よ。"] },
+  c_youth:{ sec:true, s0:["きっと、いい知らせになります。手続きを進めますね。","……わかりました。丁寧にお伝えします。"], s1:["やったぁ！あの子、絶対伸びますよ！","そうですか……がっかりしないといいな。"], s2:["了解です。登録の手続きに入ります。","承知しました。いまの枠を考えれば仕方ありません。"], s3:["あのときの子ね。覚えていてくれたのね。","そう……。やさしく伝えておくわ。"] },
+  c_trip:{ sec:true, s0:["皆さん、きっと喜びます。会場を手配しますね。","お礼の手紙だけ、お送りしておきます。"], s1:["いいですね！わたしも行きます！","はい！ありがとうって伝えておきます！"], s2:["了解です。短い時間で組みます。","承知しました。礼状を出しておきます。"], s3:["素敵ね。きっと忘れられない日になるわ。","ええ、気持ちはちゃんと伝わるわ。"] },
+  c_event:{ sec:true, s0:["コーチに伝えます。まずは休ませてあげましょう。","……わかりました。様子は見ておきますね。"], s1:["みんな、ほっとしてました！","よーし、声を出していきましょう！"], s2:["了解です。負荷を落とした内容に差し替えます。","承知しました。数字は注意して見ておきます。"], s3:["そうね、休むのも仕事だもの。","もう、無理はさせすぎないでね。"] },
+  c_night:["……処分は受けます。言い訳はしません。","え、いいんですか？ ……すみません、気をつけます。"],
+  c_sorry:["ありがとうございます。もう一度、信頼を取り戻します。","……わかりました。プレーで示すしかないですね。"],
+  c_spike:["やっぱりこれです。足に吸い付く感じがします。","わかりました。早く慣れるようにします。"],
+  c_rehab:["すみません。しっかり治してきます。","……やれます。やらせてください。"],
+  c_back:["任せてください。待っていた分、走ります。","わかりました。焦らず、もう少し整えます。"],
+  c_intl:["ありがとうございます！次はこのクラブで決めます。","はい。代表は代表、ここではまた一からです。"],
+  c_coach:["ありがとうございます。代表でも、恥ずかしくないプレーをします。","……そうですか。監督の考えは、わかりました。"],
+  c_extra:["はい。……休むのも練習、ですよね。","ありがとうございます。もう少しで、何かつかめそうなんです。"],
   camp:{ sec:true, s0:["承知しました。先方にお返事しておきます。","かしこまりました。丁重にお断りしておきますね。"],
     s1:["やったぁ！先方に連絡しちゃいますね！","了解です！ちゃんと上手にお断りしておきます！"],
     s2:["了解です。日程を調整します。","承知しました。今の優先順位としては妥当です。"],
@@ -1757,19 +1783,21 @@ const secStadRx=(S,ok)=>(SEC_STAD_RX[secOf(S).id]||SEC_STAD_RX.s0)[ok?0:1];
 /** 秘書の会話のリアクション(言葉だけ) */
 function secEvRx(S,ev,i){ const L=SEC_EV_RX[secOf(S).id]||SEC_EV_RX.s0; return ((L[ev]||[])[i])||""; }
 /** 出来事のリアクション。{ who:"sec"|"pl", text } */
-function tagEvRx(S,k,i){ const X=TAG_EV_RX[k]||(/^tr/.test(k)?TAG_EV_RX.train:null); if(!X)return null;
+function tagEvRx(S,k,i){ const X=TAG_EV_RX[k]||(/^tr[A-Z]/.test(k)?TAG_EV_RX.train:null); if(!X)return null;
   if(X.sec)return { who:"sec", text:((X[secOf(S).id]||X.s0)[i])||"" };
   return { who:"pl", text:X[i]||"" }; }
+/** 払えるか(m … 負なら払う額)。足りない答えは選べない(→docs/69 A18) */
+const canPay=(S,m)=>!(m<0)||S.money+m>=0;
 /** 出来事に答える。結果の行を返す */
 function answerTagEvent(S,i){
   const ev=tagEventOf(S); if(!ev||!ev.ch[i])return [];
-  const id=S.g.tev.id, tr=S.g.tev.tr, R=ev.ch[i][1], out=[]; S.g.tev=null;
+  const id=S.g.tev.id, tr=S.g.tev.tr, R=ev.ch[i][1], out=[]; if(!canPay(S,R.money))return []; S.g.tev=null;
   if(R.train&&tr){ const ix=trainIx(tr); if(ix>=0){ S.g.evTrain=ix; S.g.opts&&evTrainOpts(S); out.push("📋 次のチーム練習に「"+tr+"」が加わる(1回だけ)"); } }
   if(R.team)addTeamTag(S,R.team,out);
   if(R.player&&id)addPlayerTag(S,id,R.player,out);
   if(R.bet&&id){ const [p,hit,miss]=R.bet, ok=mulberry32((S.seed^hashStr("teb:"+S.term+":"+S.played+":"+id))>>>0)()<p, t=ok?hit:miss;
     if(t)addPlayerTag(S,id,t,out); else out.push(nameOf(CARDS[id])+" は落ち着いたようだ"); }
-  if(R.fat&&id){ const g=S.g.pl[id]; g.fat=clamp(g.fat+R.fat,0,TUNING.grow.int.fatMax); }
+  if(R.fat&&id&&S.g.pl[id]){ const g=S.g.pl[id]; g.fat=clamp(g.fat+R.fat,0,TUNING.grow.int.fatMax); }
   // 第2弾の語彙(→docs/23 §23.12 ③): 資金・ファン・SQUAD 全員の疲労・確率でチームのタグ
   if(R.money){ S.money=Math.round((S.money+R.money)*100)/100; out.push("資金 "+(R.money>0?"+":"")+R.money+"億"); }
   if(R.fans&&S.biz){ S.biz.fans=Math.max(0,S.biz.fans+R.fans); out.push("ファン "+(R.fans>0?"+":"")+R.fans+"人"); }
@@ -1781,7 +1809,7 @@ function answerTagEvent(S,i){
   if(R.next){ const n=R.next, r=mulberry32((S.seed^hashStr("cn:"+S.term+":"+S.played+":"+n.k))>>>0);
     if(r()<n.p){ const sd=S.g.seeds||(S.g.seeds=[]); if(sd.length<TUNING.evChain.max)sd.push({ k:n.k, id, at:S.played+n.after[0]+Math.floor(r()*(n.after[1]-n.after[0]+1)) }); } }
   if(R.teamFat){ for(const x of S.sq){ const g=S.g.pl[x]; if(g)g.fat=clamp((g.fat||0)+R.teamFat,0,TUNING.grow.int.fatMax); } out.push(R.teamFat>0?"チームに疲れが残った":"チームの疲れが抜けた"); }
-  if(R.teamBet){ const [p,hit,miss]=R.teamBet, ok=mulberry32((S.seed^hashStr("ttb:"+S.term+":"+S.played))>>>0)()<p; addTeamTag(S,ok?hit:miss,out); }
+  if(R.teamBet){ const [p,hit,miss]=R.teamBet, ok=mulberry32((S.seed^hashStr("ttb:"+S.term+":"+S.played))>>>0)()<p; const w0=out.length; addTeamTag(S,ok?hit:miss,out); if(ok&&out.length===w0)out.push("チームの勢いは続いている"); }
   if(!out.length)out.push("いつもどおりに戻った");
   return out;
 }
@@ -1916,7 +1944,10 @@ function playerVoiceRoll(S){
   const G0=TUNING.grow, many=tiredStarters(S)>=V.manyTired;
   const stateK=id=>{ const g=S.g.pl[id]; return spReady(S,id)||indReady(S,id)?"ready":(g.q||g.sq)?"awake":g.mot<=1?"low":(!many&&g.fat>=G0.int.tiredSign*1.5)?"tired":(g.bench||0)>=G0.mot.benchGrace?"bench":null; };
   const st=sq.map(id=>[id,stateK(id)]).filter(x=>x[1]);
-  if(st.length&&r()<V.pState){ const [id,k]=pick(st); S.g.pvoice={ id, text:pick(VOICE[k]), kind:k }; return; }
+  // 同じ選手の同じ話は V.again 試合あける。言葉は性格の話し方で、最近出た文は避ける(→docs/69 B7)
+  const Q=S.g.pvAt||(S.g.pvAt={}), rec=S.g.pvRec||(S.g.pvRec=[]), st1=st.filter(([id,k])=>k!=="bench"||Q[id+k]==null||S.played-Q[id+k]>=V.again);
+  if(st1.length&&r()<V.pState){ const [id,k]=pick(st1), A=(VOICE_P[persOf(id)]||{})[k]||VOICE[k], F=A.filter(t=>!rec.includes(t)), t=pick(F.length?F:A);
+    Q[id+k]=S.played; rec.push(t); if(rec.length>V.recent)rec.shift(); S.g.pvoice={ id, text:t, kind:k }; return; }
   if(r()>=V.p)return;
   const near=[];
   for(const id of sq){ const g=S.g.pl[id];

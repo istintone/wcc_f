@@ -42,7 +42,7 @@ const TITLES=[
   { id:"fickle",  name:"浮気者",       grade:1, bonus:10,  need:"16人全員を先発で使い、交代を200回以上",
     ok:x=>x.used>=16&&x.subs>=200 },
   { id:"fighter", name:"闘将",         grade:1, bonus:20,  need:"勝ち越し、賞金 100億以上",
-    ok:x=>x.w>x.l&&x.money>=100 },
+    ok:x=>x.w>x.l&&x.prize>=100 },
   { id:"native",  name:"生え抜き",     grade:1, bonus:30,  need:"先発で使った選手が13人以下で、勝ち越した",
     ok:x=>x.used<=13&&x.w>x.l },
   { id:"wander",  name:"迷将",         grade:1, bonus:0,   need:"負け越した",
@@ -68,6 +68,7 @@ function termFacts(S){
     dual:pl.filter(g=>g.is>=5&&g.ss>=5&&!g.d55).length,   // 個人・特殊ともに ★5(ついてきた時点で両方 ★5 だった選手は数えない)
     gold:S.ts.gold!=null?S.ts.gold:Object.values(S.g.links).filter(l=>l.lv>=3).length,
     money:S.biz?S.biz.earn:S.money-S.money0,   // 稼いだ額(施設やスタジアムに使っても減らない)
+    prize:S.ts.prize||0,   // 獲得賞金(CLUB MISSION と同じ数。称号と師匠の「賞金」はこちら。→docs/69 A15)
     kpCh:S.ts.kpCh, subs:S.ts.subs, used:S.ts.used.length, topW:S.ts.topW, psoW:S.ts.psoW, psoL:S.ts.psoL };
 }
 /** 絆の深い選手(次の任期についてくる候補)。絆が mono 以上で、深い順に max 人 */

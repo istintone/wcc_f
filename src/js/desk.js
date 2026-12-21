@@ -170,7 +170,7 @@ function routeModalHtml(){
   }
   const t=mtActive(S); if(!t)return "";
   const Z=mtOf(S), M=MENTORS[t], x=mentorFacts(S), end=Z.step>=3;
-  const now={ fighter:Z.step===0?'いま '+x.w+'勝':'いま '+Math.round(x.money)+'億', native:'いま '+x.n+'試合・'+x.used+'人', magic:'いま '+x.kpCh+'回・'+Math.round(x.wr*100)+'%',
+  const now={ fighter:Z.step===0?'いま '+x.w+'勝':'いま '+Math.round(x.prize)+'億', native:'いま '+x.n+'試合・'+x.used+'人', magic:'いま '+x.kpCh+'回・'+Math.round(x.wr*100)+'%',
     tactician:'いま '+x.koWins+'回', factory:'いま '+x.dual+'人', master:'いま '+x.titles+'つ・'+Math.round(x.wr*100)+'%' }[t];
   return dkModal("MENTOR",'data-act="rtclose"','<section class="dk-rd"><b class="nm">'+M.name+'<small>'+TITLES.find(z=>z.id===t).name+'</small></b>'+(end?'<p>「もう教えることはない。あとは、君の手で掴め」</p>':'')+
     '<ol>'+M.ls.map((L,j)=>j>Z.step?'':'<li class="'+(j<Z.step?'on':'')+'"><b>LESSON '+(j+1)+' ・ '+L[0]+'</b>'+(j===Z.step?'<p>'+L[1]+'</p><p class="nx"><em>NEXT</em>'+L[2]+'('+now+')</p>':'')+'</li>').join("")+'</ol></section>');

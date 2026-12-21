@@ -804,7 +804,7 @@ body.th-wl #club .sqc .mtg.m0 u{color:var(--w-red)}
 /* WORLD CLASS = 銀のホログラム(虹のきらめきは残す) */
 body.th-wl .kc.r-K{background:linear-gradient(135deg,#f6f8fb 0%,#dfe4ea 30%,#f9fbfd 52%,#d3d9e1 78%,#eef1f5 100%)!important;color:var(--w-ink)}
 body.th-wl .kc.r-K::after{border:3px double var(--w-silver)!important;border-image:none!important}
-body.th-wl .kc.r-K .k-rar,body.th-wl .pk-msg .rar.r-K{color:#5b6573!important}
+body.th-wl .kc.r-K .k-rar{color:#5b6573!important}
 body.th-wl .kc.r-K .k-name{background:linear-gradient(90deg,color-mix(in srgb,var(--tc,#c8102e) 72%,#000) 55%,#7d8794)!important}
 body.th-wl :is(#club,#scene) .kb.r-K::after{border:3px double var(--w-silver)}
 body.th-wl :is(#club,#scene) .kb-txt .rkp b,body.th-wl #club .srep.pr .pr-key li i.rk2{color:#5b6573}
@@ -2740,3 +2740,9 @@ body.th-wl #club .chd.tight .num b{font-size:16px} body.th-wl #club .chd.tight .
 }
 /* 戦略方針の札: 中の行を板の斜めの線に沿わせる(下の行ほど左から) */
 #club .cabm .m-tc .tcs>.tcp:nth-last-child(2){margin-left:3.6px} #club .cabm .m-tc .tcs>.tcp:nth-last-child(3){margin-left:7.2px} #club .cabm .m-tc .tcs>.tcp:only-child{margin-left:3.6px}
+/* 引いたカードのレア度: 暗い場面なので明るく、見出しと同じ書体で大きく(→docs/69 B2) */
+body.th-wl #scene .pk-msg .rar{margin-bottom:16px;font:italic 800 34px/1.1 var(--f-num);letter-spacing:.03em;text-shadow:2px 2px 0 rgba(0,0,0,.6)}
+body.th-wl #scene .pk-msg .rar.r-K{color:#e9eef6;text-shadow:2px 2px 0 #56617a} body.th-wl #scene .pk-msg .rar.r-L{color:#ffe28a;text-shadow:2px 2px 0 #7a5a10}
+/* 選べない答え(資金が足りない)・空き枠の返事だけの欄(→docs/69 A18・B6) */
+#club .sec .sec-ch .btn.ch:disabled{opacity:.42;pointer-events:none}
+#club .sec.tk-rs{padding-top:0}

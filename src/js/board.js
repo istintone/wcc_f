@@ -49,6 +49,7 @@ function fitBoard(){
   P(deck,{ "padding-top":B.y+"px", "justify-content":"flex-start", "align-items":"flex-start" });
   P(BD.board,{ flex:"0 0 "+B.w+"px", width:B.w+"px", height:B.h+"px", "margin-left":B.x+"px" });
   P(BD.bench,{ flex:"0 0 "+B.bw+"px", width:B.bw+"px", height:B.h+"px" });
+  benchFit(BD.bench,".cd",document.querySelector("#pad .act"),true);
 }
 /** 盤面に残す印(→docs/63 C2)。得点は見せ終わったぶんだけ数える(試合の計算は先に進んでいるため) */
 function goalMark(id){ BD.goals.set(id,(BD.goals.get(id)||0)+1); }
@@ -206,7 +207,8 @@ function bindBenchDrag(el,id){
       d.moved=true; clearTimeout(d.timer); hideInfo();
       if(!d.can){ say(G.M.home.subs+BD.pendingIn.size>=TUNING.squad.subMax?"交代はもう使い切った":"この選手は交代できない"); return; }
       // 盤面の上を自由に動けるよう、控えの列の外(画面の一番上)に浮かせる
-      d.ghost=el.cloneNode(true); d.ghost.className=el.className+" ghost"; document.body.appendChild(d.ghost); bdAptOn(id);
+      d.ghost=el.cloneNode(true); d.ghost.className=el.className+" ghost"; d.ghost.removeAttribute("style");   // 縮めた札も、持ち上げたらふつうの大きさ
+      document.body.appendChild(d.ghost); bdAptOn(id);
       el.classList.add("lifted");
       document.getElementById("board").classList.add("subbing");
     }

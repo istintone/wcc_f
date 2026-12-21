@@ -537,7 +537,8 @@ function applyResult(S,W,fx,res){
     const n=out.filter(x=>/^🏆 /.test(x)).length, up=secGain(S,TUNING.sec.match+n*TUNING.sec.title);
     if(up)out.push(up);
     if(S.sec.ev==null&&mulberry32((S.seed^hashStr("sev:"+S.term+":"+S.played))>>>0)()<TUNING.sec.eventP)
-      S.sec.ev=hashStr("sevk:"+S.term+":"+S.played)%SEC_EVENTS.length;
+{ const L=SEC_EVENTS.map((e,i)=>i).filter(i=>(!SEC_EVENTS[i].win||win)&&i!==S.sec.evLast);   // 前と同じ問い・負けたあとの「すごい歓声」は出さない(→docs/69 A10)
+      S.sec.ev=S.sec.evLast=L[hashStr("sevk:"+S.term+":"+S.played)%L.length]; }
   }
   // 監督能力の熟練度: セットして試合をした能力に +1(ランクが上がったら知らせる)
   if(S.mab)for(const k of S.mab.set){ const r0=mabRank(S,k); S.mab.xp[k]=(S.mab.xp[k]||0)+1; const r1=mabRank(S,k);
@@ -570,6 +571,7 @@ function applyResult(S,W,fx,res){
   S.played++; S.slot++;
   if(S.slot>=SCHED.length)endCycle(S,W,out);
   if(S.played>=C.termLen&&!S.termOver){ S.termOver=true; endTerm(S); }
+  if(typeof scoopDirect==="function")scoopDirect(S);   // 極秘の情報。次の相手が決まってから(→docs/38 §38.7)
   return out;
 }
 /**
@@ -617,6 +619,7 @@ function newTerm(S,W){
   // 残るのは監督の情報(称号・年俸・監督ランク・歴代)・ついてくる選手・カード・秘書との親密度
   S.money=0; S.ts=newTermStats(); S.money0=0;
   S.league=newLeague(S,W); S.cups=newCups();
+  if(S.scoop)Object.assign(S.scoop,{ inv:null, rep:null, weak:null, plan:null, rot:null, invest:null });   // 前のクラブの調べもの・約束は持ち越さない(→docs/69 A13)
   if(S.sec){ S.sec.chosen=false; S.sec.ev=null; }   // 任期の始めに秘書を選び直す(親密度は残る)
   if(S.biz){ S.biz=newBiz(); spRenew(S); }      // クラブの持ち物は元に戻す。スポンサーは選び直す
   S.tsetChosen=false;                           // 任期の始めに称号をセットし直す(→docs/10 §10.2 B)
@@ -719,6 +722,7 @@ function migrate(S){
   if(S.mrep)S.mrep={ label:"", pso:null, poss:50, sh:[0,0], on:[0,0], pass:[0,0], shots:[], sk:[], best:[], low:null, kpCh:0, ...S.mrep };
   if(!S.biz.boostRank||(S.biz.sp&&!S.biz.sp.ind)){ S.biz.boost={}; S.biz.boostRank={}; S.biz.sp=null; S.biz.offers=null; }   // 前の形のスポンサーは選び直す
   if(!S.biz.sp&&!S.biz.offers&&!S.termOver)spRenew(S);
+  if(typeof scoopMigrate==="function")scoopMigrate(S);   // 終わった相手の情報を片づける(→docs/38 §38.7)
   return S;
 }
 function clearCareer(store){ try{ store.removeItem(SAVE_KEY); }catch(e){} }
@@ -1089,6 +1093,7 @@ function pickOffer(S,W,i){
   S.grade=o.grade; S.league=newLeague(S,W); S.cups=newCups();
   S.money=o.money; S.money0=o.money;
   if(S.biz){ S.biz.fans=o.fans; S.biz.stad=o.stad; S.biz.fac=Object.assign({},o.fac); S.biz.sp=null; spRenew(S); }
+  if(S.awBonus){ S.money=Math.round((S.money+S.awBonus.money)*100)/100; if(S.biz)S.biz.fans+=S.awBonus.fans; S.awBonus=null; }   // 前の任期の賞の賞金とファン(→docs/69 A12)
   for(const a in o.graph)S.g.graph[a]=o.graph[a];
   return true;
 }
@@ -1114,6 +1119,7 @@ function misAfterMatch(S,fx,out){
   if(S.mis||!S.cprof||S.cprof.legacy||S.played+1>=TUNING.club.termLen)return;
   if(fx.kind!=="league"&&fx.kind!=="cup")return;
   if(SCHED[fx.slot][1]!==0)return;
+  { let e=fx.slot; SCHED.forEach((x,i)=>{ if(x[0]===fx.comp)e=i; }); if(S.played+1+e-fx.slot>TUNING.club.termLen)return; }   // 任期のうちに決着しない大会では出さない(→docs/69 A11)
   if(fx.kind==="cup"&&S.cups[fx.comp].st!=="in")return;
   if(mulberry32((S.seed^hashStr("mis:"+S.term+":"+S.played))>>>0)()>=S.cprof.misP)return;
   const lv=S.cprof.expLv, n=lv>=6?1:lv>=4?2:4;

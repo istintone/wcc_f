@@ -196,7 +196,9 @@ function playOne(S,W,decline,opt){
   const earned=S.career.map(c=>c.money||0);
   check("タイトルが積み上がり、稼いだ資金は任期ごとに歴代へ残る",S.titles.length>0&&earned.length>0&&earned.every(v=>v>0),S.titles.length+"個 / 任期ごと "+earned.join("・")+"億");
   const wr=tot.w/(tot.w+tot.d+tot.l);
-  check("監督まかせの勝率が 35〜75%(簡単すぎず、勝てなさすぎない)",wr>=0.35&&wr<=0.75,pc(wr));
+  // 1任期(100試合)だけだと、たねによって 33〜53% に散る(平均44%)。少ない任期では下の端を広げる
+  const wrLo=TERMS<3?0.28:0.35;
+  check("監督まかせの勝率が "+Math.round(wrLo*100)+"〜75%(簡単すぎず、勝てなさすぎない)",wr>=wrLo&&wr<=0.75,pc(wr));
 }
 
 { // クラブオファー(→docs/16): 3つ・地域は重ならない・格は監督の格に見合う・選ぶとクラブの状態が決まる・期待と指令が年俸に効く
@@ -1109,7 +1111,7 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   const m=xi[8]; E.addPlayerTag(P,m,"mood",o2); P.g.tags=[{ id:"momentum", n:5 }]; E.comboTagCheck(P,o2);
   check("ムードメーカー + 勢い → チームに「一体感」",P.g.tags.some(t=>t.id==="unity"));
   // 出来事の第2弾: 資金・ファン・SQUAD 全員の疲労
-  P.g.tev={ k:"trip", id:null }; const m0=P.money; E.answerTagEvent(P,0);
+  P.money=5; P.g.tev={ k:"trip", id:null }; const m0=P.money; E.answerTagEvent(P,0);
   check("出来事「長距離遠征」で前の日に入ると資金 −0.5億・疲れが抜ける",Math.abs(P.money-(m0-0.5))<1e-9);
   P.g.tev={ k:"kids", id:null }; const f0=P.biz.fans; E.answerTagEvent(P,0);
   check("出来事「地元の子どもたち」でファンが増え、チームに「地域の誇り」",P.biz.fans>f0&&P.g.tags.some(t=>t.id==="pride"));
@@ -1126,12 +1128,35 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("リーグの1周の終わり: 得点王は自分の選手。ごほうびはスター選手",(S.g.pl[id].tags||[]).some(t=>t.id==="star")&&S.awards.some(a=>a.key==="scorer"&&a.id===id),out.filter(x=>/🏅/.test(x)).join(" / "));
   check("受賞歴はカードに残る",E.awHonorTxt(S,id).length>0,E.awHonorTxt(S,id).join(","));
   check("周が終わるとリーグの成績は空に",Object.keys(S.lstat).length===0);
-  const T=S.tstat; T[id]={ ap:60, gl:80, as:20, mvp:15, rs:60*7.6, rn:60 }; S.titles=["PRE","LG","KINGS"]; S.rec={ w:70, d:20, l:10, gf:200, ga:60 };
-  const m0=S.money; E.awTermEnd(S);
+  const T=S.tstat; T[id]={ ap:60, gl:80, as:20, mvp:15, rs:60*7.6, rn:60 }; S.titles=["PRE","LG","KINGS"].map(comp=>({ comp, term:S.term, at:1 })); S.rec={ w:70, d:20, l:10, gf:200, ga:60 };
+  E.awTermEnd(S);
   check("任期の終わり: 5つの賞の授賞(候補3人まで)",S.tAwards.length===5&&S.tAwards.every(a=>a.cand.length>=1&&a.cand.length<=3),S.tAwards.map(a=>a.key+":"+a.win.id).join(" "));
-  check("年間最優秀選手を取ると賞金が入り、次の任期に受賞者のタグが付く予定",S.tAwards.find(a=>a.key==="poy").win.id===id&&S.money>m0&&S.awNext.some(a=>a.id===id),S.money-m0+"億");
+  check("年間最優秀選手を取ると賞金が入り、次の任期に受賞者のタグが付く予定",S.tAwards.find(a=>a.key==="poy").win.id===id&&S.awBonus&&S.awBonus.money>0&&S.awNext.some(a=>a.id===id),S.awBonus&&S.awBonus.money+"億(次のクラブで付く)");
   E.awNextTerm(S);
   check("次の任期の初めに「受賞者」と(年間最優秀は)スター選手",(S.g.pl[id].tags||[]).some(t=>t.id==="laureate"));
+}
+// 見直し2周目の不具合(→docs/69 A)
+{
+  console.log("\n■ 見直し2周目(docs/69)");
+  const S=E.newCareer(61), W=E.worldOf(S), on=S.sq.slice(0,11), out=[];
+  // A4 連勝で段が下がらない・負けたら1段戻る
+  S.g.tags=[{ id:"rush", n:null }]; E.addTeamTag(S,"momentum",out); check("上の段が付いている間は、下の段で上書きしない",S.g.tags.length===1&&S.g.tags[0].id==="rush");
+  S.g.tags=[{ id:"march", n:null }]; E.applyResult(S,W,E.nextFixture(S,W),{ hg:0, ag:1, played:on, onPitch:on, starters:on });
+  check("負けたら1段だけ戻る",S.g.tags.some(t=>t.id==="rush")&&!S.g.tags.some(t=>t.id==="march"));
+  // A5 賞の点数は、その任期のタイトルだけ
+  const T=E.newCareer(62); T.titles=[...Array(20)].map((_,i)=>({ comp:"KINGS", term:0, at:i })); T.rec={ w:20, d:20, l:60, gf:0, ga:0 };
+  E.awTermEnd(T); const m=T.tAwards.find(a=>a.key==="mgr").cand.find(x=>x.id==="mgr"); check("最優秀監督の点数に、前の任期のタイトルは入らない",!m||m.v<=20,m?m.v+"":"候補外");
+  // A3 外した選手あての出来事は片づく / A18 資金が足りない答えは選べない
+  const U=E.newCareer(63), id=U.sq[3], inn=Object.keys(E.CARDS).find(k=>!U.sq.includes(k)&&E.CARDS[k].pos===E.CARDS[id].pos);
+  U.coll[inn]=1; U.g.tev={ k:"extra", id }; U.g.prop={ id, opts:[], src:"rate" }; E.swapSquad(U,id,inn);
+  check("外した選手あての出来事と提案は片づく",!U.g.tev&&!U.g.prop);
+  U.money=0; U.g.tev={ k:"trainee", id:null }; const r0=E.answerTagEvent(U,0); check("資金が足りない答えは選べない",r0.length===0&&!!U.g.tev&&U.money===0);
+  E.answerTagEvent(U,1); check("払わない答えは選べる",!U.g.tev);
+  const Z=E.scoopOf(U); Z.rep={ k:"youth", ok:true, at:0 }; E.scoopAnswer(U,0); check("スクープも、足りなければ払えない",!!Z.rep&&U.money===0);
+  // A12・A13 次の任期
+  Z.invest={ at:95, w0:0 }; U.awBonus={ money:2.5, fans:3000 }; U.played=100; U.termOver=true; E.newTerm(U,W);
+  check("前のクラブの調べもの・約束は持ち越さない",!Z.rep&&!Z.invest);
+  const of=E.offersOf(U)[0], m0=of.money, f0=of.fans; E.pickOffer(U,W,0); check("賞の賞金とファンは次のクラブで付く",U.money===m0+2.5&&U.biz.fans===f0+3000&&!U.awBonus);
 }
 // ゴシップの秘密の情報(→docs/38)
 {
@@ -1139,11 +1164,17 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   const S=E.newCareer(41), W=E.worldOf(S), K=E.TUNING.scoop; K.p=1;
   const sc0=E.scoopLead(S,E.mulberry32(7));
   check("新聞の号に手がかり(うわさ)ができる",!!sc0&&/【うわさ】/.test(sc0.txt),sc0&&sc0.txt);
-  const opp=Object.keys(E.TEAMS).find(k=>k!=="azr"&&E.TEAMS[k].kp&&E.TEAMS[k].xi), sc={ k:"ace", opp, ace:E.TEAMS[opp].kp, at:S.played, txt:"【うわさ】" };
-  check("判子を押すと秘書が調べ始める(同時に1つ)",E.scoopAsk(S,sc)&&!E.scoopAsk(S,Object.assign({},sc,{ asked:false })));
-  K.truth=[1,1,1,1]; E.scoopAfterMatch(S,{ opp:"x" });
-  const Z=E.scoopOf(S);
-  check("次の試合のあとに報告が来る(本当の秘密)",!!Z.rep&&Z.rep.ok&&!Z.inv);
+  while(!E.TEAMS[E.upcoming(S,1)[0].opp])S.slot++;   // 相手の決まっている試合まで進める
+  const opp=E.upcoming(S,1)[0].opp, sc={ k:"ace", opp, ace:E.TEAMS[opp].kp, at:S.played, txt:"【うわさ】" };
+  K.truth=[1,1,1,1,1,1]; const Z=E.scoopOf(S), nt={ k:"night", id:S.sq[3], at:S.played, txt:"" };
+  check("判子を押すと秘書が調べ始める(同時に1つ)",E.scoopAsk(S,nt)&&!!Z.inv&&!Z.rep&&!E.scoopAsk(S,Object.assign({},nt,{ asked:false })));
+  E.scoopAfterMatch(S,{ opp:"x" }); check("次の試合のあとに報告が来る(本当の秘密)",!!Z.rep&&Z.rep.ok&&!Z.inv); Z.rep=null;
+  // 次の相手の情報は、試合の前に報告する(→docs/38 §38.7)
+  S.played++; check("その試合が終わった相手の情報は調べられない",!E.scoopAsk(S,sc)); S.played--;
+  check("相手の情報は、その場で報告が来る",E.scoopAsk(S,sc)&&!!Z.rep&&Z.rep.ok&&!Z.inv);
+  { const r=Z.rep; E.scoopAfterMatch(S,{ opp }); check("答えないまま試合が終われば、相手の報告は消える",!Z.rep);
+    Z.inv=r; E.scoopMigrate(S); check("前のセーブの調査中(これからの相手)は、その場で報告になる",!!Z.rep&&!Z.inv);
+    Z.rep=Object.assign({},r,{ at:S.played-1 }); E.scoopMigrate(S); check("前のセーブの終わった相手の報告は片づける",!Z.rep); Z.rep=r; }
   K.cheatP=0; E.scoopAnswer(S,0);
   const fx={ opp:sc.opp, kind:"cup" }, d=E.oppDefOf(S,fx), ace=d.xi.find(x=>x.card.id===sc.ace);
   Z.weak=null; const d0=E.oppDefOf(S,fx), ace0=d0.xi.find(x=>x.card.id===sc.ace);
@@ -1153,6 +1184,12 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("見つけた秘密は手帳に(スクープ)",!!(S.note&&S.note["sc:ace"])&&E.noteCat("sc:ace")==="scoop"&&E.noteHow("sc:ace").length>0);
   Z.rep={ k:"ob", ok:true, at:S.played }; E.scoopAnswer(S,0);
   check("伝説の OB に会うと隠しイベントの種(S.obSeed)",S.obSeed===true);
+  // 極秘の情報(段4)は、終わった相手ではなく次の相手を指す(→docs/38 §38.7)
+  { const T=E.newCareer(44), TW=E.worldOf(T), Y=E.scoopOf(T), on=T.sq.slice(0,11), dp=K.directP, w0=K.w; K.directP=1; K.w={ ace:1e9, plan:1e9, rest:1e9 };
+    T.sec=E.newSec?E.newSec():T.sec; T.sec.bond={ s0:9999 }; T.sec.id="s0"; let n=0, bad=0;
+    for(let i=0;i<30;i++){ Y.tk={ term:T.term, ks:[] }; const fx=E.nextFixture(T,TW); E.applyResult(T,TW,fx,{ hg:1, ag:0, played:on, onPitch:on, starters:on });
+      if(Y.rep&&Y.rep.opp&&["ace","plan","rest"].includes(Y.rep.k)){ n++; const nf=E.nextFixture(T,TW); if(nf.opp!==Y.rep.opp)bad++; } Y.rep=null; }
+    check("極秘の情報は次の相手のもの",n>5&&!bad,n+"件 / 外れ "+bad); K.directP=dp; K.w=w0; }
   // 後半のスクープ(→docs/53 §53.2)
   { const T=E.newCareer(43), Y=E.scoopOf(T), id=T.sq[3], m0=T.money;
     Y.rep={ k:"invest", ok:true, at:T.played }; E.scoopAnswer(T,0);

@@ -74,10 +74,12 @@ function awCycleEnd(S,out){
   for(const r of awRivalLeague(S)){ const a=S.awAcc[r.id]||(S.awAcc[r.id]={ club:r.club, gl:0, as:0, p:0, w:0, ga:0, gk:r.gk, young:r.young }); a.gl+=r.gl; a.as+=r.as; a.p+=r.p; a.w+=r.w; a.ga+=r.ga; }
   S.lstat={};
 }
+/** この任期に獲ったタイトルの数(S.titles は通算なので絞る。→docs/69 A5) */
+const awTitles=S=>(S.titles||[]).filter(t=>t.term===S.term).length;
 /** 年間最優秀選手の点数(自分の選手) */
 function awPoyMine(S,id){
   const W=TUNING.award.poyW, t=(S.tstat||{})[id]; if(!t||t.ap<TUNING.award.minAp*2)return 0;
-  return t.gl*W.gl+t.as*W.as+t.mvp*W.mvp+(t.rn?t.rs/t.rn:0)*W.rate+(S.titles||[]).length*W.title;
+  return t.gl*W.gl+t.as*W.as+t.mvp*W.mvp+(t.rn?t.rs/t.rn:0)*W.rate+awTitles(S)*W.title;
 }
 /** ライバルの任期の成績: 周ごとの積み上げに、この周の途中の記録を足し、任期の試合数に引き伸ばす */
 function awRivalTerm(S){
@@ -105,12 +107,13 @@ function awTermEnd(S){
     .concat(R.filter(r=>r.young===r.id).map(r=>({ id:r.id, club:r.club, v:Math.round(r.poy) })));
   list.push({ key:"young", cand:rk(yMine.concat(yRiv)) });
   // 最優秀監督: 任期の勝率とタイトル。ライバルの監督は、勝ち越したクラブの監督の点数で比べる
-  const rec=S.rec, n=rec.w+rec.d+rec.l, wr=n?rec.w/n:0, me={ id:"mgr", club:"me", me:true, v:Math.round(wr*100+(S.titles||[]).length*A.mgrTitle) };
+  const rec=S.rec, n=rec.w+rec.d+rec.l, wr=n?rec.w/n:0, me={ id:"mgr", club:"me", me:true, v:Math.round(wr*100+awTitles(S)*A.mgrTitle) };
   const rm=R.map(r=>({ id:"mgr:"+r.club, club:r.club, v:Math.round((r.p?r.w/r.p:0)*100+(r.p&&r.w/r.p>0.6?2:0)*A.mgrTitle) }));
   list.push({ key:"mgr", cand:rk([me].concat(rm)) });
   for(const a of list){ const w=a.cand[0]; if(!w)continue; a.win=w; awRecord(S,a.key,w.id,w.v,w.club);
     if(w.club!=="me")continue;
-    S.money+=(A.prize[a.key]||0)*TUNING.biz.incomeK; if(S.biz)S.biz.fans+=A.fans[a.key]||0;
+    // 賞金とファンは、次のクラブに就任したときに付ける(任期の切り替えで資金もファンも初めに戻るため。→docs/69 A12)
+    const B=S.awBonus||(S.awBonus={ money:0, fans:0 }); B.money+=(A.prize[a.key]||0)*TUNING.biz.incomeK; B.fans+=A.fans[a.key]||0;
     if(a.key!=="mgr")(S.awNext||(S.awNext=[])).push({ id:w.id, key:a.key }); else S.mgrAwards=(S.mgrAwards||0)+1; }
   S.tAwards=list.filter(a=>a.win); S.tAwShown=false;
   S.awAcc={}; S.lstat={};
@@ -127,5 +130,14 @@ function awNextTerm(S){
 }
 /** 選手の受賞歴の文(カードの裏・調書) */
 const awHonorTxt=(S,id)=>((S&&S.honors&&S.honors[id])||[]).map(h=>"第"+h[0]+"任期 "+AWARDS[h[1]].name);
-/** ライバルの名前(監督の賞は「◯◯ の監督」) */
-const awWho=x=>x.id==="mgr"?"監督(あなた)":/^mgr:/.test(x.id)?teamNameOf(TEAMS[x.club])+" の監督":nameOf(CARDS[x.id]);
+/** 相手クラブの監督の名前(架空。クラブごとに決まっていて、任期が変わっても同じ人) */
+const AW_COACH=["ヴァレンティ","リンドホルム","コルシーニ","ブラックウッド","エスカランテ","ケルナー","ラヴォワ","モンタルド","ウェルズリー","ビジャルバ","ホルツマン","ノルドストレム","ガスペロ","カーライル","モンテイロ","ドラガノフ","サンテリ","ハーグリー","ブランデル","デュメリ","ストランド","ヴェルナッツ","オルドネス","ファン・ヘルデン"];
+const awCoachIx=club=>{ const i=Object.keys(TEAMS).indexOf(club); return i<0?hashStr(club):i; };
+/** 賞の候補の名前。自分は監督の名前 */
+const awWho=x=>x.id==="mgr"?(CL.S&&CL.S.mgr?CL.S.mgr.name:"監督"):/^mgr:/.test(x.id)?AW_COACH[awCoachIx(x.club)%AW_COACH.length]:nameOf(CARDS[x.id]);
+/** 相手クラブの監督の絵の番号。師匠の顔・自分の顔・同じ賞のほかの候補とは別にする */
+function awCoachFace(x,cand){
+  const own=CL.S&&CL.S.mgr?CL.S.mgr.av|0:-1, free=MGR_ART.map((_,i)=>i).filter(i=>i!==own&&!Object.values(MENTORS).some(m=>m.face===i)), used=[];
+  for(const c of cand){ if(!/^mgr:/.test(c.id))continue; let k=awCoachIx(c.club)%free.length; while(used.includes(k)&&used.length<free.length)k=(k+1)%free.length; used.push(k); if(c===x)return free[k]; }
+  return free[0];
+}

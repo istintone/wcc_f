@@ -1,10 +1,11 @@
 /**
  * ゴシップの秘密の情報(スクープ。→docs/38)。DOM に触らない。
  * 新聞の号のゴシップの1つが手がかり(art.scoop)になる → 判子を押すと秘書が調べる(S.scoop.inv)→ 次の試合のあとに報告(S.scoop.rep)→ 2択
+ * 次の相手の情報(pre)だけは、試合の前にその場で報告する(→docs/38 §38.7)
  */
-/** 秘密の種類。rumor … ゴシップの文 / truth … 本当だったときの秘書の報告 / ch … [答え, 結果] / need … 作れる条件 */
+/** 秘密の種類。pre … 次の相手の情報(その試合の前に報告し、試合が終われば消える) / rumor … ゴシップの文 / truth … 本当だったときの秘書の報告 / ch … [答え, 結果] / need … 作れる条件 */
 const SCOOPS={
-  ace:{ name:"エースの負傷", rumor:"{opp}のエース {a}、練習を途中で切り上げる姿が目撃される", truth:"{opp}の {a}、やはり足を痛めているようです。次の試合、そこを突きますか？",
+  ace:{ name:"エースの負傷", pre:true, rumor:"{opp}のエース {a}、練習を途中で切り上げる姿が目撃される", truth:"{opp}の {a}、やはり足を痛めているようです。次の試合、そこを突きますか？",
     ch:[["そこを突く",{ weak:true }],["見なかったことにする",{ fans:"fair" }]] },
   transfer:{ name:"移籍の迷い", rumor:"{p}に国外のビッグクラブが関心か? 関係者は「ノーコメント」", truth:"{p}さん、本当に移籍の話で迷っているようです。",
     ch:[["話を聞く",{ bet:[0.6,"growth","rebel"] }],["放っておく",{ player:"doubt" }]] },
@@ -14,7 +15,7 @@ const SCOOPS={
     ch:[["同じ組で練習させる",{ link:true }],["普段どおり",{}]] },
   sponsor:{ name:"社長の思惑", rumor:"{sp}の社長、お忍びでスタジアムに? VIP席に見慣れない姿", truth:"{sp}の社長、協賛を増やすか考えているそうです。おもてなし、しますか？",
     ch:[["もてなす(0.3億)",{ spX2:true }],["普段どおり",{}]] },
-  plan:{ name:"新しい布陣", rumor:"{opp}の監督、非公開練習で新しい布陣を試しているらしい", truth:"{opp}、次の試合で布陣を変えてくるようです。",
+  plan:{ name:"新しい布陣", pre:true, rumor:"{opp}の監督、非公開練習で新しい布陣を試しているらしい", truth:"{opp}、次の試合で布陣を変えてくるようです。",
     ch:[["対策を練る",{ plan:true }],["気にしない",{}]] },
   ob:{ name:"伝説の OB", rumor:"{town}の街で、伝説のOBらしき人物を見かけたとの声", truth:"街で見かけたのは、本当にクラブの伝説の OB でした。クラブのことを気にかけているそうです。",
     ch:[["会いに行く",{ ob:true }],["そっとしておく",{}]] },
@@ -27,7 +28,7 @@ const SCOOPS={
     ch:[["休ませる",{ painRest:true }],["様子を見る",{ painBet:true }]] },
   poach:{ name:"引き抜き", lv:3, rumor:"ライバルクラブが{p}に接触か? 代理人の姿も", truth:"{p}さんに、ライバルクラブから引き抜きの話が来ています。",
     ch:[["引き止める(−{kp}億)",{ keep:true }],["本人に任せる",{ player:"doubt" }]] },
-  rest:{ name:"主力の温存", lv:3, rumor:"{opp}、過密日程に悲鳴 ― 主力の疲れが限界か", truth:"{opp}、次の試合で主力を休ませるつもりのようです。",
+  rest:{ name:"主力の温存", lv:3, pre:true, rumor:"{opp}、過密日程に悲鳴 ― 主力の疲れが限界か", truth:"{opp}、次の試合で主力を休ませるつもりのようです。",
     ch:[["全力で叩く",{ rot:true }],["普段どおり",{}]] },
   youth:{ name:"下部組織の逸材", lv:3, rumor:"下部組織のコーチが興奮気味 ―「とんでもないのがいる」", truth:"下部組織に、とんでもない逸材がいるそうです。見に行きますか？",
     ch:[["見に行く(−{yc}億)",{ youth:true }],["今はいい",{}]] },
@@ -54,7 +55,7 @@ function scoopMake(S,rng){
   const sq=(S.sq||[]).filter(id=>CARDS[id]&&S.g&&S.g.pl[id]), nx=typeof upcoming==="function"?(upcoming(S,1)||[])[0]:null, opp=nx&&nx.opp&&TEAMS[nx.opp]?nx.opp:null;
   const ace=opp?(TEAMS[opp].kp||(TEAMS[opp].xi||[])[9]):null;
   const ok={ ace:!!(opp&&ace&&CARDS[ace]), transfer:sq.length>0, night:sq.length>0, pair:sq.length>1, sponsor:!!(S.biz&&S.biz.sp), plan:!!opp, ob:!S.obSeed,
-    invest:!!S.biz, ledger:!!S.biz, pain:sq.length>0, poach:sq.length>0, rest:!!opp, youth:!!S.biz, bigsp:!!S.biz };
+    invest:!!S.biz&&TUNING.club.termLen-S.played>=K.investN+2, ledger:!!S.biz, pain:sq.length>0, poach:sq.length>0, rest:!!opp, youth:!!S.biz, bigsp:!!S.biz&&TUNING.club.termLen-S.played>SCHED.length-S.slot+1 };   // 約束の判定・次のスポンサー選びが任期の中に来るときだけ(→docs/69 A13)
   const w=Object.keys(SCOOPS).filter(k=>ok[k]&&(SCOOPS[k].lv||0)<=lv&&!Z.tk.ks.includes(k)).map(k=>[k,K.w[k]||1]); if(!w.length)return null;
   let r=rng()*w.reduce((a,x)=>a+x[1],0), k=w[w.length-1][0]; for(const [kk,v] of w){ if(r<v){ k=kk; break; } r-=v; }
   const a=sq[Math.floor(rng()*sq.length)], b=sq.filter(x=>x!==a)[Math.floor(rng()*Math.max(1,sq.length-1))];
@@ -63,17 +64,42 @@ function scoopMake(S,rng){
   Z.tk.ks.push(k);
   return x;
 }
-/** その手がかりを今調べられるか(古くない・ほかを調べていない・報告を待っていない) */
-const scoopCanAsk=(S,sc)=>!!sc&&!sc.asked&&S.played-sc.at<=TUNING.scoop.life&&!scoopOf(S).inv&&!scoopOf(S).rep&&!S.termOver;
-/** 秘書に調べてもらう */
-function scoopAsk(S,sc){ if(!scoopCanAsk(S,sc))return false; sc.asked=true; scoopOf(S).inv=Object.assign({},sc,{ askAt:S.played }); return true; }
+const scoopPre=x=>!!x&&!!SCOOPS[x.k]&&!!SCOOPS[x.k].pre;
+/** 相手の情報が、まだこれからの試合のものか */
+const scoopFresh=(S,x)=>!S.termOver&&x.at===S.played&&((upcoming(S,1)||[])[0]||{}).opp===x.opp;
+/** その手がかりを今調べられるか(古くない・ほかを調べていない・報告を待っていない)。相手の情報は、その試合の前だけ。ほかを調査中でもよい */
+const scoopCanAsk=(S,sc)=>!!sc&&!sc.asked&&!scoopOf(S).rep&&!S.termOver&&(scoopPre(sc)?scoopFresh(S,sc):S.played-sc.at<=TUNING.scoop.life&&!scoopOf(S).inv);
+/** 調べた結果(本当か・ただの噂か)。率は秘書の段で決まる */
+function scoopReport(S,x){
+  const lv=typeof secLv==="function"?secLv(S):0, ok=mulberry32((S.seed^hashStr("scp:"+S.term+":"+S.played))>>>0)()<TUNING.scoop.truth[lv];
+  return Object.assign({},x,{ ok });
+}
+/** 秘書に調べてもらう。相手の情報はその場で報告になる */
+function scoopAsk(S,sc){
+  if(!scoopCanAsk(S,sc))return false;
+  const Z=scoopOf(S), x=Object.assign({},sc,{ askAt:S.played }); sc.asked=true;
+  if(scoopPre(sc))Z.rep=scoopReport(S,x); else Z.inv=x;
+  return true;
+}
+/** 前の作りのセーブ: 試合の終わった相手の情報を片づける。まだこれからなら、その場で報告にする(→docs/38 §38.7) */
+function scoopMigrate(S){
+  const Z=S.scoop; if(!Z)return;
+  if(scoopPre(Z.rep)&&!scoopFresh(S,Z.rep))Z.rep=null;
+  if(scoopPre(Z.inv)){ if(!Z.rep&&scoopFresh(S,Z.inv))Z.rep=scoopReport(S,Z.inv); Z.inv=null; }
+}
+/** 相棒(段4)以上: 新聞を読まなくても、秘書が極秘の情報を直接持ってくる。日程を次へ進めたあとに呼ぶ(相手の情報が次の試合を指すように) */
+function scoopDirect(S){
+  const Z=scoopOf(S), K=TUNING.scoop, lv=typeof secLv==="function"?secLv(S):0;
+  if(lv<4||Z.inv||Z.rep||S.termOver)return;
+  const rng=mulberry32((S.seed^hashStr("scx:"+S.term+":"+S.played))>>>0);
+  if(rng()<K.directP){ const x=scoopMake(S,rng); if(x){ x.asked=true; Z.rep=Object.assign(x,{ ok:rng()<K.truth[lv], direct:true }); } }
+}
 /** 試合のあと(applyResult から): 調べた結果の報告を作る・相手の弱みと采配の対策を使い終える */
 function scoopAfterMatch(S,fx,out){
-  const Z=scoopOf(S), K=TUNING.scoop, lv=typeof secLv==="function"?secLv(S):0;
+  const Z=scoopOf(S), K=TUNING.scoop;
   out=out||[];
-  if(Z.weak&&fx&&fx.opp===Z.weak.opp)Z.weak=null;
-  if(Z.plan&&fx&&fx.opp===Z.plan.opp)Z.plan=null;
-  if(Z.rot&&fx&&fx.opp===Z.rot.opp)Z.rot=null;
+  Z.weak=Z.plan=Z.rot=null;               // 相手の情報は次の1試合だけ
+  if(scoopPre(Z.rep))Z.rep=null;           // 答えないまま試合が終わった相手の情報は消える
   // 出資の約束: 期限までに勝てなければ、ファンが離れる(→docs/53 §53.2)
   if(Z.invest&&S.played-Z.invest.at>=K.investN){ const w=(S.rec?S.rec.w:0)-Z.invest.w0;
     if(w<K.investW&&S.biz){ const d=Math.round(S.biz.fans*K.investFail); S.biz.fans-=d; out.push("📰 出資者が「期待外れ」と語った(ファン −"+d+"人)"); }
@@ -82,17 +108,14 @@ function scoopAfterMatch(S,fx,out){
   for(const a of (S.paper||[]).slice(-8)){ const sc=a&&a.scoop; if(!sc||sc.asked||sc.dz||!SCOOPS[sc.k]||!SCOOPS[sc.k].danger||S.played-sc.at<=K.life)continue;
     sc.dz=true; const rng=mulberry32((S.seed^hashStr("scd:"+S.term+":"+S.played+":"+sc.k))>>>0);
     if(rng()<K.ignoreP)scoopHarm(S,sc,rng,out); }
-  // 相棒(段4)以上: 新聞を読まなくても、秘書が極秘の情報を直接持ってくる
-  if(lv>=4&&!Z.inv&&!Z.rep&&!S.termOver){ const rng=mulberry32((S.seed^hashStr("scx:"+S.term+":"+S.played))>>>0);
-    if(rng()<K.directP){ const x=scoopMake(S,rng); if(x){ x.asked=true; Z.rep=Object.assign(x,{ ok:rng()<K.truth[lv], direct:true }); } } }
-  if(Z.inv&&S.played>=Z.inv.askAt){   // 調べ始めた次の試合の結果を反映するとき(S.played はまだ増える前)
-    const lv=typeof secLv==="function"?secLv(S):0, ok=mulberry32((S.seed^hashStr("scp:"+S.term+":"+S.played))>>>0)()<TUNING.scoop.truth[lv];
-    Z.rep=Object.assign({},Z.inv,{ ok }); Z.inv=null;
-  }
+  if(Z.inv&&!Z.rep&&S.played>=Z.inv.askAt){ Z.rep=scoopReport(S,Z.inv); Z.inv=null; }   // 調べ始めた次の試合の結果を反映するとき(S.played はまだ増える前)
 }
+/** その答えで払う額(億) */
+const scoopCost=R=>{ const K=TUNING.scoop; return !R?0:R.spX2?K.spCost:R.ledgerFix?K.ledgerFix:R.keep?K.keepCost:R.youth?K.youthCost:R.bigSp?K.bigSpCost:0; };
 /** 2択に答える。i = 答えの番号(ただの噂のときは i を見ない)。結果の行を返す */
 function scoopAnswer(S,i){
   const Z=scoopOf(S), r=Z.rep; if(!r)return [];
+  if(r.ok&&!canPay(S,-scoopCost((SCOOPS[r.k].ch[i]||[])[1])))return [];   // 足りない答えは選べない(→docs/69 A18)
   Z.rep=null; const out=[];
   if(!r.ok){ out.push("ただの噂だった"); return out; }
   Z.found[r.k]=(Z.found[r.k]||0)+1;

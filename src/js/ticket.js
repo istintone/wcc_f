@@ -31,7 +31,11 @@ const tkRestCh=()=>tkCh([["rest",TK_A.rest]]);
 function tkDoneNow(S){ return tkHasDone(S)?talkDoneHtml(CL.tkDone,secAv(S),secOf(S).name,"MATCH").replace(/<\/div><\/section>$/,()=>(tkRest()?tkRestCh():"")+"</div></section>"):""; }
 /** 空いた枠は休みにもできる、のひとこと。端末のいちばん下 */
 function tkRestHtml(S){
-  return !tkRest()||tkHasDone(S)?"":'<section class="sec sec-ev">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">MATCH</em></b><p>'+tkSay("restAsk")+'</p>'+tkRestCh()+'</div></section>';
+  if(!tkRest()||tkHasDone(S))return "";
+  // 同じ大会の空き枠で話すのは最初の1回と、疲れた先発が多いとき。ほかは返事だけを置く(→docs/69 B6)
+  const T=S.term+":"+S.cyc, R=S.restSay&&S.restSay.t===T?S.restSay:(S.restSay={ t:T, m:{} }), c=CL.fx.missed, me=tkKey(S); if(!R.m[c])R.m[c]=me;
+  if(R.m[c]!==me&&tiredStarters(S)<TUNING.voice.manyTired)return '<section class="sec sec-ev tk-rs"><div>'+tkRestCh()+'</div></section>';
+  return '<section class="sec sec-ev">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">MATCH</em></b><p>'+tkSay("restAsk")+'</p>'+tkRestCh()+'</div></section>';
 }
 
 /* ---- 動き ---- */

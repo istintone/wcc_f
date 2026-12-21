@@ -128,7 +128,7 @@ function lockerSpeakers(last,RT){
 }
 function lockerSay(sp,res){
   const k=sp.kind==="mvp"?(res==="WIN"?"mvpW":res==="LOSE"?"mvpL":"mvpD"):sp.kind;
-  const list=LOCKER_VOICE[k]||LOCKER_VOICE.mvpD, S=CL.S;
+  const S=CL.S, list=(k==="mvpW"&&VOICE_SCENE.mvp[persOf(sp.id)])||LOCKER_VOICE[k]||LOCKER_VOICE.mvpD;   // 勝った試合の主役は、性格の話し方で(→docs/69 B7)
   return list[hashStr("lk:"+S.term+":"+S.played+":"+sp.id)%list.length];
 }
 /**
@@ -205,12 +205,12 @@ function sceneHof(list,go){
 }
 function sceneAwards(list,go){
   const S=CL.S; let i=0;
-  const face=x=>x.id==="mgr"?(S.mgr?mgrArt(S.mgr.av,"full"):null):/^mgr:/.test(x.id)?null:(CARDS[x.id]?artSrc(CARDS[x.id],"stand"):null);
+  const face=(x,cand)=>x.id==="mgr"?(S.mgr?mgrArt(S.mgr.av,"full"):null):/^mgr:/.test(x.id)?mgrArt(awCoachFace(x,cand),"full"):(CARDS[x.id]?artSrc(CARDS[x.id],"stand"):null);
   const club=x=>x.club==="me"?myTeam(S):Object.assign({ id:x.club },TEAMS[x.club]);
   const one=()=>{ const a=list[i]; if(!a){ go(); return; } const A=AWARDS[a.key], mine=a.win.club==="me";
     sceneShow("sc-award",
       '<div class="aw-head"><small>'+A.en+'</small><b>'+A.name+'</b><i>第'+S.term+'任期 ・ '+(i+1)+' / '+list.length+'</i></div>'+
-      '<div class="aw-noms">'+a.cand.map((x,k)=>{ const f=face(x);
+      '<div class="aw-noms">'+a.cand.slice().sort((x,y)=>hashStr("aw:"+S.term+":"+a.key+":"+x.id)-hashStr("aw:"+S.term+":"+a.key+":"+y.id)).map((x,k)=>{ const f=face(x,a.cand);
         return '<div class="aw-nom'+(x===a.win?' win':'')+(x.club==="me"?' me':'')+'" style="animation-delay:'+(0.25+k*0.25).toFixed(2)+'s">'+
           '<div class="aw-pic">'+(f?'<img src="'+f+'" alt="">':emblemSvg(club(x),44))+'</div><b>'+awWho(x)+'</b><small>'+teamNameOf(club(x))+'</small></div>'; }).join("")+'</div>'+
       '<div class="aw-win'+(mine?' me':'')+'"><small>WINNER</small><b>'+awWho(a.win)+'</b>'+(mine?'<em>'+myTeam(S).name+'</em>':'<em>'+teamNameOf(club(a.win))+'</em>')+'</div>'+
@@ -239,7 +239,7 @@ function sceneCard(id,isNew,go){
           '<div class="pk-body" style="clip-path:'+packClip("body")+'">'+(typeof LOGO_IMG!=="undefined"?'<img class="pk-logo" src="'+LOGO_IMG.white+'" alt="WCC/F">':'<b>WCC/F</b>')+'<i></i><em class="pk-crimp"></em></div></div>'+
         '<i class="pk-slash"></i>'+   // レアの閃光(破れ目に沿って走る。→docs/14 §14.173)
       '</div></div>'+
-    '<div class="pk-msg"><b class="pk-pull">PULL<i>↓</i></b></div>',   // パックを下へ引き出す(→docs/14 §14.62)
+    '<div class="pk-msg"><b class="pk-pull" data-sc="flip">PULL<i>↓</i></b></div>',   // パックを下へ引き出す(→docs/14 §14.62)
     { lock:500 });
   SC.card={ r, shown, promo, isNew, c, go, stage:0, atle:c.rar==="A" };
   // オールタイムレジェンドは金のあと、もう一段「黒い金」に染まる(→docs/14 §14.231)
@@ -283,7 +283,7 @@ function packStep(){
   const slot=SC.el.querySelector(".pk-slot"), msg=SC.el.querySelector(".pk-msg");
   if(K.stage===0){
     K.stage=1; slot.classList.replace("st0","st1"); slot.classList.add("om-"+K.shown);
-    msg.innerHTML='<b class="pk-pull rip">RIP A PACK!<i>↗</i></b>';   // PULL と同じ表し方(→docs/14 §14.172)
+    msg.innerHTML='<b class="pk-pull rip" data-sc="flip">RIP A PACK!<i>↗</i></b>';   // PULL と同じ表し方(→docs/14 §14.172)
     sndPull(); if(K.shown!=="W")setTimeout(()=>sndShimmer(K.shown==="L"),420);
     SC.promoT=K.promo?setTimeout(()=>SC.promote&&SC.promote(),TUNING.pack.promoMs):0;
     if(!K.promo){ SC.promote=null; SC.armA(); }
@@ -354,7 +354,7 @@ function sceneAct(act,b){
   if(act==="snd"){ sndUnlock(); sndSetOn(!SND.on); b.textContent=SND.on?"🔊 音あり":"🔇 音なし"; sndUi("ok"); return; }
   if(act==="cardgo"){ if(SC.busy||!SC.cardGo)return; sndUi("tap"); const f=SC.cardGo; SC.cardGo=null; SC.busy=true; packExit(f); return; }
   if(act==="flip"){
-    if(SC.packMoved){ SC.packMoved=false; return; }   // なぞった直後のタップは数えない
+    if(SC.packMoved){ SC.packMoved=false; if(b.classList.contains("pk-pack"))return; }   // なぞった直後のタップは数えない
     packStep();
   }
 }

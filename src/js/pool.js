@@ -231,6 +231,11 @@ function swapSquad(S,outId,inId){
   if(S.roles)for(const k in S.roles)if(S.roles[k]===outId)S.roles[k]=null;
   delete S.g.pl[outId];
   for(const k of Object.keys(S.g.links))if(k.split("|").includes(outId))delete S.g.links[k];
+  // 外した選手あての話を片づける(答えようとして止まらないように。→docs/69 A3)
+  if(S.g.tev&&S.g.tev.id===outId)S.g.tev=null;
+  if(S.g.prop&&S.g.prop.id===outId)S.g.prop=null;
+  if(S.g.pvoice&&S.g.pvoice.id===outId)S.g.pvoice=null;
+  if(S.scoop)for(const k of ["inv","rep"]){ const x=S.scoop[k]; if(x&&SCOOPS[x.k]&&!SCOOPS[x.k].pre&&(x.id===outId||x.id2===outId)&&/\{[pq]\}/.test(SCOOPS[x.k].truth))S.scoop[k]=null; }
   S.g.pl[inId]=newPlayerGrowth();
   S.joinLines=[]; if(typeof joinTags==="function")joinTags(S,inId,S.joinLines);   // 加入: 若手は ROOKIE、熟練はベテラン(→docs/23)
   return true;

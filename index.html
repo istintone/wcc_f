@@ -5164,7 +5164,7 @@ body.th-wl #club .sqc .mtg.m0 u{color:var(--w-red)}
 /* WORLD CLASS = 銀のホログラム(虹のきらめきは残す) */
 body.th-wl .kc.r-K{background:linear-gradient(135deg,#f6f8fb 0%,#dfe4ea 30%,#f9fbfd 52%,#d3d9e1 78%,#eef1f5 100%)!important;color:var(--w-ink)}
 body.th-wl .kc.r-K::after{border:3px double var(--w-silver)!important;border-image:none!important}
-body.th-wl .kc.r-K .k-rar,body.th-wl .pk-msg .rar.r-K{color:#5b6573!important}
+body.th-wl .kc.r-K .k-rar{color:#5b6573!important}
 body.th-wl .kc.r-K .k-name{background:linear-gradient(90deg,color-mix(in srgb,var(--tc,#c8102e) 72%,#000) 55%,#7d8794)!important}
 body.th-wl :is(#club,#scene) .kb.r-K::after{border:3px double var(--w-silver)}
 body.th-wl :is(#club,#scene) .kb-txt .rkp b,body.th-wl #club .srep.pr .pr-key li i.rk2{color:#5b6573}
@@ -7107,6 +7107,12 @@ body.th-wl #club .chd.tight .num b{font-size:16px} body.th-wl #club .chd.tight .
 }
 /* 戦略方針の札: 中の行を板の斜めの線に沿わせる(下の行ほど左から) */
 #club .cabm .m-tc .tcs>.tcp:nth-last-child(2){margin-left:3.6px} #club .cabm .m-tc .tcs>.tcp:nth-last-child(3){margin-left:7.2px} #club .cabm .m-tc .tcs>.tcp:only-child{margin-left:3.6px}
+/* 引いたカードのレア度: 暗い場面なので明るく、見出しと同じ書体で大きく(→docs/69 B2) */
+body.th-wl #scene .pk-msg .rar{margin-bottom:16px;font:italic 800 34px/1.1 var(--f-num);letter-spacing:.03em;text-shadow:2px 2px 0 rgba(0,0,0,.6)}
+body.th-wl #scene .pk-msg .rar.r-K{color:#e9eef6;text-shadow:2px 2px 0 #56617a} body.th-wl #scene .pk-msg .rar.r-L{color:#ffe28a;text-shadow:2px 2px 0 #7a5a10}
+/* 選べない答え(資金が足りない)・空き枠の返事だけの欄(→docs/69 A18・B6) */
+#club .sec .sec-ch .btn.ch:disabled{opacity:.42;pointer-events:none}
+#club .sec.tk-rs{padding-top:0}
 
 /* =========================================================================
    監督の机(→docs/65 §65.8)。js/desk.js の部品だけ。紙の色・黒い帯・赤と金の斜線はここで決める
@@ -7634,7 +7640,9 @@ body[class].th-wl #pad .tac.dn{--n:url("data:image/svg+xml,%3Csvg xmlns='http://
 body[class].th-wl #pad .tac.lf{--n:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23fff3b8'/%3E%3Cstop offset='.45' stop-color='%23ffd84e'/%3E%3Cstop offset='1' stop-color='%23eeb012'/%3E%3C/linearGradient%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(3 3)' fill='%23573a05' stroke='%23573a05' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(2 2)' fill='%236f4b08' stroke='%236f4b08' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1 1)' fill='%238f6410' stroke='%238f6410' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(0 0)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' fill='none' stroke='%23fff' stroke-opacity='.4' stroke-width='.9'/%3E%3C/svg%3E");--o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23ff9aa5'/%3E%3Cstop offset='.45' stop-color='%23f5293a'/%3E%3Cstop offset='1' stop-color='%23cf1022'/%3E%3C/linearGradient%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(3 3)' fill='%23560510' stroke='%23560510' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(2 2)' fill='%236a0713' stroke='%236a0713' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1 1)' fill='%237d0a18' stroke='%237d0a18' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(0 0)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' fill='none' stroke='%23fff' stroke-opacity='.4' stroke-width='.9'/%3E%3C/svg%3E");--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23fff3b8'/%3E%3Cstop offset='.45' stop-color='%23ffd84e'/%3E%3Cstop offset='1' stop-color='%23eeb012'/%3E%3C/linearGradient%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(3 3)' fill='%23573a05' stroke='%23573a05' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(2 2)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3C/svg%3E");--q:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23ff9aa5'/%3E%3Cstop offset='.45' stop-color='%23f5293a'/%3E%3Cstop offset='1' stop-color='%23cf1022'/%3E%3C/linearGradient%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(3 3)' fill='%23560510' stroke='%23560510' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(2 2)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3C/svg%3E")}body[class].th-wl #cpad .tac.lf{--n:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23fff3b8'/%3E%3Cstop offset='.45' stop-color='%23ffd84e'/%3E%3Cstop offset='1' stop-color='%23eeb012'/%3E%3C/linearGradient%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(3 3)' fill='%23573a05' stroke='%23573a05' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(2 2)' fill='%236f4b08' stroke='%236f4b08' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1 1)' fill='%238f6410' stroke='%238f6410' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(0 0)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' fill='none' stroke='%23fff' stroke-opacity='.4' stroke-width='.9'/%3E%3C/svg%3E");--o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23ff9aa5'/%3E%3Cstop offset='.45' stop-color='%23f5293a'/%3E%3Cstop offset='1' stop-color='%23cf1022'/%3E%3C/linearGradient%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(3 3)' fill='%23560510' stroke='%23560510' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(2 2)' fill='%236a0713' stroke='%236a0713' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1 1)' fill='%237d0a18' stroke='%237d0a18' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(0 0)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' fill='none' stroke='%23fff' stroke-opacity='.4' stroke-width='.9'/%3E%3C/svg%3E");--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23fff3b8'/%3E%3Cstop offset='.45' stop-color='%23ffd84e'/%3E%3Cstop offset='1' stop-color='%23eeb012'/%3E%3C/linearGradient%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(3 3)' fill='%23573a05' stroke='%23573a05' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(2 2)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3C/svg%3E");--q:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23ff9aa5'/%3E%3Cstop offset='.45' stop-color='%23f5293a'/%3E%3Cstop offset='1' stop-color='%23cf1022'/%3E%3C/linearGradient%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(3 3)' fill='%23560510' stroke='%23560510' stroke-width='2.5'/%3E%3Cpolygon points='10 19 27 10 27 28' transform='translate(2 2)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3C/svg%3E")}
 body[class].th-wl #pad .tac.rt{--n:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23fff3b8'/%3E%3Cstop offset='.45' stop-color='%23ffd84e'/%3E%3Cstop offset='1' stop-color='%23eeb012'/%3E%3C/linearGradient%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(3 3)' fill='%23573a05' stroke='%23573a05' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(2 2)' fill='%236f4b08' stroke='%236f4b08' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1 1)' fill='%238f6410' stroke='%238f6410' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(0 0)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' fill='none' stroke='%23fff' stroke-opacity='.4' stroke-width='.9'/%3E%3C/svg%3E");--o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23ff9aa5'/%3E%3Cstop offset='.45' stop-color='%23f5293a'/%3E%3Cstop offset='1' stop-color='%23cf1022'/%3E%3C/linearGradient%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(3 3)' fill='%23560510' stroke='%23560510' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(2 2)' fill='%236a0713' stroke='%236a0713' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1 1)' fill='%237d0a18' stroke='%237d0a18' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(0 0)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' fill='none' stroke='%23fff' stroke-opacity='.4' stroke-width='.9'/%3E%3C/svg%3E");--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23fff3b8'/%3E%3Cstop offset='.45' stop-color='%23ffd84e'/%3E%3Cstop offset='1' stop-color='%23eeb012'/%3E%3C/linearGradient%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(3 3)' fill='%23573a05' stroke='%23573a05' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(2 2)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3C/svg%3E");--q:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23ff9aa5'/%3E%3Cstop offset='.45' stop-color='%23f5293a'/%3E%3Cstop offset='1' stop-color='%23cf1022'/%3E%3C/linearGradient%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(3 3)' fill='%23560510' stroke='%23560510' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(2 2)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3C/svg%3E")}body[class].th-wl #cpad .tac.rt{--n:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23fff3b8'/%3E%3Cstop offset='.45' stop-color='%23ffd84e'/%3E%3Cstop offset='1' stop-color='%23eeb012'/%3E%3C/linearGradient%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(3 3)' fill='%23573a05' stroke='%23573a05' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(2 2)' fill='%236f4b08' stroke='%236f4b08' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1 1)' fill='%238f6410' stroke='%238f6410' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(0 0)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' fill='none' stroke='%23fff' stroke-opacity='.4' stroke-width='.9'/%3E%3C/svg%3E");--o:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23ff9aa5'/%3E%3Cstop offset='.45' stop-color='%23f5293a'/%3E%3Cstop offset='1' stop-color='%23cf1022'/%3E%3C/linearGradient%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(3 3)' fill='%23560510' stroke='%23560510' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(2 2)' fill='%236a0713' stroke='%236a0713' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1 1)' fill='%237d0a18' stroke='%237d0a18' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(0 0)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' fill='none' stroke='%23fff' stroke-opacity='.4' stroke-width='.9'/%3E%3C/svg%3E");--p:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23fff3b8'/%3E%3Cstop offset='.45' stop-color='%23ffd84e'/%3E%3Cstop offset='1' stop-color='%23eeb012'/%3E%3C/linearGradient%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(3 3)' fill='%23573a05' stroke='%23573a05' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(2 2)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3C/svg%3E");--q:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' stroke-linejoin='round'%3E%3ClinearGradient id='g' x1='.2' y1='0' x2='.7' y2='1'%3E%3Cstop stop-color='%23ff9aa5'/%3E%3Cstop offset='.45' stop-color='%23f5293a'/%3E%3Cstop offset='1' stop-color='%23cf1022'/%3E%3C/linearGradient%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(1.2 1.2)' fill='%2314151a' stroke='%2314151a' stroke-width='9.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(3 3)' fill='%23560510' stroke='%23560510' stroke-width='2.5'/%3E%3Cpolygon points='11 10 28 19 11 28' transform='translate(2 2)' fill='url(%23g)' stroke='url(%23g)' stroke-width='2.5'/%3E%3C/svg%3E")}
 body[class].th-wl #pad .tac:not(.md){filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.35))!important;transform:none!important}body[class].th-wl #cpad .tac:not(.md){filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.35))!important;transform:none!important}
-body[class].th-wl #pad .tac:not(.md)::before{content:none!important}body[class].th-wl #cpad .tac:not(.md)::before{content:none!important}
+/* 見た目は変えずに、押せる範囲だけを外へ広げる(→docs/69 B4) */
+body[class].th-wl #pad .tac:not(.md)::before{content:""!important;display:block!important;position:absolute!important;inset:var(--hit)!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;transform:none!important;opacity:1!important;animation:none!important}body[class].th-wl #cpad .tac:not(.md)::before{content:""!important;display:block!important;position:absolute!important;inset:var(--hit)!important;width:auto!important;height:auto!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;transform:none!important;opacity:1!important;animation:none!important}
+body[class].th-wl #pad .tac.up{--hit:-15px -10px 0}body[class].th-wl #cpad .tac.up{--hit:-15px -10px 0} body[class].th-wl #pad .tac.dn{--hit:0 -10px -12px}body[class].th-wl #cpad .tac.dn{--hit:0 -10px -12px} body[class].th-wl #pad .tac.lf{--hit:-10px 0 -10px -16px}body[class].th-wl #cpad .tac.lf{--hit:-10px 0 -10px -16px} body[class].th-wl #pad .tac.rt{--hit:-10px -16px -10px 0}body[class].th-wl #cpad .tac.rt{--hit:-10px -16px -10px 0}
 body[class].th-wl #pad .tac:not(.md)::after{content:""!important;position:absolute;inset:-6px!important;pointer-events:none;clip-path:none!important;background:var(--n) 0 0/100% 100% no-repeat!important}body[class].th-wl #cpad .tac:not(.md)::after{content:""!important;position:absolute;inset:-6px!important;pointer-events:none;clip-path:none!important;background:var(--n) 0 0/100% 100% no-repeat!important}
 body[class].th-wl #pad .tac:not(.md).on::after{background-image:var(--o)!important}body[class].th-wl #cpad .tac:not(.md).on::after{background-image:var(--o)!important} body[class].th-wl #pad .tac:not(.md):active::after{background-image:var(--p)!important}body[class].th-wl #cpad .tac:not(.md):active::after{background-image:var(--p)!important} body[class].th-wl #pad .tac:not(.md).on:active::after{background-image:var(--q)!important}body[class].th-wl #cpad .tac:not(.md).on:active::after{background-image:var(--q)!important}
 body[class].th-wl #pad .tac:not(.md).on{filter:drop-shadow(0 0 4px rgba(255,60,85,1)) drop-shadow(0 0 3px rgba(255,60,85,.8))!important}body[class].th-wl #cpad .tac:not(.md).on{filter:drop-shadow(0 0 4px rgba(255,60,85,1)) drop-shadow(0 0 3px rgba(255,60,85,.8))!important}
@@ -8330,7 +8338,7 @@ const TUNING={
   //   manH … 手前での選手の高さ / goalH … ゴールの高さ / standH … スタジアムの段ごとの奥のスタンドの高さ
   //   wallV … 奥の壁(広告の帯の下の端)の奥行き(0 = 奥のタッチライン。負は外側)/ boardH … 広告の帯の高さ / boardNLv … 帯の枠の数(スタジアムの段ごと)/ boardLed … LED になる段 / boardRot … LED のパートナーの枠が入れ替わる間(ms。→docs/35)
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
-  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, bench:{ h:53, hMin:44, gap:10, gapMin:3, top:26, topMin:19, foot:5 }, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -9305,7 +9313,8 @@ const NOTE_CAT=[ ["team","チーム"], ["title","称号"], ["player","選手"], 
 /* ---- 選手の声(→docs/14 §14.79)----
  * 育成度・動物・相性は裏の数字にした。その代わり、選手がたまに HOME で自分のことを伝えてくる。ちゃんと選手を見ていると得をする
  *   p … 試合のあとに誰かが話しかけてくる率 / near … 「もう少し」と言い出す進み / ani・comp … 動物・気の合う仲間を話す率(成長の話が無いとき) */
-TUNING.voice={ p:0.4, pState:0.6, near:0.7, ani:0.35, comp:0.35, manyTired:4 };   // pState … 調子・疲労・出番の話がある選手がいるときの率 / manyTired … これ以上の先発が疲れていたら秘書がまとめて知らせる
+TUNING.voice={ p:0.4, pState:0.6, near:0.7, ani:0.35, comp:0.35, manyTired:4, again:10, recent:8 };   // again … 控えの同じ訴えをあける試合数 / recent … 最近出た文として避ける数
+// pState … 調子・疲労・出番の話がある選手がいるときの率 / manyTired … これ以上の先発が疲れていたら秘書がまとめて知らせる
 const PV_LINES={
   ind:["最近、自分の成長を感じています。","練習の手応えが変わってきました。もう少しで何かがつかめそうです。","体が軽いんです。もうひと伸びできそうな気がします。"],
   sp:["練習を積めば何かが見えそうです。","戦術の話をもっと聞かせてください。何かがつながりそうなんです。","自分の型が見えてきた気がします。"],
@@ -11624,7 +11633,8 @@ function applyResult(S,W,fx,res){
     const n=out.filter(x=>/^🏆 /.test(x)).length, up=secGain(S,TUNING.sec.match+n*TUNING.sec.title);
     if(up)out.push(up);
     if(S.sec.ev==null&&mulberry32((S.seed^hashStr("sev:"+S.term+":"+S.played))>>>0)()<TUNING.sec.eventP)
-      S.sec.ev=hashStr("sevk:"+S.term+":"+S.played)%SEC_EVENTS.length;
+{ const L=SEC_EVENTS.map((e,i)=>i).filter(i=>(!SEC_EVENTS[i].win||win)&&i!==S.sec.evLast);   // 前と同じ問い・負けたあとの「すごい歓声」は出さない(→docs/69 A10)
+      S.sec.ev=S.sec.evLast=L[hashStr("sevk:"+S.term+":"+S.played)%L.length]; }
   }
   // 監督能力の熟練度: セットして試合をした能力に +1(ランクが上がったら知らせる)
   if(S.mab)for(const k of S.mab.set){ const r0=mabRank(S,k); S.mab.xp[k]=(S.mab.xp[k]||0)+1; const r1=mabRank(S,k);
@@ -11657,6 +11667,7 @@ function applyResult(S,W,fx,res){
   S.played++; S.slot++;
   if(S.slot>=SCHED.length)endCycle(S,W,out);
   if(S.played>=C.termLen&&!S.termOver){ S.termOver=true; endTerm(S); }
+  if(typeof scoopDirect==="function")scoopDirect(S);   // 極秘の情報。次の相手が決まってから(→docs/38 §38.7)
   return out;
 }
 /**
@@ -11704,6 +11715,7 @@ function newTerm(S,W){
   // 残るのは監督の情報(称号・年俸・監督ランク・歴代)・ついてくる選手・カード・秘書との親密度
   S.money=0; S.ts=newTermStats(); S.money0=0;
   S.league=newLeague(S,W); S.cups=newCups();
+  if(S.scoop)Object.assign(S.scoop,{ inv:null, rep:null, weak:null, plan:null, rot:null, invest:null });   // 前のクラブの調べもの・約束は持ち越さない(→docs/69 A13)
   if(S.sec){ S.sec.chosen=false; S.sec.ev=null; }   // 任期の始めに秘書を選び直す(親密度は残る)
   if(S.biz){ S.biz=newBiz(); spRenew(S); }      // クラブの持ち物は元に戻す。スポンサーは選び直す
   S.tsetChosen=false;                           // 任期の始めに称号をセットし直す(→docs/10 §10.2 B)
@@ -11806,6 +11818,7 @@ function migrate(S){
   if(S.mrep)S.mrep={ label:"", pso:null, poss:50, sh:[0,0], on:[0,0], pass:[0,0], shots:[], sk:[], best:[], low:null, kpCh:0, ...S.mrep };
   if(!S.biz.boostRank||(S.biz.sp&&!S.biz.sp.ind)){ S.biz.boost={}; S.biz.boostRank={}; S.biz.sp=null; S.biz.offers=null; }   // 前の形のスポンサーは選び直す
   if(!S.biz.sp&&!S.biz.offers&&!S.termOver)spRenew(S);
+  if(typeof scoopMigrate==="function")scoopMigrate(S);   // 終わった相手の情報を片づける(→docs/38 §38.7)
   return S;
 }
 function clearCareer(store){ try{ store.removeItem(SAVE_KEY); }catch(e){} }
@@ -12176,6 +12189,7 @@ function pickOffer(S,W,i){
   S.grade=o.grade; S.league=newLeague(S,W); S.cups=newCups();
   S.money=o.money; S.money0=o.money;
   if(S.biz){ S.biz.fans=o.fans; S.biz.stad=o.stad; S.biz.fac=Object.assign({},o.fac); S.biz.sp=null; spRenew(S); }
+  if(S.awBonus){ S.money=Math.round((S.money+S.awBonus.money)*100)/100; if(S.biz)S.biz.fans+=S.awBonus.fans; S.awBonus=null; }   // 前の任期の賞の賞金とファン(→docs/69 A12)
   for(const a in o.graph)S.g.graph[a]=o.graph[a];
   return true;
 }
@@ -12201,6 +12215,7 @@ function misAfterMatch(S,fx,out){
   if(S.mis||!S.cprof||S.cprof.legacy||S.played+1>=TUNING.club.termLen)return;
   if(fx.kind!=="league"&&fx.kind!=="cup")return;
   if(SCHED[fx.slot][1]!==0)return;
+  { let e=fx.slot; SCHED.forEach((x,i)=>{ if(x[0]===fx.comp)e=i; }); if(S.played+1+e-fx.slot>TUNING.club.termLen)return; }   // 任期のうちに決着しない大会では出さない(→docs/69 A11)
   if(fx.kind==="cup"&&S.cups[fx.comp].st!=="in")return;
   if(mulberry32((S.seed^hashStr("mis:"+S.term+":"+S.played))>>>0)()>=S.cprof.misP)return;
   const lv=S.cprof.expLv, n=lv>=6?1:lv>=4?2:4;
@@ -12599,6 +12614,11 @@ function swapSquad(S,outId,inId){
   if(S.roles)for(const k in S.roles)if(S.roles[k]===outId)S.roles[k]=null;
   delete S.g.pl[outId];
   for(const k of Object.keys(S.g.links))if(k.split("|").includes(outId))delete S.g.links[k];
+  // 外した選手あての話を片づける(答えようとして止まらないように。→docs/69 A3)
+  if(S.g.tev&&S.g.tev.id===outId)S.g.tev=null;
+  if(S.g.prop&&S.g.prop.id===outId)S.g.prop=null;
+  if(S.g.pvoice&&S.g.pvoice.id===outId)S.g.pvoice=null;
+  if(S.scoop)for(const k of ["inv","rep"]){ const x=S.scoop[k]; if(x&&SCOOPS[x.k]&&!SCOOPS[x.k].pre&&(x.id===outId||x.id2===outId)&&/\{[pq]\}/.test(SCOOPS[x.k].truth))S.scoop[k]=null; }
   S.g.pl[inId]=newPlayerGrowth();
   S.joinLines=[]; if(typeof joinTags==="function")joinTags(S,inId,S.joinLines);   // 加入: 若手は ROOKIE、熟練はベテラン(→docs/23)
   return true;
@@ -13817,7 +13837,8 @@ const SECS=[
 const SEC_LV_LABEL=["他人行儀","打ち解けた","信頼","右腕","相棒","最良のパートナー"];   // 右腕から上は 2026-12-09(→docs/53 §53.3)
 /** 秘書の言葉。値が [段0〜1, 段2〜3] の組なら親密度で替わる。{n} {c} は差し込み */
 const SEC_LINES={
-  s0:{ hello:"白石です。今日から監督の秘書を務めます。よろしくお願いいたします。",
+  s0:{ again:"監督、今期もご一緒できてうれしいです。引き続き、よろしくお願いいたします。",
+    hello:"白石です。今日から監督の秘書を務めます。よろしくお願いいたします。",
     cupAsk:"{c} の受付が今日までです。どうしますか？", cupIn:"エントリーしてきました。初戦の相手は {o} です。", cupOut:"わかりました。空いた日に、{o} が練習試合を受けてくれました。", restAsk:"空いた日に練習試合を組みました。お休みにすることもできます。", restOk:"承知しました。今週はお休みです。次の相手は {o} です。", restCup:"承知しました。今週はお休みです。",
     welcome:["ようこそ、監督。まずは次の試合に向けて準備を始めましょう。","監督、今日もよろしくお願いします。準備を始めましょうか。"],
     next:["次の試合の準備を始めましょう。","監督、次の試合の準備をいたしましょう。私もお手伝いします。"],
@@ -13836,7 +13857,8 @@ const SEC_LINES={
     lvup:"監督……これからも、そばで支えさせてください。",
     lvup4:"監督の考えていること、言われる前に分かるようになってきました。……相棒、と呼んでもいいでしょうか。",
     lvup5:"監督の秘書でいられたこと、わたしの誇りです。どこまでも、ご一緒させてください。" },
-  s1:{ hello:"ゾーイです！ 秘書として全力でサポートしますね、監督！",
+  s1:{ again:"監督、新しいクラブでも一緒ですね！ 今期も全力でいきます！",
+    hello:"ゾーイです！ 秘書として全力でサポートしますね、監督！",
     cupAsk:"監督、{c} の受付、今日までですよ！ どうします？", cupIn:"エントリーしてきました！ 初戦の相手は {o} ですよ！", cupOut:"了解です！ 空いた日は {o} が練習試合を受けてくれました！", restAsk:"空いた日に練習試合を組んじゃいました！ お休みにしてもいいですよ！", restOk:"はーい、今週はお休みですね！ 次の相手は {o} です！", restCup:"はーい、今週はお休みですね！",
     welcome:["監督、はじめましょう！ まずは次の試合の準備から！","監督！ 今日もいっしょに頑張りましょう！"],
     next:["次の試合、準備していきましょう！","よーし監督、次もいっちゃいましょう！"],
@@ -13855,7 +13877,8 @@ const SEC_LINES={
     lvup:"ボス、これからもずーっといっしょに頑張りましょうね！",
     lvup4:"ボスとわたし、もう最強の相棒ですよね！ 次はどこまで行っちゃいます？",
     lvup5:"ボスに出会えて、ほんとによかった！ わたし、世界一の秘書になれた気がします！" },
-  s2:{ hello:"ハートマンです。データの整理と報告は任せてください。",
+  s2:{ again:"引き続き担当します。監督のやり方は、もう把握していますので。",
+    hello:"ハートマンです。データの整理と報告は任せてください。",
     cupAsk:"{c} の受付は本日までです。ご判断を。", cupIn:"エントリー完了。初戦の相手は {o} です。", cupOut:"了解しました。空いた日程は {o} との練習試合に充てます。", restAsk:"空いた日程に練習試合を入れてあります。休養に充てることも可能です。", restOk:"了解。今週は休養に充てます。次の相手は {o} です。", restCup:"了解。今週は休養に充てます。",
     welcome:["監督。まずは次の試合の準備を。","監督、準備はできています。始めましょう。"],
     next:["次の試合の準備を。","次の相手の資料はまとめてあります。準備を始めましょう。"],
@@ -13874,7 +13897,8 @@ const SEC_LINES={
     lvup:"……監督の隣で仕事をするのは、悪くないです。",
     lvup4:"監督の判断は、もう説明がなくても読めます。……相棒、ということにしておきましょう。",
     lvup5:"データでは説明できない信頼、というものがあるようです。監督が、わたしの最良のパートナーです。" },
-  s3:{ hello:"フィオナよ。ふふ、監督のお手伝い、のんびりやらせてもらいますね。",
+  s3:{ again:"また一緒ね、監督。今期も隣で見ているわ。",
+    hello:"フィオナよ。ふふ、監督のお手伝い、のんびりやらせてもらいますね。",
     cupAsk:"{c} の受付、今日までなの。どうしましょうか？", cupIn:"エントリーしてきたわ。初戦のお相手は {o} よ。", cupOut:"ええ、わかったわ。空いた日は {o} が練習試合を受けてくれたの。", restAsk:"空いた日に練習試合を組んでおいたわ。お休みにしてもいいのよ。", restOk:"ふふ、今週はお休みね。次のお相手は {o} よ。", restCup:"ふふ、今週はお休みね。",
     welcome:["あら監督、いらっしゃい。まずは次の試合の準備からね。","監督、今日も来てくれたのね。さ、準備しましょうか。"],
     next:["次の試合の準備、始めましょうか。","次の試合も、監督らしくいきましょうね。"],
@@ -13898,7 +13922,7 @@ const SEC_LINES={
 const SEC_EVENTS=[
   { q:"差し入れを持ってきました。どれにしますか？", ch:[["コーヒーを頼む",2],["紅茶がいいな",2],["今はいらない",0]] },
   { q:"次の相手の資料、まとめておきましょうか？", ch:[["頼む。助かるよ",3],["自分でやるよ",1]] },
-  { q:"今日のスタジアム、すごい歓声でしたね。", ch:[["君の支えのおかげだ",3],["選手たちのおかげだ",2],["まだまだこれからだ",1]] },
+  { win:true, q:"今日のスタジアム、すごい歓声でしたね。", ch:[["君の支えのおかげだ",3],["選手たちのおかげだ",2],["まだまだこれからだ",1]] },
   { q:"お休みの日は、何をしているんですか？", ch:[["試合の研究だ",1],["街を散歩している",2],["それは秘密だ",2]] },
   { q:"選手たちの写真、クラブの広報に使ってもいいですか？", ch:[["いい写真を頼む",2],["任せるよ",3],["試合に集中させたい",1]] }
 ];
@@ -13925,6 +13949,8 @@ function secGain(S,v){
   const k=lv>=5?"lvup5":lv===4?"lvup4":lv===3?"lvup":null;   // 右腕・相棒・最良のパートナーで一言(→docs/53 §53.3)
   return lv>lv0?"💬 "+secOf(S).name+"との仲が「"+SEC_LV_LABEL[lv]+"」に"+(k?"。「"+secSay(S,k)+"」":""):null;
 }
+/** 就任のあいさつ。前の任期から組んでいる秘書は、初対面の言葉を使わない(→docs/69 A17) */
+const secHello=(S,id)=>{ const L=SEC_LINES[id]||SEC_LINES.s0; return S.term>1&&((S.sec&&S.sec.bond[id])||0)>=TUNING.sec.lv[0]?L.again:L.hello; };
 function chooseSec(S,id){ if(!SECS.some(x=>x.id===id))return false; S.sec.id=id; S.sec.chosen=true; return true; }
 /** 監督室の会話に答える。親密度が上がる量を返す */
 function answerSecEvent(S,i){
@@ -14155,10 +14181,13 @@ function tagK(S,key){
 /** チームのタグを付ける。反対のタグは消し、同じタグは期限を延ばす。上限を超えたら残りがいちばん短いものを押し出す */
 /** 系統の反対(→docs/23 §23.12) */
 const TAG_FAM_OPP={ flowUp:"flowDown", flowDown:"flowUp", goalUp:"goalDown", goalDown:"goalUp" };
+/** 系統の段(弱い → 強い)。強い段が付いている間は、弱い段で上書きしない(連勝して弱くなるのを防ぐ。→docs/69 A4) */
+const TAG_FAM_ORD={ flowUp:["momentum","rush","march"], flowDown:["slump","mire","collapse"], goalUp:["scorer","sniff","machine"], goalDown:["dud","dud2"], tire:["tire1","tire2"] };
+const famHas=(L,id)=>{ const T=TAGS[id], O=T&&T.fam&&TAG_FAM_ORD[T.fam]; if(!O)return false; const r=O.indexOf(id); return r>=0&&L.some(t=>O.indexOf(t.id)>r); };
 /** 同じ系統の別の段と、反対の系統のタグを外す(段が上がる・入れ替わる) */
 function famClear(L,T){ if(!T.fam)return; for(const t of L.slice()){ const U=TAGS[t.id]; if(U&&U!==T&&U.fam&&(U.fam===T.fam||U.fam===TAG_FAM_OPP[T.fam]))L.splice(L.indexOf(t),1); } }
 function addTeamTag(S,id,out,quiet){
-  const T=TAGS[id], L=S.g.tags||(S.g.tags=[]); if(!T)return;
+  const T=TAGS[id], L=S.g.tags||(S.g.tags=[]); if(!T||famHas(L,id))return;
   famClear(L,T);
   if(T.opp){ const j=L.findIndex(t=>t.id===T.opp); if(j>=0){ L.splice(j,1); out.push("🏷 「"+TAGS[T.opp].name+"」が消えた"); } }
   const cur=L.find(t=>t.id===id);
@@ -14187,7 +14216,7 @@ function tagsAfterMatch(S,fx,res,out){
   for(const t of L.slice()){
     const T=TAGS[t.id];
     if((T.endOn==="win"&&res.win)||(T.endOn==="lose"&&res.lose)){ dropTeamTag(S,t.id,out); continue; }
-    if(T.step&&((T.stepOn==="lose"&&res.lose)||(T.stepOn==="win"&&res.win))){ out.push("🏷 「"+T.name+"」が「"+TAGS[T.step].name+"」に"); addTeamTag(S,T.step,out,true); continue; }   // 1段戻る(→docs/23 §23.12)
+    if(T.step&&((T.stepOn==="lose"&&res.lose)||(T.stepOn==="win"&&res.win))){ out.push("🏷 「"+T.name+"」が「"+TAGS[T.step].name+"」に"); L.splice(L.indexOf(t),1); addTeamTag(S,T.step,out,true); continue; }   // 1段戻る(→docs/23 §23.12)
     if(t.n!=null&&--t.n<=0)dropTeamTag(S,t.id,out);
   }
   const st=S.g.streak||0;
@@ -14289,7 +14318,7 @@ const pHas=(S,id,tid)=>pTags(S,id).some(t=>t.id===tid);
 function plHist(S,id,t){ const g=S.g&&S.g.pl[id]; if(!g)return; const L=g.hist||(g.hist=[]); L.push([S.played,t]); if(L.length>8)L.shift(); }
 function addPlayerTag(S,id,tid,out){
   const T=TAGS[tid], g=S.g&&S.g.pl[id]; if(!T||!g)return;
-  const L=g.tags||(g.tags=[]), nm=nameOf(CARDS[id]);
+  const L=g.tags||(g.tags=[]), nm=nameOf(CARDS[id]); if(famHas(L,tid))return;
   famClear(L,T);
   if(T.opp){ const j=L.findIndex(t=>t.id===T.opp); if(j>=0){ L.splice(j,1); out.push("🏷 "+nm+" の「"+TAGS[T.opp].name+"」が消えた"); } }
   // ゴシップが重なると問題児(→docs/23 §23.11)。付いている間にまた付いても1回と数える
@@ -14367,7 +14396,8 @@ function playerTagsAfterMatch(S,fx,res,out,st0){
     const got=c.got||(c.got={}), add=tid=>{ if(!got[tid]&&!pHas(S,id,tid)){ got[tid]=true; addPlayerTag(S,id,tid,out); } };
     if(c.inj>=P.injN)add("injProne");
     if((g.bench||0)===P.rebel)addPlayerTag(S,id,"rebel",out); else if((g.bench||0)===P.wait)addPlayerTag(S,id,"waiting",out);   // 出場なしがちょうどその数になった試合で
-    if(st0&&CARDS[id].age<=P.rookieAge&&g.is+g.ss>st0[id])addPlayerTag(S,id,"growth",out);
+    if(st0&&CARDS[id].age<=P.rookieAge&&g.is+g.ss>(g.stL!=null?g.stL:st0[id]))addPlayerTag(S,id,"growth",out);
+    g.stL=g.is+g.ss;   // 次の試合のあとに比べる(COACHING で上がった★も数える。→docs/69 A14)
     if(c.app>=P.bandiera&&!S.g.bandiera){ S.g.bandiera=id; add("bandiera"); }   // チームに1人
     if(c.subGoals>=P.superSub)add("supersub");
     if(c.startGoals>=P.ace)add("ace");
@@ -14606,7 +14636,8 @@ function tagEventRoll(S){
   const sq=S.sq.filter(id=>S.g.pl[id]&&S.g.pl[id].mot>0);
   // pick … 選ぶ選手(inj = ケガをしたことがある / cap = キャプテン)。当てはまる選手がいない出来事は選ばない(→docs/23 §23.12 ③)
   const who=e=>e.pick==="inj"?sq.filter(id=>pCnt(S.g.pl[id]).inj>0):e.pick==="cap"?sq.filter(id=>S.roles&&S.roles.cap===id):sq;
-  const base=TAG_EVENTS.filter(e=>!e.tr&&!e.chain&&(!e.p||who(e).length));
+  const nx=typeof upcoming==="function"?(upcoming(S,2)||[])[1]:null;   // まだ日程を進める前なので、次の試合は2つ目
+  const base=TAG_EVENTS.filter(e=>!e.tr&&!e.chain&&(!e.p||who(e).length)&&(e.k!=="trip"||(nx&&nx.home===false)));   // 遠征の話は、次がアウェイのときだけ
   if(!base.length)return;
   const ev=base[Math.floor(r()*base.length)], pool=who(ev);
   S.g.tev={ k:ev.k, id:ev.p&&pool.length?pool[Math.floor(r()*pool.length)]:null };
@@ -14652,6 +14683,21 @@ const SEC_EV_RX={
       ["ええ、みんなのいい顔を撮っておくわ。","任せてちょうだい。いい写真、選んでおくわね。","そうね、あの子たちの集中が一番だものね。"]]
 };
 const TAG_EV_RX={
+  trainee:{ sec:true, s0:["かしこまりました。コーチに伝えて、見守ってもらいます。","承知しました。いまは縁がなかったということで。"], s1:["わぁ、あの子きっと喜びます！","そっかぁ……またいつか、来てくれるといいですね！"], s2:["了解です。成長の記録を取っておきます。","承知しました。名前だけは控えておきます。"], s3:["いい目をしているわね、監督。楽しみだわ。","そうね。焦らなくても、縁があればまた会えるわ。"] },
+  event:{ sec:true, s0:["先方にお返事します。無理のない人数で調整しますね。","承知しました。試合を優先とお伝えします。"], s1:["了解です！みんなの写真、いっぱい撮ってきますね！","はい！試合が一番ですもんね！"], s2:["了解です。拘束時間は短めで交渉します。","妥当な判断です。疲労は避けましょう。"], s3:["ふふ、華やかになりそうね。手配しておくわ。","わかったわ。うまくお断りしておくわね。"] },
+  c_shoot:{ sec:true, s0:["わかりました。できるだけ早く帰れるよう、お願いしてきます。","先方には、わたしからお詫びしておきます。"], s1:["前の日ですけど……よーし、パパッと終わらせてもらいます！","違約金はちょっと痛いですけど、試合が大事です！"], s2:["了解です。終わりの時刻は厳守してもらいます。","承知しました。契約書の条項も見直しておきます。"], s3:["仕方ないわね。早めに切り上げさせるわ。","それでいいと思うわ。あとの話は任せて。"] },
+  c_critic:{ sec:true, s0:["わかりました。会見場の準備をしてまいります。","それがいいと思います。結果が一番の返事ですから。"], s1:["監督、かっこいいです！","黙って勝つ、ですね！"], s2:["了解です。想定される質問をまとめておきます。","賢明です。燃料を与える必要はありません。"], s3:["いい顔をしているわ、監督。行ってらっしゃい。","ふふ、沈黙も立派な返事よ。"] },
+  c_youth:{ sec:true, s0:["きっと、いい知らせになります。手続きを進めますね。","……わかりました。丁寧にお伝えします。"], s1:["やったぁ！あの子、絶対伸びますよ！","そうですか……がっかりしないといいな。"], s2:["了解です。登録の手続きに入ります。","承知しました。いまの枠を考えれば仕方ありません。"], s3:["あのときの子ね。覚えていてくれたのね。","そう……。やさしく伝えておくわ。"] },
+  c_trip:{ sec:true, s0:["皆さん、きっと喜びます。会場を手配しますね。","お礼の手紙だけ、お送りしておきます。"], s1:["いいですね！わたしも行きます！","はい！ありがとうって伝えておきます！"], s2:["了解です。短い時間で組みます。","承知しました。礼状を出しておきます。"], s3:["素敵ね。きっと忘れられない日になるわ。","ええ、気持ちはちゃんと伝わるわ。"] },
+  c_event:{ sec:true, s0:["コーチに伝えます。まずは休ませてあげましょう。","……わかりました。様子は見ておきますね。"], s1:["みんな、ほっとしてました！","よーし、声を出していきましょう！"], s2:["了解です。負荷を落とした内容に差し替えます。","承知しました。数字は注意して見ておきます。"], s3:["そうね、休むのも仕事だもの。","もう、無理はさせすぎないでね。"] },
+  c_night:["……処分は受けます。言い訳はしません。","え、いいんですか？ ……すみません、気をつけます。"],
+  c_sorry:["ありがとうございます。もう一度、信頼を取り戻します。","……わかりました。プレーで示すしかないですね。"],
+  c_spike:["やっぱりこれです。足に吸い付く感じがします。","わかりました。早く慣れるようにします。"],
+  c_rehab:["すみません。しっかり治してきます。","……やれます。やらせてください。"],
+  c_back:["任せてください。待っていた分、走ります。","わかりました。焦らず、もう少し整えます。"],
+  c_intl:["ありがとうございます！次はこのクラブで決めます。","はい。代表は代表、ここではまた一からです。"],
+  c_coach:["ありがとうございます。代表でも、恥ずかしくないプレーをします。","……そうですか。監督の考えは、わかりました。"],
+  c_extra:["はい。……休むのも練習、ですよね。","ありがとうございます。もう少しで、何かつかめそうなんです。"],
   camp:{ sec:true, s0:["承知しました。先方にお返事しておきます。","かしこまりました。丁重にお断りしておきますね。"],
     s1:["やったぁ！先方に連絡しちゃいますね！","了解です！ちゃんと上手にお断りしておきます！"],
     s2:["了解です。日程を調整します。","承知しました。今の優先順位としては妥当です。"],
@@ -14773,19 +14819,21 @@ const secStadRx=(S,ok)=>(SEC_STAD_RX[secOf(S).id]||SEC_STAD_RX.s0)[ok?0:1];
 /** 秘書の会話のリアクション(言葉だけ) */
 function secEvRx(S,ev,i){ const L=SEC_EV_RX[secOf(S).id]||SEC_EV_RX.s0; return ((L[ev]||[])[i])||""; }
 /** 出来事のリアクション。{ who:"sec"|"pl", text } */
-function tagEvRx(S,k,i){ const X=TAG_EV_RX[k]||(/^tr/.test(k)?TAG_EV_RX.train:null); if(!X)return null;
+function tagEvRx(S,k,i){ const X=TAG_EV_RX[k]||(/^tr[A-Z]/.test(k)?TAG_EV_RX.train:null); if(!X)return null;
   if(X.sec)return { who:"sec", text:((X[secOf(S).id]||X.s0)[i])||"" };
   return { who:"pl", text:X[i]||"" }; }
+/** 払えるか(m … 負なら払う額)。足りない答えは選べない(→docs/69 A18) */
+const canPay=(S,m)=>!(m<0)||S.money+m>=0;
 /** 出来事に答える。結果の行を返す */
 function answerTagEvent(S,i){
   const ev=tagEventOf(S); if(!ev||!ev.ch[i])return [];
-  const id=S.g.tev.id, tr=S.g.tev.tr, R=ev.ch[i][1], out=[]; S.g.tev=null;
+  const id=S.g.tev.id, tr=S.g.tev.tr, R=ev.ch[i][1], out=[]; if(!canPay(S,R.money))return []; S.g.tev=null;
   if(R.train&&tr){ const ix=trainIx(tr); if(ix>=0){ S.g.evTrain=ix; S.g.opts&&evTrainOpts(S); out.push("📋 次のチーム練習に「"+tr+"」が加わる(1回だけ)"); } }
   if(R.team)addTeamTag(S,R.team,out);
   if(R.player&&id)addPlayerTag(S,id,R.player,out);
   if(R.bet&&id){ const [p,hit,miss]=R.bet, ok=mulberry32((S.seed^hashStr("teb:"+S.term+":"+S.played+":"+id))>>>0)()<p, t=ok?hit:miss;
     if(t)addPlayerTag(S,id,t,out); else out.push(nameOf(CARDS[id])+" は落ち着いたようだ"); }
-  if(R.fat&&id){ const g=S.g.pl[id]; g.fat=clamp(g.fat+R.fat,0,TUNING.grow.int.fatMax); }
+  if(R.fat&&id&&S.g.pl[id]){ const g=S.g.pl[id]; g.fat=clamp(g.fat+R.fat,0,TUNING.grow.int.fatMax); }
   // 第2弾の語彙(→docs/23 §23.12 ③): 資金・ファン・SQUAD 全員の疲労・確率でチームのタグ
   if(R.money){ S.money=Math.round((S.money+R.money)*100)/100; out.push("資金 "+(R.money>0?"+":"")+R.money+"億"); }
   if(R.fans&&S.biz){ S.biz.fans=Math.max(0,S.biz.fans+R.fans); out.push("ファン "+(R.fans>0?"+":"")+R.fans+"人"); }
@@ -14797,7 +14845,7 @@ function answerTagEvent(S,i){
   if(R.next){ const n=R.next, r=mulberry32((S.seed^hashStr("cn:"+S.term+":"+S.played+":"+n.k))>>>0);
     if(r()<n.p){ const sd=S.g.seeds||(S.g.seeds=[]); if(sd.length<TUNING.evChain.max)sd.push({ k:n.k, id, at:S.played+n.after[0]+Math.floor(r()*(n.after[1]-n.after[0]+1)) }); } }
   if(R.teamFat){ for(const x of S.sq){ const g=S.g.pl[x]; if(g)g.fat=clamp((g.fat||0)+R.teamFat,0,TUNING.grow.int.fatMax); } out.push(R.teamFat>0?"チームに疲れが残った":"チームの疲れが抜けた"); }
-  if(R.teamBet){ const [p,hit,miss]=R.teamBet, ok=mulberry32((S.seed^hashStr("ttb:"+S.term+":"+S.played))>>>0)()<p; addTeamTag(S,ok?hit:miss,out); }
+  if(R.teamBet){ const [p,hit,miss]=R.teamBet, ok=mulberry32((S.seed^hashStr("ttb:"+S.term+":"+S.played))>>>0)()<p; const w0=out.length; addTeamTag(S,ok?hit:miss,out); if(ok&&out.length===w0)out.push("チームの勢いは続いている"); }
   if(!out.length)out.push("いつもどおりに戻った");
   return out;
 }
@@ -14932,7 +14980,10 @@ function playerVoiceRoll(S){
   const G0=TUNING.grow, many=tiredStarters(S)>=V.manyTired;
   const stateK=id=>{ const g=S.g.pl[id]; return spReady(S,id)||indReady(S,id)?"ready":(g.q||g.sq)?"awake":g.mot<=1?"low":(!many&&g.fat>=G0.int.tiredSign*1.5)?"tired":(g.bench||0)>=G0.mot.benchGrace?"bench":null; };
   const st=sq.map(id=>[id,stateK(id)]).filter(x=>x[1]);
-  if(st.length&&r()<V.pState){ const [id,k]=pick(st); S.g.pvoice={ id, text:pick(VOICE[k]), kind:k }; return; }
+  // 同じ選手の同じ話は V.again 試合あける。言葉は性格の話し方で、最近出た文は避ける(→docs/69 B7)
+  const Q=S.g.pvAt||(S.g.pvAt={}), rec=S.g.pvRec||(S.g.pvRec=[]), st1=st.filter(([id,k])=>k!=="bench"||Q[id+k]==null||S.played-Q[id+k]>=V.again);
+  if(st1.length&&r()<V.pState){ const [id,k]=pick(st1), A=(VOICE_P[persOf(id)]||{})[k]||VOICE[k], F=A.filter(t=>!rec.includes(t)), t=pick(F.length?F:A);
+    Q[id+k]=S.played; rec.push(t); if(rec.length>V.recent)rec.shift(); S.g.pvoice={ id, text:t, kind:k }; return; }
   if(r()>=V.p)return;
   const near=[];
   for(const id of sq){ const g=S.g.pl[id];
@@ -15168,7 +15219,7 @@ const TITLES=[
   { id:"fickle",  name:"浮気者",       grade:1, bonus:10,  need:"16人全員を先発で使い、交代を200回以上",
     ok:x=>x.used>=16&&x.subs>=200 },
   { id:"fighter", name:"闘将",         grade:1, bonus:20,  need:"勝ち越し、賞金 100億以上",
-    ok:x=>x.w>x.l&&x.money>=100 },
+    ok:x=>x.w>x.l&&x.prize>=100 },
   { id:"native",  name:"生え抜き",     grade:1, bonus:30,  need:"先発で使った選手が13人以下で、勝ち越した",
     ok:x=>x.used<=13&&x.w>x.l },
   { id:"wander",  name:"迷将",         grade:1, bonus:0,   need:"負け越した",
@@ -15194,6 +15245,7 @@ function termFacts(S){
     dual:pl.filter(g=>g.is>=5&&g.ss>=5&&!g.d55).length,   // 個人・特殊ともに ★5(ついてきた時点で両方 ★5 だった選手は数えない)
     gold:S.ts.gold!=null?S.ts.gold:Object.values(S.g.links).filter(l=>l.lv>=3).length,
     money:S.biz?S.biz.earn:S.money-S.money0,   // 稼いだ額(施設やスタジアムに使っても減らない)
+    prize:S.ts.prize||0,   // 獲得賞金(CLUB MISSION と同じ数。称号と師匠の「賞金」はこちら。→docs/69 A15)
     kpCh:S.ts.kpCh, subs:S.ts.subs, used:S.ts.used.length, topW:S.ts.topW, psoW:S.ts.psoW, psoL:S.ts.psoL };
 }
 /** 絆の深い選手(次の任期についてくる候補)。絆が mono 以上で、深い順に max 人 */
@@ -15442,10 +15494,12 @@ function awCycleEnd(S,out){
   for(const r of awRivalLeague(S)){ const a=S.awAcc[r.id]||(S.awAcc[r.id]={ club:r.club, gl:0, as:0, p:0, w:0, ga:0, gk:r.gk, young:r.young }); a.gl+=r.gl; a.as+=r.as; a.p+=r.p; a.w+=r.w; a.ga+=r.ga; }
   S.lstat={};
 }
+/** この任期に獲ったタイトルの数(S.titles は通算なので絞る。→docs/69 A5) */
+const awTitles=S=>(S.titles||[]).filter(t=>t.term===S.term).length;
 /** 年間最優秀選手の点数(自分の選手) */
 function awPoyMine(S,id){
   const W=TUNING.award.poyW, t=(S.tstat||{})[id]; if(!t||t.ap<TUNING.award.minAp*2)return 0;
-  return t.gl*W.gl+t.as*W.as+t.mvp*W.mvp+(t.rn?t.rs/t.rn:0)*W.rate+(S.titles||[]).length*W.title;
+  return t.gl*W.gl+t.as*W.as+t.mvp*W.mvp+(t.rn?t.rs/t.rn:0)*W.rate+awTitles(S)*W.title;
 }
 /** ライバルの任期の成績: 周ごとの積み上げに、この周の途中の記録を足し、任期の試合数に引き伸ばす */
 function awRivalTerm(S){
@@ -15473,12 +15527,13 @@ function awTermEnd(S){
     .concat(R.filter(r=>r.young===r.id).map(r=>({ id:r.id, club:r.club, v:Math.round(r.poy) })));
   list.push({ key:"young", cand:rk(yMine.concat(yRiv)) });
   // 最優秀監督: 任期の勝率とタイトル。ライバルの監督は、勝ち越したクラブの監督の点数で比べる
-  const rec=S.rec, n=rec.w+rec.d+rec.l, wr=n?rec.w/n:0, me={ id:"mgr", club:"me", me:true, v:Math.round(wr*100+(S.titles||[]).length*A.mgrTitle) };
+  const rec=S.rec, n=rec.w+rec.d+rec.l, wr=n?rec.w/n:0, me={ id:"mgr", club:"me", me:true, v:Math.round(wr*100+awTitles(S)*A.mgrTitle) };
   const rm=R.map(r=>({ id:"mgr:"+r.club, club:r.club, v:Math.round((r.p?r.w/r.p:0)*100+(r.p&&r.w/r.p>0.6?2:0)*A.mgrTitle) }));
   list.push({ key:"mgr", cand:rk([me].concat(rm)) });
   for(const a of list){ const w=a.cand[0]; if(!w)continue; a.win=w; awRecord(S,a.key,w.id,w.v,w.club);
     if(w.club!=="me")continue;
-    S.money+=(A.prize[a.key]||0)*TUNING.biz.incomeK; if(S.biz)S.biz.fans+=A.fans[a.key]||0;
+    // 賞金とファンは、次のクラブに就任したときに付ける(任期の切り替えで資金もファンも初めに戻るため。→docs/69 A12)
+    const B=S.awBonus||(S.awBonus={ money:0, fans:0 }); B.money+=(A.prize[a.key]||0)*TUNING.biz.incomeK; B.fans+=A.fans[a.key]||0;
     if(a.key!=="mgr")(S.awNext||(S.awNext=[])).push({ id:w.id, key:a.key }); else S.mgrAwards=(S.mgrAwards||0)+1; }
   S.tAwards=list.filter(a=>a.win); S.tAwShown=false;
   S.awAcc={}; S.lstat={};
@@ -15495,16 +15550,26 @@ function awNextTerm(S){
 }
 /** 選手の受賞歴の文(カードの裏・調書) */
 const awHonorTxt=(S,id)=>((S&&S.honors&&S.honors[id])||[]).map(h=>"第"+h[0]+"任期 "+AWARDS[h[1]].name);
-/** ライバルの名前(監督の賞は「◯◯ の監督」) */
-const awWho=x=>x.id==="mgr"?"監督(あなた)":/^mgr:/.test(x.id)?teamNameOf(TEAMS[x.club])+" の監督":nameOf(CARDS[x.id]);
+/** 相手クラブの監督の名前(架空。クラブごとに決まっていて、任期が変わっても同じ人) */
+const AW_COACH=["ヴァレンティ","リンドホルム","コルシーニ","ブラックウッド","エスカランテ","ケルナー","ラヴォワ","モンタルド","ウェルズリー","ビジャルバ","ホルツマン","ノルドストレム","ガスペロ","カーライル","モンテイロ","ドラガノフ","サンテリ","ハーグリー","ブランデル","デュメリ","ストランド","ヴェルナッツ","オルドネス","ファン・ヘルデン"];
+const awCoachIx=club=>{ const i=Object.keys(TEAMS).indexOf(club); return i<0?hashStr(club):i; };
+/** 賞の候補の名前。自分は監督の名前 */
+const awWho=x=>x.id==="mgr"?(CL.S&&CL.S.mgr?CL.S.mgr.name:"監督"):/^mgr:/.test(x.id)?AW_COACH[awCoachIx(x.club)%AW_COACH.length]:nameOf(CARDS[x.id]);
+/** 相手クラブの監督の絵の番号。師匠の顔・自分の顔・同じ賞のほかの候補とは別にする */
+function awCoachFace(x,cand){
+  const own=CL.S&&CL.S.mgr?CL.S.mgr.av|0:-1, free=MGR_ART.map((_,i)=>i).filter(i=>i!==own&&!Object.values(MENTORS).some(m=>m.face===i)), used=[];
+  for(const c of cand){ if(!/^mgr:/.test(c.id))continue; let k=awCoachIx(c.club)%free.length; while(used.includes(k)&&used.length<free.length)k=(k+1)%free.length; used.push(k); if(c===x)return free[k]; }
+  return free[0];
+}
 
 /**
  * ゴシップの秘密の情報(スクープ。→docs/38)。DOM に触らない。
  * 新聞の号のゴシップの1つが手がかり(art.scoop)になる → 判子を押すと秘書が調べる(S.scoop.inv)→ 次の試合のあとに報告(S.scoop.rep)→ 2択
+ * 次の相手の情報(pre)だけは、試合の前にその場で報告する(→docs/38 §38.7)
  */
-/** 秘密の種類。rumor … ゴシップの文 / truth … 本当だったときの秘書の報告 / ch … [答え, 結果] / need … 作れる条件 */
+/** 秘密の種類。pre … 次の相手の情報(その試合の前に報告し、試合が終われば消える) / rumor … ゴシップの文 / truth … 本当だったときの秘書の報告 / ch … [答え, 結果] / need … 作れる条件 */
 const SCOOPS={
-  ace:{ name:"エースの負傷", rumor:"{opp}のエース {a}、練習を途中で切り上げる姿が目撃される", truth:"{opp}の {a}、やはり足を痛めているようです。次の試合、そこを突きますか？",
+  ace:{ name:"エースの負傷", pre:true, rumor:"{opp}のエース {a}、練習を途中で切り上げる姿が目撃される", truth:"{opp}の {a}、やはり足を痛めているようです。次の試合、そこを突きますか？",
     ch:[["そこを突く",{ weak:true }],["見なかったことにする",{ fans:"fair" }]] },
   transfer:{ name:"移籍の迷い", rumor:"{p}に国外のビッグクラブが関心か? 関係者は「ノーコメント」", truth:"{p}さん、本当に移籍の話で迷っているようです。",
     ch:[["話を聞く",{ bet:[0.6,"growth","rebel"] }],["放っておく",{ player:"doubt" }]] },
@@ -15514,7 +15579,7 @@ const SCOOPS={
     ch:[["同じ組で練習させる",{ link:true }],["普段どおり",{}]] },
   sponsor:{ name:"社長の思惑", rumor:"{sp}の社長、お忍びでスタジアムに? VIP席に見慣れない姿", truth:"{sp}の社長、協賛を増やすか考えているそうです。おもてなし、しますか？",
     ch:[["もてなす(0.3億)",{ spX2:true }],["普段どおり",{}]] },
-  plan:{ name:"新しい布陣", rumor:"{opp}の監督、非公開練習で新しい布陣を試しているらしい", truth:"{opp}、次の試合で布陣を変えてくるようです。",
+  plan:{ name:"新しい布陣", pre:true, rumor:"{opp}の監督、非公開練習で新しい布陣を試しているらしい", truth:"{opp}、次の試合で布陣を変えてくるようです。",
     ch:[["対策を練る",{ plan:true }],["気にしない",{}]] },
   ob:{ name:"伝説の OB", rumor:"{town}の街で、伝説のOBらしき人物を見かけたとの声", truth:"街で見かけたのは、本当にクラブの伝説の OB でした。クラブのことを気にかけているそうです。",
     ch:[["会いに行く",{ ob:true }],["そっとしておく",{}]] },
@@ -15527,7 +15592,7 @@ const SCOOPS={
     ch:[["休ませる",{ painRest:true }],["様子を見る",{ painBet:true }]] },
   poach:{ name:"引き抜き", lv:3, rumor:"ライバルクラブが{p}に接触か? 代理人の姿も", truth:"{p}さんに、ライバルクラブから引き抜きの話が来ています。",
     ch:[["引き止める(−{kp}億)",{ keep:true }],["本人に任せる",{ player:"doubt" }]] },
-  rest:{ name:"主力の温存", lv:3, rumor:"{opp}、過密日程に悲鳴 ― 主力の疲れが限界か", truth:"{opp}、次の試合で主力を休ませるつもりのようです。",
+  rest:{ name:"主力の温存", lv:3, pre:true, rumor:"{opp}、過密日程に悲鳴 ― 主力の疲れが限界か", truth:"{opp}、次の試合で主力を休ませるつもりのようです。",
     ch:[["全力で叩く",{ rot:true }],["普段どおり",{}]] },
   youth:{ name:"下部組織の逸材", lv:3, rumor:"下部組織のコーチが興奮気味 ―「とんでもないのがいる」", truth:"下部組織に、とんでもない逸材がいるそうです。見に行きますか？",
     ch:[["見に行く(−{yc}億)",{ youth:true }],["今はいい",{}]] },
@@ -15554,7 +15619,7 @@ function scoopMake(S,rng){
   const sq=(S.sq||[]).filter(id=>CARDS[id]&&S.g&&S.g.pl[id]), nx=typeof upcoming==="function"?(upcoming(S,1)||[])[0]:null, opp=nx&&nx.opp&&TEAMS[nx.opp]?nx.opp:null;
   const ace=opp?(TEAMS[opp].kp||(TEAMS[opp].xi||[])[9]):null;
   const ok={ ace:!!(opp&&ace&&CARDS[ace]), transfer:sq.length>0, night:sq.length>0, pair:sq.length>1, sponsor:!!(S.biz&&S.biz.sp), plan:!!opp, ob:!S.obSeed,
-    invest:!!S.biz, ledger:!!S.biz, pain:sq.length>0, poach:sq.length>0, rest:!!opp, youth:!!S.biz, bigsp:!!S.biz };
+    invest:!!S.biz&&TUNING.club.termLen-S.played>=K.investN+2, ledger:!!S.biz, pain:sq.length>0, poach:sq.length>0, rest:!!opp, youth:!!S.biz, bigsp:!!S.biz&&TUNING.club.termLen-S.played>SCHED.length-S.slot+1 };   // 約束の判定・次のスポンサー選びが任期の中に来るときだけ(→docs/69 A13)
   const w=Object.keys(SCOOPS).filter(k=>ok[k]&&(SCOOPS[k].lv||0)<=lv&&!Z.tk.ks.includes(k)).map(k=>[k,K.w[k]||1]); if(!w.length)return null;
   let r=rng()*w.reduce((a,x)=>a+x[1],0), k=w[w.length-1][0]; for(const [kk,v] of w){ if(r<v){ k=kk; break; } r-=v; }
   const a=sq[Math.floor(rng()*sq.length)], b=sq.filter(x=>x!==a)[Math.floor(rng()*Math.max(1,sq.length-1))];
@@ -15563,17 +15628,42 @@ function scoopMake(S,rng){
   Z.tk.ks.push(k);
   return x;
 }
-/** その手がかりを今調べられるか(古くない・ほかを調べていない・報告を待っていない) */
-const scoopCanAsk=(S,sc)=>!!sc&&!sc.asked&&S.played-sc.at<=TUNING.scoop.life&&!scoopOf(S).inv&&!scoopOf(S).rep&&!S.termOver;
-/** 秘書に調べてもらう */
-function scoopAsk(S,sc){ if(!scoopCanAsk(S,sc))return false; sc.asked=true; scoopOf(S).inv=Object.assign({},sc,{ askAt:S.played }); return true; }
+const scoopPre=x=>!!x&&!!SCOOPS[x.k]&&!!SCOOPS[x.k].pre;
+/** 相手の情報が、まだこれからの試合のものか */
+const scoopFresh=(S,x)=>!S.termOver&&x.at===S.played&&((upcoming(S,1)||[])[0]||{}).opp===x.opp;
+/** その手がかりを今調べられるか(古くない・ほかを調べていない・報告を待っていない)。相手の情報は、その試合の前だけ。ほかを調査中でもよい */
+const scoopCanAsk=(S,sc)=>!!sc&&!sc.asked&&!scoopOf(S).rep&&!S.termOver&&(scoopPre(sc)?scoopFresh(S,sc):S.played-sc.at<=TUNING.scoop.life&&!scoopOf(S).inv);
+/** 調べた結果(本当か・ただの噂か)。率は秘書の段で決まる */
+function scoopReport(S,x){
+  const lv=typeof secLv==="function"?secLv(S):0, ok=mulberry32((S.seed^hashStr("scp:"+S.term+":"+S.played))>>>0)()<TUNING.scoop.truth[lv];
+  return Object.assign({},x,{ ok });
+}
+/** 秘書に調べてもらう。相手の情報はその場で報告になる */
+function scoopAsk(S,sc){
+  if(!scoopCanAsk(S,sc))return false;
+  const Z=scoopOf(S), x=Object.assign({},sc,{ askAt:S.played }); sc.asked=true;
+  if(scoopPre(sc))Z.rep=scoopReport(S,x); else Z.inv=x;
+  return true;
+}
+/** 前の作りのセーブ: 試合の終わった相手の情報を片づける。まだこれからなら、その場で報告にする(→docs/38 §38.7) */
+function scoopMigrate(S){
+  const Z=S.scoop; if(!Z)return;
+  if(scoopPre(Z.rep)&&!scoopFresh(S,Z.rep))Z.rep=null;
+  if(scoopPre(Z.inv)){ if(!Z.rep&&scoopFresh(S,Z.inv))Z.rep=scoopReport(S,Z.inv); Z.inv=null; }
+}
+/** 相棒(段4)以上: 新聞を読まなくても、秘書が極秘の情報を直接持ってくる。日程を次へ進めたあとに呼ぶ(相手の情報が次の試合を指すように) */
+function scoopDirect(S){
+  const Z=scoopOf(S), K=TUNING.scoop, lv=typeof secLv==="function"?secLv(S):0;
+  if(lv<4||Z.inv||Z.rep||S.termOver)return;
+  const rng=mulberry32((S.seed^hashStr("scx:"+S.term+":"+S.played))>>>0);
+  if(rng()<K.directP){ const x=scoopMake(S,rng); if(x){ x.asked=true; Z.rep=Object.assign(x,{ ok:rng()<K.truth[lv], direct:true }); } }
+}
 /** 試合のあと(applyResult から): 調べた結果の報告を作る・相手の弱みと采配の対策を使い終える */
 function scoopAfterMatch(S,fx,out){
-  const Z=scoopOf(S), K=TUNING.scoop, lv=typeof secLv==="function"?secLv(S):0;
+  const Z=scoopOf(S), K=TUNING.scoop;
   out=out||[];
-  if(Z.weak&&fx&&fx.opp===Z.weak.opp)Z.weak=null;
-  if(Z.plan&&fx&&fx.opp===Z.plan.opp)Z.plan=null;
-  if(Z.rot&&fx&&fx.opp===Z.rot.opp)Z.rot=null;
+  Z.weak=Z.plan=Z.rot=null;               // 相手の情報は次の1試合だけ
+  if(scoopPre(Z.rep))Z.rep=null;           // 答えないまま試合が終わった相手の情報は消える
   // 出資の約束: 期限までに勝てなければ、ファンが離れる(→docs/53 §53.2)
   if(Z.invest&&S.played-Z.invest.at>=K.investN){ const w=(S.rec?S.rec.w:0)-Z.invest.w0;
     if(w<K.investW&&S.biz){ const d=Math.round(S.biz.fans*K.investFail); S.biz.fans-=d; out.push("📰 出資者が「期待外れ」と語った(ファン −"+d+"人)"); }
@@ -15582,17 +15672,14 @@ function scoopAfterMatch(S,fx,out){
   for(const a of (S.paper||[]).slice(-8)){ const sc=a&&a.scoop; if(!sc||sc.asked||sc.dz||!SCOOPS[sc.k]||!SCOOPS[sc.k].danger||S.played-sc.at<=K.life)continue;
     sc.dz=true; const rng=mulberry32((S.seed^hashStr("scd:"+S.term+":"+S.played+":"+sc.k))>>>0);
     if(rng()<K.ignoreP)scoopHarm(S,sc,rng,out); }
-  // 相棒(段4)以上: 新聞を読まなくても、秘書が極秘の情報を直接持ってくる
-  if(lv>=4&&!Z.inv&&!Z.rep&&!S.termOver){ const rng=mulberry32((S.seed^hashStr("scx:"+S.term+":"+S.played))>>>0);
-    if(rng()<K.directP){ const x=scoopMake(S,rng); if(x){ x.asked=true; Z.rep=Object.assign(x,{ ok:rng()<K.truth[lv], direct:true }); } } }
-  if(Z.inv&&S.played>=Z.inv.askAt){   // 調べ始めた次の試合の結果を反映するとき(S.played はまだ増える前)
-    const lv=typeof secLv==="function"?secLv(S):0, ok=mulberry32((S.seed^hashStr("scp:"+S.term+":"+S.played))>>>0)()<TUNING.scoop.truth[lv];
-    Z.rep=Object.assign({},Z.inv,{ ok }); Z.inv=null;
-  }
+  if(Z.inv&&!Z.rep&&S.played>=Z.inv.askAt){ Z.rep=scoopReport(S,Z.inv); Z.inv=null; }   // 調べ始めた次の試合の結果を反映するとき(S.played はまだ増える前)
 }
+/** その答えで払う額(億) */
+const scoopCost=R=>{ const K=TUNING.scoop; return !R?0:R.spX2?K.spCost:R.ledgerFix?K.ledgerFix:R.keep?K.keepCost:R.youth?K.youthCost:R.bigSp?K.bigSpCost:0; };
 /** 2択に答える。i = 答えの番号(ただの噂のときは i を見ない)。結果の行を返す */
 function scoopAnswer(S,i){
   const Z=scoopOf(S), r=Z.rep; if(!r)return [];
+  if(r.ok&&!canPay(S,-scoopCost((SCOOPS[r.k].ch[i]||[])[1])))return [];   // 足りない答えは選べない(→docs/69 A18)
   Z.rep=null; const out=[];
   if(!r.ok){ out.push("ただの噂だった"); return out; }
   Z.found[r.k]=(Z.found[r.k]||0)+1;
@@ -15867,8 +15954,8 @@ function storyArticle(S,r,st,M){
 const MENTORS={
   fighter:{ name:"ジョルジェ・モウリーノ", face:3, ls:[
     ["勝利の味","「まずは勝て。勝ちの味を知らない者に、闘いは語れない」","5勝する",x=>x.w>=5,{ mot:1 }],
-    ["勝って稼げ","「勝ちは金になる。金はクラブを強くする。賞金を数えながら戦え」","賞金 50億",x=>x.money>=50,{ money:5 }],
-    ["闘う者の証","「勝ち越して、100億を稼いでみせろ。それが闘将の証だ」","勝ち越し・賞金 100億",x=>x.w>x.l&&x.money>=100,null] ] },
+    ["勝って稼げ","「勝ちは金になる。金はクラブを強くする。賞金を数えながら戦え」","賞金 50億",x=>x.prize>=50,{ money:5 }],
+    ["闘う者の証","「勝ち越して、100億を稼いでみせろ。それが闘将の証だ」","勝ち越し・賞金 100億",x=>x.w>x.l&&x.prize>=100,null] ] },
   native:{ name:"ビクトル・デル・ボスコ", face:14, ls:[
     ["顔ぶれを信じろ","「選手を替えるのは簡単だ。信じて使い続けるほうが、よほど難しい」","10試合を先発13人以内で",x=>x.n>=10&&x.used<=13,{ boost:"link", k:1.5 }],
     ["同じ仲間で勝て","「同じ仲間で勝つ。それが、いちばん強い」","20試合を先発13人以内・勝ち越し",x=>x.n>=20&&x.used<=13&&x.w>x.l,{ mot:1 }],
@@ -18157,6 +18244,7 @@ function fitBoard(){
   P(deck,{ "padding-top":B.y+"px", "justify-content":"flex-start", "align-items":"flex-start" });
   P(BD.board,{ flex:"0 0 "+B.w+"px", width:B.w+"px", height:B.h+"px", "margin-left":B.x+"px" });
   P(BD.bench,{ flex:"0 0 "+B.bw+"px", width:B.bw+"px", height:B.h+"px" });
+  benchFit(BD.bench,".cd",document.querySelector("#pad .act"),true);
 }
 /** 盤面に残す印(→docs/63 C2)。得点は見せ終わったぶんだけ数える(試合の計算は先に進んでいるため) */
 function goalMark(id){ BD.goals.set(id,(BD.goals.get(id)||0)+1); }
@@ -18314,7 +18402,8 @@ function bindBenchDrag(el,id){
       d.moved=true; clearTimeout(d.timer); hideInfo();
       if(!d.can){ say(G.M.home.subs+BD.pendingIn.size>=TUNING.squad.subMax?"交代はもう使い切った":"この選手は交代できない"); return; }
       // 盤面の上を自由に動けるよう、控えの列の外(画面の一番上)に浮かせる
-      d.ghost=el.cloneNode(true); d.ghost.className=el.className+" ghost"; document.body.appendChild(d.ghost); bdAptOn(id);
+      d.ghost=el.cloneNode(true); d.ghost.className=el.className+" ghost"; d.ghost.removeAttribute("style");   // 縮めた札も、持ち上げたらふつうの大きさ
+      document.body.appendChild(d.ghost); bdAptOn(id);
       el.classList.add("lifted");
       document.getElementById("board").classList.add("subbing");
     }
@@ -18745,6 +18834,13 @@ function trainPreview(S,i,lv){
 const BR_AX={ O:"攻撃", D:"守備", R:"技術", C:"スタミナ", S:"スピード", P:"パワー" };
 const BR_MAB={ O:"duel", D:"setpiece", S:"dfc", R:"counter", P:"saving", C:"spurt" };   // 相手のいちばんの強み → 合うチームスタイル
 const briefStep=S=>S.g.step==="train"?1:CL.strat?4:CL.scout?3:2;
+/** 全クラブの6つの力の平均(世界ごとに1度だけ) */
+function brAvg(){
+  const W=CL.W, key=CL.S.seed; if(CL.brAv&&CL.brAv.key===key)return CL.brAv.v;
+  const v={}, L=W.clubs.filter(k=>TEAMS[k]).map(k=>vsAxes(Object.assign({},TEAMS[k],{ xiCards:null }),false));
+  for(const a of RADAR_AX)v[a]=L.reduce((s,x)=>s+x[a],0)/(L.length||1);
+  CL.brAv={ key, v }; return v;
+}
 /** いまの段の言葉と印。{ t:言葉, rec:{ rest | train:候補の番号 | comm:種類 | mab:スタイル } } */
 function briefOf(S){
   if(!S||!S.g||CL.flow!=="prep")return null;
@@ -18756,16 +18852,17 @@ function briefOf(S){
     const r=S.mrep, opts=trainOptions(S), has=p=>opts.findIndex(o=>o.sp<0&&!o.ev&&o.param===p);
     const SAY={ off:"前の試合は、シュートが枠に飛びませんでした。攻撃練習がよさそうです。", def:"前の試合は、相手にシュートを多く打たれました。守備練習で備えましょう。", tec:"前の試合は、ボールを持てる時間が短かったです。パス練習がよさそうです。" };
     for(const { p } of matchIssues(r))if(has(p)>=0)return { t:SAY[p], rec:{ train:has(p) } };
-    return { t:r?"前の試合の流れはよかったです。伸ばしたい軸を選びましょう。":"まずは、伸ばしたい軸の練習を選びましょう。", rec:{} };
+    const W=S.last&&(S.last.hg>S.last.ag||(S.last.pso&&S.last.pso[0]>S.last.pso[1]));
+    return { t:!r?"まずは、伸ばしたい軸の練習を選びましょう。":W?"前の試合の流れはよかったです。伸ばしたい軸を選びましょう。":"前の試合は、内容は悪くありませんでした。伸ばしたい軸を選びましょう。", rec:{}, quiet:!!r };   // 勝っていないのに「よかった」と言わない(→docs/69 A10)
   }
   if(st===2){
     const hurt=xi.find(id=>S.g.pl[id].mot===0);
     if(hurt)return { t:nm(hurt)+"さんがケガをしています。メディカルで手当てをしてあげてください。", rec:{ comm:"talk" } };
     for(const k of ["ind","meet","lounge","talk"]){ const id=Object.keys(S.g.pl).find(x=>commSign(S,x,k)); if(id)return { t:nm(id)+"さんの様子が気になります。"+COMM_LABEL[k]+"で声をかけてみては。", rec:{ comm:k } }; }
-    return { t:"今日はラウンジで、選手同士の連携を深めるのはどうでしょう。", rec:{ comm:"lounge" } };
+    return { t:"今日はラウンジで、選手同士の連携を深めるのはどうでしょう。", rec:{ comm:"lounge" }, quiet:true };
   }
   const T=CL.fx&&TEAMS[CL.fx.opp]; if(!T)return null;
-  const ax=vsAxes(T,false), top=RADAR_AX.slice().sort((a,b)=>ax[b]-ax[a])[0];
+  const ax=vsAxes(T,false), av=brAvg(), top=RADAR_AX.slice().sort((a,b)=>(ax[b]-av[b])-(ax[a]-av[a]))[0];   // ほかのクラブと比べて高い所(生の値だと、いつも技術になる。→docs/69 B5)
   if(st===3){ const kp=T.kp&&CARDS[T.kp], ks=kp?styleOfCard(kp):null, pers=(TUNING.coach.pers[persOfClub(T.id)]||{}).name;
     return { t:(kp?"要注意は KP の "+nameOf(kp)+(ks?"("+ks.name+")":"")+"。":"")+"相手の強みは"+BR_AX[top]+"です。"+(pers?"相手監督は"+pers+"型です。":""), rec:{} }; }
   const m=MAB.find(x=>x.id===BR_MAB[top]);
@@ -19513,6 +19610,7 @@ function cabFit(){
   const set=(el,o)=>{ for(const k in o)el.style.setProperty(k,o[k],"important"); };   // SQUAD の盤面の決まり(幅・比率)より強く
   set(p,{ width:B.w+"px", height:B.h+"px", "margin-left":B.x+"px", "margin-top":B.y+"px", "aspect-ratio":"auto" });
   set(sd,{ width:B.bw+"px", "flex-basis":B.bw+"px", height:B.h+"px", "margin-top":B.y+"px" });
+  benchFit(sd.querySelector(".sq-bench"),".sqc",m.querySelector("#cpad .act"),false);
 }
 window.addEventListener("resize",()=>cabFit());
 /* ---- チーム練習の筐体(→docs/61 §61.4) ----
@@ -19704,7 +19802,12 @@ const cmBud=(on,next)=>'<svg class="bud'+(on?' on':'')+(next?' nx':'')+'" viewBo
 function cabSayOf(){
   const S=CL.S; if(!S||!S.g||S.briefOff||CL.flow!=="prep"||CL.tab!=="home"||CL.mu||cmTalking()||(CL.strat&&tcSt().open))return null;
   if(!CL.strat&&!CL.scout&&S.g.step!=="train"&&!commLeft(S))return null;
-  const B=briefOf(S); return B&&B.t?{ k:S.played+":"+briefStep(S)+":"+B.t, t:B.t }:null;
+  const B=briefOf(S), st=briefStep(S), at=S.term+":"+S.played; if(!B||!B.t)return null;
+  // 言うことがあるときだけ話す(→docs/69 B8)。前の試合と同じ勧めが続くあいだは黙る。黄色(ADVICE)で聞けば話す。印はいつも付く
+  const M=S.briefMem||(S.briefMem={}), k=JSON.stringify(B.rec)+(st===3?B.t:""), e=M[st];
+  if(!e||e.at!==at)M[st]={ at, k, run:e&&e.k===k?(e.run||0)+1:0 }; else if(e.k!==k)M[st]={ at, k, run:0 };
+  if(CL.sayAsk!==at+":"+st&&(B.quiet||M[st].run%4>0))return null;
+  return { k:S.played+":"+st+":"+B.t, t:B.t };
 }
 /** もう一度話してもらう(次に描くときに出る) */
 const cabSayAgain=()=>{ const B=ibSt(); B.off=null; B.seen=null; B.hold=0; B.q=[]; };
@@ -19792,7 +19895,7 @@ function trainCabHtml(){
 function prepCab(){
   if(CL.am)return amCab();   // 試合のあと(→docs/66)
   if(CL.flow!=="prep"||!CL.S||!CL.S.g)return null;
-  const adv=f=>()=>{ const g=f(); if(g){ cabSayAgain(); g(); } };
+  const adv=f=>()=>{ const g=f(); if(g){ const S=CL.S; CL.sayAsk=S.term+":"+S.played+":"+briefStep(S); cabSayAgain(); g(); } };
   if(CL.S.g.step==="train")return { k:trKey, ok:trOk, back:trBack, kp:adv(trAdvice) };
   if(CL.scout&&CL.scoutRep){ const close=()=>cabAct("screpclose"), sc=k=>{ const e=document.querySelector("#club .cab-rep .cr-body"); if(e)e.scrollBy({ top:(k==="up"||k==="left"?-1:1)*e.clientHeight*0.6, behavior:"smooth" }); };
     return { k:sc, ok:close, back:close, kp:close }; }   // レポートを開いている間は十字で送り、どれかで閉じる
@@ -20029,7 +20132,7 @@ function sqBind(pitch){
   bench.addEventListener("pointermove",e=>{
     if(!b||e.pointerId!==b.pid)return;
     if(!b.moved&&Math.hypot(e.clientX-b.x0,e.clientY-b.y0)<10)return;
-    if(!b.moved){ sqAptOn(pitch,b.id); b.moved=true; b.g=b.el.cloneNode(true); b.g.classList.add("sq-ghost");
+    if(!b.moved){ sqAptOn(pitch,b.id); b.moved=true; b.g=b.el.cloneNode(true); for(const k of ["transform","transform-origin","margin-bottom","height","min-height","flex-basis","overflow"])b.g.style.removeProperty(k); b.g.classList.add("sq-ghost");
       // 写しは控えと同じ枠組み(#club の中の sq-3col > sq-bench)に入れて、控えの札と同じ見た目のまま指についてくる
       b.w=document.createElement("div"); b.w.className="sq-3col sq-ghost-wrap"; b.w.innerHTML='<div class="sq-bench"></div>'; b.w.firstChild.appendChild(b.g); document.getElementById("club").appendChild(b.w); b.el.classList.add("dragging"); }
     b.g.style.left=e.clientX+"px"; b.g.style.top=(e.clientY-24)+"px";
@@ -20345,7 +20448,7 @@ function secLine(S){
   if(tiredStarters(S)>=TUNING.voice.manyTired)return secSay(S,"tiredMany");   // 多くの選手が疲れを訴えている(→docs/14 §14.81)
   if(teamFatigue(S)>=TUNING.grow.int.tiredSign)return secSay(S,"tired");
   if(sign)return secSay(S,"sign",{ n:sign });
-  if(fx.ko&&/決勝/.test(fx.label))return secSay(S,"final",{ c:COMPS[fx.comp].name });
+  if(isFinal(fx))return secSay(S,"final",{ c:COMPS[fx.comp].name });
   if(S.played===0)return secRecall(S)||secSay(S,"welcome");   // 任期2以降の幕開けは、秘書が振り返る(→docs/59 §59.6)
   return secSay(S,"next");
 }
@@ -20354,7 +20457,7 @@ function hypeOf(S,fx){
   const t=tierOf(fx.opp), me=S.grade+1;
   if(fx.kind==="friendly")return "腕試しの一戦。";
   if(fx.agg)return "第1試合の結果を背負って、勝負の第2戦。";
-  if(/決勝/.test(fx.label))return "頂点まで、あと一つ。";
+  if(isFinal(fx))return "頂点まで、あと一つ。";
   if(fx.kind==="league"&&S.league.done===13)return "リーグ最終節。";
   if(t>=me+2)return "強豪への挑戦。番狂わせを起こせ。";
   if(t<=me-1)return "取りこぼしは許されない。";
@@ -20460,7 +20563,7 @@ function secNeeded(S){
   const g=S.g, fx=CL.fx;
   if(S.sq.slice(0,11).some(id=>g.pl[id]&&g.pl[id].mot===0)&&g.step!=="ready")return true;   // ケガ
   if(fx&&fx.kind==="friendly"&&(Object.values(g.pl).some(p=>p.q||p.sq)||Object.values(g.links).some(l=>l.gold)))return true;   // 兆し
-  if(fx&&fx.ko&&/決勝/.test(fx.label||""))return true;
+  if(isFinal(fx))return true;
   if(secRepHint(S)||secHofHint(S))return true;
   return S.played===0;                            // 最初のあいさつ
 }
@@ -20768,6 +20871,13 @@ function titleSetHtml(){
 /* ---- クラブオファー(→docs/16)。任期の始めに3つのクラブから選ぶ。見比べられるように、格・ファン・資金・スタジアム・施設・成長グラフ・期待を並べる ---- */
 const OF_DIV_LABEL=["Premier Div","1st Div","2nd Div"];   // オファーの div(1〜3)→ Div の名前(→docs/19)
 const misLevelTxt=p=>p>=0.4?"多い":p>=0.25?"ふつう":"少ない";
+/** 名前が空のとき: 知らせて、その欄へ送る(→docs/69 A8) */
+function needName(f,t){
+  infoBar([t]); const el=document.querySelector('#club [data-f="'+f+'"]'); if(!el)return;
+  el.scrollIntoView({ block:"center" }); el.focus({ preventScroll:true });
+}
+/** 契約の前に、エンブレムの字をいまの名前に合わせる */
+const eeSync=c=>{ if(c.emb&&Array.isArray(c.emb.parts))eeDesign(c,c.name); };
 function offerCardHtml(o,i){
   const R=OF_REGIONS.find(r=>r.id===o.region), rare=o.rare?OF_RARES.find(x=>x.id===o.rare):null, G=TUNING.grow.graph, v={};
   for(const a in o.graph)v[a]=o.graph[a]/G.max;
@@ -20839,7 +20949,7 @@ function scoopRepHtml(){
   const X=SCOOPS[r.k];
   return '<section class="sec sec-ev scoop-rep">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">SCOOP</em></b>'+
     '<p>'+(r.direct?'極秘の情報です。':'')+(r.ok?scoopFill(X.truth,r):'「'+scoopFill(X.rumor,r)+'」の件、調べてみましたが、ただの噂でした。')+'</p>'+   // 相棒からは新聞を通さず直接(→docs/53 §53.3)
-    '<div class="sec-ch">'+(r.ok?X.ch.map((c,i)=>'<button class="btn ch" data-act="scoopans" data-i="'+i+'">'+scoopFill(c[0],r)+'</button>').join(""):'<button class="btn ch" data-act="scoopans" data-i="0">わかった</button>')+'</div></div></section>';
+    '<div class="sec-ch">'+(r.ok?X.ch.map((c,i)=>'<button class="btn ch" data-act="scoopans" data-i="'+i+'"'+(canPay(S,-scoopCost(c[1]))?'':' disabled')+'>'+scoopFill(c[0],r)+'</button>').join(""):'<button class="btn ch" data-act="scoopans" data-i="0">わかった</button>')+'</div></div></section>';
 }
 /** 秘書の誘導: まだ読んでいない号に、調べられる手がかりがあるとき(→docs/38 §38.5) */
 function scoopNudgeHtml(){
@@ -20855,7 +20965,7 @@ function tagEventHtml(){
   if(!ev||S.termOver)return "";
   return '<section class="sec sec-ev tag-ev">'+secAv(S)+
     '<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">EVENT</em></b><p>'+tagEventText(S,ev)+'</p>'+
-    '<div class="sec-ch">'+ev.ch.map((c,i)=>'<button class="btn ch" data-act="tagev" data-i="'+i+'">'+c[0]+'</button>').join("")+'</div></div></section>';
+    '<div class="sec-ch">'+ev.ch.map((c,i)=>'<button class="btn ch" data-act="tagev" data-i="'+i+'"'+(canPay(S,c[1].money)?'':' disabled')+'>'+c[0]+'</button>').join("")+'</div></div></section>';
 }
 /** 好採点が続いた選手の特性を選ぶ(→docs/23 §23.13 B): いちばん合う特性(◎)・ほかの2つ・付けない */
 function traitPropHtml(){
@@ -20893,12 +21003,14 @@ const EE_TPL=[
 ];
 const EE_PART_LABEL={ crest:"紋章", text:"文字", ribbon:"リボン", orn:"外装" };
 const EE_COL_LABEL={ home:"地", away:"柄", third:"3色目", ink:"おまかせ", gold:"金", white:"白", black:"黒" };
+/** 名前から決まる字: 文字は略称の3字、上のリボンは英字の名前 */
+const eeAutoText=(c,name,q)=>{ const short=(c.short||clubAbbr(name)).toUpperCase(); return q.t==="ribbon"?(q.pos==="top"?embTxt(String(name).replace(/[^A-Za-z ]/g,""),12)||short:""):short.slice(0,3); };
 /** いまの下書きを v2(パーツの並び)にそろえる。旧い並べ方の文字は、動かせる文字に直す */
 function eeDesign(c,name){
   const e=c.emb||{};
-  if(Array.isArray(e.parts))return e;
+  if(Array.isArray(e.parts)){ e.parts.forEach(p=>{ if(p.auto)p.s=eeAutoText(c,name,p); }); return e; }   // 自分で打ち替えていない字は、いまの名前・略称に合わせる(→docs/69 A7)
   const d=embDesign("azr",name,e,c.color), short=(c.short||clubAbbr(name)).toUpperCase();
-  const parts=embParts(d).map(p=>p.t==="text"&&p.lay?{ t:"text", s:short.slice(0,3), font:"serif", x:50, y:64, size:short.length>2?28:38, c:p.c }:p);
+  const parts=embParts(d).map(p=>p.t==="text"&&p.lay?{ t:"text", s:short.slice(0,3), auto:1, font:"serif", x:50, y:64, size:short.length>2?28:38, c:p.c }:p);
   c.emb={ v:2, shape:d.shape, field:d.field, home:d.home, away:d.away, ink:d.ink, parts };
   return c.emb;
 }
@@ -20955,21 +21067,21 @@ function eeAct(op,v){
   const num=x=>/^-?[\d.]+$/.test(x)?+x:x;
   if(op==="tab"){ CL.eeTab=v; return; }
   if(op==="pick"){ CL.eeSel=+v; return; }
-  if(op==="tpl"){ const T=JSON.parse(JSON.stringify(EE_TPL[+v].e)), short=(c.short||clubAbbr(name)).toUpperCase();
-    T.parts.forEach(q=>{ if(q.t==="text")q.s=short.slice(0,3); if(q.t==="ribbon")q.s=q.pos==="top"?embTxt(String(name).replace(/[^A-Za-z ]/g,""),12)||short:""; });
+  if(op==="tpl"){ const T=JSON.parse(JSON.stringify(EE_TPL[+v].e));
+    T.parts.forEach(q=>{ if(q.t==="text"||q.t==="ribbon"&&q.pos==="top")q.auto=1; if(q.t==="text"||q.t==="ribbon")q.s=eeAutoText(c,name,q); });
     c.emb=Object.assign({ v:2, home:e.home, away:e.away, third:e.third, ink:e.ink },T); CL.eeSel=0; return; }
   if(op==="set"){ const [k,x]=kv(v); e[k]=num(x); return; }
   if(op==="col"){ const [k,x]=kv(v); e[k]=x; if(k==="home")c.color=(embHueById(x)||{}).hex||c.color; return; }
   if(op==="add"){ if(P.length>=EMB_MAXPARTS)return;
-    const q=v==="crest"?{ t:"crest", k:"star", x:50, y:50, s:0.6, c:"ink" }:v==="text"?{ t:"text", s:(c.short||clubAbbr(name)).toUpperCase().slice(0,3), font:"serif", x:50, y:64, size:28, c:"ink" }
+    const q=v==="crest"?{ t:"crest", k:"star", x:50, y:50, s:0.6, c:"ink" }:v==="text"?{ t:"text", s:(c.short||clubAbbr(name)).toUpperCase().slice(0,3), auto:1, font:"serif", x:50, y:64, size:28, c:"ink" }
       :v==="ribbon"?{ t:"ribbon", pos:P.some(x=>x.t==="ribbon"&&x.pos==="bottom")?"top":"bottom", s:"", c:"gold" }:{ t:"orn", k:"crown" };
     P.push(q); CL.eeSel=P.length-1; return; }
   if(!p)return;
   if(op==="del"){ P.splice(sel,1); CL.eeSel=Math.max(0,sel-1); return; }
   if(op==="z"){ const j=sel+(+v); if(j<0||j>=P.length)return; P.splice(sel,1); P.splice(j,0,p); CL.eeSel=j; return; }
   if(op==="pset"){ const [k,x]=kv(v); p[k]=num(x); if(k==="f")p.f=x==="1"; return; }
-  if(op==="key"){ const max=p.t==="ribbon"?12:4; if(p.t!=="text"&&p.t!=="ribbon")return; p.s=embTxt((p.s||"")+v,max); return; }
-  if(op==="bs"){ p.s=String(p.s||"").slice(0,-1); return; }
+  if(op==="key"){ const max=p.t==="ribbon"?12:4; if(p.t!=="text"&&p.t!=="ribbon")return; p.s=embTxt((p.s||"")+v,max); delete p.auto; return; }
+  if(op==="bs"){ p.s=String(p.s||"").slice(0,-1); delete p.auto; return; }
   if(op==="mv"&&(p.t==="crest"||p.t==="text")){ const [dx,dy]=v.split(",").map(Number); p.x=clamp((p.x!=null?p.x:50)+dx,0,100); p.y=clamp((p.y!=null?p.y:50)+dy,0,100); return; }
   if(op==="sz"){ if(p.t==="crest")p.s=clamp(+((p.s||1)+(+v)*0.05).toFixed(2),0.2,1.4); else if(p.t==="text")p.size=clamp((p.size||28)+(+v)*2,8,48); return; }
 }
@@ -21047,7 +21159,7 @@ function secPickHtml(title){
     const f=secArt(x.id,"full");
     return '<button class="sp'+(S.sec.id===x.id?' on':'')+'" data-act="secpick" data-v="'+x.id+'">'+(f?'<img class="sp-full" src="'+f+'" alt="">':'')+
       '<span class="sp-tx"><b>'+x.name+'</b><small>'+x.desc+' ・ '+SEC_LV_LABEL[lv]+'</small>'+
-      '<i>「'+SEC_LINES[x.id].hello+'」</i></span></button>'; }).join("")+'</section>';
+      '<i>「'+secHello(S,x.id)+'」</i></span></button>'; }).join("")+'</section>';
 }
 /** クラブ新聞の紙面(ヨーロッパのタブロイド紙風)。i … S.paper の番号 */
 /**
@@ -21227,7 +21339,7 @@ function paperP3More(a){
 function scoopStamp(a){
   const S=CL.S, sc=a.scoop, Z=scoopOf(S);
   if(scoopCanAsk(S,sc))return '<button class="pp-scoop" data-act="scoop" data-v="'+a.term+':'+a.no+'">SCOOP?</button>';
-  if(sc.asked)return '<i class="pp-scoop '+(Z.inv&&Z.inv.at===sc.at||Z.rep&&Z.rep.at===sc.at?'on">調査中':'done">調査済み')+'</i>';
+  if(sc.asked)return '<i class="pp-scoop '+(Z.inv&&Z.inv.at===sc.at||Z.rep&&Z.rep.at===sc.at&&!scoopPre(sc)?'on">調査中':'done">調査済み')+'</i>';
   return '';
 }
 function paperPage3(a){
@@ -21543,7 +21655,7 @@ function onClubClick(e){
   if(act==="comm")CL.chat=null;
   if(act==="sub"){ CL.secOpen=false; CL.sub[b.dataset.k]=b.dataset.v; if(b.dataset.v!=="set")CL.set=false; showClub(true); return; }   // CLUB と MANAGER の紙を開く・閉じる
   if(act==="tab"){ CL.cab=null; CL.sub.club="club"; CL.sub.mgr="pro"; CL.sub.sea="top"; CL.set=false; CL.tab=b.dataset.v; CL.sel=null; CL.sqSel=null; CL.secOpen=false; CL.oppView=null; CL.oppSel=null; CL.brView=null; showClub(); return; }
-  if(act==="secpick"){ chooseSec(S,b.dataset.v); CL.secOpen=false; CL.msg=[secOf(S).name+"「"+SEC_LINES[secOf(S).id].hello+"」"]; save(); showClub(true); return; }
+  if(act==="secpick"){ chooseSec(S,b.dataset.v); CL.secOpen=false; CL.msg=[secOf(S).name+"「"+secHello(S,secOf(S).id)+"」"]; save(); showClub(true); return; }
   if(act==="secopen"){ CL.secOpen=true; showClub(true); return; }
   if(act==="tutgo"){ tutMatchStart(); return; }
   if(act==="mtyes"||act==="mtno"){ mentorAnswer(CL.S,act==="mtyes"); persist(CL.S); showClub(); return; }   // 師弟関係(→docs/53 §53.9)
@@ -21563,7 +21675,7 @@ function onClubClick(e){
   if(act==="brieftg"){ S.briefOff=!S.briefOff; cabSayAgain(); save(); showClub(true); return; }   // 秘書のアドバイスを出さない(→docs/46)
   if(act==="paperclose"){ CL.paperI=null; CL.ppPg=0; ppoClose(()=>showClub()); return; }
   if(act==="scoop"){ const [t,n]=b.dataset.v.split(":").map(Number), a=(S.paper||[]).find(x=>x.term===t&&x.no===n);   // 秘書に調べてもらう(→docs/38)
-    if(a&&scoopAsk(S,a.scoop)){ save(); infoBar(["🔎 "+secOf(S).name+" が調べてくれる(次の試合のあとに報告)"]); } showClub(true); return; }
+    if(a&&scoopAsk(S,a.scoop)){ save(); infoBar(["🔎 "+secOf(S).name+(scoopPre(a.scoop)?" が調べてきた(HOME で報告)":" が調べてくれる(次の試合のあとに報告)")]); } showClub(true); return; }
   if(act==="scoopans"){ const out=scoopAnswer(S,+b.dataset.i); CL.msg=out; save(); showClub(true); return; }
   if(act==="none")return;
   { const P=prepCab(); if(P&&/^cab(k|ok|back|kp)$/.test(act)){ if(act==="cabk")P.k(b.dataset.k); else if(act==="cabok")P.ok(); else if(act==="cabkp"){ if(P.kp)P.kp(); } else P.back(); return; } }
@@ -21596,7 +21708,7 @@ function onClubClick(e){
   if(act==="licav"){ (CL.draft||(CL.draft={})).av=+b.dataset.v; showClub(true); return; }
   if(act==="mav"){ if(setManagerAvatar(S,+b.dataset.v))save(); showClub(true); return; }   // 絵を選んでも編集は開いたまま(閉じるは下の ▲)
   if(act==="avopen"){ CL.avOpen=!CL.avOpen; showClub(true); return; }
-  if(act==="license"){ const d=CL.draft||{}; if(registerManager(S,d.mname,d.birth,d.av|0)){ CL.draft=null; save(); } else CL.msg=["監督名を入れてください"]; showClub(true); return; }
+  if(act==="license"){ const d=CL.draft||{}; if(registerManager(S,d.mname,d.birth,d.av|0)){ CL.draft=null; save(); } else{ showClub(true); needName("mname","監督名を入れてください"); return; } showClub(true); return; }
   if(act==="ctown"||act==="ccolor"){ const c=CL.draft.c; if(act==="ctown")c.town=b.dataset.v; else{ c.color=b.dataset.v; c.emb=Object.assign({},c.emb,{ home:b.dataset.v }); } showClub(true); return; }   // 選んだ色はエンブレムの地の色にも(名前の色の言葉より優先)
   if(act==="emb"){ const c=CL.draft.c; c.emb=Object.assign({},c.emb,{ [b.dataset.k]:b.dataset.v }); showClub(true); return; }
   if(act==="embauto"){ const c=CL.draft.c; c.emb={}; CL.eeSel=0; showClub(true); return; }
@@ -21610,10 +21722,10 @@ function onClubClick(e){
     if(c&&signClub(S,{ name:c.name, short:c.short, town:c.town, color:c.color,
       emblem:Object.keys(c.emb).length?Object.assign(embDesign("azr",c.name,c.emb,c.color),{ text:undefined }):null })){ CL.draft.c=null; CL.clubEdit=false; save(); infoBar(["クラブの設定を保存した"]); }
     else infoBar(["クラブ名を入れてください"]); showClub(true); return; }
-  if(act==="contract"){ const c=CL.draft&&CL.draft.c;
+  if(act==="contract"){ const c=CL.draft&&CL.draft.c; if(c&&c.name)eeSync(c);
     if(c&&signClub(S,{ name:c.name, short:c.short, town:c.town, color:c.color,
-      emblem:Object.keys(c.emb).length?Object.assign(embDesign("azr",c.name,c.emb,c.color),{ text:undefined }):null })){ CL.draft=null; save(); }
-    else CL.msg=["クラブ名を入れてください"]; showClub(true); return; }
+      emblem:Object.keys(c.emb).length?Object.assign(embDesign("azr",c.name,c.emb,c.color),{ text:undefined }):null })){ CL.draft=null; save(); showClub(); return; }   // 次の画面は頭から(→docs/69 A9)
+    showClub(true); needName("cname","クラブ名を入れてください"); return; }
   if(act==="stad"&&b.dataset.v==="1"&&!b.dataset.ok){ const o=S.biz.offer; if(!o||S.money<o.cost)return; const sd=TUNING.biz.stad[o.lv-1];   // 大金を使う前に確認
     CL.confirm={ act:"stad", v:"1", cost:o.cost, title:"スタジアムを「"+sd.name+"」に", eff:"収容 "+(sd.cap/10000).toFixed(1)+"万人" }; showClub(true); return; }
   if(act==="stad"){ CL.confirm=null; const yes=b.dataset.v==="1", q=stadOfferQ(S);   // 答えた話を残す(トークと同じ。→docs/14 §14.197)
@@ -21716,7 +21828,8 @@ function onClubClick(e){
   else if(act==="kout"){ CL.kOut=b.dataset.id; CL.kFlip2=false; CL.kTo=".km-cmp"; showClub(true); }
   else if(act==="swap"&&CL.sel){
     const out=b.dataset.id, inn=CL.sel;
-    if(swapSquad(S,out,inn)){ if(typeof paperNews==="function")paperNews(S,{ t:"join", id:inn });   // 次の号の話題 CL.msg=["登録: "+cname(out)+" → "+cname(inn)+"(次の試合から使える)"].concat(S.joinLines||[]); CL.sel=null; CL.kSwap=false; CL.kOut=null; save();
+    if(swapSquad(S,out,inn)){ if(typeof paperNews==="function")paperNews(S,{ t:"join", id:inn });   // 次の号の話題
+      CL.msg=["登録: "+cname(out)+" → "+cname(inn)+"(次の試合から使える)"].concat(S.joinLines||[]); CL.sel=null; CL.kSwap=false; CL.kOut=null; save();
       // 通知バーで「〇〇 がチームに参加しました」(加わった選手のタグの知らせが続く。→docs/14 §14.126)
       { const jl=[nameOf(CARDS[inn])+" がチームに参加しました"].concat(S.joinLines||[]); setTimeout(()=>infoBar(jl),0); } S.joinLines=null; }
     showClub(true);
@@ -21785,6 +21898,20 @@ function deckBox(dw,dh){
   const P=TUNING.play, bw=TUNING.view.cabBench, y=TUNING.view.cabTop, ah=dh-y-P.boardFoot;
   const w=Math.min(dw-2*bw,Math.round(ah*P.boardAspect)), h=Math.min(ah,Math.round(w/P.boardAspect));
   return { x:Math.round((dw-w)/2), y, w, h, bw, dw, dh };
+}
+/**
+ * 控えの札を、右の操作盤の上端までに必ず5枚とも収める(→docs/69 A1)。背の高い画面ではふだんの大きさと間のまま。
+ * 足りなければ、間を詰める → 札の下の余白を切る(crop: 体力のゲージが無い試合だけ)→ 札を縮める、の順
+ */
+function benchFit(el,sel,pad,crop){
+  const L=el?[...el.querySelectorAll(sel)]:[]; if(!L.length||!pad)return;
+  const V=TUNING.view.bench, n=L.length, P=(e,o)=>{ for(const k in o)o[k]==null?e.style.removeProperty(k):e.style.setProperty(k,o[k],"important"); };
+  const top=el.getBoundingClientRect().top, end=pad.getBoundingClientRect().top-V.foot, full=n*V.h+(n-1)*V.gap;
+  if(top+V.top+full<=end){ P(el,{ "padding-top":null, gap:null }); L.forEach(e=>P(e,{ transform:null, "transform-origin":null, "margin-bottom":null, height:null, "min-height":null, "flex-basis":null, overflow:null })); return; }
+  const room=Math.max(60,end-top-V.topMin), h=crop?Math.max(V.hMin,Math.min(V.h,(room-(n-1)*V.gapMin)/n)):V.h;
+  const k=Math.min(1,(room-(n-1)*V.gapMin)/(n*h)), g=Math.max(V.gapMin,Math.min(V.gap,(room-n*h*k)/Math.max(1,n-1)));
+  P(el,{ "padding-top":V.topMin+"px", gap:g+"px" });
+  L.forEach(e=>P(e,{ height:h+"px", "min-height":"0", "flex-basis":h+"px", overflow:h<V.h?"hidden":null, transform:k<1?"scale("+k.toFixed(3)+")":"none", "transform-origin":"50% 0", "margin-bottom":(-h*(1-k)).toFixed(1)+"px" }));
 }
 /** 台の芝の絵。縞はタッチラインの外までそのまま続く。帯の境目はポジションの判定、ペナルティエリアは反則の判定と同じ値。id … 絵の中の名前の頭(2つの台が同時に文書にあるため) */
 function deckTurfSvg(B,id){
@@ -22059,7 +22186,11 @@ const tkRestCh=()=>tkCh([["rest",TK_A.rest]]);
 function tkDoneNow(S){ return tkHasDone(S)?talkDoneHtml(CL.tkDone,secAv(S),secOf(S).name,"MATCH").replace(/<\/div><\/section>$/,()=>(tkRest()?tkRestCh():"")+"</div></section>"):""; }
 /** 空いた枠は休みにもできる、のひとこと。端末のいちばん下 */
 function tkRestHtml(S){
-  return !tkRest()||tkHasDone(S)?"":'<section class="sec sec-ev">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">MATCH</em></b><p>'+tkSay("restAsk")+'</p>'+tkRestCh()+'</div></section>';
+  if(!tkRest()||tkHasDone(S))return "";
+  // 同じ大会の空き枠で話すのは最初の1回と、疲れた先発が多いとき。ほかは返事だけを置く(→docs/69 B6)
+  const T=S.term+":"+S.cyc, R=S.restSay&&S.restSay.t===T?S.restSay:(S.restSay={ t:T, m:{} }), c=CL.fx.missed, me=tkKey(S); if(!R.m[c])R.m[c]=me;
+  if(R.m[c]!==me&&tiredStarters(S)<TUNING.voice.manyTired)return '<section class="sec sec-ev tk-rs"><div>'+tkRestCh()+'</div></section>';
+  return '<section class="sec sec-ev">'+secAv(S)+'<div><b class="sec-nm">'+secOf(S).name+'<em class="sec-tag">MATCH</em></b><p>'+tkSay("restAsk")+'</p>'+tkRestCh()+'</div></section>';
 }
 
 /* ---- 動き ---- */
@@ -22535,7 +22666,7 @@ function routeModalHtml(){
   }
   const t=mtActive(S); if(!t)return "";
   const Z=mtOf(S), M=MENTORS[t], x=mentorFacts(S), end=Z.step>=3;
-  const now={ fighter:Z.step===0?'いま '+x.w+'勝':'いま '+Math.round(x.money)+'億', native:'いま '+x.n+'試合・'+x.used+'人', magic:'いま '+x.kpCh+'回・'+Math.round(x.wr*100)+'%',
+  const now={ fighter:Z.step===0?'いま '+x.w+'勝':'いま '+Math.round(x.prize)+'億', native:'いま '+x.n+'試合・'+x.used+'人', magic:'いま '+x.kpCh+'回・'+Math.round(x.wr*100)+'%',
     tactician:'いま '+x.koWins+'回', factory:'いま '+x.dual+'人', master:'いま '+x.titles+'つ・'+Math.round(x.wr*100)+'%' }[t];
   return dkModal("MENTOR",'data-act="rtclose"','<section class="dk-rd"><b class="nm">'+M.name+'<small>'+TITLES.find(z=>z.id===t).name+'</small></b>'+(end?'<p>「もう教えることはない。あとは、君の手で掴め」</p>':'')+
     '<ol>'+M.ls.map((L,j)=>j>Z.step?'':'<li class="'+(j<Z.step?'on':'')+'"><b>LESSON '+(j+1)+' ・ '+L[0]+'</b>'+(j===Z.step?'<p>'+L[1]+'</p><p class="nx"><em>NEXT</em>'+L[2]+'('+now+')</p>':'')+'</li>').join("")+'</ol></section>');
@@ -26090,7 +26221,7 @@ function lockerSpeakers(last,RT){
 }
 function lockerSay(sp,res){
   const k=sp.kind==="mvp"?(res==="WIN"?"mvpW":res==="LOSE"?"mvpL":"mvpD"):sp.kind;
-  const list=LOCKER_VOICE[k]||LOCKER_VOICE.mvpD, S=CL.S;
+  const S=CL.S, list=(k==="mvpW"&&VOICE_SCENE.mvp[persOf(sp.id)])||LOCKER_VOICE[k]||LOCKER_VOICE.mvpD;   // 勝った試合の主役は、性格の話し方で(→docs/69 B7)
   return list[hashStr("lk:"+S.term+":"+S.played+":"+sp.id)%list.length];
 }
 /**
@@ -26167,12 +26298,12 @@ function sceneHof(list,go){
 }
 function sceneAwards(list,go){
   const S=CL.S; let i=0;
-  const face=x=>x.id==="mgr"?(S.mgr?mgrArt(S.mgr.av,"full"):null):/^mgr:/.test(x.id)?null:(CARDS[x.id]?artSrc(CARDS[x.id],"stand"):null);
+  const face=(x,cand)=>x.id==="mgr"?(S.mgr?mgrArt(S.mgr.av,"full"):null):/^mgr:/.test(x.id)?mgrArt(awCoachFace(x,cand),"full"):(CARDS[x.id]?artSrc(CARDS[x.id],"stand"):null);
   const club=x=>x.club==="me"?myTeam(S):Object.assign({ id:x.club },TEAMS[x.club]);
   const one=()=>{ const a=list[i]; if(!a){ go(); return; } const A=AWARDS[a.key], mine=a.win.club==="me";
     sceneShow("sc-award",
       '<div class="aw-head"><small>'+A.en+'</small><b>'+A.name+'</b><i>第'+S.term+'任期 ・ '+(i+1)+' / '+list.length+'</i></div>'+
-      '<div class="aw-noms">'+a.cand.map((x,k)=>{ const f=face(x);
+      '<div class="aw-noms">'+a.cand.slice().sort((x,y)=>hashStr("aw:"+S.term+":"+a.key+":"+x.id)-hashStr("aw:"+S.term+":"+a.key+":"+y.id)).map((x,k)=>{ const f=face(x,a.cand);
         return '<div class="aw-nom'+(x===a.win?' win':'')+(x.club==="me"?' me':'')+'" style="animation-delay:'+(0.25+k*0.25).toFixed(2)+'s">'+
           '<div class="aw-pic">'+(f?'<img src="'+f+'" alt="">':emblemSvg(club(x),44))+'</div><b>'+awWho(x)+'</b><small>'+teamNameOf(club(x))+'</small></div>'; }).join("")+'</div>'+
       '<div class="aw-win'+(mine?' me':'')+'"><small>WINNER</small><b>'+awWho(a.win)+'</b>'+(mine?'<em>'+myTeam(S).name+'</em>':'<em>'+teamNameOf(club(a.win))+'</em>')+'</div>'+
@@ -26201,7 +26332,7 @@ function sceneCard(id,isNew,go){
           '<div class="pk-body" style="clip-path:'+packClip("body")+'">'+(typeof LOGO_IMG!=="undefined"?'<img class="pk-logo" src="'+LOGO_IMG.white+'" alt="WCC/F">':'<b>WCC/F</b>')+'<i></i><em class="pk-crimp"></em></div></div>'+
         '<i class="pk-slash"></i>'+   // レアの閃光(破れ目に沿って走る。→docs/14 §14.173)
       '</div></div>'+
-    '<div class="pk-msg"><b class="pk-pull">PULL<i>↓</i></b></div>',   // パックを下へ引き出す(→docs/14 §14.62)
+    '<div class="pk-msg"><b class="pk-pull" data-sc="flip">PULL<i>↓</i></b></div>',   // パックを下へ引き出す(→docs/14 §14.62)
     { lock:500 });
   SC.card={ r, shown, promo, isNew, c, go, stage:0, atle:c.rar==="A" };
   // オールタイムレジェンドは金のあと、もう一段「黒い金」に染まる(→docs/14 §14.231)
@@ -26245,7 +26376,7 @@ function packStep(){
   const slot=SC.el.querySelector(".pk-slot"), msg=SC.el.querySelector(".pk-msg");
   if(K.stage===0){
     K.stage=1; slot.classList.replace("st0","st1"); slot.classList.add("om-"+K.shown);
-    msg.innerHTML='<b class="pk-pull rip">RIP A PACK!<i>↗</i></b>';   // PULL と同じ表し方(→docs/14 §14.172)
+    msg.innerHTML='<b class="pk-pull rip" data-sc="flip">RIP A PACK!<i>↗</i></b>';   // PULL と同じ表し方(→docs/14 §14.172)
     sndPull(); if(K.shown!=="W")setTimeout(()=>sndShimmer(K.shown==="L"),420);
     SC.promoT=K.promo?setTimeout(()=>SC.promote&&SC.promote(),TUNING.pack.promoMs):0;
     if(!K.promo){ SC.promote=null; SC.armA(); }
@@ -26316,7 +26447,7 @@ function sceneAct(act,b){
   if(act==="snd"){ sndUnlock(); sndSetOn(!SND.on); b.textContent=SND.on?"🔊 音あり":"🔇 音なし"; sndUi("ok"); return; }
   if(act==="cardgo"){ if(SC.busy||!SC.cardGo)return; sndUi("tap"); const f=SC.cardGo; SC.cardGo=null; SC.busy=true; packExit(f); return; }
   if(act==="flip"){
-    if(SC.packMoved){ SC.packMoved=false; return; }   // なぞった直後のタップは数えない
+    if(SC.packMoved){ SC.packMoved=false; if(b.classList.contains("pk-pack"))return; }   // なぞった直後のタップは数えない
     packStep();
   }
 }

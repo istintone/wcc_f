@@ -9,6 +9,20 @@ function deckBox(dw,dh){
   const w=Math.min(dw-2*bw,Math.round(ah*P.boardAspect)), h=Math.min(ah,Math.round(w/P.boardAspect));
   return { x:Math.round((dw-w)/2), y, w, h, bw, dw, dh };
 }
+/**
+ * 控えの札を、右の操作盤の上端までに必ず5枚とも収める(→docs/69 A1)。背の高い画面ではふだんの大きさと間のまま。
+ * 足りなければ、間を詰める → 札の下の余白を切る(crop: 体力のゲージが無い試合だけ)→ 札を縮める、の順
+ */
+function benchFit(el,sel,pad,crop){
+  const L=el?[...el.querySelectorAll(sel)]:[]; if(!L.length||!pad)return;
+  const V=TUNING.view.bench, n=L.length, P=(e,o)=>{ for(const k in o)o[k]==null?e.style.removeProperty(k):e.style.setProperty(k,o[k],"important"); };
+  const top=el.getBoundingClientRect().top, end=pad.getBoundingClientRect().top-V.foot, full=n*V.h+(n-1)*V.gap;
+  if(top+V.top+full<=end){ P(el,{ "padding-top":null, gap:null }); L.forEach(e=>P(e,{ transform:null, "transform-origin":null, "margin-bottom":null, height:null, "min-height":null, "flex-basis":null, overflow:null })); return; }
+  const room=Math.max(60,end-top-V.topMin), h=crop?Math.max(V.hMin,Math.min(V.h,(room-(n-1)*V.gapMin)/n)):V.h;
+  const k=Math.min(1,(room-(n-1)*V.gapMin)/(n*h)), g=Math.max(V.gapMin,Math.min(V.gap,(room-n*h*k)/Math.max(1,n-1)));
+  P(el,{ "padding-top":V.topMin+"px", gap:g+"px" });
+  L.forEach(e=>P(e,{ height:h+"px", "min-height":"0", "flex-basis":h+"px", overflow:h<V.h?"hidden":null, transform:k<1?"scale("+k.toFixed(3)+")":"none", "transform-origin":"50% 0", "margin-bottom":(-h*(1-k)).toFixed(1)+"px" }));
+}
 /** 台の芝の絵。縞はタッチラインの外までそのまま続く。帯の境目はポジションの判定、ペナルティエリアは反則の判定と同じ値。id … 絵の中の名前の頭(2つの台が同時に文書にあるため) */
 function deckTurfSvg(B,id){
   const Z=TUNING.zone, O=TUNING.rule, n=v=>v.toFixed(1), u=B.h/100, W=B.w, cx=B.x+W/2, m=1.8*u;
