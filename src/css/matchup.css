@@ -49,3 +49,6 @@ body[class] #scene.sc-mq{background:radial-gradient(rgba(255,255,255,.06) 1px,tr
 #scene.sc-mq.lm .mqs{border-color:var(--w-gold)} #scene.sc-mq.lm .mqs-bd b{color:#f2cf6b} #scene.sc-mq.lm .mq-vs b{filter:drop-shadow(4px 4px 0 #a8781a)} #scene.sc-mq.lm .mq-tp{border-top-color:var(--w-gold)}
 .mq-nm small i{display:inline-block;font-style:normal} .mq-nm.r small{white-space:normal;max-width:118px}
 #scene.sc-mq .touch{left:0;right:0;text-align:center;text-indent:.42em;color:#fff}
+/* 相手のタグ(→docs/70) */
+.mq-tg{position:absolute;z-index:4;right:8px;bottom:86px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;animation:mqFade .3s 1s both} .mq-tg .tg{min-height:0!important;padding-top:0!important;padding-bottom:0!important;line-height:17px} .mq-tg .tg b{font-size:10.5px!important;line-height:17px} .mqs .mq-tg{bottom:112px} @media (max-height:740px){.mq-tg{bottom:76px}}
+#club .srep .sr-tags{flex-wrap:wrap}

@@ -7496,6 +7496,9 @@ body[class] #scene.sc-mq{background:radial-gradient(rgba(255,255,255,.06) 1px,tr
 #scene.sc-mq.lm .mqs{border-color:var(--w-gold)} #scene.sc-mq.lm .mqs-bd b{color:#f2cf6b} #scene.sc-mq.lm .mq-vs b{filter:drop-shadow(4px 4px 0 #a8781a)} #scene.sc-mq.lm .mq-tp{border-top-color:var(--w-gold)}
 .mq-nm small i{display:inline-block;font-style:normal} .mq-nm.r small{white-space:normal;max-width:118px}
 #scene.sc-mq .touch{left:0;right:0;text-align:center;text-indent:.42em;color:#fff}
+/* 相手のタグ(→docs/70) */
+.mq-tg{position:absolute;z-index:4;right:8px;bottom:86px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;animation:mqFade .3s 1s both} .mq-tg .tg{min-height:0!important;padding-top:0!important;padding-bottom:0!important;line-height:17px} .mq-tg .tg b{font-size:10.5px!important;line-height:17px} .mqs .mq-tg{bottom:112px} @media (max-height:740px){.mq-tg{bottom:76px}}
+#club .srep .sr-tags{flex-wrap:wrap}
 
 /* ==== 盤面の芝(→docs/65 §65.15)。SQUAD・準備・試合の台に同じ絵を敷く(src/js/turf.js)。盤面と控えは枠も地も持たず、この上に札だけを置く ==== */
 :root{--tf-line:#c3bf6c}
@@ -8866,6 +8869,12 @@ const teamNameOf=t=>(PACK.teams[t.id]&&PACK.teams[t.id].name)||t.name;
  *   derived:true … 別の状態から読む(施設充実 = スポンサーの報酬 S.biz.boost)。上限の数には入れない
  *   keep:true … 上限の数に入れず、押し出されない(黄金期)。dur:"graph.golden" のような文字は TUNING.grow から読む
  *   fx の motLock:"on" … 全員(ケガ以外)を絶好調に固定する */
+// 相手チームのタグ(→docs/70)。gap … 力の差がこの値を越えるごとに1つ / cap … [この試合数より前, 上限の数] / first … 初めての任期の上限 / p … 1つずつ付く率 / hold … 続く試合数 / revengeP … 「雪辱」を候補に入れる率(勝った相手は多いので)
+//   all・pair … 能力すべて / タグの2つの能力に足す量 / fansTier … 相手の強さの段(1〜5)ごとの、勝ったときのファンの倍率 / fansTag … タグ1つごとに足す倍率
+TUNING.oppTag={ gap:[16,20,24], cap:[[30,0],[50,1],[75,2],[9999,3]], first:1, p:0.65, hold:24, revengeP:0.5, all:2, pair:2,
+  fansTier:[0.6,0.8,1.0,1.4,2.0], fansTag:0.3 };
+// 相手の連携の育ち(→docs/70)。up … 任期の終わりに、今の線が1段太くなる率 / add … 任期の終わりに増える線の本数 / thick … そのうち太線の割合
+TUNING.oppLink={ up:1.0, add:8, thick:0.5 };
 TUNING.tag={
   str:{ s:0.15, m:0.3, l:0.5, x:1.0 },   // 小・中・大・特大(×2)
   teamMax:3,                      // チームの汎用(保存するもの)の上限。超えたら残りの試合がいちばん短いものを押し出す
@@ -11300,6 +11309,7 @@ function oppDefOf(S,fx){
   // 相手のコンビ(→docs/23 §23.13 E): 特別なコンビはカードがそろえば、型は段4以上の相手が1〜2つ持つとみなす
   d.combos=oppCombos(d,d.rareOpp?5:tierOf(fx.opp));
   const d2=applyTagStats(d,d.titles,null,fx,d.combos);
+  if(typeof oppTagDef==="function")oppTagDef(S,fx,d2);   // 相手のタグと連携の育ち(→docs/70)
   return typeof scoopOppDef==="function"?scoopOppDef(S,fx,d2):d2;   // 調べた弱み(エースの負傷・布陣の変更。→docs/38)
 }
 function newLeague(S,W){
@@ -11616,6 +11626,8 @@ function applyResult(S,W,fx,res){
     }
   }else if(win||hg>ag)got+=prize(C.prize.friendly);
   if(got)out.push("賞金 +"+got.toFixed(1)+"億");
+  const worth=win&&typeof oppWorth==="function"?oppWorth(S,fx):1, foe=win&&typeof oppTags==="function"?oppTags(S,fx.opp):[];   // 相手のタグ(→docs/70)
+  if(typeof oppTagAfter==="function")oppTagAfter(S,fx,hg,ag);
   misAfterMatch(S,fx,out);                       // オーナーの指令(→docs/16 §16.3)
   // 育成(→grow.js)。フレンドリーマッチの勝利で、覚醒・★5・黄金線が開花する
   const gr={ played:res.played, onPitch:res.onPitch||res.played, win:hg>ag, lose:hg<ag, inj:res.inj||[], starters:res.starters||[],
@@ -11627,7 +11639,7 @@ function applyResult(S,W,fx,res){
   // (昇格のファンと改修の知らせは、1周の終わり endCycle で足す)
   if(S.biz){
     const titles=out.filter(x=>/^🏆 /.test(x)).length;
-    bizAfterMatch(S,fx,{ win:hg>ag||win, lose:hg<ag&&!win, titles, prize:got },out);
+    bizAfterMatch(S,fx,{ win:hg>ag||win, lose:hg<ag&&!win, titles, prize:got, worth, foe },out);
     S.biz.earn+=spAfterMatch(S,fx,{ hg, ag, winPso:win&&hg===ag, titles },out);
   }
   // 秘書の親密度(→docs/08 §8.7): 試合のたびと大会の優勝で上がる。ときどき監督室で短い会話が起きる
@@ -11709,6 +11721,7 @@ function newTerm(S,W){
   S.capHist=[];                                 // 任命でやる気が上がるのは任期に1回まで(→docs/12 §12.4)
   S.tgoals={};                                  // この任期の選手ごとの得点(ゴールのアップの「今季N点目」)
   S.tstat={};                                   // この任期の選手ごとの成績(選手の調書。→docs/34 §34.4)
+  S.ot=null;                                    // 相手のタグ(→docs/70)
   S.lstat={}; S.awAcc={};                       // 賞の記録(→docs/37)
   if(S.lm)S.lm.inv=null;                        // 使わなかった招待状は任期で消える(→docs/44)
   S.g=newGrowth(S.sq);                        // 育成は任期ごと(絆の深い選手は startNextTerm が引き継ぐ)
@@ -11875,8 +11888,12 @@ function bizAfterMatch(S,fx,res,out){
   Z.earn+=(res.prize||0)+gate;
   // ファン: 勝てば増え(スタジアムが大きいほど多く)、負ければ少し減る。優勝・昇格で大きく増える
   const f0=Z.fans, sk=1+B.fansStadK*(Z.stad-1);
-  Z.fans+=res.win?B.fansWin*sk:res.lose?B.fansLose:B.fansDraw*sk;
+  const fw=Math.round(B.fansWin*sk*(res.worth||1));
+  Z.fans+=res.win?fw:res.lose?B.fansLose:B.fansDraw*sk;
   Z.fans+=(res.titles||0)*B.fansTitle;
+  if(res.win&&fx.opp&&TEAMS[fx.opp]){ const nm=teamNameOf(TEAMS[fx.opp]);   // 手ごわい相手に勝った価値を見せる(→docs/70)
+    if(res.foe&&res.foe.length)out.push("「"+TAGS[res.foe[0].id].name+"」の "+nm+" を退けた(ファン +"+fw+"人)");
+    else if(tierOf(fx.opp)>=S.grade+2)out.push("強豪 "+nm+" を破った(ファン +"+fw+"人)"); }
   Z.fans=Math.max(B.fansMin,Math.round(Z.fans));
   if(Math.floor(Z.fans/10000)>Math.floor(f0/10000))out.push("ファンが "+Math.floor(Z.fans/10000)+"万人を超えた");
   // スタジアム改修の知らせ: 資金が費用に届いたとき、または優勝・昇格のとき(少し安く)
@@ -14869,7 +14886,7 @@ function noteCat(id){
   if(/^mt:/.test(id))return typeof TITLES!=="undefined"&&TITLES.some(t=>t.id===id.slice(3))?"mgr":null;   // 監督称号(→docs/14 §14.147)
   if(/^sc:/.test(id))return typeof SCOOPS!=="undefined"&&SCOOPS[id.slice(3)]?"scoop":null;   // スクープ(→docs/38)
   const T=TAGS[id]; if(!T)return null;
-  if(T.kind==="mate")return null;               // 仲間のタグはコンビの欄で見せる(→docs/23 §23.13 D)
+  if(T.kind==="mate"||T.kind==="opp")return null;               // 仲間のタグはコンビの欄で見せる(→docs/23 §23.13 D)
   return T.kind==="title"?"title":T.kind==="trait"?"trait":T.kind==="unique"?"unique":T.scope==="team"?"team":"player";
 }
 /** 付き方の文 */
@@ -15737,6 +15754,90 @@ function scoopOppDef(S,fx,d){
     const top=d.xi.map((x,i)=>[i,x]).filter(([i])=>i>0).sort((a,b)=>val(b[1])-val(a[1])).slice(0,2).map(([i])=>i), bn=d.bench.slice();
     d.xi=d.xi.map((x,i)=>{ const j=top.indexOf(i); return j<0?x:Object.assign({},x,{ card:(bn[j].card||bn[j]) }); }); }
   return d;
+}
+
+/**
+ * 相手チームのタグと連携の育ち(→docs/70)。DOM に触らない。
+ * 自分より弱い相手ほど、任期の試合が進むほど、相手にタグが付く。何が付くかは実際に起きていることから選ぶ。
+ * S.ot = { tags:{ クラブ:[{ id, till }] }, beat:{ この任期に勝った数 }, run:{ リーグの連勝(負けは負の数) }, roll:"試合の番号:相手" }。任期ごとに空にする
+ */
+Object.assign(TAGS,{
+  op_revenge:{ name:"雪辱",         st:["off","pow"], why:"前回の借りを返しに来ます",         news:"{opp}、前回の敗戦を忘れていない ― 指揮官「借りは必ず返す」" },
+  op_hunt:   { name:"王者狩り",     st:["def","sta"], why:"こちらの勢いを止めることに燃えています", news:"「止めるのは我々だ」 {opp}、{me}対策に一週間" },
+  op_relg:   { name:"残留争い",     st:["def","pow"], why:"残留へ、もう後がありません",       news:"{opp}、残留へ背水の陣 ― 全員守備も辞さず" },
+  op_form:   { name:"上り調子",     st:["off","spd"], why:"リーグで連勝中です",               news:"{opp}が止まらない 連勝でロッカーは最高の雰囲気" },
+  op_free:   { name:"失うものなし", st:["spd","sta"], why:"番狂わせを狙っています",           news:"{opp}、大物食いへ気迫 ―「失うものは何もない」" },
+  op_buy:    { name:"補強成功",     st:["off","tec"], why:"新しい戦力が加わりました",         news:"{opp}、即戦力の補強がずばり 別のチームに変貌か" },
+  op_coach:  { name:"新監督",       st:["def","tec"], why:"監督が代わり、立て直してきました", news:"{opp}、新監督の下で再出発 ― 守備の規律が一変" }
+});
+for(const id in TAGS)if(/^op_/.test(id)){ const T=TAGS[id], n=T.st.map(k=>STAT_LABEL[k]).join("・");
+  Object.assign(T,{ scope:"team", kind:"opp", pol:1, dur:TUNING.oppTag.hold, desc:"能力すべて +"+TUNING.oppTag.all+"、"+n+" はさらに +"+TUNING.oppTag.pair }); }
+
+const otOf=S=>S.ot||(S.ot={ tags:{}, beat:{}, run:{}, roll:"" });
+const oppTags=(S,opp)=>(otOf(S).tags[opp]||[]).filter(t=>TAGS[t.id]&&t.till>S.played);
+/** 先発の力(能力の合計の平均 + 成長グラフの上乗せ)。調子は入れない */
+function defPower(d){
+  const g=graphStatBonus(d.graph); let s=0;
+  d.xi.forEach(x=>{ for(const k of STATS)s+=x.card[k]; });
+  return s/d.xi.length+STATS.reduce((a,k)=>a+g[k],0);
+}
+/** いま付く理由のあるタグ。起きていることが先、無ければ補強と新監督 */
+function oppTagWhy(S,fx){
+  const O=otOf(S), id=fx.opp, L=S.league, lg=L&&L.clubs.includes(id), rk=lg?sortTable(L.table):[], out=[];
+  if((O.beat[id]||0)>0)out.push("op_revenge");
+  if((O.run.me||0)>=5||(lg&&L.done>=5&&rk[0]==="me"))out.push("op_hunt");
+  if(lg&&L.done>=8&&rk.indexOf(id)>=rk.length-2)out.push("op_relg");
+  if((O.run[id]||0)>=3)out.push("op_form");
+  if(fx.kind==="cup"&&tierOf(id)<=S.grade)out.push("op_free");
+  return { real:out, rest:(O.run[id]||0)<=-2?["op_coach","op_buy"]:["op_buy","op_coach"] };
+}
+/** 次の相手にタグを付ける。同じ試合では1度だけ(準備の間に先発を替えても変わらない) */
+function oppTagRoll(S,fx,def){
+  const O=otOf(S), Q=TUNING.oppTag, key=S.played+":"+fx.opp; if(O.roll===key)return; O.roll=key;
+  const cap=Math.min(S.term===1?Q.first:9,Q.cap.find(c=>S.played<c[0])[1]); if(!cap)return;
+  const gap=defPower(playerDef(S,fx))-defPower(def), have=oppTags(S,fx.opp), n=Math.min(cap,Q.gap.filter(g=>gap>=g).length);
+  const rng=mulberry32((S.seed^hashStr("ot:"+S.term+":"+key))>>>0), W=oppTagWhy(S,fx), mix=a=>a.map(x=>[rng(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const can=mix(W.real.filter(id=>id!=="op_revenge"||rng()<Q.revengeP)).concat(W.rest).filter(id=>!have.some(t=>t.id===id));
+  for(let i=have.length;i<n;i++)if(rng()<Q.p&&can.length)have.push({ id:can.shift(), till:S.played+Q.hold });
+  O.tags[fx.opp]=have;
+}
+/** 相手の連携の育ち: 任期が進むほど、今の線が太くなり、近い位置どうしに新しい線がつながる(自分と同じく任期の初めは元のまま) */
+function oppLinks(S,def){
+  const Q=TUNING.oppLink, pr=clamp((S.played||0)/TUNING.club.termLen,0,1); if(!pr)return def.links;
+  const u=(a,b)=>mulberry32((S.seed^hashStr("ol:"+S.term+":"+lkey(a,b)))>>>0)(), have=new Set(def.links.map(l=>lkey(l[0],l[1])));
+  const ls=def.links.map(l=>[l[0],l[1],Math.min(3,l[2]+(u(l[0],l[1])<pr*Q.up?1:0))]), P=[], X=def.xi;
+  for(let i=1;i<X.length;i++)for(let j=i+1;j<X.length;j++){ const a=X[i], b=X[j], A=a.card.id, B=b.card.id;
+    if(!have.has(lkey(A,B)))P.push([Math.hypot((a.h-b.h)*100,a.x-b.x)*(0.7+0.6*u(A,B)),A,B]); }
+  const n=Math.round(pr*Q.add);
+  P.sort((a,b)=>a[0]-b[0]).slice(0,n).forEach((p,i)=>ls.push([p[1],p[2],i<n*Q.thick?2:1]));
+  return ls;
+}
+/** 相手の定義にタグと連携の育ちを入れる(oppDefOf の最後)。日程の試合だけ。fx.view … SEASON から見るとき(付け直さない) */
+function oppTagDef(S,fx,d){
+  if(fx.slot==null&&!fx.view)return d;
+  d.links=oppLinks(S,d);
+  if(!fx.view)oppTagRoll(S,fx,d);
+  const L=oppTags(S,fx.opp); d.otags=L.map(t=>({ id:t.id, left:t.till-S.played })); if(!L.length)return d;
+  const Q=TUNING.oppTag, add={}; for(const k of STATS)add[k]=0;
+  for(const t of L){ for(const k of STATS)add[k]+=Q.all; for(const k of TAGS[t.id].st)add[k]+=Q.pair; }
+  const up=c=>{ const o=Object.assign({},c); for(const k of STATS)o[k]=Math.min(STAT_MAX,o[k]+add[k]); return o; };
+  d.xi=d.xi.map(x=>Object.assign({},x,{ card:up(x.card) })); d.bench=d.bench.map(up);
+  return d;
+}
+/** 勝ったときのファンの増え方: 強い相手ほど、タグの付いた相手ほど多い */
+const oppWorth=(S,fx)=>TUNING.oppTag.fansTier[clamp(tierOf(fx.opp),1,5)-1]+TUNING.oppTag.fansTag*oppTags(S,fx.opp).length;
+/** 試合のあと: 勝った相手と、リーグの連勝・連敗を覚える */
+function oppTagAfter(S,fx,hg,ag){
+  const R=otOf(S).run, put=(id,w)=>{ const r=R[id]||0; R[id]=w>0?Math.max(1,r+1):w<0?Math.min(-1,r-1):0; };
+  put("me",hg-ag);
+  if(hg>ag)otOf(S).beat[fx.opp]=(otOf(S).beat[fx.opp]||0)+1;
+  if(fx.kind!=="league")return;
+  put(fx.opp,ag-hg); for(const [h,a,x,y] of S.league.round||[]){ put(h,x-y); put(a,y-x); }
+}
+/** 新聞の「次の相手」の1行。無ければ null(号を作るときには、もう次の試合に進んでいる) */
+function oppTagNews(S,nx,me){
+  const opp=nx.opp; oppDefOf(S,Object.assign({ slot:S.slot },nx));   // ここで付ける(準備の画面と同じ結果になる)
+  const t=oppTags(S,opp)[0]; return t?"【次戦】"+TAGS[t.id].news.replace("{opp}",teamNameOf(TEAMS[opp])).replace("{me}",me):null;
 }
 
 /**
@@ -17198,6 +17299,7 @@ function makeArticle(S,M,L,RT){
   const q=mine[1]?nameOf(CARDS[mine[1].id]):v.p;
   // うわさ話: ときどき本当かもしれない手がかり(スクープ。→docs/38)。紙面に SCOOP? の判子
   const sc=typeof scoopLead==="function"?scoopLead(S,rng):null;
+  if(typeof oppTagNews==="function"&&typeof upcoming==="function"){ const nx=S.played<TUNING.club.termLen?(upcoming(S,1)||[])[0]:null, tn=nx&&nx.opp&&TEAMS[nx.opp]?oppTagNews(S,nx,v.me||""):null; if(tn)side.unshift(tn); }   // 次の相手のタグ(→docs/70)
   for(const x of (S.pside||[]).splice(0))side.unshift(x);   // 出来事の続きの記事(→docs/57)
   if(sc)side.push(sc.txt); else if(v.p)side.push("【うわさ】"+paperFill(pick(PAPER_RUMOR),Object.assign({},v,{ q })));
   const art={ no:S.played, term:S.term, comp:L.comp, label:L.label||"", opp:L.opp, hg, ag, pso:pso||null, kind, topic:"match",
@@ -18866,6 +18968,7 @@ function briefOf(S){
   const T=CL.fx&&TEAMS[CL.fx.opp]; if(!T)return null;
   const ax=vsAxes(T,false), av=brAvg(), top=RADAR_AX.slice().sort((a,b)=>(ax[b]-av[b])-(ax[a]-av[a]))[0];   // ほかのクラブと比べて高い所(生の値だと、いつも技術になる。→docs/69 B5)
   if(st===3){ const kp=T.kp&&CARDS[T.kp], ks=kp?styleOfCard(kp):null, pers=(TUNING.coach.pers[persOfClub(T.id)]||{}).name;
+    const ot=oppTags(S,CL.fx.opp)[0]; if(ot)return { t:teamNameOf(T)+"は「"+TAGS[ot.id].name+"」。"+TAGS[ot.id].why+"。"+(kp?"要注意は KP の "+nameOf(kp)+"です。":"格下と思わないでください。"), rec:{} };
     return { t:(kp?"要注意は KP の "+nameOf(kp)+(ks?"("+ks.name+")":"")+"。":"")+"相手の強みは"+BR_AX[top]+"です。"+(pers?"相手監督は"+pers+"型です。":""), rec:{} }; }
   const m=MAB.find(x=>x.id===BR_MAB[top]);
   return { t:"相手の強みは"+BR_AX[top]+"です。チームスタイルは「"+m.name+"」が合いそうです。", rec:{ mab:m.id } };
@@ -19222,6 +19325,8 @@ function teamInfoHtml(o){
 }
 /** タグの札(HOME・SQUAD・視察・選手で共通。押すと通知バーで効き目。→docs/14 §14.141)。t = { name, cls, desc, left } */
 const tagEsc=s=>String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+/** 相手のタグの札(→docs/70)。d … 相手の定義 */
+const oppTagChips=(d,span)=>(d.otags||[]).map(t=>(span?tagSpan:tagChip)({ name:TAGS[t.id].name, cls:"up", desc:TAGS[t.id].desc+"("+TAGS[t.id].why+")", left:span?"":t.left+"試合" })).join("");
 const tagChip=t=>'<button class="tg '+(t.cls||'up')+'" data-act="tagtip" data-n="'+tagEsc(t.name)+'" data-d="'+tagEsc(t.desc)+'" data-l="'+tagEsc(t.left)+'"><b>'+t.name+'</b>'+(t.left?'<i>'+t.left+'</i>':'')+'</button>';
 /** 監督称号のタグ(ヘッダの監督名の右。→docs/14 §14.143)。任期の始めにセットした称号(この任期に効く)。セットしていなければ前の任期の称号(効き目なし) */
 function mgrTitleChip(S){
@@ -20017,7 +20122,7 @@ function mqHtml(fx,def,c2){
   return '<div class="mq" style="--c1:'+C[0]+';--c2:'+C[1]+'"><div class="mq-cam">'+half("l",me)+half("r",t)+'<i class="mq-sl"></i>'+pl("l",mk)+pl("r",R.kc)+'</div>'+
     info("l",me,mk,ms,mk&&ms?myStyleRank(S,ms,S.kp):null,formName(S.form))+
     info("r",t,R.kc,R.st,R.rk,(t.tier?'<i class="st">'+"★".repeat(t.tier)+'</i>':'')+'<i>'+formName(t.form||S.form)+'</i> <i>'+R.pers.name+'型</i>')+
-    ovr("l",R.ovM)+ovr("r",R.ovO)+'<div class="mq-vs"><u></u><b>VS</b></div>'+(note?'<p class="mq-nt">'+note+'</p>':'')+
+    ovr("l",R.ovM)+ovr("r",R.ovO)+'<div class="mq-vs"><u></u><b>VS</b></div>'+(def.otags&&def.otags.length?'<div class="mq-tg">'+oppTagChips(def,true)+'</div>':'')+(note?'<p class="mq-nt">'+note+'</p>':'')+
     '<div class="mq-tp">'+RADAR_AX.map(a=>{ const x=Math.round(R.mpw[a]), y=Math.round(R.opw[a]);
       return '<div><small>'+AXIS_ABBR[a]+'</small><p><b'+(x>=y?' class="w"':'')+'>'+x+'</b><i></i><b'+(y>=x?' class="w"':'')+'>'+y+'</b></p></div>'; }).join("")+'</div><i class="mq-fl"></i></div>';
 }
@@ -20780,10 +20885,10 @@ function scoutReport(S,fx,def){
 /** SEASON から見る相手の SQUAD(フロート。視察レポートは出さない)。リーグの相手は、Premier Div なら育成レベル最大で */
 function oppViewModalHtml(){
   const S=CL.S, id=CL.oppView; if(!id||!TEAMS[id])return "";
-  const inLg=S.league&&S.league.clubs.includes(id), def=oppDefOf(S,{ opp:id, kind:inLg?"league":"cup" });
+  const inLg=S.league&&S.league.clubs.includes(id), def=oppDefOf(S,{ opp:id, kind:inLg?"league":"cup", view:true });
   return '<div class="kmodal mid" data-act="oppvclose"><div class="kmod-box opp-vbox" data-act="none">'+
     '<header class="km-head"><span></span><b>OPPONENT</b><small>'+teamNameOf(TEAMS[id])+'</small><span></span><button class="km-x" data-act="oppvclose" aria-label="閉じる">×</button></header>'+
-    '<div class="ov-body">'+scoutRepModalHtml(true,CL.fx&&CL.fx.opp===id?null:{ opp:id, kind:inLg?"league":"cup" })+'</div></div></div>';   // 視察と同じスカウティングレポート(→docs/34 §34.13)
+    '<div class="ov-body">'+scoutRepModalHtml(true,CL.fx&&CL.fx.opp===id?null:{ opp:id, kind:inLg?"league":"cup", view:true })+'</div></div></div>';   // 視察と同じスカウティングレポート(→docs/34 §34.13)
 }
 /** 相手の選手のカードの裏(フロート) */
 /** 視察レポート(秘書の報告)のフロート */
@@ -20813,6 +20918,7 @@ function scoutRepModalHtml(inline,fx0){
       '<dl class="sr-meta"><dt>対戦相手</dt><dd>'+emblemSvg(Object.assign({ id:fx.opp },t),18)+'<b>'+teamNameOf(t)+'</b> <span class="sr-tier">'+"★".repeat(R.tier)+'</span></dd>'+
         (en?'<dt>大会</dt><dd>'+en.name+(en.round?' ・ '+en.round:'')+' ・ GAME '+fx.no+'</dd>':'')+
         '<dt>陣形・監督</dt><dd>'+formName(t.form)+' ・ '+R.pers.name+'型</dd>'+
+        (def.otags&&def.otags.length?'<dt>タグ</dt><dd class="sr-tags">'+oppTagChips(def)+'</dd>':'')+
         // 相手監督のチームスタイルは 07 相手監督へ移した(→docs/34 §34.3)
         '<dt>作成</dt><dd>'+se.name+'(監督付き秘書)</dd></dl>'+
       no(["01","総合評価"])+

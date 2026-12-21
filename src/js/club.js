@@ -202,6 +202,7 @@ function oppDefOf(S,fx){
   // 相手のコンビ(→docs/23 §23.13 E): 特別なコンビはカードがそろえば、型は段4以上の相手が1〜2つ持つとみなす
   d.combos=oppCombos(d,d.rareOpp?5:tierOf(fx.opp));
   const d2=applyTagStats(d,d.titles,null,fx,d.combos);
+  if(typeof oppTagDef==="function")oppTagDef(S,fx,d2);   // 相手のタグと連携の育ち(→docs/70)
   return typeof scoopOppDef==="function"?scoopOppDef(S,fx,d2):d2;   // 調べた弱み(エースの負傷・布陣の変更。→docs/38)
 }
 function newLeague(S,W){
@@ -518,6 +519,8 @@ function applyResult(S,W,fx,res){
     }
   }else if(win||hg>ag)got+=prize(C.prize.friendly);
   if(got)out.push("賞金 +"+got.toFixed(1)+"億");
+  const worth=win&&typeof oppWorth==="function"?oppWorth(S,fx):1, foe=win&&typeof oppTags==="function"?oppTags(S,fx.opp):[];   // 相手のタグ(→docs/70)
+  if(typeof oppTagAfter==="function")oppTagAfter(S,fx,hg,ag);
   misAfterMatch(S,fx,out);                       // オーナーの指令(→docs/16 §16.3)
   // 育成(→grow.js)。フレンドリーマッチの勝利で、覚醒・★5・黄金線が開花する
   const gr={ played:res.played, onPitch:res.onPitch||res.played, win:hg>ag, lose:hg<ag, inj:res.inj||[], starters:res.starters||[],
@@ -529,7 +532,7 @@ function applyResult(S,W,fx,res){
   // (昇格のファンと改修の知らせは、1周の終わり endCycle で足す)
   if(S.biz){
     const titles=out.filter(x=>/^🏆 /.test(x)).length;
-    bizAfterMatch(S,fx,{ win:hg>ag||win, lose:hg<ag&&!win, titles, prize:got },out);
+    bizAfterMatch(S,fx,{ win:hg>ag||win, lose:hg<ag&&!win, titles, prize:got, worth, foe },out);
     S.biz.earn+=spAfterMatch(S,fx,{ hg, ag, winPso:win&&hg===ag, titles },out);
   }
   // 秘書の親密度(→docs/08 §8.7): 試合のたびと大会の優勝で上がる。ときどき監督室で短い会話が起きる
@@ -611,6 +614,7 @@ function newTerm(S,W){
   S.capHist=[];                                 // 任命でやる気が上がるのは任期に1回まで(→docs/12 §12.4)
   S.tgoals={};                                  // この任期の選手ごとの得点(ゴールのアップの「今季N点目」)
   S.tstat={};                                   // この任期の選手ごとの成績(選手の調書。→docs/34 §34.4)
+  S.ot=null;                                    // 相手のタグ(→docs/70)
   S.lstat={}; S.awAcc={};                       // 賞の記録(→docs/37)
   if(S.lm)S.lm.inv=null;                        // 使わなかった招待状は任期で消える(→docs/44)
   S.g=newGrowth(S.sq);                        // 育成は任期ごと(絆の深い選手は startNextTerm が引き継ぐ)
@@ -777,8 +781,12 @@ function bizAfterMatch(S,fx,res,out){
   Z.earn+=(res.prize||0)+gate;
   // ファン: 勝てば増え(スタジアムが大きいほど多く)、負ければ少し減る。優勝・昇格で大きく増える
   const f0=Z.fans, sk=1+B.fansStadK*(Z.stad-1);
-  Z.fans+=res.win?B.fansWin*sk:res.lose?B.fansLose:B.fansDraw*sk;
+  const fw=Math.round(B.fansWin*sk*(res.worth||1));
+  Z.fans+=res.win?fw:res.lose?B.fansLose:B.fansDraw*sk;
   Z.fans+=(res.titles||0)*B.fansTitle;
+  if(res.win&&fx.opp&&TEAMS[fx.opp]){ const nm=teamNameOf(TEAMS[fx.opp]);   // 手ごわい相手に勝った価値を見せる(→docs/70)
+    if(res.foe&&res.foe.length)out.push("「"+TAGS[res.foe[0].id].name+"」の "+nm+" を退けた(ファン +"+fw+"人)");
+    else if(tierOf(fx.opp)>=S.grade+2)out.push("強豪 "+nm+" を破った(ファン +"+fw+"人)"); }
   Z.fans=Math.max(B.fansMin,Math.round(Z.fans));
   if(Math.floor(Z.fans/10000)>Math.floor(f0/10000))out.push("ファンが "+Math.floor(Z.fans/10000)+"万人を超えた");
   // スタジアム改修の知らせ: 資金が費用に届いたとき、または優勝・昇格のとき(少し安く)

@@ -150,6 +150,7 @@ function makeArticle(S,M,L,RT){
   const q=mine[1]?nameOf(CARDS[mine[1].id]):v.p;
   // うわさ話: ときどき本当かもしれない手がかり(スクープ。→docs/38)。紙面に SCOOP? の判子
   const sc=typeof scoopLead==="function"?scoopLead(S,rng):null;
+  if(typeof oppTagNews==="function"&&typeof upcoming==="function"){ const nx=S.played<TUNING.club.termLen?(upcoming(S,1)||[])[0]:null, tn=nx&&nx.opp&&TEAMS[nx.opp]?oppTagNews(S,nx,v.me||""):null; if(tn)side.unshift(tn); }   // 次の相手のタグ(→docs/70)
   for(const x of (S.pside||[]).splice(0))side.unshift(x);   // 出来事の続きの記事(→docs/57)
   if(sc)side.push(sc.txt); else if(v.p)side.push("【うわさ】"+paperFill(pick(PAPER_RUMOR),Object.assign({},v,{ q })));
   const art={ no:S.played, term:S.term, comp:L.comp, label:L.label||"", opp:L.opp, hg, ag, pso:pso||null, kind, topic:"match",

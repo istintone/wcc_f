@@ -1831,7 +1831,7 @@ function noteCat(id){
   if(/^mt:/.test(id))return typeof TITLES!=="undefined"&&TITLES.some(t=>t.id===id.slice(3))?"mgr":null;   // 監督称号(→docs/14 §14.147)
   if(/^sc:/.test(id))return typeof SCOOPS!=="undefined"&&SCOOPS[id.slice(3)]?"scoop":null;   // スクープ(→docs/38)
   const T=TAGS[id]; if(!T)return null;
-  if(T.kind==="mate")return null;               // 仲間のタグはコンビの欄で見せる(→docs/23 §23.13 D)
+  if(T.kind==="mate"||T.kind==="opp")return null;               // 仲間のタグはコンビの欄で見せる(→docs/23 §23.13 D)
   return T.kind==="title"?"title":T.kind==="trait"?"trait":T.kind==="unique"?"unique":T.scope==="team"?"team":"player";
 }
 /** 付き方の文 */

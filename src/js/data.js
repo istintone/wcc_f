@@ -947,6 +947,12 @@ const teamNameOf=t=>(PACK.teams[t.id]&&PACK.teams[t.id].name)||t.name;
  *   derived:true … 別の状態から読む(施設充実 = スポンサーの報酬 S.biz.boost)。上限の数には入れない
  *   keep:true … 上限の数に入れず、押し出されない(黄金期)。dur:"graph.golden" のような文字は TUNING.grow から読む
  *   fx の motLock:"on" … 全員(ケガ以外)を絶好調に固定する */
+// 相手チームのタグ(→docs/70)。gap … 力の差がこの値を越えるごとに1つ / cap … [この試合数より前, 上限の数] / first … 初めての任期の上限 / p … 1つずつ付く率 / hold … 続く試合数 / revengeP … 「雪辱」を候補に入れる率(勝った相手は多いので)
+//   all・pair … 能力すべて / タグの2つの能力に足す量 / fansTier … 相手の強さの段(1〜5)ごとの、勝ったときのファンの倍率 / fansTag … タグ1つごとに足す倍率
+TUNING.oppTag={ gap:[16,20,24], cap:[[30,0],[50,1],[75,2],[9999,3]], first:1, p:0.65, hold:24, revengeP:0.5, all:2, pair:2,
+  fansTier:[0.6,0.8,1.0,1.4,2.0], fansTag:0.3 };
+// 相手の連携の育ち(→docs/70)。up … 任期の終わりに、今の線が1段太くなる率 / add … 任期の終わりに増える線の本数 / thick … そのうち太線の割合
+TUNING.oppLink={ up:1.0, add:8, thick:0.5 };
 TUNING.tag={
   str:{ s:0.15, m:0.3, l:0.5, x:1.0 },   // 小・中・大・特大(×2)
   teamMax:3,                      // チームの汎用(保存するもの)の上限。超えたら残りの試合がいちばん短いものを押し出す

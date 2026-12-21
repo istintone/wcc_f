@@ -1158,6 +1158,24 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("前のクラブの調べもの・約束は持ち越さない",!Z.rep&&!Z.invest);
   const of=E.offersOf(U)[0], m0=of.money, f0=of.fans; E.pickOffer(U,W,0); check("賞の賞金とファンは次のクラブで付く",U.money===m0+2.5&&U.biz.fans===f0+3000&&!U.awBonus);
 }
+// 相手のタグと連携の育ち(→docs/70)
+{
+  console.log("\n■ 相手のタグ(docs/70)");
+  const Q=E.TUNING.oppTag, mk=(pl,term)=>{ const S=E.newCareer(71), W=E.worldOf(S); S.played=pl; S.term=term; S.league.done=10; return [S,W,E.nextFixture(S,W)]; };
+  const strong=S=>{ S.g.graph={ O:100,D:100,R:100,S:100,P:100,C:100 }; S.g.gold={ O:true,S:true,R:true }; for(const id in S.g.pl){ S.g.pl[id].is=5; S.g.pl[id].up={ off:3, def:3, tec:3, pow:3, spd:3, sta:3 }; } };
+  Q.p=1;
+  { const [S,,fx]=mk(80,2); strong(S); const d=E.oppDefOf(S,fx), n=d.otags.length, a=JSON.stringify(S.ot.tags); check("ずっと弱い相手には、任期の後半にタグが付く",n>=1&&n<=3,n+"");
+    S.g.graph={ O:0,D:0,R:0,S:0,P:0,C:0 }; S.g.gold={}; E.oppDefOf(S,fx); check("同じ試合の準備の間は付け直さない",JSON.stringify(S.ot.tags)===a);
+    const c0=E.CARDS[d.xi[5].card.id].sta; check("カードの元の数字は変わらない",d.xi[5].card.sta>c0-1&&E.CARDS[d.xi[5].card.id].sta===c0);
+    const w0=E.oppWorth(S,fx); S.ot.tags={}; check("タグの付いた相手に勝つほうがファンが増える",w0>E.oppWorth(S,fx),w0+"");
+    S.ot.beat={ x:1 }; E.newTerm(S,E.worldOf(S)); check("任期が変わると消える",!S.ot||!Object.keys(S.ot.tags).length); }
+  { const [S,,fx]=mk(10,2); strong(S); check("任期の序盤には付かない",E.oppDefOf(S,fx).otags.length===0); }
+  { const [S,,fx]=mk(80,1); strong(S); check("初めての任期は1つまで",E.oppDefOf(S,fx).otags.length<=1); }
+  { const [S,,fx]=mk(80,2); S.g.graph={ O:0,D:0,R:0,S:0,P:0,C:0 }; check("力の近い相手には付かない",E.defPower(E.playerDef(S,fx))-E.defPower(E.oppDefOf(S,fx))>=Q.gap[0]||E.oppTags(S,fx.opp).length===0); }
+  { const sum=pl=>{ const [S,,fx]=mk(pl,2); return E.oppDefOf(S,fx).links.reduce((s,l)=>s+l[2],0); }; check("相手の連携は任期が進むほど太く増える",sum(0)<sum(50)&&sum(50)<sum(95),sum(0)+" → "+sum(50)+" → "+sum(95)); }
+  check("COACHING NOTE の数には入らない",!E.noteAll||!Object.values(E.noteAll()).some(v=>v.some(id=>/^op_/.test(id))));
+  Q.p=0.65;
+}
 // ゴシップの秘密の情報(→docs/38)
 {
   console.log("\n■ スクープ");
