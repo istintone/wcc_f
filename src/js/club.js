@@ -183,6 +183,7 @@ function oppDefOf(S,fx){
   const d=makeTeamDef(fx.opp,true);
   // 相手も育成済み(→docs/31 §31.2): 選手の★・覚醒・特殊能力の★
   const gr=oppGrowth(S,fx.opp);
+  if(typeof oppStar==="function")oppStar(S,fx,gr);   // 覚醒の星(→docs/70 §70.10)
   // 相手監督のチームスタイルとハーフタイムの指示(→docs/31 §31.4)。自分と同じ効き目
   const G=TUNING.club.oppGrow, ti=Math.max(0,Math.min(4,tierOf(fx.opp)-1)), rk=G.mabRank[ti];
   d.mab={}; for(const k of G.mabPers[d.pers]||G.mabPers.steady)if(TUNING.mab.base[k]!=null)d.mab[k]=TUNING.mab.base[k]*TUNING.mab.rankK[rk];
@@ -519,7 +520,7 @@ function applyResult(S,W,fx,res){
     }
   }else if(win||hg>ag)got+=prize(C.prize.friendly);
   if(got)out.push("賞金 +"+got.toFixed(1)+"億");
-  const worth=win&&typeof oppWorth==="function"?oppWorth(S,fx):1, foe=win&&typeof oppTags==="function"?oppTags(S,fx.opp):[];   // 相手のタグ(→docs/70)
+  const worth=win&&typeof oppWorth==="function"?oppWorth(S,fx):1, foe=win&&typeof oppTags==="function"?(x=>x?[x]:[])(oppStarTag(S,fx)).concat(oppTags(S,fx.opp)):[];   // 相手のタグ(→docs/70)
   if(typeof oppTagAfter==="function")oppTagAfter(S,fx,hg,ag);
   misAfterMatch(S,fx,out);                       // オーナーの指令(→docs/16 §16.3)
   // 育成(→grow.js)。フレンドリーマッチの勝利で、覚醒・★5・黄金線が開花する

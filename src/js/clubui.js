@@ -406,7 +406,9 @@ function briefOf(S){
   const T=CL.fx&&TEAMS[CL.fx.opp]; if(!T)return null;
   const ax=vsAxes(T,false), av=brAvg(), top=RADAR_AX.slice().sort((a,b)=>(ax[b]-av[b])-(ax[a]-av[a]))[0];   // ほかのクラブと比べて高い所(生の値だと、いつも技術になる。→docs/69 B5)
   if(st===3){ const kp=T.kp&&CARDS[T.kp], ks=kp?styleOfCard(kp):null, pers=(TUNING.coach.pers[persOfClub(T.id)]||{}).name;
-    const ot=oppTags(S,CL.fx.opp)[0]; if(ot)return { t:teamNameOf(T)+"は「"+TAGS[ot.id].name+"」。"+TAGS[ot.id].why+"。"+(kp?"要注意は KP の "+nameOf(kp)+"です。":"格下と思わないでください。"), rec:{} };
+    const os=oppStarTag(S,CL.fx), ot=oppTags(S,CL.fx.opp)[0], stl=ks?"("+ks.name+")":"";
+    if(os&&kp)return { t:"KP の "+nameOf(kp)+stl+(os.id==="op_star"?"が覚醒しています。":"が急成長しています。")+(ot?"チームも"+TAGS[ot.id].why+"。":"この選手を自由にさせないでください。"), rec:{} };
+    if(ot)return { t:teamNameOf(T)+"は「"+TAGS[ot.id].name+"」。"+TAGS[ot.id].why+"。"+(kp?"要注意は KP の "+nameOf(kp)+"です。":"格下と思わないでください。"), rec:{} };
     return { t:(kp?"要注意は KP の "+nameOf(kp)+(ks?"("+ks.name+")":"")+"。":"")+"相手の強みは"+BR_AX[top]+"です。"+(pers?"相手監督は"+pers+"型です。":""), rec:{} }; }
   const m=MAB.find(x=>x.id===BR_MAB[top]);
   return { t:"相手の強みは"+BR_AX[top]+"です。チームスタイルは「"+m.name+"」が合いそうです。", rec:{ mab:m.id } };
@@ -764,7 +766,7 @@ function teamInfoHtml(o){
 /** タグの札(HOME・SQUAD・視察・選手で共通。押すと通知バーで効き目。→docs/14 §14.141)。t = { name, cls, desc, left } */
 const tagEsc=s=>String(s||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
 /** 相手のタグの札(→docs/70)。d … 相手の定義 */
-const oppTagChips=(d,span)=>(d.otags||[]).map(t=>(span?tagSpan:tagChip)({ name:TAGS[t.id].name, cls:"up", desc:TAGS[t.id].desc+"("+TAGS[t.id].why+")", left:span?"":t.left+"試合" })).join("");
+const oppTagChips=(d,span)=>(d.otags||[]).slice(0,span?3:9).map(t=>(span?tagSpan:tagChip)({ name:TAGS[t.id].name, cls:"up", desc:t.p?nameOf(CARDS[t.p])+" … "+TAGS[t.id].desc:TAGS[t.id].desc+"("+TAGS[t.id].why+")", left:span||!t.left?"":t.left+"試合" })).join("");
 const tagChip=t=>'<button class="tg '+(t.cls||'up')+'" data-act="tagtip" data-n="'+tagEsc(t.name)+'" data-d="'+tagEsc(t.desc)+'" data-l="'+tagEsc(t.left)+'"><b>'+t.name+'</b>'+(t.left?'<i>'+t.left+'</i>':'')+'</button>';
 /** 監督称号のタグ(ヘッダの監督名の右。→docs/14 §14.143)。任期の始めにセットした称号(この任期に効く)。セットしていなければ前の任期の称号(効き目なし) */
 function mgrTitleChip(S){

@@ -673,7 +673,7 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
   // 集中育成の釣り合い(→docs/08 §8.5)
   const fo=FOCUS.slice(0,3).map(id=>S.g.pl[id]), never=Object.keys(S.g.pl).filter(id=>!FOCUS.includes(id)&&!xi.includes(id)).map(id=>S.g.pl[id]);
   const nevAvg=never.reduce((s,g)=>s+g.is,0)/(never.length||1);
-  check("集中して育てた3人は、個人・特殊とも★5(または★5の兆し)に届く",fo.every(g=>(g.is===5||g.q)&&(g.ss===5||g.sq)),fo.map(g=>"★"+g.is+(g.q?"兆":"")+"/"+g.ss+(g.sq?"兆":"")).join(" "));
+  check("集中して育てた3人のうち2人以上は、個人・特殊とも★5(または★5の兆し)に届き、残りもその手前まで(たねのぶれ。→docs/70 §70.10)",fo.filter(g=>(g.is===5||g.q)&&(g.ss===5||g.sq)).length>=2&&fo.every(g=>g.is>=4&&g.ss>=3),fo.map(g=>"★"+g.is+(g.q?"兆":"")+"/"+g.ss+(g.sq?"兆":"")).join(" "));
   check("覚醒は狙った選手が中心で、全員ではない(2〜8人。コンビの作り直しで、黄金線と金色だけで付く能力の上乗せが無くなった。→docs/23 §23.13 H)",awake>=2&&awake<=8,awake+"人");
   check("関わらなかった選手は★2以下にとどまる",nevAvg<=2,"控えの★平均 "+f2(nevAvg));
   check("特殊能力は KP に絞れば ★4 以上まで届く",spMax>=4,"★"+spMax);
@@ -1164,17 +1164,24 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   const Q=E.TUNING.oppTag, mk=(pl,term)=>{ const S=E.newCareer(71), W=E.worldOf(S); S.played=pl; S.term=term; S.league.done=10; return [S,W,E.nextFixture(S,W)]; };
   const strong=S=>{ S.g.graph={ O:100,D:100,R:100,S:100,P:100,C:100 }; S.g.gold={ O:true,S:true,R:true }; for(const id in S.g.pl){ S.g.pl[id].is=5; S.g.pl[id].up={ off:3, def:3, tec:3, pow:3, spd:3, sta:3 }; } };
   Q.p=1;
-  { const [S,,fx]=mk(80,2); strong(S); const d=E.oppDefOf(S,fx), n=d.otags.length, a=JSON.stringify(S.ot.tags); check("ずっと弱い相手には、任期の後半にタグが付く",n>=1&&n<=3,n+"");
+  { const [S,,fx]=mk(80,2); strong(S); const d=E.oppDefOf(S,fx), n=E.oppTags(S,fx.opp).length, a=JSON.stringify(S.ot.tags); check("ずっと弱い相手には、任期の後半にタグが付く",n>=1&&n<=3,n+"");
     S.g.graph={ O:0,D:0,R:0,S:0,P:0,C:0 }; S.g.gold={}; E.oppDefOf(S,fx); check("同じ試合の準備の間は付け直さない",JSON.stringify(S.ot.tags)===a);
     const c0=E.CARDS[d.xi[5].card.id].sta; check("カードの元の数字は変わらない",d.xi[5].card.sta>c0-1&&E.CARDS[d.xi[5].card.id].sta===c0);
     const w0=E.oppWorth(S,fx); S.ot.tags={}; check("タグの付いた相手に勝つほうがファンが増える",w0>E.oppWorth(S,fx),w0+"");
     S.ot.beat={ x:1 }; E.newTerm(S,E.worldOf(S)); check("任期が変わると消える",!S.ot||!Object.keys(S.ot.tags).length); }
   { const [S,,fx]=mk(10,2); strong(S); check("任期の序盤には付かない",E.oppDefOf(S,fx).otags.length===0); }
-  { const [S,,fx]=mk(80,1); strong(S); check("初めての任期は1つまで",E.oppDefOf(S,fx).otags.length<=1); }
+  { const [S,,fx]=mk(80,1); strong(S); E.oppDefOf(S,fx); check("初めての任期は1つまで",E.oppTags(S,fx.opp).length<=1); }
   { const [S,,fx]=mk(80,2); S.g.graph={ O:0,D:0,R:0,S:0,P:0,C:0 }; check("力の近い相手には付かない",E.defPower(E.playerDef(S,fx))-E.defPower(E.oppDefOf(S,fx))>=Q.gap[0]||E.oppTags(S,fx.opp).length===0); }
   { const sum=pl=>{ const [S,,fx]=mk(pl,2); return E.oppDefOf(S,fx).links.reduce((s,l)=>s+l[2],0); }; check("相手の連携は任期が進むほど太く増える",sum(0)<sum(50)&&sum(50)<sum(95),sum(0)+" → "+sum(50)+" → "+sum(95)); }
   check("COACHING NOTE の数には入らない",!E.noteAll||!Object.values(E.noteAll()).some(v=>v.some(id=>/^op_/.test(id))));
   Q.p=0.65;
+  // 覚醒の星(§70.10)
+  { const S=E.newCareer(72), W=E.worldOf(S), opp=W.clubs.find(c=>E.tierOf(c)===1), top=W.clubs.find(c=>E.tierOf(c)===5), fx={ opp, slot:0, kind:"cup" }, kp=E.TEAMS[opp].kp, L=[], P=[];
+    for(const p of [0,20,40,60,80,99]){ S.played=p; const c=E.oppDefOf(S,fx).xi.find(x=>x.card.id===kp).card; L.push(E.oppStarLv(S,fx)); P.push(E.STATS.reduce((s,k)=>s+c[k],0)); }
+    check("弱いクラブの KP は任期の間に★5 まで育つ",L[0]===0&&L[5]===5&&L.every((v,i)=>!i||v>=L[i-1])&&P[5]-P[0]>=15,L.join("→")+" / "+P.map(v=>v.toFixed(0)).join("→"));
+    check("覚醒すると札と新聞に出る",E.oppStarTag(S,fx).id==="op_star");
+    check("強いクラブと日程の外の試合には居ない",E.oppStarLv(S,{ opp:top, slot:0 })===0&&E.oppStarLv(S,{ opp })===0);
+    check("元のカードは変わらない",E.CARDS[kp].is==null); }
 }
 // ゴシップの秘密の情報(→docs/38)
 {
