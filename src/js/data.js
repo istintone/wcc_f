@@ -452,8 +452,8 @@ const TUNING={
       narrow:0.8, slide:0.22, gapMF:0.17, gapFW:0.34, compK:0.6, cover:0.08, coverK:0.65, markH:0.4, markD:0.16, markK:0.6, goalSide:0.022,
       ckAtk:[[0.945,0.07],[0.91,-0.01],[0.94,-0.1],[0.9,0.08],[0.82,0.03],[0.8,-0.17],[0.55,0.12],[0.5,-0.12]], ckZone:[[0.955,0.055],[0.96,0],[0.955,-0.06]],
       sepU:0.05, sepV:0.075, sepMate:1.3, sepOpp:1, sepN:8, press:0.045, duel:0.036, bump:0.95, bumpMs:150 },
-    // セットプレー(→docs/29 §29.6): pre … 蹴る前に帯を出して並びを見せる時間(ms)/ zoom … そのときのカメラの寄りの上乗せ / wallM … 壁までの距離(m)/ wallN … 壁の人数
-    sp:{ pre:900, zoom:0.08, wallM:9.15, wallN:4 },
+    // セットプレー(→docs/29 §29.6): pre … 蹴る前に帯を出して並びを見せる時間(ms。PK と直接 FK)/ preX … 帯を出さないコーナーキック・クロスのフリーキックで止める時間(→docs/69 C10)/ zoom … そのときのカメラの寄りの上乗せ / wallM … 壁までの距離(m)/ wallN … 壁の人数
+    sp:{ pre:900, preX:350, zoom:0.08, wallM:9.15, wallN:4 },
     // キックオフの前(→docs/29): wipeMs … 得点のあとの幕 / beat … 幕が明けてから笛まで(実時間の ms)/ mine・opp … 幕の色(こちらの得点・失点)/ h0・squeeze … 隊列の h0 より前を縮めて自陣に収める / ownH … いちばん前 / circH・circX … 相手がセンターサークルの外に立つ
     ko:{ wipeMs:620, beat:280, mine:"#d0102f", opp:"#121318", h0:0.3, squeeze:0.4, ownH:0.46, circH:0.40, circX:15 } },
   // 再生(見た目だけ。結果には触れない)

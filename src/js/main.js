@@ -531,8 +531,10 @@ function startEvent(ev){
   ev.dur=ev.type==="shot"?P.shotMs:ev.type==="kickoff"?P.kickMs:ev.type==="cross"?P.stepMs*1.3:P.stepMs;
   // セットプレー(→docs/29 §29.6): 蹴る前に帯を出し、その間(試合は止まる)に並び・ボールを置く位置を見せる
   const spk=ev.type==="cross"&&ev.sp?ev.sp:ev.type==="shot"&&(ev.sp==="fk"||ev.sp==="pk")?ev.sp:null;
-  if(spk&&!G.replay){ const f=$("flash"); f.innerHTML='<b>'+(spk==="ck"?"CORNER KICK":spk==="pk"?"PENALTY KICK":"FREE KICK")+'</b>';
+  // 大きな帯は PK と直接 FK だけ。コーナーキックとクロスのフリーキックは帯を出さず、並びを見せる間だけ短く止める(→docs/69 C10)
+  if(spk&&!G.replay&&ev.type==="shot"){ const f=$("flash"); f.innerHTML='<b>'+(spk==="pk"?"PENALTY KICK":"FREE KICK")+'</b>';
     f.className="on sp"+(ev.side==="H"?" mine":""); G.flash=true; G.hold=Math.max(G.hold||0,TUNING.view.sp.pre); }
+  else if(spk&&!G.replay)G.hold=Math.max(G.hold||0,TUNING.view.sp.preX);
   const lr=G.rec[G.rec.length-1];
   if(ev.type==="kickoff"||(lr&&lr.side!==ev.side))G.rec=[];
   G.rec.push(ev); if(G.rec.length>P.replayN)G.rec.shift();
