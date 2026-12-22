@@ -1353,6 +1353,7 @@ function fameAfterMatch(S,res,out){
 }
 function playerTagsAfterMatch(S,fx,res,out,st0){
   const P=TUNING.tag.player, played=res.played||[], starters=res.starters||[], goals=res.goals||{}, fin=isFinal(fx);
+  const tOff=[];   // 疲れが抜けて消えたタグの知らせ。休養のあとは何人もいるので、2人以上なら1行にまとめる(→docs/72 §72.9)
   for(const id of S.sq){
     const g=S.g.pl[id]; if(!g)continue;
     const c=pCnt(g), was=pTags(S,id).slice(), on=played.includes(id), st=starters.includes(id), gl=goals[id]||0;
@@ -1392,7 +1393,7 @@ function playerTagsAfterMatch(S,fx,res,out,st0){
     //   消えるのは一つ下の段まで抜けたとき(段の境目で付いたり消えたりしない)
     const lv=loadLv(g), had=pHas(S,id,"tire2")?2:pHas(S,id,"tire1")?1:0, want=lv>=3?2:lv>=2?Math.max(1,had===2&&lv>=2?2:1):lv>=1&&had?Math.min(had,1):0;
     const tid=["","tire1","tire2"][want]; g.lt=want;
-    if(want!==had){ for(const t of pTags(S,id).slice())if(TAGS[t.id]&&TAGS[t.id].endOn==="rested")dropPlayerTag(S,id,t.id,out); if(tid)addPlayerTag(S,id,tid,out); }
+    if(want!==had){ const o=want?out:[]; for(const t of pTags(S,id).slice())if(TAGS[t.id]&&TAGS[t.id].endOn==="rested")dropPlayerTag(S,id,t.id,o); if(tid)addPlayerTag(S,id,tid,out); if(!want&&o.length)tOff.push(o); }
     if(pHas(S,id,"tire2")&&(res.inj||[]).includes(id))add("injProne");
     // ゾーン: 絶好調が続く
     c.hot=g.mot===4?(c.hot||0)+1:0;
@@ -1411,6 +1412,7 @@ function playerTagsAfterMatch(S,fx,res,out,st0){
     }
     if(pTagOn(S,id,"motLock")&&g.mot>0)g.mot=4;
   }
+  if(tOff.length>=2)out.push("🏷 "+tOff.length+"人の疲れが抜けた"); else for(const o of tOff)out.push(...o);
 }
 /**
  * 組み合わせで変わるタグ(→docs/23 §23.12 ②)。チーム: ムードメーカー + 流れの上 → 一体感。

@@ -575,6 +575,7 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
       E.answerSecEvent(U,1); check("2度目の答えでは、覚えた答えは変わらない",E.secMem(U)[0]===0&&!U.sec.evRe);
       U.sec.ev=0; U.sec.evRe=false; E.answerSecEvent(U,2); check("「今はいらない」は覚えない(次はふつうの問い)",E.secMem(U)[0]==null);
       check("どの問いも、4人の言葉と2度目の言葉がある",EV.every((e,i)=>e.re&&e.re.q.length===4&&e.m&&e.m.length===e.ch.length));
+      check("どの問いも、答えごとに4人それぞれの返事がある",EV.every((e,i)=>["s0","s1","s2","s3"].every(k=>E.SEC_EV_RX[k][i]&&e.ch.every((_,j)=>!!E.SEC_EV_RX[k][i][j]))));
     }
     { // 選手の再会と節目(→docs/71 §71.3)
       const U=E.newCareer(63), id=U.sq[2]; U.car={}; U.car[id]={ ap:99, gl:0, as:0, mvp:0, cs:0, tt:0 };
@@ -1603,6 +1604,10 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   for(let i=0;i<60;i++){ T.played=i; const f=E.nextFixture(T,TW); if(!f||!E.TEAMS[f.opp])continue; n++; if(E.oppDefOf(T,f).rested)rot++; }
   check("過密日程のあいだ、相手は3割ほど主力を休ませる",n>0&&rot/n>0.1&&rot/n<0.5,rot+"/"+n);
   T.g.tags=[]; check("過密日程でなければ休ませない",!E.oppRotates(T,E.nextFixture(T,TW)));
+  { const U=E.newCareer(73), UW=E.worldOf(U), ids=U.sq.slice(0,4);
+    for(const id of ids){ U.g.pl[id].load=0; U.g.pl[id].lt=1; E.addPlayerTag(U,id,"tire1",[]); }
+    const o=[]; E.playerTagsAfterMatch(U,{ kind:"league" },{ played:[], starters:[] },o);
+    check("休養のあと、疲れのタグが何人も消えたら1行にまとめる(→docs/72 §72.9)",o.filter(x=>/疲れが抜けた/.test(x)).length===1&&!o.some(x=>/疲労の蓄積/.test(x)),o.join(" / ")); }
 }
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);
