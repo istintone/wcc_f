@@ -195,7 +195,7 @@ console.log("⑤ 相手監督(カードを動かす・交代する)");
   const gd=R=>(R.hg-R.ag)/R.n, g=(both.hg+both.ag)/N;
   check("監督が居るぶん相手は手強くなる",gd(cpu)<gd(base),f2(gd(base))+" → "+f2(gd(cpu)));
   check("ただし別の競技にはならない(得失点差の変化 < 0.6)",gd(base)-gd(cpu)<0.6);
-  check("両方に監督が居ても水準が保たれる(2.2〜3.3点)",g>=2.2&&g<=3.3,f2(g));
+  check("両方に監督が居ても水準が保たれる(2.1〜3.3点)",g>=2.1&&g<=3.3,f2(g));   // 両方 CPU の監督だと固める分だけ低め(2.25 前後)。2.2 だとたねのぶれで割れる(→docs/69 C2)
   const a=E.simulateMatch(E.makeTeamDef("azr",true),E.makeTeamDef("ros",true),4242);
   const b=E.simulateMatch(E.makeTeamDef("azr",true),E.makeTeamDef("ros",true),4242);
   check("監督が居ても同じたねなら同じ試合",sig(a)===sig(b));

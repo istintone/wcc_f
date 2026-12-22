@@ -160,7 +160,7 @@ const TUNING={
   // キャプテン(→docs/12 §12.4)。並びは CP適性 C / B / A / S
   //   sta … チーム全体のスタミナの減りを減らす割合 / back … 負けているときの全能力の上積み
   //   up … 任命したとき本人のやる気が上がる率(任期に1回まで)/ down … 任命したとき重荷で下がる率 / drop … 外された前のキャプテンのやる気が下がる率
-  cap:{ sta:[0,0.02,0.04,0.06], back:[0,0.01,0.02,0.03], up:[0,0,0.45,0.7], down:[0.4,0,0,0], drop:0.5 },
+  cap:{ sta:[0,0.02,0.04,0.06], back:[0,0.01,0.02,0.03], backMin:70, up:[0,0,0.45,0.7], down:[0.4,0,0,0], drop:0.5 },
   rare:{ buffK:2.0, oppTier:5, mvW:1.6, mvHold:650, cutMs:1300 },
   calls:{ cd:5, cdCombo:10, lateMin:70, deepH:0.78, deepGain:0.2, mateMs:1700 },   // 実況の言葉(→docs/52): 同じ元は cd 分に1回(コンビ・特別なコンビは cdCombo。スキル・スタイル・レアKP は同じ選手で1つの元)。deep … 裏へのパス(届いた深さ・前進)。mateMs … 特別なコンビのカットイン
   // スタイルのランク B / A / S / G(→docs/15 §15.5)。**チームの成長グラフだけで決まる**(選手の能力・連携・★は効かない)
@@ -208,7 +208,7 @@ const TUNING={
   //   linkTier    … 段1つごとに増える線の本数 / tierGraph … 段ごとの成長グラフの値(相手は育成しない代わり)/ tierGold … この段以上は既定の KP の軸が金色
   club:{ termLen:100, tierStat:[-0.55,0.15,0.75,1.45,2.15], statNoise:1.2, linkBase:6, linkTier:4,
          tierGraph:[25,45,60,75,90], tierGold:5, premCupUp:["PRE","ENT","KINGS"], friendlyUp:1,
-         leagueTiers:[[1,1,2,2,2,3,3],[2,2,3,3,3,4,4],[4,4,5,5,5,5,5]], promoteRank:2, relegateRank:7, premierGraph:95,
+         leagueTiers:[[1,1,2,2,2,3,3],[2,2,3,3,3,4,4],[4,4,5,5,5,5,5]], promoteRank:2, relegateRank:7, premierGraph:100,
          prize:{ league:1, leagueRank:[12,7,4,2,1,0,0,0], gradeK:[1,1.6,2.4], friendly:0.3, titleK:4,
                  cup:{ E:1.5, D:2, C:3, B:5, A:7, S:10 } },
          historyMax:120,

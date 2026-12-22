@@ -327,7 +327,7 @@ function refreshFx(M,min){
         if(lv)fx.all*=1+st.fx.team*lv*T.rk;
       }
       fx.all*=late;
-      if(cp){ fx.sta*=1-CP.sta[ca]; if(behind)fx.all*=1+CP.back[ca]; }
+      if(cp){ fx.sta*=1-CP.sta[ca]; if(behind&&min>=CP.backMin)fx.all*=1+CP.back[ca]; }   // 負けているときの鼓舞は終盤だけ(→docs/69 C2)
       // 監督能力(→docs/10 §10.2 C)。軽い上積みだけ
       const B=T.mab, g=GROUP_OF[p.role], mid=p.x>=30&&p.x<=70;
       if(B.center&&mid&&(g==="FW"||g==="MF"))fx.all*=1+B.center;
