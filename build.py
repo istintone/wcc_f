@@ -84,6 +84,12 @@ def merged_pack():
     return o
 
 
+def _version():
+    """リリースバージョン(VERSION。公開のたびに tools/publish.py が1つ上げる。→docs/73)"""
+    f = ROOT / "VERSION"
+    return f.read_text(encoding="utf-8").strip() if f.is_file() else "0.0.0"
+
+
 def _pack_js():
     """packs/*.local.json(実名パック)を PACK に流し込む JS。main.js(起動)の直前に置く"""
     out = []
@@ -123,7 +129,7 @@ def assemble(real=False):
         if html.count(mark) != 1:
             sys.exit("ERROR: src/index.html に %s が1つだけ必要です" % mark)
     html = html.replace("/*__CSS__*/", _font_css() + "\n\n" + _cab_pad(_join("css", CSS_FILES)))
-    js = _join("js", JS_FILES[:-1]) + "\n\n" + (_pack_js() + "\n\n" if real else "") + _join("js", JS_FILES[-1:])
+    js = "var APP_VER=%s;\n" % json.dumps(_version()) + _join("js", JS_FILES[:-1]) + "\n\n" + (_pack_js() + "\n\n" if real else "") + _join("js", JS_FILES[-1:])
     if real:   # 電話で読み込む用に、実名と絵を1つにまとめたパックも書き出す(Git管理外。→docs/42 §42.3)
         out = ROOT / "packs" / "out" / "wcc_f-pack.local.json"
         out.parent.mkdir(exist_ok=True)

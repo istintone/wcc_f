@@ -46,15 +46,23 @@ function emblemSvg(team,size){
 /* ---- タイトル ---- */
 /** 明るい地のテーマ(白 × レッド)か。そのときロゴは反転前の黒い線の版(→docs/14 §14.17) */
 const logoLight=()=>document.body.classList.contains("th-wr")&&!document.body.classList.contains("th-bk");
+/** リリースバージョン(→docs/73)。前に開いたときと版が違えば UPDATE の札。初めて開いたときは付けない */
+const VER_KEY="wcc_f.verSeen";
+function verTagHtml(){
+  if(typeof APP_VER==="undefined")return "";
+  let seen=null; try{ seen=localStorage.getItem(VER_KEY); }catch(e){}
+  return '<div class="ver">'+(seen&&seen!==APP_VER?'<em>UPDATE</em>':'')+'VER '+APP_VER+'</div>';
+}
+const verSeen=()=>{ try{ if(typeof APP_VER!=="undefined")localStorage.setItem(VER_KEY,APP_VER); }catch(e){} };
 function sceneTitle(onStart){
   // クラブはエンブレムとチーム名だけ(枠・任期と試合数はやめた。→docs/45 §45.11)
   sceneShow("sc-title",
     '<div class="beams"><i></i><i></i><i></i><i></i></div>'+
     '<div class="logo">'+(typeof LOGO_IMG!=="undefined"?'<span class="lg-wrap'+(logoLight()?' lt':'')+'"><img class="lg-img" src="'+(logoLight()?LOGO_IMG.black:LOGO_IMG.white)+'" alt="WCC/F"></span>':logoSvg(true))+'</div>'+   // オーナーが作ったロゴ(白黒反転の版。→docs/14 §14.17)
     '<div class="club">'+emblemSvg(myTeam(CL.S),64)+'<b>'+myTeam(CL.S).name+'</b></div>'+
-    '<div class="touch">TOUCH TO START</div>'+
+    '<div class="touch">TOUCH TO START</div>'+verTagHtml()+
     '<button class="snd" data-sc="snd">'+(SND.on?"🔊 音あり":"🔇 音なし")+'</button>',
-    { next:()=>{ sndUnlock(); sndUi("ok"); bgmPlay("club"); onStart(); } });
+    { next:()=>{ verSeen(); sndUnlock(); sndUi("ok"); bgmPlay("club"); onStart(); } });
 }
 
 /* ---- 対戦カード ---- */
