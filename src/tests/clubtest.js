@@ -1499,6 +1499,9 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   S.story.asked=0; S.story.hero=null; check("持っている・終えた選手は招待されない",E.storyInvite(S)===null);
   const T=E.newCareer(5002); E.worldOf(T); T.club=E.defaultClub(); T.career=[{ title:"fighter" }]; T.pay=3; E.storyInvite(T); E.storyAnswer(T,true); T.story.step.ars11=2; T.term++;
   check("任期が変わるとレンタルは終わり、進んだ STEP は残る",E.storyHero(T)===null&&T.story.step.ars11===2);
+  { const U=E.newCareer(5003), WU=E.worldOf(U); U.club=E.defaultClub(); U.career=[{ title:"fighter" }]; U.pay=3; E.storyInvite(U); E.storyAnswer(U,true);
+    E.storyOnTitle(U,E.STORY_STEPS[0].comps[0],[]); U.termOver=true; E.endTerm(U);
+    check("最後の試合で挑めるようになったら、任期の終わり(署名の前)でも挑める",U.story.ready&&!!E.storySetup(U)); }
 }
 { // 育成の効き(→docs/55)
   console.log("\n■ 育成の効き");

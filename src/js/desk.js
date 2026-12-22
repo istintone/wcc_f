@@ -149,7 +149,7 @@ function storyRoute(id){
     return { c:(i<n?'on':i===n?'cur'+(Z.ready?' rdy':''):'')+(st.comps.length>1&&!won?' two':'')+(was!=null&&i<n&&i>=was?' pop':''), h:won?trophyIconSvg(stepComp(S,i),true):logos }; }));
 }
 function storyTileHtml(){
-  const S=CL.S, id=typeof storyHero==="function"?storyHero(S):null; if(!id||S.termOver)return "";
+  const S=CL.S, id=typeof storyHero==="function"?storyHero(S):null; if(!id||(S.termOver&&!S.story.ready))return "";   // 最後の試合で挑めるようになったら、任期の終わりの画面でも挑める(→docs/69 C5)
   const c=CARDS[id], i=storyStep(S,id), Z=S.story; if(i>=STORY_STEPS.length)return "";
   return '<section class="dk-rt'+(Z.ready?' ready':'')+'" data-act="rtopen" data-v="story"><div class="pg">'+dkHead("LEGEND STORY")+'<b class="nm">'+nameOf(c)+'<small>'+storyText(id,"label",i)+'</small></b>'+storyRoute(id)+
     (Z.ready?'<button class="btn btn-main" data-act="storygo">挑む</button>':'')+'</div>'+dkSticker(artSrc(c,"play")||artSrc(c,"stand"),nameOf(c))+'</section>';

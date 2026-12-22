@@ -47,7 +47,7 @@ function teSignSvg(S,who){   // who … 監督の代わりに筆跡を決める�
   d+=" C"+(x+18)+" 14 "+(x+36)+" 20 "+Math.min(206,x+62).toFixed(0)+" 17";
   return '<svg class="sg" viewBox="0 0 210 44"><path pathLength="100" d="'+d+'"/></svg>';
 }
-function termEndHtml(){ const S=CL.S; return '<div class="te">'+trophyDefs()+teNews(S,S.tend)+teContract(S,S.tend)+'</div>'; }
+function termEndHtml(){ const S=CL.S; return '<div class="te">'+trophyDefs()+teNews(S,S.tend)+storyTileHtml()+teContract(S,S.tend)+'</div>'; }   // 署名の前に、最後の試合で開いた LEGEND STORY に挑める(→docs/69 C5)
 /** 署名が書かれてから go(次の任期を始める) */
 let TE_ON=false;
 function teSign(b,go){
