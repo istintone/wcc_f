@@ -52,6 +52,9 @@ const TITLES=[
 ];
 /** 付く称号: 条件を満たした中で、まだ取っていないもの(迷将・新米監督を除く)を優先。無ければ一番上 */
 function pickTitle(S,x){
+  // 師匠に認められた任期(LESSON 3 = 称号の条件を達成)は、師匠の称号を先に(→docs/69 C6)
+  const mt=typeof mtActive==="function"?mtActive(S):null;
+  if(mt&&mtOf(S).step>=3){ const m=TITLES.find(t=>t.id===mt); if(m)return m; }
   const ok=TITLES.filter(t=>t.ok(x)), had=new Set((S.career||[]).map(c=>c.title));
   return ok.find(t=>!had.has(t.id)&&t.id!=="wander"&&t.id!=="rookie")||ok[0];
 }

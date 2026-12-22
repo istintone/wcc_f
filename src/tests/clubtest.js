@@ -1383,6 +1383,8 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   S.ts.kpCh=30; S.rec={ w:12, d:3, l:5, gf:0, ga:0 }; const id=S.sq[0], m0=S.g.pl[id].mot; const o2=[]; E.mentorAfterMatch(S,o2);
   check("条件を満たしていれば LESSON 2 と 3 を続けて越え、師匠が認める",E.mtOf(S).step===3&&/認めた/.test(o2.join(" "))&&S.g.pl[id].mot>=Math.min(4,m0),o2.join(" / "));
   check("認められると、次の号の1面の種(新聞)",(S.pnews||[]).some(n=>n.t==="mentor"));
+  { const x=E.termFacts(S); x.titles=9; x.sWins=9; x.wr=0.9; x.awake=9;   // ほかの称号の条件もそろえても
+    check("師匠に認められた任期は、師匠の称号になる(→docs/69 C6)",E.pickTitle(S,x).id==="magic"); }
   S.term++; check("任期が終われば師弟関係も終わる",!E.mtActive(S));
   S.career=(S.career||[]).concat([{ title:"magic" }]); E.mtOf(S).asked=0;
   check("取った称号は候補から外れる(次の称号へ)",E.mtCandidate(S)==="fighter");
