@@ -63,6 +63,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | 規則の率を変える | `data.js` の `TUNING.rule` → `enginetest.js` の ③b |
 | 大会・日程・出場条件を変える | `club.js` の `COMPS` / `SCHED` / `entryOk` → `clubtest.js`。設計の正本は docs/05 |
 | 相手クラブの作り方を変える | `club.js` の `genWorld` と `GEN_*`、強さは `data.js` の `TUNING.club` |
+| 任期を通してたまる疲れ(段・休養・相手の基準の疲れ・相手のローテーション)を変える | 数は `TUNING.load`、仕組みは `fatload.js`(試合のあとは `afterMatchGrowth`、タグは `playerTagsAfterMatch` の「疲れ」、相手は `oppDefOf` の最後)→ `clubtest.js` の「たまる疲れ」。正本は docs/72 |
 | ケガを変える | 起きる率・能力の落ち方・治り方は `data.js` の `TUNING.inj`。判定は `engine.js` の `injCheck`、試合のあとは `grow.js` の `afterMatchGrowth` → `clubtest.js`。正本は docs/05 §5.4・docs/08 §8.8 |
 | 連携の相性・付きやすさ(動物占い・国籍・クラブ)を変える | 動物と群れは `data.js` の `ANIMALS` / `aniOfDate` / `aniCompat`、ボーナスは `TUNING.grow.link.bonus`、判定は `grow.js` の `compatOf` / `linkBonusK` / `linkCap`。実在選手の国籍・生年月日は `tools/squads.local.txt` → `gen_cards.py`。正本は docs/05 §5.5 |
 | 監督のアバター(絵・選ぶ・ハーフタイムの演出)を変える | 絵は `python tools/gen_mgr_art.py` → `src/js/art-mgr.js`(生成物。pftb の一般的な監督だけ)、選ぶのは `clubui.js` の `mgrAvPickHtml` と `club.js` の `setManagerAvatar`、ハーフタイムは `main.js` の `startEvent`(halftime)。正本は docs/14 §14.69 |

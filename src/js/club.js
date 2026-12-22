@@ -204,7 +204,8 @@ function oppDefOf(S,fx){
   d.combos=oppCombos(d,d.rareOpp?5:tierOf(fx.opp));
   const d2=applyTagStats(d,d.titles,null,fx,d.combos);
   if(typeof oppTagDef==="function")oppTagDef(S,fx,d2);   // 相手のタグと連携の育ち(→docs/70)
-  return typeof scoopOppDef==="function"?scoopOppDef(S,fx,d2):d2;   // 調べた弱み(エースの負傷・布陣の変更。→docs/38)
+  const d3=typeof scoopOppDef==="function"?scoopOppDef(S,fx,d2):d2;   // 調べた弱み(エースの負傷・布陣の変更。→docs/38)
+  return typeof oppLoadDef==="function"?oppLoadDef(S,fx,d3):d3;      // 試合の日の疲れの基準・過密日程のローテーション(→docs/72)
 }
 function newLeague(S,W){
   setLeagueName(S);
@@ -584,6 +585,7 @@ function applyResult(S,W,fx,res){
 function skipSlot(S,W){
   const fx=nextFixture(S,W); if(!fx||fx.kind!=="friendly"||!fx.missed)return null;
   const out=["⏭ "+COMPS[fx.missed].name+" の枠を休んで、節を進めた"];
+  if(typeof loadRestAll==="function")loadRestAll(S,-TUNING.load.skip);   // 休んだ枠で、たまる疲れが抜ける(→docs/72)
   S.slot++;
   if(S.slot>=SCHED.length)endCycle(S,W,out);
   return out;

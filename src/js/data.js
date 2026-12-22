@@ -1078,8 +1078,8 @@ Object.assign(TAGS,{
   machine: { name:"量産体制",     scope:"player", kind:"gen", pol:1,  dur:3, fam:"goalUp", stat:[{ st:["off"], k:"m" },{ st:["tec"], k:"s" }], desc:"3試合連続の得点。OFE +2・TEC +1" },
   dud:     { name:"不発",         scope:"player", kind:"gen", pol:-1, dur:10, fam:"goalDown", stat:[{ st:["off"], k:"s", neg:true }], desc:"FW が3試合続けて無得点。OFE −1。得点すると消える" },
   dud2:    { name:"決定力不足",   scope:"player", kind:"gen", pol:-1, dur:10, fam:"goalDown", fx:{ motDown:"+s" }, stat:[{ st:["off"], k:"m", neg:true }], desc:"FW が5試合続けて無得点。OFE −2、調子が落ちやすい。得点すると消える" },
-  tire1:   { name:"疲労の蓄積",   scope:"player", kind:"gen", pol:-1, dur:null, endOn:"rested", fam:"tire", fx:{ fat:"+s" }, desc:"重い疲れが3試合続いた。疲労がたまりやすい。疲れが抜けると消える" },
-  tire2:   { name:"オーバーワーク", scope:"player", kind:"gen", pol:-1, dur:null, endOn:"rested", fam:"tire", fx:{ fat:"+m", inj:"+m" }, desc:"重い疲れが5試合続いた。疲労がたまりやすく、ケガをしやすい。このままケガをすると「ケガがち」に" },
+  tire1:   { name:"疲労の蓄積",   scope:"player", kind:"gen", pol:-1, dur:null, endOn:"rested", fam:"tire", fx:{ fat:"+s" }, desc:"休まずに出続けている。やる気が下がりやすく、ケガをしやすい(×1.3)。休ませると消える" },
+  tire2:   { name:"オーバーワーク", scope:"player", kind:"gen", pol:-1, dur:null, endOn:"rested", fam:"tire", fx:{ fat:"+m" }, desc:"休まずに出続けた。やる気が下がりやすく、ケガをしやすい(×1.8)。このままケガをすると「ケガがち」に。休ませると消える" },
   zone:    { name:"ゾーン",       scope:"player", kind:"gen", pol:1,  dur:3, stat:[{ st:ALL6, k:"s" }], desc:"絶好調が3試合続いた。能力すべて +1" },
   // 組み合わせ・出来事で付く選手のタグ(→docs/23 §23.12 ②③)
   showman: { name:"スーパースター", scope:"player", kind:"gen", pol:1,  dur:null, stat:[{ when:"final", st:ALL6, k:"m" }], desc:"スター選手が大舞台に強い。決勝で能力すべて +2" },
@@ -1403,6 +1403,11 @@ const NOTE_CAT=[ ["team","チーム"], ["title","称号"], ["player","選手"], 
 /* ---- 選手の声(→docs/14 §14.79)----
  * 育成度・動物・相性は裏の数字にした。その代わり、選手がたまに HOME で自分のことを伝えてくる。ちゃんと選手を見ていると得をする
  *   p … 試合のあとに誰かが話しかけてくる率 / near … 「もう少し」と言い出す進み / ani・comp … 動物・気の合う仲間を話す率(成長の話が無いとき) */
+// たまる疲れ(→docs/72)。start/sub … 先発・途中出場でたまる量 / bench … 出なかった試合で抜ける量 / rest・skip・consult … 休憩・空いた枠を休む・相談で抜ける量
+//   lv … 段1〜3 の区切り / motP … 段ごとに、出た試合のあとやる気が1段下がる率 / injK … 段ごとのケガの倍率 / tagK … 鉄人・ベテランのたまり方
+//   oppFat0 … 相手が試合を始める疲れ(普通の練習を続けた自分と同じ) / oppRot … 過密日程のあいだ相手が主力を1人休ませる率
+TUNING.load={ start:4, sub:2, bench:8, rest:30, skip:30, consult:20, max:100, lv:[30,50,70], motP:[0,0.10,0.20,0.30], injK:[1,1,1.3,1.8],
+  tagK:{ iron:0.6, veteran:0.3 }, oppFat0:0.045, oppRot:0.3 };
 TUNING.voice={ p:0.4, pState:0.6, near:0.7, ani:0.35, comp:0.35, manyTired:4, again:10, recent:8, meet:{ ap:30, mile:[100,200] } };   // again … 控えの同じ訴えをあける試合数 / recent … 最近出た文として避ける数 / meet … 再会(監督の下の通算出場 ap 以上)と節目の一言(→docs/71)
 // pState … 調子・疲労・出番の話がある選手がいるときの率 / manyTired … これ以上の先発が疲れていたら秘書がまとめて知らせる
 const PV_LINES={

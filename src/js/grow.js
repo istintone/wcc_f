@@ -107,7 +107,7 @@ function growCard(S,card){
   c.cond=G0.mot.mul[g.mot];
   c.gs=g.is; c.gm=g.mot;                     // 盤面に出す★とやる気(見た目だけ)
   c.buffK=(1+G0.sp.buff*g.ss)*playerTagK(S,card.id,"kp");   // 戦略家(→docs/23)
-  c.injK=pTagOn(S,card.id,"noInj")?0:playerTagK(S,card.id,"inj");   // ケガに強い・ケガがち・MVP
+  c.injK=pTagOn(S,card.id,"noInj")?0:playerTagK(S,card.id,"inj")*loadInjK(g);   // たまる疲れの段(→docs/72)   // ケガに強い・ケガがち・MVP
   c.ss=g.ss; c.is=g.is;
   c.fat0=g.fat;                              // 練習の疲れを残したまま試合を始める
   return c;
@@ -339,7 +339,7 @@ function doRest(S){
   let up=0;
   for(const id in S.g.pl){
     const g=S.g.pl[id];
-    g.fat*=G0.rest.keep;
+    g.fat*=G0.rest.keep; loadAdd(g,-TUNING.load.rest);
     if(g.mot<G0.mot.start&&g.mot>=1&&rng()<G0.rest.motUp){ g.mot++; up++; }
   }
   out.push("休養: 疲労が抜けた"+(up?"("+up+"人の調子が戻った)":""));
@@ -394,7 +394,7 @@ function voiceOf(S,id,kind){
   if(kind==="ind"&&indReady(S,id)){ const L=IND_VOICE[indBest(S,id)]; return L[hashStr("vi:"+S.term+":"+S.played+":"+id)%L.length]; }
   // 性格で話し方が変わる。成長期・反抗期などのタグの影響も言葉に出す(→docs/14 §14.108)
   const ck=playerTagK(S,id,"comm"), ek=playerTagK(S,id,"exp");
-  const k=(kind!=="ind"&&spReady(S,id))?"ready":(g.q||g.sq)?"awake":g.mot<=1?"low":g.fat>=G0.int.tiredSign*1.5?"tired"
+  const k=(kind!=="ind"&&spReady(S,id))?"ready":(g.q||g.sq)?"awake":g.mot<=1?"low":loadLv(g)>=1?"tired"
     :ck<1?"rebel":(ck>1||ek>1)?"grow"
     :(g.bench||0)>=G0.mot.benchGrace?"bench":(indProgress(g)>=0.8&&g.is<5)?"near":g.mot>=4?"high"
     :c.age<=21?"young":c.age>=31?"vet":"plain";   // 信頼の深さは trustSay で添える(→docs/14 §14.109)
@@ -451,7 +451,7 @@ function doConsult(S,id,i){
   if(w==="turmoil")dropPlayerTag(S,id,"turmoil",r.lines);
   if(w==="doubt")dropPlayerTag(S,id,"doubt",r.lines);
   if(w==="dud"){ dropPlayerTag(S,id,"dud",r.lines); dropPlayerTag(S,id,"dud2",r.lines); }
-  if(w==="tire"){ g.fat=Math.max(0,(g.fat||0)-C.consultFat); dropPlayerTag(S,id,"tire2",r.lines); dropPlayerTag(S,id,"tire1",r.lines); }
+  if(w==="tire"){ g.fat=Math.max(0,(g.fat||0)-C.consultFat); loadAdd(g,-TUNING.load.consult); dropPlayerTag(S,id,"tire2",r.lines); dropPlayerTag(S,id,"tire1",r.lines); }
   if(w==="bench"){ g.bench=0; dropPlayerTag(S,id,"waiting",r.lines); }
   r.lines.push("💬 "+nameOf(CARDS[id])+" の悩みが晴れた("+MOT_LABEL[g.mot]+")"); r.res=0;
   return r;
@@ -746,6 +746,7 @@ function afterMatchGrowth(S,fx,res){
     const g=S.g.pl[id];
     g.fat=Math.min(N.fatMax,(g.fat+(played.includes(id)?N.matchLoad*(spBoost(S,"noFat")||1)*playerTagK(S,id,"fat")*tagK(S,"fat"):0))*N.recover*medFat(S));
   }
+  loadAfterMatch(S,res,played);   // たまる疲れ(→docs/72)
   // ケガ(→docs/08 §8.8): 試合の中でケガをした選手は「ケガ」に。前からのケガは確率で治る(続いても maxN 試合で治る)
   const J=TUNING.inj, newInj=(res.inj||[]).filter(id=>S.g.pl[id]);
   for(const id in S.g.pl){
@@ -769,6 +770,7 @@ function afterMatchGrowth(S,fx,res){
       else if(res.win&&giant&&rng()<giant)g.mot=Math.min(4,g.mot+1);   // 刺客: 格上に勝つと上がりやすい
       else if(res.lose&&rng()<Mo.loseDown*sw*(spBoost(S,"keepForm")??1)*(fx.kind==="cup"?(tsetOf(S,"cupKeep")||1):1)*tagK(S,"motDown")*playerTagK(S,id,"motDown")*persK(id,"motDown"))g.mot=Math.max(1,g.mot-1);
       else if(!res.win&&!res.lose&&rng()<Mo.drawSwing*sw)g.mot=clamp(g.mot+(rng()<0.5?1:-1),1,4);
+      if(loadMotDown(S,id,rng)){ if(g.mot<was)continue; }   // たまる疲れ: 出続けるとやる気が下がりやすい(→docs/72)
     }else{
       g.bench=(g.bench||0)+1;
       if(g.bench>=Mo.benchGrace&&rng()<Mo.benchDown*sw*(spBoost(S,"bench")??1)*(tsetOf(S,"benchK")||1)*tagK(S,"motDown")*playerTagK(S,id,"motDown")*persK(id,"motDown"))g.mot=Math.max(1,g.mot-1);
@@ -1022,6 +1024,7 @@ Object.assign(SEC_LINES.s0,{
   scAdv:"{w}はこちらのほうが上ですので、{a}のがよいと思います。",
   scNoAdv:"どの面でも相手が一枚上手のようです。KP と指示で揺さぶりましょう。",
   scPers:"相手監督は{p}のようです。",
+  scRest:"相手は日程が詰まっていて、{n}を休ませるようです。",
   scKpTeam:"相手はチームで「{g}」戦い方をしてきそうです。",
   scKpOne:"相手の {n} の{g}に警戒しましょう。",
   scRare:"{n} は特別な力を秘めているようです。目を離さないでください。",
@@ -1050,6 +1053,7 @@ Object.assign(SEC_LINES.s1,{
   scAdv:"{w}はこっちが上です！ {a}作戦でいきましょう！",
   scNoAdv:"うーん、どこを見ても相手のほうが上かも……。KP と指示でかき回しちゃいましょう！",
   scPers:"相手の監督は{p}みたいですよ！",
+  scRest:"相手も日程がきついみたいで、{n}はお休みらしいです！",
   scKpTeam:"相手はチームで「{g}」戦い方をしてきそうです！",
   scKpOne:"相手の {n} の{g}、要注意です！",
   scRare:"{n}、なんだかただ者じゃない感じがします……！ 目を離さないでくださいね！",
@@ -1078,6 +1082,7 @@ Object.assign(SEC_LINES.s2,{
   scAdv:"{w}はこちらが上回っています。{a}のが合理的です。",
   scNoAdv:"すべての面で相手が上回っています。KP と指示で揺さぶる以外に手はありません。",
   scPers:"相手監督は{p}と見ています。",
+  scRest:"相手は過密日程のため、{n}を温存する見込みです。",
   scKpTeam:"相手はチームで「{g}」戦い方を選ぶ可能性が高いです。",
   scKpOne:"警戒すべきは {n} の{g}。",
   scRare:"{n} には、データでは測れない力があります。注意を。",
@@ -1106,6 +1111,7 @@ Object.assign(SEC_LINES.s3,{
   scAdv:"{w}はこちらのほうが上よ。{a}のがいいと思うわ。",
   scNoAdv:"どこを見ても相手のほうが少し上手みたい。KP と指示で揺さぶってみましょうか。",
   scPers:"相手の監督は{p}みたいよ。",
+  scRest:"相手も日程が詰まっているのね。{n}は休ませるみたい。",
   scKpTeam:"相手はチームで「{g}」戦い方をしてきそうね。",
   scKpOne:"相手の {n} の{g}には気をつけてね。",
   scRare:"{n} は、何か特別なものを持っている気がするの。よく見ておいてね。",
@@ -1382,10 +1388,11 @@ function playerTagsAfterMatch(S,fx,res,out,st0){
     if(c.dry===CH.dud2)addPlayerTag(S,id,"dud2",out); else if(c.dry===CH.dud)addPlayerTag(S,id,"dud",out);
     c.scored=gl>0;
     // 疲れ: 重い疲れの続き → 疲労の蓄積 → オーバーワーク → そのままケガで ケガがち。疲れが抜けると消える。鉄人・ベテランは付かない
-    const heavy=(g.fat||0)>=CH.tireFat&&!pHas(S,id,"iron")&&!pHas(S,id,"veteran");
-    c.tire=heavy?(c.tire||0)+1:0;
-    if(!heavy)for(const t of pTags(S,id).slice())if(TAGS[t.id]&&TAGS[t.id].endOn==="rested")dropPlayerTag(S,id,t.id,out);
-    if(c.tire===CH.tire2)addPlayerTag(S,id,"tire2",out); else if(c.tire===CH.tire1)addPlayerTag(S,id,"tire1",out);
+    // 疲れのタグは、たまる疲れの段で付け外し(段2 疲労の蓄積 / 段3 オーバーワーク。→docs/72 §72.4)
+    //   消えるのは一つ下の段まで抜けたとき(段の境目で付いたり消えたりしない)
+    const lv=loadLv(g), had=pHas(S,id,"tire2")?2:pHas(S,id,"tire1")?1:0, want=lv>=3?2:lv>=2?Math.max(1,had===2&&lv>=2?2:1):lv>=1&&had?Math.min(had,1):0;
+    const tid=["","tire1","tire2"][want]; g.lt=want;
+    if(want!==had){ for(const t of pTags(S,id).slice())if(TAGS[t.id]&&TAGS[t.id].endOn==="rested")dropPlayerTag(S,id,t.id,out); if(tid)addPlayerTag(S,id,tid,out); }
     if(pHas(S,id,"tire2")&&(res.inj||[]).includes(id))add("injProne");
     // ゾーン: 絶好調が続く
     c.hot=g.mot===4?(c.hot||0)+1:0;
@@ -1941,9 +1948,9 @@ function tagMoves(S,lines){
   }
   return { who, rest };
 }
-const tiredStarters=S=>S.sq.slice(0,11).filter(id=>S.g.pl[id]&&S.g.pl[id].fat>=TUNING.grow.int.tiredSign).length;
+const tiredStarters=S=>S.sq.slice(0,11).filter(id=>S.g.pl[id]&&loadLv(S.g.pl[id])>=2).length;   // たまる疲れの段2から(→docs/72)
 /** 電池の残り(3 = 満タン 〜 0 = 空)。疲れが深いほど減る(→docs/14 §14.81) */
-const batteryOf=g=>!g?3:g.fat>=0.14?0:g.fat>=0.08?1:g.fat>=TUNING.grow.int.tiredSign?2:3;
+const batteryOf=g=>!g?3:3-loadEff(g);   // 電池はたまる疲れの段(→docs/72 §72.4)
 /** 試合のあとに、誰かが話しかけてくるか決める。S.g.pvoice = { id, text }(次の試合まで HOME に出る) */
 function playerVoiceRoll(S){
   const V=TUNING.voice, r=mulberry32((S.seed^hashStr("pv:"+S.term+":"+S.played))>>>0);
@@ -1951,7 +1958,7 @@ function playerVoiceRoll(S){
   const sq=S.sq.filter(id=>S.g.pl[id]&&S.g.pl[id].mot>0), pick=a=>a[Math.floor(r()*a.length)];
   // 調子・疲労・出番・★突破の話(前は SQUAD の選手の窓に出ていた)。疲れた先発が多いときは、秘書がまとめて知らせるので個別には言わない
   const G0=TUNING.grow, many=tiredStarters(S)>=V.manyTired;
-  const stateK=id=>{ const g=S.g.pl[id]; return spReady(S,id)||indReady(S,id)?"ready":(g.q||g.sq)?"awake":g.mot<=1?"low":(!many&&g.fat>=G0.int.tiredSign*1.5)?"tired":(g.bench||0)>=G0.mot.benchGrace?"bench":null; };
+  const stateK=id=>{ const g=S.g.pl[id]; return spReady(S,id)||indReady(S,id)?"ready":(g.q||g.sq)?"awake":g.mot<=1?"low":(!many&&loadLv(g)>=1)?"tired":(g.bench||0)>=G0.mot.benchGrace?"bench":null; };
   const st=sq.map(id=>[id,stateK(id)]).filter(x=>x[1]);
   // 同じ選手の同じ話は V.again 試合あける。言葉は性格の話し方で、最近出た文は避ける(→docs/69 B7)
   const Q=S.g.pvAt||(S.g.pvAt={}), rec=S.g.pvRec||(S.g.pvRec=[]), st1=st.filter(([id,k])=>k!=="bench"||Q[id+k]==null||S.played-Q[id+k]>=V.again);
@@ -2093,7 +2100,7 @@ const growStage=(st,sign)=>st>=5?4:sign?3:st>=4?2:st>=2?1:0;
 function growLine(S,id,kind){
   const g=S.g.pl[id]; if(!g)return "";
   const L=SEC_GROW[secOf(S).id]||SEC_GROW.s0, n=cname0(id), f=t=>t.split("{n}").join(n);
-  if(kind==="talk")return f(L.mot[g.mot])+(g.fat>=TUNING.grow.int.tiredSign?L.tired:"");
+  if(kind==="talk")return f(L.mot[g.mot])+(loadLv(g)>=1?L.tired:"");
   if(kind==="ind"&&indReady(S,id))return f(talkPick(S,SEC_IND_READY[secOf(S).id]||SEC_IND_READY.s0,"ri"+id));
   const tx=kind==="meet"&&spReady(S,id)?talkPick(S,L.ready,"r"+id):talkPick(S,L[kind==="meet"?"ss":"is"][growStage(kind==="meet"?g.ss:g.is,kind==="meet"?g.sq:g.q)],kind+id);
   const ek=playerTagK(S,id,"exp"), ck=playerTagK(S,id,"comm");

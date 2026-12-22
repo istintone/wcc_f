@@ -388,7 +388,7 @@ function briefOf(S){
   if(!S||!S.g||CL.flow!=="prep")return null;
   const st=briefStep(S), nm=id=>CARDS[id]?nameOf(CARDS[id]):"", xi=S.sq.slice(0,11).filter(id=>S.g.pl[id]);
   if(st===1){
-    const tired=xi.filter(id=>(S.g.pl[id].fat||0)>=TUNING.grow.int.tiredSign).length;
+    const tired=xi.filter(id=>loadLv(S.g.pl[id])>=2).length;   // たまる疲れの段2から(→docs/72)
     if(tired>=4)return { t:"疲れがたまっている選手が "+tired+" 人います。今回は休養も考えてみてください。", rec:{ rest:true } };
     // 前の試合の課題から、いま候補にある練習だけを勧める(候補にない練習は言わない)
     const r=S.mrep, opts=trainOptions(S), has=p=>opts.findIndex(o=>o.sp<0&&!o.ev&&o.param===p);
@@ -560,7 +560,8 @@ const starRow=(n,kind,sign)=>'<span class="srow '+kind+(n>=5?' aw':'')+'">'+[0,1
 const MOT_EN=["HURT","WORST","BAD","GOOD","BEST"];
 /** 札の体力のゲージ(試合の札の .stm と同じ。試合の体力は 1 − 疲れ から始まる)。to … 見通しの疲れ(点滅で増減を見せる) */
 function stmGaugeHtml(g,to){
-  const st=1-(g.fat||0), pc=v=>(Math.max(0,Math.min(1,v))*100).toFixed(1)+"%", cls=v=>v<TUNING.stam.tiredAt?"low":v<0.6?"midv":"";
+  // 長さは試合を始める体力(試合の日の疲れ)、色はたまる疲れの段(段2 黄・段3 赤。→docs/72 §72.4)
+  const st=1-(g.fat||0), pc=v=>(Math.max(0,Math.min(1,v))*100).toFixed(1)+"%", lv=loadEff(g), cls=v=>v<TUNING.stam.tiredAt||lv>=3?"low":v<0.6||lv>=2?"midv":"";
   let pv=''; if(to!=null&&Math.abs(to-(g.fat||0))>0.0005){ const a=1-to;
     pv=a>st?'<b class="up" style="left:'+pc(st)+';width:'+pc(a-st)+'"></b>':'<b class="dn" style="left:'+pc(a)+';width:'+pc(st-a)+'"></b>'; }
   return '<s class="stm"><em class="'+cls(st)+'" style="width:'+pc(st)+'"></em>'+pv+'</s>';
@@ -573,7 +574,7 @@ function sqTokenHtml(id,i,on,o){
   else pos=' style="--cc:'+col+'"';
   return (o?'<button':'<div')+' class="sqc '+c.pos.toLowerCase()+' r-'+rarCls(c.rar||"B")+(!o&&CL.sqSel===id?' sel':'')+(on?'':' bn')+(S.kp===id&&on?' kp':'')+
     // 疲れているほど暗く(3段。→docs/14 §14.57)
-    (g&&g.fat>=TUNING.grow.int.tiredSign?' tired t'+(3-batteryOf(g)):'')+(o?' cmx'+(o.hi?' on':'')+(o.cls?' '+o.cls:'')+(o.sign?' hsg':'')+(g&&g.mot===0?' inj':''):'')+'"'+(o?' data-act="'+(o.act||"pick")+'"':'')+' data-id="'+id+'" data-i="'+i+'"'+pos+'>'+
+    (g&&loadLv(g)>=1?' tired t'+(3-batteryOf(g)):'')+(o?' cmx'+(o.hi?' on':'')+(o.cls?' '+o.cls:'')+(o.sign?' hsg':'')+(g&&g.mot===0?' inj':''):'')+'"'+(o?' data-act="'+(o.act||"pick")+'"':'')+' data-id="'+id+'" data-i="'+i+'"'+pos+'>'+
     // ヘッダは「背番号.ポジション」、本体はカードの数値と選手名(盤面はどの画面も同じ並び。→docs/14 §14.189)
     (rl?'<b class="rl '+rl.cls+'">'+c.no+'.'+rl.role+'</b>':'<b class="rl">'+c.no+'.'+c.pos+'</b>')+
     '<span class="bd"><i class="no">'+Math.round(statTotal(c))+'</i><span class="nm">'+nameOf(c)+'</span></span>'+
@@ -1430,7 +1431,7 @@ function trainCabHtml(){
   const l=ipHtml(S,{ team:tm, growth:()=>ipGrowthHtml(S,{ gain:gainOf }) },{ gain:gainOf }), pl=ipSt().pl;
   // 盤面: 練習の種類を選んでいる間は伸び方の ▲。押すと情報の窓がその選手。疲れの見込みで電池(休養は回復の見込み)
   if(rest){ const Tt=JSON.parse(JSON.stringify(S)); doRest(Tt); CL.batTo={}; CL.fatTo={}; CL.motTo={}; for(const id in S.g.pl){ const b=Tt.g.pl[id]||S.g.pl[id]; CL.batTo[id]=batteryOf(b); CL.fatTo[id]=b.fat||0; CL.motTo[id]=b.mot; } }
-  else { const add=N.fat[T.lv===0?TR_INT[T.m]:CL.int]||0; if(add>0){ CL.batTo={}; CL.fatTo={}; for(const id in S.g.pl){ const g=S.g.pl[id]; CL.fatTo[id]=Math.min(N.fatMax,g.fat+add); CL.batTo[id]=batteryOf({ fat:CL.fatTo[id] }); } } }
+  else { const add=N.fat[T.lv===0?TR_INT[T.m]:CL.int]||0; if(add>0){ CL.batTo={}; CL.fatTo={}; for(const id in S.g.pl){ const g=S.g.pl[id]; CL.fatTo[id]=Math.min(N.fatMax,g.fat+add); CL.batTo[id]=batteryOf(g); } } }
   const board=cabBoardHtml(id=>({ act:"ippl", hi:id===pl, stars:null }),'tr-pitch');
   CL.batTo=null; CL.fatTo=null; CL.motTo=null;
   const ready=T.lv===1&&!!sel||rest;
@@ -1993,7 +1994,7 @@ function secLine(S){
   if(fx.kind==="friendly"&&omen)return secSay(S,"omen");
   if(g.step!=="train"&&commLeft(S))return secSay(S,"comm",{ n:commLeft(S) });
   if(tiredStarters(S)>=TUNING.voice.manyTired)return secSay(S,"tiredMany");   // 多くの選手が疲れを訴えている(→docs/14 §14.81)
-  if(teamFatigue(S)>=TUNING.grow.int.tiredSign)return secSay(S,"tired");
+  if(tiredStarters(S)>=1)return secSay(S,"tired");   // たまる疲れの段2の先発がいる(→docs/72)
   if(sign)return secSay(S,"sign",{ n:sign });
   if(isFinal(fx))return secSay(S,"final",{ c:COMPS[fx.comp].name });
   if(S.played===0)return secRecall(S)||secSay(S,"welcome");   // 任期2以降の幕開けは、秘書が振り返る(→docs/59 §59.6)
@@ -2312,6 +2313,7 @@ function scoutReport(S,fx,def){
   const adv=ax.filter(a=>mpw[a]>opw[a]+0.3).sort((a,b)=>(mpw[b]-opw[b])-(mpw[a]-opw[a]))[0];
   if(adv)say("scAdv",{ w:AX_WORD[adv], a:AX_ADVICE[adv] }); else say("scNoAdv");
   say("scPers",{ p:PERS_DESC[def.pers]||PERS_DESC.steady });
+  if(def.rested&&CARDS[def.rested])say("scRest",{ n:nm(CARDS[def.rested]) });   // 過密日程のローテーション(→docs/72 §72.5)
   // KP のスタイル(何をしてくるか)
   if(st){ const g=String(st.get||"").split(/[。、]/)[0];
     if(st.scope==="team")say("scKpTeam",{ g }); else say("scKpOne",{ n:nm(kc), g });
@@ -3116,7 +3118,7 @@ function formStripHtml(){
   const S=CL.S, H=(S.history||[]).slice(-5);
   const dots=H.map(h=>{ const p=h[5], w=h[2]>h[3]||(h[2]===h[3]&&p&&p[0]>p[1]), l=h[2]<h[3]||(h[2]===h[3]&&p&&p[0]<p[1]); return '<i class="fm '+(w?'w':l?'l':'d')+'">'+(w?'W':l?'L':'D')+'</i>'; }).join("");
   const pos=S.league&&S.league.table?sortTable(S.league.table).indexOf("me")+1:0;
-  const fat=S.g&&S.g.pl?batteryHtml({ fat:teamFatigue(S) }):'';
+  const fat=S.g&&S.g.pl?batteryHtml({ load:S.sq.slice(0,11).reduce((s,id)=>s+((S.g.pl[id]&&S.g.pl[id].load)||0),0)/11 }):'';
   if(!dots&&!pos)return '';
   return '<div class="form-strip">'+(dots?'<div><small>FORM</small><span>'+dots+'</span></div>':'')+(pos?'<div><small>LEAGUE</small><b>'+pos+'<em>'+(pos===1?'st':pos===2?'nd':pos===3?'rd':'th')+'</em></b></div>':'')+(fat?'<div><small>CONDITION</small>'+fat+'</div>':'')+'</div>';
 }

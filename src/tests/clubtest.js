@@ -101,6 +101,8 @@ console.log("④ 任期("+TERMS+"任期ぶん。自分のクラブも監督ま�
  * コミュニケーションは3回: ★突破 > やる気の落ちた選手 > 黄金線の兆し > KP の特殊能力 > 連携 > 個人練習
  */
 function develop(S,log,intensity){
+  // 秘書の勧めどおり、たまる疲れの段2の先発が4人を超えたら休養(→docs/72)
+  if(S.g.step==="train"&&intensity==null&&E.tiredStarters(S)>=E.TUNING.voice.manyTired)(log||[]).push(...E.doRest(S));
   if(S.g.step==="train"){
     const lv=intensity!=null?intensity:E.teamFatigue(S)>0.08?0:1;
     (log||[]).push(...E.doTraining(S,S.played%6,lv));
@@ -1120,11 +1122,17 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("FW が先発で3試合無得点で「不発」",has(fw,"dud"),(P.g.pl[fw].tags||[]).map(t=>t.id).join(","));
   after({ goals:{ [fw]:1 } });
   check("得点すると不発が消えて「得点感覚」",has(fw,"scorer")&&!has(fw,"dud"));
-  const id=xi[4]; P.g.pl[id].fat=0.12;
-  for(let i=0;i<C.tire2;i++){ P.g.pl[id].fat=0.12; after({}); }
-  check("重い疲れが5試合続くと「オーバーワーク」",has(id,"tire2")&&!has(id,"tire1"));
-  P.g.pl[id].fat=0; after({});
-  check("疲れが抜けると消える",!has(id,"tire2"));
+  // 疲れのタグは、たまる疲れの段で付け外し(→docs/72 §72.4)
+  const id=xi[4], LT=E.TUNING.load.lv; P.g.pl[id].load=LT[1]; after({});
+  check("たまる疲れが段2で「疲労の蓄積」",has(id,"tire1")&&!has(id,"tire2"));
+  P.g.pl[id].load=LT[2]; after({});
+  check("段3で「オーバーワーク」",has(id,"tire2")&&!has(id,"tire1"));
+  P.g.pl[id].load=LT[1]; after({});
+  check("段2に戻っても、オーバーワークのまま(境目で付いたり消えたりしない)",has(id,"tire2"));
+  P.g.pl[id].load=LT[0]; after({});
+  check("段1まで抜けると「疲労の蓄積」に戻る",has(id,"tire1")&&!has(id,"tire2"));
+  P.g.pl[id].load=0; after({});
+  check("疲れが抜けると消える",!has(id,"tire2")&&!has(id,"tire1"));
   const z=xi[6]; for(let i=0;i<C.zone;i++){ P.g.pl[z].mot=4; after({}); }
   check("絶好調が3試合続くと「ゾーン」",has(z,"zone"));
   const r=xi[7]; E.addPlayerTag(P,r,"rebel",o2); E.addPlayerTag(P,r,"gossip",o2); E.comboTagCheck(P,o2);
@@ -1566,12 +1574,30 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("のぞいただけで練習の候補は決まらない",!S.g.opts);
   S.mrep=Object.assign({},R,{ hg:3 , ag:2 }); check("勝ちと引き分けでは課題を出さない",E.lockerIssue(S)===null&&(S.mrep=Object.assign({},R,{ hg:3 }),E.lockerIssue(S)===null));
   S.mrep=Object.assign({},R,{ hg:3, pso:[2,4] }); check("PK 負けでは出す",!!E.lockerIssue(S));
-  S.mrep=R; S.sq.slice(0,5).forEach(id=>S.g.pl[id].fat=0.1); check("先発の疲れが多いと休養をすすめる",E.lockerIssue(S).rest===true);
+  S.mrep=R; S.sq.slice(0,5).forEach(id=>S.g.pl[id].load=E.TUNING.load.lv[1]); check("先発の疲れが多いと休養をすすめる",E.lockerIssue(S).rest===true);
   S.mrep=Object.assign({},R,{ no:4 }); check("前の試合の数字では出さない",E.lockerIssue(S)===null);
   const L=[];
   E.addTeamTag(S,"slump",L); E.addTeamTag(S,"promo",L); L.push("成長の知らせ");
   const V=E.tagMoves(S,L);
   check("チームのタグの増減をまとめ、ほかの行は残す",V.who.length===1&&V.who[0].id===null&&V.who[0].tags.some(t=>t.name===E.TAGS.slump.name&&!t.off&&t.bad)&&V.rest.includes("成長の知らせ"),JSON.stringify(V));
+}
+// 任期を通してたまる疲れ(→docs/72)
+{
+  console.log("\n■ たまる疲れ(docs/72)");
+  const S=E.newCareer(72), W=E.worldOf(S), K=E.TUNING.load, xi=S.sq.slice(0,11), bn=S.sq.slice(11);
+  for(let i=0;i<10;i++)E.applyResult(S,W,E.nextFixture(S,W),{ hg:1, ag:1, played:xi, onPitch:xi, starters:xi });
+  const a=S.g.pl[xi[3]], b=bn.length?S.g.pl[bn[0]]:null;
+  check("出続けた先発は10試合で段1に届く。控えはたまらない",E.loadLv(a)>=1&&(!b||(b.load||0)===0),(a.load||0).toFixed(1)+" / "+(b?b.load:"-"));
+  check("試合の日の疲れ(fat)は、たまる疲れで増えない(試合のスタミナは今のまま)",a.fat<=E.TUNING.grow.int.fatMax);
+  const l0=a.load; E.doRest(S); check("休養で全員のたまる疲れが抜ける",Math.abs(a.load-Math.max(0,l0-K.rest))<1e-9,l0.toFixed(1)+" → "+a.load.toFixed(1));
+  a.load=K.lv[2]; a.lt=0; check("段3はケガの倍率が上がり、電池が空になる",E.loadInjK(a)===K.injK[3]&&E.batteryOf(a)===0);
+  const fx=E.nextFixture(S,W), d=E.oppDefOf(S,fx);
+  check("相手は基準の疲れ(普通の練習と同じ)で試合を始める",d.xi.every(x=>x.card.fat0>=K.oppFat0),K.oppFat0);
+  // 過密日程のあいだは、相手がときどき主力を1人休ませる
+  const T=E.newCareer(73), TW=E.worldOf(T); T.g.tags=[{ id:"crowded", n:null }]; let rot=0, n=0;
+  for(let i=0;i<60;i++){ T.played=i; const f=E.nextFixture(T,TW); if(!f||!E.TEAMS[f.opp])continue; n++; if(E.oppDefOf(T,f).rested)rot++; }
+  check("過密日程のあいだ、相手は3割ほど主力を休ませる",n>0&&rot/n>0.1&&rot/n<0.5,rot+"/"+n);
+  T.g.tags=[]; check("過密日程でなければ休ませない",!E.oppRotates(T,E.nextFixture(T,TW)));
 }
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);
