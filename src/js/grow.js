@@ -121,7 +121,7 @@ const carOf=(S,id)=>(S.car||{})[id]||null;
 function carAfterMatch(S,res,ag,titles){
   const Z=S.car||(S.car={}), ids=res.played||[];
   const r=id=>Z[id]||(Z[id]={ ap:0, gl:0, as:0, mvp:0, cs:0, tt:0 });
-  for(const id of ids){ if(!CARDS[id])continue; const x=r(id); x.ap++;
+  for(const id of ids){ if(!CARDS[id])continue; const x=r(id); x.ap++; if(typeof pvMilestone==='function')pvMilestone(S,id,x.ap);
     if(ag===0&&(CARDS[id].pos==="DF"||CARDS[id].pos==="GK"))x.cs++;
     if(titles)x.tt+=titles; }
   for(const id in res.goals||{})if(CARDS[id]&&ids.includes(id))r(id).gl+=res.goals[id];
@@ -918,8 +918,10 @@ const secHello=(S,id)=>{ const L=SEC_LINES[id]||SEC_LINES.s0; return S.term>1&&(
 function chooseSec(S,id){ if(!SECS.some(x=>x.id===id))return false; S.sec.id=id; S.sec.chosen=true; return true; }
 /** 監督室の会話に答える。親密度が上がる量を返す */
 function answerSecEvent(S,i){
-  const ev=SEC_EVENTS[S.sec.ev]; if(!ev||!ev.ch[i])return null;
-  const v=ev.ch[i][1]; S.sec.ev=null;
+  const ev=SEC_EVENTS[S.sec.ev], cur=secEvCur(S); if(!ev||!cur||!cur.ch[i])return null;
+  const v=cur.ch[i][1];
+  if(!cur.re&&ev.m){ const M=secMem(S); if(ev.m[i]!=null)M[S.sec.ev]=i; else delete M[S.sec.ev]; }   // 答えを覚える(→docs/71 §71.3)
+  S.sec.ev=null; S.sec.evRe=false;
   const up=secGain(S,v);
   const rp=(SEC_LINES[secOf(S).id]||{}).reply||SEC_EV_REPLY;
   return { v, line:secOf(S).name+"「"+rp[Math.min(3,v)]+"」", up };
@@ -1030,6 +1032,7 @@ Object.assign(SEC_LINES.s0,{
   scEven:"力は互角です。細かい采配が勝負を分けそうです。",
   stadMoney:"資金がたまりました。", stadRep:"{r}で、クラブの評価が上がっています。",
   stad:"スタジアムを「{nm}」(収容 {cap}万人)に改修しませんか。費用は {c}億です{d}。",
+  evSec:"選手を守るご判断、わたしは好きです。外への説明はお任せください。",
   reply:["……そうですか。","はい！","ふふ、ありがとうございます。","監督……うれしいです。"] });
 Object.assign(SEC_LINES.s1,{
   cmInd:"今日は誰の練習を見てあげます？",
@@ -1057,6 +1060,7 @@ Object.assign(SEC_LINES.s1,{
   scEven:"力は互角です！ 監督の采配の見せどころですね！",
   stadMoney:"資金がたまりましたよ！", stadRep:"{r}で、クラブの評判が上がってます！",
   stad:"スタジアムを「{nm}」(収容 {cap}万人)にしちゃいませんか！ 費用は {c}億です{d}！",
+  evSec:"選手のこと、ちゃんと守るんですね！ 外の人にはわたしから上手く言っておきます！",
   reply:["そっかぁ……。","はい！","えへへ、ありがとうございます！","監督……すっごくうれしいです！"] });
 Object.assign(SEC_LINES.s2,{
   cmInd:"個人練習の対象を指名してください。",
@@ -1084,6 +1088,7 @@ Object.assign(SEC_LINES.s2,{
   scEven:"総合力は互角。采配の差が結果を分けます。",
   stadMoney:"資金が改修の目安に達しました。", stadRep:"{r}により、クラブの評価が上昇しています。",
   stad:"スタジアムを「{nm}」(収容 {cap}万人)に改修する提案です。費用は {c}億{d}。",
+  evSec:"妥当な判断です。対外的な説明は、わたしが引き受けます。",
   reply:["……了解です。","はい。","……ありがとうございます。","……監督。うれしい、です。"] });
 Object.assign(SEC_LINES.s3,{
   cmInd:"今日は誰の練習を見てあげる？",
@@ -1111,6 +1116,7 @@ Object.assign(SEC_LINES.s3,{
   scEven:"力は互角ね。監督の采配次第よ。",
   stadMoney:"資金がたまったわね。", stadRep:"{r}で、クラブの評判が上がっているわ。",
   stad:"スタジアムを「{nm}」(収容 {cap}万人)にしてみない？ 費用は {c}億よ{d}。",
+  evSec:"選手を守ったのね。外へはわたしが角が立たないように伝えておくわ。",
   reply:["あら、そう。","ええ。","ふふ、ありがとう。","監督……うれしいわ。"] });
 /** 監督室の会話の問いかけ(秘書ごと。無ければ SEC_EVENTS の q) */
 const SEC_EV_Q=[
@@ -1781,7 +1787,9 @@ const SEC_STAD_RX={
 };
 const secStadRx=(S,ok)=>(SEC_STAD_RX[secOf(S).id]||SEC_STAD_RX.s0)[ok?0:1];
 /** 秘書の会話のリアクション(言葉だけ) */
-function secEvRx(S,ev,i){ const L=SEC_EV_RX[secOf(S).id]||SEC_EV_RX.s0; return ((L[ev]||[])[i])||""; }
+function secEvRx(S,ev,i){ const L=SEC_EV_RX[secOf(S).id]||SEC_EV_RX.s0, c=secEvCur(S);
+  if(c&&!c.re&&L[ev]&&L[ev][i])return L[ev][i];
+  const v=c&&c.ch[i]?c.ch[i][1]:2; return ((SEC_LINES[secOf(S).id]||{}).reply||SEC_EV_REPLY)[Math.min(3,v)]; }   // 新しい問い・2度目の問いは返事の言葉で
 /** 出来事のリアクション。{ who:"sec"|"pl", text } */
 function tagEvRx(S,k,i){ const X=TAG_EV_RX[k]||(/^tr[A-Z]/.test(k)?TAG_EV_RX.train:null); if(!X)return null;
   if(X.sec)return { who:"sec", text:((X[secOf(S).id]||X.s0)[i])||"" };
@@ -1808,6 +1816,7 @@ function answerTagEvent(S,i){
   if(R.side)(S.pside||(S.pside=[])).push(R.side.split("{n}").join(id?nameOf(CARDS[id]):""));
   if(R.next){ const n=R.next, r=mulberry32((S.seed^hashStr("cn:"+S.term+":"+S.played+":"+n.k))>>>0);
     if(r()<n.p){ const sd=S.g.seeds||(S.g.seeds=[]); if(sd.length<TUNING.evChain.max)sd.push({ k:n.k, id, at:S.played+n.after[0]+Math.floor(r()*(n.after[1]-n.after[0]+1)) }); } }
+  if(R.sec&&S.sec){ const up=secGain(S,R.sec); out.push("💬 "+secOf(S).name+"「"+secSay(S,"evSec")+"」"); if(up)out.push(up); }   // 断る答えの小さな得(→docs/71)
   if(R.teamFat){ for(const x of S.sq){ const g=S.g.pl[x]; if(g)g.fat=clamp((g.fat||0)+R.teamFat,0,TUNING.grow.int.fatMax); } out.push(R.teamFat>0?"チームに疲れが残った":"チームの疲れが抜けた"); }
   if(R.teamBet){ const [p,hit,miss]=R.teamBet, ok=mulberry32((S.seed^hashStr("ttb:"+S.term+":"+S.played))>>>0)()<p; const w0=out.length; addTeamTag(S,ok?hit:miss,out); if(ok&&out.length===w0)out.push("チームの勢いは続いている"); }
   if(!out.length)out.push("いつもどおりに戻った");

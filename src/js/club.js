@@ -541,8 +541,7 @@ function applyResult(S,W,fx,res){
     const n=out.filter(x=>/^🏆 /.test(x)).length, up=secGain(S,TUNING.sec.match+n*TUNING.sec.title);
     if(up)out.push(up);
     if(S.sec.ev==null&&mulberry32((S.seed^hashStr("sev:"+S.term+":"+S.played))>>>0)()<TUNING.sec.eventP)
-{ const L=SEC_EVENTS.map((e,i)=>i).filter(i=>(!SEC_EVENTS[i].win||win)&&i!==S.sec.evLast);   // 前と同じ問い・負けたあとの「すごい歓声」は出さない(→docs/69 A10)
-      S.sec.ev=S.sec.evLast=L[hashStr("sevk:"+S.term+":"+S.played)%L.length]; }
+      secTalkRoll(S,win,mulberry32((S.seed^hashStr("sevk:"+S.term+":"+S.played))>>>0));   // 前と同じ問い・負けたあとの「すごい歓声」は出さない(→docs/69 A10)。段で開く問いと2度目(→docs/71)
   }
   // 監督能力の熟練度: セットして試合をした能力に +1(ランクが上がったら知らせる)
   if(S.mab)for(const k of S.mab.set){ const r0=mabRank(S,k); S.mab.xp[k]=(S.mab.xp[k]||0)+1; const r1=mabRank(S,k);

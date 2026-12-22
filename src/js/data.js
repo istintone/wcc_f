@@ -374,7 +374,7 @@ const TUNING={
   paper:{ max:30, recent:5 },
   // 秘書(→docs/08 §8.7)。lv … 親密度の段の境目(他人行儀 → 打ち解けた → 信頼 → 右腕 → 相棒 → 最良のパートナー。右腕から上は 2026-12-09。→docs/53 §53.3)/ follow … 段ごとのフォローの率
   //   match … 試合のたびの親密度 / title … 大会の優勝1つの親密度 / eventP … 試合のあとに監督室の会話が起きる率
-  sec:{ lv:[5,20,45,150,300], follow:[0.15,0.25,0.35,0.5,0.55,0.6], match:1, title:3, eventP:0.15,
+  sec:{ lv:[5,20,45,150,300], follow:[0.15,0.25,0.35,0.5,0.55,0.6], match:1, title:3, eventP:0.15, newP:0.6,   // newP … まだ聞いていない問いを先に出す率(→docs/71)
     milestone:[100,250,500,1000],   // 通算の試合の節目で秘書がひと言(→docs/59 §59.6)
     // 視察レポートで読める量(親密度の段 0〜3。→docs/14 §14.167)。notes … 所見の数 / key … 要注意人物(kp・atk 攻めの柱・dfn 守りの柱・sub スーパーサブ)
     repHint:0.12,   // HOME で秘書が視察レポートの出来(親密度)をほのめかす率(試合ごと。→docs/14 §14.170)
@@ -1280,11 +1280,11 @@ function uniqNames(){
  *   ch: [ 答え, 結果 ]。結果: team:タグ / player:タグ / bet:[率, 当たり, 外れ](選手のタグ)/ fat:疲労の増減
  */
 // ゴシップの秘密の情報(→docs/38)。p … 新聞の号が手がかりを持つ率 / life … 調べられる試合数 / truth … 本当の秘密にたどり着く率(秘書の親密度の段)/ w … 種類の出やすさ /
-//   weakK … 突いた相手のエースの OFE・SPE・TEC の下げ / cheatP・cheatFans … 突いたときに「卑怯」と書かれる率とファンの減り / fairFans / linkExp / spCost(億)
+//   weakK … 突いた相手のエースの OFE・SPE・TEC の下げ / cheatP・cheatFans … 突いたときに「卑怯」と書かれる率とファンの減り / fairFans / calmFans … 「気にしない・普段どおり」のファン / rotCalm … 叩きにいかなくても休む主力の数(→docs/71) / linkExp / spCost(億)
 // p … 新聞の号に手がかりが載る率(2026-12-09 に 0.3 → 0.15。同じ種類は任期に1度まで。1任期に調べるのは 6〜8 件ほど。→docs/53 §53.2)
 TUNING.scoop={ p:0.15, life:5, truth:[0.4,0.55,0.7,0.85,0.9,0.95], w:{ ace:2, transfer:2, night:2, pair:2, sponsor:1, plan:2, ob:1,
     invest:1.5, ledger:1.5, pain:2, poach:1.5, rest:1.5, youth:1, bigsp:1 },
-  weakK:2, cheatP:0.4, cheatFans:1500, fairFans:800, linkExp:40, spCost:0.3,
+  weakK:2, cheatP:0.4, cheatFans:1500, fairFans:800, calmFans:300, rotCalm:1, linkExp:40, spCost:0.3,
   // 右腕からの新しい手がかり(→docs/53 §53.2)。額は 1任期の稼ぎ 約195〜335億(docs/47 §47.9)に合わせた仮の値
   invest:30, investN:10, investW:5, investFail:0.1,          // 出資: +30億、10試合で5勝できないとファン −10%
   ledgerFix:3, ledgerP:0.5, ledgerLoss:0.2, ledgerFans:0.05,   // 帳簿の穴: 調査 −3億 / 放っておくと 50% で資金 −20%・ファン −5%
@@ -1309,27 +1309,27 @@ TUNING.award={ share:[0.28,0.40], asShare:[0.12,0.22], minAp:5, xiRate:6.8, youn
   poyW:{ gl:3, as:2, mvp:4, rate:10, title:2 }, mgrTitle:8,
   prize:{ poy:5, shoe:3, gk:3, young:2, mgr:3 }, fans:{ poy:3000, shoe:2000, gk:1500, young:1500, mgr:2000 } };   // 長い期間の賞(→docs/37)
 const TAG_EVENTS=[
-  { k:"camp",   q:"地元の企業から、合宿の申し出が届きました。",           ch:[["受ける",{ team:"camp" }],["断る",{}]] },
+  { k:"camp",   q:"地元の企業から、合宿の申し出が届きました。",           ch:[["受ける",{ team:"camp" }],["断る",{ teamFat:-0.04 }]] },
   { k:"boom",   q:"地元の企業が、協賛を増やしたいそうです。広告に {n} を出してほしいとのこと。", p:true,
-    ch:[["受ける",{ team:"boom", player:"gossip", next:{ k:"c_shoot", after:[3,6], p:0.7 } }],["断る",{}]] },
+    ch:[["受ける",{ team:"boom", player:"gossip", next:{ k:"c_shoot", after:[3,6], p:0.7 } }],["断る",{ sec:1 }]] },
   { k:"rumor",  q:"{n} が移籍の噂に心を乱しているようです。",              p:true, ch:[["話を聞く",{ bet:[0.6,"growth",null] }],["放っておく",{ player:"rebel" }]] },
-  { k:"press",  q:"{n} の私生活が週刊誌に載りました。",                    p:true, ch:[["かばう",{}],["本人に任せる",{ bet:[0.5,"mood","gossip"] }]] },
-  { k:"mood",   q:"{n} がロッカールームを盛り上げています。",              p:true, ch:[["任せる",{ player:"mood" }],["静かに見守る",{}]] },
-  { k:"bday",   q:"今日は {n} の誕生日です。",                             p:true, ch:[["みんなで祝う",{ player:"birthday" }],["普段どおり",{}]] },
+  { k:"press",  q:"{n} の私生活が週刊誌に載りました。",                    p:true, ch:[["かばう",{ bond:1 }],["本人に任せる",{ bet:[0.5,"mood","gossip"] }]] },
+  { k:"mood",   q:"{n} がロッカールームを盛り上げています。",              p:true, ch:[["任せる",{ player:"mood" }],["静かに見守る",{ bond:1 }]] },
+  { k:"bday",   q:"今日は {n} の誕生日です。",                             p:true, ch:[["みんなで祝う",{ player:"birthday" }],["普段どおり",{ bond:1 }]] },
   { k:"extra",  q:"{n} が居残りで自主練をしたいと言っています。",          p:true, ch:[["付き合う",{ player:"growth", fat:0.08, next:{ k:"c_extra", after:[3,6], p:0.7 } }],["休ませる",{ fat:-0.08 }]] },
   // 第2弾(→docs/23 §23.12 ③)。pick … 選ぶ選手(inj = ケガをしたことがある / cap = キャプテン)。money は億、fans は人、teamFat は SQUAD 全員の疲労
   { k:"callup", q:"{n} が代表に招集されました。",                           p:true, ch:[["送り出す",{ player:"callup", fat:0.06, next:{ k:"c_intl", after:[3,6], p:0.6 } }],["クラブを優先させる",{ bet:[0.5,null,"rebel"], bond:-1, next:{ k:"c_coach", after:[3,6], p:0.7 } }]] },
-  { k:"charity",q:"地元の病院から、チャリティーマッチの依頼が来ました。",   ch:[["受ける",{ team:"pride", fans:1500, teamFat:0.03 }],["断る",{}]] },
-  { k:"gear",   q:"{n} に、スパイクの契約の話が来ています。",               p:true, ch:[["受けさせる",{ bet:[0.6,"scorer","gossip"], money:0.3, next:{ k:"c_spike", after:[3,6], p:0.7 } }],["サッカーに集中させる",{}]] },
+  { k:"charity",q:"地元の病院から、チャリティーマッチの依頼が来ました。",   ch:[["受ける",{ team:"pride", fans:1500, teamFat:0.03 }],["断る",{ teamFat:-0.03 }]] },
+  { k:"gear",   q:"{n} に、スパイクの契約の話が来ています。",               p:true, ch:[["受けさせる",{ bet:[0.6,"scorer","gossip"], money:0.3, next:{ k:"c_spike", after:[3,6], p:0.7 } }],["サッカーに集中させる",{ sec:1 }]] },
   { k:"critic", q:"スポーツ紙に、監督を批判する記事が出ました。",           ch:[["会見で反論する",{ teamBet:[0.5,"momentum","slump"], next:{ k:"c_critic", after:[2,4], p:0.7 } }],["黙って結果で返す",{ team:"resolve" }]] },
-  { k:"rally",  q:"{n} が、決起集会を開きたいと言っています。",             p:true, pick:"cap", ch:[["許可する",{ team:"unity", teamFat:0.03 }],["今は練習に集中",{}]] },
+  { k:"rally",  q:"{n} が、決起集会を開きたいと言っています。",             p:true, pick:"cap", ch:[["許可する",{ team:"unity", teamFat:0.03 }],["今は練習に集中",{ teamFat:-0.02 }]] },
   { k:"night",  q:"{n} の夜遊びが、週刊誌に見つかりました。",               p:true, ch:[["罰金を科す",{ player:"rebel", money:0.2, next:{ k:"c_sorry", after:[3,6], p:0.6 } }],["今回は見逃す",{ player:"gossip", next:{ k:"c_night", after:[3,7], p:0.7 } }]] },
   { k:"mentor", q:"{n} の恩師が、クラブハウスを訪ねてきました。",           p:true, ch:[["会わせる",{ player:"growth" }],["練習を優先させる",{ fat:-0.04 }]] },
   { k:"trip",   q:"次は長距離の遠征です。移動をどうしますか？",             ch:[["前の日に入る(0.5億)",{ money:-0.5, teamFat:-0.05, next:{ k:"c_trip", after:[2,5], p:0.7 } }],["いつもどおり",{ teamFat:0.05 }]] },
-  { k:"kids",   q:"地元の子どもたちが、クラブハウスに見学に来ています。",   ch:[["選手と交流させる",{ team:"pride", fans:800, next:{ k:"c_youth", after:[25,45], p:0.5 } }],["見学だけにする",{}]] },
+  { k:"kids",   q:"地元の子どもたちが、クラブハウスに見学に来ています。",   ch:[["選手と交流させる",{ team:"pride", fans:800, teamFat:0.02, next:{ k:"c_youth", after:[25,45], p:0.5 } }],["見学だけにする",{ teamFat:-0.02 }]] },
   { k:"rehab",  q:"ケガから戻った {n} が、焦っているようです。",           p:true, pick:"inj", ch:[["じっくり戻す",{ fat:-0.06, next:{ k:"c_back", after:[3,6], p:0.8 } }],["すぐ使う",{ bet:[0.5,"burst","injProne"], bond:-1, next:{ k:"c_rehab", after:[3,6], p:0.6 } }]] },
   // 続きのきっかけになる出来事(→docs/57)
-  { k:"event",  q:"大手の飲料メーカーが、試合前のイベントに選手を出してほしいそうです。", ch:[["受ける",{ money:0.8, teamFat:0.04, next:{ k:"c_event", after:[2,5], p:0.6 } }],["断る",{}]] },
+  { k:"event",  q:"大手の飲料メーカーが、試合前のイベントに選手を出してほしいそうです。", ch:[["受ける",{ money:0.8, teamFat:0.04, next:{ k:"c_event", after:[2,5], p:0.6 } }],["断る",{ teamFat:-0.03 }]] },
   { k:"trainee",q:"練習生の中に、光るものを持つ子がいます。",                ch:[["目をかける(0.2億)",{ money:-0.2, next:{ k:"c_youth", after:[20,40], p:0.6 } }],["今は見送る",{}]] },
   // 出来事の続き(→docs/57)。chain … ふつうの抽選には入らない。前の選択の数試合後に起きる。{n} は前の出来事と同じ選手
   { k:"c_night",  chain:true, p:true, q:"{n} が、また週刊誌に載りました。",                 ch:[["厳しく処分する",{ player:"rebel", money:0.3 }],["今回も見逃す",{ player:"trouble" }]] },
@@ -1346,18 +1346,18 @@ const TAG_EVENTS=[
   { k:"c_extra",  chain:true, p:true, q:"{n} の居残り練習が、毎日続いています。",          ch:[["休ませる",{ fat:-0.06 }],["続けさせる",{ bet:[0.5,"awaken","tire2"] }]] },
   { k:"c_event",  chain:true, q:"イベントの疲れが抜けず、選手たちの動きが重そうです。",    ch:[["練習を軽くする",{ teamFat:-0.06 }],["気合いで乗り切る",{ teamBet:[0.4,"unity","slump"] }]] },
   // 練習のイベント(→docs/26 §26.4)。tr … 次のチーム練習に1回だけ出るレア訓練(配列なら1つを選ぶ)/ need … スタジアム・施設の条件 / w … 選ばれやすさ(段が高いほど大きい)
-  { k:"trMedia", tr:"非公開練習", need:{ stad:5 }, w:5, q:"メディアが練習を取材に来ています。今日は非公開練習にしましょうか？", ch:[["非公開にする",{ train:1 }],["公開のままにする",{}]] },
-  { k:"trFans",  tr:"フルコート3対3", need:{ stad:3 }, w:3, q:"サポーターが練習を見に来ています。見せる練習「{t}」をしませんか？", ch:[["やろう",{ train:1 }],["いつもどおりで",{}]] },
-  { k:"trLocal", tr:["サイドアタック","中央突破","クロスボール","ロングカウンター"], need:{}, w:1, q:"地元のクラブから練習試合の申し込みです。「{t}」を試せそうです。", ch:[["受ける",{ train:1 }],["断る",{}]] },
-  { k:"trPitch1", tr:"3vs1とりかご", need:{ train:1 }, w:1, q:"練習場に新しいミニピッチができました。「{t}」ができますよ。", ch:[["やろう",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trPitch2", tr:"4VS4パスゲーム", need:{ train:2 }, w:2, q:"練習場のミニピッチが広くなりました。「{t}」ができますよ。", ch:[["やろう",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trPhys1", tr:"シャトルラン", need:{ med:1 }, w:1, q:"フィジカルコーチが来てくれるそうです。「{t}」を見てもらいましょうか？", ch:[["頼む",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trPhys3", tr:"オーバーラップ", need:{ med:3 }, w:3, q:"一流のフィジカルコーチが来てくれるそうです。「{t}」を見てもらいましょうか？", ch:[["頼む",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trVideo1", tr:"セットプレイ", need:{ tact:1 }, w:1, q:"戦術室で、相手の映像を分析しました。「{t}」を詰めておきましょうか？", ch:[["やろう",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trVideo2", tr:"特殊セットプレイ", need:{ tact:2 }, w:2, q:"戦術室の分析で、相手の弱点が見えました。「{t}」を仕込みませんか？", ch:[["仕込もう",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trVideo3", tr:"ストップ・ザ・ゲーム", need:{ tact:3 }, w:3, q:"戦術室で、相手のエースの癖まで丸裸にしました。「{t}」をやりましょう。", ch:[["やろう",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trOb1", tr:"ダイレクトプレイ", need:{ lounge:1 }, w:1, q:"クラブの OB が顔を出してくれました。「{t}」を教えてくれるそうです。", ch:[["お願いする",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trOb3", tr:"カバーリング", need:{ lounge:3 }, w:3, q:"伝説の OB がラウンジに来ています。「{t}」を伝授してくれるそうです。", ch:[["お願いする",{ train:1 }],["今回は見送る",{}]] }
+  { k:"trMedia", tr:"非公開練習", need:{ stad:5 }, w:5, q:"メディアが練習を取材に来ています。今日は非公開練習にしましょうか？", ch:[["非公開にする",{ train:1 }],["公開のままにする",{ fans:500 }]] },
+  { k:"trFans",  tr:"フルコート3対3", need:{ stad:3 }, w:3, q:"サポーターが練習を見に来ています。見せる練習「{t}」をしませんか？", ch:[["やろう",{ train:1, teamFat:0.02 }],["いつもどおりで",{ teamFat:-0.02 }]] },
+  { k:"trLocal", tr:["サイドアタック","中央突破","クロスボール","ロングカウンター"], need:{}, w:1, q:"地元のクラブから練習試合の申し込みです。「{t}」を試せそうです。", ch:[["受ける",{ train:1, teamFat:0.03 }],["断る",{ teamFat:-0.03 }]] },
+  { k:"trPitch1", tr:"3vs1とりかご", need:{ train:1 }, w:1, q:"練習場に新しいミニピッチができました。「{t}」ができますよ。", ch:[["やろう",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trPitch2", tr:"4VS4パスゲーム", need:{ train:2 }, w:2, q:"練習場のミニピッチが広くなりました。「{t}」ができますよ。", ch:[["やろう",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trPhys1", tr:"シャトルラン", need:{ med:1 }, w:1, q:"フィジカルコーチが来てくれるそうです。「{t}」を見てもらいましょうか？", ch:[["頼む",{ train:1, teamFat:0.03 }],["今回は見送る",{ teamFat:-0.03 }]] },
+  { k:"trPhys3", tr:"オーバーラップ", need:{ med:3 }, w:3, q:"一流のフィジカルコーチが来てくれるそうです。「{t}」を見てもらいましょうか？", ch:[["頼む",{ train:1, teamFat:0.03 }],["今回は見送る",{ teamFat:-0.03 }]] },
+  { k:"trVideo1", tr:"セットプレイ", need:{ tact:1 }, w:1, q:"戦術室で、相手の映像を分析しました。「{t}」を詰めておきましょうか？", ch:[["やろう",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trVideo2", tr:"特殊セットプレイ", need:{ tact:2 }, w:2, q:"戦術室の分析で、相手の弱点が見えました。「{t}」を仕込みませんか？", ch:[["仕込もう",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trVideo3", tr:"ストップ・ザ・ゲーム", need:{ tact:3 }, w:3, q:"戦術室で、相手のエースの癖まで丸裸にしました。「{t}」をやりましょう。", ch:[["やろう",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trOb1", tr:"ダイレクトプレイ", need:{ lounge:1 }, w:1, q:"クラブの OB が顔を出してくれました。「{t}」を教えてくれるそうです。", ch:[["お願いする",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trOb3", tr:"カバーリング", need:{ lounge:3 }, w:3, q:"伝説の OB がラウンジに来ています。「{t}」を伝授してくれるそうです。", ch:[["お願いする",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] }
 ];
 
 /* ---- COACHING NOTE(→docs/23 §23.10)----
@@ -1403,7 +1403,7 @@ const NOTE_CAT=[ ["team","チーム"], ["title","称号"], ["player","選手"], 
 /* ---- 選手の声(→docs/14 §14.79)----
  * 育成度・動物・相性は裏の数字にした。その代わり、選手がたまに HOME で自分のことを伝えてくる。ちゃんと選手を見ていると得をする
  *   p … 試合のあとに誰かが話しかけてくる率 / near … 「もう少し」と言い出す進み / ani・comp … 動物・気の合う仲間を話す率(成長の話が無いとき) */
-TUNING.voice={ p:0.4, pState:0.6, near:0.7, ani:0.35, comp:0.35, manyTired:4, again:10, recent:8 };   // again … 控えの同じ訴えをあける試合数 / recent … 最近出た文として避ける数
+TUNING.voice={ p:0.4, pState:0.6, near:0.7, ani:0.35, comp:0.35, manyTired:4, again:10, recent:8, meet:{ ap:30, mile:[100,200] } };   // again … 控えの同じ訴えをあける試合数 / recent … 最近出た文として避ける数 / meet … 再会(監督の下の通算出場 ap 以上)と節目の一言(→docs/71)
 // pState … 調子・疲労・出番の話がある選手がいるときの率 / manyTired … これ以上の先発が疲れていたら秘書がまとめて知らせる
 const PV_LINES={
   ind:["最近、自分の成長を感じています。","練習の手応えが変わってきました。もう少しで何かがつかめそうです。","体が軽いんです。もうひと伸びできそうな気がします。"],

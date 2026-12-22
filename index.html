@@ -8296,7 +8296,7 @@ const TUNING={
   paper:{ max:30, recent:5 },
   // 秘書(→docs/08 §8.7)。lv … 親密度の段の境目(他人行儀 → 打ち解けた → 信頼 → 右腕 → 相棒 → 最良のパートナー。右腕から上は 2026-12-09。→docs/53 §53.3)/ follow … 段ごとのフォローの率
   //   match … 試合のたびの親密度 / title … 大会の優勝1つの親密度 / eventP … 試合のあとに監督室の会話が起きる率
-  sec:{ lv:[5,20,45,150,300], follow:[0.15,0.25,0.35,0.5,0.55,0.6], match:1, title:3, eventP:0.15,
+  sec:{ lv:[5,20,45,150,300], follow:[0.15,0.25,0.35,0.5,0.55,0.6], match:1, title:3, eventP:0.15, newP:0.6,   // newP … まだ聞いていない問いを先に出す率(→docs/71)
     milestone:[100,250,500,1000],   // 通算の試合の節目で秘書がひと言(→docs/59 §59.6)
     // 視察レポートで読める量(親密度の段 0〜3。→docs/14 §14.167)。notes … 所見の数 / key … 要注意人物(kp・atk 攻めの柱・dfn 守りの柱・sub スーパーサブ)
     repHint:0.12,   // HOME で秘書が視察レポートの出来(親密度)をほのめかす率(試合ごと。→docs/14 §14.170)
@@ -9202,11 +9202,11 @@ function uniqNames(){
  *   ch: [ 答え, 結果 ]。結果: team:タグ / player:タグ / bet:[率, 当たり, 外れ](選手のタグ)/ fat:疲労の増減
  */
 // ゴシップの秘密の情報(→docs/38)。p … 新聞の号が手がかりを持つ率 / life … 調べられる試合数 / truth … 本当の秘密にたどり着く率(秘書の親密度の段)/ w … 種類の出やすさ /
-//   weakK … 突いた相手のエースの OFE・SPE・TEC の下げ / cheatP・cheatFans … 突いたときに「卑怯」と書かれる率とファンの減り / fairFans / linkExp / spCost(億)
+//   weakK … 突いた相手のエースの OFE・SPE・TEC の下げ / cheatP・cheatFans … 突いたときに「卑怯」と書かれる率とファンの減り / fairFans / calmFans … 「気にしない・普段どおり」のファン / rotCalm … 叩きにいかなくても休む主力の数(→docs/71) / linkExp / spCost(億)
 // p … 新聞の号に手がかりが載る率(2026-12-09 に 0.3 → 0.15。同じ種類は任期に1度まで。1任期に調べるのは 6〜8 件ほど。→docs/53 §53.2)
 TUNING.scoop={ p:0.15, life:5, truth:[0.4,0.55,0.7,0.85,0.9,0.95], w:{ ace:2, transfer:2, night:2, pair:2, sponsor:1, plan:2, ob:1,
     invest:1.5, ledger:1.5, pain:2, poach:1.5, rest:1.5, youth:1, bigsp:1 },
-  weakK:2, cheatP:0.4, cheatFans:1500, fairFans:800, linkExp:40, spCost:0.3,
+  weakK:2, cheatP:0.4, cheatFans:1500, fairFans:800, calmFans:300, rotCalm:1, linkExp:40, spCost:0.3,
   // 右腕からの新しい手がかり(→docs/53 §53.2)。額は 1任期の稼ぎ 約195〜335億(docs/47 §47.9)に合わせた仮の値
   invest:30, investN:10, investW:5, investFail:0.1,          // 出資: +30億、10試合で5勝できないとファン −10%
   ledgerFix:3, ledgerP:0.5, ledgerLoss:0.2, ledgerFans:0.05,   // 帳簿の穴: 調査 −3億 / 放っておくと 50% で資金 −20%・ファン −5%
@@ -9231,27 +9231,27 @@ TUNING.award={ share:[0.28,0.40], asShare:[0.12,0.22], minAp:5, xiRate:6.8, youn
   poyW:{ gl:3, as:2, mvp:4, rate:10, title:2 }, mgrTitle:8,
   prize:{ poy:5, shoe:3, gk:3, young:2, mgr:3 }, fans:{ poy:3000, shoe:2000, gk:1500, young:1500, mgr:2000 } };   // 長い期間の賞(→docs/37)
 const TAG_EVENTS=[
-  { k:"camp",   q:"地元の企業から、合宿の申し出が届きました。",           ch:[["受ける",{ team:"camp" }],["断る",{}]] },
+  { k:"camp",   q:"地元の企業から、合宿の申し出が届きました。",           ch:[["受ける",{ team:"camp" }],["断る",{ teamFat:-0.04 }]] },
   { k:"boom",   q:"地元の企業が、協賛を増やしたいそうです。広告に {n} を出してほしいとのこと。", p:true,
-    ch:[["受ける",{ team:"boom", player:"gossip", next:{ k:"c_shoot", after:[3,6], p:0.7 } }],["断る",{}]] },
+    ch:[["受ける",{ team:"boom", player:"gossip", next:{ k:"c_shoot", after:[3,6], p:0.7 } }],["断る",{ sec:1 }]] },
   { k:"rumor",  q:"{n} が移籍の噂に心を乱しているようです。",              p:true, ch:[["話を聞く",{ bet:[0.6,"growth",null] }],["放っておく",{ player:"rebel" }]] },
-  { k:"press",  q:"{n} の私生活が週刊誌に載りました。",                    p:true, ch:[["かばう",{}],["本人に任せる",{ bet:[0.5,"mood","gossip"] }]] },
-  { k:"mood",   q:"{n} がロッカールームを盛り上げています。",              p:true, ch:[["任せる",{ player:"mood" }],["静かに見守る",{}]] },
-  { k:"bday",   q:"今日は {n} の誕生日です。",                             p:true, ch:[["みんなで祝う",{ player:"birthday" }],["普段どおり",{}]] },
+  { k:"press",  q:"{n} の私生活が週刊誌に載りました。",                    p:true, ch:[["かばう",{ bond:1 }],["本人に任せる",{ bet:[0.5,"mood","gossip"] }]] },
+  { k:"mood",   q:"{n} がロッカールームを盛り上げています。",              p:true, ch:[["任せる",{ player:"mood" }],["静かに見守る",{ bond:1 }]] },
+  { k:"bday",   q:"今日は {n} の誕生日です。",                             p:true, ch:[["みんなで祝う",{ player:"birthday" }],["普段どおり",{ bond:1 }]] },
   { k:"extra",  q:"{n} が居残りで自主練をしたいと言っています。",          p:true, ch:[["付き合う",{ player:"growth", fat:0.08, next:{ k:"c_extra", after:[3,6], p:0.7 } }],["休ませる",{ fat:-0.08 }]] },
   // 第2弾(→docs/23 §23.12 ③)。pick … 選ぶ選手(inj = ケガをしたことがある / cap = キャプテン)。money は億、fans は人、teamFat は SQUAD 全員の疲労
   { k:"callup", q:"{n} が代表に招集されました。",                           p:true, ch:[["送り出す",{ player:"callup", fat:0.06, next:{ k:"c_intl", after:[3,6], p:0.6 } }],["クラブを優先させる",{ bet:[0.5,null,"rebel"], bond:-1, next:{ k:"c_coach", after:[3,6], p:0.7 } }]] },
-  { k:"charity",q:"地元の病院から、チャリティーマッチの依頼が来ました。",   ch:[["受ける",{ team:"pride", fans:1500, teamFat:0.03 }],["断る",{}]] },
-  { k:"gear",   q:"{n} に、スパイクの契約の話が来ています。",               p:true, ch:[["受けさせる",{ bet:[0.6,"scorer","gossip"], money:0.3, next:{ k:"c_spike", after:[3,6], p:0.7 } }],["サッカーに集中させる",{}]] },
+  { k:"charity",q:"地元の病院から、チャリティーマッチの依頼が来ました。",   ch:[["受ける",{ team:"pride", fans:1500, teamFat:0.03 }],["断る",{ teamFat:-0.03 }]] },
+  { k:"gear",   q:"{n} に、スパイクの契約の話が来ています。",               p:true, ch:[["受けさせる",{ bet:[0.6,"scorer","gossip"], money:0.3, next:{ k:"c_spike", after:[3,6], p:0.7 } }],["サッカーに集中させる",{ sec:1 }]] },
   { k:"critic", q:"スポーツ紙に、監督を批判する記事が出ました。",           ch:[["会見で反論する",{ teamBet:[0.5,"momentum","slump"], next:{ k:"c_critic", after:[2,4], p:0.7 } }],["黙って結果で返す",{ team:"resolve" }]] },
-  { k:"rally",  q:"{n} が、決起集会を開きたいと言っています。",             p:true, pick:"cap", ch:[["許可する",{ team:"unity", teamFat:0.03 }],["今は練習に集中",{}]] },
+  { k:"rally",  q:"{n} が、決起集会を開きたいと言っています。",             p:true, pick:"cap", ch:[["許可する",{ team:"unity", teamFat:0.03 }],["今は練習に集中",{ teamFat:-0.02 }]] },
   { k:"night",  q:"{n} の夜遊びが、週刊誌に見つかりました。",               p:true, ch:[["罰金を科す",{ player:"rebel", money:0.2, next:{ k:"c_sorry", after:[3,6], p:0.6 } }],["今回は見逃す",{ player:"gossip", next:{ k:"c_night", after:[3,7], p:0.7 } }]] },
   { k:"mentor", q:"{n} の恩師が、クラブハウスを訪ねてきました。",           p:true, ch:[["会わせる",{ player:"growth" }],["練習を優先させる",{ fat:-0.04 }]] },
   { k:"trip",   q:"次は長距離の遠征です。移動をどうしますか？",             ch:[["前の日に入る(0.5億)",{ money:-0.5, teamFat:-0.05, next:{ k:"c_trip", after:[2,5], p:0.7 } }],["いつもどおり",{ teamFat:0.05 }]] },
-  { k:"kids",   q:"地元の子どもたちが、クラブハウスに見学に来ています。",   ch:[["選手と交流させる",{ team:"pride", fans:800, next:{ k:"c_youth", after:[25,45], p:0.5 } }],["見学だけにする",{}]] },
+  { k:"kids",   q:"地元の子どもたちが、クラブハウスに見学に来ています。",   ch:[["選手と交流させる",{ team:"pride", fans:800, teamFat:0.02, next:{ k:"c_youth", after:[25,45], p:0.5 } }],["見学だけにする",{ teamFat:-0.02 }]] },
   { k:"rehab",  q:"ケガから戻った {n} が、焦っているようです。",           p:true, pick:"inj", ch:[["じっくり戻す",{ fat:-0.06, next:{ k:"c_back", after:[3,6], p:0.8 } }],["すぐ使う",{ bet:[0.5,"burst","injProne"], bond:-1, next:{ k:"c_rehab", after:[3,6], p:0.6 } }]] },
   // 続きのきっかけになる出来事(→docs/57)
-  { k:"event",  q:"大手の飲料メーカーが、試合前のイベントに選手を出してほしいそうです。", ch:[["受ける",{ money:0.8, teamFat:0.04, next:{ k:"c_event", after:[2,5], p:0.6 } }],["断る",{}]] },
+  { k:"event",  q:"大手の飲料メーカーが、試合前のイベントに選手を出してほしいそうです。", ch:[["受ける",{ money:0.8, teamFat:0.04, next:{ k:"c_event", after:[2,5], p:0.6 } }],["断る",{ teamFat:-0.03 }]] },
   { k:"trainee",q:"練習生の中に、光るものを持つ子がいます。",                ch:[["目をかける(0.2億)",{ money:-0.2, next:{ k:"c_youth", after:[20,40], p:0.6 } }],["今は見送る",{}]] },
   // 出来事の続き(→docs/57)。chain … ふつうの抽選には入らない。前の選択の数試合後に起きる。{n} は前の出来事と同じ選手
   { k:"c_night",  chain:true, p:true, q:"{n} が、また週刊誌に載りました。",                 ch:[["厳しく処分する",{ player:"rebel", money:0.3 }],["今回も見逃す",{ player:"trouble" }]] },
@@ -9268,18 +9268,18 @@ const TAG_EVENTS=[
   { k:"c_extra",  chain:true, p:true, q:"{n} の居残り練習が、毎日続いています。",          ch:[["休ませる",{ fat:-0.06 }],["続けさせる",{ bet:[0.5,"awaken","tire2"] }]] },
   { k:"c_event",  chain:true, q:"イベントの疲れが抜けず、選手たちの動きが重そうです。",    ch:[["練習を軽くする",{ teamFat:-0.06 }],["気合いで乗り切る",{ teamBet:[0.4,"unity","slump"] }]] },
   // 練習のイベント(→docs/26 §26.4)。tr … 次のチーム練習に1回だけ出るレア訓練(配列なら1つを選ぶ)/ need … スタジアム・施設の条件 / w … 選ばれやすさ(段が高いほど大きい)
-  { k:"trMedia", tr:"非公開練習", need:{ stad:5 }, w:5, q:"メディアが練習を取材に来ています。今日は非公開練習にしましょうか？", ch:[["非公開にする",{ train:1 }],["公開のままにする",{}]] },
-  { k:"trFans",  tr:"フルコート3対3", need:{ stad:3 }, w:3, q:"サポーターが練習を見に来ています。見せる練習「{t}」をしませんか？", ch:[["やろう",{ train:1 }],["いつもどおりで",{}]] },
-  { k:"trLocal", tr:["サイドアタック","中央突破","クロスボール","ロングカウンター"], need:{}, w:1, q:"地元のクラブから練習試合の申し込みです。「{t}」を試せそうです。", ch:[["受ける",{ train:1 }],["断る",{}]] },
-  { k:"trPitch1", tr:"3vs1とりかご", need:{ train:1 }, w:1, q:"練習場に新しいミニピッチができました。「{t}」ができますよ。", ch:[["やろう",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trPitch2", tr:"4VS4パスゲーム", need:{ train:2 }, w:2, q:"練習場のミニピッチが広くなりました。「{t}」ができますよ。", ch:[["やろう",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trPhys1", tr:"シャトルラン", need:{ med:1 }, w:1, q:"フィジカルコーチが来てくれるそうです。「{t}」を見てもらいましょうか？", ch:[["頼む",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trPhys3", tr:"オーバーラップ", need:{ med:3 }, w:3, q:"一流のフィジカルコーチが来てくれるそうです。「{t}」を見てもらいましょうか？", ch:[["頼む",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trVideo1", tr:"セットプレイ", need:{ tact:1 }, w:1, q:"戦術室で、相手の映像を分析しました。「{t}」を詰めておきましょうか？", ch:[["やろう",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trVideo2", tr:"特殊セットプレイ", need:{ tact:2 }, w:2, q:"戦術室の分析で、相手の弱点が見えました。「{t}」を仕込みませんか？", ch:[["仕込もう",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trVideo3", tr:"ストップ・ザ・ゲーム", need:{ tact:3 }, w:3, q:"戦術室で、相手のエースの癖まで丸裸にしました。「{t}」をやりましょう。", ch:[["やろう",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trOb1", tr:"ダイレクトプレイ", need:{ lounge:1 }, w:1, q:"クラブの OB が顔を出してくれました。「{t}」を教えてくれるそうです。", ch:[["お願いする",{ train:1 }],["今回は見送る",{}]] },
-  { k:"trOb3", tr:"カバーリング", need:{ lounge:3 }, w:3, q:"伝説の OB がラウンジに来ています。「{t}」を伝授してくれるそうです。", ch:[["お願いする",{ train:1 }],["今回は見送る",{}]] }
+  { k:"trMedia", tr:"非公開練習", need:{ stad:5 }, w:5, q:"メディアが練習を取材に来ています。今日は非公開練習にしましょうか？", ch:[["非公開にする",{ train:1 }],["公開のままにする",{ fans:500 }]] },
+  { k:"trFans",  tr:"フルコート3対3", need:{ stad:3 }, w:3, q:"サポーターが練習を見に来ています。見せる練習「{t}」をしませんか？", ch:[["やろう",{ train:1, teamFat:0.02 }],["いつもどおりで",{ teamFat:-0.02 }]] },
+  { k:"trLocal", tr:["サイドアタック","中央突破","クロスボール","ロングカウンター"], need:{}, w:1, q:"地元のクラブから練習試合の申し込みです。「{t}」を試せそうです。", ch:[["受ける",{ train:1, teamFat:0.03 }],["断る",{ teamFat:-0.03 }]] },
+  { k:"trPitch1", tr:"3vs1とりかご", need:{ train:1 }, w:1, q:"練習場に新しいミニピッチができました。「{t}」ができますよ。", ch:[["やろう",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trPitch2", tr:"4VS4パスゲーム", need:{ train:2 }, w:2, q:"練習場のミニピッチが広くなりました。「{t}」ができますよ。", ch:[["やろう",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trPhys1", tr:"シャトルラン", need:{ med:1 }, w:1, q:"フィジカルコーチが来てくれるそうです。「{t}」を見てもらいましょうか？", ch:[["頼む",{ train:1, teamFat:0.03 }],["今回は見送る",{ teamFat:-0.03 }]] },
+  { k:"trPhys3", tr:"オーバーラップ", need:{ med:3 }, w:3, q:"一流のフィジカルコーチが来てくれるそうです。「{t}」を見てもらいましょうか？", ch:[["頼む",{ train:1, teamFat:0.03 }],["今回は見送る",{ teamFat:-0.03 }]] },
+  { k:"trVideo1", tr:"セットプレイ", need:{ tact:1 }, w:1, q:"戦術室で、相手の映像を分析しました。「{t}」を詰めておきましょうか？", ch:[["やろう",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trVideo2", tr:"特殊セットプレイ", need:{ tact:2 }, w:2, q:"戦術室の分析で、相手の弱点が見えました。「{t}」を仕込みませんか？", ch:[["仕込もう",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trVideo3", tr:"ストップ・ザ・ゲーム", need:{ tact:3 }, w:3, q:"戦術室で、相手のエースの癖まで丸裸にしました。「{t}」をやりましょう。", ch:[["やろう",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trOb1", tr:"ダイレクトプレイ", need:{ lounge:1 }, w:1, q:"クラブの OB が顔を出してくれました。「{t}」を教えてくれるそうです。", ch:[["お願いする",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] },
+  { k:"trOb3", tr:"カバーリング", need:{ lounge:3 }, w:3, q:"伝説の OB がラウンジに来ています。「{t}」を伝授してくれるそうです。", ch:[["お願いする",{ train:1, teamFat:0.02 }],["今回は見送る",{ teamFat:-0.02 }]] }
 ];
 
 /* ---- COACHING NOTE(→docs/23 §23.10)----
@@ -9325,7 +9325,7 @@ const NOTE_CAT=[ ["team","チーム"], ["title","称号"], ["player","選手"], 
 /* ---- 選手の声(→docs/14 §14.79)----
  * 育成度・動物・相性は裏の数字にした。その代わり、選手がたまに HOME で自分のことを伝えてくる。ちゃんと選手を見ていると得をする
  *   p … 試合のあとに誰かが話しかけてくる率 / near … 「もう少し」と言い出す進み / ani・comp … 動物・気の合う仲間を話す率(成長の話が無いとき) */
-TUNING.voice={ p:0.4, pState:0.6, near:0.7, ani:0.35, comp:0.35, manyTired:4, again:10, recent:8 };   // again … 控えの同じ訴えをあける試合数 / recent … 最近出た文として避ける数
+TUNING.voice={ p:0.4, pState:0.6, near:0.7, ani:0.35, comp:0.35, manyTired:4, again:10, recent:8, meet:{ ap:30, mile:[100,200] } };   // again … 控えの同じ訴えをあける試合数 / recent … 最近出た文として避ける数 / meet … 再会(監督の下の通算出場 ap 以上)と節目の一言(→docs/71)
 // pState … 調子・疲労・出番の話がある選手がいるときの率 / manyTired … これ以上の先発が疲れていたら秘書がまとめて知らせる
 const PV_LINES={
   ind:["最近、自分の成長を感じています。","練習の手応えが変わってきました。もう少しで何かがつかめそうです。","体が軽いんです。もうひと伸びできそうな気がします。"],
@@ -11651,8 +11651,7 @@ function applyResult(S,W,fx,res){
     const n=out.filter(x=>/^🏆 /.test(x)).length, up=secGain(S,TUNING.sec.match+n*TUNING.sec.title);
     if(up)out.push(up);
     if(S.sec.ev==null&&mulberry32((S.seed^hashStr("sev:"+S.term+":"+S.played))>>>0)()<TUNING.sec.eventP)
-{ const L=SEC_EVENTS.map((e,i)=>i).filter(i=>(!SEC_EVENTS[i].win||win)&&i!==S.sec.evLast);   // 前と同じ問い・負けたあとの「すごい歓声」は出さない(→docs/69 A10)
-      S.sec.ev=S.sec.evLast=L[hashStr("sevk:"+S.term+":"+S.played)%L.length]; }
+      secTalkRoll(S,win,mulberry32((S.seed^hashStr("sevk:"+S.term+":"+S.played))>>>0));   // 前と同じ問い・負けたあとの「すごい歓声」は出さない(→docs/69 A10)。段で開く問いと2度目(→docs/71)
   }
   // 監督能力の熟練度: セットして試合をした能力に +1(ランクが上がったら知らせる)
   if(S.mab)for(const k of S.mab.set){ const r0=mabRank(S,k); S.mab.xp[k]=(S.mab.xp[k]||0)+1; const r1=mabRank(S,k);
@@ -13180,7 +13179,7 @@ const carOf=(S,id)=>(S.car||{})[id]||null;
 function carAfterMatch(S,res,ag,titles){
   const Z=S.car||(S.car={}), ids=res.played||[];
   const r=id=>Z[id]||(Z[id]={ ap:0, gl:0, as:0, mvp:0, cs:0, tt:0 });
-  for(const id of ids){ if(!CARDS[id])continue; const x=r(id); x.ap++;
+  for(const id of ids){ if(!CARDS[id])continue; const x=r(id); x.ap++; if(typeof pvMilestone==='function')pvMilestone(S,id,x.ap);
     if(ag===0&&(CARDS[id].pos==="DF"||CARDS[id].pos==="GK"))x.cs++;
     if(titles)x.tt+=titles; }
   for(const id in res.goals||{})if(CARDS[id]&&ids.includes(id))r(id).gl+=res.goals[id];
@@ -13977,8 +13976,10 @@ const secHello=(S,id)=>{ const L=SEC_LINES[id]||SEC_LINES.s0; return S.term>1&&(
 function chooseSec(S,id){ if(!SECS.some(x=>x.id===id))return false; S.sec.id=id; S.sec.chosen=true; return true; }
 /** 監督室の会話に答える。親密度が上がる量を返す */
 function answerSecEvent(S,i){
-  const ev=SEC_EVENTS[S.sec.ev]; if(!ev||!ev.ch[i])return null;
-  const v=ev.ch[i][1]; S.sec.ev=null;
+  const ev=SEC_EVENTS[S.sec.ev], cur=secEvCur(S); if(!ev||!cur||!cur.ch[i])return null;
+  const v=cur.ch[i][1];
+  if(!cur.re&&ev.m){ const M=secMem(S); if(ev.m[i]!=null)M[S.sec.ev]=i; else delete M[S.sec.ev]; }   // 答えを覚える(→docs/71 §71.3)
+  S.sec.ev=null; S.sec.evRe=false;
   const up=secGain(S,v);
   const rp=(SEC_LINES[secOf(S).id]||{}).reply||SEC_EV_REPLY;
   return { v, line:secOf(S).name+"「"+rp[Math.min(3,v)]+"」", up };
@@ -14089,6 +14090,7 @@ Object.assign(SEC_LINES.s0,{
   scEven:"力は互角です。細かい采配が勝負を分けそうです。",
   stadMoney:"資金がたまりました。", stadRep:"{r}で、クラブの評価が上がっています。",
   stad:"スタジアムを「{nm}」(収容 {cap}万人)に改修しませんか。費用は {c}億です{d}。",
+  evSec:"選手を守るご判断、わたしは好きです。外への説明はお任せください。",
   reply:["……そうですか。","はい！","ふふ、ありがとうございます。","監督……うれしいです。"] });
 Object.assign(SEC_LINES.s1,{
   cmInd:"今日は誰の練習を見てあげます？",
@@ -14116,6 +14118,7 @@ Object.assign(SEC_LINES.s1,{
   scEven:"力は互角です！ 監督の采配の見せどころですね！",
   stadMoney:"資金がたまりましたよ！", stadRep:"{r}で、クラブの評判が上がってます！",
   stad:"スタジアムを「{nm}」(収容 {cap}万人)にしちゃいませんか！ 費用は {c}億です{d}！",
+  evSec:"選手のこと、ちゃんと守るんですね！ 外の人にはわたしから上手く言っておきます！",
   reply:["そっかぁ……。","はい！","えへへ、ありがとうございます！","監督……すっごくうれしいです！"] });
 Object.assign(SEC_LINES.s2,{
   cmInd:"個人練習の対象を指名してください。",
@@ -14143,6 +14146,7 @@ Object.assign(SEC_LINES.s2,{
   scEven:"総合力は互角。采配の差が結果を分けます。",
   stadMoney:"資金が改修の目安に達しました。", stadRep:"{r}により、クラブの評価が上昇しています。",
   stad:"スタジアムを「{nm}」(収容 {cap}万人)に改修する提案です。費用は {c}億{d}。",
+  evSec:"妥当な判断です。対外的な説明は、わたしが引き受けます。",
   reply:["……了解です。","はい。","……ありがとうございます。","……監督。うれしい、です。"] });
 Object.assign(SEC_LINES.s3,{
   cmInd:"今日は誰の練習を見てあげる？",
@@ -14170,6 +14174,7 @@ Object.assign(SEC_LINES.s3,{
   scEven:"力は互角ね。監督の采配次第よ。",
   stadMoney:"資金がたまったわね。", stadRep:"{r}で、クラブの評判が上がっているわ。",
   stad:"スタジアムを「{nm}」(収容 {cap}万人)にしてみない？ 費用は {c}億よ{d}。",
+  evSec:"選手を守ったのね。外へはわたしが角が立たないように伝えておくわ。",
   reply:["あら、そう。","ええ。","ふふ、ありがとう。","監督……うれしいわ。"] });
 /** 監督室の会話の問いかけ(秘書ごと。無ければ SEC_EVENTS の q) */
 const SEC_EV_Q=[
@@ -14840,7 +14845,9 @@ const SEC_STAD_RX={
 };
 const secStadRx=(S,ok)=>(SEC_STAD_RX[secOf(S).id]||SEC_STAD_RX.s0)[ok?0:1];
 /** 秘書の会話のリアクション(言葉だけ) */
-function secEvRx(S,ev,i){ const L=SEC_EV_RX[secOf(S).id]||SEC_EV_RX.s0; return ((L[ev]||[])[i])||""; }
+function secEvRx(S,ev,i){ const L=SEC_EV_RX[secOf(S).id]||SEC_EV_RX.s0, c=secEvCur(S);
+  if(c&&!c.re&&L[ev]&&L[ev][i])return L[ev][i];
+  const v=c&&c.ch[i]?c.ch[i][1]:2; return ((SEC_LINES[secOf(S).id]||{}).reply||SEC_EV_REPLY)[Math.min(3,v)]; }   // 新しい問い・2度目の問いは返事の言葉で
 /** 出来事のリアクション。{ who:"sec"|"pl", text } */
 function tagEvRx(S,k,i){ const X=TAG_EV_RX[k]||(/^tr[A-Z]/.test(k)?TAG_EV_RX.train:null); if(!X)return null;
   if(X.sec)return { who:"sec", text:((X[secOf(S).id]||X.s0)[i])||"" };
@@ -14867,6 +14874,7 @@ function answerTagEvent(S,i){
   if(R.side)(S.pside||(S.pside=[])).push(R.side.split("{n}").join(id?nameOf(CARDS[id]):""));
   if(R.next){ const n=R.next, r=mulberry32((S.seed^hashStr("cn:"+S.term+":"+S.played+":"+n.k))>>>0);
     if(r()<n.p){ const sd=S.g.seeds||(S.g.seeds=[]); if(sd.length<TUNING.evChain.max)sd.push({ k:n.k, id, at:S.played+n.after[0]+Math.floor(r()*(n.after[1]-n.after[0]+1)) }); } }
+  if(R.sec&&S.sec){ const up=secGain(S,R.sec); out.push("💬 "+secOf(S).name+"「"+secSay(S,"evSec")+"」"); if(up)out.push(up); }   // 断る答えの小さな得(→docs/71)
   if(R.teamFat){ for(const x of S.sq){ const g=S.g.pl[x]; if(g)g.fat=clamp((g.fat||0)+R.teamFat,0,TUNING.grow.int.fatMax); } out.push(R.teamFat>0?"チームに疲れが残った":"チームの疲れが抜けた"); }
   if(R.teamBet){ const [p,hit,miss]=R.teamBet, ok=mulberry32((S.seed^hashStr("ttb:"+S.term+":"+S.played))>>>0)()<p; const w0=out.length; addTeamTag(S,ok?hit:miss,out); if(ok&&out.length===w0)out.push("チームの勢いは続いている"); }
   if(!out.length)out.push("いつもどおりに戻った");
@@ -15198,6 +15206,100 @@ function persMerge(){
 }
 persMerge();
 
+/**
+ * 秘書の会話を増やし、答えを覚える(→docs/71 §71.3)。DOM に触らない。
+ * SEC_EVENTS(grow.js)の5問に、親密度の段で開く10問を足す。lv … 開く段(secLv)。
+ * m … 答えごとの覚え書き(2度目の問いの {a})。re … 2度目の問い(q は秘書ごと、ch は答え)。覚え書きが null の答えのあとは、ふつうの問いに戻る
+ * 覚えた答えは S.sec.mem[秘書][問い] = 答えの番号(任期をまたいで残る)
+ */
+const SEC_TALK_X=[
+  // 0〜4 は grow.js の5問に、覚え書きと2度目の問いを足す
+  { m:["コーヒー","紅茶",null], re:{ ch:[["ありがとう",3],["今日は別のにしよう",2]], q:["いつもの{a}、淹れておきましたよ。","いつもの{a}、用意しておきました！","{a}、いつもの濃さで淹れてあります。","いつもの{a}、置いておいたわよ。"] } },
+  { m:["お任せ","ご自分で"], re:{ ch:[["今回も頼む",3],["今回は自分でやる",1]], q:["前回の資料は「{a}」でしたね。今回はどうしますか？","資料、前は「{a}」でしたよね！ 今回は？","前回の資料は「{a}」。今回の方針を確認します。","資料、前は「{a}」だったわね。今回は？"] } },
+  { m:["わたしの支え","選手たちのおかげ","まだまだこれから"], re:{ ch:[["最高の歓声だった",3],["まだ足りないな",1]], q:["前は「{a}」とおっしゃってましたね。今日の歓声、どうでした？","前に「{a}」って言ってましたよね！ 今日の歓声、聞こえました？","前回の発言は「{a}」。今日の歓声はさらに大きかったです。","前は「{a}」って言っていたわね。今日の歓声はどう？"] } },
+  { m:["試合の研究","散歩","秘密"], re:{ ch:[["ああ、変わらない",2],["最近は少し違うんだ",2]], q:["お休みの日は、今も{a}ですか？","お休みの日、今も{a}なんですか？","休日の過ごし方、今も「{a}」ですか。","お休みの日は、今も{a}なの？"] } },
+  { m:["いい写真を","お任せ","試合に集中"], re:{ ch:[["もちろんだ",3],["ほどほどにな",1]], q:["前の写真、広報で評判でしたよ。また撮ってもいいですか？","この前の写真、大好評でした！ また撮っていいですか？","前回の写真、反応は上々でした。次の撮影の許可を。","この前の写真、評判よかったわ。また撮ってもいい？"] } },
+  // ここから新しい10問
+  { lv:0, ch:[["新幹線で",2],["飛行機で",2],["任せるよ",3]], m:["新幹線","飛行機","お任せ"],
+    q:["次の遠征の移動、どうしましょう？","次の遠征、移動はどうします？","次の遠征の移動手段を決めてください。","次の遠征、移動はどうしましょうか？"],
+    re:{ ch:[["助かる",3],["今回は変えよう",1]], q:["移動はいつもの{a}で手配しておきますね。","移動、いつもの{a}で取っちゃいますね！","移動は前回と同じく{a}で手配します。","移動はいつもの{a}にしておくわね。"] } },
+  { lv:1, ch:[["受けよう",2],["今は断ってくれ",1],["君が答えておいてくれ",3]], m:["受ける","お断り","わたしが代わりに"],
+    q:["記者さんから取材の申し込みです。どうしますか？","記者さんから取材の申し込みですよ！ どうします？","取材の申し込みが1件。判断をお願いします。","記者さんから取材の申し込みよ。どうする？"],
+    re:{ ch:[["前と同じで頼む",2],["今回は変えよう",1]], q:["また取材の申し込みです。前と同じく「{a}」でいいですか？","また取材です！ 前みたいに「{a}」でいいですか？","取材の申し込み、再び。前回の対応は「{a}」でした。","また取材よ。前と同じ「{a}」でいい？"] } },
+  { lv:2, ch:[["サッカーが好きだからだ",3],["勝つのが好きだからだ",2],["成り行きだ",1]], m:["サッカーが好きだから","勝つのが好きだから","成り行き"],
+    q:["監督は、どうしてこの仕事を選んだんですか？","監督って、どうして監督になったんですか？","監督がこの職を選んだ理由を、聞いてもいいですか。","ねえ監督、どうしてこの仕事を選んだの？"],
+    re:{ ch:[["今も変わらないよ",3],["少し変わったかな",2]], q:["前に「{a}」っておっしゃってましたね。今もですか？","前に「{a}」って言ってましたよね！ 今もですか？","以前の回答は「{a}」。現在も同じですか。","前に「{a}」って言っていたわね。今もそう？"] } },
+  { lv:2, ch:[["昔の名将がいる",2],["自分のやり方でいく",2],["それは教えない",1]], m:["昔の名将","自分のやり方","内緒"],
+    q:["憧れの監督って、いるんですか？","監督にも、憧れの監督っているんですか？","参考にしている監督はいますか。","監督にも、憧れの人っているの？"],
+    re:{ ch:[["今日は話そうか",3],["そのうち話すよ",2]], q:["憧れの監督の話、「{a}」の続きをまだ聞いていませんよ。","憧れの監督の話、「{a}」の続き、まだですよ！","憧れの監督の件、「{a}」の先を記録できていません。","憧れの監督の話、「{a}」の続きはまだかしら？"] } },
+  { lv:3, ch:[["大丈夫だ",1],["実は寝不足だ",3]], m:["大丈夫","寝不足"],
+    q:["最近、眠れていますか？ 少しお疲れのようで……。","監督、ちゃんと寝てます？ 顔色がちょっと……。","睡眠時間が足りていないように見えます。","最近、ちゃんと眠れている？ 少し疲れた顔よ。"],
+    re:{ ch:[["よく眠れたよ",3],["まだ少しな",2]], q:["前は「{a}」とおっしゃってましたね。今日はどうですか？","前は「{a}」って言ってましたよね。今日は眠れました？","前回は「{a}」との回答でした。今日の睡眠は？","前は「{a}」って言っていたわね。今日はどう？"] } },
+  { lv:3, ch:[["リーグだ",2],["大きなカップだ",2],["全部だ",3]], m:["リーグ","大きなカップ","全部"],
+    q:["このクラブで、いちばん獲りたいタイトルは何ですか？","監督が一番獲りたいタイトルって、何ですか？","最優先のタイトルを教えてください。","このクラブで、いちばん欲しいタイトルは何？"],
+    re:{ ch:[["ああ、必ず獲る",3],["まだまだだ",2]], q:["{a}……近づいてきましたね。","{a}、もうすぐそこですよ！","目標は{a}。到達の可能性は上がっています。","{a}、少しずつ近づいているわね。"] } },
+  { lv:4, ch:[["君以外は考えられない",3],["向いていると思う",2],["まだ分からない",1]], m:["君以外は考えられない","向いている","まだ分からない"],
+    q:["わたし、この仕事に向いていると思いますか？","わたしって、秘書に向いてると思います？","わたしの仕事ぶり、率直に評価してください。","わたし、この仕事に向いているかしら？"],
+    re:{ ch:[["本心だよ",3],["そうだったかな",1]], q:["前に「{a}」って言ってもらえたこと、覚えています。","前に「{a}」って言ってくれたの、ずっと覚えてます！","以前の評価は「{a}」。……記録してあります。","前に「{a}」って言ってくれたわね。覚えているわよ。"] } },
+  { lv:4, ch:[["今度一緒に行こう",3],["研究熱心だな",2],["休みは休め",1]], m:["一緒に行こう","研究熱心","休みは休め"],
+    q:["実は休みの日、ほかのクラブの試合を見に行っているんです。","実はお休みの日、ほかの試合を見に行ってるんです！","休日は他会場の試合を見ています。個人的な分析です。","実はね、お休みの日はほかの試合を見に行っているの。"],
+    re:{ ch:[["もちろん覚えている",3],["何の話だったかな",1]], q:["この前の「{a}」……覚えてます？","この前の「{a}」、覚えてますか！？","前回の「{a}」という発言。……覚えていますか。","この前の「{a}」、覚えているかしら？"] } },
+  { lv:5, ch:[["もちろんだ",3],["君の自由だ",1]], m:["もちろん","君の自由"],
+    q:["監督がほかのクラブに移っても……ついていっていいですか？","監督がほかのクラブに行っても、ついていっていいですか？","監督が移籍した場合、同行を希望します。","監督がほかのクラブに移っても、ついていっていい？"],
+    re:{ ch:[["本気だよ",3],["参ったな",2]], q:["前に「{a}」って。……本気にしていますからね。","前に「{a}」って言いましたよね！ 本気にしてますから！","以前の回答は「{a}」。撤回は受け付けません。","前に「{a}」って言ったわね。本気にしているわよ。"] } },
+  { lv:5, ch:[["これからも頼む",3],["まだまだこれからだ",2]], m:["これからも頼む","まだまだこれから"],
+    q:["監督と組んで、もうずいぶん経ちますね。","監督と組んで、ずいぶん経ちましたね！","監督との勤務期間、だいぶ長くなりました。","監督と組んで、もうずいぶんになるわね。"],
+    re:{ ch:[["何度でも言うよ",3],["照れるな",2]], q:["「{a}」……その言葉、手帳に書いてあるんです。","「{a}」って言葉、手帳に書いてあるんです！","「{a}」。手帳に記録済みです。","「{a}」……その言葉、手帳に書いてあるのよ。"] } }
+];
+const SEC_IDS=["s0","s1","s2","s3"];
+// 新しい10問を SEC_EVENTS に足す(問いの文は秘書ごと)
+SEC_TALK_X.forEach((x,i)=>{ if(i<SEC_EVENTS.length){ SEC_EVENTS[i].m=x.m; SEC_EVENTS[i].re=x.re; SEC_EVENTS[i].lv=0; return; }
+  const q={}; SEC_IDS.forEach((s,k)=>q[s]=x.q[k]); SEC_EV_Q[SEC_EVENTS.length]=q;
+  SEC_EVENTS.push({ q:x.q[0], ch:x.ch, m:x.m, re:x.re, lv:x.lv }); });
+const secMem=S=>{ const M=S.sec.mem||(S.sec.mem={}), id=secOf(S).id; return M[id]||(M[id]={}); };
+/** 次の会話を選ぶ。開いている段の中から、前と同じ問いは避け、まだ聞いていない問いを先に。2度目なら覚えた答えに触れる */
+function secTalkRoll(S,win,r){
+  const lv=secLv(S), mem=secMem(S);
+  const L=SEC_EVENTS.map((e,i)=>i).filter(i=>(SEC_EVENTS[i].lv||0)<=lv&&(!SEC_EVENTS[i].win||win)&&i!==S.sec.evLast);
+  const nw=L.filter(i=>mem[i]==null), P=nw.length&&r()<TUNING.sec.newP?nw:L; if(!P.length)return;
+  const i=P[Math.floor(r()*P.length)], e=SEC_EVENTS[i], a=mem[i]!=null&&e.m?e.m[mem[i]]:null;
+  S.sec.ev=S.sec.evLast=i; S.sec.evRe=!!(a&&e.re);
+}
+/** いまの会話の問いと答え。{ q, ch, re } */
+function secEvCur(S){
+  const i=S.sec&&S.sec.ev, e=SEC_EVENTS[i]; if(!e)return null;
+  if(!S.sec.evRe)return { q:secEvQ(S,e), ch:e.ch, re:false };
+  const k=Math.max(0,SEC_IDS.indexOf(secOf(S).id)), a=e.m[secMem(S)[i]]||"";
+  return { q:e.re.q[k].split("{a}").join(a), ch:e.re.ch, re:true };
+}
+
+/* ---- 選手の再会と節目(→docs/71 §71.3)。性格(PERS_IDS の順)ごとに。{n} … 試合数 ---- */
+const PV_MEET=[
+  { re:"また監督の下でやれるなんて……うれしいです。見ててくださいね！", mile:"監督の下で {n} 試合……。たくさん褒めてもらえたから、ここまで来られました。" },
+  { re:"また一緒ですね。前のクラブより、もっと勝ちましょう。", mile:"{n} 試合ですか。でも数より、勝った試合のほうを数えたいですね。" },
+  { re:"あ、監督。また一緒なんですね～。なんだか落ち着きます。", mile:"もう {n} 試合なんですね～。気づいたら、って感じです。" },
+  { re:"監督！ 新しいクラブでも、全力でいきますよ！", mile:"{n} 試合！ 一試合一試合、燃えてきましたからね！" },
+  { re:"また同じ監督の下ですか。やり方を知っている分、早く合わせられます。", mile:"{n} 試合。積み重ねは、数字にちゃんと出ていると思います。" },
+  { re:"また一緒だ！ 新しいみんなとも、すぐ仲良くなってみせます！", mile:"{n} 試合、ずっとみんなと一緒でした。これからも盛り上げます！" },
+  { re:"また監督の下で、ボールを蹴れるんですね。腕は落としていません。", mile:"{n} 試合。少しずつ、思いどおりのプレーが増えてきました。" },
+  { re:"また監督と……。知っている人がいて、ほっとしました。", mile:"{n} 試合……。監督が使ってくれたから、ここまで来られたんだと思います。" },
+  { re:"新しいクラブでも、上を目指すのは同じです。よろしくお願いします。", mile:"{n} 試合。まだ通過点です。もっと上まで連れていってください。" },
+  { re:"また一緒にやれますね。新しい若手は、わたしがまとめます。", mile:"監督と {n} 試合。チームのことは、これからも任せてください。" }
+];
+/** 次の任期の始め: 前の任期からついてきて、監督の下で長く出た選手が一言 */
+function pvReunion(S,keep){
+  if(!S.g)return;
+  const K=TUNING.voice.meet, L=(keep||[]).filter(id=>S.g.pl[id]&&S.car&&S.car[id]&&S.car[id].ap>=K.ap);
+  if(!L.length)return;
+  const id=L.slice().sort((a,b)=>S.car[b].ap-S.car[a].ap)[0];
+  S.g.pvoice={ id, text:(PV_MEET[persOf(id)]||PV_MEET[0]).re, kind:"meet" };
+}
+/** 通算出場の節目(監督の下で)。carAfterMatch から */
+function pvMilestone(S,id,n){
+  if(!S.g||!TUNING.voice.meet.mile.includes(n))return;
+  S.g.pvoice={ id, text:(PV_MEET[persOf(id)]||PV_MEET[0]).mile.split("{n}").join(n), kind:"mile" };
+}
+
 /* =========================================================================
    wcc_f — 任期の終わり(DOM非依存)→docs/05 §5.8
    100試合で任期が終わると:
@@ -15385,6 +15487,7 @@ function startNextTerm(S,W){
     if(keep.includes(p[0])&&keep.includes(p[1])&&old.links[k].lv>0)
       S.g.links[k]={ lv:old.links[k].lv, exp:0, gold:false, cap:old.links[k].cap||0 };
   }
+  if(typeof pvReunion==="function")pvReunion(S,keep);   // 再会の一言(→docs/71 §71.3)
   if(typeof awNextTerm==="function")awNextTerm(S);   // 受賞者のタグ・年間最優秀のスター(→docs/37)
   S.tend=null;
 }
@@ -15603,7 +15706,7 @@ const SCOOPS={
   sponsor:{ name:"社長の思惑", rumor:"{sp}の社長、お忍びでスタジアムに? VIP席に見慣れない姿", truth:"{sp}の社長、協賛を増やすか考えているそうです。おもてなし、しますか？",
     ch:[["もてなす(0.3億)",{ spX2:true }],["普段どおり",{}]] },
   plan:{ name:"新しい布陣", pre:true, rumor:"{opp}の監督、非公開練習で新しい布陣を試しているらしい", truth:"{opp}、次の試合で布陣を変えてくるようです。",
-    ch:[["対策を練る",{ plan:true }],["気にしない",{}]] },
+    ch:[["対策を練る",{ plan:true }],["気にしない",{ plan:"raw", fans:"calm" }]] },
   ob:{ name:"伝説の OB", rumor:"{town}の街で、伝説のOBらしき人物を見かけたとの声", truth:"街で見かけたのは、本当にクラブの伝説の OB でした。クラブのことを気にかけているそうです。",
     ch:[["会いに行く",{ ob:true }],["そっとしておく",{}]] },
   // ここから下は秘書が「右腕」(段3)以上のときだけ手がかりになる(lv)。額は TUNING.scoop(→docs/53 §53.2)
@@ -15616,7 +15719,7 @@ const SCOOPS={
   poach:{ name:"引き抜き", lv:3, rumor:"ライバルクラブが{p}に接触か? 代理人の姿も", truth:"{p}さんに、ライバルクラブから引き抜きの話が来ています。",
     ch:[["引き止める(−{kp}億)",{ keep:true }],["本人に任せる",{ player:"doubt" }]] },
   rest:{ name:"主力の温存", lv:3, pre:true, rumor:"{opp}、過密日程に悲鳴 ― 主力の疲れが限界か", truth:"{opp}、次の試合で主力を休ませるつもりのようです。",
-    ch:[["全力で叩く",{ rot:true }],["普段どおり",{}]] },
+    ch:[["全力で叩く",{ rot:true }],["普段どおり",{ rot:"one", fans:"calm" }]] },
   youth:{ name:"下部組織の逸材", lv:3, rumor:"下部組織のコーチが興奮気味 ―「とんでもないのがいる」", truth:"下部組織に、とんでもない逸材がいるそうです。見に行きますか？",
     ch:[["見に行く(−{yc}億)",{ youth:true }],["今はいい",{}]] },
   bigsp:{ name:"冠スポンサー", lv:3, rumor:"大企業の幹部、スタンドで熱心にメモ ― 冠スポンサーの噂", truth:"大企業が、冠スポンサーになるか考えているそうです。おもてなし、しますか？",
@@ -15710,13 +15813,15 @@ function scoopAnswer(S,i){
   const R=(SCOOPS[r.k].ch[i]||[])[1]||{}, K=TUNING.scoop, rng=mulberry32((S.seed^hashStr("sca:"+S.term+":"+S.played+":"+i))>>>0);
   if(R.weak){ Z.weak={ opp:r.opp, id:r.ace }; out.push("🔎 次の試合、"+nameOf(CARDS[r.ace])+" の足を狙う");
     if(rng()<K.cheatP){ if(S.biz)S.biz.fans=Math.max(0,S.biz.fans-K.cheatFans); (S.pnews||(S.pnews=[])).push({ t:"cheat" }); out.push("📰 新聞に「卑怯な采配」と書かれた(ファン −"+K.cheatFans+"人)"); } }
+  if(R.fans==="calm"&&S.biz){ S.biz.fans+=K.calmFans; out.push("ファン +"+K.calmFans+"人(どっしり構える采配が評判に)"); }
   if(R.fans==="fair"&&S.biz){ S.biz.fans+=K.fairFans; out.push("ファン +"+K.fairFans+"人(フェアプレーが評判に)"); }
   if(R.bet&&r.id&&S.g.pl[r.id]){ const [p,hit,miss]=R.bet; addPlayerTag(S,r.id,rng()<p?hit:miss,out); }
   if(R.player&&r.id&&S.g.pl[r.id])addPlayerTag(S,r.id,R.player,out);
   if(R.fat&&r.id&&S.g.pl[r.id]){ const g=S.g.pl[r.id]; g.fat=clamp((g.fat||0)+R.fat,0,TUNING.grow.int.fatMax); out.push(R.fat>0?nameOf(CARDS[r.id])+" に疲れが残った":nameOf(CARDS[r.id])+" の疲れが抜けた"); }
   if(R.link&&r.id&&r.id2&&S.g.pl[r.id]&&S.g.pl[r.id2]&&typeof linkExp==="function"){ linkExp(S,r.id,r.id2,K.linkExp); out.push("🔗 "+nameOf(CARDS[r.id])+" と "+nameOf(CARDS[r.id2])+" の連携が深まった"); }
   if(R.spX2&&S.biz){ S.money=Math.round((S.money-K.spCost)*100)/100; S.biz.spX2=true; out.push("📣 次のミッションの報酬は2倍(資金 −"+K.spCost+"億)"); }
-  if(R.plan){ Z.plan={ opp:r.opp }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" の布陣の変更に備える"); }
+  if(R.plan===true){ Z.plan={ opp:r.opp }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" の布陣の変更に備える"); }
+  if(R.plan==="raw")Z.plan={ opp:r.opp, raw:true };   // 備えなくても、相手は布陣を変えてくる(→docs/71 §71.2)
   if(R.invest&&S.biz){ S.money=Math.round((S.money+K.invest)*100)/100; Z.invest={ at:S.played, w0:S.rec?S.rec.w:0 }; out.push("💰 出資を受けた(資金 +"+K.invest+"億)。"+K.investN+"試合で "+K.investW+"勝が約束"); }
   if(R.ledgerFix&&S.biz){ S.money=Math.round((S.money-K.ledgerFix)*100)/100; out.push("🧾 使い込みを止めた(調査費 −"+K.ledgerFix+"億)"); }
   if(R.ledgerBet){ if(rng()<K.ledgerP)scoopHarm(S,r,rng,out); else out.push("帳簿の件は、何も起きなかった"); }
@@ -15724,7 +15829,8 @@ function scoopAnswer(S,i){
   if(R.painBet&&r.id&&S.g.pl[r.id]){ if(rng()<K.painP)scoopHarm(S,r,rng,out); else out.push(nameOf(CARDS[r.id])+" の足は、大事に至らなかった"); }
   if(R.keep&&r.id&&S.g.pl[r.id]){ const g=S.g.pl[r.id]; S.money=Math.round((S.money-K.keepCost)*100)/100; g.mot=Math.min(4,(g.mot||2)+1); g.bond=(g.bond||0)+K.keepBond;
     out.push("🤝 "+nameOf(CARDS[r.id])+" を引き止めた(資金 −"+K.keepCost+"億。調子が上がり、絆が深まった)"); }
-  if(R.rot){ Z.rot={ opp:r.opp }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" は主力を休ませてくる"); }
+  if(R.rot===true){ Z.rot={ opp:r.opp, n:2 }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" は主力を休ませてくる"); }
+  if(R.rot==="one")Z.rot={ opp:r.opp, n:K.rotCalm };   // 叩きにいかなくても、相手は主力を休ませる(→docs/71 §71.2)
   if(R.youth&&S.biz){ S.money=Math.round((S.money-K.youthCost)*100)/100; const id=scoopRookie(S,rng);
     if(id){ S.coll[id]=(S.coll[id]||0)+1; out.push("🌱 下部組織の逸材、"+nameOf(CARDS[id])+" のルーキーカードを手に入れた(資金 −"+K.youthCost+"億)"); } }
   if(R.bigSp&&S.biz){ S.money=Math.round((S.money-K.bigSpCost)*100)/100; S.biz.spPlus=true; out.push("📣 次のスポンサーの候補に、ひとつ上の格の企業が入る(資金 −"+K.bigSpCost+"億)"); }
@@ -15752,10 +15858,10 @@ function scoopOppDef(S,fx,d){
   const Z=S&&S.scoop; if(!Z||!fx)return d;
   if(Z.weak&&Z.weak.opp===fx.opp){ const k=TUNING.scoop.weakK;
     d.xi=d.xi.map(x=>x.card.id!==Z.weak.id?x:Object.assign({},x,{ card:Object.assign({},x.card,{ off:Math.max(1,x.card.off-k), spd:Math.max(1,x.card.spd-k), tec:Math.max(1,x.card.tec-k) }) })); }
-  if(Z.plan&&Z.plan.opp===fx.opp)d.pers="stubborn";
+  if(Z.plan&&Z.plan.opp===fx.opp)d.pers=Z.plan.raw?"quick":"stubborn";   // 備えた … 変更をしない(頑固) / 備えない … よく動く
   // 主力の温存: 先発の上手な2人(GK を除く)が控えの選手に替わる(→docs/53 §53.2)
   if(Z.rot&&Z.rot.opp===fx.opp&&d.bench&&d.bench.length>=2){ const val=x=>typeof cardTotal==="function"?cardTotal(x.card):0;
-    const top=d.xi.map((x,i)=>[i,x]).filter(([i])=>i>0).sort((a,b)=>val(b[1])-val(a[1])).slice(0,2).map(([i])=>i), bn=d.bench.slice();
+    const top=d.xi.map((x,i)=>[i,x]).filter(([i])=>i>0).sort((a,b)=>val(b[1])-val(a[1])).slice(0,Z.rot.n||2).map(([i])=>i), bn=d.bench.slice();
     d.xi=d.xi.map((x,i)=>{ const j=top.indexOf(i); return j<0?x:Object.assign({},x,{ card:(bn[j].card||bn[j]) }); }); }
   return d;
 }
@@ -20712,8 +20818,9 @@ function secHtml(){
   // 監督室の短い会話(親密度のイベント)。会話があるときは一言の札を出さない(秘書の札は1枚。保存の異常だけは別に出す。→docs/47 A1)
   const ev=S.sec&&S.sec.ev!=null?SEC_EVENTS[S.sec.ev]:null, talk=!S.termOver&&(ev||CL.secDone);
   let h=talk&&!CL.alert?'':'<section class="sec">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'</b><p>'+secLine(S)+'</p></div></section>';
-  if(ev&&!S.termOver)h+='<section class="sec sec-ev">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'<em class="sec-tag talk">TALK</em></b><p>「'+secEvQ(S,ev)+'」</p>'+
-    '<div class="sec-ch">'+ev.ch.map((c,i)=>'<button class="btn ch" data-act="secev" data-i="'+i+'">'+c[0]+'</button>').join("")+'</div></div></section>';
+  const cur=ev?secEvCur(S):null;
+  if(ev&&!S.termOver)h+='<section class="sec sec-ev">'+secAv(S)+'<div><b class="sec-nm">'+se.name+'<em class="sec-tag talk">TALK</em></b><p>「'+cur.q+'」</p>'+
+    '<div class="sec-ch">'+cur.ch.map((c,i)=>'<button class="btn ch" data-act="secev" data-i="'+i+'">'+c[0]+'</button>').join("")+'</div></div></section>';
   else if(CL.secDone&&!S.termOver)h+=talkDoneHtml(CL.secDone,secAv(S),se.name,"TALK");
   return h;
 }
@@ -21886,7 +21993,8 @@ function onClubClick(e){
       CL.tagDone={ id:rx&&rx.who==="pl"?id:null, q:tagEventText(S,ev), a:ev.ch[i][0], rx:rx?rx.text:"", who:rx&&rx.who==="pl"&&id?CARDS[id].no+" "+nameOf(CARDS[id]):secOf(S).name }; }
     const ln=answerTagEvent(S,i); CL.msg=ln; save(); showClub(true); setTimeout(()=>infoBar(ln),0); return; }
   if(act==="secev"){ const ei=S.sec.ev, ev=SEC_EVENTS[ei], i=+b.dataset.i;
-    if(ev&&ev.ch[i])CL.secDone={ q:"「"+secEvQ(S,ev)+"」", a:ev.ch[i][0], rx:secEvRx(S,ei,i), who:secOf(S).name };
+    const cur=ev?secEvCur(S):null;
+    if(ev&&cur.ch[i])CL.secDone={ q:"「"+cur.q+"」", a:cur.ch[i][0], rx:secEvRx(S,ei,i), who:secOf(S).name };
     const r=answerSecEvent(S,i); if(r){ CL.msg=[r.line].concat(r.up?[r.up]:[]); save(); } showClub(true); return; }
   if(act==="tagtip"){ infoBar(["🏷 "+b.dataset.n+" ― "+b.dataset.d+(b.dataset.l?"(あと "+b.dataset.l+")":"")]); return; }
   if(act==="taginfo"){ const t=teamTagsView(S).find(x=>x.id===b.dataset.v); if(t)infoBar(["🏷 "+t.name+" ― "+t.desc+(t.left?"(あと "+t.left+")":"")]); return; }

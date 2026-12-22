@@ -560,6 +560,27 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
     E.chooseSec(T,"s1"); const b1=T.sec.bond.s1||0; E.chooseSec(T,"s2");
     check("秘書を替えても、元の秘書との親密度は消えない",b1===0&&T.sec.bond.s2>=6);
     check("口調は秘書ごとに違う",E.secSay(T,"tired")!==(E.chooseSec(T,"s1"),E.secSay(T,"tired")));
+    { // 答えを覚える・段で開く問い(→docs/71 §71.3)
+      const U=E.newCareer(62); U.sec.id="s0"; U.sec.chosen=true; U.sec.bond={ s0:0 }; const EV=E.SEC_EVENTS;
+      const lvs=[0,1,2,3,4,5].map(l=>EV.filter(e=>(e.lv||0)<=l).length);
+      check("秘書の会話は15問。親密度の段で開く",EV.length===15&&lvs[0]===6&&lvs[5]===15,lvs.join("/"));
+      let bad=0; const rr=E.mulberry32(5); for(let i=0;i<200;i++){ U.sec.ev=null; E.secTalkRoll(U,true,rr); if((EV[U.sec.ev].lv||0)>0)bad++; }
+      check("段0では、開いていない問いは出ない",bad===0,bad);
+      U.sec.ev=0; U.sec.evRe=false; E.answerSecEvent(U,0); U.sec.evLast=-1;
+      let re=false; for(let i=0;i<50&&!re;i++){ E.secTalkRoll(U,true,rr); re=U.sec.ev===0&&U.sec.evRe; }
+      const q=re?E.secEvCur(U).q:"";
+      check("答えた問いが2度目に来ると、前の答えに触れる",re&&/コーヒー/.test(q),q);
+      E.answerSecEvent(U,1); check("2度目の答えでは、覚えた答えは変わらない",E.secMem(U)[0]===0&&!U.sec.evRe);
+      U.sec.ev=0; U.sec.evRe=false; E.answerSecEvent(U,2); check("「今はいらない」は覚えない(次はふつうの問い)",E.secMem(U)[0]==null);
+      check("どの問いも、4人の言葉と2度目の言葉がある",EV.every((e,i)=>e.re&&e.re.q.length===4&&e.m&&e.m.length===e.ch.length));
+    }
+    { // 選手の再会と節目(→docs/71 §71.3)
+      const U=E.newCareer(63), id=U.sq[2]; U.car={}; U.car[id]={ ap:99, gl:0, as:0, mvp:0, cs:0, tt:0 };
+      E.carAfterMatch(U,{ played:[id] },1,0);
+      check("監督の下で通算100試合に出ると、その選手が一言",U.g.pvoice&&U.g.pvoice.id===id&&U.g.pvoice.kind==="mile"&&/100/.test(U.g.pvoice.text),U.g.pvoice&&U.g.pvoice.text);
+      const UW=E.worldOf(U); U.played=100; U.termOver=true; E.endTerm(U); U.tend.follow=[id]; E.startNextTerm(U,UW);
+      check("ついてきた選手(30試合以上)が、次の任期の始めに再会の一言",U.g.pvoice&&U.g.pvoice.id===id&&U.g.pvoice.kind==="meet",U.g.pvoice&&U.g.pvoice.text);
+    }
     // フォローの率: 親密度が高いほど起きる(ラウンジの失敗で数える)
     const rate=bond=>{ let n=0, hit=0;
       for(let i=0;i<400;i++){ const U=E.newCareer(30000+i); U.sec.bond.s0=bond; U.g.step="comm";
@@ -1206,6 +1227,13 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
   check("「そこを突く」と次の試合で相手のエースの能力が下がる",!!ace&&!!ace0&&ace.card.off<ace0.card.off,ace0&&ace0.card.off+" → "+(ace&&ace.card.off));
   Z.plan={ opp:sc.opp }; check("「対策を練る」と相手監督は布陣を変えない(頑固)",E.oppDefOf(S,fx).pers==="stubborn");
   E.scoopAfterMatch(S,fx); check("その相手と試合をしたら対策は使い終わる",!Z.plan);
+  { // 断っても相手の事実は起きる。断る側はファン(→docs/71 §71.2)
+    const f0=S.biz.fans; Z.rep={ k:"plan", ok:true, opp:sc.opp, at:S.played }; E.scoopAnswer(S,1);
+    check("「気にしない」でも相手は布陣を変えてくる(よく動く)。ファンが少し増える",E.oppDefOf(S,fx).pers==="quick"&&S.biz.fans===f0+K.calmFans,E.oppDefOf(S,fx).pers+" "+(S.biz.fans-f0)); Z.plan=null;
+    const base=E.oppDefOf(S,fx), diff=d=>d.xi.filter((x,i)=>x.card.id!==base.xi[i].card.id).length;
+    Z.rep={ k:"rest", ok:true, opp:sc.opp, at:S.played }; E.scoopAnswer(S,1); const n1=diff(E.oppDefOf(S,fx));
+    Z.rep={ k:"rest", ok:true, opp:sc.opp, at:S.played }; E.scoopAnswer(S,0); const n2=diff(E.oppDefOf(S,fx)); Z.rot=null;
+    check("「普段どおり」でも相手は主力を休ませる(1人)。「全力で叩く」は2人",n1===K.rotCalm&&n2===2,n1+" / "+n2); }
   check("見つけた秘密は手帳に(スクープ)",!!(S.note&&S.note["sc:ace"])&&E.noteCat("sc:ace")==="scoop"&&E.noteHow("sc:ace").length>0);
   Z.rep={ k:"ob", ok:true, at:S.played }; E.scoopAnswer(S,0);
   check("伝説の OB に会うと隠しイベントの種(S.obSeed)",S.obSeed===true);

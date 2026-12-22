@@ -185,6 +185,7 @@ function startNextTerm(S,W){
     if(keep.includes(p[0])&&keep.includes(p[1])&&old.links[k].lv>0)
       S.g.links[k]={ lv:old.links[k].lv, exp:0, gold:false, cap:old.links[k].cap||0 };
   }
+  if(typeof pvReunion==="function")pvReunion(S,keep);   // 再会の一言(→docs/71 §71.3)
   if(typeof awNextTerm==="function")awNextTerm(S);   // 受賞者のタグ・年間最優秀のスター(→docs/37)
   S.tend=null;
 }

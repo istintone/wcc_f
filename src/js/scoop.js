@@ -16,7 +16,7 @@ const SCOOPS={
   sponsor:{ name:"社長の思惑", rumor:"{sp}の社長、お忍びでスタジアムに? VIP席に見慣れない姿", truth:"{sp}の社長、協賛を増やすか考えているそうです。おもてなし、しますか？",
     ch:[["もてなす(0.3億)",{ spX2:true }],["普段どおり",{}]] },
   plan:{ name:"新しい布陣", pre:true, rumor:"{opp}の監督、非公開練習で新しい布陣を試しているらしい", truth:"{opp}、次の試合で布陣を変えてくるようです。",
-    ch:[["対策を練る",{ plan:true }],["気にしない",{}]] },
+    ch:[["対策を練る",{ plan:true }],["気にしない",{ plan:"raw", fans:"calm" }]] },
   ob:{ name:"伝説の OB", rumor:"{town}の街で、伝説のOBらしき人物を見かけたとの声", truth:"街で見かけたのは、本当にクラブの伝説の OB でした。クラブのことを気にかけているそうです。",
     ch:[["会いに行く",{ ob:true }],["そっとしておく",{}]] },
   // ここから下は秘書が「右腕」(段3)以上のときだけ手がかりになる(lv)。額は TUNING.scoop(→docs/53 §53.2)
@@ -29,7 +29,7 @@ const SCOOPS={
   poach:{ name:"引き抜き", lv:3, rumor:"ライバルクラブが{p}に接触か? 代理人の姿も", truth:"{p}さんに、ライバルクラブから引き抜きの話が来ています。",
     ch:[["引き止める(−{kp}億)",{ keep:true }],["本人に任せる",{ player:"doubt" }]] },
   rest:{ name:"主力の温存", lv:3, pre:true, rumor:"{opp}、過密日程に悲鳴 ― 主力の疲れが限界か", truth:"{opp}、次の試合で主力を休ませるつもりのようです。",
-    ch:[["全力で叩く",{ rot:true }],["普段どおり",{}]] },
+    ch:[["全力で叩く",{ rot:true }],["普段どおり",{ rot:"one", fans:"calm" }]] },
   youth:{ name:"下部組織の逸材", lv:3, rumor:"下部組織のコーチが興奮気味 ―「とんでもないのがいる」", truth:"下部組織に、とんでもない逸材がいるそうです。見に行きますか？",
     ch:[["見に行く(−{yc}億)",{ youth:true }],["今はいい",{}]] },
   bigsp:{ name:"冠スポンサー", lv:3, rumor:"大企業の幹部、スタンドで熱心にメモ ― 冠スポンサーの噂", truth:"大企業が、冠スポンサーになるか考えているそうです。おもてなし、しますか？",
@@ -123,13 +123,15 @@ function scoopAnswer(S,i){
   const R=(SCOOPS[r.k].ch[i]||[])[1]||{}, K=TUNING.scoop, rng=mulberry32((S.seed^hashStr("sca:"+S.term+":"+S.played+":"+i))>>>0);
   if(R.weak){ Z.weak={ opp:r.opp, id:r.ace }; out.push("🔎 次の試合、"+nameOf(CARDS[r.ace])+" の足を狙う");
     if(rng()<K.cheatP){ if(S.biz)S.biz.fans=Math.max(0,S.biz.fans-K.cheatFans); (S.pnews||(S.pnews=[])).push({ t:"cheat" }); out.push("📰 新聞に「卑怯な采配」と書かれた(ファン −"+K.cheatFans+"人)"); } }
+  if(R.fans==="calm"&&S.biz){ S.biz.fans+=K.calmFans; out.push("ファン +"+K.calmFans+"人(どっしり構える采配が評判に)"); }
   if(R.fans==="fair"&&S.biz){ S.biz.fans+=K.fairFans; out.push("ファン +"+K.fairFans+"人(フェアプレーが評判に)"); }
   if(R.bet&&r.id&&S.g.pl[r.id]){ const [p,hit,miss]=R.bet; addPlayerTag(S,r.id,rng()<p?hit:miss,out); }
   if(R.player&&r.id&&S.g.pl[r.id])addPlayerTag(S,r.id,R.player,out);
   if(R.fat&&r.id&&S.g.pl[r.id]){ const g=S.g.pl[r.id]; g.fat=clamp((g.fat||0)+R.fat,0,TUNING.grow.int.fatMax); out.push(R.fat>0?nameOf(CARDS[r.id])+" に疲れが残った":nameOf(CARDS[r.id])+" の疲れが抜けた"); }
   if(R.link&&r.id&&r.id2&&S.g.pl[r.id]&&S.g.pl[r.id2]&&typeof linkExp==="function"){ linkExp(S,r.id,r.id2,K.linkExp); out.push("🔗 "+nameOf(CARDS[r.id])+" と "+nameOf(CARDS[r.id2])+" の連携が深まった"); }
   if(R.spX2&&S.biz){ S.money=Math.round((S.money-K.spCost)*100)/100; S.biz.spX2=true; out.push("📣 次のミッションの報酬は2倍(資金 −"+K.spCost+"億)"); }
-  if(R.plan){ Z.plan={ opp:r.opp }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" の布陣の変更に備える"); }
+  if(R.plan===true){ Z.plan={ opp:r.opp }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" の布陣の変更に備える"); }
+  if(R.plan==="raw")Z.plan={ opp:r.opp, raw:true };   // 備えなくても、相手は布陣を変えてくる(→docs/71 §71.2)
   if(R.invest&&S.biz){ S.money=Math.round((S.money+K.invest)*100)/100; Z.invest={ at:S.played, w0:S.rec?S.rec.w:0 }; out.push("💰 出資を受けた(資金 +"+K.invest+"億)。"+K.investN+"試合で "+K.investW+"勝が約束"); }
   if(R.ledgerFix&&S.biz){ S.money=Math.round((S.money-K.ledgerFix)*100)/100; out.push("🧾 使い込みを止めた(調査費 −"+K.ledgerFix+"億)"); }
   if(R.ledgerBet){ if(rng()<K.ledgerP)scoopHarm(S,r,rng,out); else out.push("帳簿の件は、何も起きなかった"); }
@@ -137,7 +139,8 @@ function scoopAnswer(S,i){
   if(R.painBet&&r.id&&S.g.pl[r.id]){ if(rng()<K.painP)scoopHarm(S,r,rng,out); else out.push(nameOf(CARDS[r.id])+" の足は、大事に至らなかった"); }
   if(R.keep&&r.id&&S.g.pl[r.id]){ const g=S.g.pl[r.id]; S.money=Math.round((S.money-K.keepCost)*100)/100; g.mot=Math.min(4,(g.mot||2)+1); g.bond=(g.bond||0)+K.keepBond;
     out.push("🤝 "+nameOf(CARDS[r.id])+" を引き止めた(資金 −"+K.keepCost+"億。調子が上がり、絆が深まった)"); }
-  if(R.rot){ Z.rot={ opp:r.opp }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" は主力を休ませてくる"); }
+  if(R.rot===true){ Z.rot={ opp:r.opp, n:2 }; out.push("🔎 次の試合、"+teamNameOf(TEAMS[r.opp])+" は主力を休ませてくる"); }
+  if(R.rot==="one")Z.rot={ opp:r.opp, n:K.rotCalm };   // 叩きにいかなくても、相手は主力を休ませる(→docs/71 §71.2)
   if(R.youth&&S.biz){ S.money=Math.round((S.money-K.youthCost)*100)/100; const id=scoopRookie(S,rng);
     if(id){ S.coll[id]=(S.coll[id]||0)+1; out.push("🌱 下部組織の逸材、"+nameOf(CARDS[id])+" のルーキーカードを手に入れた(資金 −"+K.youthCost+"億)"); } }
   if(R.bigSp&&S.biz){ S.money=Math.round((S.money-K.bigSpCost)*100)/100; S.biz.spPlus=true; out.push("📣 次のスポンサーの候補に、ひとつ上の格の企業が入る(資金 −"+K.bigSpCost+"億)"); }
@@ -165,10 +168,10 @@ function scoopOppDef(S,fx,d){
   const Z=S&&S.scoop; if(!Z||!fx)return d;
   if(Z.weak&&Z.weak.opp===fx.opp){ const k=TUNING.scoop.weakK;
     d.xi=d.xi.map(x=>x.card.id!==Z.weak.id?x:Object.assign({},x,{ card:Object.assign({},x.card,{ off:Math.max(1,x.card.off-k), spd:Math.max(1,x.card.spd-k), tec:Math.max(1,x.card.tec-k) }) })); }
-  if(Z.plan&&Z.plan.opp===fx.opp)d.pers="stubborn";
+  if(Z.plan&&Z.plan.opp===fx.opp)d.pers=Z.plan.raw?"quick":"stubborn";   // 備えた … 変更をしない(頑固) / 備えない … よく動く
   // 主力の温存: 先発の上手な2人(GK を除く)が控えの選手に替わる(→docs/53 §53.2)
   if(Z.rot&&Z.rot.opp===fx.opp&&d.bench&&d.bench.length>=2){ const val=x=>typeof cardTotal==="function"?cardTotal(x.card):0;
-    const top=d.xi.map((x,i)=>[i,x]).filter(([i])=>i>0).sort((a,b)=>val(b[1])-val(a[1])).slice(0,2).map(([i])=>i), bn=d.bench.slice();
+    const top=d.xi.map((x,i)=>[i,x]).filter(([i])=>i>0).sort((a,b)=>val(b[1])-val(a[1])).slice(0,Z.rot.n||2).map(([i])=>i), bn=d.bench.slice();
     d.xi=d.xi.map((x,i)=>{ const j=top.indexOf(i); return j<0?x:Object.assign({},x,{ card:(bn[j].card||bn[j]) }); }); }
   return d;
 }
