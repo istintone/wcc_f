@@ -810,7 +810,7 @@ const SEC_LINES={
     next:["次の試合の準備を始めましょう。","監督、次の試合の準備をいたしましょう。私もお手伝いします。"],
     comm:"練習は済みました。コミュニケーションがあと {n} 回使えます。",
     tired:"選手が疲れています。今日の練習は軽めにしてはいかがでしょう。",
-    sign:"吹き出しの印が付いた選手が {n} 人います。話を聞いてあげてください。",
+    sign:"監督にお話ししたそうな選手が {n} 人いるみたいです。聞いてあげてください。",
     hof:"{n}選手、このクラブの歴史に名を残しそうですね。",
     omen:"フレンドリーマッチです。兆しのある選手を出して勝てば、開花します。",
     final:"{c}の決勝です。ここで勝てばタイトルです。",
@@ -830,7 +830,7 @@ const SEC_LINES={
     next:["次の試合、準備していきましょう！","よーし監督、次もいっちゃいましょう！"],
     comm:"練習おわりました！ コミュニケーションはあと {n} 回できますよ！",
     tired:"みんなヘトヘトみたいです……。今日は軽めにしませんか？",
-    sign:"吹き出しの印が付いた選手が {n} 人いますよ！ 話を聞いてあげてください！",
+    sign:"監督と話したそうにしてる選手が {n} 人いますよ！ 聞いてあげてください！",
     hof:"{n}さんって、なんだかクラブの伝説になりそうな気がしません？",
     omen:"フレンドリーマッチです！ 兆しのある選手を出して勝てば、きっと開花します！",
     final:"{c}の決勝ですよ！ 勝てばタイトルです、ドキドキしますね！",
@@ -850,7 +850,7 @@ const SEC_LINES={
     next:["次の試合の準備を。","次の相手の資料はまとめてあります。準備を始めましょう。"],
     comm:"練習は完了。コミュニケーションの残りは {n} 回です。",
     tired:"チームの疲労が溜まっています。今日の練習は軽めが合理的です。",
-    sign:"吹き出しの印が付いた選手が {n} 人。対応を推奨します。",
+    sign:"監督との面談を希望している選手が {n} 人います。対応を推奨します。",
     hof:"{n}の記録、クラブの歴史に残る水準に近づいています。",
     omen:"フレンドリーマッチです。兆しのある選手を出して勝てば、開花の確率があります。",
     final:"{c}の決勝です。勝てばタイトル。",
@@ -870,7 +870,7 @@ const SEC_LINES={
     next:["次の試合の準備、始めましょうか。","次の試合も、監督らしくいきましょうね。"],
     comm:"練習はおしまい。コミュニケーションはあと {n} 回できるわよ。",
     tired:"みんな少しお疲れみたい。今日は軽めにしてあげたら？",
-    sign:"吹き出しの印が付いた子が {n} 人いるわ。お話、聞いてあげて。",
+    sign:"監督と話したそうな子が {n} 人いるわ。聞いてあげて。",
     hof:"{n}くん、いつかこのクラブで語り継がれる子になりそうね。",
     omen:"フレンドリーマッチね。兆しのある子を出して勝てば、花が開くかも。",
     final:"{c}の決勝ね。勝てばタイトルよ。",
@@ -1971,7 +1971,8 @@ function playerVoiceRoll(S){
     if(g.ss<5&&!g.sq&&spProgress(g)>=V.near)near.push([id,"sp"]); }
   let id, kind, vars={};
   if(near.length&&r()>=V.ani*0.5){ [id,kind]=pick(near); }
-  else if(r()<V.ani/(V.ani+V.comp)){ id=pick(sq); kind="ani"; const A=ANIMALS[CARDS[id].ani]; if(!A)return; vars.a=A.name; }
+  else if(r()<V.ani/(V.ani+V.comp)){ id=pick(sq); kind="ani"; const A=ANIMALS[CARDS[id].ani]; if(!A)return; vars.a=A.name;
+    const ot=sq.filter(x=>x!==id); vars.n=ot.length?nameOf(CARDS[pick(ot)]):"みんな"; }
   else{ id=pick(sq); kind="comp";
     const mates=sq.filter(x=>x!==id&&compatOf(id,x)===2&&linkOf(S,id,x).lv<2); if(!mates.length)return;
     vars.n=nameOf(CARDS[pick(mates)]); }
