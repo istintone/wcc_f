@@ -47,6 +47,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | SEASON の1ページ(日程のチケット・大会の一覧・順位表・得点王)を変える | `src/js/season.js` と `src/css/season.css`(クラス名は `sn-` で始める)。日程の行は `clubui.js` の `schedRows`。正本は docs/65 §65.27 |
 | 戦略方針の選び方(TEAM STYLE / HALF-TIME / RECRUIT の左右2列)を変える | `src/js/tacpick.js` と `src/css/tacpick.css`(クラス名は `tp-`・`.tp`)。スタイルの絵は `TP_IC`、短い名前は `data.js` の `MAB` の `sn`。正本は docs/65 §65.28 |
 | 任期の終わり(新聞の最終号・次の契約書・署名)を変える | `src/js/termend.js` と `src/css/termend.css`(クラス名は `te-` で始める)。長さは `TUNING.view.te`。正本は docs/65 §65.29 |
+| 任期の始めの入口(秘書の履歴書・監督証・オファーの契約書・クラブの登録書・スポンサーの企画書。CLUB の設定のクラブの編集も)を変える | `src/js/entry.js` と `src/css/entry.css`(クラス名は `en-` で始める)。署名は `termend.js` の `teSign` / `teSignSvg`。正本は docs/74 |
 | 試合前のマッチアップ(両チームの色の面・VS。レジェンドマッチの前の場面も同じ部品)を変える | `src/css/matchup.css` と `clubui.js` の `mqHtml` / `muCabHtml`(クラス名は `mq-` で始める)。正本は docs/65 §65.13 |
 | 盤面の芝・ライン・置き場所(SQUAD・準備・試合で共通)を変える | `src/js/turf.js` と `src/css/turf.css`。`cabFit` と `fitBoard` では計算しない。正本は docs/65 §65.15 |
 | HOME の新聞を取り出して広げる・たたんで戻す動きを変える | `src/js/paperopen.js` と `src/css/paperopen.css`(クラス名は `ppo-` で始める)。長さは `TUNING.view.ppo`。正本は docs/65 §65.19 |

@@ -2215,14 +2215,8 @@ function spCardHtml(o){
     '<p class="rw"><b>'+spItem(ind,o.rank)+'</b> '+spEffTxt(ind.eff,o.rank)+'(<u>'+spDur(ind,o.rank)+'試合</u>)</p>'+
     (o.rare?'<p class="rw oil"><b>オイルマネー</b> 契約しているあいだ、カードの金パック(ワールドクラス・レジェンド)が出る率 ×'+TUNING.pack.oilK+'</p>':'')+missionsHtml(o.ms);
 }
-/** 候補から選ぶ。first なら選ばないと始められない(任期の始め)、そうでなければ今の契約を続けられる */
-function spPickHtml(first){
-  const S=CL.S, Z=S.biz;
-  return '<section class="card sppick"><h3>SPONSOR</h3>'+
-    Z.offers.map((o,i)=>'<div class="spo r'+o.rank+(o.rare?' rare':'')+'">'+spCardHtml(o)+
-      '<button class="btn btn-main" data-act="spsign" data-i="'+i+'">この社と契約する</button></div>').join("")+
-    (!first&&Z.sp?'<button class="btn btn-sub" data-act="spkeep">'+Z.sp.name+' との契約を続ける(ミッションは新しくなる)</button>':'')+'</section>';
-}
+/** 候補から選ぶ。first なら選ばないと始められない(任期の始め)、そうでなければ今の契約を続けられる。企画書のフォルダー(→docs/74) */
+function spPickHtml(first){ return enSpHtml(first); }
 /** いま効いている報酬の効果 */
 function spBoostHtml(){
   const Z=CL.S.biz, on=SP_IND.filter(x=>Z.boost[x.eff]>0);
@@ -2429,28 +2423,8 @@ function needName(f,t){
 }
 /** 契約の前に、エンブレムの字をいまの名前に合わせる */
 const eeSync=c=>{ if(c.emb&&Array.isArray(c.emb.parts))eeDesign(c,c.name); };
-function offerCardHtml(o,i){
-  const R=OF_REGIONS.find(r=>r.id===o.region), rare=o.rare?OF_RARES.find(x=>x.id===o.rare):null, G=TUNING.grow.graph, v={};
-  for(const a in o.graph)v[a]=o.graph[a]/G.max;
-  const fac=["train","tact","lounge","med"].map(k=>'<span'+(R.fac===k?' class="hi"':'')+'>'+OF_FAC_NAME[k]+' <b>Lv'+o.fac[k]+'</b></span>').join("");
-  return '<article class="ofc'+(rare?' rare':'')+'">'+
-    '<header><small>'+R.name+' ・ '+(leagueOf(o)||'')+(rare?' ・ RARE':' ・ '+OF_DIV_LABEL[o.div-1])+'</small><b>'+o.name+'</b>'+
-      (rare?'<i>'+rare.desc+'</i>':'<i>'+R.name+'のクラブは'+OF_FAC_NAME[R.fac]+'が育っている</i>')+
-      '<span class="lv">GRADE '+o.lv+'</span></header>'+
-    '<div class="of-body">'+radarSvg([{ v, color:"#d0102f" }],{ cls:"of-radar" })+
-      '<dl><div><dt>リーグ</dt><dd>'+(countryOf(o)?countryOf(o)+' ':'')+OF_DIV_LABEL[o.div-1]+'</dd></div>'+
-        '<div><dt>ファン</dt><dd>'+(o.fans/10000).toFixed(1)+'万人</dd></div>'+
-        '<div><dt>初めの資金</dt><dd>'+o.money+'億</dd></div>'+
-        '<div'+(R.fac==="stad"?' class="hi"':'')+'><dt>スタジアム</dt><dd>'+TUNING.biz.stad[o.stad-1].name+'</dd></div></dl></div>'+
-    '<p class="of-fac">'+fac+'</p>'+
-    '<p class="of-exp">期待される獲得賞金 <b>'+o.target+'億</b> ・ オーナーの指令 <b>'+misLevelTxt(o.misP)+'</b></p>'+
-    '<button class="btn btn-main" data-act="offer" data-i="'+i+'">このクラブと契約する</button></article>';
-}
-function offerHtml(){
-  const S=CL.S, list=offersOf(S);
-  return '<section class="card offers"><h3>CLUB OFFERS</h3>'+
-    list.map(offerCardHtml).join("")+'</section>';
-}
+/** オファーは3通の契約書(→docs/74。entry.js) */
+function offerHtml(){ return enOfferHtml(); }
 /** HOME: クラブの期待(獲得賞金の進み)と、進んでいるオーナーの指令 */
 /**
  * COACHING NOTE(→docs/23 §23.10): 見つけたタグの付き方と効き目。任期をまたいで残る。区分を押すと開く
@@ -2655,38 +2629,10 @@ function eeBindDrag(){
   document.addEventListener("pointerup",()=>{ if(EE_DRAG){ EE_DRAG=null; } });
 }
 /* ---- 監督ライセンスと監督契約(→docs/10 §10.2 A) ---- */
-/** 監督ライセンス(初回だけ。あとから変えられない) */
-function licenseHtml(){
-  const d=CL.draft||(CL.draft={});
-  const ani=(()=>{ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.birth||""); return m?aniOfDate(+m[1],+m[2],+m[3]):null; })();
-  return '<section class="card lic"><h3>MANAGER LICENSE</h3>'+
-    '<label>監督名<input data-f="mname" maxlength="12" value="'+embEsc(d.mname||"")+'" placeholder="例: 山田 太郎"></label>'+
-    '<label>生年月日(任意)<input type="date" data-f="birth" value="'+embEsc(d.birth||"")+'"></label>'+
-    '<p class="lbl2">アバター</p>'+mgrAvPickHtml(d.av|0,"licav")+
-    (ani!=null?'<p class="dim">監督の動物: '+ANI_ICON[ani]+ANIMALS[ani].name+'('+ANI_GROUP[ANIMALS[ani].g]+')</p>':'')+
-    '<button class="btn btn-main" data-act="license">登録する</button></section>';
-}
-/** 監督契約(初回と新しい任期の始め): クラブ名・略称・ホームタウン・色・エンブレム */
-function contractHtml(edit){
-  // edit … CLUB からクラブの設定を変える(→docs/14 §14.71)。中身は監督契約と同じで、いまのクラブを読み込んで始める
-  const S=CL.S, d=CL.draft||(CL.draft={});
-  if(!d.c){ const nm=S.term>1?"":"アズーロFC";
-    d.c={ name:nm, short:"", town:TOWNS[(S.term-1)%TOWNS.length], color:"#1B4FD8", emb:{} }; }
-  const c=d.c, name=c.name||"(クラブ名)", e=embDesign("azr",name,c.emb,c.color);
-  const row=(k,list,lab)=>'<div class="ce-row"><i>'+lab+'</i>'+list.map(v=>'<button class="ce'+(e[k]===v?' on':'')+'" data-act="emb" data-k="'+k+'" data-v="'+v+'">'+(EMB_LABEL[v]||v)+'</button>').join("")+'</div>';
-  const hues=EMB_CLASSIC.map(id=>embHueById(id));
-  return '<section class="card contract">'+(edit?'<h3>CLUB SETTINGS</h3>':'<h3>CONTRACT</h3>')+
-    '<div class="ce-prev">'+embSvg("azr",name,64,{ color:c.color, design:c.emb, text:c.short||clubAbbr(name) })+'<div><b>'+embEsc(name)+'</b><small>'+(leagueOf(S.cprof)?embEsc(leagueOf(S.cprof))+' ・ ':'')+embEsc((c.short||clubAbbr(name)).toUpperCase().slice(0,3))+'</small>'+
-      (S.mgr?'<small>監督 '+embEsc(S.mgr.name)+'</small>':'')+'</div></div>'+
-    '<label>クラブ名<input data-f="cname" maxlength="10" value="'+embEsc(c.name)+'" placeholder="例: ミナト・ブルーズ"></label>'+
-    '<label>略称(英字3字・スコアに出る)<input data-f="cshort" maxlength="3" value="'+embEsc(c.short)+'" placeholder="'+clubAbbr(name)+'"></label>'+
-    // ホームタウンは今は選ばない(2026-11-22 オーナー。データは残す →docs/14 §14.71)
-    '<div class="ce-row"><i>クラブの色</i>'+hues.map(h=>'<button class="ce sw'+(c.color===h.hex?' on':'')+'" data-act="ccolor" data-v="'+h.hex+'" style="--sw:'+h.hex+'" title="'+h.name+'"></button>').join("")+'</div>'+
-    '<h4>エンブレム</h4>'+emblemEditorHtml(c,name)+   // パーツを重ねるエディター(→docs/27)
-    '<div class="ce-acts"><button class="btn btn-sub" data-act="embauto">おまかせ</button>'+
-      (edit?'<button class="btn btn-main" data-act="csave">この内容で保存する</button></div><button class="lnk" data-act="cedit">やめる</button>'
-        :'<button class="btn btn-main" data-act="contract">この内容で契約する</button></div>')+'</section>';
-}
+/** 監督ライセンス(初回だけ。あとから変えられない)。監督証の形(→docs/74) */
+function licenseHtml(){ return enLicHtml(); }
+/** 監督契約(初回と新しい任期の始め)と CLUB からの編集(edit)。登録書の形(→docs/74) */
+function contractHtml(edit){ return enRegHtml(edit); }
 const EMB_INK_LABEL={ auto:"おまかせ", white:"白", black:"黒", gold:"金", away:"柄の色" };
 const EMB_LABEL={ shield:"盾", round:"丸", oval:"楕円", pointed:"尖り盾", banner:"旗",
   solid:"無地", stripe:"縦縞", half:"左右", quarter:"四分割", sash:"たすき", hoop:"横縞", chevron:"山形", cross:"十字", saltire:"斜め十字",
@@ -2702,16 +2648,8 @@ function mgrAvPickHtml(cur,act){
 /** 秘書の顔(→docs/05 §5.12。絵は tools/gen_sec_art.py が pftb から取り込む)。id を省くといまの秘書 */
 const secArt=(id,k)=>typeof SEC_ART!=="undefined"&&SEC_ART[id]?SEC_ART[id][k||"face"]:null;
 const secAv=(S,id)=>{ const a=secArt(id||secOf(S).id,"full"); return '<i class="sec-av">'+(a?'<img src="'+a+'" alt="">':'')+'</i>'; };   // 顔の丸は立ち絵を選手と同じ切り方で(→docs/14 §14.70)
-/** 秘書を選ぶ(任期の始め・CLUB の設定)。口調の見本と、その秘書との親密度を出す */
-function secPickHtml(title){
-  const S=CL.S;
-  return '<section class="card secpick"><h3>'+title+'</h3>'+SECS.map(x=>{
-    const b=S.sec.bond[x.id]||0, t=TUNING.sec.lv; let lv=0; while(lv<t.length&&b>=t[lv])lv++;
-    const f=secArt(x.id,"full");
-    return '<button class="sp'+(S.sec.id===x.id?' on':'')+'" data-act="secpick" data-v="'+x.id+'">'+(f?'<img class="sp-full" src="'+f+'" alt="">':'')+
-      '<span class="sp-tx"><b>'+x.name+'</b><small>'+x.desc+' ・ '+SEC_LV_LABEL[lv]+'</small>'+
-      '<i>「'+secHello(S,x.id)+'」</i></span></button>'; }).join("")+'</section>';
-}
+/** 秘書を選ぶ(任期の始め・CLUB の設定)。履歴書の形(→docs/74) */
+function secPickHtml(title){ return enSecHtml(title); }
 /** クラブ新聞の紙面(ヨーロッパのタブロイド紙風)。i … S.paper の番号 */
 /**
  * クラブ新聞(→docs/14 §14.134)。ヨーロッパのスポーツ日刊紙のような紙面(淡いピンクの新聞紙・太い斜体の題字・写真の上に大きなスコア・採点の丸札・ゴシップ欄)。
@@ -3264,8 +3202,9 @@ function onClubClick(e){
   if(act==="emb"){ const c=CL.draft.c; c.emb=Object.assign({},c.emb,{ [b.dataset.k]:b.dataset.v }); showClub(true); return; }
   if(act==="embauto"){ const c=CL.draft.c; c.emb={}; CL.eeSel=0; showClub(true); return; }
   if(act==="ee"){ eeAct(b.dataset.op,b.dataset.v||""); showClub(true); return; }
+  if(act==="offer"&&!b.dataset.ok){ b.dataset.ok="1"; teSign(b,()=>onClubClick({ target:b })); return; }   // 署名が書かれてから(→docs/74)
   if(act==="offer"){ if(pickOffer(S,CL.W,+b.dataset.i)){ CL.msg=[S.cprof.name+" の監督に就任した。次はクラブ名とエンブレムを決める"]; save(); } showClub(true); return; }
-  if(act==="cedit"){ CL.clubEdit=!CL.clubEdit; if(CL.clubEdit){ const c=S.club||{};
+  if(act==="cedit"){ CL.clubEdit=!CL.clubEdit; CL.eeOpen=false; if(CL.clubEdit){ const c=S.club||{};
       (CL.draft||(CL.draft={})).c={ name:c.name||myTeam(S).name, short:c.short||"", town:c.town||TOWNS[0], color:c.color||myTeam(S).color, emb:Object.assign({},c.emblem||{}) }; }
     else if(CL.draft)CL.draft.c=null;
     showClub(true); return; }
@@ -3273,9 +3212,11 @@ function onClubClick(e){
     if(c&&signClub(S,{ name:c.name, short:c.short, town:c.town, color:c.color,
       emblem:Object.keys(c.emb).length?Object.assign(embDesign("azr",c.name,c.emb,c.color),{ text:undefined }):null })){ CL.draft.c=null; CL.clubEdit=false; save(); infoBar(["クラブの設定を保存した"]); }
     else infoBar(["クラブ名を入れてください"]); showClub(true); return; }
+  if(act==="eeopen"){ CL.eeOpen=!CL.eeOpen; showClub(true); return; }
+  if(act==="contract"&&!b.dataset.ok&&CL.draft&&CL.draft.c&&CL.draft.c.name){ b.dataset.ok="1"; teSign(b,()=>onClubClick({ target:b })); return; }
   if(act==="contract"){ const c=CL.draft&&CL.draft.c; if(c&&c.name)eeSync(c);
     if(c&&signClub(S,{ name:c.name, short:c.short, town:c.town, color:c.color,
-      emblem:Object.keys(c.emb).length?Object.assign(embDesign("azr",c.name,c.emb,c.color),{ text:undefined }):null })){ CL.draft=null; save(); showClub(); return; }   // 次の画面は頭から(→docs/69 A9)
+      emblem:Object.keys(c.emb).length?Object.assign(embDesign("azr",c.name,c.emb,c.color),{ text:undefined }):null })){ CL.draft=null; CL.eeOpen=false; save(); showClub(); return; }   // 次の画面は頭から(→docs/69 A9)
     showClub(true); needName("cname","クラブ名を入れてください"); return; }
   if(act==="stad"&&b.dataset.v==="1"&&!b.dataset.ok){ const o=S.biz.offer; if(!o||S.money<o.cost)return; const sd=TUNING.biz.stad[o.lv-1];   // 大金を使う前に確認
     CL.confirm={ act:"stad", v:"1", cost:o.cost, title:"スタジアムを「"+sd.name+"」に", eff:"収容 "+(sd.cap/10000).toFixed(1)+"万人" }; showClub(true); return; }

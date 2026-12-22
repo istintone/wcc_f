@@ -7867,6 +7867,100 @@ body.ht-board #hud .clk>:not(#hfGo){display:none!important}
 #club .te-sign{position:relative;display:block;width:calc(100% - 28px);height:80px;margin-top:16px;padding:0;border:0;border-radius:0;background:#f3ecdd;color:var(--w-ink);text-align:left;cursor:pointer;overflow:hidden} #club .te-sign:active{filter:brightness(.96)}
 #club .te-sign small{position:absolute;left:12px;top:8px;font:italic 900 14px/16px var(--f-num);letter-spacing:.05em;color:#5d5a55} #club .te-sign .ln{position:absolute;left:12px;right:76px;bottom:14px;border-bottom:1.5px solid var(--w-ink);font:700 20px/20px var(--f-num);height:21px} #club .te-sign .sg{position:absolute;left:34px;bottom:8px;width:236px;height:50px;fill:none;stroke:#1b2c6b;stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round} #club .te-sign .sg path{stroke-dasharray:100;stroke-dashoffset:100;opacity:0} #club .te-sign.on .sg path{opacity:1}
 #club .te-sign .pn{position:absolute;right:-16px;top:0;bottom:0;width:74px;padding-right:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:var(--w-red);transform:skewX(-14deg)} #club .te-sign .pn svg{width:30px;height:30px;transform:skewX(14deg)}
+
+/* 入口の画面(→docs/74)。js/entry.js の部品だけ */
+#club .en{flex:none;display:flex;flex-direction:column;gap:16px;padding:8px 0 24px}
+#club .en-pp,#club .en-doc{position:relative;flex:none;background:#fffefb;color:var(--w-ink);box-shadow:0 0 0 .5px rgba(60,40,20,.25),0 2px 3px rgba(50,35,20,.2),0 9px 18px rgba(50,35,20,.2)}
+#club .en button.en-pp{display:block;width:100%;border:0;border-radius:0;text-align:left;font:inherit;cursor:pointer}
+/* 判子 */
+#club .en-stamp{position:absolute;right:12px;bottom:12px;width:64px;height:64px;padding:0;border-radius:50%;border:3px solid var(--w-red);color:var(--w-red);display:flex;align-items:center;justify-content:center;font:900 17px/1 var(--f-jp);letter-spacing:.1em;transform:rotate(-12deg);background:rgba(255,255,255,.4);cursor:pointer}
+#club .en-stamp.on{background:var(--w-red);color:#fff}
+#club .en-pp:active .en-stamp,#club .en-stamp:active{background:var(--w-red);color:#fff;transform:rotate(-12deg) scale(.94)}
+/* 履歴書 */
+#club .en-rs{display:flex!important;gap:10px;padding:12px 84px 12px 12px;min-height:118px}
+#club .en-rs:nth-child(odd){transform:rotate(-.6deg)} #club .en-rs:nth-child(even){transform:rotate(.5deg)}
+#club .en-rs .ph{position:relative;flex:none;width:76px;height:96px;background:#e9e2d4;overflow:hidden;border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#club .en-rs .ph img{position:absolute;left:50%;top:0;height:150%;transform:translateX(-50%);image-rendering:pixelated}
+#club .en-rs .clip{position:absolute;left:24px;top:-8px;width:12px;height:30px;border:2px solid #8a8f98;border-radius:6px;z-index:2}
+#club .en-rs .tx{flex:1;min-width:0} #club .en-rs b{display:block;font:900 17px/22px var(--f-jp)} #club .en-rs small{display:block;font:700 10px/14px var(--f-num);letter-spacing:.12em;color:#8a7c66;margin-bottom:4px}
+#club .en-rs .tx>i{display:block;font:500 12px/17px var(--f-jp);color:#4a4036;font-style:normal}
+#club .en-rs u{display:inline-block;margin:5px 4px 0 0;padding:1px 6px;background:var(--w-ink);color:#fff;font:700 10px/16px var(--f-jp);text-decoration:none} #club .en-rs u.lv{background:none;color:var(--w-ink);box-shadow:inset 0 0 0 1px var(--w-ink)}
+/* 監督証 */
+#club .en-lic{overflow:hidden;border-radius:10px;background:linear-gradient(160deg,#fff 0,#f4efe6 100%)}
+#club .en-lic .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--w-red);color:#fff;font:italic 900 16px/20px var(--f-num);letter-spacing:.06em}
+#club .en-lic .bar small{font:700 10px var(--f-num);letter-spacing:.14em}
+#club .en-lic .body{display:flex;gap:12px;padding:12px}
+#club .en-lic .face{flex:none;width:96px;height:120px;background:#dcd6cc;overflow:hidden;position:relative}
+#club .en-lic .face img{position:absolute;left:50%;top:0;height:160%;transform:translateX(-50%);image-rendering:pixelated}
+#club .en-lic .f{flex:1;min-width:0} #club .en-lic label{display:block;margin:0 0 6px;font:700 9px/12px var(--f-num);letter-spacing:.14em;color:#8a7c66}
+#club .en-lic input,#club .en-doc input{display:block;width:100%;box-sizing:border-box;margin:0;padding:0;height:30px;border:0;border-bottom:1.5px solid var(--w-ink);border-radius:0;background:transparent;color:var(--w-ink);font:900 17px/30px var(--f-jp);letter-spacing:0;outline:none}
+#club .en-lic input::placeholder,#club .en-doc input::placeholder{color:#c9bfae}
+#club .en-lic input[type=date]{font:700 15px/30px var(--f-num)}
+#club .en-lic .v{display:block;border-bottom:1.5px solid var(--w-ink);font:700 14px/26px var(--f-jp);color:var(--w-ink);letter-spacing:0}
+#club .en-lic .avs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding:0 12px 10px}
+#club .en-lic .avs button{position:relative;aspect-ratio:1;padding:0;border:0;border-radius:4px;background:#e9e2d4;overflow:hidden;cursor:pointer}
+#club .en-lic .avs img{position:absolute;left:50%;top:0;height:170%;transform:translateX(-50%);image-rendering:pixelated}
+#club .en-lic .avs button.on{outline:2px solid var(--w-red);outline-offset:-2px}
+#club .en-lic .no{font:700 10px var(--f-num);letter-spacing:.12em;color:#8a7c66;padding:0 12px 10px}
+#club .en-issue{display:block;margin:0 auto;width:110px;height:110px;padding:0;border:0;border-radius:50%;background:var(--w-red);color:#fff;font:900 22px var(--f-jp);letter-spacing:.2em;text-indent:.2em;box-shadow:0 0 0 4px #fffefb,0 0 0 6px var(--w-red),0 8px 16px rgba(120,10,30,.3);cursor:pointer}
+#club .en-issue:active{transform:scale(.95)}
+/* 契約書・登録書 */
+#club .en-doc{padding:18px 18px 16px}
+#club .en-doc::before{content:"";position:absolute;inset:7px;border:1px solid #2a2420;pointer-events:none}
+#club .en-doc:nth-child(odd){transform:rotate(-.4deg)} #club .en-doc:nth-child(even){transform:rotate(.4deg)}
+#club .en-no{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 10px/12px var(--f-num);letter-spacing:.14em;color:#8a7c66;padding:0 2px}
+#club .en-no b{flex:none;padding:2px 6px;background:var(--w-ink);color:#fff;font:italic 900 11px var(--f-num);letter-spacing:.04em}
+#club .en-mono{display:flex;align-items:center;justify-content:center;margin:8px auto 2px;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--w-ink);font:italic 900 14px var(--f-num)}
+#club .en-t{margin:4px 0 0;padding:0 0 0 .16em;border:0;background:none;text-align:center;font:700 25px/30px Georgia,"Times New Roman",serif;letter-spacing:.16em;color:var(--w-ink)}
+#club .en-t::before,#club .en-t::after{content:none}
+#club .reg .en-t{font-size:22px;letter-spacing:.12em;margin-top:8px}
+#club .en-sub{display:flex;align-items:center;gap:8px;margin:2px 10px 10px;font:italic 400 11px Georgia,serif;letter-spacing:.2em;color:#6d6252;white-space:nowrap}
+#club .en-sub::before,#club .en-sub::after{content:"";flex:1;border-top:1px solid #6d6252}
+#club .en-pre{margin:0 4px 8px;text-align:center;font:500 12px/19px var(--f-jp);color:#3a332c}
+#club .en-pre b{font-weight:900;color:var(--w-ink)}
+#club .en-rare{margin:0 4px 8px;text-align:center;font:italic 700 12px/18px var(--f-jp);color:var(--w-red)}
+#club .en-ar{border-top:1px solid #cfc4b0;padding:7px 4px;font:500 12px/18px var(--f-jp)}
+#club .en-ar>i{display:block;font:italic 700 12px/16px Georgia,serif;letter-spacing:.12em;color:#5d5348;margin-bottom:3px}
+#club .en-ar .rw{display:flex;justify-content:space-between;gap:8px} #club .en-ar .rw span{color:#7a6e5c} #club .en-ar .rw u{text-decoration:none;font-weight:900;text-align:right}
+#club .en-ar .hi u,#club .en-ar .fac .hi b{color:var(--w-red)}
+#club .en-ar .fac{display:flex;flex-wrap:wrap;gap:2px 12px;font-weight:700} #club .en-ar .fac b{font:italic 900 14px var(--f-num)}
+#club .en-rad{float:right;width:84px;height:84px;margin:-18px -4px 0 6px}
+#club .en-ar label{display:block;margin:4px 0 6px;font:700 9px/12px var(--f-num);letter-spacing:.14em;color:#8a7c66}
+#club .en-doc input.en-ab{font:italic 900 18px/30px var(--f-num);letter-spacing:.06em;text-transform:uppercase}
+#club .en-ar .ink{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0}
+#club .en-ar .ink button{width:24px;height:24px;padding:0;border:0;border-radius:50%;background:var(--sw);box-shadow:0 0 0 1px rgba(0,0,0,.2);cursor:pointer}
+#club .en-ar .ink button.on{box-shadow:0 0 0 2px #fffefb,0 0 0 4px var(--w-ink)}
+#club .en-crest{display:block;margin:0 auto;padding:0;border:0;background:none;cursor:pointer} #club .en-crest svg{display:block;width:88px;height:88px}
+#club .en-auto{display:flex;justify-content:flex-end;margin-top:8px}
+#club .en-doc .ce-acts{border-top:1px solid #cfc4b0;padding-top:10px}
+/* 署名欄 */
+#club .en-sigs{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #cfc4b0;padding:12px 4px 2px;align-items:end}
+#club .en-sg{position:relative;display:block;height:66px;padding:0;border:0;border-radius:0;background:none;color:var(--w-ink);text-align:left;font:inherit}
+#club .en-sg .ln{position:absolute;left:0;right:0;bottom:16px;height:40px;border-bottom:1.2px solid var(--w-ink)}
+#club .en-sg .ln b{position:absolute;left:2px;bottom:2px;font:700 14px/1 var(--f-num)}
+#club .en-sg .sg{position:absolute;left:4px;bottom:-2px;width:120px;height:40px;fill:none;stroke:#1b2c6b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#club .en-sg .sg path{stroke-dasharray:100;stroke-dashoffset:100;opacity:0}
+#club .en-sg .sg.on path,#club .en-sg.on .sg path{opacity:1} #club .en-sg .sg.on path{stroke-dashoffset:0}
+#club .en-sg small{position:absolute;left:0;bottom:0;font:italic 400 10px Georgia,serif;letter-spacing:.08em;color:#6d6252}
+#club .en-seal{position:absolute;right:-6px;bottom:6px;width:58px;height:58px;transform:rotate(-10deg)}
+#club .en-sg.me{cursor:pointer}
+#club .en-sg .pn{position:absolute;right:0;bottom:20px;width:46px;height:40px;background:var(--w-red);display:flex;align-items:center;justify-content:center} #club .en-sg .pn svg{width:22px;height:22px}
+#club .en-sg.me:active .pn{filter:brightness(.9)}
+#club .en-sg.on .pn,#club .en-sg.on .ln b{opacity:0;transition:opacity .2s}
+#club .en-dt{margin:10px 0 0;text-align:center;font:italic 400 11px Georgia,serif;letter-spacing:.06em;color:#6d6252}
+/* 企画書(スポンサー) */
+#club .en-fd{position:relative;flex:none;margin-top:14px;padding:12px 14px 14px;background:#e9d9b4;color:var(--w-ink);box-shadow:0 2px 3px rgba(50,35,20,.2),0 9px 18px rgba(50,35,20,.18)}
+#club .en-fd::before{content:"";position:absolute;left:0;top:-14px;width:44%;height:16px;background:#e9d9b4;clip-path:polygon(0 100%,6% 0,94% 0,100% 100%)}
+#club .en-fd .lg{position:relative;height:44px;overflow:hidden;color:#fff;display:flex;align-items:center;gap:8px;padding:0 10px}
+#club .en-fd .lg svg{height:30px;width:auto;max-width:62%} #club .en-fd .lg small{margin-left:auto;font:700 12px var(--f-jp);color:#ffd76a}
+#club .en-fd .lg em{padding:1px 5px;background:#ffd76a;color:var(--w-ink);font:italic 900 10px var(--f-num)}
+#club .en-fd .sh{margin-top:8px;padding:8px 10px;background:#fffefb;font:500 12px/18px var(--f-jp)}
+#club .en-fd .sh:last-of-type{padding-right:84px}
+#club .en-fd .sh b{font-weight:900} #club .en-fd .sh>i{margin-left:6px;font-style:normal;color:#7a6e5c} #club .en-fd .sh>span:not(.rwd){display:block} #club .en-fd .sh u{text-decoration:none;font:italic 900 15px var(--f-num)}
+#club .en-fd .rwd{display:block} #club .en-fd .rwd b{color:var(--w-red)}
+#club .en-fd .ms span{display:block}
+#club .en-fd .en-stamp{width:58px;height:58px;font-size:14px;right:16px;bottom:16px}
+#club .en-keep{align-self:stretch}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -20989,14 +21083,8 @@ function spCardHtml(o){
     '<p class="rw"><b>'+spItem(ind,o.rank)+'</b> '+spEffTxt(ind.eff,o.rank)+'(<u>'+spDur(ind,o.rank)+'試合</u>)</p>'+
     (o.rare?'<p class="rw oil"><b>オイルマネー</b> 契約しているあいだ、カードの金パック(ワールドクラス・レジェンド)が出る率 ×'+TUNING.pack.oilK+'</p>':'')+missionsHtml(o.ms);
 }
-/** 候補から選ぶ。first なら選ばないと始められない(任期の始め)、そうでなければ今の契約を続けられる */
-function spPickHtml(first){
-  const S=CL.S, Z=S.biz;
-  return '<section class="card sppick"><h3>SPONSOR</h3>'+
-    Z.offers.map((o,i)=>'<div class="spo r'+o.rank+(o.rare?' rare':'')+'">'+spCardHtml(o)+
-      '<button class="btn btn-main" data-act="spsign" data-i="'+i+'">この社と契約する</button></div>').join("")+
-    (!first&&Z.sp?'<button class="btn btn-sub" data-act="spkeep">'+Z.sp.name+' との契約を続ける(ミッションは新しくなる)</button>':'')+'</section>';
-}
+/** 候補から選ぶ。first なら選ばないと始められない(任期の始め)、そうでなければ今の契約を続けられる。企画書のフォルダー(→docs/74) */
+function spPickHtml(first){ return enSpHtml(first); }
 /** いま効いている報酬の効果 */
 function spBoostHtml(){
   const Z=CL.S.biz, on=SP_IND.filter(x=>Z.boost[x.eff]>0);
@@ -21203,28 +21291,8 @@ function needName(f,t){
 }
 /** 契約の前に、エンブレムの字をいまの名前に合わせる */
 const eeSync=c=>{ if(c.emb&&Array.isArray(c.emb.parts))eeDesign(c,c.name); };
-function offerCardHtml(o,i){
-  const R=OF_REGIONS.find(r=>r.id===o.region), rare=o.rare?OF_RARES.find(x=>x.id===o.rare):null, G=TUNING.grow.graph, v={};
-  for(const a in o.graph)v[a]=o.graph[a]/G.max;
-  const fac=["train","tact","lounge","med"].map(k=>'<span'+(R.fac===k?' class="hi"':'')+'>'+OF_FAC_NAME[k]+' <b>Lv'+o.fac[k]+'</b></span>').join("");
-  return '<article class="ofc'+(rare?' rare':'')+'">'+
-    '<header><small>'+R.name+' ・ '+(leagueOf(o)||'')+(rare?' ・ RARE':' ・ '+OF_DIV_LABEL[o.div-1])+'</small><b>'+o.name+'</b>'+
-      (rare?'<i>'+rare.desc+'</i>':'<i>'+R.name+'のクラブは'+OF_FAC_NAME[R.fac]+'が育っている</i>')+
-      '<span class="lv">GRADE '+o.lv+'</span></header>'+
-    '<div class="of-body">'+radarSvg([{ v, color:"#d0102f" }],{ cls:"of-radar" })+
-      '<dl><div><dt>リーグ</dt><dd>'+(countryOf(o)?countryOf(o)+' ':'')+OF_DIV_LABEL[o.div-1]+'</dd></div>'+
-        '<div><dt>ファン</dt><dd>'+(o.fans/10000).toFixed(1)+'万人</dd></div>'+
-        '<div><dt>初めの資金</dt><dd>'+o.money+'億</dd></div>'+
-        '<div'+(R.fac==="stad"?' class="hi"':'')+'><dt>スタジアム</dt><dd>'+TUNING.biz.stad[o.stad-1].name+'</dd></div></dl></div>'+
-    '<p class="of-fac">'+fac+'</p>'+
-    '<p class="of-exp">期待される獲得賞金 <b>'+o.target+'億</b> ・ オーナーの指令 <b>'+misLevelTxt(o.misP)+'</b></p>'+
-    '<button class="btn btn-main" data-act="offer" data-i="'+i+'">このクラブと契約する</button></article>';
-}
-function offerHtml(){
-  const S=CL.S, list=offersOf(S);
-  return '<section class="card offers"><h3>CLUB OFFERS</h3>'+
-    list.map(offerCardHtml).join("")+'</section>';
-}
+/** オファーは3通の契約書(→docs/74。entry.js) */
+function offerHtml(){ return enOfferHtml(); }
 /** HOME: クラブの期待(獲得賞金の進み)と、進んでいるオーナーの指令 */
 /**
  * COACHING NOTE(→docs/23 §23.10): 見つけたタグの付き方と効き目。任期をまたいで残る。区分を押すと開く
@@ -21429,38 +21497,10 @@ function eeBindDrag(){
   document.addEventListener("pointerup",()=>{ if(EE_DRAG){ EE_DRAG=null; } });
 }
 /* ---- 監督ライセンスと監督契約(→docs/10 §10.2 A) ---- */
-/** 監督ライセンス(初回だけ。あとから変えられない) */
-function licenseHtml(){
-  const d=CL.draft||(CL.draft={});
-  const ani=(()=>{ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.birth||""); return m?aniOfDate(+m[1],+m[2],+m[3]):null; })();
-  return '<section class="card lic"><h3>MANAGER LICENSE</h3>'+
-    '<label>監督名<input data-f="mname" maxlength="12" value="'+embEsc(d.mname||"")+'" placeholder="例: 山田 太郎"></label>'+
-    '<label>生年月日(任意)<input type="date" data-f="birth" value="'+embEsc(d.birth||"")+'"></label>'+
-    '<p class="lbl2">アバター</p>'+mgrAvPickHtml(d.av|0,"licav")+
-    (ani!=null?'<p class="dim">監督の動物: '+ANI_ICON[ani]+ANIMALS[ani].name+'('+ANI_GROUP[ANIMALS[ani].g]+')</p>':'')+
-    '<button class="btn btn-main" data-act="license">登録する</button></section>';
-}
-/** 監督契約(初回と新しい任期の始め): クラブ名・略称・ホームタウン・色・エンブレム */
-function contractHtml(edit){
-  // edit … CLUB からクラブの設定を変える(→docs/14 §14.71)。中身は監督契約と同じで、いまのクラブを読み込んで始める
-  const S=CL.S, d=CL.draft||(CL.draft={});
-  if(!d.c){ const nm=S.term>1?"":"アズーロFC";
-    d.c={ name:nm, short:"", town:TOWNS[(S.term-1)%TOWNS.length], color:"#1B4FD8", emb:{} }; }
-  const c=d.c, name=c.name||"(クラブ名)", e=embDesign("azr",name,c.emb,c.color);
-  const row=(k,list,lab)=>'<div class="ce-row"><i>'+lab+'</i>'+list.map(v=>'<button class="ce'+(e[k]===v?' on':'')+'" data-act="emb" data-k="'+k+'" data-v="'+v+'">'+(EMB_LABEL[v]||v)+'</button>').join("")+'</div>';
-  const hues=EMB_CLASSIC.map(id=>embHueById(id));
-  return '<section class="card contract">'+(edit?'<h3>CLUB SETTINGS</h3>':'<h3>CONTRACT</h3>')+
-    '<div class="ce-prev">'+embSvg("azr",name,64,{ color:c.color, design:c.emb, text:c.short||clubAbbr(name) })+'<div><b>'+embEsc(name)+'</b><small>'+(leagueOf(S.cprof)?embEsc(leagueOf(S.cprof))+' ・ ':'')+embEsc((c.short||clubAbbr(name)).toUpperCase().slice(0,3))+'</small>'+
-      (S.mgr?'<small>監督 '+embEsc(S.mgr.name)+'</small>':'')+'</div></div>'+
-    '<label>クラブ名<input data-f="cname" maxlength="10" value="'+embEsc(c.name)+'" placeholder="例: ミナト・ブルーズ"></label>'+
-    '<label>略称(英字3字・スコアに出る)<input data-f="cshort" maxlength="3" value="'+embEsc(c.short)+'" placeholder="'+clubAbbr(name)+'"></label>'+
-    // ホームタウンは今は選ばない(2026-11-22 オーナー。データは残す →docs/14 §14.71)
-    '<div class="ce-row"><i>クラブの色</i>'+hues.map(h=>'<button class="ce sw'+(c.color===h.hex?' on':'')+'" data-act="ccolor" data-v="'+h.hex+'" style="--sw:'+h.hex+'" title="'+h.name+'"></button>').join("")+'</div>'+
-    '<h4>エンブレム</h4>'+emblemEditorHtml(c,name)+   // パーツを重ねるエディター(→docs/27)
-    '<div class="ce-acts"><button class="btn btn-sub" data-act="embauto">おまかせ</button>'+
-      (edit?'<button class="btn btn-main" data-act="csave">この内容で保存する</button></div><button class="lnk" data-act="cedit">やめる</button>'
-        :'<button class="btn btn-main" data-act="contract">この内容で契約する</button></div>')+'</section>';
-}
+/** 監督ライセンス(初回だけ。あとから変えられない)。監督証の形(→docs/74) */
+function licenseHtml(){ return enLicHtml(); }
+/** 監督契約(初回と新しい任期の始め)と CLUB からの編集(edit)。登録書の形(→docs/74) */
+function contractHtml(edit){ return enRegHtml(edit); }
 const EMB_INK_LABEL={ auto:"おまかせ", white:"白", black:"黒", gold:"金", away:"柄の色" };
 const EMB_LABEL={ shield:"盾", round:"丸", oval:"楕円", pointed:"尖り盾", banner:"旗",
   solid:"無地", stripe:"縦縞", half:"左右", quarter:"四分割", sash:"たすき", hoop:"横縞", chevron:"山形", cross:"十字", saltire:"斜め十字",
@@ -21476,16 +21516,8 @@ function mgrAvPickHtml(cur,act){
 /** 秘書の顔(→docs/05 §5.12。絵は tools/gen_sec_art.py が pftb から取り込む)。id を省くといまの秘書 */
 const secArt=(id,k)=>typeof SEC_ART!=="undefined"&&SEC_ART[id]?SEC_ART[id][k||"face"]:null;
 const secAv=(S,id)=>{ const a=secArt(id||secOf(S).id,"full"); return '<i class="sec-av">'+(a?'<img src="'+a+'" alt="">':'')+'</i>'; };   // 顔の丸は立ち絵を選手と同じ切り方で(→docs/14 §14.70)
-/** 秘書を選ぶ(任期の始め・CLUB の設定)。口調の見本と、その秘書との親密度を出す */
-function secPickHtml(title){
-  const S=CL.S;
-  return '<section class="card secpick"><h3>'+title+'</h3>'+SECS.map(x=>{
-    const b=S.sec.bond[x.id]||0, t=TUNING.sec.lv; let lv=0; while(lv<t.length&&b>=t[lv])lv++;
-    const f=secArt(x.id,"full");
-    return '<button class="sp'+(S.sec.id===x.id?' on':'')+'" data-act="secpick" data-v="'+x.id+'">'+(f?'<img class="sp-full" src="'+f+'" alt="">':'')+
-      '<span class="sp-tx"><b>'+x.name+'</b><small>'+x.desc+' ・ '+SEC_LV_LABEL[lv]+'</small>'+
-      '<i>「'+secHello(S,x.id)+'」</i></span></button>'; }).join("")+'</section>';
-}
+/** 秘書を選ぶ(任期の始め・CLUB の設定)。履歴書の形(→docs/74) */
+function secPickHtml(title){ return enSecHtml(title); }
 /** クラブ新聞の紙面(ヨーロッパのタブロイド紙風)。i … S.paper の番号 */
 /**
  * クラブ新聞(→docs/14 §14.134)。ヨーロッパのスポーツ日刊紙のような紙面(淡いピンクの新聞紙・太い斜体の題字・写真の上に大きなスコア・採点の丸札・ゴシップ欄)。
@@ -22038,8 +22070,9 @@ function onClubClick(e){
   if(act==="emb"){ const c=CL.draft.c; c.emb=Object.assign({},c.emb,{ [b.dataset.k]:b.dataset.v }); showClub(true); return; }
   if(act==="embauto"){ const c=CL.draft.c; c.emb={}; CL.eeSel=0; showClub(true); return; }
   if(act==="ee"){ eeAct(b.dataset.op,b.dataset.v||""); showClub(true); return; }
+  if(act==="offer"&&!b.dataset.ok){ b.dataset.ok="1"; teSign(b,()=>onClubClick({ target:b })); return; }   // 署名が書かれてから(→docs/74)
   if(act==="offer"){ if(pickOffer(S,CL.W,+b.dataset.i)){ CL.msg=[S.cprof.name+" の監督に就任した。次はクラブ名とエンブレムを決める"]; save(); } showClub(true); return; }
-  if(act==="cedit"){ CL.clubEdit=!CL.clubEdit; if(CL.clubEdit){ const c=S.club||{};
+  if(act==="cedit"){ CL.clubEdit=!CL.clubEdit; CL.eeOpen=false; if(CL.clubEdit){ const c=S.club||{};
       (CL.draft||(CL.draft={})).c={ name:c.name||myTeam(S).name, short:c.short||"", town:c.town||TOWNS[0], color:c.color||myTeam(S).color, emb:Object.assign({},c.emblem||{}) }; }
     else if(CL.draft)CL.draft.c=null;
     showClub(true); return; }
@@ -22047,9 +22080,11 @@ function onClubClick(e){
     if(c&&signClub(S,{ name:c.name, short:c.short, town:c.town, color:c.color,
       emblem:Object.keys(c.emb).length?Object.assign(embDesign("azr",c.name,c.emb,c.color),{ text:undefined }):null })){ CL.draft.c=null; CL.clubEdit=false; save(); infoBar(["クラブの設定を保存した"]); }
     else infoBar(["クラブ名を入れてください"]); showClub(true); return; }
+  if(act==="eeopen"){ CL.eeOpen=!CL.eeOpen; showClub(true); return; }
+  if(act==="contract"&&!b.dataset.ok&&CL.draft&&CL.draft.c&&CL.draft.c.name){ b.dataset.ok="1"; teSign(b,()=>onClubClick({ target:b })); return; }
   if(act==="contract"){ const c=CL.draft&&CL.draft.c; if(c&&c.name)eeSync(c);
     if(c&&signClub(S,{ name:c.name, short:c.short, town:c.town, color:c.color,
-      emblem:Object.keys(c.emb).length?Object.assign(embDesign("azr",c.name,c.emb,c.color),{ text:undefined }):null })){ CL.draft=null; save(); showClub(); return; }   // 次の画面は頭から(→docs/69 A9)
+      emblem:Object.keys(c.emb).length?Object.assign(embDesign("azr",c.name,c.emb,c.color),{ text:undefined }):null })){ CL.draft=null; CL.eeOpen=false; save(); showClub(); return; }   // 次の画面は頭から(→docs/69 A9)
     showClub(true); needName("cname","クラブ名を入れてください"); return; }
   if(act==="stad"&&b.dataset.v==="1"&&!b.dataset.ok){ const o=S.biz.offer; if(!o||S.money<o.cost)return; const sd=TUNING.biz.stad[o.lv-1];   // 大金を使う前に確認
     CL.confirm={ act:"stad", v:"1", cost:o.cost, title:"スタジアムを「"+sd.name+"」に", eff:"収容 "+(sd.cap/10000).toFixed(1)+"万人" }; showClub(true); return; }
@@ -23189,8 +23224,8 @@ function teContract(S,e){
     '<button class="te-sign" data-act="term" aria-label="署名して第'+(e.term+1)+'任期へ"><small>TERM '+(e.term+1)+'</small><i class="ln">×</i>'+teSignSvg(S)+'<i class="pn">'+TE_PEN+'</i></button></section>';
 }
 /** 監督の名前から決まる筆跡 */
-function teSignSvg(S){
-  const r=mulberry32(hashStr("sign:"+(S.mgr?S.mgr.name:""))>>>0), n=Math.max(4,Math.min(7,[...(S.mgr?S.mgr.name:"")].length+2)); let x=14, d="M"+x+" 30";
+function teSignSvg(S,who){   // who … 監督の代わりに筆跡を決める名前(クラブの署名。→docs/74)
+  const nm=who!=null?who:(S&&S.mgr?S.mgr.name:""), r=mulberry32(hashStr("sign:"+nm)>>>0), n=Math.max(4,Math.min(7,[...nm].length+2)); let x=14, d="M"+x+" 30";
   for(let i=0;i<n;i++){ const w=13+r()*11, h=i===0?27:8+r()*16, y=26+r()*6; d+=" C"+(x+w*0.3).toFixed(0)+" "+(30-h).toFixed(0)+" "+(x+w*1.1).toFixed(0)+" "+(30-h*1.1).toFixed(0)+" "+(x+w*0.75).toFixed(0)+" "+(y-4).toFixed(0)+" S"+(x+w*0.7).toFixed(0)+" "+(y+3).toFixed(0)+" "+(x+w).toFixed(0)+" "+(y-2).toFixed(0); x+=w; }
   d+=" C"+(x+18)+" 14 "+(x+36)+" 20 "+Math.min(206,x+62).toFixed(0)+" 17";
   return '<svg class="sg" viewBox="0 0 210 44"><path pathLength="100" d="'+d+'"/></svg>';
@@ -23203,6 +23238,101 @@ function teSign(b,go){
   TE_ON=true; sndPen(T.sign/1000); b.classList.add("on");
   const end=()=>{ TE_ON=false; go(); };
   p.animate([{ strokeDashoffset:100 },{ strokeDashoffset:0 }],{ duration:T.sign, easing:"cubic-bezier(.4,.1,.5,1)", fill:"both" }).finished.then(()=>setTimeout(end,T.hold),end);
+}
+
+/* =========================================================================
+   入口の画面(→docs/74): 秘書の履歴書・監督証・オファーの契約書・クラブの登録書・スポンサーの企画書。
+   操作(data-act)は前と同じ。クラス名は en- で始める
+   ========================================================================= */
+/** 赤い箔のシール(ギザギザの円・リボン・中に略称) */
+function enSeal(t){
+  let p=""; for(let i=0;i<48;i++){ const a=i*Math.PI/24, r=i%2?26:29; p+=(i?"L":"M")+(30+r*Math.cos(a)).toFixed(1)+" "+(30+r*Math.sin(a)).toFixed(1); }
+  return '<svg class="en-seal" viewBox="0 0 60 60"><path d="M22 44 L16 60 L22 56 L26 60 L28 46Z M38 44 L44 60 L38 56 L34 60 L32 46Z" fill="#a50d26"/><path d="'+p+'Z" fill="#d0102f"/>'+
+    '<circle cx="30" cy="30" r="21" fill="none" stroke="#fff" stroke-width=".8" stroke-dasharray="1.5 1.5"/><circle cx="30" cy="30" r="17" fill="none" stroke="#fff" stroke-width=".6"/>'+
+    '<text x="30" y="34" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="11">'+embEsc(String(t||"").toUpperCase().slice(0,3))+'</text></svg>';
+}
+/** 署名欄(左にクラブ、右に監督)。act を押すと監督の署名が書かれる(teSign) */
+function enSigs(club,short,act,attrs){
+  return '<div class="en-sigs"><div class="en-sg"><i class="ln">'+teSignSvg(null,"club:"+club).replace('class="sg"','class="sg on"')+'</i>'+enSeal(short)+'<small>For the Club</small></div>'+
+    '<button class="en-sg me" data-act="'+act+'"'+(attrs||'')+' aria-label="署名する"><i class="ln"><b>×</b>'+teSignSvg(CL.S)+'</i><i class="pn">'+TE_PEN+'</i><small>The Manager</small></button></div>'+
+    '<p class="en-dt">Signed on the 1st of April, '+(2025+(CL.S.term||1))+'</p>';
+}
+/** 契約書の頭(番号・右の札・表題・副題) */
+function enDocHead(no,tag,title,sub){
+  return '<div class="en-no"><span>'+no+'</span>'+(tag?'<b>'+tag+'</b>':'')+'</div>'+
+    '<h4 class="en-t">'+title+'</h4><div class="en-sub">'+sub+'</div>';
+}
+
+/* ---- 秘書の履歴書 ---- */
+function enSecHtml(title){
+  const S=CL.S;
+  return '<div class="en">'+dkHead(title)+SECS.map((x,i)=>{
+    const b=S.sec.bond[x.id]||0, t=TUNING.sec.lv; let lv=0; while(lv<t.length&&b>=t[lv])lv++;
+    const f=secArt(x.id,"full"), on=S.sec.chosen&&S.sec.id===x.id;
+    return '<button class="en-pp en-rs" data-act="secpick" data-v="'+x.id+'"><i class="clip"></i><span class="ph">'+(f?'<img src="'+f+'" alt="">':'')+'</span>'+
+      '<span class="tx"><small>RESUME No.0'+(i+1)+'</small><b>'+x.name+'</b><i>「'+secHello(S,x.id)+'」</i><u>'+x.desc+'</u>'+(lv?'<u class="lv">'+SEC_LV_LABEL[lv]+'</u>':'')+'</span>'+
+      '<span class="en-stamp'+(on?' on':'')+'">採用</span></button>'; }).join("")+'</div>';
+}
+
+/* ---- 監督証 ---- */
+function enLicHtml(){
+  const d=CL.draft||(CL.draft={}), av=d.av|0, f=mgrArt(av,"full");
+  const ani=(()=>{ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.birth||""); return m?aniOfDate(+m[1],+m[2],+m[3]):null; })();
+  return '<div class="en">'+dkHead("LICENSE")+'<div class="en-pp en-lic"><div class="bar">MANAGER LICENSE<small>WCC/F ASSOCIATION</small></div>'+
+    '<div class="body"><span class="face">'+(f?'<img src="'+f+'" alt="">':'')+'</span><div class="f">'+
+      '<label>NAME<input data-f="mname" maxlength="12" value="'+embEsc(d.mname||"")+'" placeholder="山田 太郎"></label>'+
+      '<label>BIRTH<input type="date" data-f="birth" value="'+embEsc(d.birth||"")+'"></label>'+
+      (ani!=null?'<label>ANIMAL<span class="v">'+ANI_ICON[ani]+' '+ANIMALS[ani].name+'</span></label>':'')+'</div></div>'+
+    (typeof MGR_ART==="undefined"?'':'<div class="avs">'+MGR_ART.map((x,i)=>'<button class="'+(i===av?'on':'')+'" data-act="licav" data-v="'+i+'"><img src="'+x.full+'" alt=""></button>').join("")+'</div>')+
+    '<div class="no">No. '+String(hashStr("lic:"+(d.mname||""))%1000000).padStart(6,"0")+' ・ ISSUED '+(2025+(CL.S.term||1))+'</div></div>'+
+    '<button class="en-issue" data-act="license">交付</button></div>';
+}
+
+/* ---- オファー(監督の契約書) ---- */
+function enOfferDoc(o,i){
+  const S=CL.S, R=OF_REGIONS.find(r=>r.id===o.region), rare=o.rare?OF_RARES.find(x=>x.id===o.rare):null, G=TUNING.grow.graph, v={};
+  for(const a in o.graph)v[a]=o.graph[a]/G.max;
+  const rw=(k,val,hi)=>'<div class="rw'+(hi?' hi':'')+'"><span>'+k+'</span><u>'+val+'</u></div>';
+  const short=(o.short||clubAbbr(o.name||"FC")).toUpperCase().slice(0,3);
+  return '<div class="en-doc'+(rare?' rare':'')+'">'+enDocHead('No. '+(2025+(S.term||1))+'/0'+(i+1)+' ・ '+R.name,'GRADE '+o.lv,'CONTRACT','of employment ・ head coach').replace('<h4','<span class="en-mono">'+short+'</span><h4')+
+    '<p class="en-pre"><b>'+o.name+'</b> は <b>'+embEsc(S.mgr?S.mgr.name:"")+'</b> を監督として迎え、次の条件で契約を結ぶ。</p>'+
+    (rare?'<p class="en-rare">'+rare.desc+'</p>':'')+
+    '<div class="en-ar"><i>Art. 1 ― The Club</i>'+radarSvg([{ v, color:"#d0102f" }],{ cls:"en-rad" })+
+      rw("所属",(countryOf(o)?countryOf(o)+' ':'')+OF_DIV_LABEL[o.div-1])+rw("ファン",(o.fans/10000).toFixed(1)+'万人')+rw("初めの資金",o.money+'億')+rw("スタジアム",TUNING.biz.stad[o.stad-1].name,R.fac==="stad")+'</div>'+
+    '<div class="en-ar"><i>Art. 2 ― Facilities</i><div class="fac">'+["train","tact","lounge","med"].map(k=>'<span'+(R.fac===k?' class="hi"':'')+'>'+OF_FAC_NAME[k]+' <b>'+o.fac[k]+'</b></span>').join("")+'</div></div>'+
+    '<div class="en-ar"><i>Art. 3 ― Objectives</i>'+rw("期待される獲得賞金",o.target+'億')+rw("オーナーの指令",misLevelTxt(o.misP))+'</div>'+
+    enSigs(o.name,short,"offer",' data-i="'+i+'"')+'</div>';
+}
+function enOfferHtml(){ return '<div class="en">'+dkHead("OFFER")+offersOf(CL.S).map(enOfferDoc).join("")+'</div>'; }
+
+/* ---- クラブの登録書(edit … CLUB の設定から) ---- */
+function enRegHtml(edit){
+  const S=CL.S, d=CL.draft||(CL.draft={});
+  if(!d.c){ const nm=S.term>1?"":"アズーロFC"; d.c={ name:nm, short:"", town:TOWNS[(S.term-1)%TOWNS.length], color:"#1B4FD8", emb:{} }; }
+  const c=d.c, name=c.name||"(クラブ名)", short=(c.short||clubAbbr(name)).toUpperCase().slice(0,3);
+  const hues=EMB_CLASSIC.map(id=>embHueById(id));
+  return '<div class="en">'+dkHead(edit?"CLUB SETTINGS":"CONTRACT")+'<div class="en-doc reg">'+
+    enDocHead('No. '+(2025+(S.term||1))+'/01','TERM '+(S.term||1),'REGISTRATION','of a football club')+
+    '<div class="en-ar"><i>Art. 1 ― Name</i><label>CLUB NAME<input data-f="cname" maxlength="10" value="'+embEsc(c.name)+'" placeholder="ミナト・ブルーズ"></label>'+
+      '<label>SHORT<input class="en-ab" data-f="cshort" maxlength="3" value="'+embEsc(c.short)+'" placeholder="'+clubAbbr(name)+'"></label></div>'+
+    '<div class="en-ar"><i>Art. 2 ― Colours</i><div class="ink">'+hues.map(h=>'<button class="'+(c.color===h.hex?'on':'')+'" data-act="ccolor" data-v="'+h.hex+'" style="--sw:'+h.hex+'" aria-label="'+h.name+'"></button>').join("")+'</div></div>'+
+    '<div class="en-ar"><i>Art. 3 ― Crest</i><button class="en-crest" data-act="eeopen">'+embSvg("azr",name,88,{ color:c.color, design:c.emb, text:short })+'</button>'+
+      (CL.eeOpen?emblemEditorHtml(c,name)+'<div class="en-auto"><button class="btn btn-sub" data-act="embauto">おまかせ</button></div>':'')+'</div>'+
+    (edit?'<div class="ce-acts"><button class="btn btn-sub" data-act="cedit">やめる</button><button class="btn btn-main" data-act="csave">保存する</button></div>'
+      :enSigs(name,short,"contract"))+'</div></div>';
+}
+
+/* ---- スポンサーの企画書 ---- */
+function enSpHtml(first){
+  const S=CL.S, Z=S.biz;
+  return '<div class="en">'+dkHead("SPONSOR")+Z.offers.map((o,i)=>{ const ind=spIndOf(o.ind);
+    return '<div class="en-fd"><div class="lg" style="background:'+spColors(o)[0]+'">'+spLogoSvg(o,true)+(o.rare?'<em>RARE</em>':'')+'<small>'+spStars(o.rank)+'</small></div>'+
+      '<div class="sh"><b>'+o.name+'</b><i>'+ind.name+'</i><span>1試合 <u>'+o.pay.toFixed(2)+'億</u></span></div>'+
+      '<div class="sh"><span class="rwd"><b>'+spItem(ind,o.rank)+'</b> '+spEffTxt(ind.eff,o.rank)+'('+spDur(ind,o.rank)+'試合)</span>'+
+        (o.rare?'<span class="rwd"><b>オイルマネー</b> 金パックの率 ×'+TUNING.pack.oilK+'</span>':'')+'</div>'+
+      '<div class="sh ms">'+o.ms.map(m=>'<span>'+missionTxt(m)+'</span>').join("")+'</div>'+
+      '<button class="en-stamp" data-act="spsign" data-i="'+i+'">契約</button></div>'; }).join("")+
+    (!first&&Z.sp?'<button class="btn btn-sub en-keep" data-act="spkeep">'+Z.sp.name+' との契約を続ける</button>':'')+'</div>';
 }
 
 /* =========================================================================

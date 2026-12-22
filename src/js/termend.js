@@ -41,8 +41,8 @@ function teContract(S,e){
     '<button class="te-sign" data-act="term" aria-label="署名して第'+(e.term+1)+'任期へ"><small>TERM '+(e.term+1)+'</small><i class="ln">×</i>'+teSignSvg(S)+'<i class="pn">'+TE_PEN+'</i></button></section>';
 }
 /** 監督の名前から決まる筆跡 */
-function teSignSvg(S){
-  const r=mulberry32(hashStr("sign:"+(S.mgr?S.mgr.name:""))>>>0), n=Math.max(4,Math.min(7,[...(S.mgr?S.mgr.name:"")].length+2)); let x=14, d="M"+x+" 30";
+function teSignSvg(S,who){   // who … 監督の代わりに筆跡を決める名前(クラブの署名。→docs/74)
+  const nm=who!=null?who:(S&&S.mgr?S.mgr.name:""), r=mulberry32(hashStr("sign:"+nm)>>>0), n=Math.max(4,Math.min(7,[...nm].length+2)); let x=14, d="M"+x+" 30";
   for(let i=0;i<n;i++){ const w=13+r()*11, h=i===0?27:8+r()*16, y=26+r()*6; d+=" C"+(x+w*0.3).toFixed(0)+" "+(30-h).toFixed(0)+" "+(x+w*1.1).toFixed(0)+" "+(30-h*1.1).toFixed(0)+" "+(x+w*0.75).toFixed(0)+" "+(y-4).toFixed(0)+" S"+(x+w*0.7).toFixed(0)+" "+(y+3).toFixed(0)+" "+(x+w).toFixed(0)+" "+(y-2).toFixed(0); x+=w; }
   d+=" C"+(x+18)+" 14 "+(x+36)+" 20 "+Math.min(206,x+62).toFixed(0)+" 17";
   return '<svg class="sg" viewBox="0 0 210 44"><path pathLength="100" d="'+d+'"/></svg>';
