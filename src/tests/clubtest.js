@@ -1656,5 +1656,21 @@ console.log("\n■ 試合の緩急(docs/77)");
   check("通らなかったパスも同じようにゆっくりになる(流れで結果が読めない)",ng>0&&ng<hot,(ng/hot*100).toFixed(0)+"%");
   check("勝負どころは1回の攻撃で1度",!twice);
 }
+console.log("\n■ 会場の熱(docs/78)");
+{
+  const G=(s,min,x)=>Object.assign({ type:"shot", side:s, res:"goal", by:"x", from:[0.9,50], min, ix:min*2 },x), mk=(gap,heat)=>{ const V=E.newVolt(E.createMatch(E.makeTeamDef("azr",true),E.makeTeamDef("ros",true),1),heat||1); V.gap={ H:gap, A:-gap }; return V; };
+  const say=(gap,L)=>{ const V=mk(gap); return L.map(e=>(E.voltEvent(V,e)||{}).k||"-").join(","); };
+  check("格下の先制・同点・逆転は、番狂わせの言葉になる",say(1,[G("H",10)])==="upLead"&&say(1,[G("A",10),G("H",20),G("H",30)])==="-,upTie,upTurn",say(1,[G("A",10),G("H",20),G("H",30)]));
+  check("互角の同点・逆転・追い上げ・終盤の勝ち越し",say(0,[G("A",10),G("A",20),G("H",30),G("H",40),G("H",50)])==="-,-,back,tie,turn"&&say(0,[G("H",85)])==="lateWin"&&say(0,[G("A",10),G("H",85)])==="-,tieLate");
+  const up=(gap,heat)=>{ const V=mk(gap,heat), b=V.H, a=V.A; E.voltEvent(V,G("H",10)); return [V.H-b,V.A-a]; };
+  check("格下の得点ほど大きく沸き、相手は冷める",up(1)[0]>up(0)[0]&&up(0)[0]>up(-1)[0]&&up(0)[1]<0,[1,0,-1].map(g=>up(g)[0].toFixed(0)).join(" / "));
+  const S=E.newCareer(82), h=(comp,label,kind)=>E.voltHeat(S,{ comp, label, kind:kind||"cup" });
+  check("大会の格と決勝で熱さが変わる",h("FR","","friendly")<h("LG","","league")&&h("LG","","league")<h("CT","準決勝 第1試合")&&h("CT","準決勝 第1試合")<h("CT","決勝"));
+  const N=60, hot=heat=>{ let n=0, l=0; for(let i=0;i<N;i++){ const M=E.createMatch(E.makeTeamDef("azr",true),E.makeTeamDef("ros",true),5000+i*13), V=E.newVolt(M,heat); let mx=0; while(!M.over)for(const e of E.stepMatch(M)){ if(E.voltEvent(V,e))l++; mx=Math.max(mx,E.voltLv(V)); if(V.H<0||V.A<0||V.H>100||V.A>100)n=NaN; } n+=mx>0?1:0; } return [n/N,l/N]; };
+  const f=hot(E.TUNING.volt.heat.FR), z=hot(E.TUNING.volt.heat.S*E.TUNING.volt.heat.final);
+  check("フレンドリーは静か・大舞台の決勝は熱い・一言は多すぎない",f[0]<=0.35&&z[0]>=0.8&&z[1]<=5,(f[0]*100).toFixed(0)+"% / "+(z[0]*100).toFixed(0)+"%・"+f[1].toFixed(1)+"本 / "+z[1].toFixed(1)+"本");
+  const all=[...Object.values(E.VOLT_STORY),...Object.values(E.VOLT_SAY)].flat();
+  check("実況の帯に収まる長さで、仕組みの言葉を言わない",all.every(t=>t.length<=21&&!/ボルテージ|熱量|ゲージ|パラメ/.test(t)),all.filter(t=>t.length>21).join(" "));
+}
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);

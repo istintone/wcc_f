@@ -1292,6 +1292,7 @@ body.th-wr:not(.th-bk) .radar{color:#2a2f3a}
 #ticker.goal{color:#fff}
 #ticker .tk p.goal{color:#fff;font-weight:900}
 #ticker .tk p.boss{color:#ffd84a;font-weight:900}
+#ticker .tk p.heat{color:#ffb15c;font-weight:900}   /* 会場の空気の一言(→docs/78) */
 #ticker .tk p.hint{color:#b4bac6;font-weight:600}
 #ticker .tk-tm,#ticker .tk-boss,#ticker .tk-goal{display:inline-block;margin-right:5px;padding:0 6px;line-height:14px;font-size:11px;font-weight:800;vertical-align:1px;
   clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)}

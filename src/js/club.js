@@ -434,7 +434,7 @@ function playerDef(S,fx){
 function fixtureMatch(S,fx){
   return { home:playerDef(S,fx), away:oppDefOf(S,fx),
     seed:(S.seed^hashStr("m:"+S.term+":"+S.played))>>>0,
-    opts:{ ko:fx.ko, agg:fx.agg, final:fx.label==="決勝" } };   // 決勝はビッグマッチ(→docs/32)
+    opts:{ ko:fx.ko, agg:fx.agg, final:fx.label==="決勝", heat:voltHeat(S,fx) } };   // 決勝はビッグマッチ(→docs/32)
 }
 
 /* ---------- 結果の反映 ---------- */

@@ -21,6 +21,7 @@ function newMatch(homeDef,awayDef,seed,opts,meta){
   G.M=createMatch(homeDef||makeTeamDef("azr",false),awayDef||makeTeamDef("ros",true),G.seed,opts);
   G.queue=[]; G.cur=null; G.hold=0; G.playing=false; G.rec=[]; endReplay();
   G.ins={}; G.kpMode=false; G.cutDone=false; G.ko=null; G.koHalf=false; G.koGoal=false; RV.koWait=false; G.calls={ cd:{}, rn:0, cut:false };
+  { const h=TUNING.volt.heat; G.volt=newVolt(G.M,G.M.opts.heat||(G.meta.lm||G.meta.story?h.story:G.meta.rv?h.rival:h.FR)); }   // 会場の熱(→docs/78)
   viewKickoff();                                // 並び・ボール・カメラ・演出をキックオフのときに(→docs/29 §29.6)
   BD.pendingIn.clear(); BD.kp=null; BD.goals.clear(); BD.sent=[];
   const M=G.M;
@@ -67,7 +68,7 @@ function tickHtml(text){
 function say(text,goal,kind){
   const t=$("ticker"); if(!t)return;
   G.tk=G.tk||[];
-  G.tk.push('<p class="'+(goal?"goal":"")+(kind?" "+kind:"")+'">'+tickHtml(text)+'</p>');
+  G.tk.push('<p class="'+(goal?"goal":"")+(kind?" "+kind:"")+'">'+tickHtml(String(text).replace(/！、/g,"！ "))+'</p>');
   if(G.tk.length>TICKER_N)G.tk.splice(0,G.tk.length-TICKER_N);
   t.innerHTML='<div class="tk">'+G.tk.join("")+'</div>';
   t.classList.toggle("goal",!!goal);
@@ -380,6 +381,8 @@ function sayCall(ev,call,goal,tail){
 }
 function sayStart(ev){
   if(ev.type==="kickoff")return say(tag(ev)+"キックオフ");
+  const hot=(k,id)=>{ const t=voltSay(G.volt,k,ev); return t?t.split("{a}").join(nm(ev.by)).split("{b}").join(nm(id)):null; };
+  if(ev.type==="shot"&&!ev.sp&&!ev.nk&&hot("shot"))return say(tag(ev)+hot("shot"));   // 熱い試合の言葉(→docs/78)
   if(ev.type==="shot")
     return say(tag(ev)+(ev.nk?"指名キッカーの":"")+nm(ev.by)+(ev.sp==="pk"?"のPK！":ev.sp==="fk"?"が直接狙う！":ev.sp==="hdr"?"のヘディング！":"のシュート！"));
   const call=pickCall(ev);
@@ -397,10 +400,11 @@ function sayStart(ev){
 }
 function sayShotEnd(ev){
   const call=ev.res==="goal"||ev.res==="save"||ev.res==="block"?pickCall(ev):null;
-  if(ev.res==="goal")return call?sayCall(ev,call,true):say("⚽ GOAL! "+tag(ev)+nm(ev.by),true);
+  const hot=(k,id)=>{ const t=voltSay(G.volt,k,ev); return t?t.split("{a}").join(nm(ev.by)).split("{b}").join(nm(id)):null; };
+  if(ev.res==="goal")return call?sayCall(ev,call,true):say("⚽ GOAL! "+tag(ev)+(hot("goal")||nm(ev.by)),true);
   if(ev.res==="save"){ const tl=ev.ck?"、コーナーへ":ev.reb?"、こぼれ球！":"";
-    return call?sayCall(ev,call,false,tl):say(tag(ev)+nm(ev.by)+"のシュートは"+nm(ev.gk)+"がセーブ"+tl); }
-  if(ev.res==="miss")return say(tag(ev)+nm(ev.by)+"のシュートは枠の外");
+    return call?sayCall(ev,call,false,tl):say(hot("save",ev.gk)?"["+teamOf(G.M,ev.side==="H"?"A":"H").short+"] "+hot("save",ev.gk)+tl:tag(ev)+nm(ev.by)+"のシュートは"+nm(ev.gk)+"がセーブ"+tl); }
+  if(ev.res==="miss")return say(tag(ev)+(hot("miss")||nm(ev.by)+"のシュートは枠の外"));
   if(ev.res==="block"){
     if(call)return sayCall(ev,call,false,ev.ck?"、コーナーへ":"");
     return say(tag(ev)+nm(ev.by)+"のシュートは"+(ev.wall?"壁に当たる":nm(ev.vs)+"がブロック")+
@@ -565,7 +569,7 @@ function endEvent(ev){
     f.innerHTML=(art?'<img class="gl-art'+(ev.side==="A"?' opp':'')+'" src="'+art+'" alt="">':'')+
       '<b>GOAL!</b><i>'+nm(ev.by)+'</i><small>'+teamOf(G.M,ev.side).short+' ・ '+ev.min+(ev.at?"+":"'")+(nth?' ・ '+nth:'')+(ev.as?' ・ アシスト '+nm(ev.as):'')+'</small>';
     f.className="on gl"+(ev.side==="H"?" mine":""); G.flash=true;
-    sndGoal(ev.side==="H");
+    sndGoal(ev.side==="H",0.8+0.6*voltCrowd(G.volt));
     if(ev.side==="H")goalMark(ev.by);   // 盤面の印(→docs/63 C2)
     G.hold=P.goalHold; G.koGoal=true;   // 次のキックオフの前は幕(→docs/29)
     if(G.speed===1&&G.rec.length)G.replay={ list:G.rec.slice(), i:0 };   // 倍速のときは流さない
@@ -588,6 +592,11 @@ function mvFlash(ev){
   f.className="on mv"+mine; G.flash=true; G.hold=Math.max(G.hold||0,TUNING.rare.mvHold);
   if(typeof sndShimmer==="function")sndShimmer(false);
 }
+/** 出来事を見せ終えたあと、会場の熱を動かして、物語の一言を実況に足す(→docs/78) */
+function voltAfter(ev){
+  const r=voltEvent(G.volt,ev);
+  if(r)say((r.side?"["+teamOf(G.M,r.side).short+"] ":"")+voltLine(r,ev),false,"heat");
+}
 function advance(dt){
   if(G.hold>0){
     G.hold-=dt;
@@ -598,7 +607,7 @@ function advance(dt){
   if(G.replay){ stepReplay(dt); return; }
   if(G.cur){
     G.curT+=dt;
-    if(G.curT>=G.cur.dur){ const ev=G.cur; G.cur=null; endEvent(ev); syncBoard(G.M); }
+    if(G.curT>=G.cur.dur){ const ev=G.cur; G.cur=null; endEvent(ev); voltAfter(ev); syncBoard(G.M); }
     return;
   }
   if(!G.queue.length){
@@ -674,7 +683,8 @@ function frame(ts){
   // 描画で1度つまずいても試合は止めない(→docs/63 A9): 選手の位置を捨てて、次のコマで並べ直す
   if(!hidden)try{ drawFrame(G,dt); }catch(e){ RV.vis.clear(); RV.fx=[]; RV.trail=[]; if(!G.drawErr){ G.drawErr=true; console.error(e); } }
   // 攻め込むほど歓声が大きい(どちらのゴールに近いか)
-  if(G.playing&&G.M&&G.M.ball){ const C=TUNING.tempo.crowd; if(G.pre)sndCrowdLevel(C[1],0.08); else sndCrowdLevel(Math.max(0,(G.M.ball.h-0.62)/0.38)+(G.heat?C[0]:0),G.heat?0.2:0.5); }
+  if(G.playing&&G.M&&G.M.ball){ const C=TUNING.tempo.crowd, W=TUNING.volt.crowd, v=voltCrowd(G.volt), hz=W.hz[0]+(W.hz[1]-W.hz[0])*v;   // 土台は会場の熱、その上にボールの高さと見せ場
+    if(G.pre)sndCrowdLevel(C[1],0.08); else sndCrowdLevel(v*W.add-W.low+Math.max(0,(G.M.ball.h-0.62)/0.38)+(G.heat?C[0]:0),G.heat?0.2:0.5,hz); }
   requestAnimationFrame(frame);
 }
 

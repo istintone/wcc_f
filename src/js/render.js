@@ -372,7 +372,7 @@ function drawFrame(G,dt){
   // 緩急(→docs/77)でも同じ: 手をゆっくり見せる間は、選手の走りもゆっくりにする
   RV.spd=G.playing&&G.speed>1?G.speed:G.playing&&!G.replay&&G.tmK?1/G.tmK:1;
   camUpdate(dt);                             // 中継のカメラ(前のコマのボールを追う)
-  drawPitch();
+  drawPitch(); drawHeat(c,dt);
 
   // ---- ボールの位置 ----
   const ev=G.cur;
@@ -521,6 +521,17 @@ function starOf(G,dt){
   if(on&&S.id!==on){ S.id=on; S.a=0; }
   S.a=clamp(S.a+(on?dt/K.in:-dt/K.out),0,1);
   return S.a>0?S:null;
+}
+/** 会場の熱(→docs/78): 熱い試合のスタンドで、カメラのフラッシュが瞬く。背景の上・選手より奥 */
+function drawHeat(c,dt){
+  const K=TUNING.volt.flash, v=typeof G!=="undefined"&&G.volt?voltCrowd(G.volt):0, L=RV.flash||(RV.flash=[]), yB=wallY()-RV.h*TUNING.view.boardH;
+  if(v>K[0]&&G.playing&&Math.random()<dt/1000*K[1]*(v-K[0])/(1-K[0]))L.push({ x:Math.random()*RV.w, y:yB*(0.15+0.8*Math.random()), t:0, r:1+Math.random()*1.6 });
+  if(!L.length)return;
+  const dpr=RV.cv.width/RV.w, C=RV.cam||{ z:1, tx:0, ty:0 };
+  c.save(); c.setTransform(dpr*C.z,0,0,dpr*C.z,dpr*C.tx,dpr*C.ty); c.globalCompositeOperation="lighter";
+  for(const f of L){ f.t+=dt; const a=Math.max(0,1-f.t/220), g=c.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*4);
+    g.addColorStop(0,"rgba(255,255,255,"+a+")"); g.addColorStop(1,"rgba(200,220,255,0)"); c.fillStyle=g; c.fillRect(f.x-f.r*4,f.y-f.r*4,f.r*8,f.r*8); }
+  c.restore(); RV.flash=L.filter(f=>f.t<220);
 }
 /** 光る選手の周りを暗くする。選手の近くは薄く、離れるほど濃い */
 function drawDim(c,o,unit,a){

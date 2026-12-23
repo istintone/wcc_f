@@ -1447,4 +1447,9 @@ TUNING.evChain={ max:3 };
 // preAt・pre … 撃つ人の危なさがこの値以上なら、蹴る前に pre ms 溜める/ crowd … 勝負どころで歓声に足す分・溜めの間の歓声
 TUNING.view.star={ in:160, out:420, r:0.62, col:"#ffe27a", blur:9, pass:4, lit:0.4, dark:0.55, dimR:2.6 };   // 見せ場の光(→docs/77 §77.6)。in/out … 点く・消える速さ(ms)/ r … うしろの光の大きさ(背の何倍)/ col・blur・pass … 輪郭の光の色・にじみ・重ねる回数 / lit … 体の明るさ / dark・dimR … 周りの暗さと、暗くなりきるまでの広さ(背の何倍)
 TUNING.tempo={ backH:0.40, back:1, midH:0.62, mid:1, brkN:2, brk:0.90, lateMin:80, late:1.15, ease:0.6, hot:0.75, hand:0.1, hotK:1.35, hold:150, preAt:0.5, pre:300, crowd:[0.45,0.08] };
-
+// 会場の熱(→docs/78)。heat … 試合の熱さ(大会の格。LGL は lgFrom 節を終えて lgTop 位以内のリーグ戦、final は決勝でさらに掛ける。other … 対戦・特別な試合)/ base … 元の温度 /
+// add … 上がる量 / gap … 能力の差がこの値で最大の格差 / under … 格下ほど上がりやすい割合 / pull … 相手が冷める割合 / soft … 高いほど上がりにくい / cool … 1手ごとに元へ戻る割合 /
+// lv … 熱い・最高潮の線 / full … 歓声が最大になる熱 / upset … 番狂わせと呼ぶ格差 / say* … 空気の一言の間(分)と1試合の数 / duel・hush … 終盤の競り合い・静まる条件 / crowd … 歓声に足す幅・静かなときに引く分・音の高さ(Hz)
+TUNING.volt={ heat:{ FR:0.6, LG:0.8, LGL:1.0, lgFrom:10, lgTop:3, E:0.9, D:0.9, C:1.0, B:1.0, A:1.2, S:1.2, final:1.3, rival:1.2, story:1.5 }, base:15,
+  add:{ skill:0.5, shot:1.8, block:2, save:4, lead:35, tie:45, back:28, more:12 }, gap:5, under:0.3, pull:0.25, soft:130, cool:0.010,
+  lv:[45,68], full:70, upset:0.5, lateMin:78, sayGap:9, sayMax:4, duelMin:83, duelV:40, hushMin:60, hushV:4, crowd:{ add:0.75, low:0.12, hz:[520,1150] }, flash:[0.45,16] };

@@ -96,7 +96,7 @@ function sndCrowd(on){
     s.buffer=SND.noise; s.loop=true; f.type="bandpass"; f.frequency.value=700; f.Q.value=0.5;
     g.gain.value=0.0001; g.gain.exponentialRampToValueAtTime(0.06,now()+1.2);
     s.connect(f); f.connect(g); g.connect(SND.master); s.start();
-    SND.crowd=s; SND.crowdGain=g; SND.crowdLv=0;
+    SND.crowd=s; SND.crowdGain=g; SND.crowdF=f; SND.crowdLv=0;
   }else if(!on&&SND.crowd){
     const s=SND.crowd, g=SND.crowdGain;
     g.gain.cancelScheduledValues(now()); g.gain.setTargetAtTime(0.0001,now(),0.4);
@@ -104,19 +104,20 @@ function sndCrowd(on){
     SND.crowd=null; SND.crowdGain=null;
   }
 }
-function sndCrowdLevel(lv,tc){                  // tc … 変わる速さ(秒。小さいほど急)。1 を超える分は勝負どころ(→docs/77)
+function sndCrowdLevel(lv,tc,hz){                  // tc … 変わる速さ(秒。小さいほど急)。1 を超える分は勝負どころ(→docs/77)
   if(!SND.crowdGain)return;
-  lv=Math.max(0,Math.min(1.5,lv));
+  lv=Math.max(0,Math.min(2,lv));
   if(Math.abs(lv-SND.crowdLv)<0.05)return;
   SND.crowdLv=lv;
   SND.crowdGain.gain.setTargetAtTime(0.05+lv*0.09,now(),tc||0.5);
+  if(hz&&SND.crowdF)SND.crowdF.frequency.setTargetAtTime(hz,now(),1);   // 会場が熱いほど開いた音、冷えると低くこもる(→docs/78)
 }
 /** ゴールの歓声(どっと沸いて、長く残る) */
-function sndGoal(mine){
+function sndGoal(mine,k){                      // k … 会場の熱での大きさ(→docs/78)
   if(!sndOk())return;
   const t=now();
-  noiseBurst(t,2.8,mine?0.55:0.35,"bandpass",450,1300,0.6);
-  noiseBurst(t+0.05,2.2,mine?0.3:0.2,"highpass",1800,3000,0.5);
+  k=k||1; noiseBurst(t,2.8,(mine?0.55:0.35)*k,"bandpass",450,1300,0.6);
+  noiseBurst(t+0.05,2.2,(mine?0.3:0.2)*k,"highpass",1800,3000,0.5);
   if(mine){ [523,659,784,1047].forEach((f,i)=>tone("triangle",f,t+0.15+i*0.09,0.28,0.12)); }
 }
 /** 惜しい(枠外・セーブ)。ため息 */
