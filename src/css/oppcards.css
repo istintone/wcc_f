@@ -1,0 +1,8 @@
+/* 相手チームの札と球(試合の盤面。→docs/75 §75.4)。クラス名は op- で始める */
+#opps{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}
+#opps .op-c{position:absolute;width:44px;height:53px;margin:-26.5px 0 0 -22px;border-radius:5px;transform:scale(var(--k,1));
+  color:rgba(255,255,255,.82);font:italic 800 19px/53px var(--f-num,sans-serif);text-align:center;
+  transition:left .5s linear,top .5s linear,background-color .5s linear}
+#opBall{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;z-index:4;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#fff 45%,#c9ccd2);border:1.5px solid #14161a;box-shadow:0 3px 4px rgba(0,0,0,.5);box-sizing:border-box}
+body.ht-board #opps,body.ht-board #opBall{opacity:0}

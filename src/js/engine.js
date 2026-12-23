@@ -127,7 +127,7 @@ function mkPlayer(card,h,x,gk){
   // fat0 = 練習の疲れ。試合をそのぶん消耗した状態で始める(→docs/05 §5.3)
   const f0=card.fat0||0;
   const p={ c:card, id:card.id, gk:!!gk, h:0, x:0, role:"", apt:1, fat:f0, stam:1-f0, yc:0,
-    kp:false, fx:FX0(), fxName:undefined, lo:0, stayK:1,
+    kp:false, op:0, op0:0, fx:FX0(), fxName:undefined, lo:0, stayK:1,
     st:{ act:0, pass:0, passOk:0, duelW:0, duelL:0, shots:0, goals:0 } };
   placePlayer(p,h,x);
   p.b={ h:p.h, x:p.ux };                      // 監督が戻ってくる基準の位置(相手監督だけが使う)
@@ -423,12 +423,12 @@ function receiverAt(rng,T,D,tg,self,bh,ch){
   const geom=q=>gauss2(blockH(q,bh)-tg.h,(inX(q)-tg.x)/100,R.sigH,R.sigX);
   const list=outfield(T).filter(q=>q!==self);
   const p=pickW(rng,list,q=>geom(q)*(1+tg.h*eff(q,"off")/STAT_MAX*R.atk)
-    *q.fx.recv*(deep?q.fx.recvDeep:1)*sideW(T,q.x)
+    *(1+TUNING.open.recv*(q.op-q.op0))*q.fx.recv*(deep?q.fx.recvDeep:1)*sideW(T,q.x)
     *(A.recvRole&&A.recvRole[q.role]||1)
     *(q.kp?(A.kpRecv||1)*(D.fx.antiRecv!=null?D.fx.antiRecv:1):1)*trW(q));
   if(!p)return null;
   const g=geom(p);
-  return { p, q:R.qMin+(1-R.qMin)*Math.min(1,g*1.15),
+  return { p, q:(R.qMin+(1-R.qMin)*Math.min(1,g*1.15))*(1+TUNING.open.q*(p.op-p.op0)),
     h:tg.h+(blockH(p,bh)-tg.h)*R.pull, x:tg.x+(inX(p)-tg.x)*R.pull };
 }
 
@@ -497,6 +497,9 @@ function createMatch(homeDef,awayDef,seed,opts){
   for(const T of [M.home,M.away]){ const O=T===M.home?M.away:M.home; T.big=!!M.opts.final||avgOf(O)>avgOf(T)+TUNING.skill2.bigGap; }   // ビッグマッチの場面
   M.irng=mulberry32((seed^hashStr("inj"))>>>0);   // ケガだけの乱数(ほかの判定の並びを変えない)
   refreshFx(M,0);
+  for(const T of [M.home,M.away])for(const p of T.players)p.s0={ h:p.h, x:p.x };
+  openBase(M);
+  openEach(M,0.5,false,(p,g)=>{ p.op=g; });
   return M;
 }
 const teamOf=(M,side)=>side==="H"?M.home:M.away;
@@ -538,7 +541,7 @@ function doSub(M,T,outId,inId,t){
   const i=T.players.findIndex(p=>p.id===outId), j=T.bench.findIndex(c=>c.id===inId);
   if(i<0||j<0)return false;
   const out=T.players[i], np=mkPlayer(T.bench[j],out.h,out.ux,out.gk); np.gb=T.gb;
-  np.b=out.b; np.b0=out.b0;
+  np.b=out.b; np.b0=out.b0; np.op=out.op; np.op0=out.op0; np.s0=out.s0;
   T.players[i]=np; T.bench.splice(j,1); T.subs++;
   if(out.kp)T.kp=null;                       // KP を下げると KP は居なくなる
   if(M.ball&&M.ball.holder===out)M.ball.holder=np;
@@ -699,6 +702,9 @@ function coachMove(M,T,t){
   const A=P.space!=null&&t.min>=P.space?T.aim:{ side:0, counter:false };
   setIns(M,T,{ center:mode==="attack", left:A.side<0, right:A.side>0, counter:mode==="defend"||A.counter,
     press:mode==="attack"&&t.min>=K.allOutMin },t);
+  const W=TUNING.open.drift;
+  if(M.ix%W.every===(12+W.on)%W.every)T.drift=null;
+  if(M.ball&&M.ix%W.every===12)T.drift=driftOf(M,T,D);   // 前の1人は空いた所へ流れる(→docs/75)
   const nar=mode==="defend"?K.narrow:1;
   const markX=new Map();
   const free=outfield(T).filter(p=>p.b.h<TUNING.zone.dfH);
@@ -718,6 +724,10 @@ function coachMove(M,T,t){
       const bx=M.ball.side===T.side?M.ball.x:100-M.ball.x;
       const tx=50+(bx-50)*TUNING.gk.follow;
       placePlayer(p,p.b.h,p.ux+clamp(tx-p.ux,-K.gkStep,K.gkStep));
+      continue;
+    }
+    if(T.drift&&T.drift.id===p.id){
+      placePlayer(p,p.h+clamp(T.drift.h-p.h,-K.stepH*W.sp,K.stepH*W.sp),p.ux+clamp(T.drift.x-p.ux,-K.stepX*W.sp,K.stepX*W.sp));
       continue;
     }
     const s=safeTarget(p,{ h:p.b.h, x:50+((markX.has(p)?markX.get(p):p.b.x)-50)*nar });
@@ -744,6 +754,60 @@ function tire(p){
   const S=TUNING.stam;
   p.fat+=S.perAct*(1-(p.c.sta-1)/(STAT_MAX-1)*S.staReduce);
   p.st.act++;
+}
+
+/* ---------- 空ける・塞ぐ(→docs/75) ---------- */
+
+/**
+ * いちばん近い相手との距離(隊列が動いた後の立ち位置)から見た、そのときの空き(−low〜1)。fn(選手, 空き) を呼ぶ。bh はホームのフレームで見たボールの高さ
+ * start … 監督が動かす前の、開始時の位置で見る(相手監督のチームは今の位置)
+ */
+function openEach(M,bh,start,fn){
+  const K=TUNING.open;
+  const at=(T,h,flip)=>outfield(T).map(p=>{
+    const s=start&&!T.cpu&&p.s0, y=blockH(p,h)+(s?s.h-p.h:0), x=s?s.x:p.x;
+    return { p, h:flip?1-y:y, x:flip?100-x:x };
+  });
+  const H=at(M.home,bh,false), A=at(M.away,1-bh,true);
+  for(const [L,O] of [[H,A],[A,H]])for(const a of L){
+    let d=9;
+    for(const o of O)d=Math.min(d,Math.hypot(o.h-a.h,(o.x-a.x)/100));
+    const r=clamp((d-K.from)/K.span,-1,1);
+    fn(a.p,r<0?r*K.low:r);
+  }
+}
+/** 開始時の陣形どうしの空き(p.op0)。判定ではここからの差を見る(陣形の組み合わせではなく、動かしたことが効く) */
+function openBase(M){
+  const K=TUNING.open;
+  openEach(M,0.5,true,(p,g)=>{ p.op0=Math.max(K.floor,g)*K.form; });
+}
+/** 離れている間は少しずつたまり、寄せられると速く消える。両チームに同じ規則 */
+function refreshOpen(M){
+  const K=TUNING.open;
+  if(M.ix===K.at)openBase(M);
+  if(M.ball)openEach(M,M.ball.side==="H"?M.ball.h:1-M.ball.h,false,(p,g)=>{
+    const ran=p.lh!=null&&Math.hypot(p.h-p.lh,(p.ux-p.lx)/100)>K.still;   // 大きく動いた手は、空きにならない
+    p.lh=p.h; p.lx=p.ux;
+    if(ran&&p.op>0)p.op*=K.keep;
+    p.op=g>p.op?ran?p.op:Math.min(g,p.op+1/K.up):Math.max(g,p.op-K.down/K.up);
+  });
+}
+/** 自陣のゴールに近い所で空いている度合い(盤面の赤。0〜1)。相手の選手を渡す */
+function dangerOf(p){ const K=TUNING.open; return p.gk?0:Math.max(0,p.op)*clamp((p.h-(1-K.dgFrom))/K.dgSpan,0,1); }
+/** 相手監督が前の1人(KP。後ろの選手なら、いちばん前の選手)を流す先。基準の位置のまわりで、いちばん空いている所 */
+function driftOf(M,T,D){
+  const K=TUNING.open.drift, L=outfield(T);
+  const k=L.find(p=>p.kp&&p.b.h>=0.45)||L.slice().sort((a,b)=>b.b.h-a.b.h)[0];
+  if(!k)return null;
+  const bh=M.ball.side===T.side?M.ball.h:1-M.ball.h, sh=blockH(k,bh)-k.h;
+  const E=outfield(D).map(p=>({ h:1-blockH(p,1-bh), x:100-p.x }));
+  let best=null;
+  for(let i=-3;i<=3;i++)for(const dh of [-K.rh,0,K.rh*0.6]){
+    const dx=K.rx*i/3, q=clampPos(false,k.b.h+dh,k.b.x+dx);
+    const d=Math.min(0.22,...E.map(e=>Math.hypot(e.h-q.h-sh,(e.x-q.x)/100)))-Math.hypot(dh,dx/100)*K.cost;
+    if(!best||d>best.d)best={ d, id:k.id, h:q.h, x:q.x };
+  }
+  return best;
 }
 
 /* ---------- 1ステップ ---------- */
@@ -801,6 +865,7 @@ function stepMatch(M){
   applyOrders(M,t);
   refreshFx(M,t.min);
   refreshStamina(M,t);
+  refreshOpen(M);
   const push=e=>M.events.push(Object.assign({ ix, min:t.min, half:t.half, at:t.at },e));
 
   if(M.phase==="kickoff"){
@@ -1050,6 +1115,7 @@ function gkPosK(gk,h,x){
  */
 function shoot(M,rng,push,T,D,p,h,x,sp,assist,xk){
   const S=TUNING.shot, O=TUNING.rule, gk=gkOf(D);
+  const W=TUNING.open, op=sp?0:p.op-p.op0;   // フリーで撃てているか(流れの中だけ。→docs/75)
   const near=sp==="pk"?1:nearOf(h), ang=sp==="pk"?1:angleOf(x);
   tire(p); p.st.shots++; T.st.shots++;
   const ev={ side:T.side, type:"shot", by:p.id, gk:gk.id, from:[r2(h),r2(x)], vs:null, sp:sp||undefined,
@@ -1068,7 +1134,7 @@ function shoot(M,rng,push,T,D,p,h,x,sp,assist,xk){
       const aSc=(eff(p,"tec")*0.5+eff(p,"off")*0.5)*rr(rng);
       const bSc=(eff(mk.p,"def")*0.6+eff(mk.p,"pow")*0.4)*mk.prox*mk.cover
         *mk.p.fx.blk*(D.fx.blk||1)*rr(rng);
-      if(bSc>aSc*S.thBlock){
+      if(bSc>aSc*S.thBlock*(1+W.blk*op)){
         tire(mk.p);
         if(mk.p.fx.blk>1)ev.dsk=mk.p.fxName;
         ev.res="block"; ev.vs=mk.p.id; ev.dest=[r2(h+(1-h)*0.35),r2(x)];
@@ -1091,7 +1157,7 @@ function shoot(M,rng,push,T,D,p,h,x,sp,assist,xk){
   const gy=50+(rng()*2-1)*7;
   const acc=sp==="pk"?S.pkAcc
     :(S.accBase+eff(p,"tec")/STAT_MAX*S.accTec)*Math.pow(near,S.accRange)*ang
-      *(sp==="hdr"?S.hdrAcc:sp==="fk"?S.fkAcc:1);
+      *(sp==="hdr"?S.hdrAcc:sp==="fk"?S.fkAcc:1)*(1+W.acc*op);
   if(rng()>=acc){
     ev.res="miss"; ev.dest=[1.03,r2(50+(rng()<0.5?-1:1)*(9+rng()*8))];
     push(ev);
@@ -1112,7 +1178,7 @@ function shoot(M,rng,push,T,D,p,h,x,sp,assist,xk){
   const as=assist&&assist!==p&&!sp?assist.fx.assist:1;
   if(sk>1)ev.sk=p.fxName; else if(as>1){ ev.sk=assist.fxName; ev.ask=assist.id; }
   if((far&&p.mv==="longshot")||(sp==="hdr"&&p.mv==="overhead")){ ev.mv=RARE_MOVES[p.mv].label; ev.mvBy=p.id; }
-  const sSc=raw*Math.pow(near,S.rangePow)*ang*sk*as*(xk||1);   // xk … 薄いサイドを崩したクロス(→docs/02 §2.15)
+  const sSc=raw*Math.pow(near,S.rangePow)*ang*sk*as*(xk||1)*(1+W.shot*op)*(sp?1:W.base);   // xk … 薄いサイドを崩したクロス(→docs/02 §2.15)
   const gb=gk.bh, gk1=(sp==="pk"?gk.fx.pk:gk.fx.gk)*(1+(gb&&gb.save&&(!gb.near||h>=TUNING.trait.wallH)?gb.save:0));   // 守護神・壁・ショットストッパー(至近距離)(→docs/30・docs/32)
   const gSc=(eff(gk,"def")*0.65+eff(gk,"pow")*0.20+eff(gk,"tec")*0.15)*gkPosK(gk,h,x)*gk1*(!sp&&h>=TUNING.gk.nearH?gk.fx.gkNear:1);   // 1対1の名手(→docs/32)
   ev.dest=[1.0,r2(gy)];

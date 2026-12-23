@@ -97,6 +97,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | キャプテン・キッカーの任命を変える | 効き目は `engine.js` の `capApt` / `rolePlayer` / `refreshFx` / `spKicker` と `TUNING.cap`、任命とやる気は `pool.js` の `setRole`、画面は `clubui.js` の `sqRolesHtml` / `kickMark` → `enginetest.js` の ⑬。正本は docs/12 |
 | 相手監督の采配(性格・陣形の変更・スペース・交代)を変える | 数値と性格の表は `TUNING.coach`、仕組みは `engine.js` の `coachStep` / `coachMove` / `setShape` / `coachAim` / `coachTacSub`、性格は `persOfClub`。実況は `main.js` の `shape` → `enginetest.js` の ⑭。正本は docs/13 |
 | 試合の描画で、ボールを持たない選手の動き(ゆらぎ・走り込み・寄せ・遅れ)を変える | `render.js` の `offBallGoal` / `drawFrame` と `TUNING.view.mv`(見た目だけ。結果に触れない)。正本は docs/07 §7.15 |
+| 空ける・塞ぐ(空き具合・相手の KP の流れ・盤面に重ねる相手の札と球)を変える | 数値は `TUNING.open` / `TUNING.view.opp`、判定は `engine.js` の `refreshOpen` / `driftOf`、盤面は `board.js` の `syncOpps` / `drawBoardBall` と `src/css/oppcards.css`(クラス名は `op-` で始める)→ `enginetest.js` の ⑮。正本は docs/75 |
 | サイド攻撃・流れの中のクロスを変える | 数値は `TUNING.ins` の `flank*` と `TUNING.shot` の `xc*`、仕組みは `engine.js` の1ステップ(サイドの守備の厚さ・`M.ball.cross` / `xk`)と `shoot` の `xk`。正本は docs/02 §2.15 |
 | タイトルのロゴ(オーナーが作ったもの)を差し替える | `assets/logo_src.png` を置き換え → `python tools/gen_logo.py` → `src/js/logo-img.js`(生成物)と `assets/logo_white.png` / `logo_black.png`。タイトルは `scenes.js` の `sceneTitle`。正本は docs/14 §14.17 |
 | ロゴ(スラッシュ・ボール)を変える | `src/js/logo.js` の `ballMarkSvg` / `logoSvg` / `logoMarkSvg`(タイトル・看板・結果の透かし)、アイコンと看板のボールは `tools/gen_logo.py`(TOP のロゴから切り出す。→docs/14 §14.153)。正本は docs/14 §14.8 |

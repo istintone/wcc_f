@@ -78,6 +78,15 @@ const TUNING={
   duel:{ th:0.40, atkW:0.30, defW:0.60, pressMin:0.30,
          sigH:0.17, sigX:0.20, markSpd:0.5, goalSide:0.55, beaten:1.35,
          covSig:1.6, covBase:1.0, covK:0.20 },
+  // 空ける・塞ぐ(→docs/75)。空き具合(p.op −low〜1)は、いちばん近い相手との距離で決まり、続くほど深まる
+  //   from/span … この距離が境目。from+span で全開、from−span で付かれきり(−low) / up … 深まる手数 / down … 塞がれる速さ(空く速さの何倍か)
+  //   still/keep … 1手でこれより大きく動いた選手は、その手は空きが深まらず、たまった空きも keep 倍になる(置いて待つほど得。相手監督の歩幅はこれより小さい)
+  //   recv/q … 受け手に選ばれやすさ・受けた形 / acc/shot/blk … 撃つときの枠・強さ・ブロックされにくさ / base … 流れの中のシュートの強さ(塞がれて減るぶんの得点を戻す)
+  //   form … 開始時の陣形どうしの空きを差し引く割合(陣形の組み合わせだけで勝敗が決まらないように)。at 手目に、相手の守備が寄り終わった所で取り直す / floor … 差し引く空きの下限(付かれた所から始めても得にならない)
+  //   drift … 相手監督が前の1人を空いた所へ流す: every 手ごとに行き先を選び、on 手のあいだ流れて、あとは持ち場へ戻る。横 rx・縦 rh の範囲へ、いつもの sp 倍の速さ
+  //   dgFrom/dgSpan … 盤面の赤(危険)。自陣のゴールからこの高さより近いと赤くなり始める
+  open:{ from:0.09, span:0.06, low:0.35, up:8, down:1, still:0.025, keep:0.5, form:0.85, floor:0, at:10, recv:0.4, q:0.15, acc:0.10, shot:0.24, blk:0.25, base:1.06,
+         drift:{ every:50, on:18, rx:18, rh:0.08, sp:1, cost:0.15 }, dgFrom:0.54, dgSpan:0.15 },
   // パスの受け手
   recv:{ sigH:0.20, sigX:0.22, atk:1.2, qMin:0.45, pull:0.5, wgIn:0.35 },
   // ボールの進み方
@@ -423,6 +432,8 @@ const TUNING={
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
+    // 盤面の相手の札と球(→docs/75 §75.4)。calm/red … ふだんの色と危険な色 [赤,緑,青,濃さ] / dx・dy … 球を置く札の角(px) / tau … 球のなめらかさ(ms) / edge … ゴールの近くで隊列の動きを引かなくなる鋭さ
+    opp:{ calm:[10,14,20,0.42], red:[214,18,44,0.74], dx:19, dy:27, tau:110, edge:8 },
     // ボールを持たない選手の動き(見た目だけ。→docs/07 §7.15)。1人ずつ独立して動く
     //   driftH/driftX … その場のゆらぎ(高さ・左右)/ runRate … 攻めているとき、1秒あたりに走り込みを始める率(スキルの向きで増減)
     //   runH/runX … 走り込みの深さ・横の幅 / runMs … 走り込みの長さ / press/pressN … 守るときボールへ寄せる割合と人数

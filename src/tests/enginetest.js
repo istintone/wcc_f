@@ -537,5 +537,49 @@ console.log("⑧ スタミナ(消耗が見えること・交代が効くこと)"
   console.log("    取られた点  通常の配置 "+f2(flat.ga)+" ・ 片側に寄せた配置 "+f2(off.ga)+"(スペースを狙う "+f2(on.ga)+")  狙った側 左 "+on.l+" / 右 "+on.r);
   check("偏った配置は失点が増え、相手監督は空いた側を狙う",off.ga>flat.ga+0.2&&on.l>on.r*3&&on.ga>off.ga-0.1,"左 "+on.l+" / 右 "+on.r);
 }
+// ---------- ⑮ 空ける・塞ぐ(→docs/75) ----------
+console.log("⑮ 空ける・塞ぐ(台本の監督が、人の速さ = 8手に1回で動かす。相手は監督あり)");
+{
+  const E=require("./_setup.js").load();   // 前の検査が書き換えたカードを持ち込まない
+  const fld=T=>T.players.filter(p=>!p.gk), hyp=(a,b)=>Math.hypot(a.h-b.h,(a.x-b.x)/100);
+  const mv=(M,p,h,x)=>E.orderMatch(M,"H",{ type:"move", id:p.id, h:Math.max(.08,Math.min(.95,h)), x:Math.max(4,Math.min(96,x)) });
+  const at=p=>({ h:1-p.h, x:100-p.x }), hm=(M,p)=>M.hm0.get(p.id)||{ h:p.h, x:p.ux };
+  // 空いた相手のそばへ、いちばん近い守りの選手を寄せる。空いた相手がいなくなれば戻す
+  const close=M=>{
+    const t=fld(M.away).filter(p=>p.op>=.5&&p.h>.45).sort((a,b)=>(b.kp?1:0)-(a.kp?1:0)||b.op-a.op)[0], q=t&&at(t);
+    const c=t&&fld(M.home).filter(p=>hm(M,p).h<.62).sort((a,b)=>hyp(hm(M,a),q)-hyp(hm(M,b),q))[0];
+    const o=M.home.players.find(p=>p.id===M.clId);
+    if(o&&o!==c)mv(M,o,hm(M,o).h,hm(M,o).x);
+    M.clId=c?c.id:null;
+    if(c){ const b=hm(M,c); mv(M,c,(q.h-.02+b.h)/2,(q.x*2+b.x)/3); }
+  };
+  // 前の2人を、近くのいちばん空いた所へ
+  const open=M=>{
+    const D=fld(M.away).map(at);
+    for(const p of fld(M.home).filter(p=>hm(M,p).h>=.5).sort((a,b)=>hm(M,b).h-hm(M,a).h).slice(0,2)){
+      const b=hm(M,p); let best=null;
+      for(let dx=-16;dx<=16;dx+=4)for(const dh of [-.1,-.05,0,.05]){
+        const s={ h:b.h+dh, x:b.x+dx }; if(s.x<8||s.x>92)continue;
+        const d=Math.min(.22,...D.map(q=>hyp(q,s)))-Math.hypot(dh,dx/100)*.25;
+        if(!best||d>best.d)best={ d, h:s.h, x:s.x };
+      }
+      mv(M,p,best.h,best.x);
+    }
+  };
+  const rnd=M=>{ const L=fld(M.home), p=L[(M.ix*7+M.seed)%L.length], b=hm(M,p), r=k=>(Math.sin(M.ix*k+M.seed)*1e4)%1; mv(M,p,b.h+r(3)*.12,b.x+r(5)*18); };
+  const play=(a,b,ev,f)=>{ let d=0;
+    for(let i=0;i<N;i++){
+      const M=E.createMatch(E.makeTeamDef(a,false),E.makeTeamDef(b,true),9000+i*7919); M.hm0=new Map(M.home.players.map(p=>[p.id,{ h:p.h, x:p.ux }]));
+      let n=0; while(!M.over&&n++<2000){ if(f&&M.ball&&M.ix%ev===1%ev)f(M); E.stepMatch(M); }
+      d+=M.home.score-M.away.score; }
+    return d/N; };
+  const both=M=>{ close(M); open(M); }, R=[["azr","ros"],["ros","azr"],["MCB","RMA"]].map(([a,b])=>{
+    const r={ idle:play(a,b,8,null), read:play(a,b,8,both), busy:play(a,b,1,both), rnd:play(a,b,4,rnd) };
+    console.log("    "+a+" 対 "+b+"  得失点差  何もしない "+f2(r.idle)+" ・ 読んで動かす "+f2(r.read)+" ・ 毎手動かす "+f2(r.busy)+" ・ でたらめ "+f2(r.rnd)); return r; });
+  const m=k=>R.reduce((s,r)=>s+r[k],0)/R.length;
+  check("読んで動かすと得をする(3組の平均で +0.2〜+0.6)",m("read")-m("idle")>=0.2&&m("read")-m("idle")<=0.6,f2(m("read")-m("idle")));
+  check("忙しく動かしても、それ以上は得をしない(+0.1 まで)",m("busy")-m("read")<=0.1,f2(m("busy")-m("read")));
+  check("でたらめに動かすと損をする",m("rnd")<m("idle"),f2(m("rnd")-m("idle")));
+}
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);
