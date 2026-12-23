@@ -502,44 +502,30 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
   const dpr=RV.cv.width/RV.w, CM=RV.cam||{ z:1, tx:0, ty:0 };
   c.setTransform(dpr*CM.z,0,0,dpr*CM.z,dpr*CM.tx,dpr*CM.ty);
   drawFx(c,now,unit);
-  const star=starOf(G,dt,unit); if(star)drawPool(c,star);
+  const star=starOf(G,dt);
   if(RV.spot){ const [sx,sy,ss]=proj(RV.spot[0],RV.spot[1]), r=unit*ss*0.2, pu=0.6+0.4*Math.sin(now/160);   // ボールを置く位置の印(セットプレー)
     c.strokeStyle="rgba(255,226,138,"+pu.toFixed(2)+")"; c.lineWidth=1.6; c.beginPath(); c.ellipse(sx,sy,r*1.3,r*0.5,0,0,Math.PI*2); c.stroke(); }
-  const items=list.map(o=>({ v:o.v, draw:()=>drawMan(c,o,unit,holderId) }));
+  const items=list.map(o=>({ v:o.v, draw:()=>drawMan(c,o,unit,holderId,star&&star.id===o.p.id?star.a:0) }));
   items.push({ v:RV.ball[1]+0.001, draw:()=>{ drawTrail(c,unit); drawBall(c,unit,lift); } });
   items.push({ v:0.5, draw:()=>{ drawGoal(c,0); drawGoal(c,1); } });
   items.sort((a,b)=>a.v-b.v).forEach(o=>o.draw());
   if(TUNING.view.tact.on)for(const o of list.slice().sort((a,b)=>a.v-b.v))drawTag(c,o,unit);   // 背番号の札は全員の体より手前(→docs/64)
-  if(star){ drawSpot(c,star); c.globalAlpha=star.a; drawTrail(c,unit); drawBall(c,unit,lift); c.globalAlpha=1; }   // 周りを暗くしても、ボールは見失わせない
   c.setTransform(dpr,0,0,dpr,0,0);
 }
-/* ---- 見せ場の光(→docs/77 §77.6): 監督が先に動かして空けた選手へのパスで、その選手だけを照らす ---- */
-/** 光の今の濃さと場所。点いていなければ null */
-function starOf(G,dt,unit){
-  const K=TUNING.view.star, on=G.star&&G.speed===1&&!G.replay?G.star:null, S=RV.star||(RV.star={ id:null, a:0 });
+/* ---- 見せ場の光(→docs/77 §77.6): 監督が先に動かして空けた選手へのパスで、その選手の体が光る ---- */
+/** 光っている選手と今の濃さ { id, a }。光っていなければ null */
+function starOf(G,dt){
+  const K=TUNING.view.star, on=G.speed===1&&!G.replay?G.star:null, S=RV.star||(RV.star={ id:null, a:0 });
   if(on&&S.id!==on){ S.id=on; S.a=0; }
   S.a=clamp(S.a+(on?dt/K.in:-dt/K.out),0,1);
-  const v=S.a>0&&S.id?RV.vis.get(S.id):null; if(!v){ if(!on)S.id=null; return null; }
-  const [x,y,s]=proj(v.x,v.y); return { a:ease(S.a), x, y, r:unit*s*K.r };
+  return S.a>0?S:null;
 }
-/** 足元の光だまり(選手より奥) */
-function drawPool(c,S){
-  c.save(); c.translate(S.x,S.y); c.scale(1,0.36); c.globalAlpha=S.a;
-  const g=c.createRadialGradient(0,0,0,0,0,S.r); g.addColorStop(0,"rgba(255,248,214,.55)"); g.addColorStop(0.72,"rgba(255,240,190,.32)"); g.addColorStop(1,"rgba(255,240,190,0)");
-  c.fillStyle=g; c.beginPath(); c.arc(0,0,S.r,0,Math.PI*2); c.fill(); c.restore();
-}
-/** 周りを暗くして、上から光の柱を落とす(選手より手前) */
-function drawSpot(c,S){
-  const K=TUNING.view.star, W=Math.max(RV.w,RV.h)*4;
-  c.save(); c.globalAlpha=S.a;
-  c.save(); c.translate(S.x,S.y-S.r*0.42);
-  const g=c.createRadialGradient(0,0,S.r*0.72,0,0,S.r*1.35); g.addColorStop(0,"rgba(6,8,20,0)"); g.addColorStop(1,"rgba(6,8,20,"+K.dark+")");
-  c.fillStyle=g; c.fillRect(-W,-W,W*2,W*2); c.restore();
-  const top=S.y-RV.h*1.3, l=c.createLinearGradient(0,top,0,S.y);
-  l.addColorStop(0,"rgba(255,246,210,0)"); l.addColorStop(0.45,"rgba(255,246,210,"+(K.beam*0.5)+")"); l.addColorStop(1,"rgba(255,246,210,"+K.beam+")");
-  c.globalCompositeOperation="lighter"; c.fillStyle=l; c.beginPath();
-  c.moveTo(S.x-S.r*0.1,top); c.lineTo(S.x+S.r*0.1,top); c.lineTo(S.x+S.r*0.9,S.y); c.ellipse(S.x,S.y,S.r*0.9,S.r*0.32,0,0,Math.PI); c.closePath(); c.fill();
-  c.restore();
+/** 体のうしろの光(絵より先に描く)。x・y … 足元 / h … 絵の高さ */
+function drawAura(c,x,y,h,a){
+  const K=TUNING.view.star, R=h*K.r*(1+0.05*Math.sin(performance.now()/90));
+  c.save(); c.globalCompositeOperation="lighter"; c.globalAlpha=a; c.translate(x,y-h*0.48);
+  const g=c.createRadialGradient(0,0,0,0,0,R); g.addColorStop(0,"rgba(255,226,140,.4)"); g.addColorStop(0.45,"rgba(255,206,90,.2)"); g.addColorStop(1,"rgba(255,190,60,0)");
+  c.fillStyle=g; c.beginPath(); c.arc(0,0,R,0,Math.PI*2); c.fill(); c.restore();
 }
 /** キックオフの並び(→docs/29): ボールがセンターにあるときの隊列を自陣に収める。蹴る側の1人はセンタースポット、相手はサークルの外 */
 function koGoal(T,p,now){
@@ -734,7 +720,7 @@ function drawTag(c,o,unit){
   if(p.stam<TUNING.stam.tiredAt){ c.fillStyle="#ff7a6b"; c.fillRect(x-tw/2,y+2+th+1,tw*p.stam/TUNING.stam.tiredAt,2); }
 }
 /** 選手 = 立ち姿の絵(仮)。足元にチームの色の輪と背番号の札。絵が無いときは地面に立つ紙の板 */
-function drawMan(c,o,unit,holderId){
+function drawMan(c,o,unit,holderId,glow){      // glow … 見せ場の光の濃さ(0〜1)
   const { p, T }=o, [x,y,s]=proj(o.u,o.v), h=unit*s, w=h*0.62;
   const im=standImg(p.c);
   if(im){
@@ -748,8 +734,13 @@ function drawMan(c,o,unit,holderId){
     const kick=RV.kick&&RV.kick.id===p.id, face=kick?RV.kick.dir:(st.face||1);
     const bob=Math.abs(Math.sin(st.ph||0))*ih*K.bob*Math.min(1,r), lean=(kick?14:K.lean*Math.min(1,r))*face*Math.PI/180;
     const sq=1-0.035*Math.min(1,r)*Math.cos(2*(st.ph||0));
+    if(glow)drawAura(c,x,y,ih,glow);
     c.save(); c.translate(x,y); c.rotate(lean); c.scale(face,sq);
-    c.drawImage(im,-iw/2,-ih*0.97-bob/sq,iw,ih); c.restore();
+    const man=()=>c.drawImage(im,-iw/2,-ih*0.97-bob/sq,iw,ih);
+    if(glow){ const S=TUNING.view.star; c.save(); c.globalAlpha=glow; c.shadowColor=S.col; c.shadowBlur=S.blur*RV.cv.width/RV.w; for(let i=0;i<S.pass;i++)man(); c.restore(); }   // 体の輪郭に沿った光
+    man();
+    if(glow){ c.globalCompositeOperation="lighter"; c.globalAlpha=glow*TUNING.view.star.lit; man(); }   // 体そのものも明るく
+    c.restore();
     if(p.inj){ c.fillStyle="#c8102e"; c.fillRect(x+iw*0.3,y-ih*0.95,w*0.3,w*0.3); }
     if(!TUNING.view.tact.on)drawTag(c,o,unit);
     return;

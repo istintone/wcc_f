@@ -1652,7 +1652,7 @@ console.log("\n■ 試合の緩急(docs/77)");
     return n/N; };
   const a0=mine(false), a1=mine(true);
   check("味方へのゆっくりは、先に動かして空けた監督にだけ多く出る",a0<=2&&a1>=3&&a1<=9,"何もしない "+a0.toFixed(1)+"回 / 先に動かす "+a1.toFixed(1)+"回・CPU どうし 計"+(hot/N).toFixed(1)+"回・溜め "+(pre/N).toFixed(1)+"回");
-  check("見せ場の光は、自分が動かして空けた味方にだけ当たる",!star[0]&&star[1]>=N&&!star[2],"先に動かす "+(star[1]/N).toFixed(1)+"回");
+  check("見せ場の光は、自分が動かして空けた味方にだけ出る",!star[0]&&star[1]>=N&&!star[2],"先に動かす "+(star[1]/N).toFixed(1)+"回");
   check("通らなかったパスも同じようにゆっくりになる(流れで結果が読めない)",ng>0&&ng<hot,(ng/hot*100).toFixed(0)+"%");
   check("勝負どころは1回の攻撃で1度",!twice);
 }
