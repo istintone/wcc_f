@@ -505,11 +505,13 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
   const star=starOf(G,dt);
   if(RV.spot){ const [sx,sy,ss]=proj(RV.spot[0],RV.spot[1]), r=unit*ss*0.2, pu=0.6+0.4*Math.sin(now/160);   // ボールを置く位置の印(セットプレー)
     c.strokeStyle="rgba(255,226,138,"+pu.toFixed(2)+")"; c.lineWidth=1.6; c.beginPath(); c.ellipse(sx,sy,r*1.3,r*0.5,0,0,Math.PI*2); c.stroke(); }
-  const items=list.map(o=>({ v:o.v, draw:()=>drawMan(c,o,unit,holderId,star&&star.id===o.p.id?star.a:0) }));
+  const so=star?list.find(o=>o.p.id===star.id):null;   // 光る選手は、周りを暗くしたあとに描く
+  const items=list.filter(o=>o!==so).map(o=>({ v:o.v, draw:()=>drawMan(c,o,unit,holderId,0) }));
   items.push({ v:RV.ball[1]+0.001, draw:()=>{ drawTrail(c,unit); drawBall(c,unit,lift); } });
   items.push({ v:0.5, draw:()=>{ drawGoal(c,0); drawGoal(c,1); } });
   items.sort((a,b)=>a.v-b.v).forEach(o=>o.draw());
   if(TUNING.view.tact.on)for(const o of list.slice().sort((a,b)=>a.v-b.v))drawTag(c,o,unit);   // 背番号の札は全員の体より手前(→docs/64)
+  if(so){ drawDim(c,so,unit,star.a); drawMan(c,so,unit,holderId,star.a); if(TUNING.view.tact.on)drawTag(c,so,unit); drawTrail(c,unit); drawBall(c,unit,lift); }   // ボールも明るいまま
   c.setTransform(dpr,0,0,dpr,0,0);
 }
 /* ---- 見せ場の光(→docs/77 §77.6): 監督が先に動かして空けた選手へのパスで、その選手の体が光る ---- */
@@ -519,6 +521,13 @@ function starOf(G,dt){
   if(on&&S.id!==on){ S.id=on; S.a=0; }
   S.a=clamp(S.a+(on?dt/K.in:-dt/K.out),0,1);
   return S.a>0?S:null;
+}
+/** 光る選手の周りを暗くする。選手の近くは薄く、離れるほど濃い */
+function drawDim(c,o,unit,a){
+  const K=TUNING.view.star, [x,y,s]=proj(o.u,o.v), h=unit*s, W=Math.max(RV.w,RV.h)*4;
+  c.save(); c.globalAlpha=a; c.translate(x,y-h*0.6);
+  const g=c.createRadialGradient(0,0,h*0.5,0,0,h*K.dimR); g.addColorStop(0,"rgba(6,8,20,"+K.dark*0.3+")"); g.addColorStop(1,"rgba(6,8,20,"+K.dark+")");
+  c.fillStyle=g; c.fillRect(-W,-W,W*2,W*2); c.restore();
 }
 /** 体のうしろの光(絵より先に描く)。x・y … 足元 / h … 絵の高さ */
 function drawAura(c,x,y,h,a){
