@@ -1445,5 +1445,6 @@ TUNING.evChain={ max:3 };
 // 試合の緩急(→docs/77)。1手の長さの倍率(大きいほどゆっくり)。back/mid … 高さ backH/midH より後ろ / brk … 自陣で奪って brkN 手目までの前への攻め /
 // late … lateMin 分からの1点差以内 / ease … 前の手とのつなぎ / hot … 受け手の危なさがこの値以上なら勝負どころ(1回の攻撃で1度)。hand … 監督が動かして空けた味方なら、この値から。hotK 倍にして、届いたら hold ms /
 // preAt・pre … 撃つ人の危なさがこの値以上なら、蹴る前に pre ms 溜める/ crowd … 勝負どころで歓声に足す分・溜めの間の歓声
+TUNING.view.star={ in:160, out:420, dark:0.62, r:1.0, beam:0.30 };   // 見せ場の光(→docs/77 §77.6)。in/out … 点く・消える速さ(ms)/ dark … 周りの暗さ / r … 光の輪の大きさ(選手の背の何倍)/ beam … 光の柱の濃さ
 TUNING.tempo={ backH:0.40, back:1, midH:0.62, mid:1, brkN:2, brk:0.90, lateMin:80, late:1.15, ease:0.6, hot:0.75, hand:0.1, hotK:1.35, hold:150, preAt:0.5, pre:300, crowd:[0.45,0.08] };
 

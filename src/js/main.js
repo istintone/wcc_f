@@ -532,6 +532,7 @@ function startEvent(ev){
   const tp=G.speed===1&&G.tpm?G.tpm.get(ev):null;
   ev.dur0=ev.dur; G.tmK=tp?tp.k:1; ev.dur*=G.tmK; G.heat=!!(tp&&tp.hot); G.pre=!!(tp&&tp.pre);
   if(tp&&tp.pre)G.hold=Math.max(G.hold||0,tp.pre);
+  G.star=tp&&tp.star?tp.star:G.speed===1&&G.star===ev.by&&!ev.sp?G.star:null;   // 見せ場の光: 受けた選手が持っている間だけ続く
   // セットプレー(→docs/29 §29.6): 蹴る前に帯を出し、その間(試合は止まる)に並び・ボールを置く位置を見せる
   const spk=ev.type==="cross"&&ev.sp?ev.sp:ev.type==="shot"&&(ev.sp==="fk"||ev.sp==="pk")?ev.sp:null;
   // 大きな帯は PK と直接 FK だけ。コーナーキックとクロスのフリーキックは帯を出さず、並びを見せる間だけ短く止める(→docs/69 C10)
@@ -549,6 +550,7 @@ function startEvent(ev){
 }
 function endEvent(ev){
   const P=TUNING.play;
+  if(!ev.ok||ev.type==="shot")G.star=null;
   if(ev.type==="offside"){ G.hold=P.foulHold; return; }
   if(ev.type!=="shot"){ const tp=G.speed===1&&G.tpm?G.tpm.get(ev):null; if(tp&&tp.hold)G.hold=Math.max(G.hold||0,tp.hold); if(ev.mv)mvFlash(ev); return; }
   sayShotEnd(ev);
@@ -603,7 +605,7 @@ function advance(dt){
     if(G.M.over)return;
     if(G.stopAt&&matchMin(G.M)>=G.stopAt){ G.stopAt=0; setPlaying(false); return; }
     G.queue=stepMatch(G.M);
-    if(!G.tp||G.tp.M!==G.M){ G.tp=newTempo(); G.tp.M=G.M; G.tpm=new WeakMap(); G.kick=G.pre=G.heat=false; G.tmK=1; }   // 緩急(→docs/77)
+    if(!G.tp||G.tp.M!==G.M){ G.tp=newTempo(); G.tp.M=G.M; G.tpm=new WeakMap(); G.kick=G.pre=G.heat=false; G.tmK=1; G.star=null; }   // 緩急(→docs/77)
     tempoOf(G.M,G.queue,G.tp).forEach((t,i)=>{ if(t)G.tpm.set(G.queue[i],t); });
     $("btnShoot").classList.toggle("armed",G.M.home.shootOrder>0); updateInsTags();
     BD.kp=null;                              // KP の指定はエンジンに渡った

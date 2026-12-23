@@ -9473,6 +9473,7 @@ TUNING.evChain={ max:3 };
 // 試合の緩急(→docs/77)。1手の長さの倍率(大きいほどゆっくり)。back/mid … 高さ backH/midH より後ろ / brk … 自陣で奪って brkN 手目までの前への攻め /
 // late … lateMin 分からの1点差以内 / ease … 前の手とのつなぎ / hot … 受け手の危なさがこの値以上なら勝負どころ(1回の攻撃で1度)。hand … 監督が動かして空けた味方なら、この値から。hotK 倍にして、届いたら hold ms /
 // preAt・pre … 撃つ人の危なさがこの値以上なら、蹴る前に pre ms 溜める/ crowd … 勝負どころで歓声に足す分・溜めの間の歓声
+TUNING.view.star={ in:160, out:420, dark:0.62, r:1.0, beam:0.30 };   // 見せ場の光(→docs/77 §77.6)。in/out … 点く・消える速さ(ms)/ dark … 周りの暗さ / r … 光の輪の大きさ(選手の背の何倍)/ beam … 光の柱の濃さ
 TUNING.tempo={ backH:0.40, back:1, midH:0.62, mid:1, brkN:2, brk:0.90, lateMin:80, late:1.15, ease:0.6, hot:0.75, hand:0.1, hotK:1.35, hold:150, preAt:0.5, pre:300, crowd:[0.45,0.08] };
 
 /* 生成物。手で編集しない。 python tools/gen_trainings.py が tools/train_source.txt から書き出す。
@@ -16585,7 +16586,7 @@ function handTermText(S){
    結果では決めない: 通ったか・入ったかは見ず、狙った受け手の危なさ(盤面の札の赤さと同じ値)だけで決める。
    監督が先に動かして空けた味方(p.hand。→docs/76)へのパスは、低い危なさから拾う = 読みが当たった瞬間を見せる。DOM には触らない */
 const newTempo=()=>({ side:null, used:false, hd:0, k:1 });
-/** いま計算した1手 L(stepMatch の返り値)の出来事ごとに { k:長さの倍率, pre:蹴る前の溜め, hold:届いたあとの間, hot } を返す(見せる動きの無いものは null)。st … newTempo() の続き */
+/** いま計算した1手 L(stepMatch の返り値)の出来事ごとに { k:長さの倍率, pre:蹴る前の溜め, hold:届いたあとの間, hot, star:光を当てる選手(自分が空けた味方だけ) } を返す(見せる動きの無いものは null)。st … newTempo() の続き */
 function tempoOf(M,L,st){
   const K=TUNING.tempo, called=L.some(e=>e.type==="shootCall");
   const pd=st.hd, b=M.ball; st.hd=b&&b.holder?dangerOf(b.holder):0;   // 撃つ人の危なさは、撃つ前(前の手の終わり)の値で見る
@@ -16595,7 +16596,7 @@ function tempoOf(M,L,st){
     if(e.type==="shot"){ st.k=1; return { k:1, pre:pd>=K.preAt&&!e.sp&&!called?K.pre:0, hold:0, hot:pd>=K.preAt }; }   // 「撃て」の帯があるときは、もう間がある
     if(e.type==="kickoff"||e.sp){ st.k=1; return { k:1, pre:0, hold:0, hot:false }; }
     const to=e.to&&e.type!=="carry"?teamOf(M,e.side).players.find(p=>p.id===e.to):null;
-    if(to&&!st.used&&dangerOf(to)>=(to.hand?K.hand:K.hot)){ st.used=true; st.k=1; return { k:K.hotK, pre:0, hold:e.ok?K.hold:0, hot:true }; }
+    if(to&&!st.used&&dangerOf(to)>=(to.hand?K.hand:K.hot)){ st.used=true; st.k=1; return { k:K.hotK, pre:0, hold:e.ok?K.hold:0, hot:true, star:to.hand?to.id:null }; }
     const h=e.from[0], brk=M.poss.side===e.side&&M.poss.h0<0.5&&M.poss.n<=K.brkN&&e.dest[0]>h;
     let k=brk?K.brk:h<K.backH?K.back:h<K.midH?K.mid:1;
     if(e.min>=K.lateMin&&Math.abs(M.home.score-M.away.score)<=1)k*=K.late;
@@ -18593,6 +18594,7 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
   const dpr=RV.cv.width/RV.w, CM=RV.cam||{ z:1, tx:0, ty:0 };
   c.setTransform(dpr*CM.z,0,0,dpr*CM.z,dpr*CM.tx,dpr*CM.ty);
   drawFx(c,now,unit);
+  const star=starOf(G,dt,unit); if(star)drawPool(c,star);
   if(RV.spot){ const [sx,sy,ss]=proj(RV.spot[0],RV.spot[1]), r=unit*ss*0.2, pu=0.6+0.4*Math.sin(now/160);   // ボールを置く位置の印(セットプレー)
     c.strokeStyle="rgba(255,226,138,"+pu.toFixed(2)+")"; c.lineWidth=1.6; c.beginPath(); c.ellipse(sx,sy,r*1.3,r*0.5,0,0,Math.PI*2); c.stroke(); }
   const items=list.map(o=>({ v:o.v, draw:()=>drawMan(c,o,unit,holderId) }));
@@ -18600,7 +18602,36 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
   items.push({ v:0.5, draw:()=>{ drawGoal(c,0); drawGoal(c,1); } });
   items.sort((a,b)=>a.v-b.v).forEach(o=>o.draw());
   if(TUNING.view.tact.on)for(const o of list.slice().sort((a,b)=>a.v-b.v))drawTag(c,o,unit);   // 背番号の札は全員の体より手前(→docs/64)
+  if(star){ drawSpot(c,star); c.globalAlpha=star.a; drawTrail(c,unit); drawBall(c,unit,lift); c.globalAlpha=1; }   // 周りを暗くしても、ボールは見失わせない
   c.setTransform(dpr,0,0,dpr,0,0);
+}
+/* ---- 見せ場の光(→docs/77 §77.6): 監督が先に動かして空けた選手へのパスで、その選手だけを照らす ---- */
+/** 光の今の濃さと場所。点いていなければ null */
+function starOf(G,dt,unit){
+  const K=TUNING.view.star, on=G.star&&G.speed===1&&!G.replay?G.star:null, S=RV.star||(RV.star={ id:null, a:0 });
+  if(on&&S.id!==on){ S.id=on; S.a=0; }
+  S.a=clamp(S.a+(on?dt/K.in:-dt/K.out),0,1);
+  const v=S.a>0&&S.id?RV.vis.get(S.id):null; if(!v){ if(!on)S.id=null; return null; }
+  const [x,y,s]=proj(v.x,v.y); return { a:ease(S.a), x, y, r:unit*s*K.r };
+}
+/** 足元の光だまり(選手より奥) */
+function drawPool(c,S){
+  c.save(); c.translate(S.x,S.y); c.scale(1,0.36); c.globalAlpha=S.a;
+  const g=c.createRadialGradient(0,0,0,0,0,S.r); g.addColorStop(0,"rgba(255,248,214,.55)"); g.addColorStop(0.72,"rgba(255,240,190,.32)"); g.addColorStop(1,"rgba(255,240,190,0)");
+  c.fillStyle=g; c.beginPath(); c.arc(0,0,S.r,0,Math.PI*2); c.fill(); c.restore();
+}
+/** 周りを暗くして、上から光の柱を落とす(選手より手前) */
+function drawSpot(c,S){
+  const K=TUNING.view.star, W=Math.max(RV.w,RV.h)*4;
+  c.save(); c.globalAlpha=S.a;
+  c.save(); c.translate(S.x,S.y-S.r*0.42);
+  const g=c.createRadialGradient(0,0,S.r*0.72,0,0,S.r*1.35); g.addColorStop(0,"rgba(6,8,20,0)"); g.addColorStop(1,"rgba(6,8,20,"+K.dark+")");
+  c.fillStyle=g; c.fillRect(-W,-W,W*2,W*2); c.restore();
+  const top=S.y-RV.h*1.3, l=c.createLinearGradient(0,top,0,S.y);
+  l.addColorStop(0,"rgba(255,246,210,0)"); l.addColorStop(0.45,"rgba(255,246,210,"+(K.beam*0.5)+")"); l.addColorStop(1,"rgba(255,246,210,"+K.beam+")");
+  c.globalCompositeOperation="lighter"; c.fillStyle=l; c.beginPath();
+  c.moveTo(S.x-S.r*0.1,top); c.lineTo(S.x+S.r*0.1,top); c.lineTo(S.x+S.r*0.9,S.y); c.ellipse(S.x,S.y,S.r*0.9,S.r*0.32,0,0,Math.PI); c.closePath(); c.fill();
+  c.restore();
 }
 /** キックオフの並び(→docs/29): ボールがセンターにあるときの隊列を自陣に収める。蹴る側の1人はセンタースポット、相手はサークルの外 */
 function koGoal(T,p,now){
@@ -27963,6 +27994,7 @@ function startEvent(ev){
   const tp=G.speed===1&&G.tpm?G.tpm.get(ev):null;
   ev.dur0=ev.dur; G.tmK=tp?tp.k:1; ev.dur*=G.tmK; G.heat=!!(tp&&tp.hot); G.pre=!!(tp&&tp.pre);
   if(tp&&tp.pre)G.hold=Math.max(G.hold||0,tp.pre);
+  G.star=tp&&tp.star?tp.star:G.speed===1&&G.star===ev.by&&!ev.sp?G.star:null;   // 見せ場の光: 受けた選手が持っている間だけ続く
   // セットプレー(→docs/29 §29.6): 蹴る前に帯を出し、その間(試合は止まる)に並び・ボールを置く位置を見せる
   const spk=ev.type==="cross"&&ev.sp?ev.sp:ev.type==="shot"&&(ev.sp==="fk"||ev.sp==="pk")?ev.sp:null;
   // 大きな帯は PK と直接 FK だけ。コーナーキックとクロスのフリーキックは帯を出さず、並びを見せる間だけ短く止める(→docs/69 C10)
@@ -27980,6 +28012,7 @@ function startEvent(ev){
 }
 function endEvent(ev){
   const P=TUNING.play;
+  if(!ev.ok||ev.type==="shot")G.star=null;
   if(ev.type==="offside"){ G.hold=P.foulHold; return; }
   if(ev.type!=="shot"){ const tp=G.speed===1&&G.tpm?G.tpm.get(ev):null; if(tp&&tp.hold)G.hold=Math.max(G.hold||0,tp.hold); if(ev.mv)mvFlash(ev); return; }
   sayShotEnd(ev);
@@ -28034,7 +28067,7 @@ function advance(dt){
     if(G.M.over)return;
     if(G.stopAt&&matchMin(G.M)>=G.stopAt){ G.stopAt=0; setPlaying(false); return; }
     G.queue=stepMatch(G.M);
-    if(!G.tp||G.tp.M!==G.M){ G.tp=newTempo(); G.tp.M=G.M; G.tpm=new WeakMap(); G.kick=G.pre=G.heat=false; G.tmK=1; }   // 緩急(→docs/77)
+    if(!G.tp||G.tp.M!==G.M){ G.tp=newTempo(); G.tp.M=G.M; G.tpm=new WeakMap(); G.kick=G.pre=G.heat=false; G.tmK=1; G.star=null; }   // 緩急(→docs/77)
     tempoOf(G.M,G.queue,G.tp).forEach((t,i)=>{ if(t)G.tpm.set(G.queue[i],t); });
     $("btnShoot").classList.toggle("armed",G.M.home.shootOrder>0); updateInsTags();
     BD.kp=null;                              // KP の指定はエンジンに渡った
