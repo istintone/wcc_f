@@ -96,9 +96,9 @@ function amResult(A){
   const M=A.M, H=M.home, W=M.away, v=document.querySelector("#club .am-v"), st=(A.L.lines||[]).filter(amStat).map(amBare).slice(0,2), max=Math.max(3,(v&&v.clientHeight<290?5:6)-(M.pso?1:0)-st.length);
   const col=s=>{ const g=amGoals(M,s), cut=g.length>max?g.slice(0,max-1):g;
     return '<ul>'+cut.map(x=>'<li><b>'+(CARDS[x.id]?nameOf(CARDS[x.id]):"")+'</b><i>'+x.t.join(" ")+'</i></li>').join("")+(cut.length<g.length?'<li><b>ほか'+(g.length-cut.length)+'人</b></li>':'')+'</ul>'; };
-  // 盤面: 得点の数だけのボール、警告・退場、交代の印
+  // 盤面: 得点のボール(2点からは数字も)、警告・退場、交代の印
   const g=amGoals(M,"H"), ev={}, add=(id,h)=>{ ev[id]=(ev[id]||"")+h; };
-  g.forEach(x=>add(x.id,('<svg viewBox="0 0 24 24">'+ICO.ball+'</svg>').repeat(Math.min(4,x.t.length))));
+  g.forEach(x=>add(x.id,'<b class="glm"><svg viewBox="0 0 24 24">'+ICO.ball+'</svg>'+(x.t.length>1?'<i>'+x.t.length+'</i>':'')+'</b>'));   // 試合中の盤面の印(board.js の goalPin)と同じ形
   for(const e of M.events){ if(e.side!=="H")continue;
     if(e.type==="foul"&&e.card)add(e.by,'<i class="c '+(e.card==="y"?"y":"r")+'"></i>');
     else if(e.type==="sub"){ add(e.in,'<i class="in">▲</i>'); add(e.out,'<i class="out">▼</i>'); } }
