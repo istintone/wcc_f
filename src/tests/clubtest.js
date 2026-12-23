@@ -1641,7 +1641,17 @@ console.log("\n■ 試合の緩急(docs/77)");
   }
   check("緩急は試合の出来事を変えない",same);
   check("手を見せる時間の合計は、前と ±5% 以内",Math.abs(on/off-1)<=0.05,(on/off).toFixed(3)+" / "+(on/N/1000).toFixed(0)+"秒");
-  check("勝負どころは1試合に数回(3〜8)",hot/N>=3&&hot/N<=8,(hot/N).toFixed(1)+"回・溜め "+(pre/N).toFixed(1)+"回");
+  const mine=act=>{ let n=0; for(let i=0;i<N;i++){   // act … 前の2人を、相手のいない所へ先に動かす監督
+    const M=E.createMatch(E.makeTeamDef("azr",false),E.makeTeamDef("ros",true),700+i*13), st=E.newTempo();
+    while(!M.over){
+      if(act&&M.ball&&M.ix%24===12){ const D=M.away.players.filter(p=>!p.gk).map(p=>({ h:1-p.h, x:100-p.x }));
+        for(const p of M.home.players.filter(p=>!p.gk&&p.b.h>=0.5).slice(0,2)){ let b=null;
+          for(let dx=-20;dx<=20;dx+=5){ const x=p.b.x+dx; if(x<8||x>92)continue; const d=Math.min(...D.map(q=>Math.hypot(q.h-p.h,(q.x-x)/100))); if(!b||d>b.d)b={ d, x }; }
+          E.orderMatch(M,"H",{ type:"move", id:p.id, h:p.h, x:b.x }); } }
+      const L=E.stepMatch(M), T=E.tempoOf(M,L,st); L.forEach((e,j)=>{ if(T[j]&&T[j].hot&&e.type!=="shot"&&e.side==="H")n++; }); } }
+    return n/N; };
+  const a0=mine(false), a1=mine(true);
+  check("味方へのゆっくりは、先に動かして空けた監督にだけ多く出る",a0<=2&&a1>=3&&a1<=9,"何もしない "+a0.toFixed(1)+"回 / 先に動かす "+a1.toFixed(1)+"回・CPU どうし 計"+(hot/N).toFixed(1)+"回・溜め "+(pre/N).toFixed(1)+"回");
   check("通らなかったパスも同じようにゆっくりになる(流れで結果が読めない)",ng>0&&ng<hot,(ng/hot*100).toFixed(0)+"%");
   check("勝負どころは1回の攻撃で1度",!twice);
 }

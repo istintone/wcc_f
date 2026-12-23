@@ -1,5 +1,6 @@
 /* 試合の緩急(→docs/77)。1手を見せる速さと、間だけを決める。試合の計算にも M にも触れない(読むだけ)。
-   結果では決めない: 通ったか・入ったかは見ず、狙った受け手の危なさ(盤面の札の赤さと同じ値)だけで決める。DOM には触らない */
+   結果では決めない: 通ったか・入ったかは見ず、狙った受け手の危なさ(盤面の札の赤さと同じ値)だけで決める。
+   監督が先に動かして空けた味方(p.hand。→docs/76)へのパスは、低い危なさから拾う = 読みが当たった瞬間を見せる。DOM には触らない */
 const newTempo=()=>({ side:null, used:false, hd:0, k:1 });
 /** いま計算した1手 L(stepMatch の返り値)の出来事ごとに { k:長さの倍率, pre:蹴る前の溜め, hold:届いたあとの間, hot } を返す(見せる動きの無いものは null)。st … newTempo() の続き */
 function tempoOf(M,L,st){
@@ -11,7 +12,7 @@ function tempoOf(M,L,st){
     if(e.type==="shot"){ st.k=1; return { k:1, pre:pd>=K.preAt&&!e.sp&&!called?K.pre:0, hold:0, hot:pd>=K.preAt }; }   // 「撃て」の帯があるときは、もう間がある
     if(e.type==="kickoff"||e.sp){ st.k=1; return { k:1, pre:0, hold:0, hot:false }; }
     const to=e.to&&e.type!=="carry"?teamOf(M,e.side).players.find(p=>p.id===e.to):null;
-    if(to&&!st.used&&dangerOf(to)>=K.hot){ st.used=true; st.k=1; return { k:K.hotK, pre:0, hold:e.ok?K.hold:0, hot:true }; }
+    if(to&&!st.used&&dangerOf(to)>=(to.hand?K.hand:K.hot)){ st.used=true; st.k=1; return { k:K.hotK, pre:0, hold:e.ok?K.hold:0, hot:true }; }
     const h=e.from[0], brk=M.poss.side===e.side&&M.poss.h0<0.5&&M.poss.n<=K.brkN&&e.dest[0]>h;
     let k=brk?K.brk:h<K.backH?K.back:h<K.midH?K.mid:1;
     if(e.min>=K.lateMin&&Math.abs(M.home.score-M.away.score)<=1)k*=K.late;

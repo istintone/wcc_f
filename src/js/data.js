@@ -1443,7 +1443,7 @@ TUNING.hof={ ap:300, follow:3, hon:2, near:40, hint:0.2 };
 // 出来事の続き(→docs/57)。max … 同時に持てる続きの種の数
 TUNING.evChain={ max:3 };
 // 試合の緩急(→docs/77)。1手の長さの倍率(大きいほどゆっくり)。back/mid … 高さ backH/midH より後ろ / brk … 自陣で奪って brkN 手目までの前への攻め /
-// late … lateMin 分からの1点差以内 / ease … 前の手とのつなぎ / hot … 受け手の危なさがこの値以上なら勝負どころ(1回の攻撃で1度)。hotK 倍にして、届いたら hold ms /
+// late … lateMin 分からの1点差以内 / ease … 前の手とのつなぎ / hot … 受け手の危なさがこの値以上なら勝負どころ(1回の攻撃で1度)。hand … 監督が動かして空けた味方なら、この値から。hotK 倍にして、届いたら hold ms /
 // preAt・pre … 撃つ人の危なさがこの値以上なら、蹴る前に pre ms 溜める/ crowd … 勝負どころで歓声に足す分・溜めの間の歓声
-TUNING.tempo={ backH:0.40, back:0.80, midH:0.62, mid:0.90, brkN:2, brk:0.80, lateMin:80, late:1.15, ease:0.6, hot:0.6, hotK:1.6, hold:350, preAt:0.5, pre:400, crowd:[0.45,0.08] };
+TUNING.tempo={ backH:0.40, back:1, midH:0.62, mid:1, brkN:2, brk:0.90, lateMin:80, late:1.15, ease:0.6, hot:0.75, hand:0.1, hotK:1.35, hold:150, preAt:0.5, pre:300, crowd:[0.45,0.08] };
 
