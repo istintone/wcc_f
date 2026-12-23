@@ -127,7 +127,7 @@ function mkPlayer(card,h,x,gk){
   // fat0 = 練習の疲れ。試合をそのぶん消耗した状態で始める(→docs/05 §5.3)
   const f0=card.fat0||0;
   const p={ c:card, id:card.id, gk:!!gk, h:0, x:0, role:"", apt:1, fat:f0, stam:1-f0, yc:0,
-    kp:false, op:0, op0:0, fx:FX0(), fxName:undefined, lo:0, stayK:1,
+    kp:false, op:0, op0:0, heat:0, hk:1, fx:FX0(), fxName:undefined, lo:0, stayK:1,
     st:{ act:0, pass:0, passOk:0, duelW:0, duelL:0, shots:0, goals:0 } };
   placePlayer(p,h,x);
   p.b={ h:p.h, x:p.ux };                      // 監督が戻ってくる基準の位置(相手監督だけが使う)
@@ -135,7 +135,7 @@ function mkPlayer(card,h,x,gk){
 }
 /** 能力に掛かる修正は必ずここへ足す(全判定の単一集約点) */
 function eff(p,k){
-  return (p.c[k]+(p.gb?p.gb[k]:0))*p.apt*(1-fatOf(p.stam)*TUNING.stam.wear[k])*p.fx.all*(p.c.cond||1)*(p.inj?TUNING.inj.k:1)*((p.c.ufx&&p.c.ufx[k])||1);   // 固有の裏のパラメータ(→docs/32)
+  return (p.c[k]+(p.gb?p.gb[k]:0))*p.apt*(1-fatOf(p.stam)*TUNING.stam.wear[k])*p.fx.all*p.hk*(p.c.cond||1)*(p.inj?TUNING.inj.k:1)*((p.c.ufx&&p.c.ufx[k])||1);   // 固有の裏のパラメータ(→docs/32)
 }
 /** 消耗が能力に響く量(0〜fatMax)。減り始めは軽く、半分を切ると急に重くなる */
 function fatOf(stam){
@@ -500,6 +500,7 @@ function createMatch(homeDef,awayDef,seed,opts){
   for(const T of [M.home,M.away])for(const p of T.players)p.s0={ h:p.h, x:p.x };
   openBase(M);
   openEach(M,0.5,false,(p,g)=>{ p.op=g; });
+  M.volt=newVolt(M,M.opts.heat||TUNING.volt.heat.LG); M.vi=0;   // 会場の熱(→docs/78)
   return M;
 }
 const teamOf=(M,side)=>side==="H"?M.home:M.away;
@@ -741,7 +742,7 @@ function refreshStamina(M,t){
     const tk=(T.fx.sta||1)*(T.ins.press?I.pressSta:1);   // GK のキーパー指示は p.fx.sta に入っている
     for(const p of T.players){
       const mul=(1-(p.c.sta-1)/(STAT_MAX-1)*S.staReduce)*tk*p.fx.sta;
-      p.fat+=S.perStep*S.offBall[p.role]*mul;
+      p.fat+=S.perStep*S.offBall[p.role]*mul*(1+TUNING.volt.on.tire*p.heat);
       p.stam=clamp(1-p.fat,S.min,1);
       if(!p.tired&&p.stam<S.tiredAt){           // 足が止まった(1人1回だけ知らせる)
         p.tired=true;
@@ -752,7 +753,7 @@ function refreshStamina(M,t){
 }
 function tire(p){
   const S=TUNING.stam;
-  p.fat+=S.perAct*(1-(p.c.sta-1)/(STAT_MAX-1)*S.staReduce);
+  p.fat+=S.perAct*(1-(p.c.sta-1)/(STAT_MAX-1)*S.staReduce)*(1+TUNING.volt.on.tire*p.heat);
   p.st.act++;
 }
 
@@ -888,6 +889,7 @@ function stepMatch(M){
   coachStep(M,t);
   applyOrders(M,t);
   refreshFx(M,t.min);
+  refreshVolt(M);
   refreshStamina(M,t);
   refreshOpen(M);
   const push=e=>M.events.push(Object.assign({ ix, min:t.min, half:t.half, at:t.at },e));
@@ -991,7 +993,7 @@ function stepMatch(M){
   let fouled=false;
   if(!ok){
     const O=TUNING.rule;
-    fouled=rng()<(ch.kind==="carry"?O.foulCarry:O.foulPass)*(inBox(cp.h,cp.x)?O.boxCare:1)*(Dt.foulK||1);
+    fouled=rng()<(ch.kind==="carry"?O.foulCarry:O.foulPass)*(inBox(cp.h,cp.x)?O.boxCare:1)*(Dt.foulK||1)*(1+TUNING.volt.on.foul*mk.p.heat);   // 熱くなった選手ほど、止め方が荒くなる(→docs/78)
   }
   push({ side:T.side, type:ch.kind, by:c.id, to:rc?rc.p.id:null, vs:mk?mk.p.id:null,
     ch:ch.id, label:ch.label, ok, role:c.role, foul:fouled||undefined,

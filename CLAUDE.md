@@ -100,7 +100,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | 空ける・塞ぐ(空き具合・相手の KP の流れ・盤面に重ねる相手の札)を変える | 数値は `TUNING.open` / `TUNING.view.opp`、判定は `engine.js` の `refreshOpen` / `driftOf`、盤面は `board.js` の `syncOpps` と `src/css/oppcards.css`(クラス名は `op-` で始める)→ `enginetest.js` の ⑮。正本は docs/75 |
 | 決め手の場面(監督の手が効いた瞬間を、ロッカールーム・新聞・任期の最終号に残す)を変える | 拾い方と言葉は `src/js/hands.js`、数値は `TUNING.hand`、印を残すのは `engine.js` の `moveMark` / `handStep`(結果には触れない)→ `clubtest.js` の「決め手の場面」。正本は docs/76 |
 | 試合の緩急(流す所は速く、勝負どころはゆっくり)を変える | 判定は `src/js/tempo.js`(試合を読むだけ。結果で決めない)、数値は `TUNING.tempo`、時間に当てるのは `main.js` の `startEvent` / `endEvent`。→docs/77 |
-| 会場の熱(ボルテージ。歓声・熱い実況・スタンドのフラッシュ)を変える | しくみと言葉は `src/js/volt.js`、数値は `TUNING.volt`。値は見せ終わった出来事で動かす(`main.js` の `voltAfter`)。画面に数字を出さず、実況に「ボルテージ」と言わせない → `clubtest.js` の「会場の熱」。→docs/78 |
+| 会場の熱(ボルテージ。歓声・熱い実況・スタンドのフラッシュ・選手への影響)を変える | しくみと言葉は `src/js/volt.js`、数値は `TUNING.volt`(選手への影響は `on`。変えたら `enginetest.js` 1000)。見せる側の値は見せ終わった出来事で動かす(`main.js` の `voltAfter`)。画面に数字を出さず、実況に「ボルテージ」と言わせない → `clubtest.js` の「会場の熱」。→docs/78 |
 | サイド攻撃・流れの中のクロスを変える | 数値は `TUNING.ins` の `flank*` と `TUNING.shot` の `xc*`、仕組みは `engine.js` の1ステップ(サイドの守備の厚さ・`M.ball.cross` / `xk`)と `shoot` の `xk`。正本は docs/02 §2.15 |
 | タイトルのロゴ(オーナーが作ったもの)を差し替える | `assets/logo_src.png` を置き換え → `python tools/gen_logo.py` → `src/js/logo-img.js`(生成物)と `assets/logo_white.png` / `logo_black.png`。タイトルは `scenes.js` の `sceneTitle`。正本は docs/14 §14.17 |
 | ロゴ(スラッシュ・ボール)を変える | `src/js/logo.js` の `ballMarkSvg` / `logoSvg` / `logoMarkSvg`(タイトル・看板・結果の透かし)、アイコンと看板のボールは `tools/gen_logo.py`(TOP のロゴから切り出す。→docs/14 §14.153)。正本は docs/14 §14.8 |

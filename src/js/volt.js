@@ -1,5 +1,6 @@
 /* 会場の熱(→docs/78)。両チームが1つずつ持つ隠れた値(0〜100)。画面に数字は出さず、歓声・実況・スタンドだけで伝える。
-   いまは見せ方だけ: 出来事を読んで値を動かす。試合の計算には触れない。DOM には触らない。実況に「ボルテージ」とは言わせない */
+   値は2つ持つ: 試合の計算が使う M.volt(選手への影響)と、画面が見せ終わった出来事で動かす G.volt(歓声・実況)。同じ式なので、同じ所を通る。
+   DOM には触らない。実況に「ボルテージ」とは言わせない */
 /** この試合の熱さ(上がる量と元の温度に掛ける)。大会の格・決勝・リーグの終盤の上位争い */
 function voltHeat(S,fx){
   const K=TUNING.volt.heat, C=COMPS[fx.comp];
@@ -52,6 +53,19 @@ function voltEvent(V,ev){
 /** 熱の段: 0 静か / 1 熱い / 2 最高潮。熱いほうのチームで見る */
 const voltLv=V=>{ const x=Math.max(V.H,V.A), L=TUNING.volt.lv; return x>=L[1]?2:x>=L[0]?1:0; };
 
+/** 熱の受けやすさ: 年齢 × 性格。若いほど・熱血漢ほどあてられ、熟練とクールな選手は動じない */
+function heatSens(c){
+  const K=TUNING.volt.on, a=c.age||26; let i=0; while(i<K.band.length&&a>K.band[i])i++;
+  return K.age[i]*(K.pers[persIdOf(c.id)]||1);
+}
+/** 1手の始め: 前の手までの出来事で熱を動かし、選手ごとの熱(heat)と能力への掛け率(hk)を出す。乱数は使わない */
+function refreshVolt(M){
+  const V=M.volt, K=TUNING.volt.on;
+  while(M.vi<M.events.length)voltEvent(V,M.events[M.vi++]);
+  for(const T of [M.home,M.away]){ const v=V[T.side]/100, up=K.eff*(1+K.tail*Math.max(0,(V.gap[T.side]-K.tailFrom)/(1-K.tailFrom)));   // はっきり力が下のチームにだけ追い風
+    for(const p of T.players){ if(p.hs==null)p.hs=heatSens(p.c); p.heat=v*p.hs; p.hk=1+up*p.heat; } }
+}
+
 /* 物語の一言(実況の帯は1行なので 20 字まで) */
 const VOLT_STORY={
   upLead:["なんと先制！ 番狂わせの予感です！","格上から先に奪いました！","先に動いた！ 会場がざわついています！"],
@@ -65,6 +79,7 @@ const VOLT_STORY={
   hot:["スタンドが立ち上がりました！","声援が一段と大きくなります！","手拍子が鳴りやみません！"],
   peak:["もう何も聞こえない！ 大歓声です！","スタジアムが揺れています！！"],
   duel:["両チーム、一歩も引きません！","息をするのも忘れる展開です！"],
+  over:["{a}、熱くなりすぎたか！","{a}、気持ちが前に出すぎた！"],   // 熱くなった選手の反則
   hush:["スタンドが静まりかえっています","重たい空気が流れています"],
 };
 /* 熱い試合のときだけ、ふつうの文に代わる言葉。{a} 撃った選手 / {b} 止めた選手 */

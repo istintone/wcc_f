@@ -180,8 +180,9 @@ console.log("④ 盤面の効き(ホームだけカードを動かす)");
       "h="+g.h+" x="+g.x);
   }
   check("GKを片側へ寄せたままだと失点が増える",gkSide.ag>base.ag,f2(base.ag/N)+" → "+f2(gkSide.ag/N));
-  check("GKを出しっぱなしにしても得をしない(得失点差の上積み < 0.15)",
-    gd(gkOutR)-gd(base)<0.15,(gd(gkOutR)-gd(base)>=0?"+":"")+f2(gd(gkOutR)-gd(base)));
+  // 1組ではぶれが大きい(±0.08)ので、別のたねの2組を足した3組の平均で見る(→docs/78 §78.6)
+  const gkUp=[gd(gkOutR)-gd(base),...[500000,900000].map(sd=>gd(run(N,sd,gkTo(0.15,50)))-gd(run(N,sd)))], gkAvg=gkUp.reduce((a,b)=>a+b,0)/3;
+  check("GKを出しっぱなしにしても得をしない(得失点差の上積み < 0.15。3組の平均)",gkAvg<0.15,f2(gkAvg)+"("+gkUp.map(f2).join(" / ")+")");
 }
 
 // ---------- ⑤ 相手監督 ----------

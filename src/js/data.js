@@ -1452,4 +1452,6 @@ TUNING.tempo={ backH:0.40, back:1, midH:0.62, mid:1, brkN:2, brk:0.90, lateMin:8
 // lv … 熱い・最高潮の線 / full … 歓声が最大になる熱 / upset … 番狂わせと呼ぶ格差 / say* … 空気の一言の間(分)と1試合の数 / duel・hush … 終盤の競り合い・静まる条件 / crowd … 歓声に足す幅・静かなときに引く分・音の高さ(Hz)
 TUNING.volt={ heat:{ FR:0.6, LG:0.8, LGL:1.0, lgFrom:10, lgTop:3, E:0.9, D:0.9, C:1.0, B:1.0, A:1.2, S:1.2, final:1.3, rival:1.2, story:1.5 }, base:15,
   add:{ skill:0.5, shot:1.8, block:2, save:4, lead:35, tie:45, back:28, more:12 }, gap:5, under:0.3, pull:0.25, soft:130, cool:0.010,
-  lv:[45,68], full:70, upset:0.5, lateMin:78, sayGap:9, sayMax:4, duelMin:83, duelV:40, hushMin:60, hushV:4, crowd:{ add:0.75, low:0.12, hz:[520,1150] }, flash:[0.45,16] };
+  lv:[45,68], full:70, upset:0.5, lateMin:78, sayGap:9, sayMax:4, duelMin:83, duelV:40, hushMin:60, hushV:4, crowd:{ add:0.75, low:0.12, hz:[520,1150] }, flash:[0.45,16],
+  // on … 選手への影響(熱 100・受けやすさ 1 のとき)。eff 能力 / tire 疲れ / foul 反則 / tail 力が下のチームの上乗せ(格差が tailFrom を越えた分だけ) / band・age 年齢の区切りと受けやすさ / pers 性格 / over・overMax … 実況が「熱くなりすぎた」と言う選手の熱と、1試合の数
+  on:{ over:0.5, overMax:2, eff:0.05, tire:0.15, foul:0.30, tail:1.5, tailFrom:0.4, band:[21,24,28,31], age:[1.5,1.2,1.0,0.6,0.3], pers:{ hot:1.3, compet:1.3, cheer:1.1, mypace:0.7, craft:0.7, cool:0.4 } } };

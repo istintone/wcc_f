@@ -18,10 +18,11 @@ function newMatch(homeDef,awayDef,seed,opts,meta){
   if(typeof htBoardClear==="function")htBoardClear();   // 前の試合のハーフタイムの層が残らないように
   G.seed=seed>>>0;
   G.meta=meta||{ title:"KICK OFF", career:false };
+  { const h=TUNING.volt.heat; if(!opts||!opts.heat)opts=Object.assign({},opts,{ heat:G.meta.lm||G.meta.story?h.story:G.meta.rv?h.rival:h.FR }); }   // 試合の熱さ(→docs/78)
   G.M=createMatch(homeDef||makeTeamDef("azr",false),awayDef||makeTeamDef("ros",true),G.seed,opts);
   G.queue=[]; G.cur=null; G.hold=0; G.playing=false; G.rec=[]; endReplay();
   G.ins={}; G.kpMode=false; G.cutDone=false; G.ko=null; G.koHalf=false; G.koGoal=false; RV.koWait=false; G.calls={ cd:{}, rn:0, cut:false };
-  { const h=TUNING.volt.heat; G.volt=newVolt(G.M,G.M.opts.heat||(G.meta.lm||G.meta.story?h.story:G.meta.rv?h.rival:h.FR)); }   // 会場の熱(→docs/78)
+  G.volt=newVolt(G.M,G.M.volt.heat);            // 会場の熱(→docs/78)。見せる側の値
   viewKickoff();                                // 並び・ボール・カメラ・演出をキックオフのときに(→docs/29 §29.6)
   BD.pendingIn.clear(); BD.kp=null; BD.goals.clear(); BD.sent=[];
   const M=G.M;
@@ -415,6 +416,8 @@ function sayFoul(ev){
   const card=ev.card==="r"?" 🟥一発退場":ev.card==="yr"?" 🟨🟥2枚目で退場":ev.card==="y"?" 🟨警告":"";
   const set=ev.set==="pk"?" → PK！":ev.set==="fk"?" → フリーキック":"";
   say(tag(ev)+nm(ev.by)+"が"+nm(ev.on)+"に反則"+card+set,ev.set==="pk");
+  const p=playerOf(teamOf(G.M,ev.side),ev.by), K=TUNING.volt.on;   // 熱にあてられた選手の反則(→docs/78)。1試合に overMax 本まで
+  if(p&&p.heat>=K.over&&(G.volt.overN||0)<K.overMax){ G.volt.overN=(G.volt.overN||0)+1; say(tag(ev)+voltLine({ k:"over" },ev).split("{a}").join(nm(ev.by)),false,"heat"); }
 }
 function statsHtml(){
   const H=G.M.home, A=G.M.away, tot=H.st.steps+A.st.steps||1;

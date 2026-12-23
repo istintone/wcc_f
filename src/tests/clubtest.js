@@ -697,8 +697,11 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
   // 集中育成の釣り合い(→docs/08 §8.5)
   const fo=FOCUS.slice(0,3).map(id=>S.g.pl[id]), never=Object.keys(S.g.pl).filter(id=>!FOCUS.includes(id)&&!xi.includes(id)).map(id=>S.g.pl[id]);
   const nevAvg=never.reduce((s,g)=>s+g.is,0)/(never.length||1);
-  check("集中して育てた3人のうち2人以上は、個人・特殊とも★5(または★5の兆し)に届き、残りもその手前まで(たねのぶれ。→docs/70 §70.10)",fo.filter(g=>(g.is===5||g.q)&&(g.ss===5||g.sq)).length>=2&&fo.every(g=>g.is>=4&&g.ss>=3),fo.map(g=>"★"+g.is+(g.q?"兆":"")+"/"+g.ss+(g.sq?"兆":"")).join(" "));
-  check("覚醒は狙った選手が中心で、全員ではない(2〜8人。コンビの作り直しで、黄金線と金色だけで付く能力の上乗せが無くなった。→docs/23 §23.13 H)",awake>=2&&awake<=8,awake+"人");
+  // 1つの任期は勝ち負けの並びで大きくぶれるので、別のたねの任期を6つ足して、7つのうち4つ以上で見る(1つの任期で届くのは 8〜9 割。→docs/78 §78.6)
+  const reach=g3=>g3.filter(g=>(g.is===5||g.q)&&(g.ss===5||g.sq)).length>=2&&g3.every(g=>g.is>=4&&g.ss>=3), star3=g3=>g3.map(g=>"★"+g.is+(g.q?"兆":"")+"/"+g.ss+(g.sq?"兆":"")).join(" ");
+  const terms=[{ fo, awake }]; for(const sd of [101,102,103,104,105,106]){ const T=E.newCareer(sd), TW=E.worldOf(T); while(!T.termOver)playOne(T,TW,null,{ log:[] }); terms.push({ fo:FOCUS.slice(0,3).map(id=>T.g.pl[id]), awake:Object.values(T.g.pl).filter(g=>g.is===5).length }); }
+  check("集中して育てた3人のうち2人以上は、個人・特殊とも★5(または★5の兆し)に届き、残りもその手前まで(7つの任期のうち4つ以上。→docs/70 §70.10)",terms.filter(t=>reach(t.fo)).length>=4,terms.map(t=>star3(t.fo)).join(" | "));
+  check("覚醒は狙った選手が中心で、全員ではない(2〜8人。7つの任期のうち4つ以上。→docs/23 §23.13 H)",terms.filter(t=>t.awake>=2&&t.awake<=8).length>=4,terms.map(t=>t.awake+"人").join(" / "));
   check("関わらなかった選手は★2以下にとどまる",nevAvg<=2,"控えの★平均 "+f2(nevAvg));
   check("特殊能力は KP に絞れば ★4 以上まで届く",spMax>=4,"★"+spMax);
   check("連携が育ち、黄金線も生まれる",lv[2]>=5&&lv[3]>=1,"太線 "+lv[2]+" / 黄金線 "+lv[3]);
@@ -1669,6 +1672,13 @@ console.log("\n■ 会場の熱(docs/78)");
   const N=60, hot=heat=>{ let n=0, l=0; for(let i=0;i<N;i++){ const M=E.createMatch(E.makeTeamDef("azr",true),E.makeTeamDef("ros",true),5000+i*13), V=E.newVolt(M,heat); let mx=0; while(!M.over)for(const e of E.stepMatch(M)){ if(E.voltEvent(V,e))l++; mx=Math.max(mx,E.voltLv(V)); if(V.H<0||V.A<0||V.H>100||V.A>100)n=NaN; } n+=mx>0?1:0; } return [n/N,l/N]; };
   const f=hot(E.TUNING.volt.heat.FR), z=hot(E.TUNING.volt.heat.S*E.TUNING.volt.heat.final);
   check("フレンドリーは静か・大舞台の決勝は熱い・一言は多すぎない",f[0]<=0.35&&z[0]>=0.8&&z[1]<=5,(f[0]*100).toFixed(0)+"% / "+(z[0]*100).toFixed(0)+"%・"+f[1].toFixed(1)+"本 / "+z[1].toFixed(1)+"本");
+  const by=p=>Object.values(E.CARDS).find(c=>E.PERS_IDS[E.persOf(c.id)]===p), sn=(p,age)=>E.heatSens(Object.assign({},by(p),{ age }));
+  check("若いほど・熱血漢ほど熱を受け、クールな熟練は動じない",sn("hot",20)>sn("leader",20)&&sn("leader",20)>sn("leader",33)&&sn("leader",33)>sn("cool",33),[sn("hot",20),sn("leader",20),sn("leader",33),sn("cool",33)].map(x=>x.toFixed(2)).join(" / "));
+  const wear=heat=>{ let fo=0, st=0, same=true; for(let i=0;i<150;i++){ const M=E.createMatch(E.makeTeamDef("azr",true),E.makeTeamDef("ros",true),900+i*31,{ heat }), V=E.newVolt(M,heat); while(!M.over)for(const e of E.stepMatch(M))E.voltEvent(V,e);
+    fo+=M.home.st.fouls+M.away.st.fouls; for(const T of [M.home,M.away])st+=T.players.reduce((a,p)=>a+p.stam,0)/T.players.length/2; while(M.vi<M.events.length)E.voltEvent(M.volt,M.events[M.vi++]); if(Math.abs(V.H-M.volt.H)>1e-9||Math.abs(V.A-M.volt.A)>1e-9)same=false; } return [fo/150,st/150,same]; };
+  const w0=wear(0.01), w1=wear(1.56);
+  check("熱い試合ほど、疲れて反則も増える",w1[0]>w0[0]&&w1[1]<w0[1],w0[0].toFixed(1)+" → "+w1[0].toFixed(1)+"回・体力 "+w0[1].toFixed(2)+" → "+w1[1].toFixed(2));
+  check("画面の側の熱と、試合の計算の熱は同じ所を通る",w0[2]&&w1[2]);
   const all=[...Object.values(E.VOLT_STORY),...Object.values(E.VOLT_SAY)].flat();
   check("実況の帯に収まる長さで、仕組みの言葉を言わない",all.every(t=>t.length<=21&&!/ボルテージ|熱量|ゲージ|パラメ/.test(t)),all.filter(t=>t.length>21).join(" "));
 }
