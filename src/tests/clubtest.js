@@ -620,7 +620,7 @@ console.log("⑥ 育成(1任期を、検証用の方針で育てながら回す)
     E.doTalk(U,"h07");
     check("ケガの選手はケアで手当てでき、「不調」以上に戻る",U.g.pl.h07.mot>=2,E.MOT_LABEL[U.g.pl.h07.mot]);
     // 頻度(試合の中で、自チーム)
-    let hurt=0; const N=600, tm=Object.keys(E.TEAMS).filter(k=>E.TEAMS[k].real);
+    let hurt=0; const N=2400, tm=Object.keys(E.TEAMS).filter(k=>E.TEAMS[k].real);
     for(let i=0;i<N;i++){ const M=E.simulateMatch(E.makeTeamDef("azr",false),E.makeTeamDef(tm[i%tm.length],true),8100+i);
       hurt+=M.events.filter(e=>e.type==="injury"&&e.side==="H").length; }
     check("ケガは自チームで 9〜18 試合に1回",N/hurt>=9&&N/hurt<=18,"1回/"+f2(N/hurt)+"試合");

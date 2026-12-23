@@ -137,13 +137,12 @@ function syncBoard(M){
   infoLive();   // 開いている選手の帯の体力(→docs/67)
 }
 
-/* ---- 相手チームの札と球(→docs/75 §75.4) ---- */
+/* ---- 相手チームの札(→docs/75 §75.4) ---- */
 function buildOpps(){
   if(!BD.opps){
     BD.opps=document.createElement("div"); BD.opps.id="opps"; BD.board.insertBefore(BD.opps,BD.cards);
-    BD.ball=document.createElement("i"); BD.ball.id="opBall"; BD.board.appendChild(BD.ball);
   }
-  BD.opps.textContent=""; BD.opp=new Map(); BD.bp=null;
+  BD.opps.textContent=""; BD.opp=new Map();
 }
 /** 相手のフィールドの選手を、自分の札と同じ目盛りに置く(両チームの隊列は同じだけ動くので、重ねれば試合の中でもそばに居る)。色は試合の判定の空き具合 */
 function syncOpps(M){
@@ -159,24 +158,6 @@ function syncOpps(M){
     el.style.backgroundColor="rgba("+V.calm.map((v,i)=>i<3?Math.round(lerp(v,V.red[i],r)):lerp(v,V.red[i],r).toFixed(3)).join(",")+")";
   }
   for(const [id,el] of BD.opp)if(!on.has(id)){ el.remove(); BD.opp.delete(id); }   // 交代・退場
-}
-/** 球。蹴っている間は飛んでいる所、そうでなければ持っている選手の札の右下の角(名前と数字を隠さない)。描くだけ */
-function drawBoardBall(dt){
-  const M=G.M, b=BD.ball;
-  if(!b||!M)return;
-  const show=!!M.ball&&!G.replay&&!RV.koWait; b.style.display=show?"":"none";
-  if(!show){ BD.bp=null; return; }
-  const w=BD.board.clientWidth, h=BD.board.clientHeight, V=TUNING.view.opp, ev=G.cur, hp=M.ball.holder;
-  let x, y;
-  const el=ev&&/^(pass|cross|shot)$/.test(ev.type)?null:BD.map.get(hp.id)||BD.opp.get(hp.id);
-  if(el){ x=parseFloat(el.style.left)/100*w+V.dx; y=parseFloat(el.style.top)/100*h+V.dy; }
-  else{   // 札は隊列の動きを含まない位置に出ているので、球もそのぶんを引く。ゴールの近くでは引かない
-    const u=RV.ball[0], s=(u-0.5)*TUNING.block.shiftK*(1-Math.pow(Math.abs(2*u-1),V.edge)), q=bdPos(clamp(u-s,0,1),RV.ball[1]*100);
-    x=q[0]/100*w; y=q[1]/100*h;
-  }
-  const k=BD.bp?1-Math.exp(-dt*G.speed/V.tau):1, p=BD.bp||[x,y];
-  BD.bp=[lerp(p[0],x,k),lerp(p[1],y,k)];
-  b.style.transform="translate("+BD.bp[0].toFixed(1)+"px,"+BD.bp[1].toFixed(1)+"px)";
 }
 
 /* ---- 盤面のカードを動かす ---- */

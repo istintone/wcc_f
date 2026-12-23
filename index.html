@@ -7962,14 +7962,12 @@ body.ht-board #hud .clk>:not(#hfGo){display:none!important}
 #club .en-fd .en-stamp{width:58px;height:58px;font-size:14px;right:16px;bottom:16px}
 #club .en-keep{align-self:stretch}
 
-/* 相手チームの札と球(試合の盤面。→docs/75 §75.4)。クラス名は op- で始める */
+/* 相手チームの札(試合の盤面。→docs/75 §75.4)。クラス名は op- で始める */
 #opps{position:absolute;inset:0;pointer-events:none;transition:opacity .3s}
 #opps .op-c{position:absolute;width:44px;height:53px;margin:-26.5px 0 0 -22px;border-radius:5px;transform:scale(var(--k,1));
   color:rgba(255,255,255,.82);font:italic 800 19px/53px var(--f-num,sans-serif);text-align:center;
   transition:left .5s linear,top .5s linear,background-color .5s linear}
-#opBall{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;z-index:4;pointer-events:none;
-  background:radial-gradient(circle at 35% 30%,#fff 45%,#c9ccd2);border:1.5px solid #14161a;box-shadow:0 3px 4px rgba(0,0,0,.5);box-sizing:border-box}
-body.ht-board #opps,body.ht-board #opBall{opacity:0}
+body.ht-board #opps{opacity:0}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -8461,8 +8459,8 @@ const TUNING={
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
-    // 盤面の相手の札と球(→docs/75 §75.4)。calm/red … ふだんの色と危険な色 [赤,緑,青,濃さ] / dx・dy … 球を置く札の角(px) / tau … 球のなめらかさ(ms) / edge … ゴールの近くで隊列の動きを引かなくなる鋭さ
-    opp:{ calm:[10,14,20,0.42], red:[214,18,44,0.74], dx:19, dy:27, tau:110, edge:8 },
+    // 盤面の相手の札(→docs/75 §75.4)。calm/red … ふだんの色と危険な色 [赤,緑,青,濃さ]
+    opp:{ calm:[10,14,20,0.42], red:[214,18,44,0.74] },
     // ボールを持たない選手の動き(見た目だけ。→docs/07 §7.15)。1人ずつ独立して動く
     //   driftH/driftX … その場のゆらぎ(高さ・左右)/ runRate … 攻めているとき、1秒あたりに走り込みを始める率(スキルの向きで増減)
     //   runH/runX … 走り込みの深さ・横の幅 / runMs … 走り込みの長さ / press/pressN … 守るときボールへ寄せる割合と人数
@@ -18847,13 +18845,12 @@ function syncBoard(M){
   infoLive();   // 開いている選手の帯の体力(→docs/67)
 }
 
-/* ---- 相手チームの札と球(→docs/75 §75.4) ---- */
+/* ---- 相手チームの札(→docs/75 §75.4) ---- */
 function buildOpps(){
   if(!BD.opps){
     BD.opps=document.createElement("div"); BD.opps.id="opps"; BD.board.insertBefore(BD.opps,BD.cards);
-    BD.ball=document.createElement("i"); BD.ball.id="opBall"; BD.board.appendChild(BD.ball);
   }
-  BD.opps.textContent=""; BD.opp=new Map(); BD.bp=null;
+  BD.opps.textContent=""; BD.opp=new Map();
 }
 /** 相手のフィールドの選手を、自分の札と同じ目盛りに置く(両チームの隊列は同じだけ動くので、重ねれば試合の中でもそばに居る)。色は試合の判定の空き具合 */
 function syncOpps(M){
@@ -18869,24 +18866,6 @@ function syncOpps(M){
     el.style.backgroundColor="rgba("+V.calm.map((v,i)=>i<3?Math.round(lerp(v,V.red[i],r)):lerp(v,V.red[i],r).toFixed(3)).join(",")+")";
   }
   for(const [id,el] of BD.opp)if(!on.has(id)){ el.remove(); BD.opp.delete(id); }   // 交代・退場
-}
-/** 球。蹴っている間は飛んでいる所、そうでなければ持っている選手の札の右下の角(名前と数字を隠さない)。描くだけ */
-function drawBoardBall(dt){
-  const M=G.M, b=BD.ball;
-  if(!b||!M)return;
-  const show=!!M.ball&&!G.replay&&!RV.koWait; b.style.display=show?"":"none";
-  if(!show){ BD.bp=null; return; }
-  const w=BD.board.clientWidth, h=BD.board.clientHeight, V=TUNING.view.opp, ev=G.cur, hp=M.ball.holder;
-  let x, y;
-  const el=ev&&/^(pass|cross|shot)$/.test(ev.type)?null:BD.map.get(hp.id)||BD.opp.get(hp.id);
-  if(el){ x=parseFloat(el.style.left)/100*w+V.dx; y=parseFloat(el.style.top)/100*h+V.dy; }
-  else{   // 札は隊列の動きを含まない位置に出ているので、球もそのぶんを引く。ゴールの近くでは引かない
-    const u=RV.ball[0], s=(u-0.5)*TUNING.block.shiftK*(1-Math.pow(Math.abs(2*u-1),V.edge)), q=bdPos(clamp(u-s,0,1),RV.ball[1]*100);
-    x=q[0]/100*w; y=q[1]/100*h;
-  }
-  const k=BD.bp?1-Math.exp(-dt*G.speed/V.tau):1, p=BD.bp||[x,y];
-  BD.bp=[lerp(p[0],x,k),lerp(p[1],y,k)];
-  b.style.transform="translate("+BD.bp[0].toFixed(1)+"px,"+BD.bp[1].toFixed(1)+"px)";
 }
 
 /* ---- 盤面のカードを動かす ---- */
@@ -27962,7 +27941,7 @@ function frame(ts){
   // 監督室や場面に隠れている間は描かない(電池)。試合の画面が見えている間だけ
   const hidden=document.getElementById("club").classList.contains("on")||document.getElementById("scene").classList.contains("on");
   // 描画で1度つまずいても試合は止めない(→docs/63 A9): 選手の位置を捨てて、次のコマで並べ直す
-  if(!hidden)try{ drawFrame(G,dt); drawBoardBall(dt); }catch(e){ RV.vis.clear(); RV.fx=[]; RV.trail=[]; if(!G.drawErr){ G.drawErr=true; console.error(e); } }
+  if(!hidden)try{ drawFrame(G,dt); }catch(e){ RV.vis.clear(); RV.fx=[]; RV.trail=[]; if(!G.drawErr){ G.drawErr=true; console.error(e); } }
   // 攻め込むほど歓声が大きい(どちらのゴールに近いか)
   if(G.playing&&G.M&&G.M.ball)sndCrowdLevel(Math.max(0,(G.M.ball.h-0.62)/0.38));
   requestAnimationFrame(frame);
