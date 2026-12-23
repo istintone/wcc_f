@@ -70,7 +70,7 @@ def main():
         print("公開しなかったので、リリースバージョンを", old, "に戻した")
         raise
     run(["git", "add", "VERSION", "index.html"])
-    run(["git", "commit", "-q", "-m", "公開 VER " + new + "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>", "--", "VERSION", "index.html"])   # ほかに変えたものは巻き込まない
+    run(["git", "commit", "-q", "-m", "公開 VER " + new + "\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>", "--", "VERSION", "index.html"])   # ほかに変えたものは巻き込まない
     run(["git", "push"])
     print("公開した(VER %s)。数分で https://istintone.github.io/wcc_f/ に反映される" % new)
 
