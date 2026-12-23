@@ -527,8 +527,11 @@ function startEvent(ev){
       const nx=i=>{ if(i<q.length)cutIn(q[i].p.c,q[i].T.side,TUNING.rare.cutMs-60,()=>nx(i+1)); }; nx(0); }
   }
   if(ev.type==="shot"&&ev.mv&&ev.mv!==RARE_MOVES.godsave.label)mvFlash(ev);      // ロングシュート・オーバーヘッドは撃つ前に
-  if(ev.type==="shot")sndKick();
   ev.dur=ev.type==="shot"?P.shotMs:ev.type==="kickoff"?P.kickMs:ev.type==="cross"?P.stepMs*1.3:P.stepMs;
+  // 緩急(→docs/77): 等速のときだけ、1手の長さと蹴る前の溜めを変える。リプレイは元の長さ(dur0)で流す
+  const tp=G.speed===1&&G.tpm?G.tpm.get(ev):null;
+  ev.dur0=ev.dur; G.tmK=tp?tp.k:1; ev.dur*=G.tmK; G.heat=!!(tp&&tp.hot); G.pre=!!(tp&&tp.pre);
+  if(tp&&tp.pre)G.hold=Math.max(G.hold||0,tp.pre);
   // セットプレー(→docs/29 §29.6): 蹴る前に帯を出し、その間(試合は止まる)に並び・ボールを置く位置を見せる
   const spk=ev.type==="cross"&&ev.sp?ev.sp:ev.type==="shot"&&(ev.sp==="fk"||ev.sp==="pk")?ev.sp:null;
   // 大きな帯は PK と直接 FK だけ。コーナーキックとクロスのフリーキックは帯を出さず、並びを見せる間だけ短く止める(→docs/69 C10)
@@ -539,6 +542,7 @@ function startEvent(ev){
   if(ev.type==="kickoff"||(lr&&lr.side!==ev.side))G.rec=[];
   G.rec.push(ev); if(G.rec.length>P.replayN)G.rec.shift();
   (G.snaps||(G.snaps=new WeakMap())).set(ev,viewSnap());   // リプレイを始める位置(この出来事が始まったときの描画)
+  if(ev.type==="shot"){ if(G.hold>0)G.kick=true; else sndKick(); }   // 溜めがあれば、明けて蹴るときに鳴らす
   G.cur=ev; G.curT=0;
   $("hudClock").textContent=ev.min+(ev.at?"+":"'");
   sayStart(ev);
@@ -546,7 +550,7 @@ function startEvent(ev){
 function endEvent(ev){
   const P=TUNING.play;
   if(ev.type==="offside"){ G.hold=P.foulHold; return; }
-  if(ev.type!=="shot"){ if(ev.mv)mvFlash(ev); return; }
+  if(ev.type!=="shot"){ const tp=G.speed===1&&G.tpm?G.tpm.get(ev):null; if(tp&&tp.hold)G.hold=Math.max(G.hold||0,tp.hold); if(ev.mv)mvFlash(ev); return; }
   sayShotEnd(ev);
   if(ev.res==="save"&&ev.mv===RARE_MOVES.godsave.label){ mvFlash(ev); return; }   // 神セーブ
   if(ev.res==="goal"){
@@ -586,6 +590,7 @@ function advance(dt){
   if(G.hold>0){
     G.hold-=dt;
     if(G.hold<=0&&G.flash){ $("flash").className=""; G.flash=false; }
+    if(G.hold<=0){ G.pre=false; if(G.kick){ G.kick=false; sndKick(); } }
     return;
   }
   if(G.replay){ stepReplay(dt); return; }
@@ -598,6 +603,8 @@ function advance(dt){
     if(G.M.over)return;
     if(G.stopAt&&matchMin(G.M)>=G.stopAt){ G.stopAt=0; setPlaying(false); return; }
     G.queue=stepMatch(G.M);
+    if(!G.tp||G.tp.M!==G.M){ G.tp=newTempo(); G.tp.M=G.M; G.tpm=new WeakMap(); G.kick=G.pre=G.heat=false; G.tmK=1; }   // 緩急(→docs/77)
+    tempoOf(G.M,G.queue,G.tp).forEach((t,i)=>{ if(t)G.tpm.set(G.queue[i],t); });
     $("btnShoot").classList.toggle("armed",G.M.home.shootOrder>0); updateInsTags();
     BD.kp=null;                              // KP の指定はエンジンに渡った
     updateStyleBar();
@@ -648,6 +655,7 @@ function stepReplay(dt){
   }
   const ev=R.list[R.i++];
   if(!ev){ endReplay(); G.hold=P.replayEnd; return; }
+  if(ev.dur0)ev.dur=ev.dur0;
   G.cur=ev; G.curT=0;
 }
 function endReplay(){
@@ -664,7 +672,7 @@ function frame(ts){
   // 描画で1度つまずいても試合は止めない(→docs/63 A9): 選手の位置を捨てて、次のコマで並べ直す
   if(!hidden)try{ drawFrame(G,dt); }catch(e){ RV.vis.clear(); RV.fx=[]; RV.trail=[]; if(!G.drawErr){ G.drawErr=true; console.error(e); } }
   // 攻め込むほど歓声が大きい(どちらのゴールに近いか)
-  if(G.playing&&G.M&&G.M.ball)sndCrowdLevel(Math.max(0,(G.M.ball.h-0.62)/0.38));
+  if(G.playing&&G.M&&G.M.ball){ const C=TUNING.tempo.crowd; if(G.pre)sndCrowdLevel(C[1],0.08); else sndCrowdLevel(Math.max(0,(G.M.ball.h-0.62)/0.38)+(G.heat?C[0]:0),G.heat?0.2:0.5); }
   requestAnimationFrame(frame);
 }
 

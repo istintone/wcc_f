@@ -1628,5 +1628,22 @@ console.log("\n■ 決め手の場面(docs/76)");
   S.played=5; E.handKeep(S,M,{ opp:"ros", label:"" });
   check("任期でいちばんの場面が残り、最終号の一行になる",/ゴール$/.test(E.handTermText(S)),E.handTermText(S));
 }
+console.log("\n■ 試合の緩急(docs/77)");
+{
+  const P=E.TUNING.play, K=E.TUNING.tempo; let on=0, off=0, hot=0, pre=0, ng=0, twice=0, same=true; const N=60;
+  for(let i=0;i<N;i++){
+    const mk=()=>E.createMatch(E.makeTeamDef("azr",true),E.makeTeamDef("ros",true),4000+i*17), M=mk(), R=mk(), st=E.newTempo(); let side=null, used=false;
+    while(!M.over){ const L=E.stepMatch(M), T=E.tempoOf(M,L,st); E.stepMatch(R);
+      L.forEach((e,j)=>{ const t=T[j]; if(!t)return; if(e.side!==side){ side=e.side; used=false; }
+        const d=e.type==="shot"?P.shotMs:e.type==="kickoff"?P.kickMs:e.type==="cross"?P.stepMs*1.3:P.stepMs; off+=d; on+=d*t.k+t.pre+t.hold;
+        if(t.pre)pre++; if(t.hold||t.hot&&e.type!=="shot"){ hot++; if(!e.ok)ng++; if(used)twice++; used=true; } }); }
+    if(JSON.stringify(M.events)!==JSON.stringify(R.events))same=false;
+  }
+  check("緩急は試合の出来事を変えない",same);
+  check("手を見せる時間の合計は、前と ±5% 以内",Math.abs(on/off-1)<=0.05,(on/off).toFixed(3)+" / "+(on/N/1000).toFixed(0)+"秒");
+  check("勝負どころは1試合に数回(3〜8)",hot/N>=3&&hot/N<=8,(hot/N).toFixed(1)+"回・溜め "+(pre/N).toFixed(1)+"回");
+  check("通らなかったパスも同じようにゆっくりになる(流れで結果が読めない)",ng>0&&ng<hot,(ng/hot*100).toFixed(0)+"%");
+  check("勝負どころは1回の攻撃で1度",!twice);
+}
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);

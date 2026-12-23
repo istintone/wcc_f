@@ -104,12 +104,12 @@ function sndCrowd(on){
     SND.crowd=null; SND.crowdGain=null;
   }
 }
-function sndCrowdLevel(lv){
+function sndCrowdLevel(lv,tc){                  // tc … 変わる速さ(秒。小さいほど急)。1 を超える分は勝負どころ(→docs/77)
   if(!SND.crowdGain)return;
-  lv=Math.max(0,Math.min(1,lv));
+  lv=Math.max(0,Math.min(1.5,lv));
   if(Math.abs(lv-SND.crowdLv)<0.05)return;
   SND.crowdLv=lv;
-  SND.crowdGain.gain.setTargetAtTime(0.05+lv*0.09,now(),0.5);
+  SND.crowdGain.gain.setTargetAtTime(0.05+lv*0.09,now(),tc||0.5);
 }
 /** ゴールの歓声(どっと沸いて、長く残る) */
 function sndGoal(mine){

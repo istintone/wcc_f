@@ -369,7 +369,8 @@ function drawFrame(G,dt){
   const c=RV.ctx, M=G.M;
   if(!M||!RV.w)return;
   // 倍速では試合の時間が速く進むので、描画の動き(走り・反応の間・ボールの滑らかさ)にも同じ倍率を掛ける(→docs/29。2026-12-02 オーナーの指摘)
-  RV.spd=G.playing&&G.speed>1?G.speed:1;
+  // 緩急(→docs/77)でも同じ: 手をゆっくり見せる間は、選手の走りもゆっくりにする
+  RV.spd=G.playing&&G.speed>1?G.speed:G.playing&&!G.replay&&G.tmK?1/G.tmK:1;
   camUpdate(dt);                             // 中継のカメラ(前のコマのボールを追う)
   drawPitch();
 
