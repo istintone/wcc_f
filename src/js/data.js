@@ -87,6 +87,9 @@ const TUNING={
   //   dgFrom/dgSpan … 盤面の赤(危険)。自陣のゴールからこの高さより近いと赤くなり始める
   open:{ from:0.09, span:0.06, low:0.35, up:8, down:1, still:0.025, keep:0.5, form:0.85, floor:0, at:10, recv:0.4, q:0.15, acc:0.10, shot:0.24, blk:0.25, base:1.06,
          drift:{ every:50, on:18, rx:18, rh:0.08, sp:1, cost:0.15 }, dgFrom:0.54, dgSpan:0.15 },
+  // 決め手の場面(→docs/76)。監督の手が効いたと数える条件: move … 動かした幅 / keep … 動かしてから何手まで / up … 動かしてから増えた空き / hot … 危ない相手とみなす赤さ / off … 塞いだとみなす空き
+  //   重さ: goal ゴール / win 決勝点 / tie 同点弾 / late 終盤(lateMin 分から) / as アシストは少し軽く / ord 重なったときの順 / stop 止めた・block シュートを止めた / final 決勝の試合 / gap 同じ種類の場面を、話と記事にするまで空ける試合数(決勝点・同点弾は半分)
+  hand:{ move:0.05, keep:45, up:0.3, open:0.4, hot:0.35, off:0.1, close:12, goal:10, win:6, tie:4, late:2, lateMin:75, as:2, ord:{ open:0, sub:0.5, shoot:1 }, stop:3, block:2, final:8, gap:{ open:1, sub:2, shoot:4, stop:4 } },
   // パスの受け手
   recv:{ sigH:0.20, sigX:0.22, atk:1.2, qMin:0.45, pull:0.5, wgIn:0.35 },
   // ボールの進み方

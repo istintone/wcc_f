@@ -20,7 +20,7 @@ function teNews(S,e){
     '<h2 class="'+(len>5?'s':len>3?'m':'')+'">'+(x.titles?'<small>'+x.titles+'冠</small>':'')+'<span>'+t.name+'</span></h2>'+
     '<div class="te-cols">'+tePhoto(S,e)+'<div class="te-sd">'+cell(x.w,"勝")+cell(x.d,"分")+cell(x.l,"敗")+cell(Math.round(x.money),"億")+'</div></div>'+
     (cups.length?'<span class="te-cups'+(cups.length>6?' s':'')+'">'+cups.map(k=>'<i>'+trophyIconSvg(k,true)+(n[k]>1?'<b>×'+n[k]+'</b>':'')+'</i>').join("")+'</span>':'')+
-    '<div class="te-st">'+cell(x.awake,"覚醒")+cell(x.gold,"黄金線")+cell(x.kpCh,"KP変更")+cell(x.used,"先発した人")+'</div></section>';
+    '<div class="te-st">'+cell(x.awake,"覚醒")+cell(x.gold,"黄金線")+cell(x.kpCh,"KP変更")+cell(x.used,"先発した人")+'</div>'+(handTermText(S)?'<p class="te-hd">'+handTermText(S)+'</p>':'')+'</section>';
 }
 /** 次の契約書 */
 function teContract(S,e){

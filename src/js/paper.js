@@ -131,6 +131,7 @@ function makeArticle(S,M,L,RT){
   const sub=comp+(L.label?" "+L.label:"")+" ・ "+me+" "+hg+" - "+ag+" "+opp+(pso?"(PK "+pso[0]+"-"+pso[1]+")":"");
   const lead=(scorers.length?"得点は "+scorers.join("・")+"。":"この日は無得点に終わった。")+
     (mvp?" 採点では "+nameOf(CARDS[mvp.id])+" が "+mvp.r.toFixed(1)+" でチーム最高。":"");
+  const hd=typeof handArticle==="function"?handArticle(S,L.hand,v):null;   // 監督の手が決めた場面(→docs/76)
   const quote=S.mgr?S.mgr.name+"監督「"+pick(PAPER_QUOTE[won?"win":lost?"lose":"draw"])+"」":"";
   // ゴシップ欄: 育成・ケガ・ミッション・スタジアムの知らせ + うわさ話1つ
   const side=[];
@@ -154,7 +155,7 @@ function makeArticle(S,M,L,RT){
   for(const x of (S.pside||[]).splice(0))side.unshift(x);   // 出来事の続きの記事(→docs/57)
   if(sc)side.push(sc.txt); else if(v.p)side.push("【うわさ】"+paperFill(pick(PAPER_RUMOR),Object.assign({},v,{ q })));
   const art={ no:S.played, term:S.term, comp:L.comp, label:L.label||"", opp:L.opp, hg, ag, pso:pso||null, kind, topic:"match",
-    head, sub, lead, quote, side:side.slice(0,4), mvp:mvp?{ id:mvp.id, r:mvp.r }:null, photo:mvp?mvp.id:null, scoop:sc&&side.slice(0,4).includes(sc.txt)?sc:null };
+    head:hd&&hd.head&&(kind==="win"||kind==="draw")?hd.head:head, sub, lead:lead+(hd?" "+hd.text:""), quote, side:side.slice(0,4), mvp:mvp?{ id:mvp.id, r:mvp.r }:null, photo:mvp?mvp.id:null, scoop:sc&&side.slice(0,4).includes(sc.txt)?sc:null };
   paperTopic(S,L,art,v,pick,rng);
   paperPages(S,M,L,RT,art,pick);   // 2面・3面(→docs/34)
   return art;

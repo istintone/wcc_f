@@ -3119,6 +3119,7 @@ function finishFixture(M){
     starters:G.meta.starters||[], oppSp:G.meta.oppSp||[], subs:M.home.subs, goals, assists, rate, mvp:RT0.mvp, kpEnd:M.home.kp,
     kpCh:M.events.filter(e=>e.type==="kp"&&e.side==="H").length });
   const L=CL.S.last;
+  if(L){ handKeep(CL.S,M,L); L.hand=handChoose(CL.S,M); }   // この任期でいちばんの場面(→docs/76)
   if(L)addArticle(CL.S,makeArticle(CL.S,M,L,matchRatings(M)));   // クラブ新聞の記事(→docs/07 §7.13)
   if(L)CL.S.mrep=matchReportData(CL.S,M,L,RT0);   // MATCH REPORT の材料(→docs/34 §34.10)
   persist(CL.S);

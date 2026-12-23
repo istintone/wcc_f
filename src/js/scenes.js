@@ -118,9 +118,10 @@ const LOCKER_VOICE={
   mvpD:  ["勝ちきれなかったのが悔しいです。","次こそ決めます。"]
 };
 const NEWS_ORD=["awake","star5","gold","q","star","link"];
-/** 話す選手(最大2人)。知らせの重い順。足りなければ自チームでいちばん採点が高い選手 */
-function lockerSpeakers(last,RT){
+/** 話す選手(最大2人)。監督の手に応えた選手 → 知らせの重い順。足りなければ自チームでいちばん採点が高い選手 */
+function lockerSpeakers(last,RT,hand){
   const S=CL.S, out=[], seen=new Set();
+  if(hand&&CARDS[hand.id]){ const r=RT&&RT.list.find(x=>x.id===hand.id); seen.add(hand.id); out.push({ id:hand.id, kind:"hand", hand, r:r?r.r:null }); }   // 監督の手に応えた選手がいちばんに話す(→docs/76)
   const news=(last&&last.news||[]).slice().sort((a,b)=>NEWS_ORD.indexOf(a.kind)-NEWS_ORD.indexOf(b.kind));
   for(const n of news){
     const id=n.ids.find(x=>!seen.has(x)&&S.g.pl[x]);
@@ -128,7 +129,7 @@ function lockerSpeakers(last,RT){
     seen.add(id); out.push({ id, kind:n.kind, line:n.line });
     if(out.length>=2)return out;
   }
-  if(RT){
+  if(RT&&out.length<2){
     const best=RT.list.filter(x=>x.side==="H"&&!seen.has(x.id)&&CARDS[x.id]).sort((a,b)=>b.r-a.r)[0];
     if(best)out.push({ id:best.id, kind:"mvp", r:best.r });
   }

@@ -127,7 +127,7 @@ function amMvp(A){
 /* ---- LOCKER ROOM ---- */
 /** ロッカールームのページを組む。行の数は、いまのディスプレイの高さに入るだけで分ける */
 function amLocker(A){
-  const S=CL.S, L=A.L, H=A.M.home, gl0=L.gl||[], gset=new Set(gl0), iss=lockerIssue(S), sps=lockerSpeakers(L,A.RT), said=new Set(sps.map(x=>x.line));   // 選手が話した知らせは繰り返さない
+  const S=CL.S, L=A.L, H=A.M.home, gl0=L.gl||[], gset=new Set(gl0), iss=lockerIssue(S), sps=lockerSpeakers(L,A.RT,L.hand), said=new Set(sps.map(x=>x.line));   // 選手が話した知らせは繰り返さない
   const tm=tagMoves(S,gl0.filter(x=>!said.has(x))), on=new Set(S.sq), room=lockerBgHtml(H), T=amStickers(S,L,tm.who.filter(w=>w.id&&on.has(w.id)));
   const page=(cls,html,board,ms)=>()=>({ cls:"am-rm "+cls, ms:ms||"say", html:room+'<h3>LOCKER ROOM</h3>'+html, board });
   const say=(nm,tx,sub)=>'<div class="bb"><b>'+nm+'</b><p>'+tx+'</p>'+(sub?'<em>'+sub+'</em>':'')+'</div>', se=secOf(S), sa=secArt(se.id,"full"), out=[];
@@ -135,7 +135,7 @@ function amLocker(A){
   out.push(page("am-se",(sa?'<img class="who se" src="'+sa+'" alt="">':'')+(iss?'<div class="is"><small>'+iss.lb+'</small><p><b>'+iss.a+(iss.u||"")+'</b><i></i><b>'+iss.b+(iss.u||"")+'</b></p><span>NEXT<b>'+iss.next+'</b></span></div>':'')+
     say(se.name,iss?iss.say+iss.ask:secSay(S,A.res.toLowerCase())),{ lit:iss&&!iss.rest?S.sq.slice(0,11).filter(id=>CARDS[id]&&CARDS[id].pos===AM_PRM[iss.p]):null }));
   for(const sp of sps){ const c=CARDS[sp.id], a=artSrc(c,"play");
-    out.push(page("am-pl",(a?'<img class="who" src="'+a+'" alt="">':'')+say(nameOf(c),'「'+lockerSay(sp,A.res)+'」',sp.line?amBare(sp.line):""),
+    out.push(page("am-pl",(a?'<img class="who" src="'+a+'" alt="">':'')+say(nameOf(c),'「'+(sp.hand?handSay(S,sp.hand):lockerSay(sp,A.res))+'」',sp.hand?sp.hand.min+"' "+(sp.hand.as?"ASSIST":sp.hand.goal?"GOAL":"STOP"):sp.line?amBare(sp.line):""),
       { lit:[sp.id], put:sp.r!=null?[{ id:sp.id, cls:"am-n"+(sp.id===A.RT.mvp?" mv":""), html:'<b>'+rateTxt(sp.r)+'</b>' }]:[] })); }
   // 行: チームのタグ・盤面にいない選手のタグ・育成の知らせ・そのほか・収入
   const mo=lockerMoney((L.lines||[]).filter(x=>!/^カード:/.test(x)&&!gset.has(x)&&!amStat(x)));

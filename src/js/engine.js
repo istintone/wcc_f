@@ -567,7 +567,7 @@ function applyOrders(M,t){
     const T=teamOf(M,side), q=M.orders[side];
     if(T.shootOrder>0)T.shootOrder--;
     for(const o of q){
-      if(o.type==="move"){ const p=playerOf(T,o.id); if(p)placePlayer(p,o.h,o.x); }
+      if(o.type==="move"){ const p=playerOf(T,o.id); if(p){ if(!T.cpu)moveMark(M,p,o.h,o.x); placePlayer(p,o.h,o.x); } }
       else if(o.type==="sub")doSub(M,T,o.out,o.in,t);
       else if(o.type==="shoot")T.shootOrder=TUNING.shot.orderN;      // 自分たちが持っている間、最大 orderN 手(→docs/08 §8.12)
       else if(o.type==="shootCancel")T.shootOrder=0;
@@ -770,10 +770,10 @@ function openEach(M,bh,start,fn){
   });
   const H=at(M.home,bh,false), A=at(M.away,1-bh,true);
   for(const [L,O] of [[H,A],[A,H]])for(const a of L){
-    let d=9;
-    for(const o of O)d=Math.min(d,Math.hypot(o.h-a.h,(o.x-a.x)/100));
+    let d=9, by=null;
+    for(const o of O){ const e=Math.hypot(o.h-a.h,(o.x-a.x)/100); if(e<d){ d=e; by=o.p; } }
     const r=clamp((d-K.from)/K.span,-1,1);
-    fn(a.p,r<0?r*K.low:r);
+    fn(a.p,r<0?r*K.low:r,by);
   }
 }
 /** 開始時の陣形どうしの空き(p.op0)。判定ではここからの差を見る(陣形の組み合わせではなく、動かしたことが効く) */
@@ -785,13 +785,37 @@ function openBase(M){
 function refreshOpen(M){
   const K=TUNING.open;
   if(M.ix===K.at)openBase(M);
-  if(M.ball)openEach(M,M.ball.side==="H"?M.ball.h:1-M.ball.h,false,(p,g)=>{
+  if(M.ball)openEach(M,M.ball.side==="H"?M.ball.h:1-M.ball.h,false,(p,g,by)=>{
     const ran=p.lh!=null&&Math.hypot(p.h-p.lh,(p.ux-p.lx)/100)>K.still;   // 大きく動いた手は、空きにならない
     p.lh=p.h; p.lx=p.ux;
     if(ran&&p.op>0)p.op*=K.keep;
     p.op=g>p.op?ran?p.op:Math.min(g,p.op+1/K.up):Math.max(g,p.op-K.down/K.up);
+    handStep(M,p,by);
   });
 }
+/**
+ * 監督の手の印(→docs/76)。結果には触れない。人が動かした選手だけに付く
+ *   p.hand … 空いた所へ動かして、待って空いた / q.shut … 危なかった相手 q を、寄せて塞いだ味方 { p, ix }
+ */
+function moveMark(M,p,h,x){
+  const K=TUNING.hand, far=(a,b)=>Math.hypot(a.h-b.h,(a.x-b.x)/100);
+  if(p.mvd&&M.ix-p.mvIx>3&&far({ h:p.h, x:p.ux },{ h, x })<K.move)return;   // 置いたあとの小さな直しは、前の動きの続き
+  if(p.mvIx==null||M.ix-p.mvIx>3)p.mv0={ h:p.h, x:p.ux, op:p.op };     // 続けて引っ張っている間は1回の動きに数える
+  p.mvIx=M.ix; p.mvd=far(p.mv0,{ h, x })>=K.move;
+}
+function handStep(M,p,by){
+  const K=TUNING.hand;
+  if(p.mvd&&M.ix-p.mvIx>K.keep)p.mvd=false;
+  p.hand=!!p.mvd&&p.op>=K.open&&p.op-p.mv0.op>=K.up;
+  if(dangerOf(p)>=K.hot)p.hotIx=M.ix;
+  if(p.hotIx!=null&&p.op<=K.off){
+    if(by&&by.mvd&&M.ix-by.mvIx<=K.close&&by.mvIx>=p.hotIx-K.close)p.shut={ p:by, ix:M.ix };
+    p.hotIx=null;
+  }
+  if(p.shut&&(M.ix-p.shut.ix>K.keep||p.op>K.open))p.shut=null;
+}
+/** q(相手)を塞いだ m が、その相手への攻撃を止めたか */
+const shutBy=(q,m)=>q&&m&&q.shut&&q.shut.p===m?q.id:undefined;
 /** 自陣のゴールに近い所で空いている度合い(盤面の赤。0〜1)。相手の選手を渡す */
 function dangerOf(p){ const K=TUNING.open; return p.gk?0:Math.max(0,p.op)*clamp((p.h-(1-K.dgFrom))/K.dgSpan,0,1); }
 /** 相手監督が前の1人(KP。後ろの選手なら、いちばん前の選手)を流す先。基準の位置のまわりで、いちばん空いている所 */
@@ -971,7 +995,7 @@ function stepMatch(M){
   }
   push({ side:T.side, type:ch.kind, by:c.id, to:rc?rc.p.id:null, vs:mk?mk.p.id:null,
     ch:ch.id, label:ch.label, ok, role:c.role, foul:fouled||undefined,
-    sk:ok?ask:undefined, dsk:ok?undefined:dsk, fast:(fast&&ok)||undefined,
+    sk:ok?ask:undefined, dsk:ok?undefined:dsk, stop:!ok&&mk&&!fouled?shutBy(rc?rc.p:c,mk.p)||shutBy(c,mk.p):undefined, fast:(fast&&ok)||undefined,
     mv:ok&&/^mv/.test(ch.id)?ch.label:!ok&&mk&&mk.p.mv==="sliding"&&ch.kind==="carry"?RARE_MOVES.sliding.label:undefined,
     mvBy:ok&&/^mv/.test(ch.id)?c.id:!ok&&mk&&mk.p.mv==="sliding"&&ch.kind==="carry"?mk.p.id:undefined,
     out:(!ok&&!fouled&&ch.kind==="pass"&&(end.x<8||end.x>92))||undefined,
@@ -1137,7 +1161,7 @@ function shoot(M,rng,push,T,D,p,h,x,sp,assist,xk){
       if(bSc>aSc*S.thBlock*(1+W.blk*op)){
         tire(mk.p);
         if(mk.p.fx.blk>1)ev.dsk=mk.p.fxName;
-        ev.res="block"; ev.vs=mk.p.id; ev.dest=[r2(h+(1-h)*0.35),r2(x)];
+        ev.res="block"; ev.vs=mk.p.id; ev.stop=shutBy(p,mk.p); ev.dest=[r2(h+(1-h)*0.35),r2(x)];
         const r=rng();
         if(inBox(h,x)&&r<O.foulBlock){                      // 止めに行った身体の入れ方が反則
           ev.foul=true; push(ev);
@@ -1189,6 +1213,8 @@ function shoot(M,rng,push,T,D,p,h,x,sp,assist,xk){
     T.score++; p.st.goals++;
     ev.res="goal"; ev.hg=M.home.score; ev.ag=M.away.score;
     if(assist&&assist!==p)ev.as=assist.id;       // 記録だけ(採点のアシスト)。判定には使わない
+    if(!sp&&p.hand)ev.hand=true;                 // 監督が空けた(→docs/76)。これも記録だけ
+    if(!sp&&ev.as&&assist.hand)ev.handAs=true;
     push(ev);
     M.phase="kickoff"; M.koSide=D.side; M.ball=null;
     return;

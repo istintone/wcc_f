@@ -1609,5 +1609,24 @@ console.log("⑦ カード(払い出し・コレクション・登録)");
     const o=[]; E.playerTagsAfterMatch(U,{ kind:"league" },{ played:[], starters:[] },o);
     check("休養のあと、疲れのタグが何人も消えたら1行にまとめる(→docs/72 §72.9)",o.filter(x=>/疲れが抜けた/.test(x)).length===1&&!o.some(x=>/疲労の蓄積/.test(x)),o.join(" / ")); }
 }
+console.log("\n■ 決め手の場面(docs/76)");
+{
+  const S=E.newCareer(81), ids=S.sq, mk=(hg,ag,events)=>({ home:{ cpu:false, score:hg }, away:{ score:ag }, events }), opp=Object.keys(E.CARDS).find(k=>!ids.includes(k));
+  const goal=(id,min,o)=>Object.assign({ type:"shot", side:"H", res:"goal", by:id, min, ix:min },o);
+  let L=E.handsOf(mk(1,0,[goal(ids[9],50)]));
+  check("監督の手が無い得点は、場面にしない",L.length===0);
+  L=E.handsOf(mk(2,1,[{ type:"sub", side:"H", in:ids[12], out:ids[9], min:60, ix:60 },goal(ids[8],20,{ hand:true }),{ type:"shot", side:"A", res:"goal", by:opp, min:30, ix:30 },goal(ids[12],80)]));
+  check("交代で入った選手の決勝点がいちばん重い",L[0].k==="sub"&&L[0].win&&L[1].k==="open"&&!L[1].win,L.map(x=>x.k).join(","));
+  L=E.handsOf(mk(0,0,[{ type:"pass", side:"A", by:opp, vs:ids[3], stop:opp, ok:false, min:40, ix:40 }]));
+  check("寄せて止めた場面は、相手の名前つきで残る",L[0].k==="stop"&&L[0].vs===opp);
+  const M=mk(1,0,[{ type:"shootCall", side:"H", ix:50, min:50 },goal(ids[9],50)]), a=[]; for(let i=0;i<4;i++){ S.played=i+1; a.push(!!E.handChoose(S,M)); }
+  check("同じ種類の場面は続けて話さない",a[0]&&!a[1]&&a[2],a.join(","));
+  const x=E.handsOf(M)[0], v={ me:"ミナト", opp:"ロッソ", mgr:"山田" }, bad=[];
+  for(const k of ["open","sub","shoot","stop"])for(const as of [false,true])for(const id of ids){ const y=Object.assign({},x,{ k, as:as&&(k==="open"||k==="sub"), id, vs:opp }), r=E.handArticle(S,y,v);
+    for(const t of [E.handSay(S,y),r.text,r.head||""])if(/[{}]|undefined/.test(t))bad.push(t); }
+  check("言葉に穴が残らない",!bad.length,bad[0]||"");
+  S.played=5; E.handKeep(S,M,{ opp:"ros", label:"" });
+  check("任期でいちばんの場面が残り、最終号の一行になる",/ゴール$/.test(E.handTermText(S)),E.handTermText(S));
+}
 console.log(fail?"\n"+fail+" 件 失敗":"\nすべて通過");
 process.exit(fail?1:0);
