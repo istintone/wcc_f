@@ -3,7 +3,7 @@
 :is(.cd,.sqc).r-B:not(#_):not(#_){--rim:#8b9099;--bg:linear-gradient(180deg,#4a4e58,#17191f);--nb:#14161b;--nc:#fff}
 :is(.cd,.sqc).r-K:not(#_):not(#_){--rim:#b9a6ff;--bg:linear-gradient(135deg,#ffc4e6,#c3e6ff 45%,#fff3bd 75%,#c9ffdb);--nb:#2b2347;--nc:#fff}
 :is(.cd,.sqc).r-L:not(#_):not(#_){--rim:#f2cf6a;--bg:linear-gradient(160deg,#f7e3a0,#c1922f 60%,#f3d987);--nb:#2a1d02;--nc:#ffe08a}
-:is(.cd,.sqc):not(#_):not(#_) .fc{position:absolute;inset:0;z-index:0;border-radius:3px;background:center/100% 100% no-repeat;box-shadow:inset 0 0 0 1.5px var(--rim);pointer-events:none}
+:is(.cd,.sqc):not(#_):not(#_) .tl-face{position:absolute;inset:0;z-index:0;border-radius:3px;background:center/100% 100% no-repeat;box-shadow:inset 0 0 0 1.5px var(--rim);pointer-events:none}
 :is(.cd,.sqc):not(#_):not(#_) .bd{display:contents!important}
 /* 背番号とポジション(左上)。字の色は向き不向き */
 :is(.cd,.sqc):not(#_):not(#_) .rl{position:absolute!important;left:0;top:0;z-index:2;width:auto!important;height:11px!important;margin:0!important;padding:0 4px 0 3px!important;font-size:8.5px!important;line-height:11px!important;letter-spacing:0!important;text-align:left;border-radius:3px 0 5px 0!important;background:var(--pc)!important;color:#fff}
@@ -23,3 +23,13 @@
 :is(.cd,.sqc):not(#_):not(#_) .rtags{z-index:4;margin-top:-7px} :is(.cd,.sqc):not(#_):not(#_) :is(.ptags,.glm){z-index:4}
 .sqc:not(.bn):not(#_):not(#_) .ptags{transform:translateX(5px)} .sqc:not(#_):not(#_) .no{z-index:5}   /* 「+n」が3つ重なっても数値は読める */
 .cd:not(#_):not(#_) .ycm{left:3px;top:14px;z-index:3}
+
+/* ---- SQUAD の盤面はふだん静かに(→docs/82)。sq-qt … SQUAD / qt-tags … TAGS を開いている / qt-hold … 選手を押している / qt-move … 札を動かしている ---- */
+#club .sq-qt .sqc{transition:filter .16s .05s}
+#club .sq-qt .sqc :is(.ptags,.mtg:not(.m0,.m1)){opacity:0;transition:opacity .16s}
+#club .sq-qt .sq-links .lk{transition:opacity .16s} body #club#club .sq-qt .sq-links:not(.fx) .lk:not(.l3){opacity:0} body #club#club .sq-qt .sq-links:not(.fx) .l3{opacity:.6}
+#club .sq-qt.qt-tags .sqc .ptags,#club .sq-qt.qt-hold .sqc.qt-me .ptags,#club .sq-qt.qt-hold .sqc:is(.qt-me,.qt-mate) .mtg,#club .sq-qt.qt-move .sqc .mtg{opacity:1}
+#club .sq-qt.qt-hold:not(.qt-move) .sqc:not(.qt-me,.qt-mate){filter:brightness(.42) saturate(.6)}
+.sq-qt.qt-hold .sqc.qt-me:not(#_):not(#_){z-index:6;box-shadow:0 0 0 2px #fff,0 0 14px rgba(255,255,255,.55)!important}
+.sq-qt.qt-hold .sqc.qt-mate:not(#_):not(#_){--lc:rgba(255,255,255,.55);z-index:5;box-shadow:0 0 0 2px var(--lc),0 0 12px var(--lc)!important}
+.sq-qt.qt-hold .sqc.qt-mate[data-lv="2"]:not(#_):not(#_){--lc:#fff} .sq-qt.qt-hold .sqc.qt-mate[data-lv="3"]:not(#_):not(#_){--lc:#f3cf6a}

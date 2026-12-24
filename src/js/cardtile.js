@@ -7,7 +7,7 @@ const FACE={};   // 絵の src → 切り出した顔(data:)。作っている�
 /** 札の顔。まだ切り出していなければ、できたときに画面の札へ入れる */
 function faceHtml(c){
   const src=artSrc(c,"stand")||artSrc(c,"play"); if(src&&FACE[src]===undefined)faceMake(src,c.id);
-  return '<i class="fc" data-fc="'+c.id+'"'+(src&&FACE[src]?' style="background-image:url('+FACE[src]+')"':'')+'></i>';
+  return '<i class="tl-face" data-fc="'+c.id+'"'+(src&&FACE[src]?' style="background-image:url('+FACE[src]+')"':'')+'></i>';
 }
 /** いちばん上の行と、頭のあたりの中心から、頭と肩が入る幅で切り出す */
 function faceMake(src,id){
@@ -18,7 +18,7 @@ function faceMake(src,id){
     const fh=Math.max(1,bot-top); let sx=0, n=0; for(let y=top;y<top+fh*0.3;y++)for(let x=0;x<w;x++)if(on(x,y)){ sx+=x; n++; }
     const cv=document.createElement("canvas"), k=K.w/(fh*K.see); cv.width=K.w; cv.height=K.h; const q=cv.getContext("2d"); q.imageSmoothingQuality="high";
     q.drawImage(im,K.w/2-(n?sx/n:w/2)*k,K.top-top*k,w*k,h*k); FACE[src]=cv.toDataURL("image/webp",0.9);
-    document.querySelectorAll('.fc[data-fc="'+id+'"]').forEach(e=>{ e.style.backgroundImage="url("+FACE[src]+")"; }); };
+    document.querySelectorAll('.tl-face[data-fc="'+id+'"]').forEach(e=>{ e.style.backgroundImage="url("+FACE[src]+")"; }); };
   im.src=src;
 }
 /** 札の名前: 頭の「J.」などを省き、入りきらなければ幅を縮める */

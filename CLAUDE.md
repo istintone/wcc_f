@@ -97,7 +97,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | レアKP(固有名・技・効き目・カットイン)を変える・技を足す | 名前と技の割り当ては `tools/rarekp_source.txt` → `python tools/gen_rarekp.py` → `src/js/rarekp.js`(生成物)。技は `data.js` の `RARE_MOVES`、数値は `TUNING.rare`、発動は `engine.js` の `rareOf`、カットインは `scenes.js` の `cutIn` → `enginetest.js` の ⑫。正本は docs/11 |
 | キャプテン・キッカーの任命を変える | 効き目は `engine.js` の `capApt` / `rolePlayer` / `refreshFx` / `spKicker` と `TUNING.cap`、任命とやる気は `pool.js` の `setRole`、画面は `clubui.js` の `sqRolesHtml` / `kickMark` → `enginetest.js` の ⑬。正本は docs/12 |
 | 相手監督の采配(性格・陣形の変更・スペース・交代)を変える | 数値と性格の表は `TUNING.coach`、仕組みは `engine.js` の `coachStep` / `coachMove` / `setShape` / `coachAim` / `coachTacSub`、性格は `persOfClub`。実況は `main.js` の `shape` → `enginetest.js` の ⑭。正本は docs/13 |
-| 盤面の札(試合・SQUAD・準備・視察)の見た目・顔・名前を変える | `src/css/cardtile.css` と `src/js/cardtile.js`、数値は `TUNING.view.tile`。正本は docs/81 |
+| 盤面の札(試合・SQUAD・準備・視察)の見た目・顔・名前を変える | `src/css/cardtile.css` と `src/js/cardtile.js`、数値は `TUNING.view.tile`。正本は docs/81。SQUAD でふだん隠す印と、押している間に光る仲間は `cardtile.css` の `sq-qt` と `clubui.js` の `sqHold`。正本は docs/82 |
 | 試合の映像の見せ方(カメラの寄り・ボール・背番号の札・足元の輪)を変える | `render.js` の `camUpdate` / `drawBall` / `tagPlan` / `drawTag` / `drawMan` と `TUNING.view` の `cam`・`ball`・`tag`。**選手の絵を作り直したら `python tools/gen_ball_spots.py`**(絵の中のボールの場所。試合の画面だけ消す)。正本は docs/80 |
 | 試合の描画で、ボールを持たない選手の動き(ゆらぎ・走り込み・寄せ・遅れ)を変える | `render.js` の `offBallGoal` / `drawFrame` と `TUNING.view.mv`(見た目だけ。結果に触れない)。正本は docs/07 §7.15 |
 | 空ける・塞ぐ(空き具合・相手の KP の流れ・盤面に重ねる相手の札)を変える | 数値は `TUNING.open` / `TUNING.view.opp`、判定は `engine.js` の `refreshOpen` / `driftOf`、盤面は `board.js` の `syncOpps` と `src/css/oppcards.css`(クラス名は `op-` で始める)→ `enginetest.js` の ⑮。正本は docs/75 |

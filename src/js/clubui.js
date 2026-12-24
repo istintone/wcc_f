@@ -1135,7 +1135,7 @@ function squadCabHtml(){
   return '<div class="cab-disp">'+homeHeadHtml()+
     '<nav class="subtabs cab-menu">'+CAB_MENU.map(([k,l],j)=>'<button class="'+(C.m===k?'on':'')+(C.m==="home"&&C.i===j&&k!=="home"?' cur':'')+'" data-act="cabgo" data-v="'+k+'">'+l+'</button>').join("")+'</nav>'+
     '<div class="cab-view">'+cabViewHtml(S,C)+'</div>'+
-    '</div><div class="cab-deck"><div class="sq-3col sq-2col">'+
+    '</div><div class="cab-deck"><div class="sq-3col sq-2col sq-qt'+(C.m==="tags"?' qt-tags':'')+'">'+   // sq-qt … ふだんは静かに(→docs/82)
     '<div class="sq-pitch'+(C.m==="set"&&C.r===0?' kpmode':C.m==="set"?' setmode':'')+'" id="sqPitch">'+
     '<i class="pzp"></i>'+
     (CL.noLinks?'':sqLinksSvg())+gh+on.map((id,i)=>sqTokenHtml(id,i,true).replace('class="sqc ','class="sqc '+
@@ -1628,6 +1628,16 @@ function sqSwap(a,b){
 function sqAptOn(pitch,id){ sqAptOff(pitch); const z=pitch.querySelector(".pzp"); (z||pitch).insertAdjacentHTML(z?"afterend":"afterbegin",aptOverlaySvg(growCard(CL.S,CARDS[id]),(h,x)=>{ const p=sqPos(h,x); return [p.l,p.t]; })); }
 function sqLinkFocus(pitch,id){ const s=pitch.querySelector(".sq-links"); if(!s)return; s.classList.toggle("fx",!!id);
   s.querySelectorAll(".lk").forEach(l=>l.classList.toggle("hi",!!id&&(l.dataset.a===id||l.dataset.b===id))); }
+/**
+ * SQUAD の盤面で選手を押している間(→docs/82): その選手(qt-me)とつながる仲間(qt-mate。縁の色は連携の段)だけを明るく残す。id が無ければ戻す。
+ * 動かし始めたら sqMove … 相手を選べるように全員を明るく戻し、調子を出す
+ */
+function sqHold(id){
+  const q=document.querySelector("#club .sq-qt"); if(!q)return; q.classList.toggle("qt-hold",!!id); if(!id)q.classList.remove("qt-move");
+  q.querySelectorAll(".sqc").forEach(e=>{ const lv=id&&e.dataset.id!==id?linkOf(CL.S,id,e.dataset.id).lv:0;
+    e.classList.toggle("qt-me",e.dataset.id===id); e.classList.toggle("qt-mate",lv>0); if(lv>0)e.dataset.lv=lv; else delete e.dataset.lv; });
+}
+function sqMove(){ const q=document.querySelector("#club .sq-qt"); if(q)q.classList.add("qt-move"); }
 function sqAptOff(pitch){ const o=pitch.querySelector(".apt-ov"); if(o)o.remove(); }
 /** 指の下にある、自分以外の選手のカード(ピッチでも控えでも) */
 function sqCardAt(x,y,self){
@@ -1643,12 +1653,13 @@ function sqBind(pitch){
   pitch.addEventListener("pointerdown",e=>{
     const el=e.target.closest(".sqc"); if(!el)return;
     d={ el, id:el.dataset.id, i:+el.dataset.i, x0:e.clientX, y0:e.clientY, moved:false, pid:e.pointerId };
-    sqLinkFocus(pitch,d.id);   // 押している選手の線だけ濃く
+    sqLinkFocus(pitch,d.id); sqHold(d.id);   // 押している選手の線だけ濃く・仲間だけ明るく
     try{ el.setPointerCapture(e.pointerId); }catch(_){}
   });
   pitch.addEventListener("pointermove",e=>{
     if(!d||e.pointerId!==d.pid)return;
     if(!d.moved&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<7)return;
+    if(!d.moved)sqMove();
     if(!d.moved)sqAptOn(pitch,d.id);               // 動かし始めたら適性の色を出す(→docs/14 §14.14)
     d.moved=true; d.el.classList.add("drag");
     const q=at(e), p=sqPos(q.h,q.x,d.i===0); d.q=q;
@@ -1663,7 +1674,7 @@ function sqBind(pitch){
   });
   const end=e=>{
     if(!d||e.pointerId!==d.pid)return;
-    const dd=d; d=null; sqAptOff(pitch); sqLinkFocus(pitch,CL.sqSel);
+    const dd=d; d=null; sqAptOff(pitch); sqLinkFocus(pitch,CL.sqSel); sqHold(null);
     const tg=dd.moved?sqCardAt(e.clientX,e.clientY,dd.el):null;
     if(tg){ sqSwap(dd.id,tg.dataset.id); showClub(true); }               // 別の選手に重ねたら入れ替え
     else if(dd.moved&&dd.q){ CL.S.layout[dd.id]=[r2(dd.q.h),r2(dd.q.x)]; persist(CL.S); showClub(true); }
@@ -1677,13 +1688,13 @@ function sqBind(pitch){
   let b=null;
   bench.addEventListener("pointerdown",e=>{
     const el=e.target.closest(".sqc"); if(!el)return;
-    b={ el, id:el.dataset.id, x0:e.clientX, y0:e.clientY, moved:false, pid:e.pointerId, g:null };
+    b={ el, id:el.dataset.id, x0:e.clientX, y0:e.clientY, moved:false, pid:e.pointerId, g:null }; sqHold(b.id);
     try{ el.setPointerCapture(e.pointerId); }catch(_){}
   });
   bench.addEventListener("pointermove",e=>{
     if(!b||e.pointerId!==b.pid)return;
     if(!b.moved&&Math.hypot(e.clientX-b.x0,e.clientY-b.y0)<10)return;
-    if(!b.moved){ sqAptOn(pitch,b.id); b.moved=true; b.g=b.el.cloneNode(true); for(const k of ["transform","transform-origin","margin-bottom","height","min-height","flex-basis","overflow"])b.g.style.removeProperty(k); b.g.classList.add("sq-ghost");
+    if(!b.moved){ sqMove(); sqAptOn(pitch,b.id); b.moved=true; b.g=b.el.cloneNode(true); for(const k of ["transform","transform-origin","margin-bottom","height","min-height","flex-basis","overflow"])b.g.style.removeProperty(k); b.g.classList.add("sq-ghost");
       // 写しは控えと同じ枠組み(#club の中の sq-3col > sq-bench)に入れて、控えの札と同じ見た目のまま指についてくる
       b.w=document.createElement("div"); b.w.className="sq-3col sq-ghost-wrap"; b.w.innerHTML='<div class="sq-bench"></div>'; b.w.firstChild.appendChild(b.g); document.getElementById("club").appendChild(b.w); b.el.classList.add("dragging"); }
     b.g.style.left=e.clientX+"px"; b.g.style.top=(e.clientY-24)+"px";
@@ -1693,7 +1704,7 @@ function sqBind(pitch){
   });
   const bend=e=>{
     if(!b||e.pointerId!==b.pid)return;
-    const bb=b; b=null; sqAptOff(pitch);
+    const bb=b; b=null; sqAptOff(pitch); sqHold(null);
     if(bb.w)bb.w.remove(); bb.el.classList.remove("dragging");
     if(!bb.moved){ if(e.type==="pointerup")sqPick(bb.id); return; }
     const tg=sqCardAt(e.clientX,e.clientY,bb.el);
