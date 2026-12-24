@@ -172,7 +172,9 @@ function showClub(keepScroll){
   CL.fx=nextFixture(CL.S,CL.W);
   if(CL.S&&CL.S.htNotice){ delete CL.S.htNotice; setTimeout(()=>infoBar(["💬 "+secOf(CL.S).name+"「ハーフタイムの指示は、これからは任期ごとにチーム練習で身につけるそうです。前に覚えた指示はいったんリセットですね。」"]),0); }   // →docs/26 §26.5
   const mo=ITL.on?null:cabMoveOld(el);   // 幕間の下で替わるときは、前の中身をはけさせない
-  el.innerHTML=clubHtml();
+  const html=clubHtml(), rl=rlTake(el,html);   // 机 ⇔ 筐体は1本のレールでつなぐ(→docs/79)
+  { const n=el.querySelector(":scope>.tabbar"); if(n)RL.foot=n.offsetHeight; }
+  el.innerHTML=html;
   el.classList.add("on"); ibMount();   // INFO の帯(→docs/68)
   const cabMv=cabMove(el,mo);
   const main=el.querySelector(".cl-main");
@@ -205,6 +207,7 @@ function showClub(keepScroll){
   if(CL.am&&!ITL.on)amPaint(true);   // 試合のあとの途中で描き直されたら、いまのページを入れ直す(→docs/66)
   cuRun(el);      // 数字の数え上げ(→docs/60 U6)
   swipeBind();    // 指でめくる(→docs/60 U8)
+  if(rl)rlRun(el,rl);
 }
 /* ---- ディスプレイの入れ替わり(→docs/62 §62.13): 斜めの帯は右へ、情報の窓は左へはけて、次の中身が両側から入る ---- */
 /** いまの中身の名前: [段, 段の中の場所, 選んでいる帯]。ディスプレイの無い画面は null */
@@ -3246,7 +3249,7 @@ function onClubClick(e){
   if(act==="taginfo"){ const t=teamTagsView(S).find(x=>x.id===b.dataset.v); if(t)infoBar(["🏷 "+t.name+" ― "+t.desc+(t.left?"(あと "+t.left+")":"")]); return; }
   if(act==="go"){ CL.flow="prep"; CL.comm=null; CL.pick=[]; CL.chat=null;
     // コーチングを使い切ったか、一度視察まで進んでいれば、視察から再開する(→docs/61 §61.6)
-    CL.scout=S.g.step!=="train"&&(S.g.scouted||!commLeft(S)); CL.strat=false; itlPrep(()=>showClub()); return; }
+    CL.scout=S.g.step!=="train"&&(S.g.scouted||!commLeft(S)); CL.strat=false; CL._vk=null; showClub(); return; }
   if(act==="home"){ CL.cabStep=null; CL.cab=null; CL.sqSel=null; CL.roleSel=null; CL.mu=false; CL.flow=null; CL.tab="home"; CL.strat=false; CL.scout=false; CL.oppSel=null; showClub(); return; }
   if(act==="strat"){
     if(commLeft(S)>0&&!CL.armPlay){ CL.armPlay=true; showClub(true); return; }   // 残りがあるときは2度押しで確かめる(→docs/14)

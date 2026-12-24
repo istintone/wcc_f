@@ -1,0 +1,8 @@
+/* 机と筐体をつなぐレール(→docs/79) */
+#club>.rl{position:absolute;inset:0;z-index:60;overflow:hidden}
+#club>.rl *,#club>.rl *::before,#club>.rl *::after{transition:none!important;animation:none!important;pointer-events:none!important}
+#club>.rl>.ly{position:absolute;inset:0;display:flex;flex-direction:column;will-change:transform}
+#club>.rl>.ly>.cl-main{position:absolute!important;inset:0;width:auto;overflow:hidden}
+#club>.rl>.nv{justify-content:flex-end}
+#club>.rl>.dk .cab-view,#club>.rl>.dk .chd,#club>.rl>.dk .cab-hud{visibility:hidden}
+#club.rl-on>.cl-main,#club.rl-on>.tabbar{opacity:0!important}

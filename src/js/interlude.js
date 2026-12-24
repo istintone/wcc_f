@@ -1,6 +1,6 @@
 /* =========================================================================
    幕間(→docs/65 §65.16)。ディスプレイが白い画面になり、中央に薄いロゴだけが出る。
-   HOME → 準備 / 準備 → マッチアップ / マッチアップ → 試合。幕間のあいだは操作を受けず、ディスプレイを押すと早送り
+   準備 → マッチアップ / マッチアップ → 試合。幕間のあいだは操作を受けず、ディスプレイを押すと早送り
    ========================================================================= */
 const ITL={ on:false, el:null, skip:null };
 const itlMark=()=>'<i class="itl-g"><img src="'+LOGO_IMG.black+'" alt=""></i>';
@@ -27,11 +27,6 @@ async function itlRun(f){ ITL.on=true; try{ await f(); }finally{ itlEnd(); } }
 function itlSwap(go){
   if(itlOff()||!itlShow("fin")){ go(); return; }
   const T=TUNING.view.itl; itlRun(async()=>{ await itlWait(T.fade+T.hold); go(); ITL.el.className="fade"; ITL.on=false; await itlWait(T.fade); });
-}
-/** HOME → 準備。準備の画面は白い幕の下にもう用意してある。go … 準備の画面を描く */
-function itlPrep(go){
-  CL._vk=null; go(); if(itlOff()||!itlShow("in"))return;
-  const T=TUNING.view.itl; itlRun(async()=>{ await itlWait(T.hold); ITL.el.className="fade"; await itlWait(T.fade); });
 }
 /** 準備 → マッチアップ。白くなってから、両チームの面が左右から入ってくる。go … マッチアップを描く */
 function itlMatchup(go){
