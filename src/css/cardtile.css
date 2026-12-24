@@ -1,0 +1,23 @@
+/* 盤面の札(→docs/81)。試合の .cd と、SQUAD・準備・練習・視察の .sqc で同じ見た目。:not(#_) は、画面ごとの古い決まりより強くするため */
+:is(.cd,.sqc):not(#_):not(#_){--rim:#cfc8ba;--bg:linear-gradient(180deg,#fbf8f1,#d9d2c3);--nb:#fbf8f1;--nc:#16140f;border-radius:3px!important;background:var(--bg)!important}
+:is(.cd,.sqc).r-B:not(#_):not(#_){--rim:#8b9099;--bg:linear-gradient(180deg,#4a4e58,#17191f);--nb:#14161b;--nc:#fff}
+:is(.cd,.sqc).r-K:not(#_):not(#_){--rim:#b9a6ff;--bg:linear-gradient(135deg,#ffc4e6,#c3e6ff 45%,#fff3bd 75%,#c9ffdb);--nb:#2b2347;--nc:#fff}
+:is(.cd,.sqc).r-L:not(#_):not(#_){--rim:#f2cf6a;--bg:linear-gradient(160deg,#f7e3a0,#c1922f 60%,#f3d987);--nb:#2a1d02;--nc:#ffe08a}
+:is(.cd,.sqc):not(#_):not(#_) .fc{position:absolute;inset:0;z-index:0;border-radius:3px;background:center/100% 100% no-repeat;box-shadow:inset 0 0 0 1.5px var(--rim);pointer-events:none}
+:is(.cd,.sqc):not(#_):not(#_) .bd{display:contents!important}
+/* 背番号とポジション(左上)。字の色は向き不向き */
+:is(.cd,.sqc):not(#_):not(#_) .rl{position:absolute!important;left:0;top:0;z-index:2;width:auto!important;height:11px!important;margin:0!important;padding:0 4px 0 3px!important;font-size:8.5px!important;line-height:11px!important;letter-spacing:0!important;text-align:left;border-radius:3px 0 5px 0!important;background:var(--pc)!important;color:#fff}
+:is(.cd,.sqc):not(#_):not(#_) .rl.a1{color:#ffe28a} :is(.cd,.sqc):not(#_):not(#_) .rl.a2{color:#ffb0b0}
+:is(.cd,.sqc):not(#_):not(#_) .no{position:absolute!important;left:auto!important;right:2px;bottom:17px;z-index:2;width:auto!important;margin:0!important;padding:0!important;font-size:14px!important;line-height:14px!important;color:#fff!important;-webkit-text-stroke:2.6px rgba(8,9,13,.9);paint-order:stroke fill}
+:is(.cd,.sqc):not(#_):not(#_) .nm{position:absolute!important;left:0;right:0;bottom:5px;z-index:2;display:flex!important;justify-content:center;width:100%!important;max-width:none!important;height:11px;margin:0!important;padding:0!important;font-size:9px!important;font-weight:800;line-height:11px!important;text-decoration:none;background:var(--nb);color:var(--nc)!important;overflow:hidden}
+:is(.cd,.sqc):not(#_):not(#_) .nm .n{flex:0 0 auto;white-space:nowrap;transform-origin:50% 50%}
+:is(.cd,.sqc):not(#_):not(#_) .stm{left:0!important;right:0!important;bottom:0!important;z-index:2;height:5px!important;border-radius:0 0 3px 3px!important;background:#0b0d12!important;overflow:hidden}
+:is(.cd,.sqc):not(#_):not(#_) .stm em{border-radius:0!important}
+:is(.cd,.sqc):not(#_):not(#_):not(:has(.stm)) .nm{bottom:0;border-radius:0 0 3px 3px} :is(.cd,.sqc):not(#_):not(#_):not(:has(.stm)) .no{bottom:12px}
+/* 調子(左下、名前の上) */
+.sqc:not(#_):not(#_) .mtg{left:0!important;right:auto!important;top:auto!important;bottom:17px!important;transform:none!important;z-index:3;padding:0 2px!important;font-size:6.5px!important;line-height:9px!important;letter-spacing:0!important}
+.sqc:not(#_):not(#_):not(:has(.stm)) .mtg{bottom:12px!important}
+/* 役割の札・得点・警告は顔より手前。役割の札は背番号に掛からないよう少し上へ */
+:is(.cd,.sqc):not(#_):not(#_) .rtags{z-index:4;margin-top:-7px} :is(.cd,.sqc):not(#_):not(#_) :is(.ptags,.glm){z-index:4}
+.sqc:not(.bn):not(#_):not(#_) .ptags{transform:translateX(5px)} .sqc:not(#_):not(#_) .no{z-index:5}   /* 「+n」が3つ重なっても数値は読める */
+.cd:not(#_):not(#_) .ycm{left:3px;top:14px;z-index:3}

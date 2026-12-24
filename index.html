@@ -7994,6 +7994,30 @@ body.ht-board #hud .clk>:not(#hfGo){display:none!important}
   color:rgba(255,255,255,.82);font:italic 800 19px/53px var(--f-num,sans-serif);text-align:center;
   transition:left .5s linear,top .5s linear,background-color .5s linear}
 body.ht-board #opps{opacity:0}
+
+/* 盤面の札(→docs/81)。試合の .cd と、SQUAD・準備・練習・視察の .sqc で同じ見た目。:not(#_) は、画面ごとの古い決まりより強くするため */
+:is(.cd,.sqc):not(#_):not(#_){--rim:#cfc8ba;--bg:linear-gradient(180deg,#fbf8f1,#d9d2c3);--nb:#fbf8f1;--nc:#16140f;border-radius:3px!important;background:var(--bg)!important}
+:is(.cd,.sqc).r-B:not(#_):not(#_){--rim:#8b9099;--bg:linear-gradient(180deg,#4a4e58,#17191f);--nb:#14161b;--nc:#fff}
+:is(.cd,.sqc).r-K:not(#_):not(#_){--rim:#b9a6ff;--bg:linear-gradient(135deg,#ffc4e6,#c3e6ff 45%,#fff3bd 75%,#c9ffdb);--nb:#2b2347;--nc:#fff}
+:is(.cd,.sqc).r-L:not(#_):not(#_){--rim:#f2cf6a;--bg:linear-gradient(160deg,#f7e3a0,#c1922f 60%,#f3d987);--nb:#2a1d02;--nc:#ffe08a}
+:is(.cd,.sqc):not(#_):not(#_) .fc{position:absolute;inset:0;z-index:0;border-radius:3px;background:center/100% 100% no-repeat;box-shadow:inset 0 0 0 1.5px var(--rim);pointer-events:none}
+:is(.cd,.sqc):not(#_):not(#_) .bd{display:contents!important}
+/* 背番号とポジション(左上)。字の色は向き不向き */
+:is(.cd,.sqc):not(#_):not(#_) .rl{position:absolute!important;left:0;top:0;z-index:2;width:auto!important;height:11px!important;margin:0!important;padding:0 4px 0 3px!important;font-size:8.5px!important;line-height:11px!important;letter-spacing:0!important;text-align:left;border-radius:3px 0 5px 0!important;background:var(--pc)!important;color:#fff}
+:is(.cd,.sqc):not(#_):not(#_) .rl.a1{color:#ffe28a} :is(.cd,.sqc):not(#_):not(#_) .rl.a2{color:#ffb0b0}
+:is(.cd,.sqc):not(#_):not(#_) .no{position:absolute!important;left:auto!important;right:2px;bottom:17px;z-index:2;width:auto!important;margin:0!important;padding:0!important;font-size:14px!important;line-height:14px!important;color:#fff!important;-webkit-text-stroke:2.6px rgba(8,9,13,.9);paint-order:stroke fill}
+:is(.cd,.sqc):not(#_):not(#_) .nm{position:absolute!important;left:0;right:0;bottom:5px;z-index:2;display:flex!important;justify-content:center;width:100%!important;max-width:none!important;height:11px;margin:0!important;padding:0!important;font-size:9px!important;font-weight:800;line-height:11px!important;text-decoration:none;background:var(--nb);color:var(--nc)!important;overflow:hidden}
+:is(.cd,.sqc):not(#_):not(#_) .nm .n{flex:0 0 auto;white-space:nowrap;transform-origin:50% 50%}
+:is(.cd,.sqc):not(#_):not(#_) .stm{left:0!important;right:0!important;bottom:0!important;z-index:2;height:5px!important;border-radius:0 0 3px 3px!important;background:#0b0d12!important;overflow:hidden}
+:is(.cd,.sqc):not(#_):not(#_) .stm em{border-radius:0!important}
+:is(.cd,.sqc):not(#_):not(#_):not(:has(.stm)) .nm{bottom:0;border-radius:0 0 3px 3px} :is(.cd,.sqc):not(#_):not(#_):not(:has(.stm)) .no{bottom:12px}
+/* 調子(左下、名前の上) */
+.sqc:not(#_):not(#_) .mtg{left:0!important;right:auto!important;top:auto!important;bottom:17px!important;transform:none!important;z-index:3;padding:0 2px!important;font-size:6.5px!important;line-height:9px!important;letter-spacing:0!important}
+.sqc:not(#_):not(#_):not(:has(.stm)) .mtg{bottom:12px!important}
+/* 役割の札・得点・警告は顔より手前。役割の札は背番号に掛からないよう少し上へ */
+:is(.cd,.sqc):not(#_):not(#_) .rtags{z-index:4;margin-top:-7px} :is(.cd,.sqc):not(#_):not(#_) :is(.ptags,.glm){z-index:4}
+.sqc:not(.bn):not(#_):not(#_) .ptags{transform:translateX(5px)} .sqc:not(#_):not(#_) .no{z-index:5}   /* 「+n」が3つ重なっても数値は読める */
+.cd:not(#_):not(#_) .ycm{left:3px;top:14px;z-index:3}
 /* 起動のちらつき止め(→docs/14 §14.214): JS がテーマ(th-wl)を付けるまでは、TOP と同じ紙の色だけを見せる */
 body:not(.th-wl){background:#f2f0eb!important}
 body:not(.th-wl)>*{opacity:0!important}
@@ -8512,6 +8536,7 @@ const TUNING={
     // 足元の演出(→docs/29 §29.5)
     //   fx … 足元の演出: dustMs 砂埃の長さ / dustCd 同じ人の砂埃の間隔 / skidMs スライディングの跡の長さ / netMs ネットの揺れの長さ / netAmp 揺れの大きさ(u)
     cam:{ z0:1.34, z1:1.8, zoneU:0.34, far:0.22, lead:0.05, yFollow:0.8, tau:420, tauZ:900, shrink:0.6, replay:0.12, bg:1.7, bgMax:2400 },
+    tile:{ w:132, h:159, see:0.62, top:16, nmW:41, nmMin:0.62 },   // 盤面の札の顔(→docs/81): 切り出す大きさ・背丈のうち横幅に収める割合・頭の上の余白 / 名前の幅と、縮める下限
     ball:{ r:0.17, front:0.42, pad:1.6, chroma:62 },
     tag:{ max:5, near:[0.07,0.13], px:10, h:13, w:[12,34], pass:0.6, ms:110 }, artH:1.5,
     fx:{ dustMs:520, dustCd:650, skidMs:1600, netMs:1400, netAmp:0.02 },
@@ -19131,6 +19156,35 @@ function drawBall(c,unit,lift,holderId){
 }
 
 /* =========================================================================
+   wcc_f — 盤面の札の顔と名前(→docs/81)。試合の札(.cd)と、SQUAD・準備などの札(.sqc)で同じものを使う。見た目は cardtile.css
+   顔は、選手の立ち姿の絵から頭と肩を切り出して覚えておく(絵ごとに1度だけ)。
+   ========================================================================= */
+
+const FACE={};   // 絵の src → 切り出した顔(data:)。作っている途中は null
+/** 札の顔。まだ切り出していなければ、できたときに画面の札へ入れる */
+function faceHtml(c){
+  const src=artSrc(c,"stand")||artSrc(c,"play"); if(src&&FACE[src]===undefined)faceMake(src,c.id);
+  return '<i class="fc" data-fc="'+c.id+'"'+(src&&FACE[src]?' style="background-image:url('+FACE[src]+')"':'')+'></i>';
+}
+/** いちばん上の行と、頭のあたりの中心から、頭と肩が入る幅で切り出す */
+function faceMake(src,id){
+  FACE[src]=null; const im=new Image(), K=TUNING.view.tile;
+  im.onload=()=>{ const w=im.naturalWidth, h=im.naturalHeight, t=document.createElement("canvas"); t.width=w; t.height=h;
+    const g=t.getContext("2d",{ willReadFrequently:true }); g.drawImage(im,0,0); const d=g.getImageData(0,0,w,h).data, on=(x,y)=>d[(y*w+x)*4+3]>150;
+    const row=y=>{ let k=0; for(let x=0;x<w;x++)if(on(x,y))k++; return k; }; let top=0, bot=h-1; while(top<h-1&&row(top)<4)top++; while(bot>top&&row(bot)<4)bot--;
+    const fh=Math.max(1,bot-top); let sx=0, n=0; for(let y=top;y<top+fh*0.3;y++)for(let x=0;x<w;x++)if(on(x,y)){ sx+=x; n++; }
+    const cv=document.createElement("canvas"), k=K.w/(fh*K.see); cv.width=K.w; cv.height=K.h; const q=cv.getContext("2d"); q.imageSmoothingQuality="high";
+    q.drawImage(im,K.w/2-(n?sx/n:w/2)*k,K.top-top*k,w*k,h*k); FACE[src]=cv.toDataURL("image/webp",0.9);
+    document.querySelectorAll('.fc[data-fc="'+id+'"]').forEach(e=>{ e.style.backgroundImage="url("+FACE[src]+")"; }); };
+  im.src=src;
+}
+/** 札の名前: 頭の「J.」などを省き、入りきらなければ幅を縮める */
+function tileName(c){
+  const K=TUNING.view.tile, s=nameOf(c).replace(/^[A-Za-zＡ-Ｚ]{1,2}[.．]/,""), g=tileName.g||(tileName.g=document.createElement("canvas").getContext("2d")); g.font="800 9px system-ui,sans-serif";
+  const k=Math.min(1,Math.max(K.nmMin,K.nmW/g.measureText(s).width)); return '<span class="n"'+(k<1?' style="transform:scaleX('+k.toFixed(3)+')"':'')+'>'+s+'</span>';
+}
+
+/* =========================================================================
    wcc_f — カード盤面(下半分)。筐体のフラットパネルにあたる。
    カードを動かすと orderMatch に積まれ、次のステップから試合に効く。
    盤面は筐体と同じ縦向き(下=自陣ゴール / 上=敵陣ゴール。左サイドが左)。映像(モニター)は横向きのまま。
@@ -19158,10 +19212,10 @@ function mkCard(card){
   el.dataset.id=card.id;
   el.dataset.no=card.no;
   el.innerHTML='<i class="rl">'+card.no+'.'+card.pos+'</i><i class="no">'+Math.round(statTotal(card))+'</i>'+   // ヘッダは「背番号.ポジション」、本体はカードの数値(→docs/14 §14.189)
-    '<u class="nm">'+nameOf(card)+'</u><s class="stm"><em style="width:100%"></em></s>'+
+    '<u class="nm">'+tileName(card)+'</u><s class="stm"><em style="width:100%"></em></s>'+
     '<span class="rtags"><i class="t cap">CAP</i><i class="t kp">KP</i><i class="t pk">PK</i><i class="t fk">FK</i><i class="t ck">CK</i></span><b class="ycm"></b>'+   // 役割の札は左上に縦に(→docs/14 §14.56)
     // 個人能力の★は試合では出さない(→docs/14 §14.54)
-    (card.gm!=null?'<b class="mtm m'+card.gm+'"></b>':'');
+    (card.gm!=null?'<b class="mtm m'+card.gm+'"></b>':'')+faceHtml(card);   // 顔(→docs/81)。先頭は背番号の帯のまま(syncBoard が書き換える)
   return el;
 }
 
@@ -20000,7 +20054,7 @@ function sqTokenHtml(id,i,on,o){
     (g&&loadLv(g)>=1?' tired t'+(3-batteryOf(g)):'')+(o?' cmx'+(o.hi?' on':'')+(o.cls?' '+o.cls:'')+(o.sign?' hsg':'')+(g&&g.mot===0?' inj':''):'')+'"'+(o?' data-act="'+(o.act||"pick")+'"':'')+' data-id="'+id+'" data-i="'+i+'"'+pos+'>'+
     // ヘッダは「背番号.ポジション」、本体はカードの数値と選手名(盤面はどの画面も同じ並び。→docs/14 §14.189)
     (rl?'<b class="rl '+rl.cls+'">'+c.no+'.'+rl.role+'</b>':'<b class="rl">'+c.no+'.'+c.pos+'</b>')+
-    '<span class="bd"><i class="no">'+Math.round(statTotal(c))+'</i><span class="nm">'+nameOf(c)+'</span></span>'+
+    '<span class="bd"><i class="no">'+Math.round(statTotal(c))+'</i><span class="nm">'+tileName(c)+'</span></span>'+faceHtml(c)+   // 顔(→docs/81)
     // 調子のタグ(札の右下、電池の右。ケガは赤十字。→docs/14 §14.200)。休養の見通しで調子が上がる選手は、今の色とあとの色で光る(→docs/14 §14.86)
     (g?(()=>{ const to=CL.motTo&&CL.motTo[id], up=to!=null&&to>g.mot;
       return '<em class="mtg m'+g.mot+(up?' mup" style="--m0:var(--mot'+g.mot+');--m1:var(--mot'+to+')':'')+'">'+(g.mot===0?'<u>✚</u>':'')+MOT_EN[g.mot]+'</em>'; })():'')+
@@ -20882,7 +20936,7 @@ function oppTokenHtml(c,i,on,x){
   const col=cardColor(c); let pos='', rl=null;
   if(on){ const p=sqPos(x.h,x.x,i===0); rl=i===0?"GK":posAt(x.h,x.x); pos=' style="left:'+p.l.toFixed(2)+'%;top:'+p.t.toFixed(2)+'%;--cc:'+col+'"'; } else pos=' style="--cc:'+col+'"';
   return '<button class="sqc opp '+c.pos.toLowerCase()+' r-'+rarCls(c.rar||"B")+(on?'':' bn')+'" data-act="oppcard" data-id="'+c.id+'"'+pos+'>'+
-    '<b class="rl">'+c.no+'.'+(rl||c.pos)+'</b><span class="bd"><i class="no">'+Math.round(statTotal(c))+'</i><span class="nm">'+nameOf(c)+'</span></span>'+
+    '<b class="rl">'+c.no+'.'+(rl||c.pos)+'</b><span class="bd"><i class="no">'+Math.round(statTotal(c))+'</i><span class="nm">'+tileName(c)+'</span></span>'+faceHtml(c)+
     (c.gm!=null?'<em class="mtg m'+c.gm+'">'+MOT_EN[c.gm]+'</em>':'')+'</button>';
 }
 function scoutCabHtml(){

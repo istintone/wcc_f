@@ -459,6 +459,7 @@ const TUNING={
     // 足元の演出(→docs/29 §29.5)
     //   fx … 足元の演出: dustMs 砂埃の長さ / dustCd 同じ人の砂埃の間隔 / skidMs スライディングの跡の長さ / netMs ネットの揺れの長さ / netAmp 揺れの大きさ(u)
     cam:{ z0:1.34, z1:1.8, zoneU:0.34, far:0.22, lead:0.05, yFollow:0.8, tau:420, tauZ:900, shrink:0.6, replay:0.12, bg:1.7, bgMax:2400 },
+    tile:{ w:132, h:159, see:0.62, top:16, nmW:41, nmMin:0.62 },   // 盤面の札の顔(→docs/81): 切り出す大きさ・背丈のうち横幅に収める割合・頭の上の余白 / 名前の幅と、縮める下限
     ball:{ r:0.17, front:0.42, pad:1.6, chroma:62 },
     tag:{ max:5, near:[0.07,0.13], px:10, h:13, w:[12,34], pass:0.6, ms:110 }, artH:1.5,
     fx:{ dustMs:520, dustCd:650, skidMs:1600, netMs:1400, netAmp:0.02 },

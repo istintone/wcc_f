@@ -580,7 +580,7 @@ function sqTokenHtml(id,i,on,o){
     (g&&loadLv(g)>=1?' tired t'+(3-batteryOf(g)):'')+(o?' cmx'+(o.hi?' on':'')+(o.cls?' '+o.cls:'')+(o.sign?' hsg':'')+(g&&g.mot===0?' inj':''):'')+'"'+(o?' data-act="'+(o.act||"pick")+'"':'')+' data-id="'+id+'" data-i="'+i+'"'+pos+'>'+
     // ヘッダは「背番号.ポジション」、本体はカードの数値と選手名(盤面はどの画面も同じ並び。→docs/14 §14.189)
     (rl?'<b class="rl '+rl.cls+'">'+c.no+'.'+rl.role+'</b>':'<b class="rl">'+c.no+'.'+c.pos+'</b>')+
-    '<span class="bd"><i class="no">'+Math.round(statTotal(c))+'</i><span class="nm">'+nameOf(c)+'</span></span>'+
+    '<span class="bd"><i class="no">'+Math.round(statTotal(c))+'</i><span class="nm">'+tileName(c)+'</span></span>'+faceHtml(c)+   // 顔(→docs/81)
     // 調子のタグ(札の右下、電池の右。ケガは赤十字。→docs/14 §14.200)。休養の見通しで調子が上がる選手は、今の色とあとの色で光る(→docs/14 §14.86)
     (g?(()=>{ const to=CL.motTo&&CL.motTo[id], up=to!=null&&to>g.mot;
       return '<em class="mtg m'+g.mot+(up?' mup" style="--m0:var(--mot'+g.mot+');--m1:var(--mot'+to+')':'')+'">'+(g.mot===0?'<u>✚</u>':'')+MOT_EN[g.mot]+'</em>'; })():'')+
@@ -1462,7 +1462,7 @@ function oppTokenHtml(c,i,on,x){
   const col=cardColor(c); let pos='', rl=null;
   if(on){ const p=sqPos(x.h,x.x,i===0); rl=i===0?"GK":posAt(x.h,x.x); pos=' style="left:'+p.l.toFixed(2)+'%;top:'+p.t.toFixed(2)+'%;--cc:'+col+'"'; } else pos=' style="--cc:'+col+'"';
   return '<button class="sqc opp '+c.pos.toLowerCase()+' r-'+rarCls(c.rar||"B")+(on?'':' bn')+'" data-act="oppcard" data-id="'+c.id+'"'+pos+'>'+
-    '<b class="rl">'+c.no+'.'+(rl||c.pos)+'</b><span class="bd"><i class="no">'+Math.round(statTotal(c))+'</i><span class="nm">'+nameOf(c)+'</span></span>'+
+    '<b class="rl">'+c.no+'.'+(rl||c.pos)+'</b><span class="bd"><i class="no">'+Math.round(statTotal(c))+'</i><span class="nm">'+tileName(c)+'</span></span>'+faceHtml(c)+
     (c.gm!=null?'<em class="mtg m'+c.gm+'">'+MOT_EN[c.gm]+'</em>':'')+'</button>';
 }
 function scoutCabHtml(){
