@@ -59,13 +59,14 @@ function tkFront(){
   if(Math.abs(t.offsetLeft+t.offsetWidth/2-row.clientWidth/2-row.scrollLeft)<8)return true;
   if(CL.nxSpin)CL.nxSpin(()=>{}); return false;
 }
-/** チケットを押した: 半券を切って go */
+/** チケットを押した: 半券を切って go。残ったチケットは裏返ってディスプレイになる(→js/ticketflip.js) */
 function tkGo(go){
   if(TK.on||!tkFront())return;
   if(tkAsk()){ tkNudge(); return; }
   const t=tkNow(), st=t&&t.querySelector(".tk-st"); if(itlOff()||!st){ go(); return; }
   const el=tkPeelEl(st); document.getElementById("club").appendChild(el); t.classList.add("torn");
-  tkRun(async()=>{ await tkPeel(el); go(); });
+  tkRun(async()=>{ const p=tkPeel(el); await new Promise(r=>setTimeout(r,TUNING.view.tk.tear+60));   // 落ちる半券は、移る動きに重ねて最後まで落とす
+    RL.tk=tfHold(t,st); try{ go(); }finally{ RL.tk=null; } document.getElementById("club").appendChild(el); await p; });
 }
 /** 半券の写しを縦の細い帯に切って、左の端から入れ子につなぐ。つなぎ目を少しずつ曲げると、紙がめくれて見える */
 function tkPeelEl(st){

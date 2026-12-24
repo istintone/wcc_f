@@ -156,6 +156,11 @@ function sndPen(d){
 }
 /** 半券をミシン目で切る */
 /* at … ミシン目が1つずつ切れる時刻(ms) */
+function sndTicket(k){   // チケットが裏返る・枠に収まる(→docs/79)
+  if(!sndOk())return; const t=now();
+  if(k==="turn"){ noiseBurst(t,0.2,0.12,"bandpass",1300,3400,0.6); return; }
+  noiseBurst(t,0.05,0.2,"lowpass",900,300,0.8); noiseBurst(t+0.01,0.04,0.08,"highpass",2600,1900,0.7);
+}
 function sndPeel(at){
   if(!sndOk())return;
   const t=now(), L=at||[0,30,60,90,120,150,180];

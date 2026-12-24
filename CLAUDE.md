@@ -52,7 +52,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | 盤面の芝・ライン・置き場所(SQUAD・準備・試合で共通)を変える | `src/js/turf.js` と `src/css/turf.css`。`cabFit` と `fitBoard` では計算しない。正本は docs/65 §65.15 |
 | HOME の新聞を取り出して広げる・たたんで戻す動きを変える | `src/js/paperopen.js` と `src/css/paperopen.css`(クラス名は `ppo-` で始める)。長さは `TUNING.view.ppo`。正本は docs/65 §65.19 |
 | チケットの半券(準備へ入る)・大会に出るか / 空いた枠を休むかの秘書とのやりとりを変える | `src/js/ticket.js` と `src/css/ticket.css`(クラス名は `tk-` で始める)。秘書の言葉は `grow.js` の `SEC_LINES`、長さは `TUNING.view.tk`。正本は docs/65 §65.22 |
-| 机の画面(HOME など)と筐体の画面(SQUAD・準備)を移る動きを変える | `src/js/rail.js` と `src/css/rail.css`。長さは `TUNING.view.rail`。`showClub` が前後で `rlTake`・`rlRun` を呼ぶ。→ docs/79-one-rail.md |
+| 机の画面(HOME など)と筐体の画面(SQUAD・準備)を移る動きを変える | `src/js/rail.js` と `src/css/rail.css`。長さは `TUNING.view.rail`。`showClub` が前後で `rlTake`・`rlRun` を呼ぶ。半券を切ったチケットが裏返る動きは `src/js/ticketflip.js` と `TUNING.view.tk`。→ docs/79-one-rail.md |
 | 幕間(準備→マッチアップ・マッチアップ→試合の白い画面)を変える | `src/js/interlude.js` と `src/css/interlude.css`。長さは `TUNING.view.itl`。正本は docs/65 §65.16 |
 | 試合のあと(RESULT・STATS・MVP・ロッカールームのページと、盤面に浮かぶ採点・タグ)を変える | `src/js/aftermatch.js` と `src/css/aftermatch.css`(クラス名は `am-` で始める)。秒数は `TUNING.view.am`。正本は docs/66 |
 | 操作盤のボタン(十字・KP・KEEPER・SHOOT)の見た目を変える | `src/css/padbtn.css`(`#pad` に書けば監督室の `#cpad` にも写る)。HOME の小さな盤は `turf.css` の `.cab-hm`。正本は docs/65 §65.17・§65.18 |

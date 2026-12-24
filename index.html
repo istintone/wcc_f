@@ -7576,6 +7576,21 @@ body.th-wl #hud :is(.clk,.mu),#club .cabm.cabm .cab-disp>.cab-hud :is(.clk,.mu){
 #club>.rl>.nv{justify-content:flex-end}
 #club>.rl>.dk .cab-view,#club>.rl>.dk .chd,#club>.rl>.dk .cab-hud{visibility:hidden}
 #club.rl-on>.cl-main,#club.rl-on>.tabbar{opacity:0!important}
+/* チケットが裏返ってディスプレイになる(→docs/79 §79.4) */
+#club>.tf{position:absolute;inset:0;z-index:62;overflow:hidden;cursor:pointer}
+#club>.tf *{pointer-events:none!important;transition:none!important}
+#club>.tf>*{position:absolute} #club>.tf .mv>*{position:absolute} #club>.tf .mv{clip-path:inset(0)}
+#club>.tf .fr{left:0;right:0;background:rgba(5,6,9,.5)}
+#club>.tf .gl{border-radius:5px;background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.055) 30.5% 44%,transparent 44.5% 48%,rgba(255,255,255,.035) 48.5% 53%,transparent 53.5%),#0a0b10}
+#club>.tf .dk0{left:0;right:0;bottom:0;background:rgba(3,7,4,.66)}
+#club>.tf .run{width:46%;height:3px;border-radius:2px;opacity:0;box-shadow:0 0 12px 3px rgba(255,60,80,.85)}
+#club>.tf .run.l{right:50%;transform-origin:100% 50%;background:linear-gradient(270deg,transparent,#fff)} #club>.tf .run.r{left:50%;transform-origin:0 50%;background:linear-gradient(90deg,transparent,#fff)}
+#club>.tf .sh{border-radius:12px;background:rgba(0,0,0,.42);filter:blur(12px)}
+#club>.tf .pv{inset:0;perspective:1100px} #club>.tf .fc{position:absolute;transform-style:preserve-3d;will-change:transform}
+#club>.tf .fc>*{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden} #club>.tf .fc>.b{transform:rotateY(180deg);overflow:hidden;border-radius:5px}
+#club>.tf .sd{position:absolute;inset:0;background:#0a0b10;opacity:0}
+#club>.tf .a>.dk-t{position:absolute;left:0;top:0;margin:0!important;transform-origin:0 0!important;opacity:1!important;animation:none!important} #club>.tf .a .tk-st{visibility:hidden!important}
+#club>.tf .b>.cl-main{position:absolute!important;margin:0;overflow:visible} #club>.tf .b *,#club>.tf .b *::before,#club>.tf .b *::after{animation:none!important}
 
 /* ==== 試合のあと(→docs/66)。js/aftermatch.js。クラス名は am- で始める。RESULT は白い紙の静かな面、ロッカールームだけ暗い部屋。黄色は使わない ==== */
 #club .cabm.cpaper .cab-disp>.cab-view.am-v{position:relative;display:block;padding:0;overflow:hidden;cursor:pointer} #club .cabm .cab-hud .am-hs{font-size:21px;white-space:nowrap}
@@ -8469,7 +8484,7 @@ const TUNING={
   //   manH … 手前での選手の高さ / goalH … ゴールの高さ / standH … スタジアムの段ごとの奥のスタンドの高さ
   //   wallV … 奥の壁(広告の帯の下の端)の奥行き(0 = 奥のタッチライン。負は外側)/ boardH … 広告の帯の高さ / boardNLv … 帯の枠の数(スタジアムの段ごと)/ boardLed … LED になる段 / boardRot … LED のパートナーの枠が入れ替わる間(ms。→docs/35)
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
-  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, bench:{ h:53, hMin:44, gap:10, gapMin:3, top:26, topMin:19, foot:5 }, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, rail:{ ms:460, lip:12, foot:57, head:60, paper:0.5 }, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, bench:{ h:53, hMin:44, gap:10, gapMin:3, top:26, topMin:19, foot:5 }, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, rail:{ ms:460, lip:12, foot:57, head:60, paper:0.5 }, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ flip:640, press:130, lit:420, tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -22936,16 +22951,16 @@ function itlMatch(go){
    筐体へ: レールがせり上がって芝が現れ、ディスプレイがヘッダーの下から降り、閉じ合わさる隙間に机の紙が吸い込まれる。机へ: 逆の動き
    本物の画面は先に描き終えて隠しておき、上に重ねた写し(.rl)だけを動かす。長さは TUNING.view.rail
    ========================================================================= */
-const RL={ id:0, on:false };
+const RL={ id:0, on:false, tk:null, flip:null };   // tk … 切り終えたチケット / flip … 裏返る動きの早送り(→js/ticketflip.js)
 const rlMain=el=>el.querySelector(":scope>.cl-main"), rlCab=m=>m.classList.contains("cabm");
 /** 描き直す前に: 机と筐体のあいだを移るなら、いまの画面を取っておく(写しは作らず、外れる要素をそのまま使う)。html … これから描く中身 */
 function rlTake(el,html){
-  RL.id++; RL.on=false; el.classList.remove("rl-on");
+  if(RL.flip)RL.flip(); RL.id++; RL.on=false; el.classList.remove("rl-on");
   const m=rlMain(el); if(!m||!el.classList.contains("on")||ITL.on||itlOff())return null;
   const c=/class="(cl-main[^"]*)"/.exec(html), to=!!c&&/\bcabm\b/.test(c[1]); if(!c||to===rlCab(m)||html.includes('class="kmodal'))return null;
   const sc=to?rlScroll(m,m):[];
   const d=m.querySelector(".cab-disp");
-  return { to, m, sc, nav:el.querySelector(":scope>.tabbar"), dh:d?d.offsetHeight:0 };
+  return { to, m, sc, nav:el.querySelector(":scope>.tabbar"), dh:d?d.offsetHeight:0, vh:d?rlSizes(m):null };
 }
 /** スクロールの位置(外す・写すと消える)。m … 読む画面 / c … 戻す先(m と同じ形) */
 function rlScroll(m,c){
@@ -22955,16 +22970,23 @@ function rlScroll(m,c){
 function rlCopy(m){
   const c=m.cloneNode(true), b=c.querySelectorAll("canvas"); m.querySelectorAll("canvas").forEach((x,i)=>{ if(x.width&&x.height)b[i].getContext("2d").drawImage(x,0,0); }); return c;
 }
+/** ディスプレイの段の高さ */
+const rlSizes=m=>[...m.querySelector(".cab-disp").children].map(e=>e.offsetHeight);
+/** ディスプレイの枠だけの写し。中身を抜いて高さだけ残す。head … 見出し(ヘッダーとタブ)は残す */
+function rlShell(d,vh,head){
+  const w=d.cloneNode(false); [...d.children].forEach((x,i)=>{ const keep=head&&!x.matches(".cab-view,.cab-info"), e=x.cloneNode(keep); if(!keep)e.style.cssText+=";visibility:hidden;box-sizing:border-box;flex:0 0 "+vh[i]+"px;height:"+vh[i]+"px"; w.appendChild(e); }); return w;
+}
 /** 描き直したあとに動かす。o … rlTake の戻り */
 function rlRun(el,o){
   const m=rlMain(el); if(!m)return; const T=TUNING.view.rail, to=o.to;
   m.classList.remove("sl-l","sl-r");
-  const H=el.clientHeight, W=el.clientWidth, realNav=el.querySelector(":scope>.tabbar"), dh=to?m.querySelector(".cab-disp").offsetHeight:o.dh, foot=(o.nav&&to?RL.foot:realNav&&realNav.offsetHeight)||T.foot;
-  const desk=to?o.m:rlCopy(m), cab=to?rlCopy(m):o.m, nav=to?o.nav:realNav&&realNav.cloneNode(true), rail=dh-T.lip, up=H-foot-rail;
+  const H=el.clientHeight, W=el.clientWidth, realNav=el.querySelector(":scope>.tabbar"), dh=to?m.querySelector(".cab-disp").offsetHeight:o.dh, vh=to?rlSizes(m):o.vh, foot=(o.nav&&to?RL.foot:realNav&&realNav.offsetHeight)||T.foot;
+  const desk=to?o.m:rlCopy(m), cab=to?rlCopy(m):o.m, nav=to?o.nav:realNav&&realNav.cloneNode(true), rail=dh-T.lip, up=RL.up=H-foot-rail;
   const ov=document.createElement("div"); ov.className="rl"; ov.setAttribute("aria-hidden","true"); ov.inert=true;
   const ly=(x,c)=>{ const d=document.createElement("div"); d.className="ly "+(c||""); d.appendChild(x); ov.appendChild(d); return d; };
   const chd=cab.querySelector(".chd"), hTop=chd?chd.offsetHeight||T.head:0;   // 準備の段は試合のヘッダーなので、ディスプレイごと降りてくる
-  const sc=to?o.sc:rlScroll(m,desk), dp=cab.cloneNode(false); dp.appendChild(rlCopy(cab.querySelector(".cab-disp")));
+  const sc=to?o.sc:rlScroll(m,desk), dp=cab.cloneNode(false), full=cab.querySelector(".cab-disp"), tk=RL.tk&&to; RL.disp=null;
+  { const shell=rlShell(full,vh); full.replaceWith(shell); dp.appendChild(tk?rlShell(full,vh,true):full); if(tk)RL.disp=full; }   // レールと芝の側は、ディスプレイの枠だけ。チケットのときの中身は、その裏に描く
   const A=ly(desk), B=ly(dp), C=ly(cab,"dk"); desk.style.bottom=foot+"px";
   let N=null; if(nav)N=ly(nav,"nv");
   const h=desk.querySelector(".chd"); let hd=null; if(h){ hd=desk.cloneNode(false); hd.appendChild(h.cloneNode(true)); hd.style.cssText="background:none;overflow:visible"; const l=ly(hd); if(!chd)ov.insertBefore(l,B); }
@@ -22984,11 +23006,56 @@ function rlRun(el,o){
     const y0=(r.top-R.top)/k, cy=(y0+Math.min((r.bottom-R.top)/k,H-foot))/2, cx=(r.left-R.left+r.width/2)/k, at="0px 0px", end={ translate:(W/2-cx)*.8+"px "+(rail-cy)+"px", scale:String(T.paper) };
     e.style.transformOrigin="50% "+(cy-y0)+"px";
     go(e,[{ translate:at, scale:"1" },{ translate:at, scale:"1", offset:Math.min(.18,i*.05) },Object.assign({ offset:.95 },end),end]); });
+  if(RL.tk&&to)tfRun(el,o,RL.tk);
   const id=RL.id, fin=()=>{ if(id!==RL.id)return; RL.on=false; RL.an=null; ov.remove(); el.classList.remove("rl-on"); };
   Promise.all(an.map(a=>a.finished)).then(fin,fin); setTimeout(()=>{ if(an.every(a=>a.playState!=="paused"))fin(); },T.ms*2+400);   // 何が起きても操作は戻る
 }
-/** 動いているあいだはキーを受けない */
-window.addEventListener("keydown",e=>{ if(RL.on){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
+/** 動いているあいだはキーを受けない(チケットが裏返るあいだは早送り) */
+window.addEventListener("keydown",e=>{ if(RL.on||RL.flip){ e.stopImmediatePropagation(); e.preventDefault(); if(RL.flip&&!e.repeat)RL.flip(); } },true);
+
+/* =========================================================================
+   半券を切ったチケットが裏返って、準備のディスプレイになる(→docs/79 §79.4)。
+   HOME → 準備のレールの動き(rail.js)に重ねる。表 … チケットの写し / 裏 … ディスプレイの写し。枠に収まると、赤い管を光が走って芝の照明が点く。
+   長さは TUNING.view.tk の flip・press・lit。押すかキーで早送り
+   ========================================================================= */
+/** 切り終えたチケットを写しておく。st … 半券 */
+function tfHold(t,st){
+  const club=document.getElementById("club"), c=club.getBoundingClientRect(), r=t.getBoundingClientRect(), f=st.getBoundingClientRect(), k=c.width/club.clientWidth||1;
+  return { t, c:t.cloneNode(true), x:(r.left-c.left)/k, y:(r.top-c.top)/k, w:r.width/k, h:(f.top-r.top)/k };
+}
+/** o … rlTake の戻り / h … tfHold の戻り。レールの動きを始めたすぐあとに呼ぶ */
+function tfRun(el,o,h){
+  const m=rlMain(el), V=TUNING.view.tk, ms=TUNING.view.rail.ms, C=el.getBoundingClientRect(), k=C.width/el.clientWidth||1;
+  const R=e=>{ const r=e.getBoundingClientRect(); return { x:(r.left-C.left)/k, y:(r.top-C.top)/k, w:r.width/k, h:r.height/k }; };
+  const D=m.querySelector(".cab-disp"), view=D.querySelector(".cab-view"), info=D.querySelector(".cab-info"); if(!view)return;
+  const now=o.m.querySelector(".dk-t.now")||h.t; now.style.setProperty("filter","opacity(0)","important");   // 机に残る方は消す(opacity は帯の動きが書き換える)
+  const dh=D.offsetHeight, rail=dh-TUNING.view.rail.lip, H=el.clientHeight, W=el.clientWidth, hud=R(D.querySelector(".cab-hud,.chd")), v=R(view), b=info?R(info):v, gh=b.y+b.h-v.y, up=RL.up, top=hud.y+hud.h+18;
+  const ov=document.createElement("div"); ov.className="tf"; ov.setAttribute("aria-hidden","true");
+  const add=(c,s,p)=>{ const d=document.createElement("div"); d.className=c; d.style.cssText=s; (p||ov).appendChild(d); return d; }, px=(x,y,w,q)=>"left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+q+"px";
+  // 消えたままの筐体
+  const mv=add("mv","left:0;right:0;top:0;height:"+rail+"px"), fr=add("fr","top:"+top+"px;height:"+(rail-top)+"px",mv), gl=add("gl",px(v.x,v.y,v.w,gh),mv), dk=add("dk0","top:"+rail+"px");
+  const L=add("run l","top:"+(dh+7)+"px"), r=add("run r","top:"+(dh+7)+"px"), sh=add("sh",px(v.x+8,v.y+10,v.w-16,gh-10));
+  // 大きさはディスプレイに合わせ、始めはチケットの位置に重ねる
+  const pv=add("pv","perspective-origin:50% "+(v.y+gh/2)+"px"), fc=add("fc",px(v.x,v.y,v.w,gh),pv), fa=add("a","",fc), fb=add("b","",fc);
+  h.c.classList.add("torn"); h.c.style.cssText+=";width:"+h.w+"px!important;transform:scale("+v.w/h.w+","+gh/h.h+")!important"; fa.appendChild(h.c);
+  const bk=m.cloneNode(false); bk.appendChild(RL.disp||rlCopy(D)); bk.style.cssText=px(-v.x,-v.y,W,H)+";background:none"; fb.appendChild(bk);
+  const sa=add("sd","",fa), sb=add("sd","",fb); el.appendChild(ov);
+  const an=[], t2=V.flip+V.press, go=(e,f,d,dl,ez)=>an.push(e.animate(f,{ duration:d, delay:dl||0, easing:ez||"linear", fill:dl?"forwards":"both" })), E="cubic-bezier(.3,.05,.15,1)";
+  go(mv,[{ transform:"translateY("+-rail+"px)" },{ transform:"none" }],ms,0,E); go(dk,[{ transform:"translateY("+up+"px)" },{ transform:"none" }],ms,0,E); go(dk,[{ opacity:0 },{ opacity:1, offset:.45 },{ opacity:1 }],ms);
+  // ふわっと持ち上がり、ハーフタイムのパネルと同じ横回転で裏返って、枠に収まる
+  const sx=h.w/v.w, sy=h.h/gh, dx=h.x+h.w/2-(v.x+v.w/2), dy=h.y+h.h/2-(v.y+gh/2), ps=(x,y,z,a,p,q)=>"translate3d("+x+"px,"+y+"px,"+z+"px) rotateY("+a+"deg) scale("+p+","+q+")";
+  go(fc,[{ transform:ps(dx,dy,0,0,sx,sy), easing:"cubic-bezier(.35,0,.6,.7)" },{ transform:ps(dx*.8,dy*.8,20,12,.95*sx,.95*sy), offset:.2, easing:"cubic-bezier(.45,.1,.5,.95)" },{ transform:ps(0,dy*.1,20,170,.95,.95), offset:.8, easing:"ease-out" },{ transform:ps(0,0,0,180,.97,.97) }],V.flip);
+  go(fc,[{ transform:ps(0,0,0,180,.97,.97) },{ transform:ps(0,0,0,180,1.008,1.008), offset:.6 },{ transform:ps(0,0,0,180,1,1) }],V.press,V.flip,"ease-in-out");
+  go(sa,[{ opacity:0 },{ opacity:.05, offset:.2 },{ opacity:.5, offset:.5 },{ opacity:.5 }],V.flip); go(sb,[{ opacity:.55 },{ opacity:.55, offset:.48 },{ opacity:0, offset:.85 },{ opacity:0 }],V.flip);
+  go(sh,[{ opacity:0, transform:"translateY("+dy+"px) scale(.94)" },{ opacity:1, transform:"translateY("+(dy*.8+16)+"px) scale(.98)", offset:.25 },{ opacity:.7, transform:"translateY(18px) scale(.25,.95)", offset:.5 },{ opacity:.9, transform:"translateY(12px)", offset:.85 },{ opacity:0, transform:"none" }],V.flip+V.press);
+  // 照明: 光が管を左右へ走り、芝が明るくなる
+  for(const [e,s] of [[L,-1],[r,1]])go(e,[{ opacity:0, transform:"translateX(0) scaleX(.1)" },{ opacity:1, offset:.2 },{ opacity:1, offset:.6 },{ opacity:0, transform:"translateX("+s*W*.5+"px) scaleX(1)" }],V.lit*.8,t2,"ease-out");
+  go(fr,[{ opacity:1 },{ opacity:0 }],V.lit*.4,t2); go(dk,[{ opacity:1 },{ opacity:.55, offset:.2 },{ opacity:.7, offset:.32 },{ opacity:.25, offset:.5 },{ opacity:.38, offset:.62 },{ opacity:0 }],V.lit*.85,t2+V.lit*.05);
+  const T=[setTimeout(()=>sndTicket("turn"),V.flip*.2),setTimeout(()=>sndTicket("land"),V.flip)]; let done=false;
+  const fin=()=>{ if(done)return; done=true; T.forEach(clearTimeout); if(RL.flip===fin)RL.flip=null; ov.remove(); if(RL.an)RL.an.forEach(a=>a.finish()); };
+  RL.flip=fin; RL.tfAn=an; ov.addEventListener("click",e=>{ e.stopPropagation(); fin(); });
+  Promise.all(an.map(a=>a.finished)).then(fin,fin);
+}
 
 /* =========================================================================
    新聞を机から取り出して広げる・たたんで机へ戻す(→docs/65 §65.19)。
@@ -23110,13 +23177,14 @@ function tkFront(){
   if(Math.abs(t.offsetLeft+t.offsetWidth/2-row.clientWidth/2-row.scrollLeft)<8)return true;
   if(CL.nxSpin)CL.nxSpin(()=>{}); return false;
 }
-/** チケットを押した: 半券を切って go */
+/** チケットを押した: 半券を切って go。残ったチケットは裏返ってディスプレイになる(→js/ticketflip.js) */
 function tkGo(go){
   if(TK.on||!tkFront())return;
   if(tkAsk()){ tkNudge(); return; }
   const t=tkNow(), st=t&&t.querySelector(".tk-st"); if(itlOff()||!st){ go(); return; }
   const el=tkPeelEl(st); document.getElementById("club").appendChild(el); t.classList.add("torn");
-  tkRun(async()=>{ await tkPeel(el); go(); });
+  tkRun(async()=>{ const p=tkPeel(el); await new Promise(r=>setTimeout(r,TUNING.view.tk.tear+60));   // 落ちる半券は、移る動きに重ねて最後まで落とす
+    RL.tk=tfHold(t,st); try{ go(); }finally{ RL.tk=null; } document.getElementById("club").appendChild(el); await p; });
 }
 /** 半券の写しを縦の細い帯に切って、左の端から入れ子につなぐ。つなぎ目を少しずつ曲げると、紙がめくれて見える */
 function tkPeelEl(st){
@@ -24481,6 +24549,11 @@ function sndPen(d){
 }
 /** 半券をミシン目で切る */
 /* at … ミシン目が1つずつ切れる時刻(ms) */
+function sndTicket(k){   // チケットが裏返る・枠に収まる(→docs/79)
+  if(!sndOk())return; const t=now();
+  if(k==="turn"){ noiseBurst(t,0.2,0.12,"bandpass",1300,3400,0.6); return; }
+  noiseBurst(t,0.05,0.2,"lowpass",900,300,0.8); noiseBurst(t+0.01,0.04,0.08,"highpass",2600,1900,0.7);
+}
 function sndPeel(at){
   if(!sndOk())return;
   const t=now(), L=at||[0,30,60,90,120,150,180];

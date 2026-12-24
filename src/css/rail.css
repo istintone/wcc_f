@@ -6,3 +6,18 @@
 #club>.rl>.nv{justify-content:flex-end}
 #club>.rl>.dk .cab-view,#club>.rl>.dk .chd,#club>.rl>.dk .cab-hud{visibility:hidden}
 #club.rl-on>.cl-main,#club.rl-on>.tabbar{opacity:0!important}
+/* チケットが裏返ってディスプレイになる(→docs/79 §79.4) */
+#club>.tf{position:absolute;inset:0;z-index:62;overflow:hidden;cursor:pointer}
+#club>.tf *{pointer-events:none!important;transition:none!important}
+#club>.tf>*{position:absolute} #club>.tf .mv>*{position:absolute} #club>.tf .mv{clip-path:inset(0)}
+#club>.tf .fr{left:0;right:0;background:rgba(5,6,9,.5)}
+#club>.tf .gl{border-radius:5px;background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.055) 30.5% 44%,transparent 44.5% 48%,rgba(255,255,255,.035) 48.5% 53%,transparent 53.5%),#0a0b10}
+#club>.tf .dk0{left:0;right:0;bottom:0;background:rgba(3,7,4,.66)}
+#club>.tf .run{width:46%;height:3px;border-radius:2px;opacity:0;box-shadow:0 0 12px 3px rgba(255,60,80,.85)}
+#club>.tf .run.l{right:50%;transform-origin:100% 50%;background:linear-gradient(270deg,transparent,#fff)} #club>.tf .run.r{left:50%;transform-origin:0 50%;background:linear-gradient(90deg,transparent,#fff)}
+#club>.tf .sh{border-radius:12px;background:rgba(0,0,0,.42);filter:blur(12px)}
+#club>.tf .pv{inset:0;perspective:1100px} #club>.tf .fc{position:absolute;transform-style:preserve-3d;will-change:transform}
+#club>.tf .fc>*{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden} #club>.tf .fc>.b{transform:rotateY(180deg);overflow:hidden;border-radius:5px}
+#club>.tf .sd{position:absolute;inset:0;background:#0a0b10;opacity:0}
+#club>.tf .a>.dk-t{position:absolute;left:0;top:0;margin:0!important;transform-origin:0 0!important;opacity:1!important;animation:none!important} #club>.tf .a .tk-st{visibility:hidden!important}
+#club>.tf .b>.cl-main{position:absolute!important;margin:0;overflow:visible} #club>.tf .b *,#club>.tf .b *::before,#club>.tf .b *::after{animation:none!important}
