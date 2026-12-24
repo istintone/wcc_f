@@ -1,0 +1,24 @@
+/* TOP: 照明の落ちた筐体(→docs/85) */
+#club .cl-main.zt-m{animation:none!important}
+#club .cabm.cpaper.zt-m .cab-disp>.cab-view.zt-v{position:relative;display:block;padding:0;overflow:hidden;background:#06070b;flex:1 1 auto}
+.zt-v>*{position:absolute}
+.zt-gl{inset:0;background:radial-gradient(ellipse 70% 62% at 50% 50%,rgba(255,255,255,.10),transparent 70%),radial-gradient(ellipse 90% 50% at 50% 108%,rgba(224,24,56,.34),transparent 72%)}
+.zt-wh{inset:0;background:radial-gradient(ellipse at 50% 45%,#fff,#ecebe6);opacity:0}
+.zt-lg{inset:9% 0;display:grid;place-items:center} .zt-lg img{grid-area:1/1;height:100%;width:auto;max-width:86%;min-height:0;object-fit:contain}
+.zt-lg .k{opacity:0} .zt-lg .w{filter:drop-shadow(0 0 14px rgba(255,255,255,.28))}
+.zt-sw{inset:-20% auto -20% 0;width:34%;transform:translateX(-160%) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.17),transparent);animation:ztSweep 5.2s 1s infinite}
+@keyframes ztSweep{0%{transform:translateX(-160%) skewX(-18deg)}26%,100%{transform:translateX(420%) skewX(-18deg)}}
+@keyframes ztBreath{0%,100%{opacity:.35}50%{opacity:1}}
+body #scene.sc-top.sc-top{background:none;padding:0;cursor:pointer} #scene.sc-top>:is(.wipe,.dots,.slab){display:none!important}
+#scene.on.sc-top>.zt-o.zt-o:not(.wipe){position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden} .zt-o>*{position:absolute}
+.zt-d1{left:0;right:0;top:0;height:calc(var(--hh) + 4px);background:rgba(4,6,8,.74)}
+.zt-d2{left:0;right:0;top:calc(var(--dh) - 4px);bottom:0;background:linear-gradient(180deg,rgba(3,7,4,.52),rgba(3,7,4,.8) 55%,rgba(3,5,4,.88))}
+.zt-tb{left:0;right:0;top:calc(var(--dh) + 6px);height:150px;mix-blend-mode:screen;background:radial-gradient(ellipse 62% 100% at 50% 0,rgba(255,38,66,.46),rgba(255,30,60,.12) 50%,transparent 74%)}
+.zt-tl,.zt-rn{top:calc(var(--dh) + 6px);height:3px;border-radius:2px}
+.zt-tl{left:46px;right:46px;background:#ff5a70;box-shadow:0 0 10px 2px rgba(255,50,76,.9),0 0 26px 6px rgba(255,40,70,.45)}
+.zt-rn{width:46%;opacity:0;box-shadow:0 0 12px 3px rgba(255,60,80,.85)} .zt-rn.l{right:50%;transform-origin:100% 50%;background:linear-gradient(270deg,transparent,#fff)} .zt-rn.r{left:50%;transform-origin:0 50%;background:linear-gradient(90deg,transparent,#fff)}
+.zt-to{left:var(--px);top:var(--py);translate:-50% -50%;white-space:nowrap;font:italic 800 23px var(--f-num),sans-serif;letter-spacing:.26em;text-indent:.26em;color:#fff;text-shadow:0 0 16px rgba(255,255,255,.4),0 2px 6px rgba(0,0,0,.8)}
+.zt-tb,.zt-tl,.zt-to{animation:ztBreath 2.6s infinite ease-in-out} #scene.zt-go :is(.zt-tb,.zt-tl,.zt-to){animation:none}
+.zt-ve{left:14px;top:calc(var(--hh) - 34px);color:rgba(255,255,255,.72);font:italic 600 12px var(--f-num),sans-serif;letter-spacing:.08em}
+body #scene.on.sc-top>.snd.snd:not(.wipe){z-index:2;font:italic 700 12px var(--f-num),sans-serif;letter-spacing:.06em;position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 9px);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:3px;clip-path:none;box-shadow:none}
+@media (prefers-reduced-motion:reduce){ .zt-sw,.zt-tb,.zt-tl,.zt-to{animation:none} }

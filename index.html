@@ -7602,6 +7602,31 @@ body.th-wl #hud :is(.clk,.mu),#club .cabm.cabm .cab-disp>.cab-hud :is(.clk,.mu){
 #club>.dl-ov .dl-bk{position:absolute;inset:-1px;z-index:20;border-radius:inherit;background:linear-gradient(150deg,#23262f,#0b0c11 60%);box-shadow:inset 0 0 0 2px #e8e4d8,inset 0 0 0 3px #b3122c;display:grid;place-items:center}
 #club>.dl-ov .dl-bk img{width:62%;opacity:.92}
 
+/* TOP: 照明の落ちた筐体(→docs/85) */
+#club .cl-main.zt-m{animation:none!important}
+#club .cabm.cpaper.zt-m .cab-disp>.cab-view.zt-v{position:relative;display:block;padding:0;overflow:hidden;background:#06070b;flex:1 1 auto}
+.zt-v>*{position:absolute}
+.zt-gl{inset:0;background:radial-gradient(ellipse 70% 62% at 50% 50%,rgba(255,255,255,.10),transparent 70%),radial-gradient(ellipse 90% 50% at 50% 108%,rgba(224,24,56,.34),transparent 72%)}
+.zt-wh{inset:0;background:radial-gradient(ellipse at 50% 45%,#fff,#ecebe6);opacity:0}
+.zt-lg{inset:9% 0;display:grid;place-items:center} .zt-lg img{grid-area:1/1;height:100%;width:auto;max-width:86%;min-height:0;object-fit:contain}
+.zt-lg .k{opacity:0} .zt-lg .w{filter:drop-shadow(0 0 14px rgba(255,255,255,.28))}
+.zt-sw{inset:-20% auto -20% 0;width:34%;transform:translateX(-160%) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.17),transparent);animation:ztSweep 5.2s 1s infinite}
+@keyframes ztSweep{0%{transform:translateX(-160%) skewX(-18deg)}26%,100%{transform:translateX(420%) skewX(-18deg)}}
+@keyframes ztBreath{0%,100%{opacity:.35}50%{opacity:1}}
+body #scene.sc-top.sc-top{background:none;padding:0;cursor:pointer} #scene.sc-top>:is(.wipe,.dots,.slab){display:none!important}
+#scene.on.sc-top>.zt-o.zt-o:not(.wipe){position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden} .zt-o>*{position:absolute}
+.zt-d1{left:0;right:0;top:0;height:calc(var(--hh) + 4px);background:rgba(4,6,8,.74)}
+.zt-d2{left:0;right:0;top:calc(var(--dh) - 4px);bottom:0;background:linear-gradient(180deg,rgba(3,7,4,.52),rgba(3,7,4,.8) 55%,rgba(3,5,4,.88))}
+.zt-tb{left:0;right:0;top:calc(var(--dh) + 6px);height:150px;mix-blend-mode:screen;background:radial-gradient(ellipse 62% 100% at 50% 0,rgba(255,38,66,.46),rgba(255,30,60,.12) 50%,transparent 74%)}
+.zt-tl,.zt-rn{top:calc(var(--dh) + 6px);height:3px;border-radius:2px}
+.zt-tl{left:46px;right:46px;background:#ff5a70;box-shadow:0 0 10px 2px rgba(255,50,76,.9),0 0 26px 6px rgba(255,40,70,.45)}
+.zt-rn{width:46%;opacity:0;box-shadow:0 0 12px 3px rgba(255,60,80,.85)} .zt-rn.l{right:50%;transform-origin:100% 50%;background:linear-gradient(270deg,transparent,#fff)} .zt-rn.r{left:50%;transform-origin:0 50%;background:linear-gradient(90deg,transparent,#fff)}
+.zt-to{left:var(--px);top:var(--py);translate:-50% -50%;white-space:nowrap;font:italic 800 23px var(--f-num),sans-serif;letter-spacing:.26em;text-indent:.26em;color:#fff;text-shadow:0 0 16px rgba(255,255,255,.4),0 2px 6px rgba(0,0,0,.8)}
+.zt-tb,.zt-tl,.zt-to{animation:ztBreath 2.6s infinite ease-in-out} #scene.zt-go :is(.zt-tb,.zt-tl,.zt-to){animation:none}
+.zt-ve{left:14px;top:calc(var(--hh) - 34px);color:rgba(255,255,255,.72);font:italic 600 12px var(--f-num),sans-serif;letter-spacing:.08em}
+body #scene.on.sc-top>.snd.snd:not(.wipe){z-index:2;font:italic 700 12px var(--f-num),sans-serif;letter-spacing:.06em;position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 9px);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:3px;clip-path:none;box-shadow:none}
+@media (prefers-reduced-motion:reduce){ .zt-sw,.zt-tb,.zt-tl,.zt-to{animation:none} }
+
 /* ==== 試合のあと(→docs/66)。js/aftermatch.js。クラス名は am- で始める。RESULT は白い紙の静かな面、ロッカールームだけ暗い部屋。黄色は使わない ==== */
 #club .cabm.cpaper .cab-disp>.cab-view.am-v{position:relative;display:block;padding:0;overflow:hidden;cursor:pointer} #club .cabm .cab-hud .am-hs{font-size:21px;white-space:nowrap}
 .am-p{position:absolute;inset:0;overflow:hidden;color:#15171c;animation:amIn .22s ease-out both} .am-p *{box-sizing:border-box} .am-p i,.am-p em{font-style:normal} .am-p.still{animation:none} @keyframes amIn{from{opacity:0}}
@@ -8531,7 +8556,8 @@ const TUNING={
   //   wallV … 奥の壁(広告の帯の下の端)の奥行き(0 = 奥のタッチライン。負は外側)/ boardH … 広告の帯の高さ / boardNLv … 帯の枠の数(スタジアムの段ごと)/ boardLed … LED になる段 / boardRot … LED のパートナーの枠が入れ替わる間(ms。→docs/35)
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
   // deal … カードの束から盤面に置く(→docs/84)。rise 束が上がる / gap・benchGap 次の1枚まで / fly 1枚が飛ぶ / lead チケットが収まる何 ms 前から / hand 束の高さ(画面の下から)
-  view:{ deal:{ on:true, rise:300, gap:48, benchGap:26, fly:330, lead:170, hand:150 }, cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, bench:{ h:53, hMin:44, gap:10, gapMin:3, top:26, topMin:19, foot:5 }, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, rail:{ ms:460, lip:12, foot:57, head:60, paper:0.5 }, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ flip:640, press:130, lit:420, tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  // top … TOP の照明が点くまで(→docs/85)
+  view:{ top:{ ms:820 }, deal:{ on:true, rise:300, gap:48, benchGap:26, fly:330, lead:170, hand:150 }, cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, bench:{ h:53, hMin:44, gap:10, gapMin:3, top:26, topMin:19, foot:5 }, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, rail:{ ms:460, lip:12, foot:57, head:60, paper:0.5 }, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ flip:640, press:130, lit:420, tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -19714,6 +19740,7 @@ function persist(S){
   return ok;
 }
 function showClub(keepScroll){
+  if(ZT.on)return;                             // TOP を出しているあいだは描かない。始めるときに描く(→docs/85)
   if(typeof eeBindDrag==="function")eeBindDrag();
   if(typeof bgmPlay==="function")bgmPlay("club");   // 監督室の BGM(→docs/14 第4弾)
   const el=document.getElementById("club"), old=el.querySelector(".cl-main"), y=old?old.scrollTop:0;
@@ -27413,7 +27440,7 @@ function sceneInit(){
 }
 /** 場面を出す。tapNext=画面のどこを押しても次へ / auto=自動で次へ(ミリ秒) */
 function sceneShow(cls,html,opt){
-  opt=opt||{};
+  opt=opt||{}; ZT.on=ZT.go=false;
   clearTimeout(SC.timer);
   SC.el.className="on "+cls;
   SC.el.innerHTML='<div class="wipe"></div><div class="dots"></div><div class="slab s1"></div><div class="slab s2"></div>'+html;
@@ -27423,7 +27450,7 @@ function sceneShow(cls,html,opt){
   if(opt.lock){ SC.el.classList.add("lk"); setTimeout(()=>{ SC.busy=false; SC.el.classList.remove("lk"); },opt.lock); }
   if(opt.auto&&opt.next)SC.timer=setTimeout(()=>{ if(SC.next){ const f=SC.next; SC.next=null; f(); } },opt.auto);
 }
-function sceneHide(){ clearTimeout(SC.timer); SC.next=null; SC.el.className=""; SC.el.innerHTML=""; }
+function sceneHide(){ ZT.on=ZT.go=false; clearTimeout(SC.timer); SC.next=null; SC.el.className=""; SC.el.innerHTML=""; }
 
 /** チームのエンブレムの主色(emblemSvg と同じ引数で)。チャートや線の色に使う */
 function teamColor(team){
@@ -27440,7 +27467,7 @@ function emblemSvg(team,size){
   return embSvg(team.id,c?c.name:(team.name||team.short||""),Math.round((size||40)*1.1),{ color:c?c.color:team.color, design:c?c.emblem:packEmblem(team), text:c?c.short:null });
 }
 
-/* ---- タイトル ---- */
+/* ---- タイトル(画面は js/topcab.js) ---- */
 /** 明るい地のテーマ(白 × レッド)か。そのときロゴは反転前の黒い線の版(→docs/14 §14.17) */
 const logoLight=()=>document.body.classList.contains("th-wr")&&!document.body.classList.contains("th-bk");
 /** リリースバージョン(→docs/73)。前に開いたときと版が違えば UPDATE の札。初めて開いたときは付けない */
@@ -27451,16 +27478,6 @@ function verTagHtml(){
   return '<div class="ver">'+(seen&&seen!==APP_VER?'<em>UPDATE</em>':'')+'VER '+APP_VER+'</div>';
 }
 const verSeen=()=>{ try{ if(typeof APP_VER!=="undefined")localStorage.setItem(VER_KEY,APP_VER); }catch(e){} };
-function sceneTitle(onStart){
-  // クラブはエンブレムとチーム名だけ(枠・任期と試合数はやめた。→docs/45 §45.11)
-  sceneShow("sc-title",
-    '<div class="beams"><i></i><i></i><i></i><i></i></div>'+
-    '<div class="logo">'+(typeof LOGO_IMG!=="undefined"?'<span class="lg-wrap'+(logoLight()?' lt':'')+'"><img class="lg-img" src="'+(logoLight()?LOGO_IMG.black:LOGO_IMG.white)+'" alt="WCC/F"></span>':logoSvg(true))+'</div>'+   // オーナーが作ったロゴ(白黒反転の版。→docs/14 §14.17)
-    '<div class="club">'+emblemSvg(myTeam(CL.S),64)+'<b>'+myTeam(CL.S).name+'</b></div>'+
-    '<div class="touch">TOUCH TO START</div>'+verTagHtml()+
-    '<button class="snd" data-sc="snd">'+(SND.on?"🔊 音あり":"🔇 音なし")+'</button>',
-    { next:()=>{ verSeen(); sndUnlock(); sndUi("ok"); bgmPlay("club"); onStart(); } });
-}
 
 /* ---- 対戦カード ---- */
 /** 対戦カードのレーダーの値。自チームは育成を入れた先発と戦力グラフ、相手はクラブの段の上乗せ */
@@ -27757,7 +27774,7 @@ function sndStamp(){ if(sndOk()){ noiseBurst(now(),0.09,0.55,"lowpass",420,220,0
 function sndPull(){ if(sndOk())noiseBurst(now(),0.22,0.25,"bandpass",900,1400,0.4); }
 function sndTear(){ if(sndOk()){ noiseBurst(now(),0.12,0.3,"highpass",1800,3200,0.5); noiseBurst(now()+0.08,0.16,0.22,"bandpass",2400,3000,0.45); } }
 function sceneAct(act,b){
-  if(act==="snd"){ sndUnlock(); sndSetOn(!SND.on); b.textContent=SND.on?"🔊 音あり":"🔇 音なし"; sndUi("ok"); return; }
+  if(act==="snd"){ sndUnlock(); sndSetOn(!SND.on); b.textContent=SND.on?"🔊 SOUND ON":"🔇 SOUND OFF"; sndUi("ok"); return; }
   if(act==="cardgo"){ if(SC.busy||!SC.cardGo)return; sndUi("tap"); const f=SC.cardGo; SC.cardGo=null; SC.busy=true; packExit(f); return; }
   if(act==="flip"){
     if(SC.packMoved){ SC.packMoved=false; if(b.classList.contains("pk-pack"))return; }   // なぞった直後のタップは数えない
@@ -27809,6 +27826,50 @@ function cutIn(c,side,ms,fn){
   if(typeof sndShimmer==="function")sndShimmer(c.rar==="L");
   setTimeout(end,ms||TUNING.rare.cutMs);
 }
+
+/* =========================================================================
+   TOP(→docs/85): 照明の落ちた筐体。押すと赤い管を光が走り、芝の照明が点いてディスプレイが白くなり、レールが開いて机へ。
+   筐体は本物の部品を #club に描き、暗さと文字は上の場面(#scene の sc-top)に重ねる。長さは TUNING.view.top。クラス名は zt- で始める
+   ========================================================================= */
+const ZT={ on:false, go:false, an:null };
+/** 照明の落ちた筐体を描く。画面の大きさが変わったら描き直す */
+function ztMount(){
+  const el=document.getElementById("club"), L=LOGO_IMG;
+  el.classList.add("on");
+  el.innerHTML='<div class="cl-main prep cabm cpaper zt-m"><div class="cab-disp"><header class="cab-hud"></header><div class="cab-view zt-v"><i class="zt-gl"></i><i class="zt-wh"></i>'+
+    '<span class="zt-lg"><img class="w" src="'+L.white+'" alt="WCC/F"><img class="k" src="'+L.black+'" alt=""></span><i class="zt-sw"></i></div></div>'+
+    '<div class="cab-deck"><div class="sq-3col sq-2col"><div class="sq-pitch cab-bp"><i class="pzp"></i></div><div class="sq-side"><div class="sq-bench"><span class="lbl">SUB</span></div></div></div></div>'+cabPadHtml(true)+'</div>';
+  const hm=el.querySelector(".cab-hm"); if(hm)hm.remove(); cabFit();
+  const D=el.querySelector(".cab-disp"), dh=D.offsetHeight, hh=D.querySelector(".cab-hud").offsetHeight, C=el.getBoundingClientRect(), p=el.querySelector(".sq-pitch").getBoundingClientRect(), k=C.width/el.clientWidth||1;
+  const o=SC.el.querySelector(".zt-o"), px=(n,v)=>o.style.setProperty(n,v+"px");
+  px("--hh",hh); px("--dh",dh); px("--px",(p.left+p.width/2-C.left)/k); px("--py",(p.top+p.height/2-C.top)/k);
+}
+/** TOP を出す。onStart … 押して照明が点いたあと */
+function sceneTitle(onStart){
+  sceneShow("sc-top",'<div class="zt-o"><i class="zt-d1"></i><i class="zt-d2"></i><i class="zt-tb"></i><i class="zt-tl"></i><i class="zt-rn l"></i><i class="zt-rn r"></i>'+
+    '<div class="zt-ve">'+verTagHtml()+'</div><b class="zt-to">TOUCH TO START</b></div>'+
+    '<button class="snd" data-sc="snd">'+(SND.on?"🔊 SOUND ON":"🔇 SOUND OFF")+'</button>',
+    { next:()=>{ verSeen(); sndUnlock(); sndUi("ok"); bgmPlay("club"); ztGo(onStart); } });
+  ZT.on=true; ZT.go=false; ztMount();
+}
+/** 照明を点けてから机へ */
+function ztGo(onStart){
+  const fin=()=>{ if(!ZT.on)return; ZT.on=ZT.go=false; ZT.an=null; onStart(); showClub(); };
+  if(itlOff()){ fin(); return; }
+  ZT.go=true; SC.el.classList.add("zt-go");
+  const V=TUNING.view.top, W=SC.el.clientWidth, A=ZT.an=[], at=x=>x*V.ms, q=s=>SC.el.querySelector(s)||document.querySelector("#club "+s);
+  const g=(s,f,d,dl,ez)=>A.push(q(s).animate(f,{ duration:at(d), delay:at(dl||0), easing:ez||"linear", fill:"both" })), out=[{ opacity:1 },{ opacity:0 }];
+  for(const [s,x] of [[".zt-rn.l",-1],[".zt-rn.r",1]])g(s,[{ opacity:0, transform:"translateX(0) scaleX(.1)" },{ opacity:1, offset:.2 },{ opacity:1, offset:.6 },{ opacity:0, transform:"translateX("+x*W*.5+"px) scaleX(1)" }],.46,0,"ease-out");   // 光が管を走る
+  g(".zt-d2",[{ opacity:1 },{ opacity:.5, offset:.2 },{ opacity:.72, offset:.32 },{ opacity:.22, offset:.5 },{ opacity:.36, offset:.62 },{ opacity:0 }],.51,.17); g(".zt-d1",out,.37,.17);   // 芝の照明がまたたいて点く
+  g(".zt-tb",out,.51,.17); g(".zt-tl",out,.51,.17); g(".zt-to",out,.17); g(".zt-ve",out,.22,.12); g(".snd",out,.22,.12); g(".zt-sw",[{ opacity:0 },{ opacity:0 }],.01);
+  g(".zt-wh",[{ opacity:0 },{ opacity:.35, offset:.2 },{ opacity:.12, offset:.34 },{ opacity:1 }],.46,.29); g(".zt-lg .w",out,.27,.46); g(".zt-lg .k",[{ opacity:0 },{ opacity:1 }],.27,.46);   // ディスプレイが白く点く(幕間と同じ白)
+  setTimeout(()=>sndTicket("land"),at(.22));
+  Promise.all(A.map(a=>a.finished)).then(fin,fin); setTimeout(fin,V.ms*2+400);   // 何が起きても先へ進む
+}
+window.addEventListener("resize",()=>{ if(ZT.on&&!ZT.go)ztMount(); });
+/** TOP のあいだ、キーは後ろの画面に渡さない。Enter とスペースで始める */
+window.addEventListener("keydown",e=>{ if(!ZT.on||e.ctrlKey||e.metaKey||e.altKey||/^F\d/.test(e.key))return; e.stopImmediatePropagation();
+  if((e.key==="Enter"||e.key===" ")&&!e.target.closest("button")){ e.preventDefault(); if(!e.repeat&&SC.next)SC.el.click(); } },true);
 
 /* 実況の言葉(→docs/52)。★スキル名の代わりに、効いたプレーを言葉で描く。DOM に触らない
  * 1行 = [プレー(空白区切り), 文]。{a} 主役 / {b} 相手役 / {m} コンビのメンバー / {n} レアKP の固有名

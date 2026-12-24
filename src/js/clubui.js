@@ -165,6 +165,7 @@ function persist(S){
   return ok;
 }
 function showClub(keepScroll){
+  if(ZT.on)return;                             // TOP を出しているあいだは描かない。始めるときに描く(→docs/85)
   if(typeof eeBindDrag==="function")eeBindDrag();
   if(typeof bgmPlay==="function")bgmPlay("club");   // 監督室の BGM(→docs/14 第4弾)
   const el=document.getElementById("club"), old=el.querySelector(".cl-main"), y=old?old.scrollTop:0;

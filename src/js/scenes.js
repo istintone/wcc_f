@@ -16,7 +16,7 @@ function sceneInit(){
 }
 /** 場面を出す。tapNext=画面のどこを押しても次へ / auto=自動で次へ(ミリ秒) */
 function sceneShow(cls,html,opt){
-  opt=opt||{};
+  opt=opt||{}; ZT.on=ZT.go=false;
   clearTimeout(SC.timer);
   SC.el.className="on "+cls;
   SC.el.innerHTML='<div class="wipe"></div><div class="dots"></div><div class="slab s1"></div><div class="slab s2"></div>'+html;
@@ -26,7 +26,7 @@ function sceneShow(cls,html,opt){
   if(opt.lock){ SC.el.classList.add("lk"); setTimeout(()=>{ SC.busy=false; SC.el.classList.remove("lk"); },opt.lock); }
   if(opt.auto&&opt.next)SC.timer=setTimeout(()=>{ if(SC.next){ const f=SC.next; SC.next=null; f(); } },opt.auto);
 }
-function sceneHide(){ clearTimeout(SC.timer); SC.next=null; SC.el.className=""; SC.el.innerHTML=""; }
+function sceneHide(){ ZT.on=ZT.go=false; clearTimeout(SC.timer); SC.next=null; SC.el.className=""; SC.el.innerHTML=""; }
 
 /** チームのエンブレムの主色(emblemSvg と同じ引数で)。チャートや線の色に使う */
 function teamColor(team){
@@ -43,7 +43,7 @@ function emblemSvg(team,size){
   return embSvg(team.id,c?c.name:(team.name||team.short||""),Math.round((size||40)*1.1),{ color:c?c.color:team.color, design:c?c.emblem:packEmblem(team), text:c?c.short:null });
 }
 
-/* ---- タイトル ---- */
+/* ---- タイトル(画面は js/topcab.js) ---- */
 /** 明るい地のテーマ(白 × レッド)か。そのときロゴは反転前の黒い線の版(→docs/14 §14.17) */
 const logoLight=()=>document.body.classList.contains("th-wr")&&!document.body.classList.contains("th-bk");
 /** リリースバージョン(→docs/73)。前に開いたときと版が違えば UPDATE の札。初めて開いたときは付けない */
@@ -54,16 +54,6 @@ function verTagHtml(){
   return '<div class="ver">'+(seen&&seen!==APP_VER?'<em>UPDATE</em>':'')+'VER '+APP_VER+'</div>';
 }
 const verSeen=()=>{ try{ if(typeof APP_VER!=="undefined")localStorage.setItem(VER_KEY,APP_VER); }catch(e){} };
-function sceneTitle(onStart){
-  // クラブはエンブレムとチーム名だけ(枠・任期と試合数はやめた。→docs/45 §45.11)
-  sceneShow("sc-title",
-    '<div class="beams"><i></i><i></i><i></i><i></i></div>'+
-    '<div class="logo">'+(typeof LOGO_IMG!=="undefined"?'<span class="lg-wrap'+(logoLight()?' lt':'')+'"><img class="lg-img" src="'+(logoLight()?LOGO_IMG.black:LOGO_IMG.white)+'" alt="WCC/F"></span>':logoSvg(true))+'</div>'+   // オーナーが作ったロゴ(白黒反転の版。→docs/14 §14.17)
-    '<div class="club">'+emblemSvg(myTeam(CL.S),64)+'<b>'+myTeam(CL.S).name+'</b></div>'+
-    '<div class="touch">TOUCH TO START</div>'+verTagHtml()+
-    '<button class="snd" data-sc="snd">'+(SND.on?"🔊 音あり":"🔇 音なし")+'</button>',
-    { next:()=>{ verSeen(); sndUnlock(); sndUi("ok"); bgmPlay("club"); onStart(); } });
-}
 
 /* ---- 対戦カード ---- */
 /** 対戦カードのレーダーの値。自チームは育成を入れた先発と戦力グラフ、相手はクラブの段の上乗せ */
@@ -360,7 +350,7 @@ function sndStamp(){ if(sndOk()){ noiseBurst(now(),0.09,0.55,"lowpass",420,220,0
 function sndPull(){ if(sndOk())noiseBurst(now(),0.22,0.25,"bandpass",900,1400,0.4); }
 function sndTear(){ if(sndOk()){ noiseBurst(now(),0.12,0.3,"highpass",1800,3200,0.5); noiseBurst(now()+0.08,0.16,0.22,"bandpass",2400,3000,0.45); } }
 function sceneAct(act,b){
-  if(act==="snd"){ sndUnlock(); sndSetOn(!SND.on); b.textContent=SND.on?"🔊 音あり":"🔇 音なし"; sndUi("ok"); return; }
+  if(act==="snd"){ sndUnlock(); sndSetOn(!SND.on); b.textContent=SND.on?"🔊 SOUND ON":"🔇 SOUND OFF"; sndUi("ok"); return; }
   if(act==="cardgo"){ if(SC.busy||!SC.cardGo)return; sndUi("tap"); const f=SC.cardGo; SC.cardGo=null; SC.busy=true; packExit(f); return; }
   if(act==="flip"){
     if(SC.packMoved){ SC.packMoved=false; if(b.classList.contains("pk-pack"))return; }   // なぞった直後のタップは数えない
