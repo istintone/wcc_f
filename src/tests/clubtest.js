@@ -149,7 +149,7 @@ function playOne(S,W,decline,opt){
   const layout={}; M.home.players.forEach(p=>layout[p.id]=[p.b.h,p.b.x]);
   const onPitch=M.home.players.map(p=>p.id), played=[...new Set(starters.concat(onPitch))];
   const lines=E.applyResult(S,W,fx,{ hg:M.home.score, ag:M.away.score, pso:M.pso, layout, kp:M.home.kp,
-    played, onPitch, starters, subs:M.home.subs, kpCh:M.events.filter(e=>e.type==="kp"&&e.side==="H").length,
+    played, onPitch, starters, volt:E.voltTagRes(M), subs:M.home.subs, kpCh:M.events.filter(e=>e.type==="kp"&&e.side==="H").length,
     inj:M.events.filter(e=>e.type==="injury"&&e.side==="H").map(e=>e.by) });
   if(S.g.prop&&S.g.prop.src==="rate")E.answerProposal(S,0);   // 好採点の特性の4択は、いちばん合う特性を選ぶ(→docs/23 §23.13 B)
   return { fx, M, lines };
@@ -1679,6 +1679,19 @@ console.log("\n■ 会場の熱(docs/78)");
   const w0=wear(0.01), w1=wear(1.56);
   check("熱い試合ほど、疲れて反則も増える",w1[0]>w0[0]&&w1[1]<w0[1],w0[0].toFixed(1)+" → "+w1[0].toFixed(1)+"回・体力 "+w0[1].toFixed(2)+" → "+w1[1].toFixed(2));
   check("画面の側の熱と、試合の計算の熱は同じ所を通る",w0[2]&&w1[2]);
+  // 熱のタグ(→docs/78 §78.7)
+  { const mv=(dh,da,ev)=>{ const h=E.makeTeamDef("azr",true), a=E.makeTeamDef("ros",true); dh&&dh(h); da&&da(a); const M=E.createMatch(h,a,1), V=E.newVolt(M,1); V.gap={ H:0, A:0 }; (ev||[]).forEach(e=>E.voltEvent(V,e)); const b0=V.H; E.voltEvent(V,G("H",10)); return +(V.H-b0).toFixed(3); };
+    const mark=(k,i)=>d=>{ d.xi=d.xi.map((x,n)=>n===i?Object.assign({},x,{ card:Object.assign({},x.card,{ [k]:true }) }):x); }, bm=d=>{ d.bench=d.bench.map((c,n)=>n?c:Object.assign({},c,{ douse:true })); };
+    const A0=E.makeTeamDef("ros",true), out=A0.xi[2].card.id, inn=A0.bench[0].id, sb=(o,i)=>({ type:"sub", side:"A", out:o, in:i }), z0=mv(), z1=mv(null,mark("douse",2));
+    check("火消しは、ピッチにいる間だけ相手の熱を抑える",z1<z0*0.8&&mv(null,bm)===z0&&mv(null,bm,[sb(out,inn)])===z1&&mv(null,mark("douse",2),[sb(out,inn)])===z0&&mv(null,mark("douse",2),[{ type:"foul", side:"A", by:out, card:"r" }])===z0,z0+" → "+z1);
+    check("連敗のタグと残留争いの相手で、熱が上がりにくい",mv(d=>{ d.vrise=0.8; })<z0&&mv(null,d=>{ d.vdamp=0.85; })<z0);
+    const hk=(h,a)=>{ const d=E.makeTeamDef("azr",true); mark("blaze",9)(d); const M=E.createMatch(d,E.makeTeamDef("ros",true),1); M.volt.H=h; M.volt.A=a; E.refreshVolt(M); const L=M.home.players; return L[9].hk/(1+(E.TUNING.volt.on.eff*(L[9].heat||0))); };
+    check("熱狂を力には、相手より熱い間だけ効く",hk(60,20)>hk(20,60)+0.03,hk(60,20).toFixed(3)+" / "+hk(20,60).toFixed(3));
+    const T=E.newCareer(83), TW=E.worldOf(T), on=T.sq.slice(0,11), vt=[on[8],on[9]], old=on[1], nd=E.TUNING.volt.tag.need, has=(id,k)=>(T.g.pl[id].tags||[]).some(t=>t.id===k);
+    const go=volt=>E.applyResult(T,TW,E.nextFixture(T,TW),{ hg:1, ag:0, played:on, onPitch:on, starters:on, volt }); go({ turn:vt, hold:[old] });
+    const one=vt.filter(i=>has(i,"blaze")).length; for(let i=1;i<nd-1;i++)go({ turn:[], hold:[old] }); const bf=has(old,"douse"); go({ turn:[], hold:[old] });
+    check("熱狂を力にはチームに1人、火消しは決まった回数で付く",one===1&&!bf&&has(old,"douse"),one+"人・"+nd+"回");
+  }
   const all=[...Object.values(E.VOLT_STORY),...Object.values(E.VOLT_SAY)].flat();
   check("実況の帯に収まる長さで、仕組みの言葉を言わない",all.every(t=>t.length<=21&&!/ボルテージ|熱量|ゲージ|パラメ/.test(t)),all.filter(t=>t.length>21).join(" "));
 }

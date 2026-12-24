@@ -435,6 +435,7 @@ function statsHtml(){
 /* ---- 再生 ---- */
 function startEvent(ev){
   const P=TUNING.play;
+  if(!ev.from)voltEvent(G.volt,ev);            // 交代と退場(火消しの出入り。→docs/78 §78.7)
   if(ev.type==="sub"){
     if(ev.side==="H"){ BD.pendingIn.delete(ev.in); buildBoard(G.M); updateCtl(); }
     say("["+teamOf(G.M,ev.side).short+"] 交代 "+nm(ev.out)+" → "+nm(ev.in));
@@ -598,7 +599,7 @@ function mvFlash(ev){
 /** 出来事を見せ終えたあと、会場の熱を動かして、物語の一言を実況に足す(→docs/78) */
 function voltAfter(ev){
   const r=voltEvent(G.volt,ev);
-  if(r)say((r.side?"["+teamOf(G.M,r.side).short+"] ":"")+voltLine(r,ev),false,"heat");
+  if(r)say((r.side?"["+teamOf(G.M,r.side).short+"] ":"")+voltLine(r,ev).split("{a}").join(r.id?nm(r.id):""),false,"heat");
 }
 function advance(dt){
   if(G.hold>0){

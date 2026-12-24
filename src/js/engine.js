@@ -179,6 +179,7 @@ function buildTeam(def,side){
     roles:Object.assign({ cap:null, pk:null, fk:null, ck:null },def.roles||{}),
     pers:def.pers||"steady", shape:"none", tacSub:false, aim:{ side:0, counter:false }, graph:def.graph||null, setplay:def.setplay||0,
     ins:insOf({}), injK:def.injK!=null?def.injK:1, mab:def.mab||{}, htc:def.htc||null,
+    vrise:def.vrise||1, vdamp:def.vdamp||1,          // 会場の熱のタグ(→docs/78 §78.7)
     style:null, rank:null, axis:0, rk:0, rk0:0, fx:{}, linkSum:0, lineOff:0,
     st:{ steps:0, shots:0, onT:0, pass:0, passOk:0,
       fouls:0, yc:0, rc:0, ck:0, fk:0, pk:0, off:0 } };

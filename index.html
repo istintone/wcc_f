@@ -9132,7 +9132,10 @@ Object.assign(TAGS,{
   rising:  { name:"ライジングスター", scope:"player", kind:"gen", pol:1, dur:null, stat:[{ st:ALL6, k:"s" }], desc:"ルーキーカードの選手が育った(個人能力 ★4)。能力すべて +1(任期の終わりまで)" },
   laureate:{ name:"受賞者",       scope:"player", kind:"gen", pol:1,  dur:null, fx:{ motDown:"-m" }, desc:"前の任期の賞を受けた。調子が落ちにくく、SQUAD にいると入場料 ×1.3(任期の終わりまで)" },
   callup:  { name:"代表帰り",     scope:"player", kind:"gen", pol:1,  dur:3, fx:{ exp:"+m", motUp:"+s" }, desc:"代表で刺激を受けてきた。経験 ×1.3、調子が上がりやすい" },
-  bigstage:{ name:"大舞台に強い", scope:"player", kind:"gen", pol:1,  dur:null, stat:[{ when:"final", st:ALL6, k:"s" }], desc:"決勝で能力すべて +1" }
+  bigstage:{ name:"大舞台に強い", scope:"player", kind:"gen", pol:1,  dur:null, stat:[{ when:"final", st:ALL6, k:"s" }], desc:"決勝で能力すべて +1" },
+  // 会場の熱のタグ(→docs/78 §78.7)。blaze・douse の印は applyTagStats が試合のカードに付ける
+  blaze:   { name:"熱狂を力に",   scope:"player", kind:"gen", pol:1,  dur:null, mark:"blaze", desc:"大歓声を背に、一段上のプレーを見せる" },
+  douse:   { name:"火消し",       scope:"player", kind:"gen", pol:1,  dur:null, mark:"douse", desc:"相手を勢いづかせない" }
 });
 // 特性(ポジション)。pos のポジションで出たときだけ効く。grp … 選手からの提案で、そのグループ(GK・DF・MF・FW)の選手にも候補に出す
 const TRAITS={
@@ -9429,6 +9432,7 @@ const NOTE_HOW={
   pillar:"キャプテンとして30試合先発する", mvp:"格 S・A の大会の決勝で MVP になる", strat:"試合の最後の KP として10勝する",
   iron:"20試合続けて先発する", waiting:"出場なしが10試合続く", burst:"「出番待ち」の選手を出場させる",
   scorer:"得点する", bigstage:"決勝で得点する",
+  blaze:"逆転勝ちの試合で、同点弾か勝ち越し点を決める(チームに1人)", douse:"30歳以上の守りの選手が、勢いづいた相手から少ない点差を守り切る試合を重ねる",
   gossip:"出来事「協賛の増額」の広告に出る / 週刊誌の件を本人に任せる", mood:"出来事でロッカールームの盛り上げ役を任せる", birthday:"出来事で誕生日を祝う",
   kami:"20歳以下で能力の合計がチームの頂点の選手が、10試合以上出場する", prince:"TEC がチームでいちばん高い攻撃の選手が、50試合以上出場する",
   crybaby:"高いレアリティの選手に、反抗期・ゴシップ・出番待ちが2回付く", academy:"21歳以下の選手が覚醒する"
@@ -9483,6 +9487,9 @@ TUNING.volt={ heat:{ FR:0.6, LG:0.8, LGL:1.0, lgFrom:10, lgTop:3, E:0.9, D:0.9, 
   add:{ skill:0.5, shot:1.8, block:2, save:4, lead:35, tie:45, back:28, more:12 }, gap:5, under:0.3, pull:0.25, soft:130, cool:0.010,
   lv:[45,68], full:70, upset:0.5, lateMin:78, sayGap:9, sayMax:4, duelMin:83, duelV:40, hushMin:60, hushV:4, crowd:{ add:0.75, low:0.12, hz:[520,1150] }, flash:[0.45,16],
   // on … 選手への影響(熱 100・受けやすさ 1 のとき)。eff 能力 / tire 疲れ / foul 反則 / tail 力が下のチームの上乗せ(格差が tailFrom を越えた分だけ) / band・age 年齢の区切りと受けやすさ / pers 性格 / over・overMax … 実況が「熱くなりすぎた」と言う選手の熱と、1試合の数
+  // tag … 熱のタグ(→docs/78 §78.7)。blaze 熱狂を力に(能力)/ douse 火消し(相手の熱の上がり方)/ flow 連敗のタグ(自分の熱の上がり方)/ relg 残留争いの相手(こちらの熱の上がり方)/
+  //   age・by・hot・need … 火消しが付く年齢・点差・相手の熱・回数
+  tag:{ blaze:0.04, douse:0.75, flow:{ slump:0.9, mire:0.8, collapse:0.7 }, relg:0.85, age:30, by:2, hot:45, need:7 },
   on:{ over:0.5, overMax:2, eff:0.05, tire:0.15, foul:0.30, tail:1.5, tailFrom:0.4, band:[21,24,28,31], age:[1.5,1.2,1.0,0.6,0.3], pers:{ hot:1.3, compet:1.3, cheer:1.1, mypace:0.7, craft:0.7, cool:0.4 } } };
 
 /* 生成物。手で編集しない。 python tools/gen_trainings.py が tools/train_source.txt から書き出す。
@@ -10189,6 +10196,7 @@ function buildTeam(def,side){
     roles:Object.assign({ cap:null, pk:null, fk:null, ck:null },def.roles||{}),
     pers:def.pers||"steady", shape:"none", tacSub:false, aim:{ side:0, counter:false }, graph:def.graph||null, setplay:def.setplay||0,
     ins:insOf({}), injK:def.injK!=null?def.injK:1, mab:def.mab||{}, htc:def.htc||null,
+    vrise:def.vrise||1, vdamp:def.vdamp||1,          // 会場の熱のタグ(→docs/78 §78.7)
     style:null, rank:null, axis:0, rk:0, rk0:0, fx:{}, linkSum:0, lineOff:0,
     st:{ steps:0, shots:0, onT:0, pass:0, passOk:0,
       fouls:0, yc:0, rc:0, ck:0, fk:0, pk:0, off:0 } };
@@ -11774,6 +11782,7 @@ function playerDef(S,fx){
   def.mab=mabOf(S);                              // 監督能力(→docs/10 §10.2 C)
   def.titles=myTitleIds(S);                      // チームの称号(→docs/23 §23.3)。能力の上乗せは試合のカードに
   const flow=((S.g&&S.g.tags)||[]).filter(t=>TAGS[t.id]&&TAGS[t.id].kind==="gen"&&TAGS[t.id].stat).map(t=>t.id);   // 段が上がるチームのタグ(破竹の勢い・泥沼など。→docs/23 §23.12)
+  for(const t of (S.g&&S.g.tags)||[])def.vrise=(def.vrise||1)*(TUNING.volt.tag.flow[t.id]||1);   // 連敗中は会場が沸きにくい(→docs/78 §78.7)
   return applyTagStats(def,def.titles.concat(flow),S,fx);      // 称号と選手のタグ・特性の能力の上乗せ(→docs/23)
 }
 /** 試合を作る材料。自分は常にホーム側(右へ攻める)に置く */
@@ -11872,7 +11881,7 @@ function applyResult(S,W,fx,res){
   misAfterMatch(S,fx,out);                       // オーナーの指令(→docs/16 §16.3)
   // 育成(→grow.js)。フレンドリーマッチの勝利で、覚醒・★5・黄金線が開花する
   const gr={ played:res.played, onPitch:res.onPitch||res.played, win:hg>ag, lose:hg<ag, inj:res.inj||[], starters:res.starters||[],
-    goals:res.goals, rate:res.rate, mvp:res.mvp, kpEnd:res.kpEnd, oppSp:res.oppSp||[],   // 選手のタグの判定に(→docs/23)
+    goals:res.goals, rate:res.rate, mvp:res.mvp, kpEnd:res.kpEnd, oppSp:res.oppSp||[], volt:res.volt,   // 選手のタグの判定に(→docs/23)
     fame:{ giant:(hg>ag||win)&&!!fx.opp&&!!TEAMS[fx.opp]&&tierOf(fx.opp)>=S.grade+2, titles:out.filter(x=>/^🏆 /.test(x)).length, promo:out.some(x=>/^⬆ 昇格/.test(x)) } };   // スター選手(→docs/23 §23.11)
   const gl=res.played?afterMatchGrowth(S,fx,gr):[];
   gl.forEach(x=>out.push(x));
@@ -14694,6 +14703,9 @@ function playerTagsAfterMatch(S,fx,res,out,st0){
     // ゾーン: 絶好調が続く
     c.hot=g.mot===4?(c.hot||0)+1:0;
     if(c.hot===CH.zone)addPlayerTag(S,id,"zone",out);
+    if(res.volt){ const V=TUNING.volt.tag;   // 会場の熱のタグ(→docs/78 §78.7)
+      if(res.volt.turn.includes(id)&&!S.g.blaze){ S.g.blaze=id; add("blaze"); }
+      if(res.volt.hold.includes(id)){ c.hold=(c.hold||0)+1; if(c.hold>=V.need)add("douse"); } }
     if(fin&&gl>0)add("bigstage");
     if(CARDS[id].rc&&g.is>=TUNING.rc.starIs)add("rising");   // ルーキーカードが育った(→docs/43 B)
     if(fin&&res.mvp===id&&fx&&COMPS[fx.comp]&&/^[SA]$/.test(COMPS[fx.comp].grade))addPlayerTag(S,id,"mvp",out);
@@ -14800,12 +14812,13 @@ function applyTagStats(def,tagIds,S,fx,combos){
     // 効いている特性の印(試合の処理と映像が、特性に合った動きをする。→docs/30)
     const tr=tuOn?TU:S&&start&&role?pTags(S,c.id).map(tg=>TAGS[tg.id]).find(P=>P&&P.kind==="trait"&&P.pos.includes(role)):null;
     const cb=start&&cmb[c.id]||null;
-    const lk=!!(U&&U.linkUp);
-    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length&&!cb&&!lk)return c;
+    const lk=!!(U&&U.linkUp), mk=S?pTags(S,c.id).map(tg=>TAGS[tg.id]&&TAGS[tg.id].mark).filter(Boolean):[];   // mk … 会場の熱のタグ(→docs/78)
+    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length&&!cb&&!lk&&!mk.length)return c;
     const o=Object.assign({},c); for(const k in add)o[k]=clamp(o[k]+Math.max(-cap,Math.min(cap,add[k])),1,STAT_MAX);
     if(Object.keys(ufx).length)o.ufx=ufx;
     if(tr)o.trait=Object.keys(TAGS).find(k=>TAGS[k]===tr).slice(2);
     if(cb)o.cmb=cb;
+    for(const k of mk)o[k]=true;
     if(lk)o.linkUp=true;   // つなぎ役(試合の linkLv で1段上に。→docs/23 §23.14)
     return o; };
   def.xi.forEach((s,i)=>{ s.card=boost(s.card,true,i===0?"GK":posAt(s.h,s.x)); });
@@ -16274,6 +16287,9 @@ function oppTagDef(S,fx,d){
   for(const t of L){ for(const k of STATS)add[k]+=Q.all; for(const k of TAGS[t.id].st)add[k]+=Q.pair; }
   const up=c=>{ const o=Object.assign({},c); for(const k of STATS)o[k]=Math.min(STAT_MAX,o[k]+add[k]); return o; };
   d.xi=d.xi.map(x=>Object.assign({},x,{ card:up(x.card) })); d.bench=d.bench.map(up);
+  // 会場の熱(→docs/78 §78.7): 失うものなし … 相手の KP は沸くほど強い / 残留争い … こちらが沸きにくい
+  if(L.some(t=>t.id==="op_free"))d.xi.forEach(x=>{ if(x.card.id===d.kp)x.card.blaze=true; });
+  if(L.some(t=>t.id==="op_relg"))d.vdamp=TUNING.volt.tag.relg;
   return d;
 }
 /** 勝ったときのファンの増え方: 強い相手ほど、タグの付いた相手ほど多い */
@@ -16630,18 +16646,26 @@ function voltHeat(S,fx){
 function newVolt(M,heat){
   const K=TUNING.volt, avg=T=>T.players.reduce((s,p)=>s+STATS.reduce((a,k)=>a+p.c[k],0),0)/Math.max(1,T.players.length);
   const g=clamp((avg(M.away)-avg(M.home))/K.gap,-1,1), b=K.base*heat;
-  return { H:b, A:b, base:b, heat, gap:{ H:g, A:-g }, sc:{ H:0, A:0 }, tr:{ H:false, A:false }, lv:0, sayN:0, sayAt:-99, duel:false, hush:false };
+  // タグ(→docs/78 §78.7): rise … 熱の上がり方(自分の連敗タグ × 相手の「残留争い」)/ dz … 火消しでピッチにいる選手 / dzB … 控えの火消し / bz … 熱狂を力に
+  const rise=(T,O)=>(T.vrise||1)*(O.vdamp||1), ids=(L,k)=>L.filter(c=>c[k]).map(c=>c.id), on=T=>T.players.map(p=>p.c);
+  return { rise:{ H:rise(M.home,M.away), A:rise(M.away,M.home) }, mx:{ H:b, A:b },
+    dz:{ H:ids(on(M.home),"douse"), A:ids(on(M.away),"douse") }, dzB:{ H:ids(M.home.bench,"douse"), A:ids(M.away.bench,"douse") },
+    bz:{ H:ids(on(M.home).concat(M.home.bench),"blaze"), A:ids(on(M.away).concat(M.away.bench),"blaze") }, bzN:false, dzN:false,
+    H:b, A:b, base:b, heat, gap:{ H:g, A:-g }, sc:{ H:0, A:0 }, tr:{ H:false, A:false }, lv:0, sayN:0, sayAt:-99, duel:false, hush:false };
 }
 /** 熱を x 上げる。格下ほど上がりやすく、高いほど上がりにくい。相手は少し冷める */
 function voltAdd(V,s,x){
-  const K=TUNING.volt, o=s==="H"?"A":"H", d=x*V.heat*(1+V.gap[s]*K.under);
-  V[s]=clamp(V[s]+d*(1-V[s]/K.soft),0,100); V[o]=clamp(V[o]-d*K.pull,0,100);
+  const K=TUNING.volt, o=s==="H"?"A":"H", d=x*V.heat*(1+V.gap[s]*K.under)*V.rise[s]*(V.dz[o].length?K.tag.douse:1);
+  V[s]=clamp(V[s]+d*(1-V[s]/K.soft),0,100); V[o]=clamp(V[o]-d*K.pull,0,100); V.mx[s]=Math.max(V.mx[s],V[s]);
 }
 /** 会場の沸き方(0〜1)。手元のチームの本拠地なので、自分の側を重く見る */
 const voltCrowd=V=>clamp((V.H*0.65+V.A*0.35)/TUNING.volt.full,0,1);
 /** 出来事 ev が見せ終わった。熱を動かし、実況に足す物語があれば { k, side } を返す(無ければ null) */
 function voltEvent(V,ev){
-  const K=TUNING.volt, A=K.add; if(!ev.from||ev.type==="kickoff")return null;
+  const K=TUNING.volt, A=K.add;
+  if(ev.type==="sub"){ const L=V.dz[ev.side], B=V.dzB[ev.side]; if(L.includes(ev.out))L.splice(L.indexOf(ev.out),1); if(B.includes(ev.in))L.push(ev.in); return null; }
+  if(ev.type==="foul"&&(ev.card==="r"||ev.card==="yr")){ const L=V.dz[ev.side]; if(L.includes(ev.by))L.splice(L.indexOf(ev.by),1); return null; }
+  if(!ev.from||ev.type==="kickoff")return null;
   const s=ev.side, o=s==="H"?"A":"H";
   for(const t of ["H","A"])V[t]+=(V.base-V[t])*K.cool;
   if(ev.sk)voltAdd(V,s,A.skill);
@@ -16662,7 +16686,9 @@ function voltEvent(V,ev){
   // 空気の一言: 段が上がったとき・終盤の競り合い・追う側が静まったとき。間をあけて、1試合に数本まで
   const lv=voltLv(V), was=V.lv; V.lv=lv;
   if(V.sayN>=K.sayMax||ev.min-V.sayAt<K.sayGap)return null;
-  const d=V.sc.H-V.sc.A, out=(k,side)=>{ V.sayN++; V.sayAt=ev.min; return { k, side }; };
+  const d=V.sc.H-V.sc.A, out=(k,side,id)=>{ V.sayN++; V.sayAt=ev.min; return { k, side, id }; };
+  if(!V.bzN&&lv>0&&ev.ok&&V[s]>V[o]&&V.bz[s].includes(ev.by)){ V.bzN=true; return out("blaze",s,ev.by); }
+  if(!V.dzN&&!ev.ok&&ev.min>=K.hushMin&&V.dz[o].includes(ev.vs)&&V.sc[o]>=V.sc[s]){ V.dzN=true; return out("douse",o,ev.vs); }
   if(lv>was)return out(lv===2?"peak":"hot",null);
   if(!V.duel&&ev.min>=K.duelMin&&Math.abs(d)<=1&&Math.min(V.H,V.A)>=K.duelV){ V.duel=true; return out("duel",null); }
   if(!V.hush&&d<0&&ev.min>=K.hushMin&&V.H<V.base+K.hushV){ V.hush=true; return out("hush",null); }
@@ -16681,7 +16707,20 @@ function refreshVolt(M){
   const V=M.volt, K=TUNING.volt.on;
   while(M.vi<M.events.length)voltEvent(V,M.events[M.vi++]);
   for(const T of [M.home,M.away]){ const v=V[T.side]/100, up=K.eff*(1+K.tail*Math.max(0,(V.gap[T.side]-K.tailFrom)/(1-K.tailFrom)));   // はっきり力が下のチームにだけ追い風
-    for(const p of T.players){ if(p.hs==null)p.hs=heatSens(p.c); p.heat=v*p.hs; p.hk=1+up*p.heat; } }
+    for(const p of T.players){ if(p.hs==null)p.hs=heatSens(p.c); p.heat=v*p.hs; p.hk=(1+up*p.heat)*(p.c.blaze&&V[T.side]>V[T.side==="H"?"A":"H"]?1+TUNING.volt.tag.blaze:1); } }
+}
+
+/**
+ * 試合のあとの、熱のタグの材料(自分のチームだけ)。turn … 逆転勝ちで同点弾か勝ち越し点を決めた選手 / hold … 熱くなった相手から、少ない点差を守り切った熟練の守り手
+ */
+function voltTagRes(M){
+  const K=TUNING.volt.tag, w=M.home.score-M.away.score, r={ turn:[], hold:[] }; if(w<=0)return r;
+  let d=0, tr=false; for(const e of M.events)if(e.type==="shot"&&e.res==="goal"){ const was=d; d+=e.side==="H"?1:-1; if(d<0)tr=true;
+    if(e.side==="H"&&tr&&(was===-1||was===0)&&!r.turn.includes(e.by))r.turn.push(e.by); }
+  if(!tr)r.turn=[];
+  while(M.vi<M.events.length)voltEvent(M.volt,M.events[M.vi++]);
+  if(w<=K.by&&M.volt.mx.A>=K.hot)r.hold=M.home.players.filter(p=>(p.gk||GROUP_OF[p.role]==="DF"||p.role==="DMF")&&(p.c.age||26)>=K.age).map(p=>p.id);
+  return r;
 }
 
 /* 物語の一言(実況の帯は1行なので 20 字まで) */
@@ -16697,6 +16736,8 @@ const VOLT_STORY={
   hot:["スタンドが立ち上がりました！","声援が一段と大きくなります！","手拍子が鳴りやみません！"],
   peak:["もう何も聞こえない！ 大歓声です！","スタジアムが揺れています！！"],
   duel:["両チーム、一歩も引きません！","息をするのも忘れる展開です！"],
+  blaze:["{a}、大歓声を背に前を向く！","声援が{a}の背中を押します！"],
+  douse:["{a}が、すっと試合を落ち着かせます","{a}、慌てません。流れを渡しません"],
   over:["{a}、熱くなりすぎたか！","{a}、気持ちが前に出すぎた！"],   // 熱くなった選手の反則
   hush:["スタンドが静まりかえっています","重たい空気が流れています"],
 };
@@ -22410,7 +22451,7 @@ function finishFixture(M){
     if(RT0.mvp&&played.includes(RT0.mvp)){ st(RT0.mvp).mvp++; plHist(CL.S,RT0.mvp,"MVP(採点 "+(rate[RT0.mvp]||0).toFixed(1)+")"); } }
   const assists={}; for(const e of M.events)if(e.type==="shot"&&e.res==="goal"&&e.side==="H"&&e.as)assists[e.as]=(assists[e.as]||0)+1;   // 賞のアシスト王(→docs/37)
   applyResult(CL.S,CL.W,CL.fx,{ hg:M.home.score, ag:M.away.score, pso:M.pso, layout:null, kp:null, played, onPitch, inj,
-    starters:G.meta.starters||[], oppSp:G.meta.oppSp||[], subs:M.home.subs, goals, assists, rate, mvp:RT0.mvp, kpEnd:M.home.kp,
+    starters:G.meta.starters||[], oppSp:G.meta.oppSp||[], subs:M.home.subs, goals, assists, rate, mvp:RT0.mvp, kpEnd:M.home.kp, volt:voltTagRes(M),
     kpCh:M.events.filter(e=>e.type==="kp"&&e.side==="H").length });
   const L=CL.S.last;
   if(L){ handKeep(CL.S,M,L); L.hand=handChoose(CL.S,M); }   // この任期でいちばんの場面(→docs/76)
@@ -28015,6 +28056,7 @@ function statsHtml(){
 /* ---- 再生 ---- */
 function startEvent(ev){
   const P=TUNING.play;
+  if(!ev.from)voltEvent(G.volt,ev);            // 交代と退場(火消しの出入り。→docs/78 §78.7)
   if(ev.type==="sub"){
     if(ev.side==="H"){ BD.pendingIn.delete(ev.in); buildBoard(G.M); updateCtl(); }
     say("["+teamOf(G.M,ev.side).short+"] 交代 "+nm(ev.out)+" → "+nm(ev.in));
@@ -28178,7 +28220,7 @@ function mvFlash(ev){
 /** 出来事を見せ終えたあと、会場の熱を動かして、物語の一言を実況に足す(→docs/78) */
 function voltAfter(ev){
   const r=voltEvent(G.volt,ev);
-  if(r)say((r.side?"["+teamOf(G.M,r.side).short+"] ":"")+voltLine(r,ev),false,"heat");
+  if(r)say((r.side?"["+teamOf(G.M,r.side).short+"] ":"")+voltLine(r,ev).split("{a}").join(r.id?nm(r.id):""),false,"heat");
 }
 function advance(dt){
   if(G.hold>0){

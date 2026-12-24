@@ -3116,7 +3116,7 @@ function finishFixture(M){
     if(RT0.mvp&&played.includes(RT0.mvp)){ st(RT0.mvp).mvp++; plHist(CL.S,RT0.mvp,"MVP(採点 "+(rate[RT0.mvp]||0).toFixed(1)+")"); } }
   const assists={}; for(const e of M.events)if(e.type==="shot"&&e.res==="goal"&&e.side==="H"&&e.as)assists[e.as]=(assists[e.as]||0)+1;   // 賞のアシスト王(→docs/37)
   applyResult(CL.S,CL.W,CL.fx,{ hg:M.home.score, ag:M.away.score, pso:M.pso, layout:null, kp:null, played, onPitch, inj,
-    starters:G.meta.starters||[], oppSp:G.meta.oppSp||[], subs:M.home.subs, goals, assists, rate, mvp:RT0.mvp, kpEnd:M.home.kp,
+    starters:G.meta.starters||[], oppSp:G.meta.oppSp||[], subs:M.home.subs, goals, assists, rate, mvp:RT0.mvp, kpEnd:M.home.kp, volt:voltTagRes(M),
     kpCh:M.events.filter(e=>e.type==="kp"&&e.side==="H").length });
   const L=CL.S.last;
   if(L){ handKeep(CL.S,M,L); L.hand=handChoose(CL.S,M); }   // この任期でいちばんの場面(→docs/76)

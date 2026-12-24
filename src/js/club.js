@@ -428,6 +428,7 @@ function playerDef(S,fx){
   def.mab=mabOf(S);                              // 監督能力(→docs/10 §10.2 C)
   def.titles=myTitleIds(S);                      // チームの称号(→docs/23 §23.3)。能力の上乗せは試合のカードに
   const flow=((S.g&&S.g.tags)||[]).filter(t=>TAGS[t.id]&&TAGS[t.id].kind==="gen"&&TAGS[t.id].stat).map(t=>t.id);   // 段が上がるチームのタグ(破竹の勢い・泥沼など。→docs/23 §23.12)
+  for(const t of (S.g&&S.g.tags)||[])def.vrise=(def.vrise||1)*(TUNING.volt.tag.flow[t.id]||1);   // 連敗中は会場が沸きにくい(→docs/78 §78.7)
   return applyTagStats(def,def.titles.concat(flow),S,fx);      // 称号と選手のタグ・特性の能力の上乗せ(→docs/23)
 }
 /** 試合を作る材料。自分は常にホーム側(右へ攻める)に置く */
@@ -526,7 +527,7 @@ function applyResult(S,W,fx,res){
   misAfterMatch(S,fx,out);                       // オーナーの指令(→docs/16 §16.3)
   // 育成(→grow.js)。フレンドリーマッチの勝利で、覚醒・★5・黄金線が開花する
   const gr={ played:res.played, onPitch:res.onPitch||res.played, win:hg>ag, lose:hg<ag, inj:res.inj||[], starters:res.starters||[],
-    goals:res.goals, rate:res.rate, mvp:res.mvp, kpEnd:res.kpEnd, oppSp:res.oppSp||[],   // 選手のタグの判定に(→docs/23)
+    goals:res.goals, rate:res.rate, mvp:res.mvp, kpEnd:res.kpEnd, oppSp:res.oppSp||[], volt:res.volt,   // 選手のタグの判定に(→docs/23)
     fame:{ giant:(hg>ag||win)&&!!fx.opp&&!!TEAMS[fx.opp]&&tierOf(fx.opp)>=S.grade+2, titles:out.filter(x=>/^🏆 /.test(x)).length, promo:out.some(x=>/^⬆ 昇格/.test(x)) } };   // スター選手(→docs/23 §23.11)
   const gl=res.played?afterMatchGrowth(S,fx,gr):[];
   gl.forEach(x=>out.push(x));

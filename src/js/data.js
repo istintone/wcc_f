@@ -1103,7 +1103,10 @@ Object.assign(TAGS,{
   rising:  { name:"ライジングスター", scope:"player", kind:"gen", pol:1, dur:null, stat:[{ st:ALL6, k:"s" }], desc:"ルーキーカードの選手が育った(個人能力 ★4)。能力すべて +1(任期の終わりまで)" },
   laureate:{ name:"受賞者",       scope:"player", kind:"gen", pol:1,  dur:null, fx:{ motDown:"-m" }, desc:"前の任期の賞を受けた。調子が落ちにくく、SQUAD にいると入場料 ×1.3(任期の終わりまで)" },
   callup:  { name:"代表帰り",     scope:"player", kind:"gen", pol:1,  dur:3, fx:{ exp:"+m", motUp:"+s" }, desc:"代表で刺激を受けてきた。経験 ×1.3、調子が上がりやすい" },
-  bigstage:{ name:"大舞台に強い", scope:"player", kind:"gen", pol:1,  dur:null, stat:[{ when:"final", st:ALL6, k:"s" }], desc:"決勝で能力すべて +1" }
+  bigstage:{ name:"大舞台に強い", scope:"player", kind:"gen", pol:1,  dur:null, stat:[{ when:"final", st:ALL6, k:"s" }], desc:"決勝で能力すべて +1" },
+  // 会場の熱のタグ(→docs/78 §78.7)。blaze・douse の印は applyTagStats が試合のカードに付ける
+  blaze:   { name:"熱狂を力に",   scope:"player", kind:"gen", pol:1,  dur:null, mark:"blaze", desc:"大歓声を背に、一段上のプレーを見せる" },
+  douse:   { name:"火消し",       scope:"player", kind:"gen", pol:1,  dur:null, mark:"douse", desc:"相手を勢いづかせない" }
 });
 // 特性(ポジション)。pos のポジションで出たときだけ効く。grp … 選手からの提案で、そのグループ(GK・DF・MF・FW)の選手にも候補に出す
 const TRAITS={
@@ -1400,6 +1403,7 @@ const NOTE_HOW={
   pillar:"キャプテンとして30試合先発する", mvp:"格 S・A の大会の決勝で MVP になる", strat:"試合の最後の KP として10勝する",
   iron:"20試合続けて先発する", waiting:"出場なしが10試合続く", burst:"「出番待ち」の選手を出場させる",
   scorer:"得点する", bigstage:"決勝で得点する",
+  blaze:"逆転勝ちの試合で、同点弾か勝ち越し点を決める(チームに1人)", douse:"30歳以上の守りの選手が、勢いづいた相手から少ない点差を守り切る試合を重ねる",
   gossip:"出来事「協賛の増額」の広告に出る / 週刊誌の件を本人に任せる", mood:"出来事でロッカールームの盛り上げ役を任せる", birthday:"出来事で誕生日を祝う",
   kami:"20歳以下で能力の合計がチームの頂点の選手が、10試合以上出場する", prince:"TEC がチームでいちばん高い攻撃の選手が、50試合以上出場する",
   crybaby:"高いレアリティの選手に、反抗期・ゴシップ・出番待ちが2回付く", academy:"21歳以下の選手が覚醒する"
@@ -1454,4 +1458,7 @@ TUNING.volt={ heat:{ FR:0.6, LG:0.8, LGL:1.0, lgFrom:10, lgTop:3, E:0.9, D:0.9, 
   add:{ skill:0.5, shot:1.8, block:2, save:4, lead:35, tie:45, back:28, more:12 }, gap:5, under:0.3, pull:0.25, soft:130, cool:0.010,
   lv:[45,68], full:70, upset:0.5, lateMin:78, sayGap:9, sayMax:4, duelMin:83, duelV:40, hushMin:60, hushV:4, crowd:{ add:0.75, low:0.12, hz:[520,1150] }, flash:[0.45,16],
   // on … 選手への影響(熱 100・受けやすさ 1 のとき)。eff 能力 / tire 疲れ / foul 反則 / tail 力が下のチームの上乗せ(格差が tailFrom を越えた分だけ) / band・age 年齢の区切りと受けやすさ / pers 性格 / over・overMax … 実況が「熱くなりすぎた」と言う選手の熱と、1試合の数
+  // tag … 熱のタグ(→docs/78 §78.7)。blaze 熱狂を力に(能力)/ douse 火消し(相手の熱の上がり方)/ flow 連敗のタグ(自分の熱の上がり方)/ relg 残留争いの相手(こちらの熱の上がり方)/
+  //   age・by・hot・need … 火消しが付く年齢・点差・相手の熱・回数
+  tag:{ blaze:0.04, douse:0.75, flow:{ slump:0.9, mire:0.8, collapse:0.7 }, relg:0.85, age:30, by:2, hot:45, need:7 },
   on:{ over:0.5, overMax:2, eff:0.05, tire:0.15, foul:0.30, tail:1.5, tailFrom:0.4, band:[21,24,28,31], age:[1.5,1.2,1.0,0.6,0.3], pers:{ hot:1.3, compet:1.3, cheer:1.1, mypace:0.7, craft:0.7, cool:0.4 } } };

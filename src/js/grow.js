@@ -1398,6 +1398,9 @@ function playerTagsAfterMatch(S,fx,res,out,st0){
     // ゾーン: 絶好調が続く
     c.hot=g.mot===4?(c.hot||0)+1:0;
     if(c.hot===CH.zone)addPlayerTag(S,id,"zone",out);
+    if(res.volt){ const V=TUNING.volt.tag;   // 会場の熱のタグ(→docs/78 §78.7)
+      if(res.volt.turn.includes(id)&&!S.g.blaze){ S.g.blaze=id; add("blaze"); }
+      if(res.volt.hold.includes(id)){ c.hold=(c.hold||0)+1; if(c.hold>=V.need)add("douse"); } }
     if(fin&&gl>0)add("bigstage");
     if(CARDS[id].rc&&g.is>=TUNING.rc.starIs)add("rising");   // ルーキーカードが育った(→docs/43 B)
     if(fin&&res.mvp===id&&fx&&COMPS[fx.comp]&&/^[SA]$/.test(COMPS[fx.comp].grade))addPlayerTag(S,id,"mvp",out);
@@ -1504,12 +1507,13 @@ function applyTagStats(def,tagIds,S,fx,combos){
     // 効いている特性の印(試合の処理と映像が、特性に合った動きをする。→docs/30)
     const tr=tuOn?TU:S&&start&&role?pTags(S,c.id).map(tg=>TAGS[tg.id]).find(P=>P&&P.kind==="trait"&&P.pos.includes(role)):null;
     const cb=start&&cmb[c.id]||null;
-    const lk=!!(U&&U.linkUp);
-    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length&&!cb&&!lk)return c;
+    const lk=!!(U&&U.linkUp), mk=S?pTags(S,c.id).map(tg=>TAGS[tg.id]&&TAGS[tg.id].mark).filter(Boolean):[];   // mk … 会場の熱のタグ(→docs/78)
+    if(!Object.keys(add).length&&!tr&&!Object.keys(ufx).length&&!cb&&!lk&&!mk.length)return c;
     const o=Object.assign({},c); for(const k in add)o[k]=clamp(o[k]+Math.max(-cap,Math.min(cap,add[k])),1,STAT_MAX);
     if(Object.keys(ufx).length)o.ufx=ufx;
     if(tr)o.trait=Object.keys(TAGS).find(k=>TAGS[k]===tr).slice(2);
     if(cb)o.cmb=cb;
+    for(const k of mk)o[k]=true;
     if(lk)o.linkUp=true;   // つなぎ役(試合の linkLv で1段上に。→docs/23 §23.14)
     return o; };
   def.xi.forEach((s,i)=>{ s.card=boost(s.card,true,i===0?"GK":posAt(s.h,s.x)); });

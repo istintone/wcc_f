@@ -87,6 +87,9 @@ function oppTagDef(S,fx,d){
   for(const t of L){ for(const k of STATS)add[k]+=Q.all; for(const k of TAGS[t.id].st)add[k]+=Q.pair; }
   const up=c=>{ const o=Object.assign({},c); for(const k of STATS)o[k]=Math.min(STAT_MAX,o[k]+add[k]); return o; };
   d.xi=d.xi.map(x=>Object.assign({},x,{ card:up(x.card) })); d.bench=d.bench.map(up);
+  // 会場の熱(→docs/78 §78.7): 失うものなし … 相手の KP は沸くほど強い / 残留争い … こちらが沸きにくい
+  if(L.some(t=>t.id==="op_free"))d.xi.forEach(x=>{ if(x.card.id===d.kp)x.card.blaze=true; });
+  if(L.some(t=>t.id==="op_relg"))d.vdamp=TUNING.volt.tag.relg;
   return d;
 }
 /** 勝ったときのファンの増え方: 強い相手ほど、タグの付いた相手ほど多い */
