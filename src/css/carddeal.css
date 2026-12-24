@@ -1,0 +1,9 @@
+/* カードの束から1枚ずつ盤面に置く(→docs/84) */
+#club.dl-on>:is(.cl-main,.rl) .cab-deck .sqc{opacity:0!important}
+#club>.dl-ov{position:absolute;inset:0;z-index:63;overflow:hidden;pointer-events:none}
+#club>.dl-ov>.cl-main{position:absolute!important;inset:0;width:auto;background:none!important;opacity:1!important;overflow:visible!important}
+#club>.dl-ov *{visibility:hidden;overflow:visible!important;animation:none!important;transition:none!important;pointer-events:none!important}
+#club>.dl-ov .cab-deck .sqc,#club>.dl-ov .cab-deck .sqc *{visibility:visible}
+#club>.dl-ov .cab-deck .sqc{will-change:translate,rotate,scale;overflow:hidden!important}
+#club>.dl-ov .dl-bk{position:absolute;inset:-1px;z-index:20;border-radius:inherit;background:linear-gradient(150deg,#23262f,#0b0c11 60%);box-shadow:inset 0 0 0 2px #e8e4d8,inset 0 0 0 3px #b3122c;display:grid;place-items:center}
+#club>.dl-ov .dl-bk img{width:62%;opacity:.92}

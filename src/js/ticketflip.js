@@ -37,7 +37,8 @@ function tfRun(el,o,h){
   for(const [e,s] of [[L,-1],[r,1]])go(e,[{ opacity:0, transform:"translateX(0) scaleX(.1)" },{ opacity:1, offset:.2 },{ opacity:1, offset:.6 },{ opacity:0, transform:"translateX("+s*W*.5+"px) scaleX(1)" }],V.lit*.8,t2,"ease-out");
   go(fr,[{ opacity:1 },{ opacity:0 }],V.lit*.4,t2); go(dk,[{ opacity:1 },{ opacity:.55, offset:.2 },{ opacity:.7, offset:.32 },{ opacity:.25, offset:.5 },{ opacity:.38, offset:.62 },{ opacity:0 }],V.lit*.85,t2+V.lit*.05);
   const T=[setTimeout(()=>sndTicket("turn"),V.flip*.2),setTimeout(()=>sndTicket("land"),V.flip)]; let done=false;
-  const fin=()=>{ if(done)return; done=true; T.forEach(clearTimeout); if(RL.flip===fin)RL.flip=null; ov.remove(); if(RL.an)RL.an.forEach(a=>a.finish()); };
-  RL.flip=fin; RL.tfAn=an; ov.addEventListener("click",e=>{ e.stopPropagation(); fin(); });
+  const fin=()=>{ if(done)return; done=true; T.forEach(clearTimeout); if(RL.flip===skip)RL.flip=null; ov.remove(); if(RL.an)RL.an.forEach(a=>a.finish()); };
+  const skip=()=>{ fin(); if(RL.deal)RL.deal(); };   // 早送りは、続くカードの動きもまとめて
+  RL.flip=skip; RL.tfAn=an; ov.addEventListener("click",e=>{ e.stopPropagation(); skip(); });
   Promise.all(an.map(a=>a.finished)).then(fin,fin);
 }

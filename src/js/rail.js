@@ -4,11 +4,11 @@
    筐体へ: レールがせり上がって芝が現れ、ディスプレイがヘッダーの下から降り、閉じ合わさる隙間に机の紙が吸い込まれる。机へ: 逆の動き
    本物の画面は先に描き終えて隠しておき、上に重ねた写し(.rl)だけを動かす。長さは TUNING.view.rail
    ========================================================================= */
-const RL={ id:0, on:false, tk:null, flip:null };   // tk … 切り終えたチケット / flip … 裏返る動きの早送り(→js/ticketflip.js)
+const RL={ id:0, on:false, tk:null, flip:null, deal:null };   // tk … 切り終えたチケット / flip … 裏返る動きの早送り(→js/ticketflip.js)/ deal … カードを置く動きを終わらせる(→js/carddeal.js)
 const rlMain=el=>el.querySelector(":scope>.cl-main"), rlCab=m=>m.classList.contains("cabm");
 /** 描き直す前に: 机と筐体のあいだを移るなら、いまの画面を取っておく(写しは作らず、外れる要素をそのまま使う)。html … これから描く中身 */
 function rlTake(el,html){
-  if(RL.flip)RL.flip(); RL.id++; RL.on=false; el.classList.remove("rl-on");
+  if(RL.flip)RL.flip(); if(RL.deal)RL.deal(); RL.id++; RL.on=false; el.classList.remove("rl-on");
   const m=rlMain(el); if(!m||!el.classList.contains("on")||ITL.on||itlOff())return null;
   const c=/class="(cl-main[^"]*)"/.exec(html), to=!!c&&/\bcabm\b/.test(c[1]); if(!c||to===rlCab(m)||html.includes('class="kmodal'))return null;
   const sc=to?rlScroll(m,m):[];
@@ -59,7 +59,7 @@ function rlRun(el,o){
     const y0=(r.top-R.top)/k, cy=(y0+Math.min((r.bottom-R.top)/k,H-foot))/2, cx=(r.left-R.left+r.width/2)/k, at="0px 0px", end={ translate:(W/2-cx)*.8+"px "+(rail-cy)+"px", scale:String(T.paper) };
     e.style.transformOrigin="50% "+(cy-y0)+"px";
     go(e,[{ translate:at, scale:"1" },{ translate:at, scale:"1", offset:Math.min(.18,i*.05) },Object.assign({ offset:.95 },end),end]); });
-  if(RL.tk&&to)tfRun(el,o,RL.tk);
+  if(RL.tk&&to){ tfRun(el,o,RL.tk); dlRun(el); }
   const id=RL.id, fin=()=>{ if(id!==RL.id)return; RL.on=false; RL.an=null; ov.remove(); el.classList.remove("rl-on"); };
   Promise.all(an.map(a=>a.finished)).then(fin,fin); setTimeout(()=>{ if(an.every(a=>a.playState!=="paused"))fin(); },T.ms*2+400);   // 何が起きても操作は戻る
 }

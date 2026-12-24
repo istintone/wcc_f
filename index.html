@@ -7592,6 +7592,16 @@ body.th-wl #hud :is(.clk,.mu),#club .cabm.cabm .cab-disp>.cab-hud :is(.clk,.mu){
 #club>.tf .a>.dk-t{position:absolute;left:0;top:0;margin:0!important;transform-origin:0 0!important;opacity:1!important;animation:none!important} #club>.tf .a .tk-st{visibility:hidden!important}
 #club>.tf .b>.cl-main{position:absolute!important;margin:0;overflow:visible} #club>.tf .b *,#club>.tf .b *::before,#club>.tf .b *::after{animation:none!important}
 
+/* カードの束から1枚ずつ盤面に置く(→docs/84) */
+#club.dl-on>:is(.cl-main,.rl) .cab-deck .sqc{opacity:0!important}
+#club>.dl-ov{position:absolute;inset:0;z-index:63;overflow:hidden;pointer-events:none}
+#club>.dl-ov>.cl-main{position:absolute!important;inset:0;width:auto;background:none!important;opacity:1!important;overflow:visible!important}
+#club>.dl-ov *{visibility:hidden;overflow:visible!important;animation:none!important;transition:none!important;pointer-events:none!important}
+#club>.dl-ov .cab-deck .sqc,#club>.dl-ov .cab-deck .sqc *{visibility:visible}
+#club>.dl-ov .cab-deck .sqc{will-change:translate,rotate,scale;overflow:hidden!important}
+#club>.dl-ov .dl-bk{position:absolute;inset:-1px;z-index:20;border-radius:inherit;background:linear-gradient(150deg,#23262f,#0b0c11 60%);box-shadow:inset 0 0 0 2px #e8e4d8,inset 0 0 0 3px #b3122c;display:grid;place-items:center}
+#club>.dl-ov .dl-bk img{width:62%;opacity:.92}
+
 /* ==== 試合のあと(→docs/66)。js/aftermatch.js。クラス名は am- で始める。RESULT は白い紙の静かな面、ロッカールームだけ暗い部屋。黄色は使わない ==== */
 #club .cabm.cpaper .cab-disp>.cab-view.am-v{position:relative;display:block;padding:0;overflow:hidden;cursor:pointer} #club .cabm .cab-hud .am-hs{font-size:21px;white-space:nowrap}
 .am-p{position:absolute;inset:0;overflow:hidden;color:#15171c;animation:amIn .22s ease-out both} .am-p *{box-sizing:border-box} .am-p i,.am-p em{font-style:normal} .am-p.still{animation:none} @keyframes amIn{from{opacity:0}}
@@ -8520,7 +8530,8 @@ const TUNING={
   //   manH … 手前での選手の高さ / goalH … ゴールの高さ / standH … スタジアムの段ごとの奥のスタンドの高さ
   //   wallV … 奥の壁(広告の帯の下の端)の奥行き(0 = 奥のタッチライン。負は外側)/ boardH … 広告の帯の高さ / boardNLv … 帯の枠の数(スタジアムの段ごと)/ boardLed … LED になる段 / boardRot … LED のパートナーの枠が入れ替わる間(ms。→docs/35)
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
-  view:{ cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, bench:{ h:53, hMin:44, gap:10, gapMin:3, top:26, topMin:19, foot:5 }, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, rail:{ ms:460, lip:12, foot:57, head:60, paper:0.5 }, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ flip:640, press:130, lit:420, tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  // deal … カードの束から盤面に置く(→docs/84)。rise 束が上がる / gap・benchGap 次の1枚まで / fly 1枚が飛ぶ / lead チケットが収まる何 ms 前から / hand 束の高さ(画面の下から)
+  view:{ deal:{ on:true, rise:300, gap:48, benchGap:26, fly:330, lead:170, hand:150 }, cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, bench:{ h:53, hMin:44, gap:10, gapMin:3, top:26, topMin:19, foot:5 }, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, rail:{ ms:460, lip:12, foot:57, head:60, paper:0.5 }, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ flip:640, press:130, lit:420, tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -23141,11 +23152,11 @@ function itlMatch(go){
    筐体へ: レールがせり上がって芝が現れ、ディスプレイがヘッダーの下から降り、閉じ合わさる隙間に机の紙が吸い込まれる。机へ: 逆の動き
    本物の画面は先に描き終えて隠しておき、上に重ねた写し(.rl)だけを動かす。長さは TUNING.view.rail
    ========================================================================= */
-const RL={ id:0, on:false, tk:null, flip:null };   // tk … 切り終えたチケット / flip … 裏返る動きの早送り(→js/ticketflip.js)
+const RL={ id:0, on:false, tk:null, flip:null, deal:null };   // tk … 切り終えたチケット / flip … 裏返る動きの早送り(→js/ticketflip.js)/ deal … カードを置く動きを終わらせる(→js/carddeal.js)
 const rlMain=el=>el.querySelector(":scope>.cl-main"), rlCab=m=>m.classList.contains("cabm");
 /** 描き直す前に: 机と筐体のあいだを移るなら、いまの画面を取っておく(写しは作らず、外れる要素をそのまま使う)。html … これから描く中身 */
 function rlTake(el,html){
-  if(RL.flip)RL.flip(); RL.id++; RL.on=false; el.classList.remove("rl-on");
+  if(RL.flip)RL.flip(); if(RL.deal)RL.deal(); RL.id++; RL.on=false; el.classList.remove("rl-on");
   const m=rlMain(el); if(!m||!el.classList.contains("on")||ITL.on||itlOff())return null;
   const c=/class="(cl-main[^"]*)"/.exec(html), to=!!c&&/\bcabm\b/.test(c[1]); if(!c||to===rlCab(m)||html.includes('class="kmodal'))return null;
   const sc=to?rlScroll(m,m):[];
@@ -23196,7 +23207,7 @@ function rlRun(el,o){
     const y0=(r.top-R.top)/k, cy=(y0+Math.min((r.bottom-R.top)/k,H-foot))/2, cx=(r.left-R.left+r.width/2)/k, at="0px 0px", end={ translate:(W/2-cx)*.8+"px "+(rail-cy)+"px", scale:String(T.paper) };
     e.style.transformOrigin="50% "+(cy-y0)+"px";
     go(e,[{ translate:at, scale:"1" },{ translate:at, scale:"1", offset:Math.min(.18,i*.05) },Object.assign({ offset:.95 },end),end]); });
-  if(RL.tk&&to)tfRun(el,o,RL.tk);
+  if(RL.tk&&to){ tfRun(el,o,RL.tk); dlRun(el); }
   const id=RL.id, fin=()=>{ if(id!==RL.id)return; RL.on=false; RL.an=null; ov.remove(); el.classList.remove("rl-on"); };
   Promise.all(an.map(a=>a.finished)).then(fin,fin); setTimeout(()=>{ if(an.every(a=>a.playState!=="paused"))fin(); },T.ms*2+400);   // 何が起きても操作は戻る
 }
@@ -23242,9 +23253,40 @@ function tfRun(el,o,h){
   for(const [e,s] of [[L,-1],[r,1]])go(e,[{ opacity:0, transform:"translateX(0) scaleX(.1)" },{ opacity:1, offset:.2 },{ opacity:1, offset:.6 },{ opacity:0, transform:"translateX("+s*W*.5+"px) scaleX(1)" }],V.lit*.8,t2,"ease-out");
   go(fr,[{ opacity:1 },{ opacity:0 }],V.lit*.4,t2); go(dk,[{ opacity:1 },{ opacity:.55, offset:.2 },{ opacity:.7, offset:.32 },{ opacity:.25, offset:.5 },{ opacity:.38, offset:.62 },{ opacity:0 }],V.lit*.85,t2+V.lit*.05);
   const T=[setTimeout(()=>sndTicket("turn"),V.flip*.2),setTimeout(()=>sndTicket("land"),V.flip)]; let done=false;
-  const fin=()=>{ if(done)return; done=true; T.forEach(clearTimeout); if(RL.flip===fin)RL.flip=null; ov.remove(); if(RL.an)RL.an.forEach(a=>a.finish()); };
-  RL.flip=fin; RL.tfAn=an; ov.addEventListener("click",e=>{ e.stopPropagation(); fin(); });
+  const fin=()=>{ if(done)return; done=true; T.forEach(clearTimeout); if(RL.flip===skip)RL.flip=null; ov.remove(); if(RL.an)RL.an.forEach(a=>a.finish()); };
+  const skip=()=>{ fin(); if(RL.deal)RL.deal(); };   // 早送りは、続くカードの動きもまとめて
+  RL.flip=skip; RL.tfAn=an; ov.addEventListener("click",e=>{ e.stopPropagation(); skip(); });
   Promise.all(an.map(a=>a.finished)).then(fin,fin);
+}
+
+/* =========================================================================
+   カードの束から1枚ずつ盤面に置く(→docs/84)。チケットが裏返って準備のディスプレイになる動き(ticketflip.js)の続き。
+   本物の画面と同じ形の写しを重ね、カードだけを見せて動かす。長さは TUNING.view.deal。クラス名は dl- で始める
+   ========================================================================= */
+/** レールとチケットの動きを始めたすぐあとに呼ぶ */
+function dlRun(el){
+  const V=TUNING.view.deal, m=rlMain(el), d=m&&m.querySelector(".cab-disp"); if(!V.on||!d||!m.querySelector(".cab-deck .sqc"))return;
+  const T=TUNING.view.tk, t0=Math.max(0,T.flip+T.press-V.lead), C=el.getBoundingClientRect(), K=C.width/el.clientWidth||1;
+  // 写し: ディスプレイは高さだけ。盤面はそのまま写す(場所と大きさが本物と揃う)
+  const vh=rlSizes(m), cp=m.cloneNode(false), ov=document.createElement("div");
+  for(const x of m.children)cp.appendChild(x===d?rlShell(d,vh):x.cloneNode(true));
+  ov.className="dl-ov"; ov.setAttribute("aria-hidden","true"); ov.appendChild(cp); el.appendChild(ov); el.classList.add("dl-on");
+  const L=[...cp.querySelectorAll(".cab-deck .sqc")], R=L.map(e=>e.getBoundingClientRect()), n=L.length, hx=el.clientWidth/2, hy=el.clientHeight-V.hand;
+  const at=i=>t0+V.rise+(i<11?i*V.gap:11*V.gap+(i-11)*V.benchGap), D=at(n-1)+V.fly, o=x=>clamp(x/D,0,1), an=[];
+  const go=(e,f)=>an.push(e.animate(f,{ duration:D, easing:"linear", fill:"both" })), px=(x,y)=>x.toFixed(1)+"px "+y.toFixed(1)+"px";
+  L.forEach((e,i)=>{ const r=R[i], a=at(i), f=k=>o(a+V.fly*k), up=n-i, bk=document.createElement("div");
+    const dx=hx-((r.left-C.left)+r.width/2)/K, x=dx+(up-n/2)*0.35, y=hy-((r.top-C.top)+r.height/2)/K-up*0.7;   // 束の中の場所(先に置くカードほど上)
+    const rot=(i*37%7-3)*0.9+"deg", tilt=(dx>0?-1:1)*Math.min(14,Math.abs(dx)*0.09)+"deg";
+    bk.className="dl-bk"; bk.innerHTML='<img src="'+LOGO_IMG.white+'" alt="">'; e.appendChild(bk); e.style.zIndex=100+up;
+    // 束で下から上がる → 順に飛んで途中で表に返る → 少し高いところから置かれる
+    go(e,[{ translate:px(x,y+260), offset:0 },{ translate:px(x,y+260), offset:o(t0), easing:"cubic-bezier(.2,.8,.3,1)" },{ translate:px(x,y), offset:o(t0+V.rise*0.85) },{ translate:px(x,y), offset:f(0), easing:"cubic-bezier(.3,.1,.25,1)" },
+      { translate:"0px -5px", offset:f(0.8), easing:"ease-in" },{ translate:"0px 0px", offset:f(1) },{ translate:"0px 0px", offset:1 }]);
+    go(e,[{ rotate:rot, offset:0 },{ rotate:rot, offset:f(0), easing:"ease-out" },{ rotate:tilt, offset:f(0.45), easing:"ease-out" },{ rotate:"0deg", offset:f(0.9) },{ rotate:"0deg", offset:1 }]);
+    go(e,[{ scale:"1.12 1.12", offset:0 },{ scale:"1.12 1.12", offset:f(0), easing:"ease-in" },{ scale:".02 1.24", offset:f(0.36), easing:"ease-out" },{ scale:"1.2 1.2", offset:f(0.72), easing:"ease-in" },{ scale:".97 .97", offset:f(0.93) },{ scale:"1 1", offset:f(1) },{ scale:"1 1", offset:1 }]);
+    go(bk,[{ opacity:1, offset:0 },{ opacity:1, offset:f(0.36) },{ opacity:0, offset:f(0.361) },{ opacity:0, offset:1 }]); });
+  const S=L.slice(0,11).map((e,i)=>setTimeout(()=>sndCard(i),at(i)+V.fly*0.9)); if(n>11)S.push(setTimeout(()=>sndCard(-1),D-V.fly*0.1));   // 控えはまとめて1つの音
+  let done=false; const fin=()=>{ if(done)return; done=true; S.forEach(clearTimeout); an.forEach(a=>a.cancel()); ov.remove(); el.classList.remove("dl-on"); if(RL.deal===fin)RL.deal=null; };
+  RL.deal=fin; RL.dlAn=an; Promise.all(an.map(a=>a.finished)).then(fin,fin);
 }
 
 /* =========================================================================
@@ -24744,6 +24786,11 @@ function sndTicket(k){   // チケットが裏返る・枠に収まる(→docs/7
   if(!sndOk())return; const t=now();
   if(k==="turn"){ noiseBurst(t,0.2,0.12,"bandpass",1300,3400,0.6); return; }
   noiseBurst(t,0.05,0.2,"lowpass",900,300,0.8); noiseBurst(t+0.01,0.04,0.08,"highpass",2600,1900,0.7);
+}
+/** カードを盤面に置く(→docs/84)。i … 何枚目か / -1 … 控えをまとめて */
+function sndCard(i){
+  if(!sndOk())return;
+  const t=now(), g=i<0?0.16:0.1; noiseBurst(t,0.035,g,"lowpass",1300+Math.max(0,i)*97%300,420,0.8); noiseBurst(t,0.018,g*0.45,"highpass",3000,2200,0.7);
 }
 function sndPeel(at){
   if(!sndOk())return;

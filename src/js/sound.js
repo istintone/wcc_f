@@ -161,6 +161,11 @@ function sndTicket(k){   // チケットが裏返る・枠に収まる(→docs/7
   if(k==="turn"){ noiseBurst(t,0.2,0.12,"bandpass",1300,3400,0.6); return; }
   noiseBurst(t,0.05,0.2,"lowpass",900,300,0.8); noiseBurst(t+0.01,0.04,0.08,"highpass",2600,1900,0.7);
 }
+/** カードを盤面に置く(→docs/84)。i … 何枚目か / -1 … 控えをまとめて */
+function sndCard(i){
+  if(!sndOk())return;
+  const t=now(), g=i<0?0.16:0.1; noiseBurst(t,0.035,g,"lowpass",1300+Math.max(0,i)*97%300,420,0.8); noiseBurst(t,0.018,g*0.45,"highpass",3000,2200,0.7);
+}
 function sndPeel(at){
   if(!sndOk())return;
   const t=now(), L=at||[0,30,60,90,120,150,180];
