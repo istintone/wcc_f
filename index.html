@@ -8551,6 +8551,9 @@ const TUNING={
     tile:{ w:132, h:159, see:0.62, top:16, nmW:41, nmMin:0.62 },   // 盤面の札の顔(→docs/81): 切り出す大きさ・背丈のうち横幅に収める割合・頭の上の余白 / 名前の幅と、縮める下限
     ball:{ r:0.17, front:0.42, pad:1.6, chroma:62 },
     tag:{ max:5, near:[0.07,0.13], px:10, h:13, w:[12,34], pass:0.6, ms:110 }, artH:1.5,
+    // ゴール前の混雑をほどく(→docs/83)。crowd・crowdR … 効き始める人数と範囲 / gkR・addR … 競る人に数えるキーパー・近くの1人の距離 / clearR・push … 空ける範囲とずらす量
+    //   dim・near … まわりの暗さと、薄くなり始める・なくなる距離 / solo … クロスを蹴ってから効くまで / jump … 跳ぶ高さ(選手の高さに対して)
+    box:{ on:true, crowd:3, crowdR:0.2, gkR:0.14, addR:0.12, clearR:0.13, push:0.055, dim:0.46, near:[0.16,0.40], solo:0.12, jump:0.42, in:170, out:420, moveMs:140, jumpMs:60, tagMs:40 },
     fx:{ dustMs:520, dustCd:650, skidMs:1600, netMs:1400, netAmp:0.02 },
     // 戦術の動き(見た目だけ。→docs/64)。座標はチームのフレーム(h 0〜1・中央からの横のずれ 0〜0.5)
     //   wide・wideIn … 幅を取る人の横(中央突破の指示のとき wideIn)/ wideX … 外の選手とみなす横 / half・tuck … 内側のレーン・逆サイドの SB の絞り / wideK … 寄る強さ
@@ -18309,6 +18312,53 @@ function cardBackHtml(c,x){
       (x.extra||'')+'</div></div>';
 }
 
+/* ゴール前の混雑をほどく(→docs/83)。クロスとシュートを蹴ったあと、競る人を手前に見せ、まわりを空ける。見た目だけで、試合には触らない
+   RV.box … { f 効きの濃さ 0〜1, ids 競る人, p 競る場所 } / st.bx・by ずらした量 / st.up 跳んだ高さ */
+/** 競る場所までの距離(縦は奥行きのぶん縮めて測る) */
+const boxDist=(u,v,p)=>Math.hypot(u-p[0],(v-p[1])*0.65);
+/** 今の出来事の競り合い { e, t, p, ids }。蹴る前は null(誰に来るかを先に見せない) */
+function boxScene(list){
+  const K=TUNING.view.box, e=G.cur;
+  if(!K.on||!e||!e.dest||!(e.type==="cross"||e.type==="shot"&&e.sp!=="pk"&&e.sp!=="fk"))return null;
+  const t=clamp(G.curT/e.dur,0,1); if(!(RV.kw&&RV.kw.ev===e&&RV.kw.go)||(e.type==="cross"&&t<K.solo))return null;
+  const p=scrOf(e.side,e.dest[0],e.dest[1]), near=o=>boxDist(o.st.x,o.st.y,p);
+  if(list.filter(o=>near(o)<K.crowdR).length<K.crowd)return null;
+  const ids=new Set([e.by,e.to,e.vs].filter(Boolean)), gk=list.find(o=>o.p.gk&&o.T.side!==e.side);
+  if(gk&&(e.type==="shot"||near(gk)<K.gkR))ids.add(gk.p.id);
+  if(e.type==="cross")for(const s of ["H","A"]){   // 競る人が片方にしかいなければ、近くの1人を足す
+    if(list.some(o=>o.T.side===s&&o.p.id!==e.by&&ids.has(o.p.id)))continue;
+    const c=list.filter(o=>o.T.side===s&&!o.p.gk&&!ids.has(o.p.id)).sort((a,b)=>near(a)-near(b))[0];
+    if(c&&near(c)<K.addR)ids.add(c.p.id); }
+  return { e, t, p, ids };
+}
+/** 描く位置をずらす・跳ぶ・暗さを決める。札の割り振り(tagPlan)の前に呼ぶ */
+function boxPlan(list,dt){
+  const K=TUNING.view.box, B=RV.box||(RV.box={ f:0, ids:new Set(), p:null }), s=boxScene(list), d=dt*(RV.spd||1), ease1=ms=>1-Math.exp(-d/ms);
+  if(s){ B.ids=s.ids; B.p=s.p; }
+  B.f=lerp(B.f,s?1:0,ease1(s?K.in:K.out)); if(B.f<0.01)B.f=0;
+  const kp=ease1(K.moveMs), ku=ease1(K.jumpMs);
+  for(const o of list){ const st=o.st, f=B.ids.has(o.p.id); let bx=0, by=0, up=0;
+    if(B.f&&!f&&!o.p.gk){ const dx=o.u-B.p[0], dy=(o.v-B.p[1])*0.65, r=Math.hypot(dx,dy)||0.001, k=clamp(1-r/K.clearR,0,1)*K.push; bx=dx/r*k; by=dy/r*k/0.65; }
+    if(s&&f){
+      if(s.e.type==="cross"&&o.p.id!==s.e.by)up=Math.sin(clamp((s.t-0.55)/0.45,0,1)*Math.PI*0.62)*(o.p.id===s.e.to&&s.e.ok?1:0.8);   // ボールが届くのに合わせて跳ぶ
+      else if(s.e.type==="shot"&&o.p.gk)up=0.35*Math.sin(clamp((s.t-0.45)/0.55,0,1)*Math.PI*0.7); }
+    st.bx=lerp(st.bx||0,bx,kp); st.by=lerp(st.by||0,by,kp); st.up=lerp(st.up||0,up,ku);
+    o.u=clamp(o.u+st.bx,0,1); o.v=clamp(o.v+st.by,0.01,0.99);
+    o.front=B.f>0.05&&f;                                                                         // 競る人は手前に描く
+    o.dim=B.f&&!f?K.dim*B.f*clamp((K.near[1]-boxDist(o.u,o.v,B.p))/(K.near[1]-K.near[0]),0,1):0; }   // 暗いのは競る場所の近くだけ
+}
+/** 競り合いの間は、ほかの人の札を薄くする。tagPlan のあとに呼ぶ */
+function boxTags(list,dt){
+  if(RV.box&&RV.box.f>0.4)for(const o of list)if(!RV.box.ids.has(o.p.id))o.st.tg=lerp(o.st.tg,0,1-Math.exp(-dt/TUNING.view.box.tagMs));
+}
+/** 暗い写し。絵ごとに1度だけ作る(Safari は canvas の filter が使えない) */
+function darkOf(im){
+  if(im.dk)return im.dk;
+  const c=document.createElement("canvas"), g=c.getContext("2d"); c.width=im.width; c.height=im.height;
+  g.drawImage(im,0,0); g.globalCompositeOperation="source-atop"; g.fillStyle="#0e1610"; g.fillRect(0,0,c.width,c.height);
+  return im.dk=c;
+}
+
 /* =========================================================================
    wcc_f — 試合映像(上のモニター)。エンジンが解いた結果を読むだけで、何も書き戻さない。
    画面座標は u(0=左のゴール 〜 1=右のゴール) / v(0=奥のタッチライン 〜 1=手前)。ホームは右へ攻める。
@@ -18511,7 +18561,7 @@ function viewRestore(sn){
   RV.ko=null; RV.koWait=false; RV.vis.clear(); RV_MV.forEach(m=>{ m.run=null; });
   for(const [id,x,y,face] of sn.v)RV.vis.set(id,{ x, y, vx:0, vy:0, ph:Math.random()*6, face });
   RV.ball=sn.ball.slice(); RV.cam=sn.cam?Object.assign({},sn.cam):null;
-  RV.celeb=null; RV.trail=[]; RV.net=null; RV.kw=null; RV.sb=null; RV.hist=[]; RV.lastEv=null;
+  RV.celeb=null; RV.trail=[]; RV.net=null; RV.kw=null; RV.box=null; RV.sb=null; RV.hist=[]; RV.lastEv=null;
 }
 function camUpdate(dt){
   const K=TUNING.view.cam, W=RV.w, H=RV.h, C=RV.cam||(RV.cam={ z:K.z0, tx:(W-W*K.z0)/2, ty:(H-H*K.z0)/2 });
@@ -18816,14 +18866,14 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
   // ---- 奥から順に: ゴール・選手・ボール(カメラの拡大・移動をかけて描く) ----
   const V=TUNING.view, dpr=RV.cv.width/RV.w, CM=RV.cam||{ z:1, tx:0, ty:0 };
   const unit=RV.h*V.manH*Math.pow(CM.z,-V.cam.shrink);    // 手前での選手の高さ。カメラが寄るほど、選手は少し控えめに(密集で重ならないように。→docs/80)
-  tagPlan(list,holderId,CM,dt);
+  boxPlan(list,dt); tagPlan(list,holderId,CM,dt); boxTags(list,dt);   // ゴール前の混雑をほどく(→docs/83)
   c.setTransform(dpr*CM.z,0,0,dpr*CM.z,dpr*CM.tx,dpr*CM.ty);
   drawFx(c,now,unit);
   const star=starOf(G,dt);
   if(RV.spot){ const [sx,sy,ss]=proj(RV.spot[0],RV.spot[1]), r=unit*ss*0.2, pu=0.6+0.4*Math.sin(now/160);   // ボールを置く位置の印(セットプレー)
     c.strokeStyle="rgba(255,226,138,"+pu.toFixed(2)+")"; c.lineWidth=1.6; c.beginPath(); c.ellipse(sx,sy,r*1.3,r*0.5,0,0,Math.PI*2); c.stroke(); }
   const so=star?list.find(o=>o.p.id===star.id):null;   // 光る選手は、周りを暗くしたあとに描く
-  const items=list.filter(o=>o!==so).map(o=>({ v:o.v, draw:()=>drawMan(c,o,unit,holderId,0) }));
+  const items=list.filter(o=>o!==so).map(o=>({ v:o.v+(o.front?2:0), draw:()=>drawMan(c,o,unit,holderId,0) }));
   items.push({ v:RV.ball[1]+0.001, draw:()=>drawTrail(c,unit) });
   items.push({ v:0.5, draw:()=>{ drawGoal(c,0); drawGoal(c,1); } });
   items.sort((a,b)=>a.v-b.v).forEach(o=>o.draw());
@@ -19112,11 +19162,13 @@ function drawMan(c,o,unit,holderId,glow){      // glow … 見せ場の光の濃
     const kick=RV.kick&&RV.kick.id===p.id, face=kick?RV.kick.dir:(st.face||1);
     const bob=Math.abs(Math.sin(st.ph||0))*ih*K.bob*Math.min(1,r), lean=(kick?14:K.lean*Math.min(1,r))*face*Math.PI/180;
     const sq=1-0.035*Math.min(1,r)*Math.cos(2*(st.ph||0));
-    if(glow)drawAura(c,x,y,ih,glow);
-    c.save(); c.translate(x,y); c.rotate(lean); c.scale(face,sq);
-    const man=()=>c.drawImage(im,-iw*im.cx,-ih*im.foot+h*0.05-bob/sq,iw,ih);
+    const up=(st.up||0)*h*TUNING.view.box.jump;   // 跳んでいる高さ。影と輪は地面に残る
+    if(glow)drawAura(c,x,y-up,ih,glow);
+    c.save(); c.translate(x,y-up); c.rotate(lean); c.scale(face,sq);
+    const man=q=>c.drawImage(q||im,-iw*im.cx,-ih*im.foot+h*0.05-bob/sq,iw,ih);
     if(glow){ const S=TUNING.view.star; c.save(); c.globalAlpha=glow; c.shadowColor=S.col; c.shadowBlur=S.blur*RV.cv.width/RV.w; for(let i=0;i<S.pass;i++)man(); c.restore(); }   // 体の輪郭に沿った光
     man();
+    if(o.dim>0.02&&!glow){ c.globalAlpha=o.dim; man(darkOf(im)); }
     if(glow){ c.globalCompositeOperation="lighter"; c.globalAlpha=glow*TUNING.view.star.lit; man(); }   // 体そのものも明るく
     c.restore();
     if(p.inj){ c.fillStyle="#c8102e"; c.fillRect(x+iw*0.3,y-ih*0.95,w*0.3,w*0.3); }

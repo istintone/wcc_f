@@ -200,7 +200,7 @@ function viewRestore(sn){
   RV.ko=null; RV.koWait=false; RV.vis.clear(); RV_MV.forEach(m=>{ m.run=null; });
   for(const [id,x,y,face] of sn.v)RV.vis.set(id,{ x, y, vx:0, vy:0, ph:Math.random()*6, face });
   RV.ball=sn.ball.slice(); RV.cam=sn.cam?Object.assign({},sn.cam):null;
-  RV.celeb=null; RV.trail=[]; RV.net=null; RV.kw=null; RV.sb=null; RV.hist=[]; RV.lastEv=null;
+  RV.celeb=null; RV.trail=[]; RV.net=null; RV.kw=null; RV.box=null; RV.sb=null; RV.hist=[]; RV.lastEv=null;
 }
 function camUpdate(dt){
   const K=TUNING.view.cam, W=RV.w, H=RV.h, C=RV.cam||(RV.cam={ z:K.z0, tx:(W-W*K.z0)/2, ty:(H-H*K.z0)/2 });
@@ -505,14 +505,14 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
   // ---- 奥から順に: ゴール・選手・ボール(カメラの拡大・移動をかけて描く) ----
   const V=TUNING.view, dpr=RV.cv.width/RV.w, CM=RV.cam||{ z:1, tx:0, ty:0 };
   const unit=RV.h*V.manH*Math.pow(CM.z,-V.cam.shrink);    // 手前での選手の高さ。カメラが寄るほど、選手は少し控えめに(密集で重ならないように。→docs/80)
-  tagPlan(list,holderId,CM,dt);
+  boxPlan(list,dt); tagPlan(list,holderId,CM,dt); boxTags(list,dt);   // ゴール前の混雑をほどく(→docs/83)
   c.setTransform(dpr*CM.z,0,0,dpr*CM.z,dpr*CM.tx,dpr*CM.ty);
   drawFx(c,now,unit);
   const star=starOf(G,dt);
   if(RV.spot){ const [sx,sy,ss]=proj(RV.spot[0],RV.spot[1]), r=unit*ss*0.2, pu=0.6+0.4*Math.sin(now/160);   // ボールを置く位置の印(セットプレー)
     c.strokeStyle="rgba(255,226,138,"+pu.toFixed(2)+")"; c.lineWidth=1.6; c.beginPath(); c.ellipse(sx,sy,r*1.3,r*0.5,0,0,Math.PI*2); c.stroke(); }
   const so=star?list.find(o=>o.p.id===star.id):null;   // 光る選手は、周りを暗くしたあとに描く
-  const items=list.filter(o=>o!==so).map(o=>({ v:o.v, draw:()=>drawMan(c,o,unit,holderId,0) }));
+  const items=list.filter(o=>o!==so).map(o=>({ v:o.v+(o.front?2:0), draw:()=>drawMan(c,o,unit,holderId,0) }));
   items.push({ v:RV.ball[1]+0.001, draw:()=>drawTrail(c,unit) });
   items.push({ v:0.5, draw:()=>{ drawGoal(c,0); drawGoal(c,1); } });
   items.sort((a,b)=>a.v-b.v).forEach(o=>o.draw());
@@ -801,11 +801,13 @@ function drawMan(c,o,unit,holderId,glow){      // glow … 見せ場の光の濃
     const kick=RV.kick&&RV.kick.id===p.id, face=kick?RV.kick.dir:(st.face||1);
     const bob=Math.abs(Math.sin(st.ph||0))*ih*K.bob*Math.min(1,r), lean=(kick?14:K.lean*Math.min(1,r))*face*Math.PI/180;
     const sq=1-0.035*Math.min(1,r)*Math.cos(2*(st.ph||0));
-    if(glow)drawAura(c,x,y,ih,glow);
-    c.save(); c.translate(x,y); c.rotate(lean); c.scale(face,sq);
-    const man=()=>c.drawImage(im,-iw*im.cx,-ih*im.foot+h*0.05-bob/sq,iw,ih);
+    const up=(st.up||0)*h*TUNING.view.box.jump;   // 跳んでいる高さ。影と輪は地面に残る
+    if(glow)drawAura(c,x,y-up,ih,glow);
+    c.save(); c.translate(x,y-up); c.rotate(lean); c.scale(face,sq);
+    const man=q=>c.drawImage(q||im,-iw*im.cx,-ih*im.foot+h*0.05-bob/sq,iw,ih);
     if(glow){ const S=TUNING.view.star; c.save(); c.globalAlpha=glow; c.shadowColor=S.col; c.shadowBlur=S.blur*RV.cv.width/RV.w; for(let i=0;i<S.pass;i++)man(); c.restore(); }   // 体の輪郭に沿った光
     man();
+    if(o.dim>0.02&&!glow){ c.globalAlpha=o.dim; man(darkOf(im)); }
     if(glow){ c.globalCompositeOperation="lighter"; c.globalAlpha=glow*TUNING.view.star.lit; man(); }   // 体そのものも明るく
     c.restore();
     if(p.inj){ c.fillStyle="#c8102e"; c.fillRect(x+iw*0.3,y-ih*0.95,w*0.3,w*0.3); }

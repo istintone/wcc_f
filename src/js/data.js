@@ -462,6 +462,9 @@ const TUNING={
     tile:{ w:132, h:159, see:0.62, top:16, nmW:41, nmMin:0.62 },   // 盤面の札の顔(→docs/81): 切り出す大きさ・背丈のうち横幅に収める割合・頭の上の余白 / 名前の幅と、縮める下限
     ball:{ r:0.17, front:0.42, pad:1.6, chroma:62 },
     tag:{ max:5, near:[0.07,0.13], px:10, h:13, w:[12,34], pass:0.6, ms:110 }, artH:1.5,
+    // ゴール前の混雑をほどく(→docs/83)。crowd・crowdR … 効き始める人数と範囲 / gkR・addR … 競る人に数えるキーパー・近くの1人の距離 / clearR・push … 空ける範囲とずらす量
+    //   dim・near … まわりの暗さと、薄くなり始める・なくなる距離 / solo … クロスを蹴ってから効くまで / jump … 跳ぶ高さ(選手の高さに対して)
+    box:{ on:true, crowd:3, crowdR:0.2, gkR:0.14, addR:0.12, clearR:0.13, push:0.055, dim:0.46, near:[0.16,0.40], solo:0.12, jump:0.42, in:170, out:420, moveMs:140, jumpMs:60, tagMs:40 },
     fx:{ dustMs:520, dustCd:650, skidMs:1600, netMs:1400, netAmp:0.02 },
     // 戦術の動き(見た目だけ。→docs/64)。座標はチームのフレーム(h 0〜1・中央からの横のずれ 0〜0.5)
     //   wide・wideIn … 幅を取る人の横(中央突破の指示のとき wideIn)/ wideX … 外の選手とみなす横 / half・tuck … 内側のレーン・逆サイドの SB の絞り / wideK … 寄る強さ
