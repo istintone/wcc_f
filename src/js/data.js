@@ -452,9 +452,15 @@ const TUNING={
       // 段階2(→docs/29 §29.4): wind … 蹴る前の溜め(プレーの時間の割合)/ arrive … ボールが届く時点(残りはファーストタッチで止まる)
       //   line … 守備のラインをそろえる強さ / pressGap … 寄せる人が保持者の手前で止まる距離(u)/ sup … 攻撃の三角形に寄る強さ / celebMs … ゴールのあと集まる長さ
       wind:0.12, windShot:0.08, arrive:0.9, line:0.75, pressGap:0.025, sup:0.7, celebMs:2200 },
-    // 段階3(→docs/29 §29.5)。cam … 中継のカメラ: z0 中盤の寄り / z1 ゴール前の寄り / zoneU ゴール前とみなす端からの距離(u)/ yFollow 縦にボールを追う割合 / tau なめらかさ(ms)
+    // 中継のカメラ(→docs/80 §80.3)。z0 中盤の寄り / z1 ゴール前の寄り / zoneU 寄り始める、端からの距離(u)/ far 長いパスで引く量 / lead 攻める先へずらす量(u)/ yFollow 縦にボールを追う割合
+    //   tau・tauZ ボールを追う・寄り引きのなめらかさ(ms)/ shrink 寄ったとき選手を控えめにする強さ / replay リプレイの寄りの上乗せ / bg・bgMax 背景を大きめに描く倍率と幅の上限(px)
+    // ボール(→docs/80 §80.2)。r 大きさ・front 持つ人の足の前へ出す量(選手の高さに対する割合)/ pad・chroma 絵のボールを消すときの余白(px)と、残す色の濃さ
+    // 札(→docs/80 §80.4)。max 同時に出す数 / near 出し始めるボールからの距離 / px・h 字と札の高さ / w 重なりを見る半分の幅(番号だけ・名前つき)/ pass 札が受け手へ移る時点 / ms 出入りの速さ / artH 絵の高さ(選手の高さの倍率)
+    // 足元の演出(→docs/29 §29.5)
     //   fx … 足元の演出: dustMs 砂埃の長さ / dustCd 同じ人の砂埃の間隔 / skidMs スライディングの跡の長さ / netMs ネットの揺れの長さ / netAmp 揺れの大きさ(u)
-    cam:{ z0:1.08, z1:1.22, zoneU:0.28, yFollow:0.4, tau:700 },
+    cam:{ z0:1.34, z1:1.8, zoneU:0.34, far:0.22, lead:0.05, yFollow:0.8, tau:420, tauZ:900, shrink:0.6, replay:0.12, bg:1.7, bgMax:2400 },
+    ball:{ r:0.17, front:0.42, pad:1.6, chroma:62 },
+    tag:{ max:5, near:[0.07,0.13], px:10, h:13, w:[12,34], pass:0.6, ms:110 }, artH:1.5,
     fx:{ dustMs:520, dustCd:650, skidMs:1600, netMs:1400, netAmp:0.02 },
     // 戦術の動き(見た目だけ。→docs/64)。座標はチームのフレーム(h 0〜1・中央からの横のずれ 0〜0.5)
     //   wide・wideIn … 幅を取る人の横(中央突破の指示のとき wideIn)/ wideX … 外の選手とみなす横 / half・tuck … 内側のレーン・逆サイドの SB の絞り / wideK … 寄る強さ
@@ -465,9 +471,9 @@ const TUNING={
     tact:{ on:true, wide:0.42, wideIn:0.34, wideX:18, half:0.21, tuck:0.16, wideK:0.65, restH:0.14, restMax:0.56, boxH:0.74, boxY:0.2, boxK:0.7, pinK:0.6,
       narrow:0.8, slide:0.22, gapMF:0.17, gapFW:0.34, compK:0.6, cover:0.08, coverK:0.65, markH:0.4, markD:0.16, markK:0.6, goalSide:0.022,
       ckAtk:[[0.945,0.07],[0.91,-0.01],[0.94,-0.1],[0.9,0.08],[0.82,0.03],[0.8,-0.17],[0.55,0.12],[0.5,-0.12]], ckZone:[[0.955,0.055],[0.96,0],[0.955,-0.06]],
-      sepU:0.05, sepV:0.075, sepMate:1.3, sepOpp:1, sepN:8, press:0.045, duel:0.036, bump:0.95, bumpMs:150 },
+      sepU:0.058, sepV:0.088, sepMate:1.3, sepOpp:1, sepN:8, press:0.045, duel:0.036, bump:0.95, bumpMs:150 },
     // セットプレー(→docs/29 §29.6): pre … 蹴る前に帯を出して並びを見せる時間(ms。PK と直接 FK)/ preX … 帯を出さないコーナーキック・クロスのフリーキックで止める時間(→docs/69 C10)/ zoom … そのときのカメラの寄りの上乗せ / wallM … 壁までの距離(m)/ wallN … 壁の人数
-    sp:{ pre:900, preX:350, zoom:0.08, wallM:9.15, wallN:4 },
+    sp:{ pre:900, preX:350, zoom:0.12, wallM:9.15, wallN:4 },
     // キックオフの前(→docs/29): wipeMs … 得点のあとの幕 / beat … 幕が明けてから笛まで(実時間の ms)/ mine・opp … 幕の色(こちらの得点・失点)/ h0・squeeze … 隊列の h0 より前を縮めて自陣に収める / ownH … いちばん前 / circH・circX … 相手がセンターサークルの外に立つ
     ko:{ wipeMs:620, beat:280, mine:"#d0102f", opp:"#121318", h0:0.3, squeeze:0.4, ownH:0.46, circH:0.40, circX:15 } },
   // 再生(見た目だけ。結果には触れない)

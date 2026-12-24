@@ -72,6 +72,7 @@ function applyPack(d){
   // 実在選手に似せた絵(→docs/41)。data:image の文字だけ受け取る
   for(const id in d.art||{}){ const a=d.art[id]; if(!CARDS[id]||!a||typeof a!=="object")continue; const o={};
     for(const k of ["stand","play","goal"])if(typeof a[k]==="string"&&/^data:image\/(webp|png|jpeg);base64,/.test(a[k]))o[k]=a[k];
+    if(o.play&&Array.isArray(a.ball)&&a.ball.length===3&&a.ball.every(Number.isFinite))o.ball=a.ball.slice();   // プレイ絵に描き込まれたボールの場所(→docs/80 §80.2)
     if(Object.keys(o).length)PACK.art[id]=o; }
   let n=0;
   for(const id in d.names)if(CARDS[id]&&typeof d.names[id]==="string"){ PACK.names[id]=d.names[id]; n++; }

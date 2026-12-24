@@ -29,7 +29,7 @@ OUT = ROOT / "index.html"
 
 # 結合順。data.js は先頭("use strict" を持つ)、main.js は起動の副作用を持つので最後。
 # DOM に触らない8つ(data / trainings / realcards / engine / club / pool / grow / term)は src/tests/_setup.js の ENGINE_FILES と同じ並びにする。
-JS_FILES = ["combos.js", "uniques.js", "data.js", "trainings.js", "realcards.js", "rarekp.js", "engine.js", "club.js", "splogo.js", "pool.js", "talks.js", "talks2.js", "grow.js", "sectalk.js", "fatload.js", "term.js", "awards.js", "scoop.js", "opptag.js", "legend.js", "story.js", "hands.js", "tempo.js", "volt.js", "mentor.js", "rivals.js", "emblem-art.js", "emblem.js", "art-players.js", "art-sec.js", "art-mgr.js", "art-stadium.js", "paper.js", "logo-img.js", "logo.js", "cardback.js", "render.js", "board.js", "clubui.js", "turf.js", "infoband.js", "interlude.js", "rail.js", "ticketflip.js", "paperopen.js", "ticket.js", "halftime.js", "aftermatch.js", "desk.js", "mgrdesk.js", "season.js", "tacpick.js", "termend.js", "entry.js", "album.js", "tutorial.js", "settings.js", "sound.js", "icons.js", "qr.js", "art-cups.js", "cuplogo.js", "scenes.js", "calls.js", "main.js"]
+JS_FILES = ["combos.js", "uniques.js", "data.js", "trainings.js", "realcards.js", "rarekp.js", "engine.js", "club.js", "splogo.js", "pool.js", "talks.js", "talks2.js", "grow.js", "sectalk.js", "fatload.js", "term.js", "awards.js", "scoop.js", "opptag.js", "legend.js", "story.js", "hands.js", "tempo.js", "volt.js", "mentor.js", "rivals.js", "emblem-art.js", "emblem.js", "art-players.js", "art-ball.js", "art-sec.js", "art-mgr.js", "art-stadium.js", "paper.js", "logo-img.js", "logo.js", "cardback.js", "render.js", "board.js", "clubui.js", "turf.js", "infoband.js", "interlude.js", "rail.js", "ticketflip.js", "paperopen.js", "ticket.js", "halftime.js", "aftermatch.js", "desk.js", "mgrdesk.js", "season.js", "tacpick.js", "termend.js", "entry.js", "album.js", "tutorial.js", "settings.js", "sound.js", "icons.js", "qr.js", "art-cups.js", "cuplogo.js", "scenes.js", "calls.js", "main.js"]
 CSS_FILES = ["base.css", "theme.css", "neon.css", "white.css", "desk.css", "mgrdesk.css", "season.css", "album.css", "head.css", "matchup.css", "turf.css", "interlude.css", "rail.css", "aftermatch.css", "pinfo.css", "padbtn.css", "infoband.css", "paperopen.css", "ticket.css", "halftime.css", "tacpick.css", "termend.css", "entry.css", "oppcards.css"]   # neon = ブラック × レッドの作り込み / white = ホワイト × レッドの作り込み
 # 埋め込む書体(英数字だけの latin サブセット。日本語はシステムの書体)。Oswald は SIL Open Font License
 # (ファイル, 書体名, 太さ, 斜体か)。Barlow Condensed は見出し・数字用(本物の斜体を持つ。OFL。→docs/14 §14.18)
@@ -95,7 +95,7 @@ def _pack_js():
     out = []
     for f in sorted((ROOT / "packs").glob("*.local.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
-        out.append("Object.assign(PACK.names,%s);Object.assign(PACK.teams,%s);Object.assign(PACK.art,%s);Object.assign(PACK.story,%s);" % (
+        out.append("Object.assign(PACK.names,%s);Object.assign(PACK.teams,%s);(a=>{for(const k in a)PACK.art[k]=Object.assign(PACK.art[k]||{},a[k])})(%s);Object.assign(PACK.story,%s);" % (
             json.dumps(d.get("names", {}), ensure_ascii=False), json.dumps(d.get("teams", {}), ensure_ascii=False),
             json.dumps(d.get("art", {}), ensure_ascii=False), json.dumps(d.get("story", {}), ensure_ascii=False)))   # story … レジェンドの軌跡の台本(→docs/50)   # art … 実在選手に似せた絵(sig.local.json。→docs/41)
         out.append("Object.assign(PACK.uniques,%s);" % json.dumps(d.get("uniques", {}), ensure_ascii=False))   # 固有タグの実在の呼び名(→docs/23 §23.14)

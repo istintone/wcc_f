@@ -34,7 +34,7 @@
   - クラブid は一覧の `@` の id(MCB・CAT・ACM など)。ルーキーのカードid は `rc` から始まる(`rcnld56`)。カードid が分かればフォルダーは違ってもよい(道具はファイル名の頭のカードid で見分ける)
   - 1枚の中に3つの絵を横に並べる(左から 立ち絵 / プレイ絵 / 喜びの絵。白い背景。プロンプトは docs/41)
   - pftb のシグネチャーから取り込んでいた33人の元の絵も、ここに写した(pftb の元のファイルはそのまま)。同じ選手は置き場の絵が優先
-- **取り込み**: `python tools/gen_signature_art.py`(置き場 → `packs/sig.local.json`)→ `python build.py --real`
+- **取り込み**: `python tools/gen_signature_art.py`(置き場 → `packs/sig.local.json`)→ `python tools/gen_ball_spots.py`(絵の中のボールの場所。→docs/80)→ `python build.py --real`
 - **チェックリスト**: `python tools/gen_art_checklist.py` → `tools/art_checklist.local.html`(絵の小さな見本つき。クラブごとの進み具合・「絵なしだけ」の絞り込み・名前の検索)と `tools/art_checklist.local.csv`(表計算用)。どちらも実名入りで Git管理外
   - 項目: カードid・種類(現役 / ルーキー / レジェンド)・クラブ・背番号・実名・偽名・役割・年齢・格・レアリティ・性格・絵(あるならファイル、無いなら置くときの名前)
 

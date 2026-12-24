@@ -8505,9 +8505,15 @@ const TUNING={
       // 段階2(→docs/29 §29.4): wind … 蹴る前の溜め(プレーの時間の割合)/ arrive … ボールが届く時点(残りはファーストタッチで止まる)
       //   line … 守備のラインをそろえる強さ / pressGap … 寄せる人が保持者の手前で止まる距離(u)/ sup … 攻撃の三角形に寄る強さ / celebMs … ゴールのあと集まる長さ
       wind:0.12, windShot:0.08, arrive:0.9, line:0.75, pressGap:0.025, sup:0.7, celebMs:2200 },
-    // 段階3(→docs/29 §29.5)。cam … 中継のカメラ: z0 中盤の寄り / z1 ゴール前の寄り / zoneU ゴール前とみなす端からの距離(u)/ yFollow 縦にボールを追う割合 / tau なめらかさ(ms)
+    // 中継のカメラ(→docs/80 §80.3)。z0 中盤の寄り / z1 ゴール前の寄り / zoneU 寄り始める、端からの距離(u)/ far 長いパスで引く量 / lead 攻める先へずらす量(u)/ yFollow 縦にボールを追う割合
+    //   tau・tauZ ボールを追う・寄り引きのなめらかさ(ms)/ shrink 寄ったとき選手を控えめにする強さ / replay リプレイの寄りの上乗せ / bg・bgMax 背景を大きめに描く倍率と幅の上限(px)
+    // ボール(→docs/80 §80.2)。r 大きさ・front 持つ人の足の前へ出す量(選手の高さに対する割合)/ pad・chroma 絵のボールを消すときの余白(px)と、残す色の濃さ
+    // 札(→docs/80 §80.4)。max 同時に出す数 / near 出し始めるボールからの距離 / px・h 字と札の高さ / w 重なりを見る半分の幅(番号だけ・名前つき)/ pass 札が受け手へ移る時点 / ms 出入りの速さ / artH 絵の高さ(選手の高さの倍率)
+    // 足元の演出(→docs/29 §29.5)
     //   fx … 足元の演出: dustMs 砂埃の長さ / dustCd 同じ人の砂埃の間隔 / skidMs スライディングの跡の長さ / netMs ネットの揺れの長さ / netAmp 揺れの大きさ(u)
-    cam:{ z0:1.08, z1:1.22, zoneU:0.28, yFollow:0.4, tau:700 },
+    cam:{ z0:1.34, z1:1.8, zoneU:0.34, far:0.22, lead:0.05, yFollow:0.8, tau:420, tauZ:900, shrink:0.6, replay:0.12, bg:1.7, bgMax:2400 },
+    ball:{ r:0.17, front:0.42, pad:1.6, chroma:62 },
+    tag:{ max:5, near:[0.07,0.13], px:10, h:13, w:[12,34], pass:0.6, ms:110 }, artH:1.5,
     fx:{ dustMs:520, dustCd:650, skidMs:1600, netMs:1400, netAmp:0.02 },
     // 戦術の動き(見た目だけ。→docs/64)。座標はチームのフレーム(h 0〜1・中央からの横のずれ 0〜0.5)
     //   wide・wideIn … 幅を取る人の横(中央突破の指示のとき wideIn)/ wideX … 外の選手とみなす横 / half・tuck … 内側のレーン・逆サイドの SB の絞り / wideK … 寄る強さ
@@ -8518,9 +8524,9 @@ const TUNING={
     tact:{ on:true, wide:0.42, wideIn:0.34, wideX:18, half:0.21, tuck:0.16, wideK:0.65, restH:0.14, restMax:0.56, boxH:0.74, boxY:0.2, boxK:0.7, pinK:0.6,
       narrow:0.8, slide:0.22, gapMF:0.17, gapFW:0.34, compK:0.6, cover:0.08, coverK:0.65, markH:0.4, markD:0.16, markK:0.6, goalSide:0.022,
       ckAtk:[[0.945,0.07],[0.91,-0.01],[0.94,-0.1],[0.9,0.08],[0.82,0.03],[0.8,-0.17],[0.55,0.12],[0.5,-0.12]], ckZone:[[0.955,0.055],[0.96,0],[0.955,-0.06]],
-      sepU:0.05, sepV:0.075, sepMate:1.3, sepOpp:1, sepN:8, press:0.045, duel:0.036, bump:0.95, bumpMs:150 },
+      sepU:0.058, sepV:0.088, sepMate:1.3, sepOpp:1, sepN:8, press:0.045, duel:0.036, bump:0.95, bumpMs:150 },
     // セットプレー(→docs/29 §29.6): pre … 蹴る前に帯を出して並びを見せる時間(ms。PK と直接 FK)/ preX … 帯を出さないコーナーキック・クロスのフリーキックで止める時間(→docs/69 C10)/ zoom … そのときのカメラの寄りの上乗せ / wallM … 壁までの距離(m)/ wallN … 壁の人数
-    sp:{ pre:900, preX:350, zoom:0.08, wallM:9.15, wallN:4 },
+    sp:{ pre:900, preX:350, zoom:0.12, wallM:9.15, wallN:4 },
     // キックオフの前(→docs/29): wipeMs … 得点のあとの幕 / beat … 幕が明けてから笛まで(実時間の ms)/ mine・opp … 幕の色(こちらの得点・失点)/ h0・squeeze … 隊列の h0 より前を縮めて自陣に収める / ownH … いちばん前 / circH・circX … 相手がセンターサークルの外に立つ
     ko:{ wipeMs:620, beat:280, mine:"#d0102f", opp:"#121318", h0:0.3, squeeze:0.4, ownH:0.46, circH:0.40, circX:15 } },
   // 再生(見た目だけ。結果には触れない)
@@ -17801,6 +17807,11 @@ const PLAYER_ART={
   "any-out-f568d3_stand":"data:image/webp;base64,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"
 };
 
+/* 生成物。手で編集しない。 python tools/gen_ball_spots.py(→docs/80 §80.2)
+   PLAYER_BALL … 汎用の絵に描き込まれたボールの円 [x, y, 半径] / BALL_IMG … 試合のボールの絵 */
+const PLAYER_BALL={"any-gk-05e31f_play":[138,51,13],"any-gk-2f7f2a_play":[129,158,15],"any-gk-40edaa_play":[129,158,15],"any-gk-796aac_play":[128,157,15],"any-gk-7ead7d_play":[138,50,12],"any-gk-b1036a_play":[128,158,15],"any-gk-e5bde2_play":[126,157,15],"any-gk-e9e26c_play":[128,157,15],"any-gk-f6da2b_play":[138,50,12],"any-out-045a04_play":[131,101,15],"any-out-04ef67_play":[75,18,12],"any-out-06a6df_play":[127,158,15],"any-out-07a7d2_play":[99,157,13],"any-out-08ca55_play":[136,147,13],"any-out-0c6c2c_play":[137,102,12],"any-out-1a1f8c_play":[121,54,12],"any-out-2039ed_play":[126,157,15],"any-out-24efc3_play":[108,34,12],"any-out-254ef5_play":[129,55,15],"any-out-2fcc86_play":[77,17,12],"any-out-3b0bbe_play":[42,159,15],"any-out-52f736_play":[137,103,12],"any-out-54058d_play":[102,158,12],"any-out-775a09_play":[122,54,12],"any-out-7f7ffb_play":[137,103,12],"any-out-81a91b_play":[121,75,12],"any-out-8757e4_play":[124,75,13],"any-out-94b64b_play":[128,159,14],"any-out-96f87f_play":[41,158,15],"any-out-a1d014_play":[101,158,13],"any-out-a2e1fb_play":[17,84,13],"any-out-a475ba_play":[129,158,15],"any-out-a8f6fc_play":[133,102,15],"any-out-b3a991_play":[132,159,15],"any-out-ba8624_play":[43,159,15],"any-out-cbf310_play":[133,145,13],"any-out-ccac53_play":[17,129,13],"any-out-ccbc8c_play":[135,146,13],"any-out-e3da03_play":[130,157,15]};
+const BALL_IMG="data:image/webp;base64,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";
+
 /* 生成物。手で編集しない。 python tools/gen_sec_art.py が pftb の秘書の絵から書き出す。 */
 const SEC_ART={
   s0:{ full:"data:image/webp;base64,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",
@@ -18431,19 +18442,20 @@ function drawPitch(){
   const key=RV.cv.width+"x"+RV.cv.height+":"+lv+":"+sp+":"+boardSlot()+":"+(document.fonts?document.fonts.status:"")+":"+!!logoImg()+":"+!!wordsImg()+!!wordsImg(true)+":"+!!stadImg(lv);   // 絵の読み込みが済んだら描き直す
   if(RV.bgKey!==key){
     const off=RV.bg||(RV.bg=document.createElement("canvas"));
-    off.width=RV.cv.width; off.height=RV.cv.height;
-    const oc=off.getContext("2d"); oc.setTransform(dpr,0,0,dpr,0,0);
+    const q=Math.max(1,Math.min(TUNING.view.cam.bg,TUNING.view.cam.bgMax/RV.cv.width));   // カメラが寄ってもぼけないよう、大きめに描いておく(→docs/80)
+    off.width=Math.round(RV.cv.width*q); off.height=Math.round(RV.cv.height*q);
+    const oc=off.getContext("2d"); oc.setTransform(dpr*q,0,0,dpr*q,0,0);
     drawPitchTo(oc,W,H); RV.bgKey=key;
   }
   const C=RV.cam||{ z:1, tx:0, ty:0 };
-  RV.ctx.save(); RV.ctx.setTransform(C.z,0,0,C.z,C.tx*dpr,C.ty*dpr); RV.ctx.drawImage(RV.bg,0,0); RV.ctx.restore();
+  RV.ctx.save(); RV.ctx.setTransform(C.z*dpr,0,0,C.z*dpr,C.tx*dpr,C.ty*dpr); RV.ctx.drawImage(RV.bg,0,0,W,H); RV.ctx.restore();
   // LED のパートナーの枠が回っている間だけ、帯を背景の上に描き直す(→docs/35 §35.3)
   if(lv>=TUNING.view.boardLed){ const ph=performance.now()%TUNING.view.boardRot;
     if(ph<TUNING.view.boardFlip&&boardSlot()>0){ const yW=wallY(), yB=yW-H*TUNING.view.boardH;
       RV.ctx.save(); RV.ctx.setTransform(C.z*dpr,0,0,C.z*dpr,C.tx*dpr,C.ty*dpr); drawBoards(RV.ctx,W,H,yB,yW,ph/TUNING.view.boardFlip); RV.ctx.restore(); } }
 }
 /**
- * 中継のカメラ(→docs/29 §29.5)。ボールを横に追い、ゴール前では寄る(中盤は少し引く)。画面の外が見えないよう動ける範囲で止める。
+ * 中継のカメラ(→docs/80 §80.3)。ボールを追い、攻める先を少し広く映す。ゴールに近いほど寄り、長いパスでは引く。画面の外が見えないよう動ける範囲で止める。
  * 背景(drawPitch)と選手・ボール(drawFrame)に同じ拡大・移動をかける
  */
 /** 並びをキックオフのときに戻す(試合の始めと、ハーフタイムのあと。→docs/29 §29.6) */
@@ -18466,12 +18478,16 @@ function viewRestore(sn){
 }
 function camUpdate(dt){
   const K=TUNING.view.cam, W=RV.w, H=RV.h, C=RV.cam||(RV.cam={ z:K.z0, tx:(W-W*K.z0)/2, ty:(H-H*K.z0)/2 });
-  const bu=RV.ball[0], near=Math.max(0,(Math.abs(bu-0.5)-(0.5-K.zoneU))/K.zoneU);
-  const z=K.z0+(K.z1-K.z0)*Math.min(1,near)+(RV.spZoom?TUNING.view.sp.zoom:0), f=proj(bu,RV.ball[1]);   // セットプレーの溜めはもう少し寄る
-  let tx=W/2-f[0]*z, ty=lerp((H-H*z)/2,H/2-f[1]*z,K.yFollow);
-  tx=clamp(tx,W-W*z,0); ty=clamp(ty,H-H*z,0);
-  const k=1-Math.exp(-dt/K.tau);
-  C.z=lerp(C.z,z,k); C.tx=clamp(lerp(C.tx,tx,k),W-W*C.z,0); C.ty=clamp(lerp(C.ty,ty,k),H-H*C.z,0);
+  const ev=G.cur, sd=ev&&ev.side||(G.M.ball&&G.M.ball.side), bu=RV.ball[0];
+  const n=clamp((Math.abs(bu-0.5)-(0.5-K.zoneU))/(K.zoneU-0.05),0,1), near=n*n*(3-2*n);
+  let len=0;   // 長いパス・クロスほど引く(ゴール前では引かない)
+  if(ev&&ev.from&&ev.type!=="carry"){ const a=scrOf(ev.side,ev.from[0],ev.from[1]), b=scrOf(ev.side,ev.dest[0],ev.dest[1]); len=clamp((Math.hypot(a[0]-b[0],(a[1]-b[1])*0.6)-0.2)/0.3,0,1); }
+  const z=K.z0+(K.z1-K.z0)*near-K.far*len*(1-near)+(RV.spZoom?TUNING.view.sp.zoom:0)+(G.replay&&G.replay.on?K.replay:0);   // セットプレーの溜めとリプレイはもう少し寄る
+  C.z=lerp(C.z,z,1-Math.exp(-dt/K.tauZ));
+  const f=proj(clamp(bu+(sd==="H"?1:sd==="A"?-1:0)*K.lead,0,1),RV.ball[1]), k=1-Math.exp(-dt*Math.min(2,RV.spd||1)/K.tau);
+  if(C.fx==null){ C.fx=f[0]; C.fy=f[1]; }
+  C.fx=lerp(C.fx,f[0],k); C.fy=lerp(C.fy,f[1],k);
+  C.tx=clamp(W/2-C.fx*C.z,W-W*C.z,0); C.ty=clamp(lerp((H-H*C.z)/2,H*0.6-C.fy*C.z,K.yFollow),H-H*C.z,0);
 }
 /** 足元の演出(→docs/29 §29.5): 砂埃・スライディングの跡。芝の上(選手より先)に描く */
 function fxAdd(o){ (RV.fx||(RV.fx=[])).push(o); if(RV.fx.length>80)RV.fx.shift(); }
@@ -18599,8 +18615,8 @@ function ballPath(ev,t0,a,b){
 /** 速いボールの残像(シュート・スルーパス・グラウンダーのクロス) */
 function drawTrail(c,unit){
   const T=RV.trail||[]; if(T.length<2)return;
-  for(let i=0;i<T.length-1;i++){ const [u,v,l]=T[i], [x,y,s]=proj(u,v), r=Math.max(2,unit*0.16*s)*(0.5+i/T.length*0.4);
-    c.fillStyle="rgba(255,255,255,"+(0.08+i/T.length*0.28).toFixed(2)+")"; c.beginPath(); c.arc(x,y-r-l*RV.h*0.6*s,r,0,Math.PI*2); c.fill(); }
+  const P=T.map(([u,v,l])=>{ const [x,y,s]=proj(u,v), r=unit*TUNING.view.ball.r*s; return [x,y-r-l*RV.h*0.6*s,r]; });
+  for(let i=1;i<P.length;i++){ const k=i/P.length; c.strokeStyle="rgba(255,255,255,"+(k*0.5).toFixed(2)+")"; c.lineWidth=P[i][2]*2*k; c.beginPath(); c.moveTo(P[i-1][0],P[i-1][1]); c.lineTo(P[i][0],P[i][1]); c.stroke(); }
 }
 /**
  * 選手の走り(→docs/29 §29.2)。位置・速度を持ち、目標へ加速して走り、近づくと減速して止まる(最高速はスピードで変わる)。
@@ -18761,8 +18777,9 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
   for(const id of RV.vis.keys())if(!seen.has(id))RV.vis.delete(id);
 
   // ---- 奥から順に: ゴール・選手・ボール(カメラの拡大・移動をかけて描く) ----
-  const V=TUNING.view, unit=RV.h*V.manH;    // 手前での選手の高さ
-  const dpr=RV.cv.width/RV.w, CM=RV.cam||{ z:1, tx:0, ty:0 };
+  const V=TUNING.view, dpr=RV.cv.width/RV.w, CM=RV.cam||{ z:1, tx:0, ty:0 };
+  const unit=RV.h*V.manH*Math.pow(CM.z,-V.cam.shrink);    // 手前での選手の高さ。カメラが寄るほど、選手は少し控えめに(密集で重ならないように。→docs/80)
+  tagPlan(list,holderId,CM,dt);
   c.setTransform(dpr*CM.z,0,0,dpr*CM.z,dpr*CM.tx,dpr*CM.ty);
   drawFx(c,now,unit);
   const star=starOf(G,dt);
@@ -18770,11 +18787,12 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
     c.strokeStyle="rgba(255,226,138,"+pu.toFixed(2)+")"; c.lineWidth=1.6; c.beginPath(); c.ellipse(sx,sy,r*1.3,r*0.5,0,0,Math.PI*2); c.stroke(); }
   const so=star?list.find(o=>o.p.id===star.id):null;   // 光る選手は、周りを暗くしたあとに描く
   const items=list.filter(o=>o!==so).map(o=>({ v:o.v, draw:()=>drawMan(c,o,unit,holderId,0) }));
-  items.push({ v:RV.ball[1]+0.001, draw:()=>{ drawTrail(c,unit); drawBall(c,unit,lift); } });
+  items.push({ v:RV.ball[1]+0.001, draw:()=>drawTrail(c,unit) });
   items.push({ v:0.5, draw:()=>{ drawGoal(c,0); drawGoal(c,1); } });
   items.sort((a,b)=>a.v-b.v).forEach(o=>o.draw());
-  if(TUNING.view.tact.on)for(const o of list.slice().sort((a,b)=>a.v-b.v))drawTag(c,o,unit);   // 背番号の札は全員の体より手前(→docs/64)
-  if(so){ drawDim(c,so,unit,star.a); drawMan(c,so,unit,holderId,star.a); if(TUNING.view.tact.on)drawTag(c,so,unit); drawTrail(c,unit); drawBall(c,unit,lift); }   // ボールも明るいまま
+  for(const o of list.slice().sort((a,b)=>(a.own-b.own)||a.v-b.v))if(o!==so)drawTag(c,o);   // 札は全員の体より手前(→docs/64)
+  if(so){ drawDim(c,so,unit,star.a); drawMan(c,so,unit,holderId,star.a); drawTag(c,so); drawTrail(c,unit); }
+  drawBall(c,unit,lift,holderId);            // ボールは選手にも札にも隠れない(→docs/80 §80.2)
   c.setTransform(dpr,0,0,dpr,0,0);
 }
 /* ---- 見せ場の光(→docs/77 §77.6): 監督が先に動かして空けた選手へのパスで、その選手の体が光る ---- */
@@ -18991,26 +19009,66 @@ function standImg(c){
   if(typeof artSrc!=="function")return null;
   const src=artSrc(c,"play"); if(!src)return null;   // カードと同じ動きのある絵
   let im=RV_IMG[src]; if(!im){ im=RV_IMG[src]=new Image(); im.src=src; }
-  return im.complete&&im.naturalWidth?im:null;
+  return im.complete&&im.naturalWidth?manImg(im,c):null;
 }
-/** 足元の背番号の札とスタミナの線(立ち姿の絵があるときだけ。紙の板は胸に番号を描く) */
-function drawTag(c,o,unit){
-  const { p, T }=o; if(!standImg(p.c))return;
-  const [x,y,s]=proj(o.u,o.v), h=unit*s, tw=Math.max(10,h*0.5), th=Math.max(7,h*0.32);
-  c.fillStyle=p.gk?"#d9a521":T.color; c.fillRect(x-tw/2,y+2,tw,th);
-  c.font="800 "+Math.max(6,Math.round(th*0.85))+"px system-ui,sans-serif"; c.textAlign="center"; c.textBaseline="middle";
-  noText(c,p,x,y+2+th/2+0.5);
-  if(p.stam<TUNING.stam.tiredAt){ c.fillStyle="#ff7a6b"; c.fillRect(x-tw/2,y+2+th+1,tw*p.stam/TUNING.stam.tiredAt,2); }
+/**
+ * 試合用の絵(→docs/80 §80.2): 絵に描き込まれたボールを消し(試合のボールは1つだけ)、足元の高さ(foot)と体の中心(cx)を測る。カードの絵はそのまま。
+ * ボールの場所は tools/gen_ball_spots.py が探したもの
+ */
+function manImg(im,card){
+  if(im.man)return im.man;
+  const K=TUNING.view.ball, w=im.naturalWidth, h=im.naturalHeight, cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+  const g=cv.getContext("2d",{ willReadFrequently:true }); g.drawImage(im,0,0);
+  const P=typeof PACK!=="undefined"&&PACK.art&&PACK.art[card.id], b=P&&P.play?P.ball:PLAYER_BALL[artKeyOf(card)+"_play"], d=g.getImageData(0,0,w,h), a=d.data;
+  if(b){ const R=b[2]+K.pad;
+    for(let y=Math.max(0,Math.floor(b[1]-R));y<=Math.min(h-1,b[1]+R);y++)for(let x=Math.max(0,Math.floor(b[0]-R));x<=Math.min(w-1,b[0]+R);x++){
+      const q=Math.hypot(x-b[0],y-b[1]), i=(y*w+x)*4; if(q>R)continue;
+      if(q>b[2]*0.45&&Math.max(a[i],a[i+1],a[i+2])-Math.min(a[i],a[i+1],a[i+2])>K.chroma)continue;   // ボールの縁に重なった色のある靴・手は残す
+      a[i+3]=0; }
+    g.putImageData(d,0,0); }
+  let y=h-1, sx=0, n=0;   // 足元 = 砂埃(薄い茶色)を除いた、いちばん下の行
+  for(;y>h*0.6;y--){ let k=0; for(let x=0;x<w;x++){ const i=(y*w+x)*4, rb=a[i]-a[i+2]; if(a[i+3]>150&&!(a[i]>150&&a[i+1]>135&&rb>18&&rb<75))k++; } if(k>=5)break; }
+  for(let j=0;j<h;j+=2)for(let x=0;x<w;x+=2)if(a[(j*w+x)*4+3]>150){ sx+=x; n++; }
+  cv.foot=(y+1)/h; cv.cx=n?sx/n/w:0.5;
+  return im.man=cv;
 }
-/** 選手 = 立ち姿の絵(仮)。足元にチームの色の輪と背番号の札。絵が無いときは地面に立つ紙の板 */
+/** ボールに絡む度合い(st.hot)と、札を出す人(st.tg)・名前まで出す人(st.nm)を決める。大事な順に、重ならないものだけ(→docs/80 §80.4) */
+function tagPlan(list,holderId,C,dt){
+  const K=TUNING.view.tag, e=G.cur, k=1-Math.exp(-dt/K.ms), put=[]; let n=0;
+  const ownId=!e?holderId:(e.type==="pass"||e.type==="cross")&&e.ok&&G.curT/e.dur>K.pass?e.to:e.by;
+  for(const o of list){ const id=o.p.id; o.own=id===ownId?1:0; o.d=Math.hypot(o.u-RV.ball[0],(o.v-RV.ball[1])*0.65);
+    o.hot=o.own||(e&&(e.by===id||e.to===id||e.vs===id))?1:clamp(1-(o.d-K.near[0])/(K.near[1]-K.near[0]),0,1); }
+  const key=o=>o.own*9+o.hot+(o.st.on?0.25:0)-o.d*4;   // 出ている札は少し優先(ちらつかないように)
+  for(const o of list.slice().sort((a,b)=>key(b)-key(a))){
+    const st=o.st, [x,y]=proj(o.u,o.v), X=x*C.z, Y=y*C.z, w=o.own?K.w[1]:K.w[0];
+    st.on=o.hot>0.3&&n<K.max&&!put.some(r=>Math.abs(r[0]-X)<r[2]+w&&Math.abs(r[1]-Y)<K.h+3);
+    if(st.on){ put.push([X,Y,w]); n++; }
+    st.hot=lerp(st.hot||0,o.hot,k); st.tg=lerp(st.tg||0,st.on?1:0,k); st.nm=lerp(st.nm||0,o.own,k); }
+}
+/** 足元の札: 背番号と、ボールを持つ人は名前も。カメラが寄っても画面での大きさは同じ(紙の板は胸に番号を描くので出さない) */
+function drawTag(c,o){
+  const { p, T, st }=o, K=TUNING.view.tag, C=RV.cam, F="px system-ui,sans-serif"; if(st.tg<0.05||!standImg(p.c))return;
+  const [x,y]=proj(o.u,o.v), name=nameOf(p.c);
+  c.save(); c.globalAlpha=st.tg; c.translate(x,y+3.5/C.z); c.scale(1/C.z,1/C.z); c.textBaseline="middle"; c.textAlign="left";
+  c.font="800 "+K.px+F; const nw=Math.max(K.h+2,c.measureText(p.c.no).width+6);
+  c.font="700 "+K.px+F; const mw=st.nm>0.02?(c.measureText(name).width+9)*st.nm:0, W=nw+mw, sx=x*C.z+C.tx;
+  c.translate(clamp(sx,W/2+4,RV.w-W/2-4)-sx-W/2,0);   // 画面の端で切れない
+  if(mw){ c.save(); c.beginPath(); c.rect(nw,0,mw,K.h); c.clip(); c.fillStyle="rgba(10,12,18,.86)"; c.fillRect(nw,0,mw,K.h); c.fillStyle="#fff"; c.fillText(name,nw+4,K.h/2+0.5); c.restore(); }
+  c.fillStyle=p.gk?"#d9a521":T.color; c.fillRect(0,0,nw,K.h);
+  c.font="800 "+K.px+F; c.textAlign="center"; noText(c,p,nw/2,K.h/2+0.5);
+  if(p.stam<TUNING.stam.tiredAt){ c.fillStyle="#ff7a6b"; c.fillRect(0,K.h+1,nw*p.stam/TUNING.stam.tiredAt,2); }
+  c.restore();
+}
+/** 選手 = 立ち姿の絵(仮)。足元にチームの色の輪(ボールの近くほど濃い)。絵が無いときは地面に立つ紙の板 */
 function drawMan(c,o,unit,holderId,glow){      // glow … 見せ場の光の濃さ(0〜1)
   const { p, T }=o, [x,y,s]=proj(o.u,o.v), h=unit*s, w=h*0.62;
   const im=standImg(p.c);
   if(im){
-    const col=p.gk?"#d9a521":T.color, ih=h*1.45, iw=ih*im.naturalWidth/im.naturalHeight;
-    c.fillStyle="rgba(0,0,0,.3)"; c.beginPath(); c.ellipse(x,y,w*0.7,h*0.14,0,0,Math.PI*2); c.fill();
-    c.lineWidth=p.id===holderId?2.6:1.8; c.strokeStyle=p.id===holderId?"#f2c14e":col;
-    c.beginPath(); c.ellipse(x,y,w*0.72,h*0.16,0,0,Math.PI*2); c.stroke();
+    const col=p.gk?"#d9a521":T.color, ih=h*TUNING.view.artH, iw=ih*im.width/im.height, hot=(o.st&&o.st.hot)||0;
+    c.fillStyle="rgba(0,0,0,.34)"; c.beginPath(); c.ellipse(x,y,w*0.72,h*0.15,0,0,Math.PI*2); c.fill();
+    c.save(); c.beginPath(); c.ellipse(x,y,w*0.7,h*0.16,0,0,Math.PI*2);
+    c.globalAlpha=0.32+0.33*hot; c.fillStyle=col; c.fill();
+    c.globalAlpha=0.55+0.45*hot; c.lineWidth=p.id===holderId?2:1.1; c.strokeStyle=p.id===holderId?"#ffd666":col; c.stroke(); c.restore();
     if(p.kp)kpRing(c,x,y,w*0.72,h*0.16);   // KP は足元の輪の外側に金の輪(2重の輪。→docs/14 §14.161)
     // 走り(→docs/29 §29.2): 速さに合わせて上下に揺れ・前に傾く。進む向き(止まっていればボールの方)を向く。蹴る瞬間は踏み込む
     const K=TUNING.view.kin, st=o.st||{ sp:0, ph:0, face:T.side==="H"?1:-1 }, r=Math.min(1.2,st.sp||0);
@@ -19019,13 +19077,12 @@ function drawMan(c,o,unit,holderId,glow){      // glow … 見せ場の光の濃
     const sq=1-0.035*Math.min(1,r)*Math.cos(2*(st.ph||0));
     if(glow)drawAura(c,x,y,ih,glow);
     c.save(); c.translate(x,y); c.rotate(lean); c.scale(face,sq);
-    const man=()=>c.drawImage(im,-iw/2,-ih*0.97-bob/sq,iw,ih);
+    const man=()=>c.drawImage(im,-iw*im.cx,-ih*im.foot+h*0.05-bob/sq,iw,ih);
     if(glow){ const S=TUNING.view.star; c.save(); c.globalAlpha=glow; c.shadowColor=S.col; c.shadowBlur=S.blur*RV.cv.width/RV.w; for(let i=0;i<S.pass;i++)man(); c.restore(); }   // 体の輪郭に沿った光
     man();
     if(glow){ c.globalCompositeOperation="lighter"; c.globalAlpha=glow*TUNING.view.star.lit; man(); }   // 体そのものも明るく
     c.restore();
     if(p.inj){ c.fillStyle="#c8102e"; c.fillRect(x+iw*0.3,y-ih*0.95,w*0.3,w*0.3); }
-    if(!TUNING.view.tact.on)drawTag(c,o,unit);
     return;
   }
   c.fillStyle="rgba(0,0,0,.28)"; c.beginPath(); c.ellipse(x+w*0.18,y,w*0.62,h*0.12,0,0,Math.PI*2); c.fill();
@@ -19061,12 +19118,16 @@ function noText(c,p,x,y){
   else c.fillStyle="#fff";
   c.fillText(p.c.no,x,y);
 }
-/** ボール。影は地面に、球は浮いた高さに */
-function drawBall(c,unit,lift){
-  const [x,y,s]=proj(RV.ball[0],RV.ball[1]), r=Math.max(2.2,unit*0.16*s), up=lift*RV.h*0.6*s;
-  c.fillStyle="rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(x,y,r*1.1,r*0.45,0,0,Math.PI*2); c.fill();
-  c.fillStyle="#fff"; c.beginPath(); c.arc(x,y-r-up,r,0,Math.PI*2); c.fill();
-  c.lineWidth=0.8; c.strokeStyle="#222"; c.stroke();
+const BALL_ART=new Image(); BALL_ART.src=BALL_IMG;
+/** ボール(→docs/80 §80.2)。影は地面に、球は浮いた高さに。転がる向きに回り、持つ人の足の前に置く(at・rot は RV.bl に覚える) */
+function drawBall(c,unit,lift,holderId){
+  const K=TUNING.view.ball, L=RV.bl||(RV.bl={ at:0, rot:0, u:RV.ball[0] }), [x0,y,s]=proj(RV.ball[0],RV.ball[1]), r=unit*K.r*s, up=lift*RV.h*0.6*s;
+  const st=holderId&&RV.vis.get(holderId); L.at=lerp(L.at,st?(st.face||1)*K.front:0,0.2);
+  const x=x0+L.at*unit*s, du=RV.ball[0]-L.u; L.u=RV.ball[0]; if(Math.abs(du)<0.1)L.rot+=du*RV.w*s/r;
+  c.fillStyle="rgba(0,0,0,"+(0.42-Math.min(0.2,lift)).toFixed(2)+")"; c.beginPath(); c.ellipse(x,y+0.5,r*1.15*(1+lift),r*0.45*(1+lift),0,0,Math.PI*2); c.fill();
+  c.save(); c.translate(x,y-r*0.9-up); c.fillStyle="#fff"; c.shadowColor="rgba(255,255,255,.75)"; c.shadowBlur=5; c.beginPath(); c.arc(0,0,r*0.95,0,Math.PI*2); c.fill(); c.shadowBlur=0;
+  if(BALL_ART.complete&&BALL_ART.naturalWidth){ c.rotate(L.rot); c.drawImage(BALL_ART,-r*1.08,-r*1.08,r*2.16,r*2.16); }
+  c.restore();
 }
 
 /* =========================================================================
@@ -24259,6 +24320,7 @@ function applyPack(d){
   // 実在選手に似せた絵(→docs/41)。data:image の文字だけ受け取る
   for(const id in d.art||{}){ const a=d.art[id]; if(!CARDS[id]||!a||typeof a!=="object")continue; const o={};
     for(const k of ["stand","play","goal"])if(typeof a[k]==="string"&&/^data:image\/(webp|png|jpeg);base64,/.test(a[k]))o[k]=a[k];
+    if(o.play&&Array.isArray(a.ball)&&a.ball.length===3&&a.ball.every(Number.isFinite))o.ball=a.ball.slice();   // プレイ絵に描き込まれたボールの場所(→docs/80 §80.2)
     if(Object.keys(o).length)PACK.art[id]=o; }
   let n=0;
   for(const id in d.names)if(CARDS[id]&&typeof d.names[id]==="string"){ PACK.names[id]=d.names[id]; n++; }

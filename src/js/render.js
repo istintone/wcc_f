@@ -168,19 +168,20 @@ function drawPitch(){
   const key=RV.cv.width+"x"+RV.cv.height+":"+lv+":"+sp+":"+boardSlot()+":"+(document.fonts?document.fonts.status:"")+":"+!!logoImg()+":"+!!wordsImg()+!!wordsImg(true)+":"+!!stadImg(lv);   // 絵の読み込みが済んだら描き直す
   if(RV.bgKey!==key){
     const off=RV.bg||(RV.bg=document.createElement("canvas"));
-    off.width=RV.cv.width; off.height=RV.cv.height;
-    const oc=off.getContext("2d"); oc.setTransform(dpr,0,0,dpr,0,0);
+    const q=Math.max(1,Math.min(TUNING.view.cam.bg,TUNING.view.cam.bgMax/RV.cv.width));   // カメラが寄ってもぼけないよう、大きめに描いておく(→docs/80)
+    off.width=Math.round(RV.cv.width*q); off.height=Math.round(RV.cv.height*q);
+    const oc=off.getContext("2d"); oc.setTransform(dpr*q,0,0,dpr*q,0,0);
     drawPitchTo(oc,W,H); RV.bgKey=key;
   }
   const C=RV.cam||{ z:1, tx:0, ty:0 };
-  RV.ctx.save(); RV.ctx.setTransform(C.z,0,0,C.z,C.tx*dpr,C.ty*dpr); RV.ctx.drawImage(RV.bg,0,0); RV.ctx.restore();
+  RV.ctx.save(); RV.ctx.setTransform(C.z*dpr,0,0,C.z*dpr,C.tx*dpr,C.ty*dpr); RV.ctx.drawImage(RV.bg,0,0,W,H); RV.ctx.restore();
   // LED のパートナーの枠が回っている間だけ、帯を背景の上に描き直す(→docs/35 §35.3)
   if(lv>=TUNING.view.boardLed){ const ph=performance.now()%TUNING.view.boardRot;
     if(ph<TUNING.view.boardFlip&&boardSlot()>0){ const yW=wallY(), yB=yW-H*TUNING.view.boardH;
       RV.ctx.save(); RV.ctx.setTransform(C.z*dpr,0,0,C.z*dpr,C.tx*dpr,C.ty*dpr); drawBoards(RV.ctx,W,H,yB,yW,ph/TUNING.view.boardFlip); RV.ctx.restore(); } }
 }
 /**
- * 中継のカメラ(→docs/29 §29.5)。ボールを横に追い、ゴール前では寄る(中盤は少し引く)。画面の外が見えないよう動ける範囲で止める。
+ * 中継のカメラ(→docs/80 §80.3)。ボールを追い、攻める先を少し広く映す。ゴールに近いほど寄り、長いパスでは引く。画面の外が見えないよう動ける範囲で止める。
  * 背景(drawPitch)と選手・ボール(drawFrame)に同じ拡大・移動をかける
  */
 /** 並びをキックオフのときに戻す(試合の始めと、ハーフタイムのあと。→docs/29 §29.6) */
@@ -203,12 +204,16 @@ function viewRestore(sn){
 }
 function camUpdate(dt){
   const K=TUNING.view.cam, W=RV.w, H=RV.h, C=RV.cam||(RV.cam={ z:K.z0, tx:(W-W*K.z0)/2, ty:(H-H*K.z0)/2 });
-  const bu=RV.ball[0], near=Math.max(0,(Math.abs(bu-0.5)-(0.5-K.zoneU))/K.zoneU);
-  const z=K.z0+(K.z1-K.z0)*Math.min(1,near)+(RV.spZoom?TUNING.view.sp.zoom:0), f=proj(bu,RV.ball[1]);   // セットプレーの溜めはもう少し寄る
-  let tx=W/2-f[0]*z, ty=lerp((H-H*z)/2,H/2-f[1]*z,K.yFollow);
-  tx=clamp(tx,W-W*z,0); ty=clamp(ty,H-H*z,0);
-  const k=1-Math.exp(-dt/K.tau);
-  C.z=lerp(C.z,z,k); C.tx=clamp(lerp(C.tx,tx,k),W-W*C.z,0); C.ty=clamp(lerp(C.ty,ty,k),H-H*C.z,0);
+  const ev=G.cur, sd=ev&&ev.side||(G.M.ball&&G.M.ball.side), bu=RV.ball[0];
+  const n=clamp((Math.abs(bu-0.5)-(0.5-K.zoneU))/(K.zoneU-0.05),0,1), near=n*n*(3-2*n);
+  let len=0;   // 長いパス・クロスほど引く(ゴール前では引かない)
+  if(ev&&ev.from&&ev.type!=="carry"){ const a=scrOf(ev.side,ev.from[0],ev.from[1]), b=scrOf(ev.side,ev.dest[0],ev.dest[1]); len=clamp((Math.hypot(a[0]-b[0],(a[1]-b[1])*0.6)-0.2)/0.3,0,1); }
+  const z=K.z0+(K.z1-K.z0)*near-K.far*len*(1-near)+(RV.spZoom?TUNING.view.sp.zoom:0)+(G.replay&&G.replay.on?K.replay:0);   // セットプレーの溜めとリプレイはもう少し寄る
+  C.z=lerp(C.z,z,1-Math.exp(-dt/K.tauZ));
+  const f=proj(clamp(bu+(sd==="H"?1:sd==="A"?-1:0)*K.lead,0,1),RV.ball[1]), k=1-Math.exp(-dt*Math.min(2,RV.spd||1)/K.tau);
+  if(C.fx==null){ C.fx=f[0]; C.fy=f[1]; }
+  C.fx=lerp(C.fx,f[0],k); C.fy=lerp(C.fy,f[1],k);
+  C.tx=clamp(W/2-C.fx*C.z,W-W*C.z,0); C.ty=clamp(lerp((H-H*C.z)/2,H*0.6-C.fy*C.z,K.yFollow),H-H*C.z,0);
 }
 /** 足元の演出(→docs/29 §29.5): 砂埃・スライディングの跡。芝の上(選手より先)に描く */
 function fxAdd(o){ (RV.fx||(RV.fx=[])).push(o); if(RV.fx.length>80)RV.fx.shift(); }
@@ -336,8 +341,8 @@ function ballPath(ev,t0,a,b){
 /** 速いボールの残像(シュート・スルーパス・グラウンダーのクロス) */
 function drawTrail(c,unit){
   const T=RV.trail||[]; if(T.length<2)return;
-  for(let i=0;i<T.length-1;i++){ const [u,v,l]=T[i], [x,y,s]=proj(u,v), r=Math.max(2,unit*0.16*s)*(0.5+i/T.length*0.4);
-    c.fillStyle="rgba(255,255,255,"+(0.08+i/T.length*0.28).toFixed(2)+")"; c.beginPath(); c.arc(x,y-r-l*RV.h*0.6*s,r,0,Math.PI*2); c.fill(); }
+  const P=T.map(([u,v,l])=>{ const [x,y,s]=proj(u,v), r=unit*TUNING.view.ball.r*s; return [x,y-r-l*RV.h*0.6*s,r]; });
+  for(let i=1;i<P.length;i++){ const k=i/P.length; c.strokeStyle="rgba(255,255,255,"+(k*0.5).toFixed(2)+")"; c.lineWidth=P[i][2]*2*k; c.beginPath(); c.moveTo(P[i-1][0],P[i-1][1]); c.lineTo(P[i][0],P[i][1]); c.stroke(); }
 }
 /**
  * 選手の走り(→docs/29 §29.2)。位置・速度を持ち、目標へ加速して走り、近づくと減速して止まる(最高速はスピードで変わる)。
@@ -498,8 +503,9 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
   for(const id of RV.vis.keys())if(!seen.has(id))RV.vis.delete(id);
 
   // ---- 奥から順に: ゴール・選手・ボール(カメラの拡大・移動をかけて描く) ----
-  const V=TUNING.view, unit=RV.h*V.manH;    // 手前での選手の高さ
-  const dpr=RV.cv.width/RV.w, CM=RV.cam||{ z:1, tx:0, ty:0 };
+  const V=TUNING.view, dpr=RV.cv.width/RV.w, CM=RV.cam||{ z:1, tx:0, ty:0 };
+  const unit=RV.h*V.manH*Math.pow(CM.z,-V.cam.shrink);    // 手前での選手の高さ。カメラが寄るほど、選手は少し控えめに(密集で重ならないように。→docs/80)
+  tagPlan(list,holderId,CM,dt);
   c.setTransform(dpr*CM.z,0,0,dpr*CM.z,dpr*CM.tx,dpr*CM.ty);
   drawFx(c,now,unit);
   const star=starOf(G,dt);
@@ -507,11 +513,12 @@ else if(RV.ko){   // キックオフの並び: ボールはセンター
     c.strokeStyle="rgba(255,226,138,"+pu.toFixed(2)+")"; c.lineWidth=1.6; c.beginPath(); c.ellipse(sx,sy,r*1.3,r*0.5,0,0,Math.PI*2); c.stroke(); }
   const so=star?list.find(o=>o.p.id===star.id):null;   // 光る選手は、周りを暗くしたあとに描く
   const items=list.filter(o=>o!==so).map(o=>({ v:o.v, draw:()=>drawMan(c,o,unit,holderId,0) }));
-  items.push({ v:RV.ball[1]+0.001, draw:()=>{ drawTrail(c,unit); drawBall(c,unit,lift); } });
+  items.push({ v:RV.ball[1]+0.001, draw:()=>drawTrail(c,unit) });
   items.push({ v:0.5, draw:()=>{ drawGoal(c,0); drawGoal(c,1); } });
   items.sort((a,b)=>a.v-b.v).forEach(o=>o.draw());
-  if(TUNING.view.tact.on)for(const o of list.slice().sort((a,b)=>a.v-b.v))drawTag(c,o,unit);   // 背番号の札は全員の体より手前(→docs/64)
-  if(so){ drawDim(c,so,unit,star.a); drawMan(c,so,unit,holderId,star.a); if(TUNING.view.tact.on)drawTag(c,so,unit); drawTrail(c,unit); drawBall(c,unit,lift); }   // ボールも明るいまま
+  for(const o of list.slice().sort((a,b)=>(a.own-b.own)||a.v-b.v))if(o!==so)drawTag(c,o);   // 札は全員の体より手前(→docs/64)
+  if(so){ drawDim(c,so,unit,star.a); drawMan(c,so,unit,holderId,star.a); drawTag(c,so); drawTrail(c,unit); }
+  drawBall(c,unit,lift,holderId);            // ボールは選手にも札にも隠れない(→docs/80 §80.2)
   c.setTransform(dpr,0,0,dpr,0,0);
 }
 /* ---- 見せ場の光(→docs/77 §77.6): 監督が先に動かして空けた選手へのパスで、その選手の体が光る ---- */
@@ -728,26 +735,66 @@ function standImg(c){
   if(typeof artSrc!=="function")return null;
   const src=artSrc(c,"play"); if(!src)return null;   // カードと同じ動きのある絵
   let im=RV_IMG[src]; if(!im){ im=RV_IMG[src]=new Image(); im.src=src; }
-  return im.complete&&im.naturalWidth?im:null;
+  return im.complete&&im.naturalWidth?manImg(im,c):null;
 }
-/** 足元の背番号の札とスタミナの線(立ち姿の絵があるときだけ。紙の板は胸に番号を描く) */
-function drawTag(c,o,unit){
-  const { p, T }=o; if(!standImg(p.c))return;
-  const [x,y,s]=proj(o.u,o.v), h=unit*s, tw=Math.max(10,h*0.5), th=Math.max(7,h*0.32);
-  c.fillStyle=p.gk?"#d9a521":T.color; c.fillRect(x-tw/2,y+2,tw,th);
-  c.font="800 "+Math.max(6,Math.round(th*0.85))+"px system-ui,sans-serif"; c.textAlign="center"; c.textBaseline="middle";
-  noText(c,p,x,y+2+th/2+0.5);
-  if(p.stam<TUNING.stam.tiredAt){ c.fillStyle="#ff7a6b"; c.fillRect(x-tw/2,y+2+th+1,tw*p.stam/TUNING.stam.tiredAt,2); }
+/**
+ * 試合用の絵(→docs/80 §80.2): 絵に描き込まれたボールを消し(試合のボールは1つだけ)、足元の高さ(foot)と体の中心(cx)を測る。カードの絵はそのまま。
+ * ボールの場所は tools/gen_ball_spots.py が探したもの
+ */
+function manImg(im,card){
+  if(im.man)return im.man;
+  const K=TUNING.view.ball, w=im.naturalWidth, h=im.naturalHeight, cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+  const g=cv.getContext("2d",{ willReadFrequently:true }); g.drawImage(im,0,0);
+  const P=typeof PACK!=="undefined"&&PACK.art&&PACK.art[card.id], b=P&&P.play?P.ball:PLAYER_BALL[artKeyOf(card)+"_play"], d=g.getImageData(0,0,w,h), a=d.data;
+  if(b){ const R=b[2]+K.pad;
+    for(let y=Math.max(0,Math.floor(b[1]-R));y<=Math.min(h-1,b[1]+R);y++)for(let x=Math.max(0,Math.floor(b[0]-R));x<=Math.min(w-1,b[0]+R);x++){
+      const q=Math.hypot(x-b[0],y-b[1]), i=(y*w+x)*4; if(q>R)continue;
+      if(q>b[2]*0.45&&Math.max(a[i],a[i+1],a[i+2])-Math.min(a[i],a[i+1],a[i+2])>K.chroma)continue;   // ボールの縁に重なった色のある靴・手は残す
+      a[i+3]=0; }
+    g.putImageData(d,0,0); }
+  let y=h-1, sx=0, n=0;   // 足元 = 砂埃(薄い茶色)を除いた、いちばん下の行
+  for(;y>h*0.6;y--){ let k=0; for(let x=0;x<w;x++){ const i=(y*w+x)*4, rb=a[i]-a[i+2]; if(a[i+3]>150&&!(a[i]>150&&a[i+1]>135&&rb>18&&rb<75))k++; } if(k>=5)break; }
+  for(let j=0;j<h;j+=2)for(let x=0;x<w;x+=2)if(a[(j*w+x)*4+3]>150){ sx+=x; n++; }
+  cv.foot=(y+1)/h; cv.cx=n?sx/n/w:0.5;
+  return im.man=cv;
 }
-/** 選手 = 立ち姿の絵(仮)。足元にチームの色の輪と背番号の札。絵が無いときは地面に立つ紙の板 */
+/** ボールに絡む度合い(st.hot)と、札を出す人(st.tg)・名前まで出す人(st.nm)を決める。大事な順に、重ならないものだけ(→docs/80 §80.4) */
+function tagPlan(list,holderId,C,dt){
+  const K=TUNING.view.tag, e=G.cur, k=1-Math.exp(-dt/K.ms), put=[]; let n=0;
+  const ownId=!e?holderId:(e.type==="pass"||e.type==="cross")&&e.ok&&G.curT/e.dur>K.pass?e.to:e.by;
+  for(const o of list){ const id=o.p.id; o.own=id===ownId?1:0; o.d=Math.hypot(o.u-RV.ball[0],(o.v-RV.ball[1])*0.65);
+    o.hot=o.own||(e&&(e.by===id||e.to===id||e.vs===id))?1:clamp(1-(o.d-K.near[0])/(K.near[1]-K.near[0]),0,1); }
+  const key=o=>o.own*9+o.hot+(o.st.on?0.25:0)-o.d*4;   // 出ている札は少し優先(ちらつかないように)
+  for(const o of list.slice().sort((a,b)=>key(b)-key(a))){
+    const st=o.st, [x,y]=proj(o.u,o.v), X=x*C.z, Y=y*C.z, w=o.own?K.w[1]:K.w[0];
+    st.on=o.hot>0.3&&n<K.max&&!put.some(r=>Math.abs(r[0]-X)<r[2]+w&&Math.abs(r[1]-Y)<K.h+3);
+    if(st.on){ put.push([X,Y,w]); n++; }
+    st.hot=lerp(st.hot||0,o.hot,k); st.tg=lerp(st.tg||0,st.on?1:0,k); st.nm=lerp(st.nm||0,o.own,k); }
+}
+/** 足元の札: 背番号と、ボールを持つ人は名前も。カメラが寄っても画面での大きさは同じ(紙の板は胸に番号を描くので出さない) */
+function drawTag(c,o){
+  const { p, T, st }=o, K=TUNING.view.tag, C=RV.cam, F="px system-ui,sans-serif"; if(st.tg<0.05||!standImg(p.c))return;
+  const [x,y]=proj(o.u,o.v), name=nameOf(p.c);
+  c.save(); c.globalAlpha=st.tg; c.translate(x,y+3.5/C.z); c.scale(1/C.z,1/C.z); c.textBaseline="middle"; c.textAlign="left";
+  c.font="800 "+K.px+F; const nw=Math.max(K.h+2,c.measureText(p.c.no).width+6);
+  c.font="700 "+K.px+F; const mw=st.nm>0.02?(c.measureText(name).width+9)*st.nm:0, W=nw+mw, sx=x*C.z+C.tx;
+  c.translate(clamp(sx,W/2+4,RV.w-W/2-4)-sx-W/2,0);   // 画面の端で切れない
+  if(mw){ c.save(); c.beginPath(); c.rect(nw,0,mw,K.h); c.clip(); c.fillStyle="rgba(10,12,18,.86)"; c.fillRect(nw,0,mw,K.h); c.fillStyle="#fff"; c.fillText(name,nw+4,K.h/2+0.5); c.restore(); }
+  c.fillStyle=p.gk?"#d9a521":T.color; c.fillRect(0,0,nw,K.h);
+  c.font="800 "+K.px+F; c.textAlign="center"; noText(c,p,nw/2,K.h/2+0.5);
+  if(p.stam<TUNING.stam.tiredAt){ c.fillStyle="#ff7a6b"; c.fillRect(0,K.h+1,nw*p.stam/TUNING.stam.tiredAt,2); }
+  c.restore();
+}
+/** 選手 = 立ち姿の絵(仮)。足元にチームの色の輪(ボールの近くほど濃い)。絵が無いときは地面に立つ紙の板 */
 function drawMan(c,o,unit,holderId,glow){      // glow … 見せ場の光の濃さ(0〜1)
   const { p, T }=o, [x,y,s]=proj(o.u,o.v), h=unit*s, w=h*0.62;
   const im=standImg(p.c);
   if(im){
-    const col=p.gk?"#d9a521":T.color, ih=h*1.45, iw=ih*im.naturalWidth/im.naturalHeight;
-    c.fillStyle="rgba(0,0,0,.3)"; c.beginPath(); c.ellipse(x,y,w*0.7,h*0.14,0,0,Math.PI*2); c.fill();
-    c.lineWidth=p.id===holderId?2.6:1.8; c.strokeStyle=p.id===holderId?"#f2c14e":col;
-    c.beginPath(); c.ellipse(x,y,w*0.72,h*0.16,0,0,Math.PI*2); c.stroke();
+    const col=p.gk?"#d9a521":T.color, ih=h*TUNING.view.artH, iw=ih*im.width/im.height, hot=(o.st&&o.st.hot)||0;
+    c.fillStyle="rgba(0,0,0,.34)"; c.beginPath(); c.ellipse(x,y,w*0.72,h*0.15,0,0,Math.PI*2); c.fill();
+    c.save(); c.beginPath(); c.ellipse(x,y,w*0.7,h*0.16,0,0,Math.PI*2);
+    c.globalAlpha=0.32+0.33*hot; c.fillStyle=col; c.fill();
+    c.globalAlpha=0.55+0.45*hot; c.lineWidth=p.id===holderId?2:1.1; c.strokeStyle=p.id===holderId?"#ffd666":col; c.stroke(); c.restore();
     if(p.kp)kpRing(c,x,y,w*0.72,h*0.16);   // KP は足元の輪の外側に金の輪(2重の輪。→docs/14 §14.161)
     // 走り(→docs/29 §29.2): 速さに合わせて上下に揺れ・前に傾く。進む向き(止まっていればボールの方)を向く。蹴る瞬間は踏み込む
     const K=TUNING.view.kin, st=o.st||{ sp:0, ph:0, face:T.side==="H"?1:-1 }, r=Math.min(1.2,st.sp||0);
@@ -756,13 +803,12 @@ function drawMan(c,o,unit,holderId,glow){      // glow … 見せ場の光の濃
     const sq=1-0.035*Math.min(1,r)*Math.cos(2*(st.ph||0));
     if(glow)drawAura(c,x,y,ih,glow);
     c.save(); c.translate(x,y); c.rotate(lean); c.scale(face,sq);
-    const man=()=>c.drawImage(im,-iw/2,-ih*0.97-bob/sq,iw,ih);
+    const man=()=>c.drawImage(im,-iw*im.cx,-ih*im.foot+h*0.05-bob/sq,iw,ih);
     if(glow){ const S=TUNING.view.star; c.save(); c.globalAlpha=glow; c.shadowColor=S.col; c.shadowBlur=S.blur*RV.cv.width/RV.w; for(let i=0;i<S.pass;i++)man(); c.restore(); }   // 体の輪郭に沿った光
     man();
     if(glow){ c.globalCompositeOperation="lighter"; c.globalAlpha=glow*TUNING.view.star.lit; man(); }   // 体そのものも明るく
     c.restore();
     if(p.inj){ c.fillStyle="#c8102e"; c.fillRect(x+iw*0.3,y-ih*0.95,w*0.3,w*0.3); }
-    if(!TUNING.view.tact.on)drawTag(c,o,unit);
     return;
   }
   c.fillStyle="rgba(0,0,0,.28)"; c.beginPath(); c.ellipse(x+w*0.18,y,w*0.62,h*0.12,0,0,Math.PI*2); c.fill();
@@ -798,10 +844,14 @@ function noText(c,p,x,y){
   else c.fillStyle="#fff";
   c.fillText(p.c.no,x,y);
 }
-/** ボール。影は地面に、球は浮いた高さに */
-function drawBall(c,unit,lift){
-  const [x,y,s]=proj(RV.ball[0],RV.ball[1]), r=Math.max(2.2,unit*0.16*s), up=lift*RV.h*0.6*s;
-  c.fillStyle="rgba(0,0,0,.35)"; c.beginPath(); c.ellipse(x,y,r*1.1,r*0.45,0,0,Math.PI*2); c.fill();
-  c.fillStyle="#fff"; c.beginPath(); c.arc(x,y-r-up,r,0,Math.PI*2); c.fill();
-  c.lineWidth=0.8; c.strokeStyle="#222"; c.stroke();
+const BALL_ART=new Image(); BALL_ART.src=BALL_IMG;
+/** ボール(→docs/80 §80.2)。影は地面に、球は浮いた高さに。転がる向きに回り、持つ人の足の前に置く(at・rot は RV.bl に覚える) */
+function drawBall(c,unit,lift,holderId){
+  const K=TUNING.view.ball, L=RV.bl||(RV.bl={ at:0, rot:0, u:RV.ball[0] }), [x0,y,s]=proj(RV.ball[0],RV.ball[1]), r=unit*K.r*s, up=lift*RV.h*0.6*s;
+  const st=holderId&&RV.vis.get(holderId); L.at=lerp(L.at,st?(st.face||1)*K.front:0,0.2);
+  const x=x0+L.at*unit*s, du=RV.ball[0]-L.u; L.u=RV.ball[0]; if(Math.abs(du)<0.1)L.rot+=du*RV.w*s/r;
+  c.fillStyle="rgba(0,0,0,"+(0.42-Math.min(0.2,lift)).toFixed(2)+")"; c.beginPath(); c.ellipse(x,y+0.5,r*1.15*(1+lift),r*0.45*(1+lift),0,0,Math.PI*2); c.fill();
+  c.save(); c.translate(x,y-r*0.9-up); c.fillStyle="#fff"; c.shadowColor="rgba(255,255,255,.75)"; c.shadowBlur=5; c.beginPath(); c.arc(0,0,r*0.95,0,Math.PI*2); c.fill(); c.shadowBlur=0;
+  if(BALL_ART.complete&&BALL_ART.naturalWidth){ c.rotate(L.rot); c.drawImage(BALL_ART,-r*1.08,-r*1.08,r*2.16,r*2.16); }
+  c.restore();
 }
