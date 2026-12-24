@@ -22967,7 +22967,7 @@ function rlRun(el,o){
   const sc=to?o.sc:rlScroll(m,desk), dp=cab.cloneNode(false); dp.appendChild(rlCopy(cab.querySelector(".cab-disp")));
   const A=ly(desk), B=ly(dp), C=ly(cab,"dk"); desk.style.bottom=foot+"px";
   let N=null; if(nav)N=ly(nav,"nv");
-  const h=desk.querySelector(".chd"); let hd=null; if(h){ hd=desk.cloneNode(false); hd.appendChild(h.cloneNode(true)); hd.style.cssText="background:none;overflow:visible"; ly(hd); }
+  const h=desk.querySelector(".chd"); let hd=null; if(h){ hd=desk.cloneNode(false); hd.appendChild(h.cloneNode(true)); hd.style.cssText="background:none;overflow:visible"; const l=ly(hd); if(!chd)ov.insertBefore(l,B); }
   C.style.clipPath="inset("+rail+"px 0 0 0)"; dp.style.clipPath="inset("+hTop+"px 0 "+(H-rail)+"px 0)"; B.style.clipPath="inset("+hTop+"px 0 0 0)";
   el.appendChild(ov); el.classList.add("rl-on"); RL.on=true;
   for(const [e,x,y] of sc){ e.style.scrollBehavior="auto"; e.scrollLeft=x; e.scrollTop=y; }
