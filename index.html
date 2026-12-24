@@ -8011,6 +8011,8 @@ body.ht-board #opps{opacity:0}
 :is(.cd,.sqc):not(#_):not(#_) .stm{left:0!important;right:0!important;bottom:0!important;z-index:2;height:5px!important;border-radius:0 0 3px 3px!important;background:#0b0d12!important;overflow:hidden}
 :is(.cd,.sqc):not(#_):not(#_) .stm em{border-radius:0!important}
 :is(.cd,.sqc):not(#_):not(#_):not(:has(.stm)) .nm{bottom:0;border-radius:0 0 3px 3px} :is(.cd,.sqc):not(#_):not(#_):not(:has(.stm)) .no{bottom:12px}
+/* 地の淡いカード(白・虹)は、黒い字に白い縁 */
+:is(.cd,.sqc):is(.r-W,.r-K):not(#_):not(#_) .no{color:#14161b!important;-webkit-text-stroke:2.8px #fff}
 /* 調子(左下、名前の上) */
 .sqc:not(#_):not(#_) .mtg{left:0!important;right:auto!important;top:auto!important;bottom:17px!important;transform:none!important;z-index:3;padding:0 2px!important;font-size:6.5px!important;line-height:9px!important;letter-spacing:0!important}
 .sqc:not(#_):not(#_):not(:has(.stm)) .mtg{bottom:12px!important}
