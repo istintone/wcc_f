@@ -99,6 +99,7 @@ headless Chrome は窓幅を 500px 未満にできないので、幅390の ifram
 | 相手監督の采配(性格・陣形の変更・スペース・交代)を変える | 数値と性格の表は `TUNING.coach`、仕組みは `engine.js` の `coachStep` / `coachMove` / `setShape` / `coachAim` / `coachTacSub`、性格は `persOfClub`。実況は `main.js` の `shape` → `enginetest.js` の ⑭。正本は docs/13 |
 | 盤面の札(試合・SQUAD・準備・視察)の見た目・顔・名前を変える | `src/css/cardtile.css` と `src/js/cardtile.js`、数値は `TUNING.view.tile`。正本は docs/81。SQUAD でふだん隠す印と、押している間に光る仲間は `cardtile.css` の `sq-qt` と `clubui.js` の `sqHold`。正本は docs/82 |
 | 試合の映像の見せ方(カメラの寄り・ボール・背番号の札・足元の輪)を変える | `render.js` の `camUpdate` / `drawBall` / `tagPlan` / `drawTag` / `drawMan` と `TUNING.view` の `cam`・`ball`・`tag`。**選手の絵を作り直したら `python tools/gen_ball_spots.py`**(絵の中のボールの場所。試合の画面だけ消す)。正本は docs/80 |
+| 大会のロゴを変える | `src/js/cuplogo.js`(形は `D`、色は `COL`・`ACC`、名前は `N`)と `src/css/cuplogo.css`(暗い地の色)、艶を付ける大きさは `TUNING.view.logoMetal`。正本は docs/88 |
 | 優勝の瞬間(札に名前を刻む・光・紙吹雪)を変える | `src/js/winshow.js` と `src/css/winshow.css`、長さと量は `TUNING.view.win`、音は `sound.js` の `sndWin`。正本は docs/87 |
 | トロフィーの形・材質・回り方を変える | `src/js/trophy3d.js`(形は `S`、材質は断片シェーダ)と `src/css/trophy3d.css`、数値は `TUNING.view.tro`。立体を出せない端末は `clubui.js` の `trophyIconSvg` の前の絵。正本は docs/86 |
 | TOP(最初の画面)を変える | `src/js/topcab.js` と `src/css/topcab.css`、長さは `TUNING.view.top`。正本は docs/85 |

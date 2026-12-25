@@ -1,73 +1,65 @@
 /**
- * 大会のロゴ(オリジナル。→docs/45 §45.18)。縁取りの枠は使わず、平らな色の面と線を重ねて奥行きを出す。
- * 層: ずらした淡い面(奥)→ 主な面(穏やかなグラデーション)→ 白い細い線の抜き → 差し色 → 文字(下に細い線と色の帯)
- * 拡大しても縮小しても成り立つ SVG。cupLogoSvg(id, size, noWord) … noWord で文字なし(小さく置くとき)
+ * 大会のロゴ(→docs/88)。先の細い曲線を大きな流れに、直線を切り口・面・台に使う。色は基調の1色と金の差し色だけで、余白で形を見せる。
+ * cupLogoSvg(id, size, noWord) … 60 以上は金属の艶、それより小さいと単色。noWord で文字なし
+ * 暗い地の場所は css/cuplogo.css で --cl-ink などを差し替える
  */
-const CUP_INK="#14214d";
-function cupLogoSvg(id,size,noWord){
-  const sz=size||40, N=CUP_INK, u="cl"+id+Math.random().toString(36).slice(2,7);
-  // 絵で差し替えた大会(tools/gen_cup_art.py → art-cups.js)。文字は絵に入っているので noWord でもそのまま
-  const A=typeof CUP_ART!=="undefined"&&CUP_ART[id];
-  if(A){ const w=100*A.w/A.h; return '<svg class="cup-logo" width="'+sz+'" height="'+sz+'" viewBox="0 0 100 100" aria-hidden="true"><image href="'+A.src+'" x="'+((100-w)/2).toFixed(1)+'" y="0" width="'+w.toFixed(1)+'" height="100"/></svg>'; }
-  const gd=[], g=(a,b,ang)=>{ const k=u+gd.length; gd.push('<linearGradient id="'+k+'" x1="0" y1="0" x2="'+(ang==="h"?1:0.35)+'" y2="'+(ang==="h"?0:1)+'"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'); return 'url(#'+k+')'; };
-  const GOLD=()=>g("#f3d98a","#b8862a"), NAVY=()=>g("#2a3c7a","#0f1838");
-  const star=(x,y,r,f,rot)=>{ let p=""; for(let i=0;i<10;i++){ const a=-Math.PI/2+(rot||0)+i*Math.PI/5, rr=i%2?r*0.42:r; p+=(i?"L":"M")+(x+Math.cos(a)*rr).toFixed(1)+" "+(y+Math.sin(a)*rr).toFixed(1); } return '<path d="'+p+'Z" fill="'+f+'"/>'; };
-  const speed=(x1,y0,n,gap,h,col,len)=>{ let s=""; for(let i=0;i<n;i++){ const y=y0+i*gap, w=len*(1-i/n*0.6); s+='<path d="M'+(x1-w-i*1.6).toFixed(1)+' '+y+' H'+(x1-i*1.6).toFixed(1)+' l-1.2 '+h+' H'+(x1-w-i*1.6-1.2).toFixed(1)+' Z" fill="'+col+'"/>'; } return s; };
-  // 文字は長い名前ほど縮めて幅に収める
-  const W=(t,col,accent,y)=>noWord?'':'<text x="50" y="'+(y||90)+'" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-style="italic" font-weight="900" font-size="'+Math.min(12,86/(t.length*0.66)).toFixed(1)+'" letter-spacing="'+(t.length>9?0.6:1.2)+'" fill="'+col+'">'+t+'</text>'+
-    '<rect x="22" y="'+((y||90)+3)+'" width="56" height="1.4" fill="'+col+'"/><rect x="22" y="'+((y||90)+3)+'" width="16" height="1.4" fill="'+accent+'"/>';
-  const off=(d,col)=>'<g transform="translate(3 3)"><path d="'+d+'" fill="'+col+'"/></g>';
-  let b="";
-  switch(id){
-    case "PRE": { const sun="M16 64 A34 34 0 0 1 84 64 Z";
-      b=off(sun,"#fde2bd")+'<path d="'+sun+'" fill="'+g("#ffc25a","#e8670f")+'"/><path d="M28 64 A22 22 0 0 1 72 64 Z" fill="'+g("#ffe7a8","#ffb03a")+'"/>'+
-        [44,51,57].map((y,i)=>'<rect x="10" y="'+y+'" width="80" height="'+(1.6+i*0.9)+'" fill="#fff"/>').join("")+
-        '<path d="M6 64 H94 L91 71 H9 Z" fill="'+NAVY()+'"/><rect x="9" y="73" width="82" height="1.4" fill="#e8670f"/>'+W("PRE-SEASON",N,"#e8670f",88); break; }
-    case "ENT": { const bars=[["M24 16 H82 L76 32 H18 Z","#16b2bc","#0b7f88"],["M19 39 H70 L64 55 H13 Z","#2a3c7a","#0f1838"],["M14 62 H86 L80 78 H8 Z","#16b2bc","#0b7f88"]];
-      b=bars.map(x=>off(x[0],"#cfeef0")).join("")+bars.map(x=>'<path d="'+x[0]+'" fill="'+g(x[1],x[2])+'"/>').join("")+
-        '<path d="M26 16 L12 78" stroke="#fff" stroke-width="3.2"/><path d="M72 20 H78" stroke="#fff" stroke-width="1.6" opacity=".8"/>'+W("ENTERPRISE",N,"#16b2bc",93); break; }
-    case "KINGS": { const cr="M12 68 L20 26 L36 46 L50 16 L64 46 L80 26 L88 68 Z";
-      b=off(cr,"#f6cdd3")+'<path d="'+cr+'" fill="'+g("#e8344f","#8c0920")+'"/><path d="M22 68 L27 40 L39 54 L50 32 L61 54 L73 40 L78 68 Z" fill="'+g("#ff6a7e","#d0102f")+'"/>'+
-        '<path d="M50 32 L50 68" stroke="#fff" stroke-width="1.4" opacity=".7"/>'+[[20,24],[50,13],[80,24]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.4" fill="'+GOLD()+'"/>').join("")+
-        '<path d="M12 71 H88 L85 80 H15 Z" fill="'+GOLD()+'"/><rect x="18" y="74.5" width="64" height="1.2" fill="#fff" opacity=".8"/>'; break; }
-    case "NSC":
-      b=speed(58,30,5,7.5,4.2,"#b9c9ee",44)+speed(56,28,5,7.5,4.2,g("#4a74d6","#1d3f9a","h"),44)+star(68,44,27,"#d6dff3",0)+star(66,42,27,NAVY())+star(66,42,16,GOLD())+
-        '<path d="M66 26 L66 42 L80 38" fill="none" stroke="#fff" stroke-width="1.2" opacity=".7"/>'+W("SUPER CUP",N,"#2b56b5",90); break;
-    case "W4":
-      b='<path d="M4 18 H20 L28 56 L36 18 H50 L58 56 L66 18 H82 L68 76 H52 L43 42 L34 76 H18 Z" fill="'+g("#e2edfb","#b6cdef")+'"/>'+
-        '<text x="61" y="79" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-style="italic" font-weight="900" font-size="74" fill="#d3e3f8">4</text>'+
-        '<text x="58" y="76" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-style="italic" font-weight="900" font-size="74" fill="'+g("#3a8ae6","#123f86")+'">4</text>'+
-        '<path d="M40 58 L76 58" stroke="#fff" stroke-width="1.6" opacity=".85"/><path d="M8 84 H92 L90 89 H6 Z" fill="'+NAVY()+'"/><rect x="8" y="84" width="22" height="5" fill="#3a8ae6"/>'; break;
-    case "CONTI":
-      b='<path d="M8 70 A42 42 0 0 1 92 70" fill="none" stroke="#c9ecd6" stroke-width="13" transform="translate(2 2)"/>'+
-        '<path d="M8 70 A42 42 0 0 1 92 70" fill="none" stroke="'+g("#33c070","#11703d","h")+'" stroke-width="13"/><path d="M21 70 A29 29 0 0 1 79 70" fill="none" stroke="'+NAVY()+'" stroke-width="10"/>'+
-        '<path d="M33 70 A17 17 0 0 1 67 70" fill="none" stroke="'+g("#7ee0a4","#2fa862","h")+'" stroke-width="8"/><path d="M8 70 A42 42 0 0 1 92 70" fill="none" stroke="#fff" stroke-width="1" opacity=".7"/>'+
-        star(50,63,8,GOLD())+'<rect x="6" y="72" width="88" height="2" fill="'+N+'"/>'+W("CONTINENTAL",N,"#1f9a55",88); break;
-    case "CSC":
-      b='<circle cx="40" cy="48" r="25" fill="none" stroke="#e3d3f5" stroke-width="10"/><circle cx="37" cy="45" r="25" fill="none" stroke="'+g("#a56ae6","#5a2a8c")+'" stroke-width="10"/>'+
-        '<circle cx="63" cy="45" r="25" fill="none" stroke="'+NAVY()+'" stroke-width="10"/><path d="M47.5 22.5 A25 25 0 0 1 52 66" fill="none" stroke="'+g("#a56ae6","#5a2a8c")+'" stroke-width="10"/>'+
-        '<circle cx="37" cy="45" r="25" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>'+star(37,45,9,GOLD())+star(63,45,9,GOLD())+W("SUPER CUP",N,"#7b3fc4",90); break;
-    case "CT": { const cup="M28 12 H72 V34 C72 54 61 62 50 64 C39 62 28 54 28 34 Z";
-      b=off(cup,"#e6e9f2")+'<path d="'+cup+'" fill="'+NAVY()+'"/><path d="M35 12 H65 V32 C65 48 57 55 50 57 C43 55 35 48 35 32 Z" fill="'+GOLD()+'"/>'+
-        '<path d="M41 16 V32 C41 42 45 48 49 50" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>'+
-        '<path d="M28 18 C10 18 10 46 33 48 M72 18 C90 18 90 46 67 48" fill="none" stroke="'+N+'" stroke-width="5.5"/><path d="M43 64 H57 V71 H67 V79 H33 V71 H43 Z" fill="'+NAVY()+'"/><rect x="36" y="74" width="28" height="1.4" fill="'+GOLD()+'"/>'+W("CHAMPIONS",N,"#c9971f",93); break; }
-    case "JT":
-      b='<circle cx="52" cy="45" r="34" fill="#fbd3d9"/><circle cx="50" cy="43" r="34" fill="'+g("#ff4a63","#a80c25")+'"/><path d="M16 62 L42 26 L52 41 L60 30 L84 62 Z" fill="#fff"/>'+
-        '<path d="M42 26 L46 40 L52 41" fill="none" stroke="#f2c6cd" stroke-width="2"/>'+[51,57].map(y=>'<rect x="12" y="'+y+'" width="76" height="2.2" fill="#d0102f"/>').join("")+
-        '<circle cx="50" cy="43" r="34" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/>'+W("JAPAN","#a80c25",N,93); break;
-    case "ICC":
-      b='<circle cx="52" cy="47" r="31" fill="#d9deec"/><circle cx="50" cy="45" r="31" fill="'+NAVY()+'"/>'+
-        '<path d="M28 34 Q50 26 72 34 M24 47 H76 M28 58 Q50 66 72 58 M50 14 Q34 45 50 76 M50 14 Q66 45 50 76" fill="none" stroke="#fff" stroke-width="1" opacity=".35"/>'+
-        '<ellipse cx="50" cy="45" rx="45" ry="13" fill="none" stroke="'+GOLD()+'" stroke-width="5" transform="rotate(-20 50 45)"/><ellipse cx="50" cy="45" rx="45" ry="13" fill="none" stroke="#f3d98a" stroke-width="1.6" transform="rotate(24 50 45)"/>'+
-        star(50,45,11,"#fff")+W("WORLD CLUB",N,"#c9971f",93); break;
-    default: {
-      const t=id==="LGP"?"P":id==="LG1"?"1":"2", c=id==="LGP"?["#f3d98a","#b8862a"]:id==="LG1"?["#5fd36a","#1d7a26"]:["#ffa04a","#d9500f"], w=id==="LGP"?"PREMIER":id==="LG1"?"1ST DIV":"2ND DIV";
-      const L="M40 14 H59 L49 60 H80 L76 78 H25 Z";
-      b=speed(38,18,7,7,3.4,"#c5cbe0",34)+speed(36,16,7,7,3.4,NAVY(),34)+off(L,"#d8dceb")+'<path d="'+L+'" fill="'+NAVY()+'"/>'+
-        '<path d="M45 14 H57 L47 60 H62 L60 70 H33 Z" fill="'+g(c[0],c[1])+'"/><path d="M47 18 L39 56" stroke="#fff" stroke-width="1.4" opacity=".75"/>'+
-        '<text x="79" y="63" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-style="italic" font-weight="900" font-size="44" fill="#fff" stroke="#fff" stroke-width="5">'+t+'</text>'+
-        '<text x="79" y="63" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-style="italic" font-weight="900" font-size="44" fill="'+g(c[0],c[1])+'">'+t+'</text>'+W(w,N,c[1],93);
-    }
-  }
-  return '<svg class="cup-logo" width="'+sz+'" height="'+sz+'" viewBox="0 0 100 100" aria-hidden="true"><defs>'+gd.join("")+'</defs>'+b+'</svg>';
-}
+const cupLogoDraw=(()=>{
+const f=n=>String(Math.round(n*10)/10);
+/** 先の細い帯: 曲線の点列に幅を付ける。w(t) … 半分の幅 */
+const blade=(P,w,n)=>{ n=n||48; const B=t=>{ let q=P.map(p=>p.slice()); while(q.length>1)q=q.slice(1).map((p,i)=>[q[i][0]+(p[0]-q[i][0])*t,q[i][1]+(p[1]-q[i][1])*t]); return q[0]; }; return band(B,w,n); };
+const band=(B,w,n)=>{ n=n||60; const L=[],R=[]; for(let i=0;i<=n;i++){ const t=i/n, a=B(Math.max(0,t-.002)), b=B(Math.min(1,t+.002)), p=B(t), l=Math.hypot(b[0]-a[0],b[1]-a[1])||1, x=-(b[1]-a[1])/l, y=(b[0]-a[0])/l, k=w(t); L.push([p[0]+x*k,p[1]+y*k]); R.push([p[0]-x*k,p[1]-y*k]); } return "M"+L.concat(R.reverse()).map(p=>f(p[0])+" "+f(p[1])).join("L")+"Z"; };
+const tp=(m,a,b)=>t=>m*Math.pow(Math.sin(Math.PI*Math.pow(t,a||1)),b||.8);             // 両端が細い
+const mir=(d)=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(_,x,y)=>f(200-x)+" "+y);
+const star=(x,y,r,k,rot)=>{ let d=""; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5+(rot||0), q=i%2?r*(k||.4):r; d+=(i?"L":"M")+f(x+Math.cos(a)*q)+" "+f(y+Math.sin(a)*q); } return d+"Z"; };
+const mer=(cx,cy,R,a,b)=>"M"+cx+" "+(cy-R)+"A"+f(Math.abs(a)*R+.01)+" "+R+" 0 0 "+(a<0?0:1)+" "+cx+" "+(cy+R)+"A"+f(Math.abs(b)*R+.01)+" "+R+" 0 0 "+(b<0?1:0)+" "+cx+" "+(cy-R)+"Z";
+const orb=(cx,cy,rx,ry,rot,a0,a1)=>t=>{ const a=a0+(a1-a0)*t, x=Math.cos(a)*rx, y=Math.sin(a)*ry, c=Math.cos(rot), s=Math.sin(rot); return [cx+x*c-y*s,cy+x*s+y*c]; };
+
+const pg=(...P)=>"M"+P.map(q=>f(q[0])+" "+f(q[1])).join("L")+"Z", bar=(x,y,w,h,k)=>pg([x+(k||0),y],[x+w+(k||0),y],[x+w,y+h],[x,y+h]);
+const P2=(c,r,a)=>[c[0]+Math.sin(a)*r,c[1]-Math.cos(a)*r], T5=Math.PI*2/5;
+/** 弧の帯(両端はまっすぐ切る) */
+const arc=(c,r,w,a0,a1)=>{ const A=P2(c,r+w/2,a0),B=P2(c,r+w/2,a1),C=P2(c,r-w/2,a1),E=P2(c,r-w/2,a0),l=a1-a0>Math.PI?1:0; return "M"+f(A[0])+" "+f(A[1])+"A"+(r+w/2)+" "+(r+w/2)+" 0 "+l+" 1 "+f(B[0])+" "+f(B[1])+"L"+f(C[0])+" "+f(C[1])+"A"+(r-w/2)+" "+(r-w/2)+" 0 "+l+" 0 "+f(E[0])+" "+f(E[1])+"Z"; };
+const line=(x1,y1,x2,y2,w)=>'<path d="M'+x1+" "+y1+"L"+x2+" "+y2+'" stroke="#000" stroke-width="'+w+'" fill="none"/>';
+/** 形。k … { A 基調, B 差し色, R 赤, p, m(抜き) }。曲線は1本の大きな流れに、直線は切り口・面・台に使う */
+const D={
+  CT:k=>{ const h="M44 24H94L97 116V152L92 160H64L88 140V126C62 112 44 82 44 24Z", H="M38 34V44C26 42 20 50 22 64C25 84 42 96 60 100L68 111C36 108 12 90 10 62C8 42 20 32 38 34Z";
+    return '<g'+k.m("a",'<path d="'+star(100,62,31)+'" fill="#000"/>'+line(62,20,90,128,4.5)+line(138,20,110,128,4.5))+'>'+[h,mir2(h),H,mir2(H)].map(d=>k.p(d,k.A)).join("")+'</g>'+k.p(star(100,62,24),k.B)+k.p(bar(56,166,88,7),k.A)+k.p(bar(46,178,108,9),k.A); },
+  ICC:k=>{ const o=orb(100,100,95,27,-.36,Math.PI*.95,-.16), w=t=>9.5*Math.pow(Math.sin(Math.PI*Math.pow(t,.72)),1.15), e=o(1);
+    return '<g'+k.m("a",k.p(band(o,t=>w(t)+4.5,80),"#000")+'<g transform="rotate(-20 100 100)">'+line(20,68,180,68,4)+line(20,132,180,132,4)+'</g>')+'><g transform="rotate(-20 100 100)">'+[[-1,-.62],[-.52,-.06],[.04,.5],[.6,1]].map(q=>k.p(mer(100,100,66,q[0],q[1]),k.A)).join("")+'</g></g>'+k.p(band(o,w,80),k.B)+k.p(star(e[0]+4,e[1]-9,15),k.B); },
+  JT:k=>{ const M="M4 160L84 66H116L196 160Q100 143 4 160Z", sn="M84 66H116L141 95.4L128 91L122 108L110 94L100 116L90 95L80 106L73 90L59 95.4Z";
+    return '<g'+k.m("a",'<path d="'+M+'" fill="#000" stroke="#000" stroke-width="7"/><rect x="0" y="150" width="200" height="60" fill="#000"/>'+k.p(pg([20,48],[78,48],[70,53],[20,53]),"#000")+k.p(pg([180,34],[122,34],[132,39],[180,39]),"#000"))+'>'+'<g style="fill:'+k.R+'"><circle cx="100" cy="78" r="65"/></g></g><g'+k.m("b",'<path d="'+sn+'" fill="#000" stroke="#000" stroke-width="4"/>')+'>'+k.p(M,k.A)+'</g>'+k.p(sn,"#fff")+k.p(blade([[28,174],[90,160],[176,172]],tp(3.6,1.2)),k.A)+k.p(blade([[62,187],[110,176],[150,184]],tp(2.5,1.2)),k.A); },
+  KINGS:k=>{ const a="M56 36L84 102L79 142H66C66 106 45 88 56 36Z", c="M13 62L62 112L60 142H46C46 118 8 108 13 62Z", ball=(x,y,r)=>pg([x,y-r],[x+r,y],[x,y+r],[x-r,y]);
+    return '<g'+k.m("a",k.p(pg([100,78],[105,97],[100,117],[95,97]),"#000"))+'>'+k.p("M100 26L112 94L106 142H94L88 94Z",k.A)+'</g>'+[a,mir2(a),c,mir2(c)].map(d=>k.p(d,k.A)).join("")+k.p("M40 150H160L156 163Q100 157 44 163Z",k.A)+k.p("M48 171Q100 164 152 171L150 177Q100 171 50 177Z",k.B)+[[100,14,8],[55,25,6.5],[145,25,6.5],[11,50,6]].concat([[189,50,6]]).map(q=>k.p(ball(...q),k.B)).join(""); },
+  LG:(k,id)=>{ const P=id==="LGP", c=[100,P?98:88], R=P?51:57, pr=R*.56, v=[0,1,2,3,4].map(i=>P2(c,pr,i*T5)), S=blade([[P?24:20,P?50:40],[2,130],[62,178],[130,196]],t=>9.5*Math.pow(Math.sin(Math.PI*(.08+.92*Math.pow(t,.95))),.8)), T=blade([[P?176:180,P?50:40],[198,122],[150,168],[94,177]],t=>8.5*Math.pow(Math.sin(Math.PI*(.08+.92*Math.pow(t,.9))),.8));
+    let l=v.map((q,i)=>{ const e=P2(c,R+3,i*T5); return line(f(q[0]),f(q[1]),f(e[0]),f(e[1]),4.5); }).join("")+v.map((_,i)=>k.p(pg(P2(c,R*.84,(i+.5)*T5),P2(c,R*1.04,(i+.5)*T5-.2),P2(c,R*1.04,(i+.5)*T5+.2)),"#000")).join("")+k.p(pg(...v),"#000");
+    return '<g'+k.m("a",l)+'><circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+R+'" fill="'+k.A+'"/></g>'+k.p(S,k.A)+k.p(T,k.A)+(P?k.p(star(c[0],c[1]+1,20),k.B)+k.p("M66 12L83 25L100 4L117 25L134 12L127 41Q100 35 73 41Z",k.B):'<text x="'+(c[0]-1)+'" y="'+(c[1]+19)+'" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" font-style="italic" font-weight="800" font-size="54" fill="'+k.B+'">'+(id==="LG1"?1:2)+'</text>'); },
+  CONTI:k=>{ const g=(r,w,y)=>"M"+(100-r)+" "+y+"V96A"+r+" "+r+" 0 0 1 "+(100+r)+" 96V"+y+"H"+(100+r-w)+"V96A"+(r-w)+" "+(r-w)+" 0 0 0 "+(100-r+w)+" 96V"+y+"Z";
+    return '<g'+k.m("a",line(-6,150,206,34,6))+'>'+k.p(g(84,17,164),k.A)+k.p(g(59,12,164),k.A)+k.p(g(39,8,164),k.A)+'</g>'+k.p(star(100,132,21),k.B)+k.p("M10 172H190L184 182Q100 176 16 182Z",k.A); },
+  CSC:k=>{ const L=[70,96], Q=[130,96], r=46, w=17, ring=(c,g)=>arc(c,r,w,g+.13,g+Math.PI*2-.13), cc=(c)=>'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+r+'" fill="none" stroke="#000" stroke-width="'+(w+9)+'"/>';
+    return '<g'+k.m("a",'<g'+k.c("t",'<rect x="70" y="0" width="60" height="96"/>')+'>'+cc(Q)+'</g>')+'>'+k.p(ring(L,-2.2),k.A)+'</g><g'+k.m("b",'<g'+k.c("s",'<rect x="70" y="96" width="60" height="96"/>')+'>'+cc(L)+'</g>')+'>'+k.p(ring(Q,.94),k.B)+'</g>'+k.p(star(100,42,14),k.B)+k.p(bar(44,160,112,5,4),k.A)+k.p(bar(66,171,68,4,3),k.B); },
+  W4:k=>{ const F="M166 56H190L180 112H196L193 130H177L173 152H150L154 130H118L122 112ZM159 112L166 78L143 112Z";
+    return '<g'+k.m("a",'<path d="'+F+'" fill="#000" stroke="#000" stroke-width="9"/>')+'>'+k.p("M4 32H31L45 106L67 32H89L98 106L120 32H147L108 152H84L74 92L55 152H31Z",k.A)+'</g>'+k.p(F,k.B,' fill-rule="evenodd"')+k.p(blade([[10,178],[92,158],[194,168]],tp(4.6,1.15,.75)),k.A); },
+  NSC:k=>{ const c=[100,98]; let t=""; for(let i=0;i<5;i++){ const a=i*T5; t+=k.p(pg(P2(c,76,a),P2(c,30,a+T5/2),c),k.B)+k.p(pg(P2(c,76,a),c,P2(c,30,a-T5/2)),k.A); }
+    const cut=[0,1,2,3,4].map(i=>{ const a=P2(c,40,(i+.5)*T5); return line(c[0],c[1],f(a[0]),f(a[1]),4); }).join("");
+    return '<g'+k.m("a",cut)+'>'+t+'</g>'+[0,1,2,3,4].map(i=>k.p(arc(c,82,9,i*T5+.2,(i+1)*T5-.2),k.A)).join(""); },
+  ENT:k=>'<g transform="translate(-8 6)">'+k.p("M118 22H176L164 48H112C84 48 70 70 68 87H40C44 48 72 22 118 22Z",k.A)+k.p("M40 97H68C68 122 82 140 108 140H146L134 166H100C62 166 40 138 40 97Z",k.A)+k.p("M80 82H160L149 107H77Q76 94 80 82Z",k.B)+'</g>',
+  PRE:k=>{ const c=[100,122]; let r=""; for(let i=1;i<8;i++){ const a=-Math.PI/2+i*Math.PI/8, L=i%2?88:106; r+=k.p(pg(P2(c,64,a-.09),P2(c,L,a),P2(c,64,a+.09)),k.B); }
+    return '<g'+k.m("b",'<rect x="0" y="118" width="200" height="80" fill="#000"/>')+'>'+r+'</g><g'+k.m("a",[[70,3],[84,5],[99,7]].map(q=>'<rect x="0" y="'+q[0]+'" width="200" height="'+q[1]+'" fill="#000"/>').join(""))+'>'+k.p("M46 118A54 54 0 0 1 154 118Z",k.A)+'</g>'+k.p(bar(12,126,176,9),k.A)+k.p(blade([[34,150],[90,138],[172,148]],tp(4.4,1.15)),k.A)+k.p(blade([[70,166],[112,156],[150,164]],tp(3,1.15)),k.B); }
+};
+function mir2(d){ return d.replace(/([MLC])([^A-Za-z]*)/g,(m,c,n)=>c+mir(n.trim())).replace(/([HV])(-?[\d.]+)/g,(m,c,n)=>c==="H"?"H"+f(200-n):m).replace(/Q([^A-Za-z]*)/g,(m,n)=>"Q"+mir(n.trim())); }
+const N={ CT:["CHAMPIONS","TROPHY"], ICC:["WORLD CLUB","CHAMPIONSHIP"], JT:["JAPAN","TROPHY"], KINGS:["KING'S","CLUB CUP"], LGP:["PREMIER","DIVISION"], LG1:["FIRST","DIVISION"], LG2:["SECOND","DIVISION"], CONTI:["CONTINENTAL","CUP"], CSC:["CONTINENTAL","SUPER CUP"], W4:["W4","TITLE HOLDERS CUP"], NSC:["NATIONAL","SUPER CUP"], ENT:["ENTERPRISE","CUP"], PRE:["PRE-SEASON","CUP"] };
+const V=(k,c)=>"var("+k+","+c+")", COL={ KINGS:["#9a1029","#d01c3c"], CONTI:["#0b5e35","#14894e"], CSC:["#43207f","#6a38bd"], W4:["#123f86","#2068cc"], ENT:["#0a5260","#118699"], PRE:["#c2470f","#ee6c1c"] }, col=id=>COL[id]||["#14235c","#2456b8"];
+const ACC={ LG1:["#6b7a96","#93a2bd","#c3cede"], LG2:["#a85c26","#c06f33","#dc9358"], X:["#c0902a","#d9a83c","#e9c15c"] };
+const mix=(a,b,t)=>"#"+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,"0")).join("");
+/** metal … 金属の艶 / なければ単色。暗い地の場所は CSS の --cl-ink と --m0〜4 で銀に替わる */
+function build(id,metal,noWord){ const u="@@", C=col(id), acc=ACC[id]||ACC.X; let defs="";
+  const gr=(c,k,v)=>{ const t=[mix(c,"#ffffff",.5),mix(c,"#ffffff",.12),mix(c,"#000000",.32),mix(c,"#ffffff",.16),mix(c,"#000000",.5)]; defs+='<linearGradient id="'+u+k+'" gradientUnits="userSpaceOnUse" x1="70" y1="10" x2="112" y2="185">'+[0,.32,.57,.68,1].map((o,i)=>'<stop offset="'+o+'" style="stop-color:'+(v?V("--m"+i,t[i]):t[i])+'"/>').join("")+'</linearGradient>'; return "url(#"+u+k+")"; };
+  const ink=V("--cl-ink",C[0]), gold=acc===ACC.X?V("--cl-gold",acc[0]):V("--cl-a"+id,acc[0]);
+  const k={ A:metal?gr(C[1],"A",1):ink, B:metal?gr(acc[1],"B"):gold, R:V("--cl-red",metal?gr("#e02742","R"):"#d4152f"), p:(d,c,x)=>'<path d="'+d+'" fill="'+c+'"'+(x||'')+'/>',
+    m:(n,q)=>{ defs+='<mask id="'+u+n+'" maskUnits="userSpaceOnUse" x="-10" y="-10" width="220" height="230"><rect x="-10" y="-10" width="220" height="230" fill="#fff"/>'+q+'</mask>'; return ' mask="url(#'+u+n+')"'; }, c:(n,q)=>{ defs+='<clipPath id="'+u+n+'">'+q+'</clipPath>'; return ' clip-path="url(#'+u+n+')"'; } };
+  let b=(D[id]||D.LG)(k,id); const n=N[id], F='font-family="Barlow Condensed,Arial Narrow,Arial,sans-serif" text-anchor="middle"', ls=n[0].length>10?3:n[0].length>7?5:9;
+  if(!noWord)b+='<text x="'+(100+ls/2)+'" y="232" '+F+' font-weight="700" font-size="34" letter-spacing="'+ls+'" fill="'+ink+'">'+n[0]+'</text><text x="'+(n[1].length>14?102:104)+'" y="252" '+F+' font-weight="700" font-size="14" letter-spacing="'+(n[1].length>14?4:8)+'" fill="'+gold+'">'+n[1]+'</text>';
+  return 'viewBox="'+(noWord?"0 0 200 200":"-30 0 260 260")+'" aria-hidden="true"><defs>'+defs+'</defs>'+b+'</svg>'; }
+const cache={}; let no=0;
+return (id,size,metal,noWord)=>{ const c=id+(metal?1:0)+(noWord?1:0); return '<svg class="cup-logo" width="'+size+'" height="'+size+'" '+(cache[c]||(cache[c]=build(id,metal,noWord))).replace(/@@/g,"cl"+(++no)+"_"); };
+})();
+function cupLogoSvg(id,size,noWord){ const s=size||40; return cupLogoDraw(id,s,s>=TUNING.view.logoMetal,noWord); }

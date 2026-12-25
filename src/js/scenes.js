@@ -166,11 +166,11 @@ function sceneTrophy(M,last,go){
   const S=CL.S, titles=(last&&last.lines||[]).filter(x=>/^🏆 /.test(x)).map(x=>x.replace(/^🏆 | 優勝$/g,""));
   const H=M.home, gl=last&&last.gl||[], hi=gl.filter(x=>/覚醒|黄金|★5/.test(x));
   const t=S&&S.titles.filter(z=>z.term===S.term&&z.comp===last.comp).pop(), key=t?trophyKey(t):last.comp==="LG"?LG_KEY[S&&S.grade||1]:last.comp;
-  const logo=s=>typeof cupLogoSvg==="function"?cupLogoSvg(key,s):'';
+  const logo=s=>typeof cupLogoSvg==="function"?cupLogoSvg(key,s,true):'';
   const pl=H.players.slice(0,11);
   sceneShow("sc-trophy",
     '<i class="ts-wm">'+logo(400)+'</i>'+
-    '<div class="ts-in"><div class="ts-hd"><span class="ts-lg">'+logo(46)+'</span><small>'+titles.join(" ・ ")+'</small><b>CHAMPIONS</b>'+
+    '<div class="ts-in"><div class="ts-hd"><span class="ts-lg">'+logo(84)+'</span><small>'+titles.join(" ・ ")+'</small><b>CHAMPIONS</b>'+
       (S?'<i>第'+S.term+'任期 ・ GAME '+(last.no!=null?last.no:S.played)+'</i>':'')+'</div>'+
     '<div class="ts-stage">'+trophyIconSvg(key,true).replace(/class="tro-ic[^"]*"/,'class="ts-cup"')+'</div>'+
     // 集合写真: 後ろの列(6人)と前の列(5人)。トロフィーを囲む。右半分は左右反転して中央を向く

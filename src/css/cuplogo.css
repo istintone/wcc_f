@@ -1,0 +1,5 @@
+/* 大会のロゴ(→docs/88): 暗い地では基調の色を白(艶ありは銀)に替える。赤い地では赤い面を淡く */
+#club .dk-hd,#club .dk-mu.en,#scene.sc-trophy,body.th-bk{--cl-ink:#fff;--cl-gold:#e9c15c;--cl-aLG1:#c3cede;--cl-aLG2:#e09a5e;--m0:#fff;--m1:#d3dbe9;--m2:#8f9bb6;--m3:#dfe5f0;--m4:#76829c}
+#club .dk-hd,#club .dk-mu.en{--cl-red:#ffb3bf}
+#scene.sc-trophy .ts-lg{width:84px;height:84px;margin-bottom:-4px}
+@media (max-height:700px){#scene.sc-trophy .ts-lg{width:50px;height:50px}}
