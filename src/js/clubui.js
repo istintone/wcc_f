@@ -3030,6 +3030,7 @@ const TROPHY_SHORT={ ICC:"INT'L CC", CT:"CHAMPIONS", JT:"JAPAN", LG:"LEAGUE", CO
  * 取ったものは金・銀・銅の金属の照りと刻まれた帯・木の台座。取っていないものは棚に彫られた輪郭だけ
  */
 function trophyIconSvg(id,won){
+  const t3=T3.icon(id,won); if(t3)return t3;   // 立体の絵(→docs/86)。出せない端末だけ下の絵
   const g=/^LG/.test(id)?"L":COMPS[id].grade, k=g==="S"||g==="L"||g==="A"?"g":g==="B"||g==="C"?"s":"b", gid="tm-"+id+(won?"w":"o");
   const c=k==="g"?["#fff4c2","#f0cf75","#c9971f","#7a5a10"]:k==="s"?["#ffffff","#dfe3ea","#a7adb8","#5d636e"]:["#ffe2c4","#d79a5c","#a4612a","#5a3014"];
   const grad='<linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+c[2]+'"/><stop offset=".35" stop-color="'+c[0]+'"/><stop offset=".55" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[3]+'"/></linearGradient>';

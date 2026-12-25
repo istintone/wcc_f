@@ -172,7 +172,7 @@ function sceneTrophy(M,last,go){
     '<i class="ts-wm">'+logo(400)+'</i>'+
     '<div class="ts-in"><div class="ts-hd"><span class="ts-lg">'+logo(46)+'</span><small>'+titles.join(" ・ ")+'</small><b>CHAMPIONS</b>'+
       (S?'<i>第'+S.term+'任期 ・ GAME '+(last.no!=null?last.no:S.played)+'</i>':'')+'</div>'+
-    '<div class="ts-stage">'+trophyIconSvg(key,true).replace('class="tro-ic"','class="ts-cup"')+'</div>'+
+    '<div class="ts-stage">'+trophyIconSvg(key,true).replace(/class="tro-ic[^"]*"/,'class="ts-cup"')+'</div>'+
     // 集合写真: 後ろの列(6人)と前の列(5人)。トロフィーを囲む。右半分は左右反転して中央を向く
     '<div class="tr-photo">'+[pl.slice(5),pl.slice(0,5)].map((row,ri)=>'<div class="row r'+ri+'">'+row.map((p,k)=>{ const a=artSrc(p.c,"play");
       return a?'<img'+(k>=row.length/2?' class="fl"':'')+' style="animation-delay:'+((ri?1.45:1.2)+Math.abs(k-(row.length-1)/2)*0.08).toFixed(2)+'s" src="'+a+'" alt="">':''; }).join("")+'</div>').join("")+'</div>'+
@@ -180,6 +180,8 @@ function sceneTrophy(M,last,go){
     (hi.length?'<ul class="ts-hi">'+hi.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+'</div>'+
     '<div class="flash"></div><div class="touch sm">TOUCH</div>',
     { next:go, lock:2600 });
+  const cup=T3.live(key,236,288,"t3-c",H.name);   // 回るトロフィー。台座にクラブ名(→docs/86)
+  if(cup){ SC.el.querySelector(".ts-stage").replaceChildren(cup); SC.el.classList.add("t3-on"); }
   setTimeout(sndFanfare,200);
   [1880,2420].forEach(t=>setTimeout(sndShutter,t));
 }
@@ -215,6 +217,7 @@ function sceneAwards(list,go){
       '<div class="aw-win'+(mine?' me':'')+'"><small>WINNER</small><b>'+awWho(a.win)+'</b>'+(mine?'<em>'+myTeam(S).name+'</em>':'<em>'+teamNameOf(club(a.win))+'</em>')+'</div>'+
       '<div class="touch sm">TOUCH</div>',
       { next:()=>{ i++; one(); }, lock:1700 });
+    const cup=a.key==="poy"?T3.live("POY",150,183,"t3-aw",teamNameOf(club(a.win)),1100):null; if(cup)SC.el.querySelector(".aw-win").before(cup);   // 金のボール(→docs/86)
     setTimeout(()=>{ if(mine)sndFanfare(); else sndUi("ok"); },1300);
   };
   one();

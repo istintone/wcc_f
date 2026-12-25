@@ -21,7 +21,7 @@ function sceneTitle(onStart){
     '<div class="zt-ve">'+verTagHtml()+'</div><b class="zt-to">TOUCH TO START</b></div>'+
     '<button class="snd" data-sc="snd">'+(SND.on?"🔊 SOUND ON":"🔇 SOUND OFF")+'</button>',
     { next:()=>{ verSeen(); sndUnlock(); sndUi("ok"); bgmPlay("club"); ztGo(onStart); } });
-  ZT.on=true; ZT.go=false; ztMount();
+  ZT.on=true; ZT.go=false; ztMount(); setTimeout(T3.warm,700);   // 待っている間にトロフィーの絵を作る(→docs/86)
 }
 /** 照明を点けてから机へ */
 function ztGo(onStart){

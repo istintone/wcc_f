@@ -1,0 +1,15 @@
+/* トロフィーの立体(→docs/86) */
+body.th-wl #club .tro.won .t3-i{width:58px;height:71px;margin:-13px 0 0}
+#club .t3-no{filter:brightness(0);opacity:.2}
+body.th-wl #club .t3-no{opacity:.2}
+body.th-bk #club .t3-no{filter:brightness(0) invert(1);opacity:.14}
+body.th-wl #club .tro-rest i:has(.t3-i){width:28px;height:32px}
+body.th-wl #club .tro-rest .t3-i{width:26px;height:32px;max-height:none}
+#scene.sc-trophy .t3-c{position:relative;width:min(236px,30vh);height:auto;aspect-ratio:236/288;margin:-6px 0 -8px;animation:fadeIn .5s .3s both}
+#scene.sc-trophy.t3-on .tr-photo{margin-top:4px}
+#scene.sc-award .t3-aw{display:block;flex:none;width:min(150px,22vh);height:auto;aspect-ratio:150/183;margin:-4px auto 10px;animation:fadeIn .6s 1.2s both}
+@media (max-height:700px){
+#scene.sc-trophy .t3-c{width:22vh}
+#scene.sc-trophy.t3-on .tr-photo{margin-top:-8px}
+#scene.sc-award .t3-aw{width:15vh;margin:-10px auto 6px}
+}
