@@ -1,0 +1,20 @@
+/* 優勝の瞬間(→docs/87)。wn-dk … 暗がりで刻んでいる間 / wn-lt … 光が当たってから */
+#scene.sc-trophy .wn-cv{position:absolute!important;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+#scene.sc-trophy .wn-fx{position:absolute!important;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+#scene.sc-trophy .t3-c.wn-ph{display:block;animation:none;opacity:0}
+#scene.sc-trophy .t3-c.wn-in{animation:none;z-index:auto}
+#scene.sc-trophy .wn-bk{position:absolute!important;inset:0;background:radial-gradient(90% 45% at 50% 54%,#17130c,#050505 70%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:4}
+#scene.sc-trophy.wn-dk .wn-bk{opacity:1;transition:none}
+#scene.wn-dk .ts-in *,#scene.wn-dk .flash,#scene.wn-dk .touch{animation:none!important;opacity:0!important}
+#scene.sc-trophy.wn-lt .ts-hd{animation:none}
+#scene.sc-trophy.wn-lt .ts-hd b{animation:wnSlam .42s .08s cubic-bezier(.2,1.3,.4,1) both}
+#scene.sc-trophy.wn-lt .ts-hd>span,#scene.sc-trophy.wn-lt .ts-hd small,#scene.sc-trophy.wn-lt .ts-hd i{animation:fadeIn .4s .4s both}
+#scene.sc-trophy.wn-lt .ts-stage::before{animation-delay:0s}
+#scene.sc-trophy.wn-lt .tr-photo{animation-delay:.55s}
+#scene.sc-trophy.wn-lt .tr-photo .row img{animation-delay:.75s!important}
+#scene.sc-trophy.wn-lt .ts-club{animation-delay:1.35s}
+#scene.sc-trophy.wn-lt .ts-hi li{animation-delay:1.7s}
+#scene.sc-trophy.wn-lt .flash{animation:wnFl .5s both,flash2 1.4s 1.1s both}
+#scene.sc-trophy.wn-dk::before{opacity:0}
+@keyframes wnSlam{from{transform:scale(1.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes wnFl{0%{opacity:.85}100%{opacity:0}}

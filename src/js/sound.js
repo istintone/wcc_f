@@ -331,3 +331,7 @@ function bgmSetOn(v){
   try{ localStorage.setItem(BGM_KEY,v?"on":"off"); }catch(e){}
   const c=BGM.cur; if(v&&c){ BGM.cur=null; bgmPlay(c); } else bgmStop();
 }
+/** 優勝の瞬間(→docs/87)。cut … 札に刻む / light … 光が当たる */
+function sndWin(k,i){ if(!sndOk())return; const t=now();
+  if(k==="cut"){ noiseBurst(t,.05,.16,"bandpass",3200+i*137%900,5200,2.2); tone("triangle",2100+i*211%600,t,.07,.05,1500); return; }
+  tone("sine",120,t,.7,.4,38); noiseBurst(t,.3,.22,"lowpass",1400,180,.7); noiseBurst(t+.1,2.6,.13,"bandpass",620,1150,.5); }

@@ -180,6 +180,8 @@ function sceneTrophy(M,last,go){
     (hi.length?'<ul class="ts-hi">'+hi.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+'</div>'+
     '<div class="flash"></div><div class="touch sm">TOUCH</div>',
     { next:go, lock:2600 });
+  const w=itlOff()?null:winShow(key,H);   // 札に名前を刻む → 光と紙吹雪(→docs/87)。途中の TOUCH は光の場面へ、光った直後の連打では抜けない
+  if(w){ SC.el.classList.remove("lk"); setTimeout(()=>{ SC.busy=false; },400); const nx=()=>{ SC.next=()=>{ if(w.skip()||w.since()<TUNING.view.win.keep)nx(); else go(); }; }; nx(); return; }
   const cup=T3.live(key,236,288,"t3-c",H.name);   // 回るトロフィー。台座にクラブ名(→docs/86)
   if(cup){ SC.el.querySelector(".ts-stage").replaceChildren(cup); SC.el.classList.add("t3-on"); }
   setTimeout(sndFanfare,200);

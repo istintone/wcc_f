@@ -183,7 +183,7 @@ void main(){vec3 n=normalize(N),v=normalize(eye-P);bool bk=dot(n,v)<0.;if(bk)n=-
   float a=abs(fract(la/.3927+.5)-.5)*.3927,b=abs(fract(lo/.5236+.5)-.5)*.5236*max(cos(la),.06);float g=1.-smoothstep(.013,.013+w,min(a,b));
   F=mix(vec3(.06),F,g);D=mix(vec3(.003,.012,.070),vec3(0.),g);ro=mix(.03,.12,g);}
  else if(I==8){vec4 t=texture(tx,vec2(T.y,T.x));F=mix(gr>.5?vec3(.93,.93,.92):vec3(1.,.76,.36),vec3(.05,.03,.02),t.a);ro=.28;}
- vec3 e=env(r,ro)*(.84+.32*smoothstep(-.6,.9,r.z*.5+r.x*.5));float ao=mix(.55,1.,smoothstep(-.9,.35,n.y))*mix(.62,1.,smoothstep(0.,.9,P.y));
+ vec3 e=env(r,ro)*(.84+.32*smoothstep(-.6,.9,r.z*.5+r.x*.5));if(I==8)e=mix(e,vec3(.8*mix(.55,1.,lit)),.55);float ao=mix(.55,1.,smoothstep(-.9,.35,n.y))*mix(.62,1.,smoothstep(0.,.9,P.y));
  vec3 L=normalize(vec3(-.55,.75,.6));float dl=max(dot(n,L),0.)*1.7+.32+.3*n.y;
  vec3 c=e*(F+(1.-F)*f)*sp*ao+D*max(dl,.05)*mix(.08,1.,lit)*2.*ao;
  if(I>=17)c*=1.-sm;if(I<3||I>=17)c+=F*.045*lit*(1.+n.y);
@@ -200,11 +200,11 @@ function up(c,id){ if(c.vb[id])return c.vb[id]; const s=make(id), gl=c.gl, one=g
 function plate(c,text){ const k=document.createElement("canvas"); k.width=512; k.height=96; const x=k.getContext("2d"); x.fillStyle="#000"; x.textAlign="center"; x.textBaseline="middle"; let z=58; do{ x.font="900 "+z+"px 'Barlow Condensed','Noto Sans JP',sans-serif"; z-=2; }while(x.measureText(text).width>470&&z>20); x.fillText(text,256,51);
   const gl=c.gl; gl.bindTexture(gl.TEXTURE_2D,c.tx||(c.tx=gl.createTexture())); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); }
 /** o … { a 向き, b 輪の向き, lit 明るさ, sweep 走る光, pitch 見下ろす角 } */
-function draw(c,id,o){ const gl=c.gl, q=up(c,id), W=c.cv.width, H=c.cv.height, U=c.U, asp=W/H; gl.viewport(0,0,W,H); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+function draw(c,id,o){ const gl=c.gl, q=up(c,id), W=c.cv.width, H=c.cv.height, U=c.U, asp=o.asp||W/H; o.vp?gl.viewport(...o.vp):gl.viewport(0,0,W,H); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const top=q.s.top, mid=top/2, fov=0.42, half=Math.max(top/2*1.07,(q.s.w||0.95)*1.06/asp), d=half/Math.tan(fov/2)+0.5, pt=o.pitch==null?0.16:o.pitch, ey=[0,mid+Math.sin(pt)*d,Math.cos(pt)*d];
   const z=nz([ey[0],ey[1]-mid,ey[2]]), x=nz(cr([0,1,0],z)), y=cr(z,x), f=1/Math.tan(fov/2), n=0.5, r=40, dt=(a)=>-(a[0]*ey[0]+a[1]*ey[1]+a[2]*ey[2]);
   const V=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,dt(x),dt(y),dt(z),1], P=[f/asp,0,0,0,0,f,0,0,0,0,(r+n)/(n-r),-1,0,0,2*r*n/(n-r),0], m=new Array(16).fill(0); for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)m[i*4+j]+=V[i*4+k]*P[k*4+j];
-  gl.uniformMatrix4fv(U.vp,false,m); gl.uniform3fv(U.eye,ey); gl.uniform1f(U.lit,o.lit==null?1:o.lit); gl.uniform1f(U.sweep,o.sweep==null?9:o.sweep); gl.uniform1f(U.cy,q.s.cy||0); gl.uniform1f(U.gr,["KINGS","LG1","W4","NSC"].includes(id)?1:0);
+  c.m=m; gl.uniformMatrix4fv(U.vp,false,m); gl.uniform3fv(U.eye,ey); gl.uniform1f(U.lit,o.lit==null?1:o.lit); gl.uniform1f(U.sweep,o.sweep==null?9:o.sweep); gl.uniform1f(U.cy,q.s.cy||0); gl.uniform1f(U.gr,["KINGS","LG1","W4","NSC"].includes(id)?1:0);
   const R=a=>[Math.cos(a),0,-Math.sin(a),0,1,0,Math.sin(a),0,Math.cos(a)], go=(b,a)=>{ gl.uniformMatrix3fv(U.rot,false,R(a)); gl.bindVertexArray(b.a); gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0); }; go(q.g,o.a||0); if(q.h)go(q.h,o.b==null?o.a||0:o.b);
   if(q.x){ gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.enable(gl.CULL_FACE); for(const k of [gl.FRONT,gl.BACK]){ gl.cullFace(k); go(q.x,o.a||0); } gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.depthMask(true); } }
 const cache={}, blank="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
@@ -231,5 +231,14 @@ function live(id,w,h,cls,text,wait){ if(!S[id]||!able())return null; const V=TUN
     draw(c,id,{ a, b:spin?t*.7:null, lit:cl((t-.35)/.7), sweep:calm||t<1.4?9:((t-1.4)%V.sweep)/1.1*3-1.5 }); if(calm)return;
     if(++n>5&&n<=25){ sum+=now-p; if(n===25&&sum/20>45&&d>1){ d=1; size(); } } p=now; requestAnimationFrame(f); };   // 重い端末では細かさを落とす
   requestAnimationFrame(f); return cv; }
-return { icon, live, warm:()=>{ if(able())TROPHY_ORDER.forEach(id=>want(id)); }, cache };
+/** 優勝の瞬間(→js/winshow.js)のための台。cut … 札の名前を p まで刻む / tip … 札の上の位置が枠のどこに来るか */
+function stage(cv,id,text){ if(!S[id]||!able())return null; let c; try{ c=ctx(cv); if(!c)return null; plate(c,""); }catch(e){ return null; }
+  const TW=1024, TH=192, src=document.createElement("canvas"), k=document.createElement("canvas"); for(const q of [src,k]){ q.width=TW; q.height=TH; } const sx=src.getContext("2d"), x=k.getContext("2d"); sx.fillStyle="#000"; sx.textAlign="center"; sx.textBaseline="middle"; let z=116; do{ sx.font="900 "+z+"px 'Barlow Condensed','Noto Sans JP',sans-serif"; z-=4; }while(sx.measureText(text).width>940&&z>40); sx.fillText(text,TW/2,TH*.53); const w=sx.measureText(text).width, x0=(TW-w)/2;
+  const A=[...sx.getImageData(0,0,TW,TH).data].filter((_,i)=>i%4===3), ink=[]; for(let i=0;i<TW;i++){ let v=0; for(let j=0;j<TH;j+=3)v|=A[j*TW+i]>99; ink.push(v); }
+  const v=make(id).g.v, pt=[]; for(let i=0;i<v.length;i+=9)if(v[i+6]===M.plate)pt.push([v[i],v[i+1],v[i+2],v[i+7],v[i+8]]); const lo=pt.filter(p=>p[3]<.01).sort((a,b)=>a[4]-b[4]), ym=pt.reduce((a,p)=>a+p[1],0)/pt.length;
+  const prj=(p,a,asp)=>{ if(!c.m)draw(c,id,{ a:0, lit:0, asp }); const X=Math.cos(a)*p[0]+Math.sin(a)*p[2], Z=-Math.sin(a)*p[0]+Math.cos(a)*p[2], m=c.m, f=j=>m[j]*X+m[4+j]*p[1]+m[8+j]*Z+m[12+j], q=f(3); return [f(0)/q/2+.5,.5-f(1)/q/2]; };
+  const tip=(u,a,asp)=>{ const i=Math.min(lo.length-1.001,Math.max(0,u*(lo.length-1))), n=Math.floor(i), g=i-n, L=lo[n], N=lo[n+1]; return prj([L[0]+(N[0]-L[0])*g,ym,L[2]+(N[2]-L[2])*g],a,asp); };
+  const gl=c.gl; return { draw:o=>draw(c,id,o), tip, wide:asp=>tip(1,0,asp)[0]-tip(0,0,asp)[0], at:p=>(x0+w*p)/TW, on:p=>!!ink[Math.min(TW-1,Math.floor(x0+w*p))], end:()=>drop(c),
+    cut:p=>{ x.clearRect(0,0,TW,TH); if(p>0)x.drawImage(src,0,0,x0+w*p+(p>=1?20:0),TH,0,0,x0+w*p+(p>=1?20:0),TH); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k); gl.generateMipmap(gl.TEXTURE_2D); } }; }
+return { icon, live, stage, warm:()=>{ if(able())TROPHY_ORDER.forEach(id=>want(id)); }, cache };
 })();

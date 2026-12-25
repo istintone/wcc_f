@@ -7643,6 +7643,27 @@ body.th-wl #club .tro-rest .t3-i{width:26px;height:32px;max-height:none}
 #scene.sc-award .t3-aw{width:15vh;margin:-10px auto 6px}
 }
 
+/* 優勝の瞬間(→docs/87)。wn-dk … 暗がりで刻んでいる間 / wn-lt … 光が当たってから */
+#scene.sc-trophy .wn-cv{position:absolute!important;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+#scene.sc-trophy .wn-fx{position:absolute!important;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+#scene.sc-trophy .t3-c.wn-ph{display:block;animation:none;opacity:0}
+#scene.sc-trophy .t3-c.wn-in{animation:none;z-index:auto}
+#scene.sc-trophy .wn-bk{position:absolute!important;inset:0;background:radial-gradient(90% 45% at 50% 54%,#17130c,#050505 70%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:4}
+#scene.sc-trophy.wn-dk .wn-bk{opacity:1;transition:none}
+#scene.wn-dk .ts-in *,#scene.wn-dk .flash,#scene.wn-dk .touch{animation:none!important;opacity:0!important}
+#scene.sc-trophy.wn-lt .ts-hd{animation:none}
+#scene.sc-trophy.wn-lt .ts-hd b{animation:wnSlam .42s .08s cubic-bezier(.2,1.3,.4,1) both}
+#scene.sc-trophy.wn-lt .ts-hd>span,#scene.sc-trophy.wn-lt .ts-hd small,#scene.sc-trophy.wn-lt .ts-hd i{animation:fadeIn .4s .4s both}
+#scene.sc-trophy.wn-lt .ts-stage::before{animation-delay:0s}
+#scene.sc-trophy.wn-lt .tr-photo{animation-delay:.55s}
+#scene.sc-trophy.wn-lt .tr-photo .row img{animation-delay:.75s!important}
+#scene.sc-trophy.wn-lt .ts-club{animation-delay:1.35s}
+#scene.sc-trophy.wn-lt .ts-hi li{animation-delay:1.7s}
+#scene.sc-trophy.wn-lt .flash{animation:wnFl .5s both,flash2 1.4s 1.1s both}
+#scene.sc-trophy.wn-dk::before{opacity:0}
+@keyframes wnSlam{from{transform:scale(1.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes wnFl{0%{opacity:.85}100%{opacity:0}}
+
 /* ==== 試合のあと(→docs/66)。js/aftermatch.js。クラス名は am- で始める。RESULT は白い紙の静かな面、ロッカールームだけ暗い部屋。黄色は使わない ==== */
 #club .cabm.cpaper .cab-disp>.cab-view.am-v{position:relative;display:block;padding:0;overflow:hidden;cursor:pointer} #club .cabm .cab-hud .am-hs{font-size:21px;white-space:nowrap}
 .am-p{position:absolute;inset:0;overflow:hidden;color:#15171c;animation:amIn .22s ease-out both} .am-p *{box-sizing:border-box} .am-p i,.am-p em{font-style:normal} .am-p.still{animation:none} @keyframes amIn{from{opacity:0}}
@@ -8573,7 +8594,7 @@ const TUNING={
   //   standBlur … 奥のスタンドのぼかし(何分の1に縮めてから引き伸ばすか)/ standDesat・standDim … 色を抜く量・暗くする量(→docs/14 §14.152)
   // deal … カードの束から盤面に置く(→docs/84)。rise 束が上がる / gap・benchGap 次の1枚まで / fly 1枚が飛ぶ / lead チケットが収まる何 ms 前から / hand 束の高さ(画面の下から)
   // top … TOP の照明が点くまで(→docs/85)
-  view:{ tro:{ gap:40, turn:2400, sway:0.42, sweep:4, dpr:2.5 }, top:{ ms:820 }, deal:{ on:true, rise:300, gap:48, benchGap:26, fly:330, lead:170, hand:150 }, cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, bench:{ h:53, hMin:44, gap:10, gapMin:3, top:26, topMin:19, foot:5 }, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, rail:{ ms:460, lip:12, foot:57, head:60, paper:0.5 }, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ flip:640, press:130, lit:420, tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
+  view:{ win:{ dark:0.6, engrave:1.5, hold:0.45, pull:1.1, lightAt:0.55, zoom:4.8, dim:0.34, paper:150, rain:7, keep:1500 }, tro:{ gap:40, turn:2400, sway:0.42, sweep:4, dpr:2.5 }, top:{ ms:820 }, deal:{ on:true, rise:300, gap:48, benchGap:26, fly:330, lead:170, hand:150 }, cuMs:700, swipe:{ ms:600, dx:70, ratio:1.8 }, fitPitch:0.25, cabBench:58, bench:{ h:53, hMin:44, gap:10, gapMin:3, top:26, topMin:19, foot:5 }, cabTop:8, cabWrap:5, cabOut:360, cabIn:800, formMs:420, rail:{ ms:460, lip:12, foot:57, head:60, paper:0.5 }, itl:{ fade:260, hold:750, out:380, open:420 }, te:{ sign:1100, hold:450 }, am:{ page:4800, mvp:3800, say:4200, count:1100, wait:350, stamp:240 }, ib:{ step:1100, hold:3200 }, grass:[[114,127,50],[97,110,39]], tk:{ flip:640, press:130, lit:420, tear:780, drop:300, strips:32, bend:10, turn:165, ticks:15, swap:820, stamp:620 }, ppo:{ open:820, close:600 }, chat:{ first:350, gap:160, type:330, per:9, max:850, me:260, act:260 },   // 数え上げの長さ・めくるはらいの判定・盤面ののび(→docs/60 第3弾)
     far:0.62, farY:0.22, nearY:0.95, nearW:1.0, manH:0.15, goalH:0.075, standH:[0.12,0.15,0.18,0.2,0.22],
     kpRing:{ gap:1.5, w:1.6, spread:9, ms:1400, blur:6 },   // KP の金の光(足元の輪との間・線の太さ・広がる幅 px・1回の長さ ms・光のぼかし。→docs/14 §14.162)
     wallV:-0.07, boardH:0.085, boardNLv:[4,4,5,5,6], boardLed:3, boardRot:8000, boardFlip:520, standBlur:2.2, standDesat:0.35, standDim:0.3,
@@ -25001,6 +25022,10 @@ function bgmSetOn(v){
   try{ localStorage.setItem(BGM_KEY,v?"on":"off"); }catch(e){}
   const c=BGM.cur; if(v&&c){ BGM.cur=null; bgmPlay(c); } else bgmStop();
 }
+/** 優勝の瞬間(→docs/87)。cut … 札に刻む / light … 光が当たる */
+function sndWin(k,i){ if(!sndOk())return; const t=now();
+  if(k==="cut"){ noiseBurst(t,.05,.16,"bandpass",3200+i*137%900,5200,2.2); tone("triangle",2100+i*211%600,t,.07,.05,1500); return; }
+  tone("sine",120,t,.7,.4,38); noiseBurst(t,.3,.22,"lowpass",1400,180,.7); noiseBurst(t+.1,2.6,.13,"bandpass",620,1150,.5); }
 
 /**
  * 線のアイコン(→docs/45 §45.7)。下のメニュー(TAB_ICON)と同じ描き方: 24 の枠・線 1.8・角は丸め。
@@ -27621,6 +27646,8 @@ function sceneTrophy(M,last,go){
     (hi.length?'<ul class="ts-hi">'+hi.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+'</div>'+
     '<div class="flash"></div><div class="touch sm">TOUCH</div>',
     { next:go, lock:2600 });
+  const w=itlOff()?null:winShow(key,H);   // 札に名前を刻む → 光と紙吹雪(→docs/87)。途中の TOUCH は光の場面へ、光った直後の連打では抜けない
+  if(w){ SC.el.classList.remove("lk"); setTimeout(()=>{ SC.busy=false; },400); const nx=()=>{ SC.next=()=>{ if(w.skip()||w.since()<TUNING.view.win.keep)nx(); else go(); }; }; nx(); return; }
   const cup=T3.live(key,236,288,"t3-c",H.name);   // 回るトロフィー。台座にクラブ名(→docs/86)
   if(cup){ SC.el.querySelector(".ts-stage").replaceChildren(cup); SC.el.classList.add("t3-on"); }
   setTimeout(sndFanfare,200);
@@ -28076,7 +28103,7 @@ void main(){vec3 n=normalize(N),v=normalize(eye-P);bool bk=dot(n,v)<0.;if(bk)n=-
   float a=abs(fract(la/.3927+.5)-.5)*.3927,b=abs(fract(lo/.5236+.5)-.5)*.5236*max(cos(la),.06);float g=1.-smoothstep(.013,.013+w,min(a,b));
   F=mix(vec3(.06),F,g);D=mix(vec3(.003,.012,.070),vec3(0.),g);ro=mix(.03,.12,g);}
  else if(I==8){vec4 t=texture(tx,vec2(T.y,T.x));F=mix(gr>.5?vec3(.93,.93,.92):vec3(1.,.76,.36),vec3(.05,.03,.02),t.a);ro=.28;}
- vec3 e=env(r,ro)*(.84+.32*smoothstep(-.6,.9,r.z*.5+r.x*.5));float ao=mix(.55,1.,smoothstep(-.9,.35,n.y))*mix(.62,1.,smoothstep(0.,.9,P.y));
+ vec3 e=env(r,ro)*(.84+.32*smoothstep(-.6,.9,r.z*.5+r.x*.5));if(I==8)e=mix(e,vec3(.8*mix(.55,1.,lit)),.55);float ao=mix(.55,1.,smoothstep(-.9,.35,n.y))*mix(.62,1.,smoothstep(0.,.9,P.y));
  vec3 L=normalize(vec3(-.55,.75,.6));float dl=max(dot(n,L),0.)*1.7+.32+.3*n.y;
  vec3 c=e*(F+(1.-F)*f)*sp*ao+D*max(dl,.05)*mix(.08,1.,lit)*2.*ao;
  if(I>=17)c*=1.-sm;if(I<3||I>=17)c+=F*.045*lit*(1.+n.y);
@@ -28093,11 +28120,11 @@ function up(c,id){ if(c.vb[id])return c.vb[id]; const s=make(id), gl=c.gl, one=g
 function plate(c,text){ const k=document.createElement("canvas"); k.width=512; k.height=96; const x=k.getContext("2d"); x.fillStyle="#000"; x.textAlign="center"; x.textBaseline="middle"; let z=58; do{ x.font="900 "+z+"px 'Barlow Condensed','Noto Sans JP',sans-serif"; z-=2; }while(x.measureText(text).width>470&&z>20); x.fillText(text,256,51);
   const gl=c.gl; gl.bindTexture(gl.TEXTURE_2D,c.tx||(c.tx=gl.createTexture())); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); }
 /** o … { a 向き, b 輪の向き, lit 明るさ, sweep 走る光, pitch 見下ろす角 } */
-function draw(c,id,o){ const gl=c.gl, q=up(c,id), W=c.cv.width, H=c.cv.height, U=c.U, asp=W/H; gl.viewport(0,0,W,H); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+function draw(c,id,o){ const gl=c.gl, q=up(c,id), W=c.cv.width, H=c.cv.height, U=c.U, asp=o.asp||W/H; o.vp?gl.viewport(...o.vp):gl.viewport(0,0,W,H); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   const top=q.s.top, mid=top/2, fov=0.42, half=Math.max(top/2*1.07,(q.s.w||0.95)*1.06/asp), d=half/Math.tan(fov/2)+0.5, pt=o.pitch==null?0.16:o.pitch, ey=[0,mid+Math.sin(pt)*d,Math.cos(pt)*d];
   const z=nz([ey[0],ey[1]-mid,ey[2]]), x=nz(cr([0,1,0],z)), y=cr(z,x), f=1/Math.tan(fov/2), n=0.5, r=40, dt=(a)=>-(a[0]*ey[0]+a[1]*ey[1]+a[2]*ey[2]);
   const V=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,dt(x),dt(y),dt(z),1], P=[f/asp,0,0,0,0,f,0,0,0,0,(r+n)/(n-r),-1,0,0,2*r*n/(n-r),0], m=new Array(16).fill(0); for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)m[i*4+j]+=V[i*4+k]*P[k*4+j];
-  gl.uniformMatrix4fv(U.vp,false,m); gl.uniform3fv(U.eye,ey); gl.uniform1f(U.lit,o.lit==null?1:o.lit); gl.uniform1f(U.sweep,o.sweep==null?9:o.sweep); gl.uniform1f(U.cy,q.s.cy||0); gl.uniform1f(U.gr,["KINGS","LG1","W4","NSC"].includes(id)?1:0);
+  c.m=m; gl.uniformMatrix4fv(U.vp,false,m); gl.uniform3fv(U.eye,ey); gl.uniform1f(U.lit,o.lit==null?1:o.lit); gl.uniform1f(U.sweep,o.sweep==null?9:o.sweep); gl.uniform1f(U.cy,q.s.cy||0); gl.uniform1f(U.gr,["KINGS","LG1","W4","NSC"].includes(id)?1:0);
   const R=a=>[Math.cos(a),0,-Math.sin(a),0,1,0,Math.sin(a),0,Math.cos(a)], go=(b,a)=>{ gl.uniformMatrix3fv(U.rot,false,R(a)); gl.bindVertexArray(b.a); gl.drawElements(gl.TRIANGLES,b.n,gl.UNSIGNED_INT,0); }; go(q.g,o.a||0); if(q.h)go(q.h,o.b==null?o.a||0:o.b);
   if(q.x){ gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.enable(gl.CULL_FACE); for(const k of [gl.FRONT,gl.BACK]){ gl.cullFace(k); go(q.x,o.a||0); } gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.depthMask(true); } }
 const cache={}, blank="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
@@ -28124,8 +28151,53 @@ function live(id,w,h,cls,text,wait){ if(!S[id]||!able())return null; const V=TUN
     draw(c,id,{ a, b:spin?t*.7:null, lit:cl((t-.35)/.7), sweep:calm||t<1.4?9:((t-1.4)%V.sweep)/1.1*3-1.5 }); if(calm)return;
     if(++n>5&&n<=25){ sum+=now-p; if(n===25&&sum/20>45&&d>1){ d=1; size(); } } p=now; requestAnimationFrame(f); };   // 重い端末では細かさを落とす
   requestAnimationFrame(f); return cv; }
-return { icon, live, warm:()=>{ if(able())TROPHY_ORDER.forEach(id=>want(id)); }, cache };
+/** 優勝の瞬間(→js/winshow.js)のための台。cut … 札の名前を p まで刻む / tip … 札の上の位置が枠のどこに来るか */
+function stage(cv,id,text){ if(!S[id]||!able())return null; let c; try{ c=ctx(cv); if(!c)return null; plate(c,""); }catch(e){ return null; }
+  const TW=1024, TH=192, src=document.createElement("canvas"), k=document.createElement("canvas"); for(const q of [src,k]){ q.width=TW; q.height=TH; } const sx=src.getContext("2d"), x=k.getContext("2d"); sx.fillStyle="#000"; sx.textAlign="center"; sx.textBaseline="middle"; let z=116; do{ sx.font="900 "+z+"px 'Barlow Condensed','Noto Sans JP',sans-serif"; z-=4; }while(sx.measureText(text).width>940&&z>40); sx.fillText(text,TW/2,TH*.53); const w=sx.measureText(text).width, x0=(TW-w)/2;
+  const A=[...sx.getImageData(0,0,TW,TH).data].filter((_,i)=>i%4===3), ink=[]; for(let i=0;i<TW;i++){ let v=0; for(let j=0;j<TH;j+=3)v|=A[j*TW+i]>99; ink.push(v); }
+  const v=make(id).g.v, pt=[]; for(let i=0;i<v.length;i+=9)if(v[i+6]===M.plate)pt.push([v[i],v[i+1],v[i+2],v[i+7],v[i+8]]); const lo=pt.filter(p=>p[3]<.01).sort((a,b)=>a[4]-b[4]), ym=pt.reduce((a,p)=>a+p[1],0)/pt.length;
+  const prj=(p,a,asp)=>{ if(!c.m)draw(c,id,{ a:0, lit:0, asp }); const X=Math.cos(a)*p[0]+Math.sin(a)*p[2], Z=-Math.sin(a)*p[0]+Math.cos(a)*p[2], m=c.m, f=j=>m[j]*X+m[4+j]*p[1]+m[8+j]*Z+m[12+j], q=f(3); return [f(0)/q/2+.5,.5-f(1)/q/2]; };
+  const tip=(u,a,asp)=>{ const i=Math.min(lo.length-1.001,Math.max(0,u*(lo.length-1))), n=Math.floor(i), g=i-n, L=lo[n], N=lo[n+1]; return prj([L[0]+(N[0]-L[0])*g,ym,L[2]+(N[2]-L[2])*g],a,asp); };
+  const gl=c.gl; return { draw:o=>draw(c,id,o), tip, wide:asp=>tip(1,0,asp)[0]-tip(0,0,asp)[0], at:p=>(x0+w*p)/TW, on:p=>!!ink[Math.min(TW-1,Math.floor(x0+w*p))], end:()=>drop(c),
+    cut:p=>{ x.clearRect(0,0,TW,TH); if(p>0)x.drawImage(src,0,0,x0+w*p+(p>=1?20:0),TH,0,0,x0+w*p+(p>=1?20:0),TH); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k); gl.generateMipmap(gl.TEXTURE_2D); } }; }
+return { icon, live, stage, warm:()=>{ if(able())TROPHY_ORDER.forEach(id=>want(id)); }, cache };
 })();
+
+/* 優勝の瞬間(→docs/87)。暗がりで台座の札にクラブ名が刻まれ、引きながら光が当たり、紙吹雪が舞う。TOUCH で光の場面へ飛ぶ */
+function winShow(key,H){
+  const V=TUNING.view.win, st=SC.el.querySelector(".ts-stage"), W=SC.el.clientWidth, HH=SC.el.clientHeight, d=Math.min(TUNING.view.tro.dpr,devicePixelRatio||1);
+  const cv=document.createElement("canvas"); cv.className="wn-cv"; cv.width=Math.round(W*d); cv.height=Math.round(HH*d); const T=T3.stage(cv,key,H.name); if(!T)return null;
+  const ph=document.createElement("i"); ph.className="t3-c wn-ph"; st.replaceChildren(ph); SC.el.classList.add("t3-on","wn","wn-dk"); const bk=document.createElement("i"); bk.className="wn-bk"; SC.el.append(bk,cv);
+  const fx=document.createElement("canvas"), fd=Math.min(2,d); fx.className="wn-fx"; fx.width=W*fd; fx.height=HH*fd; SC.el.appendChild(fx); const x=fx.getContext("2d");
+  const o=SC.el.getBoundingClientRect(), r=ph.getBoundingClientRect(), F={ x:r.left-o.left, y:r.top-o.top, w:r.width, h:r.height }, cl=(v)=>Math.min(1,Math.max(0,v)), ez=k=>k*k*(3-2*k);
+  const P=T.tip(.5,0,F.w/F.h), z=Math.min(V.zoom,W*.8/(T.wide(F.w/F.h)*F.w)), n=H.name.length, tE=V.dark+Math.min(V.engrave,.35+n*.13), tP=tE+V.hold, tL=tP+V.pull*V.lightAt, ph0=Math.asin(.12/.42);
+  let t0=performance.now(), last=0, lit=false, set=false, cut=-1, ps=[], L0=0;
+  const col=[teamColor(H),teamColor(H),"#f0cf75","#c9971f","#ffffff","#fff4c2"];
+  const burst=(n,side)=>{ for(let i=0;i<n;i++){ const a=(-90+(side*-1)*(12+Math.random()*34))*Math.PI/180, v=(.75+Math.random()*.75)*HH*1.25; ps.push({ k:1, x:side<0?-6:W+6, y:HH*.8, vx:Math.cos(a)*v*-1*side*(side<0?1:-1), vy:Math.sin(a)*v, w:5+Math.random()*5, h:8+Math.random()*8, r:Math.random()*6, vr:(Math.random()-.5)*9, f:Math.random()*6, vf:5+Math.random()*7, c:col[Math.random()*col.length|0] }); } };
+  const light=()=>{ if(lit)return; lit=true; L0=performance.now(); SC.el.classList.remove("wn-dk"); SC.el.classList.add("wn-lt"); burst(V.paper/2|0,-1); burst(V.paper/2|0,1); sndWin("light"); sndFanfare(); setTimeout(()=>{ if(cv.isConnected){ burst(V.paper/4|0,-1); burst(V.paper/4|0,1); } },650); [1150,1650].forEach(m=>setTimeout(()=>{ if(fx.isConnected)sndShutter(); },m)); };
+  const f=()=>{ if(!cv.isConnected){ T.end(); return; } const nw=performance.now(), t=(nw-t0)/1000, dt=Math.min(.05,Math.max(.001,t-last)); last=t;
+    const e=cl((t-V.dark)/(tE-V.dark)), p=ez(cl((t-tP)/V.pull)), s=Math.pow(z,1-p), a=t<tP?-.3+.42*ez(cl(t/tP)):.12+Math.PI*2*ez(cl((t-tP)/(V.pull*1.7))), sway=Math.max(0,t-tP-V.pull*1.7);
+    const an=sway>0?TUNING.view.tro.sway*Math.sin(ph0+sway*.75):a, lt=t<tP?V.dim*ez(cl(t/V.dark)):V.dim+(1-V.dim)*cl((t-tL+.12)/.3);
+    if(e<1||cut<1){ cut=e; T.cut(e); }
+    // 札が画面の中央に来る寄りから、置き場所まで引く
+    const px=F.x+P[0]*F.w, py=F.y+P[1]*F.h, cx=W/2+(px-W/2)*p, cy=HH*.54+(py-HH*.54)*p, R=[cx-P[0]*F.w*s,cy-P[1]*F.h*s,F.w*s,F.h*s];
+    if(p>=1&&!set){ set=true; cv.width=Math.round(F.w*d); cv.height=Math.round(F.h*d); cv.className="t3-c wn-in"; ph.replaceWith(cv); }
+    const swp=lit?((t-tL)%TUNING.view.tro.sweep)/1.1*3-1.5:9;
+    T.draw({ a:an, b:t*.7, lit:lt, sweep:swp, vp:set?null:[R[0]*d,(HH-R[1]-R[3])*d,R[2]*d,R[3]*d], asp:F.w/F.h });
+    if(t>=tL)light();
+    x.setTransform(fd,0,0,fd,0,0); x.clearRect(0,0,W,HH);
+    if(e>0&&e<1&&T.on(e)){ const q=T.tip(T.at(e),an,F.w/F.h), qx=R[0]+q[0]*R[2], qy=R[1]+q[1]*R[3]+Math.sin(t*46)*9; for(let i=0;i<5;i++){ const b=-Math.PI/2+(Math.random()-.35)*2.1, v=120+Math.random()*330; ps.push({ k:0, x:qx, y:qy, vx:Math.cos(b)*v, vy:Math.sin(b)*v, l:.25+Math.random()*.4, m:.6 }); }
+      const g=x.createRadialGradient(qx,qy,0,qx,qy,60); g.addColorStop(0,"rgba(255,240,200,.95)"); g.addColorStop(.18,"rgba(255,190,80,.5)"); g.addColorStop(1,"rgba(255,140,30,0)"); x.globalCompositeOperation="lighter"; x.fillStyle=g; x.fillRect(qx-60,qy-60,120,120); x.globalCompositeOperation="source-over"; }
+    if(lit&&t<tL+V.rain&&ps.length<V.paper*1.6&&Math.random()<dt*26)ps.push({ k:1, x:Math.random()*W, y:-12, vx:(Math.random()-.5)*50, vy:70, w:4+Math.random()*5, h:7+Math.random()*7, r:Math.random()*6, vr:(Math.random()-.5)*5, f:Math.random()*6, vf:4+Math.random()*6, c:col[Math.random()*col.length|0] });
+    ps=ps.filter(q=>q.k?q.y<HH+30:q.l>0);
+    for(const q of ps){ if(q.k){ const g=Math.exp(-dt*1.9); q.vx=q.vx*g+Math.sin(q.f)*26*dt; q.vy=q.vy*g+330*dt; q.f+=q.vf*dt; q.r+=q.vr*dt; q.x+=q.vx*dt; q.y+=q.vy*dt; const c=Math.cos(q.f); x.save(); x.translate(q.x,q.y); x.rotate(q.r); x.scale(1,c); x.fillStyle=q.c; x.globalAlpha=.95; x.fillRect(-q.w/2,-q.h/2,q.w,q.h); if(c<0){ x.fillStyle="rgba(0,0,0,.25)"; x.fillRect(-q.w/2,-q.h/2,q.w,q.h); } x.restore(); }
+      else { q.l-=dt; q.vy+=620*dt; const ox=q.x, oy=q.y; q.x+=q.vx*dt; q.y+=q.vy*dt; x.strokeStyle="rgba(255,"+(150+q.l*200|0)+",90,"+Math.min(1,q.l*3)+")"; x.lineWidth=2; x.beginPath(); x.moveTo(ox-q.vx*.02,oy-q.vy*.02); x.lineTo(q.x,q.y); x.stroke(); } }
+    requestAnimationFrame(f); };
+  cv.addEventListener("webglcontextlost",()=>{ if(!cv.isConnected)return; light(); const s=T3.cache[key]; if(s){ const m=new Image(); m.src=s; m.className="t3-c wn-in"; (set?cv:ph).replaceWith(m); cv.remove(); } });   // 描く場所を取り上げられたら、止まった絵で続ける
+  const cutSnd=[]; for(let i=0;i<n;i++)cutSnd.push(setTimeout(()=>{ if(cv.isConnected&&!lit)sndWin("cut",i); },(V.dark+(tE-V.dark)*(i+.3)/n)*1000));
+  requestAnimationFrame(f);
+  return { skip:()=>{ if(lit)return false; cutSnd.forEach(clearTimeout); T.cut(1); cut=1; ps=[]; t0=performance.now()-tL*1000; light(); return true; }, since:()=>performance.now()-L0 };
+}
 
 /* 実況の言葉(→docs/52)。★スキル名の代わりに、効いたプレーを言葉で描く。DOM に触らない
  * 1行 = [プレー(空白区切り), 文]。{a} 主役 / {b} 相手役 / {m} コンビのメンバー / {n} レアKP の固有名
